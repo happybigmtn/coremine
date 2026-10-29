@@ -1,0 +1,2063 @@
+{
+  "schema_version": 1,
+  "kind": "research coverage registry; instance notation is not a new wire protocol",
+  "all_economics_runtime_admission": "not-implemented",
+  "families": [
+    {
+      "game_id": "craps",
+      "native_family": "Pass",
+      "instances": [
+        null
+      ],
+      "formula_reference": "math-catalog.md#1-craps",
+      "economic_state": "formula-specified; runtime-qualification-open",
+      "native_source": "src/craps/demo.rs"
+    },
+    {
+      "game_id": "craps",
+      "native_family": "DontPass",
+      "instances": [
+        null
+      ],
+      "formula_reference": "math-catalog.md#1-craps",
+      "economic_state": "formula-specified; runtime-qualification-open",
+      "native_source": "src/craps/demo.rs"
+    },
+    {
+      "game_id": "craps",
+      "native_family": "Come",
+      "instances": [
+        null
+      ],
+      "formula_reference": "math-catalog.md#1-craps",
+      "economic_state": "formula-specified; runtime-qualification-open",
+      "native_source": "src/craps/demo.rs"
+    },
+    {
+      "game_id": "craps",
+      "native_family": "DontCome",
+      "instances": [
+        null
+      ],
+      "formula_reference": "math-catalog.md#1-craps",
+      "economic_state": "formula-specified; runtime-qualification-open",
+      "native_source": "src/craps/demo.rs"
+    },
+    {
+      "game_id": "craps",
+      "native_family": "Win",
+      "instances": [
+        4,
+        5,
+        6,
+        8,
+        9,
+        10
+      ],
+      "formula_reference": "math-catalog.md#1-craps",
+      "economic_state": "formula-specified; runtime-qualification-open",
+      "native_source": "src/craps/demo.rs"
+    },
+    {
+      "game_id": "craps",
+      "native_family": "Lose",
+      "instances": [
+        4,
+        5,
+        6,
+        8,
+        9,
+        10
+      ],
+      "formula_reference": "math-catalog.md#1-craps",
+      "economic_state": "formula-specified; runtime-qualification-open",
+      "native_source": "src/craps/demo.rs"
+    },
+    {
+      "game_id": "craps",
+      "native_family": "Hard",
+      "instances": [
+        4,
+        6,
+        8,
+        10
+      ],
+      "formula_reference": "math-catalog.md#1-craps",
+      "economic_state": "formula-specified; runtime-qualification-open",
+      "native_source": "src/craps/demo.rs"
+    },
+    {
+      "game_id": "craps",
+      "native_family": "Field",
+      "instances": [
+        null
+      ],
+      "formula_reference": "math-catalog.md#1-craps",
+      "economic_state": "formula-specified; runtime-qualification-open",
+      "native_source": "src/craps/demo.rs"
+    },
+    {
+      "game_id": "craps",
+      "native_family": "Seven",
+      "instances": [
+        null
+      ],
+      "formula_reference": "math-catalog.md#1-craps",
+      "economic_state": "formula-specified; runtime-qualification-open",
+      "native_source": "src/craps/demo.rs"
+    },
+    {
+      "game_id": "craps",
+      "native_family": "Craps",
+      "instances": [
+        null
+      ],
+      "formula_reference": "math-catalog.md#1-craps",
+      "economic_state": "formula-specified; runtime-qualification-open",
+      "native_source": "src/craps/demo.rs"
+    },
+    {
+      "game_id": "craps",
+      "native_family": "Two",
+      "instances": [
+        null
+      ],
+      "formula_reference": "math-catalog.md#1-craps",
+      "economic_state": "formula-specified; runtime-qualification-open",
+      "native_source": "src/craps/demo.rs"
+    },
+    {
+      "game_id": "craps",
+      "native_family": "Three",
+      "instances": [
+        null
+      ],
+      "formula_reference": "math-catalog.md#1-craps",
+      "economic_state": "formula-specified; runtime-qualification-open",
+      "native_source": "src/craps/demo.rs"
+    },
+    {
+      "game_id": "craps",
+      "native_family": "Twelve",
+      "instances": [
+        null
+      ],
+      "formula_reference": "math-catalog.md#1-craps",
+      "economic_state": "formula-specified; runtime-qualification-open",
+      "native_source": "src/craps/demo.rs"
+    },
+    {
+      "game_id": "craps",
+      "native_family": "Eleven",
+      "instances": [
+        null
+      ],
+      "formula_reference": "math-catalog.md#1-craps",
+      "economic_state": "formula-specified; runtime-qualification-open",
+      "native_source": "src/craps/demo.rs"
+    },
+    {
+      "game_id": "craps",
+      "native_family": "Ce",
+      "instances": [
+        null
+      ],
+      "formula_reference": "math-catalog.md#1-craps",
+      "economic_state": "formula-specified; runtime-qualification-open",
+      "native_source": "src/craps/demo.rs"
+    },
+    {
+      "game_id": "baccarat",
+      "native_family": "Player",
+      "instances": [
+        null
+      ],
+      "formula_reference": "math-catalog.md#2-baccarat",
+      "economic_state": "formula-specified; runtime-qualification-open",
+      "native_source": "src/baccarat/rules.rs"
+    },
+    {
+      "game_id": "baccarat",
+      "native_family": "Banker",
+      "instances": [
+        null
+      ],
+      "formula_reference": "math-catalog.md#2-baccarat",
+      "economic_state": "formula-specified; runtime-qualification-open",
+      "native_source": "src/baccarat/rules.rs"
+    },
+    {
+      "game_id": "baccarat",
+      "native_family": "Tie",
+      "instances": [
+        null
+      ],
+      "formula_reference": "math-catalog.md#2-baccarat",
+      "economic_state": "formula-specified; runtime-qualification-open",
+      "native_source": "src/baccarat/rules.rs"
+    },
+    {
+      "game_id": "baccarat",
+      "native_family": "PlayerPair",
+      "instances": [
+        null
+      ],
+      "formula_reference": "math-catalog.md#2-baccarat",
+      "economic_state": "formula-specified; runtime-qualification-open",
+      "native_source": "src/baccarat/rules.rs"
+    },
+    {
+      "game_id": "baccarat",
+      "native_family": "BankerPair",
+      "instances": [
+        null
+      ],
+      "formula_reference": "math-catalog.md#2-baccarat",
+      "economic_state": "formula-specified; runtime-qualification-open",
+      "native_source": "src/baccarat/rules.rs"
+    },
+    {
+      "game_id": "baccarat",
+      "native_family": "PerfectPair",
+      "instances": [
+        null
+      ],
+      "formula_reference": "math-catalog.md#2-baccarat",
+      "economic_state": "formula-specified; runtime-qualification-open",
+      "native_source": "src/baccarat/rules.rs"
+    },
+    {
+      "game_id": "baccarat",
+      "native_family": "EitherPair",
+      "instances": [
+        null
+      ],
+      "formula_reference": "math-catalog.md#2-baccarat",
+      "economic_state": "formula-specified; runtime-qualification-open",
+      "native_source": "src/baccarat/rules.rs"
+    },
+    {
+      "game_id": "baccarat",
+      "native_family": "PlayerBonus",
+      "instances": [
+        null
+      ],
+      "formula_reference": "math-catalog.md#2-baccarat",
+      "economic_state": "formula-specified; runtime-qualification-open",
+      "native_source": "src/baccarat/rules.rs"
+    },
+    {
+      "game_id": "baccarat",
+      "native_family": "BankerBonus",
+      "instances": [
+        null
+      ],
+      "formula_reference": "math-catalog.md#2-baccarat",
+      "economic_state": "formula-specified; runtime-qualification-open",
+      "native_source": "src/baccarat/rules.rs"
+    },
+    {
+      "game_id": "baccarat",
+      "native_family": "SuperSix",
+      "instances": [
+        null
+      ],
+      "formula_reference": "math-catalog.md#2-baccarat",
+      "economic_state": "formula-specified; runtime-qualification-open",
+      "native_source": "src/baccarat/rules.rs"
+    },
+    {
+      "game_id": "american-roulette",
+      "native_family": "Straight",
+      "instances": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28,
+        29,
+        30,
+        31,
+        32,
+        33,
+        34,
+        35,
+        36,
+        "00"
+      ],
+      "formula_reference": "math-catalog.md#3-american-roulette",
+      "economic_state": "formula-specified; runtime-qualification-open",
+      "native_source": "src/american_roulette/rules.rs"
+    },
+    {
+      "game_id": "american-roulette",
+      "native_family": "Split",
+      "instances": [
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          4,
+          5
+        ],
+        [
+          5,
+          6
+        ],
+        [
+          7,
+          8
+        ],
+        [
+          8,
+          9
+        ],
+        [
+          10,
+          11
+        ],
+        [
+          11,
+          12
+        ],
+        [
+          13,
+          14
+        ],
+        [
+          14,
+          15
+        ],
+        [
+          16,
+          17
+        ],
+        [
+          17,
+          18
+        ],
+        [
+          19,
+          20
+        ],
+        [
+          20,
+          21
+        ],
+        [
+          22,
+          23
+        ],
+        [
+          23,
+          24
+        ],
+        [
+          25,
+          26
+        ],
+        [
+          26,
+          27
+        ],
+        [
+          28,
+          29
+        ],
+        [
+          29,
+          30
+        ],
+        [
+          31,
+          32
+        ],
+        [
+          32,
+          33
+        ],
+        [
+          34,
+          35
+        ],
+        [
+          35,
+          36
+        ],
+        [
+          1,
+          4
+        ],
+        [
+          2,
+          5
+        ],
+        [
+          3,
+          6
+        ],
+        [
+          4,
+          7
+        ],
+        [
+          5,
+          8
+        ],
+        [
+          6,
+          9
+        ],
+        [
+          7,
+          10
+        ],
+        [
+          8,
+          11
+        ],
+        [
+          9,
+          12
+        ],
+        [
+          10,
+          13
+        ],
+        [
+          11,
+          14
+        ],
+        [
+          12,
+          15
+        ],
+        [
+          13,
+          16
+        ],
+        [
+          14,
+          17
+        ],
+        [
+          15,
+          18
+        ],
+        [
+          16,
+          19
+        ],
+        [
+          17,
+          20
+        ],
+        [
+          18,
+          21
+        ],
+        [
+          19,
+          22
+        ],
+        [
+          20,
+          23
+        ],
+        [
+          21,
+          24
+        ],
+        [
+          22,
+          25
+        ],
+        [
+          23,
+          26
+        ],
+        [
+          24,
+          27
+        ],
+        [
+          25,
+          28
+        ],
+        [
+          26,
+          29
+        ],
+        [
+          27,
+          30
+        ],
+        [
+          28,
+          31
+        ],
+        [
+          29,
+          32
+        ],
+        [
+          30,
+          33
+        ],
+        [
+          31,
+          34
+        ],
+        [
+          32,
+          35
+        ],
+        [
+          33,
+          36
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          "00"
+        ],
+        [
+          "00",
+          3
+        ]
+      ],
+      "formula_reference": "math-catalog.md#3-american-roulette",
+      "economic_state": "formula-specified; runtime-qualification-open",
+      "native_source": "src/american_roulette/rules.rs"
+    },
+    {
+      "game_id": "american-roulette",
+      "native_family": "Street",
+      "instances": [
+        1,
+        4,
+        7,
+        10,
+        13,
+        16,
+        19,
+        22,
+        25,
+        28,
+        31,
+        34
+      ],
+      "formula_reference": "math-catalog.md#3-american-roulette",
+      "economic_state": "formula-specified; runtime-qualification-open",
+      "native_source": "src/american_roulette/rules.rs"
+    },
+    {
+      "game_id": "american-roulette",
+      "native_family": "ZeroStreet",
+      "instances": [
+        1,
+        2,
+        3
+      ],
+      "formula_reference": "math-catalog.md#3-american-roulette",
+      "economic_state": "formula-specified; runtime-qualification-open",
+      "native_source": "src/american_roulette/rules.rs"
+    },
+    {
+      "game_id": "american-roulette",
+      "native_family": "Corner",
+      "instances": [
+        1,
+        2,
+        4,
+        5,
+        7,
+        8,
+        10,
+        11,
+        13,
+        14,
+        16,
+        17,
+        19,
+        20,
+        22,
+        23,
+        25,
+        26,
+        28,
+        29,
+        31,
+        32
+      ],
+      "formula_reference": "math-catalog.md#3-american-roulette",
+      "economic_state": "formula-specified; runtime-qualification-open",
+      "native_source": "src/american_roulette/rules.rs"
+    },
+    {
+      "game_id": "american-roulette",
+      "native_family": "Five",
+      "instances": [
+        null
+      ],
+      "formula_reference": "math-catalog.md#3-american-roulette",
+      "economic_state": "formula-specified; runtime-qualification-open",
+      "native_source": "src/american_roulette/rules.rs"
+    },
+    {
+      "game_id": "american-roulette",
+      "native_family": "Line",
+      "instances": [
+        1,
+        4,
+        7,
+        10,
+        13,
+        16,
+        19,
+        22,
+        25,
+        28,
+        31
+      ],
+      "formula_reference": "math-catalog.md#3-american-roulette",
+      "economic_state": "formula-specified; runtime-qualification-open",
+      "native_source": "src/american_roulette/rules.rs"
+    },
+    {
+      "game_id": "american-roulette",
+      "native_family": "Column",
+      "instances": [
+        1,
+        2,
+        3
+      ],
+      "formula_reference": "math-catalog.md#3-american-roulette",
+      "economic_state": "formula-specified; runtime-qualification-open",
+      "native_source": "src/american_roulette/rules.rs"
+    },
+    {
+      "game_id": "american-roulette",
+      "native_family": "Dozen",
+      "instances": [
+        1,
+        2,
+        3
+      ],
+      "formula_reference": "math-catalog.md#3-american-roulette",
+      "economic_state": "formula-specified; runtime-qualification-open",
+      "native_source": "src/american_roulette/rules.rs"
+    },
+    {
+      "game_id": "american-roulette",
+      "native_family": "Red",
+      "instances": [
+        null
+      ],
+      "formula_reference": "math-catalog.md#3-american-roulette",
+      "economic_state": "formula-specified; runtime-qualification-open",
+      "native_source": "src/american_roulette/rules.rs"
+    },
+    {
+      "game_id": "american-roulette",
+      "native_family": "Black",
+      "instances": [
+        null
+      ],
+      "formula_reference": "math-catalog.md#3-american-roulette",
+      "economic_state": "formula-specified; runtime-qualification-open",
+      "native_source": "src/american_roulette/rules.rs"
+    },
+    {
+      "game_id": "american-roulette",
+      "native_family": "Even",
+      "instances": [
+        null
+      ],
+      "formula_reference": "math-catalog.md#3-american-roulette",
+      "economic_state": "formula-specified; runtime-qualification-open",
+      "native_source": "src/american_roulette/rules.rs"
+    },
+    {
+      "game_id": "american-roulette",
+      "native_family": "Odd",
+      "instances": [
+        null
+      ],
+      "formula_reference": "math-catalog.md#3-american-roulette",
+      "economic_state": "formula-specified; runtime-qualification-open",
+      "native_source": "src/american_roulette/rules.rs"
+    },
+    {
+      "game_id": "american-roulette",
+      "native_family": "Low",
+      "instances": [
+        null
+      ],
+      "formula_reference": "math-catalog.md#3-american-roulette",
+      "economic_state": "formula-specified; runtime-qualification-open",
+      "native_source": "src/american_roulette/rules.rs"
+    },
+    {
+      "game_id": "american-roulette",
+      "native_family": "High",
+      "instances": [
+        null
+      ],
+      "formula_reference": "math-catalog.md#3-american-roulette",
+      "economic_state": "formula-specified; runtime-qualification-open",
+      "native_source": "src/american_roulette/rules.rs"
+    },
+    {
+      "game_id": "xxxtreme-lightning-roulette",
+      "native_family": "Straight",
+      "instances": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28,
+        29,
+        30,
+        31,
+        32,
+        33,
+        34,
+        35,
+        36
+      ],
+      "formula_reference": "math-catalog.md#4-xxxtreme-lightning-roulette",
+      "economic_state": "authored-priced (xxxtreme-lightning-v1-authored-2026-10-14); runtime-qualification-open",
+      "native_source": "src/xxxtreme_lightning_roulette/rules.rs",
+      "authored_quote": {
+        "evidence_class": "AUTHORED",
+        "model_id": "xxxtreme-lightning-v1-authored-2026-10-14",
+        "model_json": "models/xxxtreme_lightning.json",
+        "model_doc": "models/xxxtreme-lightning.md",
+        "edges": {
+          "stake": {
+            "path": "families/Straight/edge",
+            "exact": "3181870591/109520000000",
+            "decimal": 0.029052872452520088
+          }
+        },
+        "exception": null
+      }
+    },
+    {
+      "game_id": "xxxtreme-lightning-roulette",
+      "native_family": "Split",
+      "instances": [
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          4,
+          5
+        ],
+        [
+          5,
+          6
+        ],
+        [
+          7,
+          8
+        ],
+        [
+          8,
+          9
+        ],
+        [
+          10,
+          11
+        ],
+        [
+          11,
+          12
+        ],
+        [
+          13,
+          14
+        ],
+        [
+          14,
+          15
+        ],
+        [
+          16,
+          17
+        ],
+        [
+          17,
+          18
+        ],
+        [
+          19,
+          20
+        ],
+        [
+          20,
+          21
+        ],
+        [
+          22,
+          23
+        ],
+        [
+          23,
+          24
+        ],
+        [
+          25,
+          26
+        ],
+        [
+          26,
+          27
+        ],
+        [
+          28,
+          29
+        ],
+        [
+          29,
+          30
+        ],
+        [
+          31,
+          32
+        ],
+        [
+          32,
+          33
+        ],
+        [
+          34,
+          35
+        ],
+        [
+          35,
+          36
+        ],
+        [
+          1,
+          4
+        ],
+        [
+          2,
+          5
+        ],
+        [
+          3,
+          6
+        ],
+        [
+          4,
+          7
+        ],
+        [
+          5,
+          8
+        ],
+        [
+          6,
+          9
+        ],
+        [
+          7,
+          10
+        ],
+        [
+          8,
+          11
+        ],
+        [
+          9,
+          12
+        ],
+        [
+          10,
+          13
+        ],
+        [
+          11,
+          14
+        ],
+        [
+          12,
+          15
+        ],
+        [
+          13,
+          16
+        ],
+        [
+          14,
+          17
+        ],
+        [
+          15,
+          18
+        ],
+        [
+          16,
+          19
+        ],
+        [
+          17,
+          20
+        ],
+        [
+          18,
+          21
+        ],
+        [
+          19,
+          22
+        ],
+        [
+          20,
+          23
+        ],
+        [
+          21,
+          24
+        ],
+        [
+          22,
+          25
+        ],
+        [
+          23,
+          26
+        ],
+        [
+          24,
+          27
+        ],
+        [
+          25,
+          28
+        ],
+        [
+          26,
+          29
+        ],
+        [
+          27,
+          30
+        ],
+        [
+          28,
+          31
+        ],
+        [
+          29,
+          32
+        ],
+        [
+          30,
+          33
+        ],
+        [
+          31,
+          34
+        ],
+        [
+          32,
+          35
+        ],
+        [
+          33,
+          36
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          0,
+          3
+        ]
+      ],
+      "formula_reference": "math-catalog.md#4-xxxtreme-lightning-roulette",
+      "economic_state": "formula-specified; runtime-qualification-open",
+      "native_source": "src/xxxtreme_lightning_roulette/rules.rs"
+    },
+    {
+      "game_id": "xxxtreme-lightning-roulette",
+      "native_family": "Street",
+      "instances": [
+        1,
+        4,
+        7,
+        10,
+        13,
+        16,
+        19,
+        22,
+        25,
+        28,
+        31,
+        34
+      ],
+      "formula_reference": "math-catalog.md#4-xxxtreme-lightning-roulette",
+      "economic_state": "formula-specified; runtime-qualification-open",
+      "native_source": "src/xxxtreme_lightning_roulette/rules.rs"
+    },
+    {
+      "game_id": "xxxtreme-lightning-roulette",
+      "native_family": "ZeroTrio",
+      "instances": [
+        1,
+        2
+      ],
+      "formula_reference": "math-catalog.md#4-xxxtreme-lightning-roulette",
+      "economic_state": "formula-specified; runtime-qualification-open",
+      "native_source": "src/xxxtreme_lightning_roulette/rules.rs"
+    },
+    {
+      "game_id": "xxxtreme-lightning-roulette",
+      "native_family": "Corner",
+      "instances": [
+        1,
+        2,
+        4,
+        5,
+        7,
+        8,
+        10,
+        11,
+        13,
+        14,
+        16,
+        17,
+        19,
+        20,
+        22,
+        23,
+        25,
+        26,
+        28,
+        29,
+        31,
+        32
+      ],
+      "formula_reference": "math-catalog.md#4-xxxtreme-lightning-roulette",
+      "economic_state": "formula-specified; runtime-qualification-open",
+      "native_source": "src/xxxtreme_lightning_roulette/rules.rs"
+    },
+    {
+      "game_id": "xxxtreme-lightning-roulette",
+      "native_family": "ZeroFour",
+      "instances": [
+        null
+      ],
+      "formula_reference": "math-catalog.md#4-xxxtreme-lightning-roulette",
+      "economic_state": "formula-specified; runtime-qualification-open",
+      "native_source": "src/xxxtreme_lightning_roulette/rules.rs"
+    },
+    {
+      "game_id": "xxxtreme-lightning-roulette",
+      "native_family": "Line",
+      "instances": [
+        1,
+        4,
+        7,
+        10,
+        13,
+        16,
+        19,
+        22,
+        25,
+        28,
+        31
+      ],
+      "formula_reference": "math-catalog.md#4-xxxtreme-lightning-roulette",
+      "economic_state": "formula-specified; runtime-qualification-open",
+      "native_source": "src/xxxtreme_lightning_roulette/rules.rs"
+    },
+    {
+      "game_id": "xxxtreme-lightning-roulette",
+      "native_family": "Column",
+      "instances": [
+        1,
+        2,
+        3
+      ],
+      "formula_reference": "math-catalog.md#4-xxxtreme-lightning-roulette",
+      "economic_state": "formula-specified; runtime-qualification-open",
+      "native_source": "src/xxxtreme_lightning_roulette/rules.rs"
+    },
+    {
+      "game_id": "xxxtreme-lightning-roulette",
+      "native_family": "Dozen",
+      "instances": [
+        1,
+        2,
+        3
+      ],
+      "formula_reference": "math-catalog.md#4-xxxtreme-lightning-roulette",
+      "economic_state": "formula-specified; runtime-qualification-open",
+      "native_source": "src/xxxtreme_lightning_roulette/rules.rs"
+    },
+    {
+      "game_id": "xxxtreme-lightning-roulette",
+      "native_family": "Red",
+      "instances": [
+        null
+      ],
+      "formula_reference": "math-catalog.md#4-xxxtreme-lightning-roulette",
+      "economic_state": "formula-specified; runtime-qualification-open",
+      "native_source": "src/xxxtreme_lightning_roulette/rules.rs"
+    },
+    {
+      "game_id": "xxxtreme-lightning-roulette",
+      "native_family": "Black",
+      "instances": [
+        null
+      ],
+      "formula_reference": "math-catalog.md#4-xxxtreme-lightning-roulette",
+      "economic_state": "formula-specified; runtime-qualification-open",
+      "native_source": "src/xxxtreme_lightning_roulette/rules.rs"
+    },
+    {
+      "game_id": "xxxtreme-lightning-roulette",
+      "native_family": "Even",
+      "instances": [
+        null
+      ],
+      "formula_reference": "math-catalog.md#4-xxxtreme-lightning-roulette",
+      "economic_state": "formula-specified; runtime-qualification-open",
+      "native_source": "src/xxxtreme_lightning_roulette/rules.rs"
+    },
+    {
+      "game_id": "xxxtreme-lightning-roulette",
+      "native_family": "Odd",
+      "instances": [
+        null
+      ],
+      "formula_reference": "math-catalog.md#4-xxxtreme-lightning-roulette",
+      "economic_state": "formula-specified; runtime-qualification-open",
+      "native_source": "src/xxxtreme_lightning_roulette/rules.rs"
+    },
+    {
+      "game_id": "xxxtreme-lightning-roulette",
+      "native_family": "Low",
+      "instances": [
+        null
+      ],
+      "formula_reference": "math-catalog.md#4-xxxtreme-lightning-roulette",
+      "economic_state": "formula-specified; runtime-qualification-open",
+      "native_source": "src/xxxtreme_lightning_roulette/rules.rs"
+    },
+    {
+      "game_id": "xxxtreme-lightning-roulette",
+      "native_family": "High",
+      "instances": [
+        null
+      ],
+      "formula_reference": "math-catalog.md#4-xxxtreme-lightning-roulette",
+      "economic_state": "formula-specified; runtime-qualification-open",
+      "native_source": "src/xxxtreme_lightning_roulette/rules.rs"
+    },
+    {
+      "game_id": "blackjack",
+      "native_family": "Main",
+      "instances": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "formula_reference": "math-catalog.md#5-blackjack",
+      "economic_state": "formula-specified; runtime-qualification-open",
+      "native_source": "src/blackjack/rules.rs"
+    },
+    {
+      "game_id": "blackjack",
+      "native_family": "PerfectPairs",
+      "instances": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "formula_reference": "math-catalog.md#5-blackjack",
+      "economic_state": "formula-specified; runtime-qualification-open",
+      "native_source": "src/blackjack/rules.rs"
+    },
+    {
+      "game_id": "blackjack",
+      "native_family": "TwentyOneThree",
+      "instances": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "formula_reference": "math-catalog.md#5-blackjack",
+      "economic_state": "formula-specified; runtime-qualification-open",
+      "native_source": "src/blackjack/rules.rs"
+    },
+    {
+      "game_id": "lightning-baccarat",
+      "native_family": "Player",
+      "instances": [
+        null
+      ],
+      "formula_reference": "math-catalog.md#67-lightning-baccarat-and-golden-wealth-baccarat",
+      "economic_state": "authored-priced (lightning-baccarat/authored-v3); runtime-qualification-open",
+      "native_source": "src/boosted_baccarat/rules.rs",
+      "authored_quote": {
+        "evidence_class": "AUTHORED",
+        "model_id": "lightning-baccarat/authored-v3",
+        "model_json": "models/boosted_baccarat.json",
+        "model_doc": "models/boosted-baccarat.md",
+        "edges": {
+          "all_in": {
+            "path": "games/lightning-baccarat/wagers/player/uncapped/edge_all_in",
+            "exact": "40120853476435861/3236267633455788750",
+            "decimal": 0.012397260678219479
+          },
+          "stake": {
+            "path": "games/lightning-baccarat/wagers/player/uncapped/edge_principal",
+            "exact": "40120853476435861/2696889694546490625",
+            "decimal": 0.014876712813863375
+          },
+          "all_in_at_max_stake": {
+            "path": "games/lightning-baccarat/wagers/player/capped_at_max_single_stake/edge_all_in",
+            "exact": "49037668430383319537/3889744751749746093750",
+            "decimal": 0.01260691165103428
+          },
+          "stake_at_max_stake": {
+            "path": "games/lightning-baccarat/wagers/player/capped_at_max_single_stake/edge_principal",
+            "exact": "49037668430383319537/3241453959791455078125",
+            "decimal": 0.015128293981241136
+          }
+        },
+        "exception": null
+      }
+    },
+    {
+      "game_id": "lightning-baccarat",
+      "native_family": "Banker",
+      "instances": [
+        null
+      ],
+      "formula_reference": "math-catalog.md#67-lightning-baccarat-and-golden-wealth-baccarat",
+      "economic_state": "authored-priced (lightning-baccarat/authored-v3); runtime-qualification-open",
+      "native_source": "src/boosted_baccarat/rules.rs",
+      "authored_quote": {
+        "evidence_class": "AUTHORED",
+        "model_id": "lightning-baccarat/authored-v3",
+        "model_json": "models/boosted_baccarat.json",
+        "model_doc": "models/boosted-baccarat.md",
+        "edges": {
+          "all_in": {
+            "path": "games/lightning-baccarat/wagers/banker/uncapped/edge_all_in",
+            "exact": "447256143514123/31420074111221250",
+            "decimal": 0.014234725924926816
+          },
+          "stake": {
+            "path": "games/lightning-baccarat/wagers/banker/uncapped/edge_principal",
+            "exact": "447256143514123/26183395092684375",
+            "decimal": 0.01708167110991218
+          },
+          "all_in_at_max_stake": {
+            "path": "games/lightning-baccarat/wagers/banker/capped_at_max_single_stake/edge_all_in",
+            "exact": "728742167393230736573/50566681772746699218750",
+            "decimal": 0.014411508563450803
+          },
+          "stake_at_max_stake": {
+            "path": "games/lightning-baccarat/wagers/banker/capped_at_max_single_stake/edge_principal",
+            "exact": "728742167393230736573/42138901477288916015625",
+            "decimal": 0.017293810276140964
+          }
+        },
+        "exception": null
+      }
+    },
+    {
+      "game_id": "lightning-baccarat",
+      "native_family": "Tie",
+      "instances": [
+        null
+      ],
+      "formula_reference": "math-catalog.md#67-lightning-baccarat-and-golden-wealth-baccarat",
+      "economic_state": "authored-priced (lightning-baccarat/authored-v3); runtime-qualification-open",
+      "native_source": "src/boosted_baccarat/rules.rs",
+      "authored_quote": {
+        "evidence_class": "AUTHORED",
+        "model_id": "lightning-baccarat/authored-v3",
+        "model_json": "models/boosted_baccarat.json",
+        "model_doc": "models/boosted-baccarat.md",
+        "edges": {
+          "all_in": {
+            "path": "games/lightning-baccarat/wagers/tie/uncapped/edge_all_in",
+            "exact": "122679904685169885751/4484646890252648437500",
+            "decimal": 0.02735553270689246
+          },
+          "stake": {
+            "path": "games/lightning-baccarat/wagers/tie/uncapped/edge_principal",
+            "exact": "122679904685169885751/3737205741877207031250",
+            "decimal": 0.03282663924827095
+          },
+          "all_in_at_max_stake": {
+            "path": "games/lightning-baccarat/wagers/tie/capped_at_max_single_stake/edge_all_in",
+            "exact": "29169089387652812389941053/743330222059376478515625000",
+            "decimal": 0.03924109167368526
+          },
+          "stake_at_max_stake": {
+            "path": "games/lightning-baccarat/wagers/tie/capped_at_max_single_stake/edge_principal",
+            "exact": "29169089387652812389941053/619441851716147065429687500",
+            "decimal": 0.04708931000842231
+          }
+        },
+        "exception": null
+      }
+    },
+    {
+      "game_id": "lightning-baccarat",
+      "native_family": "PlayerPair",
+      "instances": [
+        null
+      ],
+      "formula_reference": "math-catalog.md#67-lightning-baccarat-and-golden-wealth-baccarat",
+      "economic_state": "authored-priced (lightning-baccarat/authored-v3) with disclosed >5% Pair exception; runtime-qualification-open",
+      "native_source": "src/boosted_baccarat/rules.rs",
+      "authored_quote": {
+        "evidence_class": "AUTHORED",
+        "model_id": "lightning-baccarat/authored-v3",
+        "model_json": "models/boosted_baccarat.json",
+        "model_doc": "models/boosted-baccarat.md",
+        "edges": {
+          "all_in": {
+            "path": "games/lightning-baccarat/wagers/player_pair/uncapped/edge_all_in",
+            "exact": "7432981/68786250",
+            "decimal": 0.10805911065074779
+          },
+          "stake": {
+            "path": "games/lightning-baccarat/wagers/player_pair/uncapped/edge_principal",
+            "exact": "7432981/57321875",
+            "decimal": 0.12967093278089734
+          },
+          "all_in_at_max_stake": {
+            "path": "games/lightning-baccarat/wagers/player_pair/capped_at_max_single_stake/edge_all_in",
+            "exact": "7432981/68786250",
+            "decimal": 0.10805911065074779
+          },
+          "stake_at_max_stake": {
+            "path": "games/lightning-baccarat/wagers/player_pair/capped_at_max_single_stake/edge_principal",
+            "exact": "7432981/57321875",
+            "decimal": 0.12967093278089734
+          }
+        },
+        "exception": "disclosed: captured Pair rule (9:1 x first-two-card selected-identity product, 20% fee) leaves Pair edge above 5%; no selector keeps the main bets near the published RTPs and brings Pair to 5%; edge stays positive"
+      }
+    },
+    {
+      "game_id": "lightning-baccarat",
+      "native_family": "BankerPair",
+      "instances": [
+        null
+      ],
+      "formula_reference": "math-catalog.md#67-lightning-baccarat-and-golden-wealth-baccarat",
+      "economic_state": "authored-priced (lightning-baccarat/authored-v3) with disclosed >5% Pair exception; runtime-qualification-open",
+      "native_source": "src/boosted_baccarat/rules.rs",
+      "authored_quote": {
+        "evidence_class": "AUTHORED",
+        "model_id": "lightning-baccarat/authored-v3",
+        "model_json": "models/boosted_baccarat.json",
+        "model_doc": "models/boosted-baccarat.md",
+        "edges": {
+          "all_in": {
+            "path": "games/lightning-baccarat/wagers/banker_pair/uncapped/edge_all_in",
+            "exact": "7432981/68786250",
+            "decimal": 0.10805911065074779
+          },
+          "stake": {
+            "path": "games/lightning-baccarat/wagers/banker_pair/uncapped/edge_principal",
+            "exact": "7432981/57321875",
+            "decimal": 0.12967093278089734
+          },
+          "all_in_at_max_stake": {
+            "path": "games/lightning-baccarat/wagers/banker_pair/capped_at_max_single_stake/edge_all_in",
+            "exact": "7432981/68786250",
+            "decimal": 0.10805911065074779
+          },
+          "stake_at_max_stake": {
+            "path": "games/lightning-baccarat/wagers/banker_pair/capped_at_max_single_stake/edge_principal",
+            "exact": "7432981/57321875",
+            "decimal": 0.12967093278089734
+          }
+        },
+        "exception": "disclosed: captured Pair rule (9:1 x first-two-card selected-identity product, 20% fee) leaves Pair edge above 5%; no selector keeps the main bets near the published RTPs and brings Pair to 5%; edge stays positive"
+      }
+    },
+    {
+      "game_id": "golden-wealth-baccarat",
+      "native_family": "Player",
+      "instances": [
+        null
+      ],
+      "formula_reference": "math-catalog.md#67-lightning-baccarat-and-golden-wealth-baccarat",
+      "economic_state": "authored-priced (golden-wealth-baccarat/authored-v3); runtime-qualification-open",
+      "native_source": "src/boosted_baccarat/rules.rs",
+      "authored_quote": {
+        "evidence_class": "AUTHORED",
+        "model_id": "golden-wealth-baccarat/authored-v3",
+        "model_json": "models/boosted_baccarat.json",
+        "model_doc": "models/boosted-baccarat.md",
+        "edges": {
+          "all_in": {
+            "path": "games/golden-wealth-baccarat/wagers/player/uncapped/edge_all_in",
+            "exact": "2820105933103491197/404533454181973593750",
+            "decimal": 0.006971255168021053
+          },
+          "stake": {
+            "path": "games/golden-wealth-baccarat/wagers/player/uncapped/edge_principal",
+            "exact": "2820105933103491197/337111211818311328125",
+            "decimal": 0.008365506201625263
+          },
+          "all_in_at_max_stake": {
+            "path": "games/golden-wealth-baccarat/wagers/player/capped_at_max_single_stake/edge_all_in",
+            "exact": "1452644095220822158/202266727090986796875",
+            "decimal": 0.007181824297613572
+          },
+          "stake_at_max_stake": {
+            "path": "games/golden-wealth-baccarat/wagers/player/capped_at_max_single_stake/edge_principal",
+            "exact": "2905288190441644316/337111211818311328125",
+            "decimal": 0.008618189157136285
+          }
+        },
+        "exception": null
+      }
+    },
+    {
+      "game_id": "golden-wealth-baccarat",
+      "native_family": "Banker",
+      "instances": [
+        null
+      ],
+      "formula_reference": "math-catalog.md#67-lightning-baccarat-and-golden-wealth-baccarat",
+      "economic_state": "authored-priced (golden-wealth-baccarat/authored-v3); runtime-qualification-open",
+      "native_source": "src/boosted_baccarat/rules.rs",
+      "authored_quote": {
+        "evidence_class": "AUTHORED",
+        "model_id": "golden-wealth-baccarat/authored-v3",
+        "model_json": "models/boosted_baccarat.json",
+        "model_doc": "models/boosted-baccarat.md",
+        "edges": {
+          "all_in": {
+            "path": "games/golden-wealth-baccarat/wagers/banker/uncapped/edge_all_in",
+            "exact": "3539761888605779401/404533454181973593750",
+            "decimal": 0.008750232773118111
+          },
+          "stake": {
+            "path": "games/golden-wealth-baccarat/wagers/banker/uncapped/edge_principal",
+            "exact": "3539761888605779401/337111211818311328125",
+            "decimal": 0.010500279327741734
+          },
+          "all_in_at_max_stake": {
+            "path": "games/golden-wealth-baccarat/wagers/banker/capped_at_max_single_stake/edge_all_in",
+            "exact": "1805917945813519814/202266727090986796875",
+            "decimal": 0.00892839851510107
+          },
+          "stake_at_max_stake": {
+            "path": "games/golden-wealth-baccarat/wagers/banker/capped_at_max_single_stake/edge_principal",
+            "exact": "3611835891627039628/337111211818311328125",
+            "decimal": 0.010714078218121283
+          }
+        },
+        "exception": null
+      }
+    },
+    {
+      "game_id": "golden-wealth-baccarat",
+      "native_family": "Tie",
+      "instances": [
+        null
+      ],
+      "formula_reference": "math-catalog.md#67-lightning-baccarat-and-golden-wealth-baccarat",
+      "economic_state": "authored-priced (golden-wealth-baccarat/authored-v3); runtime-qualification-open",
+      "native_source": "src/boosted_baccarat/rules.rs",
+      "authored_quote": {
+        "evidence_class": "AUTHORED",
+        "model_id": "golden-wealth-baccarat/authored-v3",
+        "model_json": "models/boosted_baccarat.json",
+        "model_doc": "models/boosted-baccarat.md",
+        "edges": {
+          "all_in": {
+            "path": "games/golden-wealth-baccarat/wagers/tie/uncapped/edge_all_in",
+            "exact": "3551023136981881834963441/118932835529500236562500000",
+            "decimal": 0.029857382287846672
+          },
+          "stake": {
+            "path": "games/golden-wealth-baccarat/wagers/tie/uncapped/edge_principal",
+            "exact": "3551023136981881834963441/99110696274583530468750000",
+            "decimal": 0.035828858745416005
+          },
+          "all_in_at_max_stake": {
+            "path": "games/golden-wealth-baccarat/wagers/tie/capped_at_max_single_stake/edge_all_in",
+            "exact": "2327778209012921627644363/59466417764750118281250000",
+            "decimal": 0.039144416235422835
+          },
+          "stake_at_max_stake": {
+            "path": "games/golden-wealth-baccarat/wagers/tie/capped_at_max_single_stake/edge_principal",
+            "exact": "2327778209012921627644363/49555348137291765234375000",
+            "decimal": 0.046973299482507405
+          }
+        },
+        "exception": null
+      }
+    },
+    {
+      "game_id": "golden-wealth-baccarat",
+      "native_family": "PlayerPair",
+      "instances": [
+        null
+      ],
+      "formula_reference": "math-catalog.md#67-lightning-baccarat-and-golden-wealth-baccarat",
+      "economic_state": "authored-priced (golden-wealth-baccarat/authored-v3) with disclosed >5% Pair exception; runtime-qualification-open",
+      "native_source": "src/boosted_baccarat/rules.rs",
+      "authored_quote": {
+        "evidence_class": "AUTHORED",
+        "model_id": "golden-wealth-baccarat/authored-v3",
+        "model_json": "models/boosted_baccarat.json",
+        "model_doc": "models/boosted-baccarat.md",
+        "edges": {
+          "all_in": {
+            "path": "games/golden-wealth-baccarat/wagers/player_pair/uncapped/edge_all_in",
+            "exact": "24346223/220116000",
+            "decimal": 0.11060633029856984
+          },
+          "stake": {
+            "path": "games/golden-wealth-baccarat/wagers/player_pair/uncapped/edge_principal",
+            "exact": "24346223/183430000",
+            "decimal": 0.13272759635828382
+          },
+          "all_in_at_max_stake": {
+            "path": "games/golden-wealth-baccarat/wagers/player_pair/capped_at_max_single_stake/edge_all_in",
+            "exact": "24346223/220116000",
+            "decimal": 0.11060633029856984
+          },
+          "stake_at_max_stake": {
+            "path": "games/golden-wealth-baccarat/wagers/player_pair/capped_at_max_single_stake/edge_principal",
+            "exact": "24346223/183430000",
+            "decimal": 0.13272759635828382
+          }
+        },
+        "exception": "disclosed: captured Pair rule (9:1 x first-two-card selected-identity product, 20% fee) leaves Pair edge above 5%; no selector keeps the main bets near the published RTPs and brings Pair to 5%; edge stays positive"
+      }
+    },
+    {
+      "game_id": "golden-wealth-baccarat",
+      "native_family": "BankerPair",
+      "instances": [
+        null
+      ],
+      "formula_reference": "math-catalog.md#67-lightning-baccarat-and-golden-wealth-baccarat",
+      "economic_state": "authored-priced (golden-wealth-baccarat/authored-v3) with disclosed >5% Pair exception; runtime-qualification-open",
+      "native_source": "src/boosted_baccarat/rules.rs",
+      "authored_quote": {
+        "evidence_class": "AUTHORED",
+        "model_id": "golden-wealth-baccarat/authored-v3",
+        "model_json": "models/boosted_baccarat.json",
+        "model_doc": "models/boosted-baccarat.md",
+        "edges": {
+          "all_in": {
+            "path": "games/golden-wealth-baccarat/wagers/banker_pair/uncapped/edge_all_in",
+            "exact": "24346223/220116000",
+            "decimal": 0.11060633029856984
+          },
+          "stake": {
+            "path": "games/golden-wealth-baccarat/wagers/banker_pair/uncapped/edge_principal",
+            "exact": "24346223/183430000",
+            "decimal": 0.13272759635828382
+          },
+          "all_in_at_max_stake": {
+            "path": "games/golden-wealth-baccarat/wagers/banker_pair/capped_at_max_single_stake/edge_all_in",
+            "exact": "24346223/220116000",
+            "decimal": 0.11060633029856984
+          },
+          "stake_at_max_stake": {
+            "path": "games/golden-wealth-baccarat/wagers/banker_pair/capped_at_max_single_stake/edge_principal",
+            "exact": "24346223/183430000",
+            "decimal": 0.13272759635828382
+          }
+        },
+        "exception": "disclosed: captured Pair rule (9:1 x first-two-card selected-identity product, 20% fee) leaves Pair edge above 5%; no selector keeps the main bets near the published RTPs and brings Pair to 5%; edge stays positive"
+      }
+    },
+    {
+      "game_id": "lightning-blackjack",
+      "native_family": "Main",
+      "instances": [
+        1
+      ],
+      "formula_reference": "math-catalog.md#8-lightning-blackjack",
+      "economic_state": "authored-priced (lightning-blackjack-carry-v2-reshuffle); runtime-qualification-open",
+      "native_source": "src/lightning_blackjack/rules.rs",
+      "authored_quote": {
+        "evidence_class": "AUTHORED",
+        "model_id": "lightning-blackjack-carry-v2-reshuffle",
+        "model_json": "models/lightning_blackjack_v2.json",
+        "model_doc": "models/lightning-blackjack.md",
+        "edges": {
+          "all_in": {
+            "path": "multiplier_aware/edge_per_main_plus_fee",
+            "exact": "7106705098270364619820454449090114595442473501846995333609424585354367893775318223910620384430757892911364110362010680226389946969584262605708759945041429946403229282862400525759858102832489786001162896515542055557663737295165800001603609491574694532582837465633424917054968260850318514824969039131616141781425498045576851032643022736315877538056643634405221045267205949847799595026527839605336144809103679485861094498460765560913935888044912873419525732438848339294370717597148471753726861149277113855432240145836615290503225993332796895530549388324463629447251187958518968434769835094214428692179229885358678996747989675478266660736585903088754262977032311301958610853658410735671337594244178487130128714002904441536692685824417038085892118051446283/1826652717492730966849747232123958991118853688157879548112050764341381681472160441699474179960377891965536928659104989439258280796496247314359541146395976173523400719744075985492718277687810791165356401240266461841632728233544205241224069080227702698151234744231532209951672823568348792066684436043188329255493072887333122740549951776076811701350788318475160029794592312664067323184419100540248285786623357479923468987204171355453638703572437039569497240757661103955503475206089082134869064315532837136785149937465722082491037741842339132163202953380302697492177838545940178043417342566827690338560619871667911412336487588164764422284626385529026084138964118583182768918114676225000828983483320430289149295728801255019334174196246290315789512154531250000",
+            "decimal": 0.003890561698024926
+          },
+          "stake": {
+            "path": "multiplier_aware/edge_per_main",
+            "exact": "7106705098270364619820454449090114595442473501846995333609424585354367893775318223910620384430757892911364110362010680226389946969584262605708759945041429946403229282862400525759858102832489786001162896515542055557663737295165800001603609491574694532582837465633424917054968260850318514824969039131616141781425498045576851032643022736315877538056643634405221045267205949847799595026527839605336144809103679485861094498460765560913935888044912873419525732438848339294370717597148471753726861149277113855432240145836615290503225993332796895530549388324463629447251187958518968434769835094214428692179229885358678996747989675478266660736585903088754262977032311301958610853658410735671337594244178487130128714002904441536692685824417038085892118051446283/913326358746365483424873616061979495559426844078939774056025382170690840736080220849737089980188945982768464329552494719629140398248123657179770573197988086761700359872037992746359138843905395582678200620133230920816364116772102620612034540113851349075617372115766104975836411784174396033342218021594164627746536443666561370274975888038405850675394159237580014897296156332033661592209550270124142893311678739961734493602085677726819351786218519784748620378830551977751737603044541067434532157766418568392574968732861041245518870921169566081601476690151348746088919272970089021708671283413845169280309935833955706168243794082382211142313192764513042069482059291591384459057338112500414491741660215144574647864400627509667087098123145157894756077265625000",
+            "decimal": 0.007781123396049852
+          }
+        },
+        "exception": null,
+        "note": "reference policy is the declared hint (D92: full boost m - 1, v2 continuation inputs); a fresh 8-deck shoe every round, exact composition-dependent law; carry valued at h(m) and forfeited at the 7th daily close after its fee round; split once and no double after split; carry-blind basic strategy edge is disclosed in the model JSON, not this quote"
+      }
+    },
+    {
+      "game_id": "dragon-tiger",
+      "native_family": "Dragon",
+      "instances": [
+        null
+      ],
+      "formula_reference": "math-catalog.md#9-dragon-tiger",
+      "economic_state": "formula-specified; runtime-qualification-open",
+      "native_source": "src/dragon_tiger/rules.rs"
+    },
+    {
+      "game_id": "dragon-tiger",
+      "native_family": "Tiger",
+      "instances": [
+        null
+      ],
+      "formula_reference": "math-catalog.md#9-dragon-tiger",
+      "economic_state": "formula-specified; runtime-qualification-open",
+      "native_source": "src/dragon_tiger/rules.rs"
+    },
+    {
+      "game_id": "dragon-tiger",
+      "native_family": "Tie",
+      "instances": [
+        null
+      ],
+      "formula_reference": "math-catalog.md#9-dragon-tiger",
+      "economic_state": "formula-specified; runtime-qualification-open",
+      "native_source": "src/dragon_tiger/rules.rs"
+    },
+    {
+      "game_id": "dragon-tiger",
+      "native_family": "SuitedTie",
+      "instances": [
+        null
+      ],
+      "formula_reference": "math-catalog.md#9-dragon-tiger",
+      "economic_state": "formula-specified; runtime-qualification-open",
+      "native_source": "src/dragon_tiger/rules.rs"
+    },
+    {
+      "game_id": "dream-catcher",
+      "native_family": "One",
+      "instances": [
+        null
+      ],
+      "formula_reference": "math-catalog.md#10-dream-catcher",
+      "economic_state": "formula-specified; runtime-qualification-open",
+      "native_source": "src/dream_catcher/rules.rs"
+    },
+    {
+      "game_id": "dream-catcher",
+      "native_family": "Two",
+      "instances": [
+        null
+      ],
+      "formula_reference": "math-catalog.md#10-dream-catcher",
+      "economic_state": "formula-specified; runtime-qualification-open",
+      "native_source": "src/dream_catcher/rules.rs"
+    },
+    {
+      "game_id": "dream-catcher",
+      "native_family": "Five",
+      "instances": [
+        null
+      ],
+      "formula_reference": "math-catalog.md#10-dream-catcher",
+      "economic_state": "formula-specified; runtime-qualification-open",
+      "native_source": "src/dream_catcher/rules.rs"
+    },
+    {
+      "game_id": "dream-catcher",
+      "native_family": "Ten",
+      "instances": [
+        null
+      ],
+      "formula_reference": "math-catalog.md#10-dream-catcher",
+      "economic_state": "formula-specified; runtime-qualification-open",
+      "native_source": "src/dream_catcher/rules.rs"
+    },
+    {
+      "game_id": "dream-catcher",
+      "native_family": "Twenty",
+      "instances": [
+        null
+      ],
+      "formula_reference": "math-catalog.md#10-dream-catcher",
+      "economic_state": "formula-specified; runtime-qualification-open",
+      "native_source": "src/dream_catcher/rules.rs"
+    },
+    {
+      "game_id": "dream-catcher",
+      "native_family": "Forty",
+      "instances": [
+        null
+      ],
+      "formula_reference": "math-catalog.md#10-dream-catcher",
+      "economic_state": "formula-specified; runtime-qualification-open",
+      "native_source": "src/dream_catcher/rules.rs"
+    },
+    {
+      "game_id": "mega-ball",
+      "native_family": "CardPurchase",
+      "instances": [
+        {
+          "cards_min": 1,
+          "cards_max": 400,
+          "stake_cents": [
+            1,
+            2,
+            5,
+            10,
+            20,
+            50,
+            100,
+            200,
+            500,
+            1000,
+            2500,
+            10000
+          ],
+          "bundles": [
+            1,
+            10,
+            25,
+            100
+          ],
+          "mega_count": [
+            1,
+            2
+          ]
+        }
+      ],
+      "formula_reference": "math-catalog.md#11-mega-ball",
+      "economic_state": "authored-priced (mega-ball-authored-v1); runtime-qualification-open",
+      "native_source": "src/mega_ball/rules.rs",
+      "authored_quote": {
+        "evidence_class": "AUTHORED",
+        "model_id": "mega-ball-authored-v1",
+        "model_json": "models/mega_ball.json",
+        "model_doc": "models/mega-ball.md",
+        "edges": {
+          "card_price_1": {
+            "path": "per_stake_single_card/1/edge",
+            "decimal": 0.03309623492871329,
+            "exact": "3054906816512897/92303756699000000"
+          },
+          "card_price_2": {
+            "path": "per_stake_single_card/2/edge",
+            "decimal": 0.03309623492871329,
+            "exact": "3054906816512897/92303756699000000"
+          },
+          "card_price_5": {
+            "path": "per_stake_single_card/5/edge",
+            "decimal": 0.03309623492871329,
+            "exact": "3054906816512897/92303756699000000"
+          },
+          "card_price_10": {
+            "path": "per_stake_single_card/10/edge",
+            "decimal": 0.03309623492871329,
+            "exact": "3054906816512897/92303756699000000"
+          },
+          "card_price_20": {
+            "path": "per_stake_single_card/20/edge",
+            "decimal": 0.03309623492871329,
+            "exact": "3054906816512897/92303756699000000"
+          },
+          "card_price_50": {
+            "path": "per_stake_single_card/50/edge",
+            "decimal": 0.03309623492871329,
+            "exact": "3054906816512897/92303756699000000"
+          },
+          "card_price_100": {
+            "path": "per_stake_single_card/100/edge",
+            "decimal": 0.03321503670214978,
+            "exact": "665294368631278649/20029915203683000000"
+          },
+          "card_price_200": {
+            "path": "per_stake_single_card/200/edge",
+            "decimal": 0.03335334572188889,
+            "exact": "6012582179117017841/180269236833147000000"
+          },
+          "card_price_500": {
+            "path": "per_stake_single_card/500/edge",
+            "decimal": 0.03367690226616931,
+            "exact": "6070909470426819841/180269236833147000000"
+          },
+          "card_price_1000": {
+            "path": "per_stake_single_card/1000/edge",
+            "decimal": 0.034404716750649475,
+            "exact": "6202112032100169841/180269236833147000000"
+          },
+          "card_price_2500": {
+            "path": "per_stake_single_card/2500/edge",
+            "decimal": 0.03639268794429078,
+            "exact": "152569350744748087/4192307833329000000"
+          },
+          "card_price_10000": {
+            "path": "per_stake_single_card/10000/edge",
+            "decimal": 0.044113234431895146,
+            "exact": "883584345031049049/20029915203683000000"
+          }
+        },
+        "exception": null,
+        "note": "per-card exact edges; multi-card books share the $500,000 round cap, so book edge is Monte Carlo evidence: worst book at the $10,000 MAX_ROUND_STAKE is 4.82% (+3 SE 4.84%, 100 x $100), release-only test tests/mega_ball.rs::book_edge_at_round_stake_limit_stays_within_five_percent"
+      }
+    }
+  ],
+  "additional_state_coverage": {
+    "craps": {
+      "line_contract_points": {
+        "parents": [
+          "Pass",
+          "DontPass",
+          "Come",
+          "DontCome"
+        ],
+        "points": [
+          4,
+          5,
+          6,
+          8,
+          9,
+          10
+        ]
+      },
+      "attached_odds": [
+        "take",
+        "lay"
+      ],
+      "working": [
+        "on",
+        "off-next",
+        "off-come-out"
+      ],
+      "lifecycle": [
+        "remove",
+        "locked",
+        "travel",
+        "neutral",
+        "win",
+        "loss",
+        "push",
+        "keep-winner",
+        "rebet",
+        "tail-pending"
+      ]
+    },
+    "baccarat": {
+      "variant": [
+        "commission",
+        "no-commission"
+      ],
+      "conditional_target": "SuperSix only no-commission",
+      "submission": [
+        "minimum-refund",
+        "coefficient-cap",
+        "maximum",
+        "accept"
+      ]
+    },
+    "blackjack": {
+      "actions": [
+        "Hit",
+        "Stand",
+        "Double",
+        "Split",
+        "Insure",
+        "DeclineInsurance",
+        "CashOut"
+      ],
+      "seats": 5,
+      "max_hands_per_seat": 4
+    },
+    "lightning-blackjack": {
+      "automatic_fee_percent": 100,
+      "actions": [
+        "Hit",
+        "Stand",
+        "Double",
+        "Split",
+        "Insure",
+        "DeclineInsurance"
+      ],
+      "max_hands_per_seat": 2,
+      "double_after_split": false,
+      "insurance": "declined by the reference policy hint; if taken, a separate wager priced at its own edge (1/13 infinite deck), outside the quoted Main+fee edge",
+      "cashout": "disabled without own quote policy",
+      "carry": [
+        "multiplier",
+        "eligible_limit",
+        "allocated_eligible",
+        "unqualified_principal",
+        "next_offer",
+        "terminal_carry"
+      ]
+    },
+    "xxxtreme-lightning-roulette": {
+      "modifiers": [
+        "selection-count",
+        "identities",
+        "values",
+        "chain",
+        "double-strike",
+        "joint-winning-pocket"
+      ]
+    },
+    "lightning-baccarat": {
+      "fee_percent": 20,
+      "states": [
+        "push-fee",
+        "repeat-identity",
+        "two-third-card-products",
+        "pair-first-two",
+        "main-allowance",
+        "shoe",
+        "aggregate-cap"
+      ]
+    },
+    "golden-wealth-baccarat": {
+      "fee_percent": 20,
+      "states": [
+        "independent-selector",
+        "push-fee",
+        "repeat-identity",
+        "two-third-card-products",
+        "pair-first-two",
+        "main-allowance",
+        "shoe",
+        "aggregate-cap"
+      ]
+    },
+    "dragon-tiger": {
+      "states": [
+        "ordinary-win",
+        "half-return",
+        "tie-and-suited-overlap",
+        "shoe"
+      ]
+    },
+    "dream-catcher": {
+      "states": [
+        "2x",
+        "7x",
+        "continuation-chain",
+        "profit-odds-cap",
+        "amount-cap",
+        "pending"
+      ]
+    },
+    "mega-ball": {
+      "states": [
+        "card-generation",
+        "purchase-refund",
+        "one-mega",
+        "two-mega",
+        "single-line",
+        "multiline",
+        "qualified-multiline",
+        "book-cap",
+        "round-stake-limit"
+      ],
+      "max_round_stake_cents": 1000000,
+      "round_stake_limit": "total card stake per player per round at most $10,000 (MAX_ROUND_STAKE); a purchase above it is refused"
+    }
+  },
+  "validation": {
+    "all_native_bet_enum_families_matched": true,
+    "games": 11,
+    "family_records": 80,
+    "note": "independent manual topology expansion; source enum membership checked; runtime roster parity still needs native adapter acceptance"
+  }
+}

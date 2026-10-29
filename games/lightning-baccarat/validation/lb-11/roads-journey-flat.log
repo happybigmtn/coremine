@@ -1,0 +1,16 @@
+(!) Your Vite config uses features that are unsupported by `configLoader: 'native'`, which is planned to become the default in a future major version of Vite:
+  - import "./journeys/wait" without a file extension (vite.config.ts:2:25). Add the file extension
+Set `VITE_CONFIG_NATIVE_IGNORE_WARNING=true` to suppress this warning.
+
+ RUN  v5.0.5 /home/edgedev/Projects/edge-worktrees/lb-LB-11/web
+
+
+ Test Files  1 passed (1)
+      Tests  2 passed (2)
+   Start at  16:53:23
+   Duration  289.02s (tests 99%, import 1%)
+
+
+real	4m53.145s
+user	0m37.790s
+sys	0m4.654s

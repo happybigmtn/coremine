@@ -1,0 +1,53 @@
+   Compiling edge-table-server v0.1.0 (/home/edgedev/Projects/edge-worktrees/lb-LB-11/crates/edge-table-server)
+    Finished `test` profile [unoptimized] target(s) in 5.81s
+     Running tests/lightning_baccarat_shoe_roads.rs (/home/edgedev/.cache/edge-targets/lb-LB-11/debug/deps/lightning_baccarat_shoe_roads-7f8587a93cf697c0)
+
+running 6 tests
+test a_new_shoe_clears_the_roads_when_it_is_shuffled ... FAILED
+test statistics_count_coups_for_the_shells_drawer_with_the_coups_note ... ok
+test an_opened_table_serves_empty_roads_in_its_game_state ... FAILED
+test a_reopened_table_serves_empty_roads_for_its_new_shoe_while_the_session_keeps_its_coups ... FAILED
+test forty_coups_leave_the_game_states_roads_equal_to_the_statistics_roads ... ok
+test an_automatic_reshuffle_clears_the_roads_before_the_new_shoes_first_coup ... FAILED
+
+failures:
+
+---- a_new_shoe_clears_the_roads_when_it_is_shuffled stdout ----
+
+thread 'a_new_shoe_clears_the_roads_when_it_is_shuffled' (1897119) panicked at crates/edge-table-server/tests/lightning_baccarat_shoe_roads.rs:126:5:
+assertion `left == right` failed
+  left: Null
+ right: 1
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+---- an_opened_table_serves_empty_roads_in_its_game_state stdout ----
+
+thread 'an_opened_table_serves_empty_roads_in_its_game_state' (1897122) panicked at crates/edge-table-server/tests/lightning_baccarat_shoe_roads.rs:88:5:
+assertion `left == right` failed
+  left: Null
+ right: 1
+
+---- a_reopened_table_serves_empty_roads_for_its_new_shoe_while_the_session_keeps_its_coups stdout ----
+
+thread 'a_reopened_table_serves_empty_roads_for_its_new_shoe_while_the_session_keeps_its_coups' (1897120) panicked at crates/edge-table-server/tests/lightning_baccarat_shoe_roads.rs:220:5:
+assertion `left == right` failed
+  left: Object {"banker": Number(3), "coups": Number(5), "player": Number(0), "tie": Number(2)}
+ right: Object {"banker": Number(0), "coups": Number(0), "player": Number(0), "tie": Number(0)}
+
+---- an_automatic_reshuffle_clears_the_roads_before_the_new_shoes_first_coup stdout ----
+
+thread 'an_automatic_reshuffle_clears_the_roads_before_the_new_shoes_first_coup' (1897121) panicked at crates/edge-table-server/tests/lightning_baccarat_shoe_roads.rs:242:13:
+assertion `left == right` failed
+  left: Number(1)
+ right: 2
+
+
+failures:
+    a_new_shoe_clears_the_roads_when_it_is_shuffled
+    a_reopened_table_serves_empty_roads_for_its_new_shoe_while_the_session_keeps_its_coups
+    an_automatic_reshuffle_clears_the_roads_before_the_new_shoes_first_coup
+    an_opened_table_serves_empty_roads_in_its_game_state
+
+test result: FAILED. 2 passed; 4 failed; 0 ignored; 0 measured; 0 filtered out; finished in 54.15s
+
+error: test failed, to rerun pass `-p edge-table-server --test lightning_baccarat_shoe_roads`

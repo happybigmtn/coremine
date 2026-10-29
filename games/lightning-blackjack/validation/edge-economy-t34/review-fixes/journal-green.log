@@ -1,0 +1,29 @@
+   Compiling craps-terminal v0.1.0 (/home/r/Coding/Evolution-wt/t34)
+    Finished `test` profile [unoptimized] target(s) in 2.48s
+     Running tests/economy_journal.rs (target-local/debug/deps/economy_journal-943e9dca60fe3d40)
+
+running 21 tests
+test a_torn_header_and_an_empty_file_get_the_header_line ... ok
+test ca04_a_reused_event_id_is_never_applied_twice_through_the_buffer ... ok
+test a_testnet_ledger_accepts_a_testnet_only_book_for_no_credit ... ok
+test a_book_not_offered_for_value_cannot_be_accepted_on_mainnet ... ok
+test hash_mismatch_fork_and_rule_breaks_are_quarantined_without_effect ... ok
+test a_version_1_log_is_refused_naming_both_versions ... ok
+test a_log_that_a_stricter_rule_rejects_fails_to_open_naming_its_seq ... ok
+test a_corrupt_checkpoint_is_refused ... ok
+test the_log_format_round_trips_and_checks_its_header ... ok
+test a_torn_trailing_line_is_reported_and_cut_back_to_the_last_newline ... ok
+test every_fixture_accepted_reverifies_through_the_quote_service ... ok
+test gaps_buffer_until_the_missing_event_arrives ... ok
+test finalization_must_issue_exactly_the_frozen_credit_and_settlement_stays_in_bounds ... ok
+test duplicates_are_no_ops_and_conflicting_payloads_are_quarantined ... ok
+test a_ten_chip_straight_on_a_half_cent_remainder_issues_53_cents ... ok
+test the_durable_index_survives_a_restart ... ok
+test accept_refuses_a_quote_inconsistent_with_kappa_the_profile_or_the_active_policy ... ok
+test win_loss_and_push_of_the_same_book_earn_identical_credit_and_void_earns_nothing ... ok
+test replay_is_identical_twice_and_from_every_checkpoint ... ok
+test reordered_and_duplicated_logs_converge ... ok
+test a_thousand_mixed_game_books_finalize_on_one_account_without_overflow ... ok
+
+test result: ok. 21 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 16.19s
+

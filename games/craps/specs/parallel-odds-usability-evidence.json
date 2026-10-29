@@ -1,0 +1,1169 @@
+{
+  "schema_version": 1,
+  "game_id": "craps",
+  "variant_id": "craps.usd.rngcraps-6bbff499",
+  "source_build": "rngcraps.6bbff499",
+  "source_sha256": "7978b174d8bd6140b020819de2e81ed880bd35c11f8fbd8b9d69ae205a28f458",
+  "observation_mode": "normal-demo",
+  "capture_state": "partial",
+  "source_to_native_scope": "Pass chip placement/stacking feedback; new keyboard odds menu maps existing separately captured parent/ownpoint odds witnesses",
+  "captures": [
+    {
+      "raw_prefix": "research/evidence/parallel-craps-v1",
+      "ordinary_bet_receipts": [
+        {
+          "network_index": 31,
+          "direction": "Network.webSocketFrameSent",
+          "received_at": "2026-10-14T01:21:35.365Z",
+          "chips": {
+            "PassLine": 0.5
+          }
+        },
+        {
+          "network_index": 34,
+          "direction": "Network.webSocketFrameSent",
+          "received_at": "2026-10-14T01:21:37.666Z",
+          "chips": {
+            "PassLine": 1
+          }
+        }
+      ],
+      "snapshots": [
+        {
+          "name": "ordinary-entry",
+          "path": "research/evidence/parallel-craps-v1/ordinary-entry.json",
+          "sha256": "43a4fd11db58d97366d1ce09141e2a4ff2a94c664dfecd85445cf90e975f04d0",
+          "image_path": "research/evidence/parallel-craps-v1/ordinary-entry.png",
+          "image_sha256": "74a0e296744b834ba916c02df29b9b86198b47f5ae7588b81bed649d4c44f19d",
+          "time_ms": 1791940860224,
+          "wallet_cents": 100000,
+          "footer_cents": 0,
+          "point": "off"
+        },
+        {
+          "name": "close-table-ready",
+          "path": "research/evidence/parallel-craps-v1/close-table-ready.json",
+          "sha256": "90d7ab8353a8606b54b710d7ccfe9648dd7aafe911ef63350cf8f125835c0bf1",
+          "image_path": "research/evidence/parallel-craps-v1/close-table-ready.png",
+          "image_sha256": "68a535603cb7e9d80cf3062136db2eba9eea599ba7f7be9ef04f9da9e2c3039c",
+          "time_ms": 1791940867291,
+          "wallet_cents": 100000,
+          "footer_cents": 0,
+          "point": "off"
+        },
+        {
+          "name": "pass-half-accepted",
+          "path": "research/evidence/parallel-craps-v1/pass-half-accepted.json",
+          "sha256": "52386396c7090216520cc3298327e24110179f676544b4b695923420af6d956e",
+          "image_path": "research/evidence/parallel-craps-v1/pass-half-accepted.png",
+          "image_sha256": "e8de0b72b84a140ef85b9315109208286067ad9a072d7c8b6f5aa3edcc783b1c",
+          "time_ms": 1791940895419,
+          "wallet_cents": 99950,
+          "footer_cents": 50,
+          "point": "off"
+        },
+        {
+          "name": "final-observed-state",
+          "path": "research/evidence/parallel-craps-v1/final-observed-state.json",
+          "sha256": "861a6f169a829544bdec6f22a69373a126428f271b83c11fc1a45e7b03707085",
+          "image_path": "research/evidence/parallel-craps-v1/final-observed-state.png",
+          "image_sha256": "d14511b7758346246b0bfa0f2ce016d9e3f3f607b4fdd5c32be7052b9c9f3159",
+          "time_ms": 1791940902747,
+          "wallet_cents": 99900,
+          "footer_cents": 100,
+          "point": "off"
+        }
+      ],
+      "sources": [
+        {
+          "url": {
+            "origin": "https://static.egcdn.com",
+            "path": "/frontend/evo/r2/js/promotions.e30f678f.js"
+          },
+          "file": "cdn/59b2406635e793f6af8b485ff4fe9965520ec6b533b5041a114ee459f06efccf.js",
+          "bytes": 7785,
+          "sha256": "59b2406635e793f6af8b485ff4fe9965520ec6b533b5041a114ee459f06efccf",
+          "producer": "passive Network.getResponseBody"
+        },
+        {
+          "url": {
+            "origin": "https://static.egcdn.com",
+            "path": "/frontend/evo/r2/js/promotions.e30f678f.js"
+          },
+          "file": "cdn/59b2406635e793f6af8b485ff4fe9965520ec6b533b5041a114ee459f06efccf.js",
+          "bytes": 7785,
+          "sha256": "59b2406635e793f6af8b485ff4fe9965520ec6b533b5041a114ee459f06efccf",
+          "producer": "passive Network.getResponseBody"
+        },
+        {
+          "url": {
+            "origin": "https://static.egcdn.com",
+            "path": "/frontend/evo/r2/js/vendor.86bf9fe6.js"
+          },
+          "file": "cdn/a57b74f55a170666160f3b7ae0dabebbed974a4420aeace9d5482b7690b5fd43.js",
+          "bytes": 407535,
+          "sha256": "a57b74f55a170666160f3b7ae0dabebbed974a4420aeace9d5482b7690b5fd43",
+          "producer": "passive Network.getResponseBody"
+        },
+        {
+          "url": {
+            "origin": "https://static.egcdn.com",
+            "path": "/frontend/evo/r2/js/vendor.86bf9fe6.js"
+          },
+          "file": "cdn/a57b74f55a170666160f3b7ae0dabebbed974a4420aeace9d5482b7690b5fd43.js",
+          "bytes": 407535,
+          "sha256": "a57b74f55a170666160f3b7ae0dabebbed974a4420aeace9d5482b7690b5fd43",
+          "producer": "passive Network.getResponseBody"
+        },
+        {
+          "url": {
+            "origin": "https://static.egcdn.com",
+            "path": "/frontend/evo/r2/js/commons.03ff498a.js"
+          },
+          "file": "cdn/0542bf2c99ab5fd345c6ac886261f98dcbc5f05e78babbafff9b019ae05cf2a1.js",
+          "bytes": 2518167,
+          "sha256": "0542bf2c99ab5fd345c6ac886261f98dcbc5f05e78babbafff9b019ae05cf2a1",
+          "producer": "passive Network.getResponseBody"
+        },
+        {
+          "url": {
+            "origin": "https://static.egcdn.com",
+            "path": "/frontend/evo/r2/js/commons.03ff498a.js"
+          },
+          "file": "cdn/0542bf2c99ab5fd345c6ac886261f98dcbc5f05e78babbafff9b019ae05cf2a1.js",
+          "bytes": 2518167,
+          "sha256": "0542bf2c99ab5fd345c6ac886261f98dcbc5f05e78babbafff9b019ae05cf2a1",
+          "producer": "passive Network.getResponseBody"
+        },
+        {
+          "url": {
+            "origin": "https://static.egcdn.com",
+            "path": "/frontend/sound-tech/ecas-distribution/provider.3746b8f0.js"
+          },
+          "file": "cdn/3746b8f0ddd6ee878d1855d2ac34d49d0cd39c52f86fcad89e74bc8b22863284.js",
+          "bytes": 257415,
+          "sha256": "3746b8f0ddd6ee878d1855d2ac34d49d0cd39c52f86fcad89e74bc8b22863284",
+          "producer": "passive Network.getResponseBody"
+        },
+        {
+          "url": {
+            "origin": "https://static.egcdn.com",
+            "path": "/frontend/evo/r2/js/commons.rng.632c0937.js"
+          },
+          "file": "cdn/15044f6ee9b2f8d56db11fc868f69f76c5c340d88c4015800bb80a0ef33ac3f8.js",
+          "bytes": 2320216,
+          "sha256": "15044f6ee9b2f8d56db11fc868f69f76c5c340d88c4015800bb80a0ef33ac3f8",
+          "producer": "passive Network.getResponseBody"
+        },
+        {
+          "url": {
+            "origin": "https://static.egcdn.com",
+            "path": "/frontend/evo/r2/js/rngcraps.6bbff499.js"
+          },
+          "file": "cdn/7978b174d8bd6140b020819de2e81ed880bd35c11f8fbd8b9d69ae205a28f458.js",
+          "bytes": 1408200,
+          "sha256": "7978b174d8bd6140b020819de2e81ed880bd35c11f8fbd8b9d69ae205a28f458",
+          "producer": "passive Network.getResponseBody"
+        },
+        {
+          "url": {
+            "origin": "https://static.egcdn.com",
+            "path": "/frontend/evo/r2/js/484.ab189c7e.js"
+          },
+          "file": "cdn/dcf06950f18076a871abbf3208db17be7b0db6260d52d8223f694cb57b2dbdfa.js",
+          "bytes": 579,
+          "sha256": "dcf06950f18076a871abbf3208db17be7b0db6260d52d8223f694cb57b2dbdfa",
+          "producer": "passive Network.getResponseBody"
+        },
+        {
+          "url": {
+            "origin": "https://static.egcdn.com",
+            "path": "/frontend/evo/r2/js/1107.06233d82.js"
+          },
+          "file": "cdn/ff6feda2e792c6d0c73b6b47d6b955c7a497c26589e55d017582a80ad072fffa.js",
+          "bytes": 746,
+          "sha256": "ff6feda2e792c6d0c73b6b47d6b955c7a497c26589e55d017582a80ad072fffa",
+          "producer": "passive Network.getResponseBody"
+        },
+        {
+          "url": {
+            "origin": "https://static.egcdn.com",
+            "path": "/frontend/evo/r2/js/495.944ca6a6.js"
+          },
+          "file": "cdn/efd589d111554538af94736a63f1934ca1fb661534ca6cc006eaf7dbca918863.js",
+          "bytes": 12515,
+          "sha256": "efd589d111554538af94736a63f1934ca1fb661534ca6cc006eaf7dbca918863",
+          "producer": "passive Network.getResponseBody"
+        },
+        {
+          "url": {
+            "origin": "https://static.egcdn.com",
+            "path": "/frontend/evo/r2/js/380.d0ea07a0.js"
+          },
+          "file": "cdn/dd657dbe227ff57951ae3c627c020890c58f30305468297461f56f3f5cd26302.js",
+          "bytes": 3447,
+          "sha256": "dd657dbe227ff57951ae3c627c020890c58f30305468297461f56f3f5cd26302",
+          "producer": "passive Network.getResponseBody"
+        },
+        {
+          "url": {
+            "origin": "https://static.egcdn.com",
+            "path": "/frontend/evo/r2/js/263.c844390d.js"
+          },
+          "file": "cdn/c915cd15bcf5b2479ec12de816616f96cc47a98d6fbfaea00f848f49aa3fade2.js",
+          "bytes": 7520,
+          "sha256": "c915cd15bcf5b2479ec12de816616f96cc47a98d6fbfaea00f848f49aa3fade2",
+          "producer": "passive Network.getResponseBody"
+        },
+        {
+          "url": {
+            "origin": "https://static.egcdn.com",
+            "path": "/frontend/evo/r2/js/414.495378c5.js"
+          },
+          "file": "cdn/ecdefa3d4522e816fe17649999e41e027d538f7f13f7d7bdb196a81bbb0577a0.js",
+          "bytes": 48410,
+          "sha256": "ecdefa3d4522e816fe17649999e41e027d538f7f13f7d7bdb196a81bbb0577a0",
+          "producer": "passive Network.getResponseBody"
+        },
+        {
+          "url": {
+            "origin": "https://static.egcdn.com",
+            "path": "/frontend/evo/r2/js/671.903a66a4.js"
+          },
+          "file": "cdn/84246ae57d48f5228f8c62406103dda823ea2134e745478ca541a2d1f4b8a1aa.js",
+          "bytes": 241017,
+          "sha256": "84246ae57d48f5228f8c62406103dda823ea2134e745478ca541a2d1f4b8a1aa",
+          "producer": "passive Network.getResponseBody"
+        },
+        {
+          "url": {
+            "origin": "https://static.egcdn.com",
+            "path": "/frontend/evo/r2/js/182.10784a39.js"
+          },
+          "file": "cdn/9d12635d3fb7850589d1b963422536b025d8a4eca141647e7fbf55749b3ba3ad.js",
+          "bytes": 77110,
+          "sha256": "9d12635d3fb7850589d1b963422536b025d8a4eca141647e7fbf55749b3ba3ad",
+          "producer": "passive Network.getResponseBody"
+        },
+        {
+          "url": {
+            "origin": "https://static.egcdn.com",
+            "path": "/frontend/evo/r2/js/174.adf4241d.js"
+          },
+          "file": "cdn/97fe44f0ac8f8d9c956da29cbce3f0451a9ee6904ab7d6b68d921aff23f3ab12.js",
+          "bytes": 9903,
+          "sha256": "97fe44f0ac8f8d9c956da29cbce3f0451a9ee6904ab7d6b68d921aff23f3ab12",
+          "producer": "passive Network.getResponseBody"
+        },
+        {
+          "url": {
+            "origin": "https://static.egcdn.com",
+            "path": "/frontend/evo/r2/js/craps.DicePhysicsUtils.3cb0d876.js"
+          },
+          "file": "cdn/a15176337883304c61a12dea05153d39ccdec18c75bfcd76923ff7d6f595f604.js",
+          "bytes": 135479,
+          "sha256": "a15176337883304c61a12dea05153d39ccdec18c75bfcd76923ff7d6f595f604",
+          "producer": "passive Network.getResponseBody"
+        },
+        {
+          "url": {
+            "origin": "https://static.egcdn.com",
+            "path": "/frontend/evo/r2/js/1024.ce0ea1e6.js"
+          },
+          "file": "cdn/d19266f0488fab5638b101339353fa2195ed338ad60a11fcf40593eb58ffd597.js",
+          "bytes": 1097,
+          "sha256": "d19266f0488fab5638b101339353fa2195ed338ad60a11fcf40593eb58ffd597",
+          "producer": "passive Network.getResponseBody"
+        },
+        {
+          "url": {
+            "origin": "https://static.egcdn.com",
+            "path": "/frontend/evo/r2/js/629.ee44791b.js"
+          },
+          "file": "cdn/1f93002d15a094f7c35e9f7de9dde7aab4ef73f8aceddb445678d2e1427bb4b3.js",
+          "bytes": 2486,
+          "sha256": "1f93002d15a094f7c35e9f7de9dde7aab4ef73f8aceddb445678d2e1427bb4b3",
+          "producer": "passive Network.getResponseBody"
+        },
+        {
+          "url": {
+            "origin": "https://static.egcdn.com",
+            "path": "/frontend/evo/r2/js/1132.3bf32205.js"
+          },
+          "file": "cdn/7d14cb47cffc01a8af24144ba09380ac359a778eb6e1b33a965ca699cb10cd65.js",
+          "bytes": 1333,
+          "sha256": "7d14cb47cffc01a8af24144ba09380ac359a778eb6e1b33a965ca699cb10cd65",
+          "producer": "passive Network.getResponseBody"
+        },
+        {
+          "url": {
+            "origin": "https://static.egcdn.com",
+            "path": "/frontend/evo/r2/js/534.ae77a404.js"
+          },
+          "file": "cdn/30a921f55dbfad3b9e9905ab1573af2596260bc9fb406aa5ad4bf0ed05fd30db.js",
+          "bytes": 647,
+          "sha256": "30a921f55dbfad3b9e9905ab1573af2596260bc9fb406aa5ad4bf0ed05fd30db",
+          "producer": "passive Network.getResponseBody"
+        },
+        {
+          "url": {
+            "origin": "https://static.egcdn.com",
+            "path": "/frontend/evo/r2/js/1151.c4326d9e.js"
+          },
+          "file": "cdn/43d0a9e033a320ee8edc0e94e91185724836668991c88bce9a0dc4a821047d87.js",
+          "bytes": 1032,
+          "sha256": "43d0a9e033a320ee8edc0e94e91185724836668991c88bce9a0dc4a821047d87",
+          "producer": "passive Network.getResponseBody"
+        },
+        {
+          "url": {
+            "origin": "https://static.egcdn.com",
+            "path": "/frontend/evo/r2/js/624.5b2384db.js"
+          },
+          "file": "cdn/22fbc6e0dc238c3e97900c0de6198599f9580fa4f83e2f48cb621fafa566e9ab.js",
+          "bytes": 8901,
+          "sha256": "22fbc6e0dc238c3e97900c0de6198599f9580fa4f83e2f48cb621fafa566e9ab",
+          "producer": "passive Network.getResponseBody"
+        },
+        {
+          "url": {
+            "origin": "https://static.egcdn.com",
+            "path": "/frontend/evo/r2/js/473.ea617176.js"
+          },
+          "file": "cdn/6a1faeb8de99c76c6e9ab6197a7efdc7a203dc8b8ae4ae901ca3226645090e93.js",
+          "bytes": 2460,
+          "sha256": "6a1faeb8de99c76c6e9ab6197a7efdc7a203dc8b8ae4ae901ca3226645090e93",
+          "producer": "passive Network.getResponseBody"
+        }
+      ],
+      "frame_count": 197,
+      "recording_sha256": "a7274418851057e273e79040f0e0f0386ef43481705100554fccb1f3a8fa44ad",
+      "network_sha256": "2bbd9d86f25206d66a0ceaa7b786a4d8c9664fac3e1071b201313a25b190da7f",
+      "artifacts": [
+        {
+          "path": "research/evidence/parallel-craps-v1/binding-probe-1.json",
+          "sha256": "1dd73ccc2bcf0ed964cd47f7bbae5d7aafa4b8f2dff9e6ea09b4506e1b8ddd06"
+        },
+        {
+          "path": "research/evidence/parallel-craps-v1/close-table-ready.json",
+          "sha256": "90d7ab8353a8606b54b710d7ccfe9648dd7aafe911ef63350cf8f125835c0bf1"
+        },
+        {
+          "path": "research/evidence/parallel-craps-v1/close-table-ready.png",
+          "sha256": "68a535603cb7e9d80cf3062136db2eba9eea599ba7f7be9ef04f9da9e2c3039c"
+        },
+        {
+          "path": "research/evidence/parallel-craps-v1/contexts.json",
+          "sha256": "dd492d040689dd6a1c8b40e748c10d8afd4e2c4505cdee3ccba3613edb228933"
+        },
+        {
+          "path": "research/evidence/parallel-craps-v1/driver.mjs",
+          "sha256": "fd9eb6a0a86f67148abbbd68452b06abc49df7554a6100d260fcbface0edb71a"
+        },
+        {
+          "path": "research/evidence/parallel-craps-v1/final-observed-state.json",
+          "sha256": "861a6f169a829544bdec6f22a69373a126428f271b83c11fc1a45e7b03707085"
+        },
+        {
+          "path": "research/evidence/parallel-craps-v1/final-observed-state.png",
+          "sha256": "d14511b7758346246b0bfa0f2ce016d9e3f3f607b4fdd5c32be7052b9c9f3159"
+        },
+        {
+          "path": "research/evidence/parallel-craps-v1/installed-inspect-help.txt",
+          "sha256": "ce583a57a64228a4f3f735bacf398b506ff825185452e702aa8580ab5147e8cc"
+        },
+        {
+          "path": "research/evidence/parallel-craps-v1/installed-inspect-schema.json",
+          "sha256": "59550145c0344af46a5b29a95db2c7690ed09ff50f995b7c4465f8d7d3fe297d"
+        },
+        {
+          "path": "research/evidence/parallel-craps-v1/installed-scenario-help.txt",
+          "sha256": "7bb668d2ffd6e39aaa511ffdccb046e8ffff6159d0bd486e066854199ca492c8"
+        },
+        {
+          "path": "research/evidence/parallel-craps-v1/installed-scenario-schema.json",
+          "sha256": "6cc50d96c923c39c3101b1a68b932f4e215785334eeec8ceb39235defa8aaab3"
+        },
+        {
+          "path": "research/evidence/parallel-craps-v1/launch-failure.json",
+          "sha256": "060566045a259b25e216be1cf0a2ae2ac9728fa0e4fe50e05e6bc317ea050715"
+        },
+        {
+          "path": "research/evidence/parallel-craps-v1/lossless-evidence-dedup.json",
+          "sha256": "17dc2ecffab6b78e8b3adff7b6e22b94770205993bbbbb7c6f8a4a3ea4bd65d6"
+        },
+        {
+          "path": "research/evidence/parallel-craps-v1/network.json",
+          "sha256": "2bbd9d86f25206d66a0ceaa7b786a4d8c9664fac3e1071b201313a25b190da7f"
+        },
+        {
+          "path": "research/evidence/parallel-craps-v1/ordinary-entry.json",
+          "sha256": "43a4fd11db58d97366d1ce09141e2a4ff2a94c664dfecd85445cf90e975f04d0"
+        },
+        {
+          "path": "research/evidence/parallel-craps-v1/ordinary-entry.png",
+          "sha256": "74a0e296744b834ba916c02df29b9b86198b47f5ae7588b81bed649d4c44f19d"
+        },
+        {
+          "path": "research/evidence/parallel-craps-v1/owned-stopped-profile-cache-recovery.json",
+          "sha256": "5eef0ec0c32eea3d882cc3dff44a23df25695bdccc8c95caab4a61a554bba923"
+        },
+        {
+          "path": "research/evidence/parallel-craps-v1/ownership.json",
+          "sha256": "5bfefe7e98e5f0c1d3eaf6fef70a8003f88e0af8aeb1e94b59c65805052bc585"
+        },
+        {
+          "path": "research/evidence/parallel-craps-v1/pass-half-accepted.json",
+          "sha256": "52386396c7090216520cc3298327e24110179f676544b4b695923420af6d956e"
+        },
+        {
+          "path": "research/evidence/parallel-craps-v1/pass-half-accepted.png",
+          "sha256": "e8de0b72b84a140ef85b9315109208286067ad9a072d7c8b6f5aa3edcc783b1c"
+        },
+        {
+          "path": "research/evidence/parallel-craps-v1/rea-passive-parent-inspection.json",
+          "sha256": "cfaae310447373acd155cea1847a14677f40a5b78d774aff0f6e88abd506c5db"
+        },
+        {
+          "path": "research/evidence/parallel-craps-v1/recording.json",
+          "sha256": "a7274418851057e273e79040f0e0f0386ef43481705100554fccb1f3a8fa44ad"
+        },
+        {
+          "path": "research/evidence/parallel-craps-v1/run.py",
+          "sha256": "3e308468bb51c1c118c7b5ec38ed33c70a47989db1db8df42571bf4c1084f7c5"
+        },
+        {
+          "path": "research/evidence/parallel-craps-v1/runner-result.json",
+          "sha256": "54032e5b3840c95a12398ac0d5f5ace4cbd91bade36db6cfc181206048e5822d"
+        },
+        {
+          "path": "research/evidence/parallel-craps-v1/scene-approved.json",
+          "sha256": "6058b395d077605602ee6f8cbd5948455d78ef0909c2f0de460056a625d5c399"
+        },
+        {
+          "path": "research/evidence/parallel-craps-v1/tool-versions.json",
+          "sha256": "1d5ab64ce6cb2f73a39a3bffb2b6faf7613c89ed5b727e33d1265772cab82647"
+        }
+      ],
+      "terminal_owned_custody": true,
+      "submitted_rolls": 0,
+      "limitation": "State-based readiness deadline"
+    },
+    {
+      "raw_prefix": "research/evidence/parallel-craps-v1/successor",
+      "ordinary_bet_receipts": [],
+      "snapshots": [
+        {
+          "name": "ordinary-entry",
+          "path": "research/evidence/parallel-craps-v1/successor/ordinary-entry.json",
+          "sha256": "46d6f07fa8a900afdc7d5039a87f12013cd403678f2447a4701874127e0675fe",
+          "image_path": "research/evidence/parallel-craps-v1/successor/ordinary-entry.png",
+          "image_sha256": "231ff38dcdddabb5c3cac6b5ded1f851067faf25edf4adda54d14f1606096771",
+          "time_ms": 1791940941205,
+          "wallet_cents": 100000,
+          "footer_cents": 0,
+          "point": "off"
+        },
+        {
+          "name": "final-observed-state",
+          "path": "research/evidence/parallel-craps-v1/successor/final-observed-state.json",
+          "sha256": "b511ea5c7d81e6d924d1120d6c76cdf0e582831e82a7279355c81158fd559140",
+          "image_path": "research/evidence/parallel-craps-v1/successor/final-observed-state.png",
+          "image_sha256": "ff98acd2d5ef2717c2f636c7b792640d662bb4926678659867b0e0f117037b76",
+          "time_ms": 1791940955750,
+          "wallet_cents": 100000,
+          "footer_cents": 0,
+          "point": "off"
+        }
+      ],
+      "sources": [
+        {
+          "url": {
+            "origin": "https://static.egcdn.com",
+            "path": "/frontend/evo/r2/js/promotions.e30f678f.js"
+          },
+          "file": "cdn/59b2406635e793f6af8b485ff4fe9965520ec6b533b5041a114ee459f06efccf.js",
+          "bytes": 7785,
+          "sha256": "59b2406635e793f6af8b485ff4fe9965520ec6b533b5041a114ee459f06efccf",
+          "producer": "passive Network.getResponseBody"
+        },
+        {
+          "url": {
+            "origin": "https://static.egcdn.com",
+            "path": "/frontend/evo/r2/js/vendor.86bf9fe6.js"
+          },
+          "file": "cdn/a57b74f55a170666160f3b7ae0dabebbed974a4420aeace9d5482b7690b5fd43.js",
+          "bytes": 407535,
+          "sha256": "a57b74f55a170666160f3b7ae0dabebbed974a4420aeace9d5482b7690b5fd43",
+          "producer": "passive Network.getResponseBody"
+        },
+        {
+          "url": {
+            "origin": "https://static.egcdn.com",
+            "path": "/frontend/evo/r2/js/commons.03ff498a.js"
+          },
+          "file": "cdn/0542bf2c99ab5fd345c6ac886261f98dcbc5f05e78babbafff9b019ae05cf2a1.js",
+          "bytes": 2518167,
+          "sha256": "0542bf2c99ab5fd345c6ac886261f98dcbc5f05e78babbafff9b019ae05cf2a1",
+          "producer": "passive Network.getResponseBody"
+        },
+        {
+          "url": {
+            "origin": "https://static.egcdn.com",
+            "path": "/frontend/evo/r2/js/vendor.86bf9fe6.js"
+          },
+          "file": "cdn/a57b74f55a170666160f3b7ae0dabebbed974a4420aeace9d5482b7690b5fd43.js",
+          "bytes": 407535,
+          "sha256": "a57b74f55a170666160f3b7ae0dabebbed974a4420aeace9d5482b7690b5fd43",
+          "producer": "passive Network.getResponseBody"
+        },
+        {
+          "url": {
+            "origin": "https://static.egcdn.com",
+            "path": "/frontend/evo/r2/js/promotions.e30f678f.js"
+          },
+          "file": "cdn/59b2406635e793f6af8b485ff4fe9965520ec6b533b5041a114ee459f06efccf.js",
+          "bytes": 7785,
+          "sha256": "59b2406635e793f6af8b485ff4fe9965520ec6b533b5041a114ee459f06efccf",
+          "producer": "passive Network.getResponseBody"
+        },
+        {
+          "url": {
+            "origin": "https://static.egcdn.com",
+            "path": "/frontend/evo/r2/js/commons.03ff498a.js"
+          },
+          "file": "cdn/0542bf2c99ab5fd345c6ac886261f98dcbc5f05e78babbafff9b019ae05cf2a1.js",
+          "bytes": 2518167,
+          "sha256": "0542bf2c99ab5fd345c6ac886261f98dcbc5f05e78babbafff9b019ae05cf2a1",
+          "producer": "passive Network.getResponseBody"
+        },
+        {
+          "url": {
+            "origin": "https://static.egcdn.com",
+            "path": "/frontend/evo/r2/js/rngcraps.6bbff499.js"
+          },
+          "file": "cdn/7978b174d8bd6140b020819de2e81ed880bd35c11f8fbd8b9d69ae205a28f458.js",
+          "bytes": 1408200,
+          "sha256": "7978b174d8bd6140b020819de2e81ed880bd35c11f8fbd8b9d69ae205a28f458",
+          "producer": "passive Network.getResponseBody"
+        },
+        {
+          "url": {
+            "origin": "https://static.egcdn.com",
+            "path": "/frontend/evo/r2/js/commons.rng.632c0937.js"
+          },
+          "file": "cdn/15044f6ee9b2f8d56db11fc868f69f76c5c340d88c4015800bb80a0ef33ac3f8.js",
+          "bytes": 2320216,
+          "sha256": "15044f6ee9b2f8d56db11fc868f69f76c5c340d88c4015800bb80a0ef33ac3f8",
+          "producer": "passive Network.getResponseBody"
+        },
+        {
+          "url": {
+            "origin": "https://static.egcdn.com",
+            "path": "/frontend/sound-tech/ecas-distribution/provider.3746b8f0.js"
+          },
+          "file": "cdn/3746b8f0ddd6ee878d1855d2ac34d49d0cd39c52f86fcad89e74bc8b22863284.js",
+          "bytes": 257415,
+          "sha256": "3746b8f0ddd6ee878d1855d2ac34d49d0cd39c52f86fcad89e74bc8b22863284",
+          "producer": "passive Network.getResponseBody"
+        },
+        {
+          "url": {
+            "origin": "https://static.egcdn.com",
+            "path": "/frontend/evo/r2/js/380.d0ea07a0.js"
+          },
+          "file": "cdn/dd657dbe227ff57951ae3c627c020890c58f30305468297461f56f3f5cd26302.js",
+          "bytes": 3447,
+          "sha256": "dd657dbe227ff57951ae3c627c020890c58f30305468297461f56f3f5cd26302",
+          "producer": "passive Network.getResponseBody"
+        },
+        {
+          "url": {
+            "origin": "https://static.egcdn.com",
+            "path": "/frontend/evo/r2/js/495.944ca6a6.js"
+          },
+          "file": "cdn/efd589d111554538af94736a63f1934ca1fb661534ca6cc006eaf7dbca918863.js",
+          "bytes": 12515,
+          "sha256": "efd589d111554538af94736a63f1934ca1fb661534ca6cc006eaf7dbca918863",
+          "producer": "passive Network.getResponseBody"
+        },
+        {
+          "url": {
+            "origin": "https://static.egcdn.com",
+            "path": "/frontend/evo/r2/js/1107.06233d82.js"
+          },
+          "file": "cdn/ff6feda2e792c6d0c73b6b47d6b955c7a497c26589e55d017582a80ad072fffa.js",
+          "bytes": 746,
+          "sha256": "ff6feda2e792c6d0c73b6b47d6b955c7a497c26589e55d017582a80ad072fffa",
+          "producer": "passive Network.getResponseBody"
+        },
+        {
+          "url": {
+            "origin": "https://static.egcdn.com",
+            "path": "/frontend/evo/r2/js/484.ab189c7e.js"
+          },
+          "file": "cdn/dcf06950f18076a871abbf3208db17be7b0db6260d52d8223f694cb57b2dbdfa.js",
+          "bytes": 579,
+          "sha256": "dcf06950f18076a871abbf3208db17be7b0db6260d52d8223f694cb57b2dbdfa",
+          "producer": "passive Network.getResponseBody"
+        },
+        {
+          "url": {
+            "origin": "https://static.egcdn.com",
+            "path": "/frontend/evo/r2/js/263.c844390d.js"
+          },
+          "file": "cdn/c915cd15bcf5b2479ec12de816616f96cc47a98d6fbfaea00f848f49aa3fade2.js",
+          "bytes": 7520,
+          "sha256": "c915cd15bcf5b2479ec12de816616f96cc47a98d6fbfaea00f848f49aa3fade2",
+          "producer": "passive Network.getResponseBody"
+        },
+        {
+          "url": {
+            "origin": "https://static.egcdn.com",
+            "path": "/frontend/evo/r2/js/414.495378c5.js"
+          },
+          "file": "cdn/ecdefa3d4522e816fe17649999e41e027d538f7f13f7d7bdb196a81bbb0577a0.js",
+          "bytes": 48410,
+          "sha256": "ecdefa3d4522e816fe17649999e41e027d538f7f13f7d7bdb196a81bbb0577a0",
+          "producer": "passive Network.getResponseBody"
+        },
+        {
+          "url": {
+            "origin": "https://static.egcdn.com",
+            "path": "/frontend/evo/r2/js/671.903a66a4.js"
+          },
+          "file": "cdn/84246ae57d48f5228f8c62406103dda823ea2134e745478ca541a2d1f4b8a1aa.js",
+          "bytes": 241017,
+          "sha256": "84246ae57d48f5228f8c62406103dda823ea2134e745478ca541a2d1f4b8a1aa",
+          "producer": "passive Network.getResponseBody"
+        },
+        {
+          "url": {
+            "origin": "https://static.egcdn.com",
+            "path": "/frontend/evo/r2/js/174.adf4241d.js"
+          },
+          "file": "cdn/97fe44f0ac8f8d9c956da29cbce3f0451a9ee6904ab7d6b68d921aff23f3ab12.js",
+          "bytes": 9903,
+          "sha256": "97fe44f0ac8f8d9c956da29cbce3f0451a9ee6904ab7d6b68d921aff23f3ab12",
+          "producer": "passive Network.getResponseBody"
+        },
+        {
+          "url": {
+            "origin": "https://static.egcdn.com",
+            "path": "/frontend/evo/r2/js/182.10784a39.js"
+          },
+          "file": "cdn/9d12635d3fb7850589d1b963422536b025d8a4eca141647e7fbf55749b3ba3ad.js",
+          "bytes": 77110,
+          "sha256": "9d12635d3fb7850589d1b963422536b025d8a4eca141647e7fbf55749b3ba3ad",
+          "producer": "passive Network.getResponseBody"
+        },
+        {
+          "url": {
+            "origin": "https://static.egcdn.com",
+            "path": "/frontend/evo/r2/js/craps.DicePhysicsUtils.3cb0d876.js"
+          },
+          "file": "cdn/a15176337883304c61a12dea05153d39ccdec18c75bfcd76923ff7d6f595f604.js",
+          "bytes": 135479,
+          "sha256": "a15176337883304c61a12dea05153d39ccdec18c75bfcd76923ff7d6f595f604",
+          "producer": "passive Network.getResponseBody"
+        },
+        {
+          "url": {
+            "origin": "https://static.egcdn.com",
+            "path": "/frontend/evo/r2/js/629.ee44791b.js"
+          },
+          "file": "cdn/1f93002d15a094f7c35e9f7de9dde7aab4ef73f8aceddb445678d2e1427bb4b3.js",
+          "bytes": 2486,
+          "sha256": "1f93002d15a094f7c35e9f7de9dde7aab4ef73f8aceddb445678d2e1427bb4b3",
+          "producer": "passive Network.getResponseBody"
+        },
+        {
+          "url": {
+            "origin": "https://static.egcdn.com",
+            "path": "/frontend/evo/r2/js/1024.ce0ea1e6.js"
+          },
+          "file": "cdn/d19266f0488fab5638b101339353fa2195ed338ad60a11fcf40593eb58ffd597.js",
+          "bytes": 1097,
+          "sha256": "d19266f0488fab5638b101339353fa2195ed338ad60a11fcf40593eb58ffd597",
+          "producer": "passive Network.getResponseBody"
+        },
+        {
+          "url": {
+            "origin": "https://static.egcdn.com",
+            "path": "/frontend/evo/r2/js/1151.c4326d9e.js"
+          },
+          "file": "cdn/43d0a9e033a320ee8edc0e94e91185724836668991c88bce9a0dc4a821047d87.js",
+          "bytes": 1032,
+          "sha256": "43d0a9e033a320ee8edc0e94e91185724836668991c88bce9a0dc4a821047d87",
+          "producer": "passive Network.getResponseBody"
+        },
+        {
+          "url": {
+            "origin": "https://static.egcdn.com",
+            "path": "/frontend/evo/r2/js/534.ae77a404.js"
+          },
+          "file": "cdn/30a921f55dbfad3b9e9905ab1573af2596260bc9fb406aa5ad4bf0ed05fd30db.js",
+          "bytes": 647,
+          "sha256": "30a921f55dbfad3b9e9905ab1573af2596260bc9fb406aa5ad4bf0ed05fd30db",
+          "producer": "passive Network.getResponseBody"
+        },
+        {
+          "url": {
+            "origin": "https://static.egcdn.com",
+            "path": "/frontend/evo/r2/js/1132.3bf32205.js"
+          },
+          "file": "cdn/7d14cb47cffc01a8af24144ba09380ac359a778eb6e1b33a965ca699cb10cd65.js",
+          "bytes": 1333,
+          "sha256": "7d14cb47cffc01a8af24144ba09380ac359a778eb6e1b33a965ca699cb10cd65",
+          "producer": "passive Network.getResponseBody"
+        },
+        {
+          "url": {
+            "origin": "https://static.egcdn.com",
+            "path": "/frontend/evo/r2/js/473.ea617176.js"
+          },
+          "file": "cdn/6a1faeb8de99c76c6e9ab6197a7efdc7a203dc8b8ae4ae901ca3226645090e93.js",
+          "bytes": 2460,
+          "sha256": "6a1faeb8de99c76c6e9ab6197a7efdc7a203dc8b8ae4ae901ca3226645090e93",
+          "producer": "passive Network.getResponseBody"
+        },
+        {
+          "url": {
+            "origin": "https://static.egcdn.com",
+            "path": "/frontend/evo/r2/js/624.5b2384db.js"
+          },
+          "file": "cdn/22fbc6e0dc238c3e97900c0de6198599f9580fa4f83e2f48cb621fafa566e9ab.js",
+          "bytes": 8901,
+          "sha256": "22fbc6e0dc238c3e97900c0de6198599f9580fa4f83e2f48cb621fafa566e9ab",
+          "producer": "passive Network.getResponseBody"
+        }
+      ],
+      "frame_count": 109,
+      "recording_sha256": "1b51cbade15cf4c3ee0056560cb25127529631f43964d34705bca280097ce441",
+      "network_sha256": "d8a4cc824b00d8c9c39c488ef0920dee831cdfd5a412c8c67b0094ea3f66a7c4",
+      "artifacts": [
+        {
+          "path": "research/evidence/parallel-craps-v1/successor/binding-probe-1.json",
+          "sha256": "dfaac011c4d6ce14f06af810cf1fff778ae4166ec5d403aa45b2a37ed83a048f"
+        },
+        {
+          "path": "research/evidence/parallel-craps-v1/successor/contexts.json",
+          "sha256": "cfb754511e64e257ead4904c843f721f4f391ec958901a0b8572a662ae75010b"
+        },
+        {
+          "path": "research/evidence/parallel-craps-v1/successor/driver.mjs",
+          "sha256": "8d8b9b180e3e0f1cbcb6a9c04fe0392a1f9b6571a4a4ddfe26d8babc9f4091b2"
+        },
+        {
+          "path": "research/evidence/parallel-craps-v1/successor/final-observed-state.json",
+          "sha256": "b511ea5c7d81e6d924d1120d6c76cdf0e582831e82a7279355c81158fd559140"
+        },
+        {
+          "path": "research/evidence/parallel-craps-v1/successor/final-observed-state.png",
+          "sha256": "ff98acd2d5ef2717c2f636c7b792640d662bb4926678659867b0e0f117037b76"
+        },
+        {
+          "path": "research/evidence/parallel-craps-v1/successor/launch-failure.json",
+          "sha256": "aa49dea2c0ac4e7ddd872d98e634bf462cc629d3f11ed7d35dbdf35a9d6dec02"
+        },
+        {
+          "path": "research/evidence/parallel-craps-v1/successor/network.json",
+          "sha256": "d8a4cc824b00d8c9c39c488ef0920dee831cdfd5a412c8c67b0094ea3f66a7c4"
+        },
+        {
+          "path": "research/evidence/parallel-craps-v1/successor/ordinary-entry.json",
+          "sha256": "46d6f07fa8a900afdc7d5039a87f12013cd403678f2447a4701874127e0675fe"
+        },
+        {
+          "path": "research/evidence/parallel-craps-v1/successor/ordinary-entry.png",
+          "sha256": "231ff38dcdddabb5c3cac6b5ded1f851067faf25edf4adda54d14f1606096771"
+        },
+        {
+          "path": "research/evidence/parallel-craps-v1/successor/ownership.json",
+          "sha256": "1803811e70f590cbd1e97c535524125fe4d449331223aa7c8c88ef1a5bef2888"
+        },
+        {
+          "path": "research/evidence/parallel-craps-v1/successor/recording.json",
+          "sha256": "1b51cbade15cf4c3ee0056560cb25127529631f43964d34705bca280097ce441"
+        },
+        {
+          "path": "research/evidence/parallel-craps-v1/successor/run.py",
+          "sha256": "aef0d0a1c04f610353ad427f36a0fe3568d6c32e0f462413a9d1505e38203c34"
+        },
+        {
+          "path": "research/evidence/parallel-craps-v1/successor/runner-result.json",
+          "sha256": "16df5d73b17b5f2d47f1030aea334d4892be6a8eb699bc9f89c069a738d79576"
+        }
+      ],
+      "terminal_owned_custody": true,
+      "submitted_rolls": 0,
+      "limitation": "Readiness expired: (()=>{const e=document.querySelector('[data-role=\"footer-perspective-chip-stack\"]'),c=document.querySelector('canvas'),chip=document.querySelector('[data-role=\"chip\"]');if(!e||!c||!chip)return false;const r=e.getBoundingClientRect(),s=getComputedStyle(e);return s.visibility==='visible'&&Number(s.opacity)===1&&getComputedStyle(chip).visibility==='visible'&&r.bottom<=c.getBoundingClientRect().bottom+.5})()"
+    },
+    {
+      "raw_prefix": "research/evidence/parallel-craps-v1/complete-attempt",
+      "ordinary_bet_receipts": [],
+      "snapshots": [
+        {
+          "name": "ordinary-entry",
+          "path": "research/evidence/parallel-craps-v1/complete-attempt/ordinary-entry.json",
+          "sha256": "068e0cfbc2dab0b6a96e06fd29250a4d089195ec3212d77c76082cb85c07b6aa",
+          "image_path": "research/evidence/parallel-craps-v1/complete-attempt/ordinary-entry.png",
+          "image_sha256": "31b6279109fd8a3ce0d780edfc702449a525c0434c9724bd600d0f87a9bc4e5f",
+          "time_ms": 1791941068478,
+          "wallet_cents": 100000,
+          "footer_cents": 0,
+          "point": "off"
+        },
+        {
+          "name": "final-observed-state",
+          "path": "research/evidence/parallel-craps-v1/complete-attempt/final-observed-state.json",
+          "sha256": "bde5574d09e5653431b0f2888cc9c6dc90d2b99985390effa9f8312cf9986cb7",
+          "image_path": "research/evidence/parallel-craps-v1/complete-attempt/final-observed-state.png",
+          "image_sha256": "f6160d5c0b8ba6377be3b7c054c1e920bf04e7bf7dbc44ffaa80ffb4e8dee143",
+          "time_ms": 1791941118747,
+          "wallet_cents": 100000,
+          "footer_cents": 0,
+          "point": "off"
+        }
+      ],
+      "sources": [
+        {
+          "url": {
+            "origin": "https://static.egcdn.com",
+            "path": "/frontend/evo/r2/js/promotions.e30f678f.js"
+          },
+          "file": "cdn/59b2406635e793f6af8b485ff4fe9965520ec6b533b5041a114ee459f06efccf.js",
+          "bytes": 7785,
+          "sha256": "59b2406635e793f6af8b485ff4fe9965520ec6b533b5041a114ee459f06efccf",
+          "producer": "passive Network.getResponseBody"
+        },
+        {
+          "url": {
+            "origin": "https://static.egcdn.com",
+            "path": "/frontend/evo/r2/js/vendor.86bf9fe6.js"
+          },
+          "file": "cdn/a57b74f55a170666160f3b7ae0dabebbed974a4420aeace9d5482b7690b5fd43.js",
+          "bytes": 407535,
+          "sha256": "a57b74f55a170666160f3b7ae0dabebbed974a4420aeace9d5482b7690b5fd43",
+          "producer": "passive Network.getResponseBody"
+        },
+        {
+          "url": {
+            "origin": "https://static.egcdn.com",
+            "path": "/frontend/evo/r2/js/commons.03ff498a.js"
+          },
+          "file": "cdn/0542bf2c99ab5fd345c6ac886261f98dcbc5f05e78babbafff9b019ae05cf2a1.js",
+          "bytes": 2518167,
+          "sha256": "0542bf2c99ab5fd345c6ac886261f98dcbc5f05e78babbafff9b019ae05cf2a1",
+          "producer": "passive Network.getResponseBody"
+        },
+        {
+          "url": {
+            "origin": "https://static.egcdn.com",
+            "path": "/frontend/evo/r2/js/vendor.86bf9fe6.js"
+          },
+          "file": "cdn/a57b74f55a170666160f3b7ae0dabebbed974a4420aeace9d5482b7690b5fd43.js",
+          "bytes": 407535,
+          "sha256": "a57b74f55a170666160f3b7ae0dabebbed974a4420aeace9d5482b7690b5fd43",
+          "producer": "passive Network.getResponseBody"
+        },
+        {
+          "url": {
+            "origin": "https://static.egcdn.com",
+            "path": "/frontend/evo/r2/js/promotions.e30f678f.js"
+          },
+          "file": "cdn/59b2406635e793f6af8b485ff4fe9965520ec6b533b5041a114ee459f06efccf.js",
+          "bytes": 7785,
+          "sha256": "59b2406635e793f6af8b485ff4fe9965520ec6b533b5041a114ee459f06efccf",
+          "producer": "passive Network.getResponseBody"
+        },
+        {
+          "url": {
+            "origin": "https://static.egcdn.com",
+            "path": "/frontend/evo/r2/js/commons.03ff498a.js"
+          },
+          "file": "cdn/0542bf2c99ab5fd345c6ac886261f98dcbc5f05e78babbafff9b019ae05cf2a1.js",
+          "bytes": 2518167,
+          "sha256": "0542bf2c99ab5fd345c6ac886261f98dcbc5f05e78babbafff9b019ae05cf2a1",
+          "producer": "passive Network.getResponseBody"
+        },
+        {
+          "url": {
+            "origin": "https://static.egcdn.com",
+            "path": "/frontend/evo/r2/js/commons.rng.632c0937.js"
+          },
+          "file": "cdn/15044f6ee9b2f8d56db11fc868f69f76c5c340d88c4015800bb80a0ef33ac3f8.js",
+          "bytes": 2320216,
+          "sha256": "15044f6ee9b2f8d56db11fc868f69f76c5c340d88c4015800bb80a0ef33ac3f8",
+          "producer": "passive Network.getResponseBody"
+        },
+        {
+          "url": {
+            "origin": "https://static.egcdn.com",
+            "path": "/frontend/evo/r2/js/rngcraps.6bbff499.js"
+          },
+          "file": "cdn/7978b174d8bd6140b020819de2e81ed880bd35c11f8fbd8b9d69ae205a28f458.js",
+          "bytes": 1408200,
+          "sha256": "7978b174d8bd6140b020819de2e81ed880bd35c11f8fbd8b9d69ae205a28f458",
+          "producer": "passive Network.getResponseBody"
+        },
+        {
+          "url": {
+            "origin": "https://static.egcdn.com",
+            "path": "/frontend/sound-tech/ecas-distribution/provider.3746b8f0.js"
+          },
+          "file": "cdn/3746b8f0ddd6ee878d1855d2ac34d49d0cd39c52f86fcad89e74bc8b22863284.js",
+          "bytes": 257415,
+          "sha256": "3746b8f0ddd6ee878d1855d2ac34d49d0cd39c52f86fcad89e74bc8b22863284",
+          "producer": "passive Network.getResponseBody"
+        },
+        {
+          "url": {
+            "origin": "https://static.egcdn.com",
+            "path": "/frontend/evo/r2/js/380.d0ea07a0.js"
+          },
+          "file": "cdn/dd657dbe227ff57951ae3c627c020890c58f30305468297461f56f3f5cd26302.js",
+          "bytes": 3447,
+          "sha256": "dd657dbe227ff57951ae3c627c020890c58f30305468297461f56f3f5cd26302",
+          "producer": "passive Network.getResponseBody"
+        },
+        {
+          "url": {
+            "origin": "https://static.egcdn.com",
+            "path": "/frontend/evo/r2/js/1107.06233d82.js"
+          },
+          "file": "cdn/ff6feda2e792c6d0c73b6b47d6b955c7a497c26589e55d017582a80ad072fffa.js",
+          "bytes": 746,
+          "sha256": "ff6feda2e792c6d0c73b6b47d6b955c7a497c26589e55d017582a80ad072fffa",
+          "producer": "passive Network.getResponseBody"
+        },
+        {
+          "url": {
+            "origin": "https://static.egcdn.com",
+            "path": "/frontend/evo/r2/js/495.944ca6a6.js"
+          },
+          "file": "cdn/efd589d111554538af94736a63f1934ca1fb661534ca6cc006eaf7dbca918863.js",
+          "bytes": 12515,
+          "sha256": "efd589d111554538af94736a63f1934ca1fb661534ca6cc006eaf7dbca918863",
+          "producer": "passive Network.getResponseBody"
+        },
+        {
+          "url": {
+            "origin": "https://static.egcdn.com",
+            "path": "/frontend/evo/r2/js/484.ab189c7e.js"
+          },
+          "file": "cdn/dcf06950f18076a871abbf3208db17be7b0db6260d52d8223f694cb57b2dbdfa.js",
+          "bytes": 579,
+          "sha256": "dcf06950f18076a871abbf3208db17be7b0db6260d52d8223f694cb57b2dbdfa",
+          "producer": "passive Network.getResponseBody"
+        },
+        {
+          "url": {
+            "origin": "https://static.egcdn.com",
+            "path": "/frontend/evo/r2/js/263.c844390d.js"
+          },
+          "file": "cdn/c915cd15bcf5b2479ec12de816616f96cc47a98d6fbfaea00f848f49aa3fade2.js",
+          "bytes": 7520,
+          "sha256": "c915cd15bcf5b2479ec12de816616f96cc47a98d6fbfaea00f848f49aa3fade2",
+          "producer": "passive Network.getResponseBody"
+        },
+        {
+          "url": {
+            "origin": "https://static.egcdn.com",
+            "path": "/frontend/evo/r2/js/414.495378c5.js"
+          },
+          "file": "cdn/ecdefa3d4522e816fe17649999e41e027d538f7f13f7d7bdb196a81bbb0577a0.js",
+          "bytes": 48410,
+          "sha256": "ecdefa3d4522e816fe17649999e41e027d538f7f13f7d7bdb196a81bbb0577a0",
+          "producer": "passive Network.getResponseBody"
+        },
+        {
+          "url": {
+            "origin": "https://static.egcdn.com",
+            "path": "/frontend/evo/r2/js/671.903a66a4.js"
+          },
+          "file": "cdn/84246ae57d48f5228f8c62406103dda823ea2134e745478ca541a2d1f4b8a1aa.js",
+          "bytes": 241017,
+          "sha256": "84246ae57d48f5228f8c62406103dda823ea2134e745478ca541a2d1f4b8a1aa",
+          "producer": "passive Network.getResponseBody"
+        },
+        {
+          "url": {
+            "origin": "https://static.egcdn.com",
+            "path": "/frontend/evo/r2/js/174.adf4241d.js"
+          },
+          "file": "cdn/97fe44f0ac8f8d9c956da29cbce3f0451a9ee6904ab7d6b68d921aff23f3ab12.js",
+          "bytes": 9903,
+          "sha256": "97fe44f0ac8f8d9c956da29cbce3f0451a9ee6904ab7d6b68d921aff23f3ab12",
+          "producer": "passive Network.getResponseBody"
+        },
+        {
+          "url": {
+            "origin": "https://static.egcdn.com",
+            "path": "/frontend/evo/r2/js/182.10784a39.js"
+          },
+          "file": "cdn/9d12635d3fb7850589d1b963422536b025d8a4eca141647e7fbf55749b3ba3ad.js",
+          "bytes": 77110,
+          "sha256": "9d12635d3fb7850589d1b963422536b025d8a4eca141647e7fbf55749b3ba3ad",
+          "producer": "passive Network.getResponseBody"
+        },
+        {
+          "url": {
+            "origin": "https://static.egcdn.com",
+            "path": "/frontend/evo/r2/js/craps.DicePhysicsUtils.3cb0d876.js"
+          },
+          "file": "cdn/a15176337883304c61a12dea05153d39ccdec18c75bfcd76923ff7d6f595f604.js",
+          "bytes": 135479,
+          "sha256": "a15176337883304c61a12dea05153d39ccdec18c75bfcd76923ff7d6f595f604",
+          "producer": "passive Network.getResponseBody"
+        },
+        {
+          "url": {
+            "origin": "https://static.egcdn.com",
+            "path": "/frontend/evo/r2/js/629.ee44791b.js"
+          },
+          "file": "cdn/1f93002d15a094f7c35e9f7de9dde7aab4ef73f8aceddb445678d2e1427bb4b3.js",
+          "bytes": 2486,
+          "sha256": "1f93002d15a094f7c35e9f7de9dde7aab4ef73f8aceddb445678d2e1427bb4b3",
+          "producer": "passive Network.getResponseBody"
+        },
+        {
+          "url": {
+            "origin": "https://static.egcdn.com",
+            "path": "/frontend/evo/r2/js/1024.ce0ea1e6.js"
+          },
+          "file": "cdn/d19266f0488fab5638b101339353fa2195ed338ad60a11fcf40593eb58ffd597.js",
+          "bytes": 1097,
+          "sha256": "d19266f0488fab5638b101339353fa2195ed338ad60a11fcf40593eb58ffd597",
+          "producer": "passive Network.getResponseBody"
+        },
+        {
+          "url": {
+            "origin": "https://static.egcdn.com",
+            "path": "/frontend/evo/r2/js/1151.c4326d9e.js"
+          },
+          "file": "cdn/43d0a9e033a320ee8edc0e94e91185724836668991c88bce9a0dc4a821047d87.js",
+          "bytes": 1032,
+          "sha256": "43d0a9e033a320ee8edc0e94e91185724836668991c88bce9a0dc4a821047d87",
+          "producer": "passive Network.getResponseBody"
+        },
+        {
+          "url": {
+            "origin": "https://static.egcdn.com",
+            "path": "/frontend/evo/r2/js/534.ae77a404.js"
+          },
+          "file": "cdn/30a921f55dbfad3b9e9905ab1573af2596260bc9fb406aa5ad4bf0ed05fd30db.js",
+          "bytes": 647,
+          "sha256": "30a921f55dbfad3b9e9905ab1573af2596260bc9fb406aa5ad4bf0ed05fd30db",
+          "producer": "passive Network.getResponseBody"
+        },
+        {
+          "url": {
+            "origin": "https://static.egcdn.com",
+            "path": "/frontend/evo/r2/js/1132.3bf32205.js"
+          },
+          "file": "cdn/7d14cb47cffc01a8af24144ba09380ac359a778eb6e1b33a965ca699cb10cd65.js",
+          "bytes": 1333,
+          "sha256": "7d14cb47cffc01a8af24144ba09380ac359a778eb6e1b33a965ca699cb10cd65",
+          "producer": "passive Network.getResponseBody"
+        },
+        {
+          "url": {
+            "origin": "https://static.egcdn.com",
+            "path": "/frontend/evo/r2/js/473.ea617176.js"
+          },
+          "file": "cdn/6a1faeb8de99c76c6e9ab6197a7efdc7a203dc8b8ae4ae901ca3226645090e93.js",
+          "bytes": 2460,
+          "sha256": "6a1faeb8de99c76c6e9ab6197a7efdc7a203dc8b8ae4ae901ca3226645090e93",
+          "producer": "passive Network.getResponseBody"
+        },
+        {
+          "url": {
+            "origin": "https://static.egcdn.com",
+            "path": "/frontend/evo/r2/js/624.5b2384db.js"
+          },
+          "file": "cdn/22fbc6e0dc238c3e97900c0de6198599f9580fa4f83e2f48cb621fafa566e9ab.js",
+          "bytes": 8901,
+          "sha256": "22fbc6e0dc238c3e97900c0de6198599f9580fa4f83e2f48cb621fafa566e9ab",
+          "producer": "passive Network.getResponseBody"
+        }
+      ],
+      "frame_count": 123,
+      "recording_sha256": "8a02d55076cbf9ca44d4cb0c85ad903ecc9517390505d5be59968c2e50c6f3c3",
+      "network_sha256": "b0aaddc9bf47800b84f8020a02e0ff0b2088d2b1b58b9e9d685e2fc80603deef",
+      "artifacts": [
+        {
+          "path": "research/evidence/parallel-craps-v1/complete-attempt/binding-probe-1.json",
+          "sha256": "6262c68db63bafc37ceabb79ac1700f74cd44573a83c4517d37dfe0777905e79"
+        },
+        {
+          "path": "research/evidence/parallel-craps-v1/complete-attempt/contexts.json",
+          "sha256": "59de1f176a8e159bc8d253a2e0403a4e27a2ccdfc063b541e8969165f39568bd"
+        },
+        {
+          "path": "research/evidence/parallel-craps-v1/complete-attempt/driver.mjs",
+          "sha256": "02c4c0b4455da8d071b39b1b997cc1132e7ad395a9059aee79e512ec39f420b5"
+        },
+        {
+          "path": "research/evidence/parallel-craps-v1/complete-attempt/final-observed-state.json",
+          "sha256": "bde5574d09e5653431b0f2888cc9c6dc90d2b99985390effa9f8312cf9986cb7"
+        },
+        {
+          "path": "research/evidence/parallel-craps-v1/complete-attempt/final-observed-state.png",
+          "sha256": "f6160d5c0b8ba6377be3b7c054c1e920bf04e7bf7dbc44ffaa80ffb4e8dee143"
+        },
+        {
+          "path": "research/evidence/parallel-craps-v1/complete-attempt/launch-failure.json",
+          "sha256": "0569b71e139058542e4b7c5ed20fcef604397728169d5d1036ea6839cf11d860"
+        },
+        {
+          "path": "research/evidence/parallel-craps-v1/complete-attempt/network.json",
+          "sha256": "b0aaddc9bf47800b84f8020a02e0ff0b2088d2b1b58b9e9d685e2fc80603deef"
+        },
+        {
+          "path": "research/evidence/parallel-craps-v1/complete-attempt/ordinary-entry.json",
+          "sha256": "068e0cfbc2dab0b6a96e06fd29250a4d089195ec3212d77c76082cb85c07b6aa"
+        },
+        {
+          "path": "research/evidence/parallel-craps-v1/complete-attempt/ordinary-entry.png",
+          "sha256": "31b6279109fd8a3ce0d780edfc702449a525c0434c9724bd600d0f87a9bc4e5f"
+        },
+        {
+          "path": "research/evidence/parallel-craps-v1/complete-attempt/ownership.json",
+          "sha256": "8a56f5171cbea6a04716241839c1079399807f1a1101b4dea75c0dbfbcb070c9"
+        },
+        {
+          "path": "research/evidence/parallel-craps-v1/complete-attempt/recording.json",
+          "sha256": "8a02d55076cbf9ca44d4cb0c85ad903ecc9517390505d5be59968c2e50c6f3c3"
+        },
+        {
+          "path": "research/evidence/parallel-craps-v1/complete-attempt/run.py",
+          "sha256": "55954018bb2dbb81a6a57afdf1eaf3e81515b359b79ddb50b0b1fca0ff42442c"
+        },
+        {
+          "path": "research/evidence/parallel-craps-v1/complete-attempt/runner-result.json",
+          "sha256": "7380ef60534d6bdb388880bb9ee9c56cedfcee6c457f9669ba7809e8c59bfa82"
+        }
+      ],
+      "terminal_owned_custody": true,
+      "submitted_rolls": 0,
+      "limitation": "Three ordinary scene wake attempts did not restore betting"
+    }
+  ],
+  "installed_rea": "6.2.0",
+  "source_docs_rea": "6.4.0",
+  "installed_help_and_schema_retained": true,
+  "rea_passive_parent_inspection": "failed invalid_request; retained, not successful REA observation",
+  "baseline": "no-preference motion, default allowed service workers; passive Network/DOM/timestamped screencast; no response/RNG/wallet/timing changes",
+  "fresh_rounds": 0,
+  "settlements": 0,
+  "new_full_journey_ledger_closures": 0,
+  "source_frame_timing_qualification": "timestamped everyNthFrame2 JPEG samples only; no exact cadence/video qualification",
+  "limitations": [
+    "First collector incorrectly expected incremental chips=.5 for stacked total; source sent current PassLine=1, which is corroborated by the new gray$1 canvaschip and wallet999",
+    "Two bounded successor attempts did not restore scene controls after ordinary idle touch; no betting/roll followed",
+    "No ordinary undo/settlement/restored-controls capture from this slice; no full journey or win/loss closure",
+    "New native odds chooser, gold/PANEL chip badge and250ms white arrival are deliberate keyboard/presentation adaptations",
+    "Existing source capture debt, working-settings variants, manual shooting and1,325-case completeness remain open"
+  ]
+}

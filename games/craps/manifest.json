@@ -1,0 +1,44 @@
+{
+  "schema_version": 1,
+  "game_id": "craps",
+  "title": "First Person Craps",
+  "entry_url": "https://games.evolution.com/first-person/first-person-craps/",
+  "variants": [
+    {
+      "variant_id": "craps.us-ny.en-GB.usd.rngcraps-795c3bbe",
+      "roster_state": "28-base-and-24-odds-discovered; ordinary-odds-attachments-open",
+      "capture": "partial-ordinary-and-tutorial",
+      "specification": "partial-evidence-linked",
+      "terminal": "playable-capture-linked-slices; full-parity-open",
+      "engine_integration": "deferred-until-eleven-clients",
+      "required_cases": 1325,
+      "verified_by_mode": {
+        "normal-demo": 49,
+        "tutorial": 28
+      }
+    },
+    {
+      "variant_id": "craps.usd.rngcraps-6bbff499",
+      "source_build": "rngcraps.6bbff499",
+      "source_sha256": "7978b174d8bd6140b020819de2e81ed880bd35c11f8fbd8b9d69ae205a28f458",
+      "currency": "USD",
+      "jurisdiction": "Current launcher permitted the ordinary demo; exact jurisdiction not independently retained",
+      "locale": "English visible; exact locale not independently retained",
+      "coverage_ledger": "coverage-6bbff499.json",
+      "required_cases": 1325,
+      "verified_by_mode": {
+        "normal-demo": 28
+      },
+      "remaining_cases": 1297,
+      "capture": "partial-independent-ordinary; no historical build inheritance",
+      "specification": "partial-evidence-linked",
+      "terminal": "Source-linked replays plus chip precision and settled gross-win strip;261tests/145retained+12additionalREAprocesses/1221semanticchecks/12colorreadbacks; complete-fidelity-open",
+      "engine_integration": "deferred-until-eleven-reference-clients",
+      "open_wallet_restoration": "Come5/DC5 odds point-hit final server100025 and visible99900 diverge; Q-WALLET-SYNC-6BBFF499",
+      "latest_source_extension": "../validation/catalog-comparison/craps-core-mixed-11-evidence.json",
+      "latest_terminal_successor": "../validation/catalog-comparison/craps-reveal-correction-admission.json"
+    }
+  ],
+  "coverage_inheritance": "none; configuration and variant require independent witnesses",
+  "scope_reference": "../../REA.md"
+}

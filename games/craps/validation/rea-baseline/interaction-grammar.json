@@ -1,0 +1,135 @@
+{
+ "source": "this campaign's own inputs and observer logs (raw/surfaces-desktop, raw/surfaces-desktop2) and the reference's How To Play text (private copy); every observed row names its evidence",
+ "controls": [
+  {
+   "action": "select chip",
+   "input": "click a chip in the rail; number keys 1..7 (key 1 = lowest)",
+   "observed": "key 2 selected the $1 chip",
+   "evidence": "raw/surfaces-desktop/grammar/g5-key2.png"
+  },
+  {
+   "action": "place",
+   "input": "click/tap a bet spot",
+   "observed": "each click adds the selected chip; balance debits and TOTAL BET rises in the same frame",
+   "evidence": "raw/surfaces-desktop/grammar/explore.json"
+  },
+  {
+   "action": "hover",
+   "input": "pointer over a spot",
+   "observed": "the spot lightens; a dark tooltip names the rule (Pass/Come \"Bet on 7, 11\", odds \"Roll 4 before 7\", puck \"Point Number\", My Numbers \"Bet on bet spots winning on 6\")",
+   "evidence": "raw/surfaces-desktop/hover-sheet.png, raw/surfaces-desktop2/odds-sheet.png"
+  },
+  {
+   "action": "My Numbers",
+   "input": "hover / click a total 2..12 in the right column",
+   "observed": "hover highlights every spot that wins on that total; the column shows the book's net for each total (+$1, -$2 ...); help: click bets all highlighted spots; the last result is highlighted yellow",
+   "evidence": "raw/surfaces-desktop/grammar-sheet.png"
+  },
+  {
+   "action": "undo",
+   "input": "click Undo; Ctrl/Cmd+Z, Delete, Backspace",
+   "observed": "removes the last action (a Double counts as one action: Backspace after Space returned $4 to $2)",
+   "evidence": "raw/surfaces-desktop/grammar/explore.json"
+  },
+  {
+   "action": "clear all",
+   "input": "hold Undo",
+   "observed": "all bets cleared 1.21 s after the press (help says hold 3 s for the keys)",
+   "evidence": "raw/surfaces-desktop/undo-hold.json"
+  },
+  {
+   "action": "double",
+   "input": "click x2; Space",
+   "observed": "doubles every bet ($1 -> $2; Space $2 -> $4)",
+   "evidence": "raw/surfaces-desktop/grammar/explore.json"
+  },
+  {
+   "action": "repeat",
+   "input": "click the repeat button (gold circular arrows) that replaces x2 after a resolved roll until a chip is placed",
+   "observed": "shown after every roll (repeat-button role); help: repeats all bets of the previous round",
+   "evidence": "raw/explore/r1/explore.json"
+  },
+  {
+   "action": "roll",
+   "input": "click ROLL (desktop: right of the chip rail; phone portrait: centred below it)",
+   "observed": "press feedback 0.14 s; the HUD rail slides down and fades over about 0.4 s (desktop) before the camera moves",
+   "evidence": "cadence-bands.json"
+  },
+  {
+   "action": "take odds",
+   "input": "click the round odds spot that appears beside a Pass/Come chip once its point is set",
+   "observed": "shows the true-odds ratio (2:1 on 4); places the selected chip; a second click at the 1x cap changed nothing and showed no message",
+   "evidence": "raw/surfaces-desktop2/odds-sheet.png"
+  },
+  {
+   "action": "move a bet",
+   "input": "drag a placed chip to another spot",
+   "observed": "Field chip moved to Come, total unchanged; a drag onto the footer did not remove the chip (help: drop outside the grid removes)",
+   "evidence": "raw/surfaces-desktop/grammar-sheet.png"
+  },
+  {
+   "action": "shoot dice",
+   "input": "Craps menu > Shoot dice; then click the dice bowl on the near rail; press the dice in the glowing ring and pull back toward the player; release",
+   "observed": "the bowl opens and the camera flies to the aiming pose; a drag away from the table shot the dice (release to result 3.5 s); a drag toward the table or too short does nothing (code: valid when the pull is >= 0.12 m and within an angle of the throw axis; invalid aim springs back in 0.2 s)",
+   "evidence": "raw/surfaces-desktop/shoot5-sheet.png"
+  },
+  {
+   "action": "menu toggles",
+   "input": "Craps menu",
+   "observed": "Easy mode; Keep Winning Bets; Shoot dice; Turn off bets: For next roll only (quota 10) and During Come Out; Learn Craps (tutorial). All off by default",
+   "evidence": "raw/explore/menu-desktop.png"
+  }
+ ],
+ "refusals": [
+  {
+   "when": "Pass Line or Don't Pass clicked while the puck is ON",
+   "signal": "tooltip \"Wait for Come Out roll\" at the pointer; no debit",
+   "evidence": "raw/surfaces-desktop/grammar/explore.json, raw/surfaces-desktop2/odds-place/explore.json"
+  },
+  {
+   "when": "ROLL with no bet",
+   "signal": "tooltip \"Place your bets first\" above ROLL",
+   "evidence": "raw/surfaces-desktop2/odds1/after1.png"
+  },
+  {
+   "when": "Easy mode with unsupported bets placed",
+   "signal": "tooltip \"Some of your placed bets are not supported in Easy Mode\" in the menu",
+   "evidence": "raw/surfaces-desktop2/easy-tut.png"
+  },
+  {
+   "when": "odds at the 1x cap",
+   "signal": "none observed",
+   "evidence": "raw/surfaces-desktop2/odds-place/explore.json"
+  },
+  {
+   "when": "unavailable spots by phase",
+   "signal": "spots that cannot take a bet are drawn dimmed: puck OFF dims Come and Don't Come, puck ON dims Pass Line and Don't Pass",
+   "evidence": "raw/explore/start-c1c2.png"
+  },
+  {
+   "when": "any refusal (code)",
+   "signal": "a \"warning\" notification plays clickingFail",
+   "evidence": "raw/bundle-extracts/sound-triggers.js"
+  }
+ ],
+ "idle": [
+  {
+   "after_ms": 10000,
+   "what": "idle tour: HUD hides and the camera tours the room (screenSaverTimeout 10000)",
+   "evidence": "raw/explore/r1-contact.png"
+  },
+  {
+   "after_ms": 180000,
+   "what": "SESSION EXPIRED dialog (idleGameTimeout 180000)",
+   "evidence": "raw/surfaces-desktop2/session-expired-after-idle.png"
+  }
+ ],
+ "result_presentation": {
+  "message": "top-centre panel over the felt: the two dice faces and the total (e.g. 6), the total line fading in over about 0.33 s; on a net win a second line \"YOU WIN $X\" (gross amount returned) with a gold gradient",
+  "win_banner_rule": "shown only when the roll is a net win for the player (7 with Pass + Field showed only \"7\": Pass +$0.50 against Field -$0.50)",
+  "wallet": "balance credited and TOTAL BET relabelled LAST WIN $X in the same frame as the result; LAST WIN reverts to TOTAL BET when a new chip is placed",
+  "chips": "winning chips are highlighted on their spots and paid beside them (pink stack on Field in the Shoot dice capture); losing one-roll chips are removed; Pass/Come chips stay as contracts; a Come bet travels to its number",
+  "puck": "moves after the chip animations: OFF->ON flips then slides to the point box; ON->OFF slides then flips; drop 1.5 s on first appearance",
+  "history": "roll history strip (top centre desktop, top full-width phone): the newest roll as two dice, older rolls as totals"
+ }
+}

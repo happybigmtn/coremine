@@ -1,0 +1,438 @@
+{
+  "id": "normal-roster-stable-v2",
+  "mode": "normal-demo",
+  "actions": [
+    {
+      "id": "win.4-hover",
+      "kind": "hover",
+      "x": 0.292,
+      "y": 0.375,
+      "ms": 350,
+      "capture": false
+    },
+    {
+      "id": "win.4-place",
+      "kind": "canvas",
+      "x": 0.292,
+      "y": 0.375,
+      "target_id": "craps.win.4",
+      "expect_total_delta": 0.5
+    },
+    {
+      "id": "win.5-hover",
+      "kind": "hover",
+      "x": 0.348,
+      "y": 0.375,
+      "ms": 350,
+      "capture": false
+    },
+    {
+      "id": "win.5-place",
+      "kind": "canvas",
+      "x": 0.348,
+      "y": 0.375,
+      "target_id": "craps.win.5",
+      "expect_total_delta": 0.5
+    },
+    {
+      "id": "win.6-hover",
+      "kind": "hover",
+      "x": 0.408,
+      "y": 0.375,
+      "ms": 350,
+      "capture": false
+    },
+    {
+      "id": "win.6-place",
+      "kind": "canvas",
+      "x": 0.408,
+      "y": 0.375,
+      "target_id": "craps.win.6",
+      "expect_total_delta": 0.5
+    },
+    {
+      "id": "win.8-hover",
+      "kind": "hover",
+      "x": 0.465,
+      "y": 0.375,
+      "ms": 350,
+      "capture": false
+    },
+    {
+      "id": "win.8-place",
+      "kind": "canvas",
+      "x": 0.465,
+      "y": 0.375,
+      "target_id": "craps.win.8",
+      "expect_total_delta": 0.5
+    },
+    {
+      "id": "win.9-hover",
+      "kind": "hover",
+      "x": 0.525,
+      "y": 0.375,
+      "ms": 350,
+      "capture": false
+    },
+    {
+      "id": "win.9-place",
+      "kind": "canvas",
+      "x": 0.525,
+      "y": 0.375,
+      "target_id": "craps.win.9",
+      "expect_total_delta": 0.5
+    },
+    {
+      "id": "win.10-hover",
+      "kind": "hover",
+      "x": 0.583,
+      "y": 0.375,
+      "ms": 350,
+      "capture": false
+    },
+    {
+      "id": "win.10-place",
+      "kind": "canvas",
+      "x": 0.583,
+      "y": 0.375,
+      "target_id": "craps.win.10",
+      "expect_total_delta": 0.5
+    },
+    {
+      "id": "lose.4-hover",
+      "kind": "hover",
+      "x": 0.292,
+      "y": 0.238,
+      "ms": 350,
+      "capture": false
+    },
+    {
+      "id": "lose.4-place",
+      "kind": "canvas",
+      "x": 0.292,
+      "y": 0.238,
+      "target_id": "craps.lose.4",
+      "expect_total_delta": 0.5
+    },
+    {
+      "id": "lose.5-hover",
+      "kind": "hover",
+      "x": 0.348,
+      "y": 0.238,
+      "ms": 350,
+      "capture": false
+    },
+    {
+      "id": "lose.5-place",
+      "kind": "canvas",
+      "x": 0.348,
+      "y": 0.238,
+      "target_id": "craps.lose.5",
+      "expect_total_delta": 0.5
+    },
+    {
+      "id": "lose.6-hover",
+      "kind": "hover",
+      "x": 0.408,
+      "y": 0.238,
+      "ms": 350,
+      "capture": false
+    },
+    {
+      "id": "lose.6-place",
+      "kind": "canvas",
+      "x": 0.408,
+      "y": 0.238,
+      "target_id": "craps.lose.6",
+      "expect_total_delta": 0.5
+    },
+    {
+      "id": "lose.8-hover",
+      "kind": "hover",
+      "x": 0.465,
+      "y": 0.238,
+      "ms": 350,
+      "capture": false
+    },
+    {
+      "id": "lose.8-place",
+      "kind": "canvas",
+      "x": 0.465,
+      "y": 0.238,
+      "target_id": "craps.lose.8",
+      "expect_total_delta": 0.5
+    },
+    {
+      "id": "lose.9-hover",
+      "kind": "hover",
+      "x": 0.525,
+      "y": 0.238,
+      "ms": 350,
+      "capture": false
+    },
+    {
+      "id": "lose.9-place",
+      "kind": "canvas",
+      "x": 0.525,
+      "y": 0.238,
+      "target_id": "craps.lose.9",
+      "expect_total_delta": 0.5
+    },
+    {
+      "id": "lose.10-hover",
+      "kind": "hover",
+      "x": 0.583,
+      "y": 0.238,
+      "ms": 350,
+      "capture": false
+    },
+    {
+      "id": "lose.10-place",
+      "kind": "canvas",
+      "x": 0.583,
+      "y": 0.238,
+      "target_id": "craps.lose.10",
+      "expect_total_delta": 0.5
+    },
+    {
+      "id": "hardway.4-hover",
+      "kind": "hover",
+      "x": 0.665,
+      "y": 0.235,
+      "ms": 350,
+      "capture": false
+    },
+    {
+      "id": "hardway.4-place",
+      "kind": "canvas",
+      "x": 0.665,
+      "y": 0.235,
+      "target_id": "craps.hardway.4",
+      "expect_total_delta": 0.5
+    },
+    {
+      "id": "hardway.6-hover",
+      "kind": "hover",
+      "x": 0.75,
+      "y": 0.235,
+      "ms": 350,
+      "capture": false
+    },
+    {
+      "id": "hardway.6-place",
+      "kind": "canvas",
+      "x": 0.75,
+      "y": 0.235,
+      "target_id": "craps.hardway.6",
+      "expect_total_delta": 0.5
+    },
+    {
+      "id": "hardway.8-hover",
+      "kind": "hover",
+      "x": 0.665,
+      "y": 0.347,
+      "ms": 350,
+      "capture": false
+    },
+    {
+      "id": "hardway.8-place",
+      "kind": "canvas",
+      "x": 0.665,
+      "y": 0.347,
+      "target_id": "craps.hardway.8",
+      "expect_total_delta": 0.5
+    },
+    {
+      "id": "hardway.10-hover",
+      "kind": "hover",
+      "x": 0.75,
+      "y": 0.347,
+      "ms": 350,
+      "capture": false
+    },
+    {
+      "id": "hardway.10-place",
+      "kind": "canvas",
+      "x": 0.75,
+      "y": 0.347,
+      "target_id": "craps.hardway.10",
+      "expect_total_delta": 0.5
+    },
+    {
+      "id": "pass-hover",
+      "kind": "hover",
+      "x": 0.18,
+      "y": 0.45,
+      "ms": 350,
+      "capture": false
+    },
+    {
+      "id": "pass-place",
+      "kind": "canvas",
+      "x": 0.18,
+      "y": 0.45,
+      "target_id": "craps.pass",
+      "expect_total_delta": 0.5
+    },
+    {
+      "id": "dont-pass-hover",
+      "kind": "hover",
+      "x": 0.225,
+      "y": 0.45,
+      "ms": 350,
+      "capture": false
+    },
+    {
+      "id": "dont-pass-place",
+      "kind": "canvas",
+      "x": 0.225,
+      "y": 0.45,
+      "target_id": "craps.dont-pass",
+      "expect_total_delta": 0.5
+    },
+    {
+      "id": "field-hover",
+      "kind": "hover",
+      "x": 0.465,
+      "y": 0.56,
+      "ms": 350,
+      "capture": false
+    },
+    {
+      "id": "field-place",
+      "kind": "canvas",
+      "x": 0.465,
+      "y": 0.56,
+      "target_id": "craps.field",
+      "expect_total_delta": 0.5
+    },
+    {
+      "id": "seven-hover",
+      "kind": "hover",
+      "x": 0.67,
+      "y": 0.45,
+      "ms": 350,
+      "capture": false
+    },
+    {
+      "id": "seven-place",
+      "kind": "canvas",
+      "x": 0.67,
+      "y": 0.45,
+      "target_id": "craps.seven",
+      "expect_total_delta": 0.5
+    },
+    {
+      "id": "craps-hover",
+      "kind": "hover",
+      "x": 0.753,
+      "y": 0.45,
+      "ms": 350,
+      "capture": false
+    },
+    {
+      "id": "craps-place",
+      "kind": "canvas",
+      "x": 0.753,
+      "y": 0.45,
+      "target_id": "craps.craps",
+      "expect_total_delta": 0.5
+    },
+    {
+      "id": "two-hover",
+      "kind": "hover",
+      "x": 0.675,
+      "y": 0.56,
+      "ms": 350,
+      "capture": false
+    },
+    {
+      "id": "two-place",
+      "kind": "canvas",
+      "x": 0.675,
+      "y": 0.56,
+      "target_id": "craps.two",
+      "expect_total_delta": 0.5
+    },
+    {
+      "id": "three-hover",
+      "kind": "hover",
+      "x": 0.76,
+      "y": 0.56,
+      "ms": 350,
+      "capture": false
+    },
+    {
+      "id": "three-place",
+      "kind": "canvas",
+      "x": 0.76,
+      "y": 0.56,
+      "target_id": "craps.three",
+      "expect_total_delta": 0.5
+    },
+    {
+      "id": "eleven-hover",
+      "kind": "hover",
+      "x": 0.68,
+      "y": 0.66,
+      "ms": 350,
+      "capture": false
+    },
+    {
+      "id": "eleven-place",
+      "kind": "canvas",
+      "x": 0.68,
+      "y": 0.66,
+      "target_id": "craps.eleven",
+      "expect_total_delta": 0.5
+    },
+    {
+      "id": "twelve-hover",
+      "kind": "hover",
+      "x": 0.77,
+      "y": 0.66,
+      "ms": 350,
+      "capture": false
+    },
+    {
+      "id": "twelve-place",
+      "kind": "canvas",
+      "x": 0.77,
+      "y": 0.66,
+      "target_id": "craps.twelve",
+      "expect_total_delta": 0.5
+    },
+    {
+      "id": "ce-hover",
+      "kind": "hover",
+      "x": 0.73,
+      "y": 0.762,
+      "ms": 350,
+      "capture": false
+    },
+    {
+      "id": "ce-place",
+      "kind": "canvas",
+      "x": 0.73,
+      "y": 0.762,
+      "target_id": "craps.ce",
+      "expect_total_delta": 0.5
+    },
+    {
+      "id": "come-illegal-phase",
+      "kind": "canvas",
+      "x": 0.46,
+      "y": 0.45,
+      "target_id": "craps.come",
+      "expect_total_delta": 0
+    },
+    {
+      "id": "dont-come-illegal-phase",
+      "kind": "canvas",
+      "x": 0.285,
+      "y": 0.46,
+      "target_id": "craps.dont-come",
+      "expect_total_delta": 0
+    }
+  ]
+}

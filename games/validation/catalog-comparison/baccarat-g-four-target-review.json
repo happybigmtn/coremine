@@ -1,0 +1,37 @@
+{
+  "reviewer": "adversarial",
+  "review_method": "Primary self-review; no independent certification",
+  "binary_sha256": "7ce25bc9ad88d5254a4b64de647b7fc7e5bec7733f154a8b68bc38b62cd6f628",
+  "findings": [],
+  "resolved_findings": [
+    {
+      "scenario": "GameResult balance is incorrectly treated as final winning wallet",
+      "resolution": "Literal result balance972 is pre-credit; source DOM974/restoredREBET and actual Repeat946/Undo974 bind the completion."
+    },
+    {
+      "scenario": "LAST WIN2 is misread as two active wager dollars",
+      "resolution": "Footer label and cleared board distinguish gross return from principal; native receipt separates28stake/2gross/-26net."
+    },
+    {
+      "scenario": "Banker6 losing hand is used to certify winning-six payout",
+      "resolution": "Only Banker loss and Super6 loss close; half-pay and Super6 winning branches remain open."
+    },
+    {
+      "scenario": "Diagnostic success or failed side expansion is called ordinary settlement evidence",
+      "resolution": "Diagnostic contributes zero ledger closure; v2 has no paid hand; v3 ordinary protocol/reply and wallet alone supply the new hand."
+    },
+    {
+      "scenario": "Native denomination choice silently claims source selector parity",
+      "resolution": "Native explicitly chooses1 viai2Enter; source25visual/post-wager1 and failed reselection remain unknown."
+    }
+  ],
+  "residual_risks": [
+    "Source collection before credit differs from native badges held through settlement",
+    "Source camera and cadence compressed; full visual parity unverified",
+    "Six remaining side-target placements/outcomes and G Banker wins/Super6wins/H-L open"
+  ],
+  "testing_gaps": [
+    "Only four new packaged journeys; existing same-binary28 retained with exact bytes",
+    "No full catalog reconstruction closure or later economics/engine qualification"
+  ]
+}

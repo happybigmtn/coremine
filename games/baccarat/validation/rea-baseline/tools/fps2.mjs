@@ -1,0 +1,13 @@
+import fs from 'node:fs/promises'; import { connect, attachGame, sleep } from './cdp.mjs';
+const c = await connect(); const G = await attachGame(c);
+const m = () => G.ev(`new Promise(r=>{const d=[];let p=performance.now();const f=t=>{d.push(t-p);p=t;if(d.length<180)requestAnimationFrame(f);else{d.sort((a,b)=>a-b);r(JSON.stringify({p50:d[90].toFixed(1),p90:d[162].toFixed(1)}))}};requestAnimationFrame(f)})`, 30000);
+console.log('bare', await m());
+await G.ev(await fs.readFile('./observer.js', 'utf8'));
+console.log('observer', await m());
+c.on(x => { if (x.method === 'Page.screencastFrame') c.send('Page.screencastFrameAck', { sessionId: x.params.sessionId }, G.s).catch(() => {}); });
+await c.send('Page.startScreencast', { format: 'jpeg', quality: 70, maxWidth: 1440, maxHeight: 900 }, G.s);
+console.log('observer+screencast', await m());
+await G.ev('window.__bac.stop()');
+console.log('screencast only', await m());
+await c.send('Page.stopScreencast', {}, G.s);
+c.close(); process.exit(0);

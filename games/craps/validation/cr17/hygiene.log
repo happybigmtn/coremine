@@ -1,0 +1,22 @@
+== worktrees (base main)
+/home/edgedev/Projects/edge [main] 22G
+  keep (primary checkout)
+/home/edgedev/Projects/edge-worktrees/codex-craps [g/craps/17-codex] 10G
+  keep (has commits not in main)
+/home/edgedev/Projects/edge-worktrees/craps-codex-00204e60 [g/craps/codex-00204e60] 10G
+  keep (has commits not in main)
+/home/edgedev/Projects/edge-worktrees/craps-codex-441c6358 [g/craps/codex-441c6358] 10G
+  keep (has commits not in main)
+/home/edgedev/Projects/edge-worktrees/games-craps [games/craps] 10G
+  keep (has commits not in main)
+/home/edgedev/Projects/edge-worktrees/review-craps [review/craps] 5G
+  keep (has commits not in main)
+/home/edgedev/Projects/edge-worktrees/seam-S5-review [g/seam/S5-review] 1G
+  keep (has commits not in main)
+/home/edgedev/Projects/edge-worktrees/seam-S9 [g/seam/S9] 1G
+  keep (has commits not in main)
+== merged branches without a worktree
+== report only
+research/evidence 1G (capture lane owns retention)
+== free disk 147G (floor 150G)
+free disk is below the floor: do not create worktrees or start builds

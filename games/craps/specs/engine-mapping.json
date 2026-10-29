@@ -1,0 +1,1012 @@
+{
+  "schema_version": 1,
+  "review_date": "2026-10-12",
+  "paper_rng_head": "a085ed3e1a5a49bbd4231654284e9568b4dad0c1",
+  "source_files": [
+    {
+      "path": "rust/engines/craps/src/schema/mod.rs",
+      "sha256": "517faa8665701974d8b881b2db05de9576c6c2a551da573d1ffc5a9f1216987f"
+    },
+    {
+      "path": "rust/engines/craps/src/board.rs",
+      "sha256": "35b05b79f4039987c982d6d70c92d207b67d3acfe341bae2eb75a70c8d4b410d"
+    },
+    {
+      "path": "rust/engines/craps/src/display.rs",
+      "sha256": "a7f2f7ee54b4afb42df19a67fb6d61b51cdb451481b2b89234e03aa490c59c94"
+    },
+    {
+      "path": "rust/engines/craps/src/replay.rs",
+      "sha256": "ae77d9acc317b29bad70d82012abd8a8a9e6bdf19901d25376ddb1d4e996c350"
+    },
+    {
+      "path": "clients/terminal/README.md",
+      "sha256": "27e641ce5b8abf4dd541f5b68957e47630581134c6e2e03a751788dd9b50911b"
+    }
+  ],
+  "read_only": true,
+  "integration_status": "not-implemented",
+  "mapping_exactness": "No exact-match row certified; same-family candidates require transition, economic and terminal Run comparison",
+  "money_boundary": "Evolution demo cents are local. PaperRNG authority defines production denomination, quantum and receipt amounts.",
+  "canonical_count": 40,
+  "canonical_wagers": [
+    {
+      "schema_index": 0,
+      "wager": "Next(2)",
+      "stake_quantum_engine_units": 4,
+      "phase": "ANY",
+      "classification": "translated-semantics",
+      "explanation": "Single-total next throw wager. Engine odds/quantum differ from Evolution proposition economics; obtain from canonical metadata.",
+      "adapter_status": "not-implemented",
+      "engine_source": "rust/engines/craps/src/schema/mod.rs"
+    },
+    {
+      "schema_index": 1,
+      "wager": "Next(3)",
+      "stake_quantum_engine_units": 20,
+      "phase": "ANY",
+      "classification": "translated-semantics",
+      "explanation": "Single-total next throw wager. Engine odds/quantum differ from Evolution proposition economics; obtain from canonical metadata.",
+      "adapter_status": "not-implemented",
+      "engine_source": "rust/engines/craps/src/schema/mod.rs"
+    },
+    {
+      "schema_index": 2,
+      "wager": "Next(4)",
+      "stake_quantum_engine_units": 20,
+      "phase": "ANY",
+      "classification": "added-PaperRNG-feature",
+      "explanation": "Single-total next throw wager. Engine odds/quantum differ from Evolution proposition economics; obtain from canonical metadata.",
+      "adapter_status": "not-implemented",
+      "engine_source": "rust/engines/craps/src/schema/mod.rs"
+    },
+    {
+      "schema_index": 3,
+      "wager": "Next(5)",
+      "stake_quantum_engine_units": 5,
+      "phase": "ANY",
+      "classification": "added-PaperRNG-feature",
+      "explanation": "Single-total next throw wager. Engine odds/quantum differ from Evolution proposition economics; obtain from canonical metadata.",
+      "adapter_status": "not-implemented",
+      "engine_source": "rust/engines/craps/src/schema/mod.rs"
+    },
+    {
+      "schema_index": 4,
+      "wager": "Next(6)",
+      "stake_quantum_engine_units": 100,
+      "phase": "ANY",
+      "classification": "added-PaperRNG-feature",
+      "explanation": "Single-total next throw wager. Engine odds/quantum differ from Evolution proposition economics; obtain from canonical metadata.",
+      "adapter_status": "not-implemented",
+      "engine_source": "rust/engines/craps/src/schema/mod.rs"
+    },
+    {
+      "schema_index": 5,
+      "wager": "Next(7)",
+      "stake_quantum_engine_units": 4,
+      "phase": "ANY",
+      "classification": "translated-semantics",
+      "explanation": "Single-total next throw wager. Engine odds/quantum differ from Evolution proposition economics; obtain from canonical metadata.",
+      "adapter_status": "not-implemented",
+      "engine_source": "rust/engines/craps/src/schema/mod.rs"
+    },
+    {
+      "schema_index": 6,
+      "wager": "Next(8)",
+      "stake_quantum_engine_units": 100,
+      "phase": "ANY",
+      "classification": "added-PaperRNG-feature",
+      "explanation": "Single-total next throw wager. Engine odds/quantum differ from Evolution proposition economics; obtain from canonical metadata.",
+      "adapter_status": "not-implemented",
+      "engine_source": "rust/engines/craps/src/schema/mod.rs"
+    },
+    {
+      "schema_index": 7,
+      "wager": "Next(9)",
+      "stake_quantum_engine_units": 5,
+      "phase": "ANY",
+      "classification": "added-PaperRNG-feature",
+      "explanation": "Single-total next throw wager. Engine odds/quantum differ from Evolution proposition economics; obtain from canonical metadata.",
+      "adapter_status": "not-implemented",
+      "engine_source": "rust/engines/craps/src/schema/mod.rs"
+    },
+    {
+      "schema_index": 8,
+      "wager": "Next(10)",
+      "stake_quantum_engine_units": 20,
+      "phase": "ANY",
+      "classification": "added-PaperRNG-feature",
+      "explanation": "Single-total next throw wager. Engine odds/quantum differ from Evolution proposition economics; obtain from canonical metadata.",
+      "adapter_status": "not-implemented",
+      "engine_source": "rust/engines/craps/src/schema/mod.rs"
+    },
+    {
+      "schema_index": 9,
+      "wager": "Next(11)",
+      "stake_quantum_engine_units": 20,
+      "phase": "ANY",
+      "classification": "translated-semantics",
+      "explanation": "Single-total next throw wager. Engine odds/quantum differ from Evolution proposition economics; obtain from canonical metadata.",
+      "adapter_status": "not-implemented",
+      "engine_source": "rust/engines/craps/src/schema/mod.rs"
+    },
+    {
+      "schema_index": 10,
+      "wager": "Next(12)",
+      "stake_quantum_engine_units": 4,
+      "phase": "ANY",
+      "classification": "translated-semantics",
+      "explanation": "Single-total next throw wager. Engine odds/quantum differ from Evolution proposition economics; obtain from canonical metadata.",
+      "adapter_status": "not-implemented",
+      "engine_source": "rust/engines/craps/src/schema/mod.rs"
+    },
+    {
+      "schema_index": 11,
+      "wager": "Yes(2)",
+      "stake_quantum_engine_units": 10,
+      "phase": "ANY",
+      "classification": "added-PaperRNG-feature",
+      "explanation": "Race with 7; engine economics and integer stake quantum are authoritative. Do not use Evolution Win/Lose profit ratios.",
+      "adapter_status": "not-implemented",
+      "engine_source": "rust/engines/craps/src/schema/mod.rs"
+    },
+    {
+      "schema_index": 12,
+      "wager": "Yes(3)",
+      "stake_quantum_engine_units": 20,
+      "phase": "ANY",
+      "classification": "added-PaperRNG-feature",
+      "explanation": "Race with 7; engine economics and integer stake quantum are authoritative. Do not use Evolution Win/Lose profit ratios.",
+      "adapter_status": "not-implemented",
+      "engine_source": "rust/engines/craps/src/schema/mod.rs"
+    },
+    {
+      "schema_index": 13,
+      "wager": "Yes(4)",
+      "stake_quantum_engine_units": 10,
+      "phase": "ANY",
+      "classification": "translated-semantics",
+      "explanation": "Race with 7; engine economics and integer stake quantum are authoritative. Do not use Evolution Win/Lose profit ratios.",
+      "adapter_status": "not-implemented",
+      "engine_source": "rust/engines/craps/src/schema/mod.rs"
+    },
+    {
+      "schema_index": 14,
+      "wager": "Yes(5)",
+      "stake_quantum_engine_units": 40,
+      "phase": "ANY",
+      "classification": "translated-semantics",
+      "explanation": "Race with 7; engine economics and integer stake quantum are authoritative. Do not use Evolution Win/Lose profit ratios.",
+      "adapter_status": "not-implemented",
+      "engine_source": "rust/engines/craps/src/schema/mod.rs"
+    },
+    {
+      "schema_index": 15,
+      "wager": "Yes(6)",
+      "stake_quantum_engine_units": 50,
+      "phase": "ANY",
+      "classification": "translated-semantics",
+      "explanation": "Race with 7; engine economics and integer stake quantum are authoritative. Do not use Evolution Win/Lose profit ratios.",
+      "adapter_status": "not-implemented",
+      "engine_source": "rust/engines/craps/src/schema/mod.rs"
+    },
+    {
+      "schema_index": 16,
+      "wager": "Yes(8)",
+      "stake_quantum_engine_units": 50,
+      "phase": "ANY",
+      "classification": "translated-semantics",
+      "explanation": "Race with 7; engine economics and integer stake quantum are authoritative. Do not use Evolution Win/Lose profit ratios.",
+      "adapter_status": "not-implemented",
+      "engine_source": "rust/engines/craps/src/schema/mod.rs"
+    },
+    {
+      "schema_index": 17,
+      "wager": "Yes(9)",
+      "stake_quantum_engine_units": 40,
+      "phase": "ANY",
+      "classification": "translated-semantics",
+      "explanation": "Race with 7; engine economics and integer stake quantum are authoritative. Do not use Evolution Win/Lose profit ratios.",
+      "adapter_status": "not-implemented",
+      "engine_source": "rust/engines/craps/src/schema/mod.rs"
+    },
+    {
+      "schema_index": 18,
+      "wager": "Yes(10)",
+      "stake_quantum_engine_units": 10,
+      "phase": "ANY",
+      "classification": "translated-semantics",
+      "explanation": "Race with 7; engine economics and integer stake quantum are authoritative. Do not use Evolution Win/Lose profit ratios.",
+      "adapter_status": "not-implemented",
+      "engine_source": "rust/engines/craps/src/schema/mod.rs"
+    },
+    {
+      "schema_index": 19,
+      "wager": "Yes(11)",
+      "stake_quantum_engine_units": 20,
+      "phase": "ANY",
+      "classification": "added-PaperRNG-feature",
+      "explanation": "Race with 7; engine economics and integer stake quantum are authoritative. Do not use Evolution Win/Lose profit ratios.",
+      "adapter_status": "not-implemented",
+      "engine_source": "rust/engines/craps/src/schema/mod.rs"
+    },
+    {
+      "schema_index": 20,
+      "wager": "Yes(12)",
+      "stake_quantum_engine_units": 10,
+      "phase": "ANY",
+      "classification": "added-PaperRNG-feature",
+      "explanation": "Race with 7; engine economics and integer stake quantum are authoritative. Do not use Evolution Win/Lose profit ratios.",
+      "adapter_status": "not-implemented",
+      "engine_source": "rust/engines/craps/src/schema/mod.rs"
+    },
+    {
+      "schema_index": 21,
+      "wager": "No(2)",
+      "stake_quantum_engine_units": 120,
+      "phase": "ANY",
+      "classification": "added-PaperRNG-feature",
+      "explanation": "Race with 7; engine economics and integer stake quantum are authoritative. Do not use Evolution Win/Lose profit ratios.",
+      "adapter_status": "not-implemented",
+      "engine_source": "rust/engines/craps/src/schema/mod.rs"
+    },
+    {
+      "schema_index": 22,
+      "wager": "No(3)",
+      "stake_quantum_engine_units": 60,
+      "phase": "ANY",
+      "classification": "added-PaperRNG-feature",
+      "explanation": "Race with 7; engine economics and integer stake quantum are authoritative. Do not use Evolution Win/Lose profit ratios.",
+      "adapter_status": "not-implemented",
+      "engine_source": "rust/engines/craps/src/schema/mod.rs"
+    },
+    {
+      "schema_index": 23,
+      "wager": "No(4)",
+      "stake_quantum_engine_units": 40,
+      "phase": "ANY",
+      "classification": "translated-semantics",
+      "explanation": "Race with 7; engine economics and integer stake quantum are authoritative. Do not use Evolution Win/Lose profit ratios.",
+      "adapter_status": "not-implemented",
+      "engine_source": "rust/engines/craps/src/schema/mod.rs"
+    },
+    {
+      "schema_index": 24,
+      "wager": "No(5)",
+      "stake_quantum_engine_units": 30,
+      "phase": "ANY",
+      "classification": "translated-semantics",
+      "explanation": "Race with 7; engine economics and integer stake quantum are authoritative. Do not use Evolution Win/Lose profit ratios.",
+      "adapter_status": "not-implemented",
+      "engine_source": "rust/engines/craps/src/schema/mod.rs"
+    },
+    {
+      "schema_index": 25,
+      "wager": "No(6)",
+      "stake_quantum_engine_units": 24,
+      "phase": "ANY",
+      "classification": "translated-semantics",
+      "explanation": "Race with 7; engine economics and integer stake quantum are authoritative. Do not use Evolution Win/Lose profit ratios.",
+      "adapter_status": "not-implemented",
+      "engine_source": "rust/engines/craps/src/schema/mod.rs"
+    },
+    {
+      "schema_index": 26,
+      "wager": "No(8)",
+      "stake_quantum_engine_units": 24,
+      "phase": "ANY",
+      "classification": "translated-semantics",
+      "explanation": "Race with 7; engine economics and integer stake quantum are authoritative. Do not use Evolution Win/Lose profit ratios.",
+      "adapter_status": "not-implemented",
+      "engine_source": "rust/engines/craps/src/schema/mod.rs"
+    },
+    {
+      "schema_index": 27,
+      "wager": "No(9)",
+      "stake_quantum_engine_units": 30,
+      "phase": "ANY",
+      "classification": "translated-semantics",
+      "explanation": "Race with 7; engine economics and integer stake quantum are authoritative. Do not use Evolution Win/Lose profit ratios.",
+      "adapter_status": "not-implemented",
+      "engine_source": "rust/engines/craps/src/schema/mod.rs"
+    },
+    {
+      "schema_index": 28,
+      "wager": "No(10)",
+      "stake_quantum_engine_units": 40,
+      "phase": "ANY",
+      "classification": "translated-semantics",
+      "explanation": "Race with 7; engine economics and integer stake quantum are authoritative. Do not use Evolution Win/Lose profit ratios.",
+      "adapter_status": "not-implemented",
+      "engine_source": "rust/engines/craps/src/schema/mod.rs"
+    },
+    {
+      "schema_index": 29,
+      "wager": "No(11)",
+      "stake_quantum_engine_units": 60,
+      "phase": "ANY",
+      "classification": "added-PaperRNG-feature",
+      "explanation": "Race with 7; engine economics and integer stake quantum are authoritative. Do not use Evolution Win/Lose profit ratios.",
+      "adapter_status": "not-implemented",
+      "engine_source": "rust/engines/craps/src/schema/mod.rs"
+    },
+    {
+      "schema_index": 30,
+      "wager": "No(12)",
+      "stake_quantum_engine_units": 120,
+      "phase": "ANY",
+      "classification": "added-PaperRNG-feature",
+      "explanation": "Race with 7; engine economics and integer stake quantum are authoritative. Do not use Evolution Win/Lose profit ratios.",
+      "adapter_status": "not-implemented",
+      "engine_source": "rust/engines/craps/src/schema/mod.rs"
+    },
+    {
+      "schema_index": 31,
+      "wager": "PassLine",
+      "stake_quantum_engine_units": 1,
+      "phase": "OFF",
+      "classification": "same-family-candidate",
+      "explanation": "Names overlap. Independently verify opening rules, Run termination/refunds, enabled phases, money scale and payout identity before claiming an exact match.",
+      "adapter_status": "not-implemented",
+      "engine_source": "rust/engines/craps/src/schema/mod.rs"
+    },
+    {
+      "schema_index": 32,
+      "wager": "DontPass",
+      "stake_quantum_engine_units": 1,
+      "phase": "OFF",
+      "classification": "same-family-candidate",
+      "explanation": "Names overlap. Independently verify opening rules, Run termination/refunds, enabled phases, money scale and payout identity before claiming an exact match.",
+      "adapter_status": "not-implemented",
+      "engine_source": "rust/engines/craps/src/schema/mod.rs"
+    },
+    {
+      "schema_index": 33,
+      "wager": "Come",
+      "stake_quantum_engine_units": 1,
+      "phase": "ON",
+      "classification": "same-family-candidate",
+      "explanation": "Names overlap. Independently verify opening rules, Run termination/refunds, enabled phases, money scale and payout identity before claiming an exact match.",
+      "adapter_status": "not-implemented",
+      "engine_source": "rust/engines/craps/src/schema/mod.rs"
+    },
+    {
+      "schema_index": 34,
+      "wager": "DontCome",
+      "stake_quantum_engine_units": 1,
+      "phase": "ON",
+      "classification": "same-family-candidate",
+      "explanation": "Names overlap. Independently verify opening rules, Run termination/refunds, enabled phases, money scale and payout identity before claiming an exact match.",
+      "adapter_status": "not-implemented",
+      "engine_source": "rust/engines/craps/src/schema/mod.rs"
+    },
+    {
+      "schema_index": 35,
+      "wager": "Field",
+      "stake_quantum_engine_units": 1,
+      "phase": "ANY",
+      "classification": "same-family-candidate",
+      "explanation": "Names overlap. Independently verify opening rules, Run termination/refunds, enabled phases, money scale and payout identity before claiming an exact match.",
+      "adapter_status": "not-implemented",
+      "engine_source": "rust/engines/craps/src/schema/mod.rs"
+    },
+    {
+      "schema_index": 36,
+      "wager": "Hardway(Four)",
+      "stake_quantum_engine_units": 1,
+      "phase": "ANY",
+      "classification": "same-family-candidate",
+      "explanation": "Names overlap. Independently verify opening rules, Run termination/refunds, enabled phases, money scale and payout identity before claiming an exact match.",
+      "adapter_status": "not-implemented",
+      "engine_source": "rust/engines/craps/src/schema/mod.rs"
+    },
+    {
+      "schema_index": 37,
+      "wager": "Hardway(Six)",
+      "stake_quantum_engine_units": 1,
+      "phase": "ANY",
+      "classification": "same-family-candidate",
+      "explanation": "Names overlap. Independently verify opening rules, Run termination/refunds, enabled phases, money scale and payout identity before claiming an exact match.",
+      "adapter_status": "not-implemented",
+      "engine_source": "rust/engines/craps/src/schema/mod.rs"
+    },
+    {
+      "schema_index": 38,
+      "wager": "Hardway(Eight)",
+      "stake_quantum_engine_units": 1,
+      "phase": "ANY",
+      "classification": "same-family-candidate",
+      "explanation": "Names overlap. Independently verify opening rules, Run termination/refunds, enabled phases, money scale and payout identity before claiming an exact match.",
+      "adapter_status": "not-implemented",
+      "engine_source": "rust/engines/craps/src/schema/mod.rs"
+    },
+    {
+      "schema_index": 39,
+      "wager": "Hardway(Ten)",
+      "stake_quantum_engine_units": 1,
+      "phase": "ANY",
+      "classification": "same-family-candidate",
+      "explanation": "Names overlap. Independently verify opening rules, Run termination/refunds, enabled phases, money scale and payout identity before claiming an exact match.",
+      "adapter_status": "not-implemented",
+      "engine_source": "rust/engines/craps/src/schema/mod.rs"
+    }
+  ],
+  "evolution_base_count": 28,
+  "evolution_attached_odds_count": 24,
+  "evolution_targets": [
+    {
+      "evolution_target": "craps.pass",
+      "canonical_candidates": [
+        "PassLine"
+      ],
+      "classification": "same-family-candidate",
+      "note": "Verify all transitions and engine terminal-refund policy; no exact-match claim yet.",
+      "status": "open"
+    },
+    {
+      "evolution_target": "craps.dont-pass",
+      "canonical_candidates": [
+        "DontPass"
+      ],
+      "classification": "same-family-candidate",
+      "note": "Verify all transitions and engine terminal-refund policy; no exact-match claim yet.",
+      "status": "open"
+    },
+    {
+      "evolution_target": "craps.come",
+      "canonical_candidates": [
+        "Come"
+      ],
+      "classification": "same-family-candidate",
+      "note": "Verify all transitions and engine terminal-refund policy; no exact-match claim yet.",
+      "status": "open"
+    },
+    {
+      "evolution_target": "craps.dont-come",
+      "canonical_candidates": [
+        "DontCome"
+      ],
+      "classification": "same-family-candidate",
+      "note": "Verify all transitions and engine terminal-refund policy; no exact-match claim yet.",
+      "status": "open"
+    },
+    {
+      "evolution_target": "craps.field",
+      "canonical_candidates": [
+        "Field"
+      ],
+      "classification": "same-family-candidate",
+      "note": "Verify all transitions and engine terminal-refund policy; no exact-match claim yet.",
+      "status": "open"
+    },
+    {
+      "evolution_target": "craps.seven",
+      "canonical_candidates": [
+        "Next(7)"
+      ],
+      "classification": "translated-semantics",
+      "note": "Outcome label overlaps; engine profit, phase, limits and quantum must replace demo rules.",
+      "status": "open"
+    },
+    {
+      "evolution_target": "craps.craps",
+      "canonical_candidates": [],
+      "classification": "unsupported",
+      "note": "No canonical aggregate proposition. Any decomposition would require explicit approved economics; not a direct substitution.",
+      "status": "open"
+    },
+    {
+      "evolution_target": "craps.two",
+      "canonical_candidates": [
+        "Next(2)"
+      ],
+      "classification": "translated-semantics",
+      "note": "Outcome label overlaps; engine profit, phase, limits and quantum must replace demo rules.",
+      "status": "open"
+    },
+    {
+      "evolution_target": "craps.three",
+      "canonical_candidates": [
+        "Next(3)"
+      ],
+      "classification": "translated-semantics",
+      "note": "Outcome label overlaps; engine profit, phase, limits and quantum must replace demo rules.",
+      "status": "open"
+    },
+    {
+      "evolution_target": "craps.eleven",
+      "canonical_candidates": [
+        "Next(11)"
+      ],
+      "classification": "translated-semantics",
+      "note": "Outcome label overlaps; engine profit, phase, limits and quantum must replace demo rules.",
+      "status": "open"
+    },
+    {
+      "evolution_target": "craps.twelve",
+      "canonical_candidates": [
+        "Next(12)"
+      ],
+      "classification": "translated-semantics",
+      "note": "Outcome label overlaps; engine profit, phase, limits and quantum must replace demo rules.",
+      "status": "open"
+    },
+    {
+      "evolution_target": "craps.ce",
+      "canonical_candidates": [],
+      "classification": "unsupported",
+      "note": "No canonical aggregate proposition. Any decomposition would require explicit approved economics; not a direct substitution.",
+      "status": "open"
+    },
+    {
+      "evolution_target": "craps.win.4",
+      "canonical_candidates": [
+        "Yes(4)"
+      ],
+      "classification": "translated-semantics",
+      "note": "Different economics, working policy and committed Run lifecycle. Never silently coerce.",
+      "status": "open"
+    },
+    {
+      "evolution_target": "craps.win.5",
+      "canonical_candidates": [
+        "Yes(5)"
+      ],
+      "classification": "translated-semantics",
+      "note": "Different economics, working policy and committed Run lifecycle. Never silently coerce.",
+      "status": "open"
+    },
+    {
+      "evolution_target": "craps.win.6",
+      "canonical_candidates": [
+        "Yes(6)"
+      ],
+      "classification": "translated-semantics",
+      "note": "Different economics, working policy and committed Run lifecycle. Never silently coerce.",
+      "status": "open"
+    },
+    {
+      "evolution_target": "craps.win.8",
+      "canonical_candidates": [
+        "Yes(8)"
+      ],
+      "classification": "translated-semantics",
+      "note": "Different economics, working policy and committed Run lifecycle. Never silently coerce.",
+      "status": "open"
+    },
+    {
+      "evolution_target": "craps.win.9",
+      "canonical_candidates": [
+        "Yes(9)"
+      ],
+      "classification": "translated-semantics",
+      "note": "Different economics, working policy and committed Run lifecycle. Never silently coerce.",
+      "status": "open"
+    },
+    {
+      "evolution_target": "craps.win.10",
+      "canonical_candidates": [
+        "Yes(10)"
+      ],
+      "classification": "translated-semantics",
+      "note": "Different economics, working policy and committed Run lifecycle. Never silently coerce.",
+      "status": "open"
+    },
+    {
+      "evolution_target": "craps.lose.4",
+      "canonical_candidates": [
+        "No(4)"
+      ],
+      "classification": "translated-semantics",
+      "note": "Different economics, working policy and committed Run lifecycle. Never silently coerce.",
+      "status": "open"
+    },
+    {
+      "evolution_target": "craps.lose.5",
+      "canonical_candidates": [
+        "No(5)"
+      ],
+      "classification": "translated-semantics",
+      "note": "Different economics, working policy and committed Run lifecycle. Never silently coerce.",
+      "status": "open"
+    },
+    {
+      "evolution_target": "craps.lose.6",
+      "canonical_candidates": [
+        "No(6)"
+      ],
+      "classification": "translated-semantics",
+      "note": "Different economics, working policy and committed Run lifecycle. Never silently coerce.",
+      "status": "open"
+    },
+    {
+      "evolution_target": "craps.lose.8",
+      "canonical_candidates": [
+        "No(8)"
+      ],
+      "classification": "translated-semantics",
+      "note": "Different economics, working policy and committed Run lifecycle. Never silently coerce.",
+      "status": "open"
+    },
+    {
+      "evolution_target": "craps.lose.9",
+      "canonical_candidates": [
+        "No(9)"
+      ],
+      "classification": "translated-semantics",
+      "note": "Different economics, working policy and committed Run lifecycle. Never silently coerce.",
+      "status": "open"
+    },
+    {
+      "evolution_target": "craps.lose.10",
+      "canonical_candidates": [
+        "No(10)"
+      ],
+      "classification": "translated-semantics",
+      "note": "Different economics, working policy and committed Run lifecycle. Never silently coerce.",
+      "status": "open"
+    },
+    {
+      "evolution_target": "craps.hardway.4",
+      "canonical_candidates": [
+        "Hardway(4)"
+      ],
+      "classification": "same-family-candidate",
+      "note": "Verify all transitions and engine terminal-refund policy; no exact-match claim yet.",
+      "status": "open"
+    },
+    {
+      "evolution_target": "craps.hardway.6",
+      "canonical_candidates": [
+        "Hardway(6)"
+      ],
+      "classification": "same-family-candidate",
+      "note": "Verify all transitions and engine terminal-refund policy; no exact-match claim yet.",
+      "status": "open"
+    },
+    {
+      "evolution_target": "craps.hardway.8",
+      "canonical_candidates": [
+        "Hardway(8)"
+      ],
+      "classification": "same-family-candidate",
+      "note": "Verify all transitions and engine terminal-refund policy; no exact-match claim yet.",
+      "status": "open"
+    },
+    {
+      "evolution_target": "craps.hardway.10",
+      "canonical_candidates": [
+        "Hardway(10)"
+      ],
+      "classification": "same-family-candidate",
+      "note": "Verify all transitions and engine terminal-refund policy; no exact-match claim yet.",
+      "status": "open"
+    },
+    {
+      "evolution_target": "craps.odds.pass.4",
+      "canonical_candidates": [],
+      "classification": "unsupported",
+      "note": "No attached-odds wager in the current canonical Wager enum. Preserve separate parent contract identity; no synthetic production odds.",
+      "status": "open"
+    },
+    {
+      "evolution_target": "craps.odds.pass.5",
+      "canonical_candidates": [],
+      "classification": "unsupported",
+      "note": "No attached-odds wager in the current canonical Wager enum. Preserve separate parent contract identity; no synthetic production odds.",
+      "status": "open"
+    },
+    {
+      "evolution_target": "craps.odds.pass.6",
+      "canonical_candidates": [],
+      "classification": "unsupported",
+      "note": "No attached-odds wager in the current canonical Wager enum. Preserve separate parent contract identity; no synthetic production odds.",
+      "status": "open"
+    },
+    {
+      "evolution_target": "craps.odds.pass.8",
+      "canonical_candidates": [],
+      "classification": "unsupported",
+      "note": "No attached-odds wager in the current canonical Wager enum. Preserve separate parent contract identity; no synthetic production odds.",
+      "status": "open"
+    },
+    {
+      "evolution_target": "craps.odds.pass.9",
+      "canonical_candidates": [],
+      "classification": "unsupported",
+      "note": "No attached-odds wager in the current canonical Wager enum. Preserve separate parent contract identity; no synthetic production odds.",
+      "status": "open"
+    },
+    {
+      "evolution_target": "craps.odds.pass.10",
+      "canonical_candidates": [],
+      "classification": "unsupported",
+      "note": "No attached-odds wager in the current canonical Wager enum. Preserve separate parent contract identity; no synthetic production odds.",
+      "status": "open"
+    },
+    {
+      "evolution_target": "craps.odds.dont-pass.4",
+      "canonical_candidates": [],
+      "classification": "unsupported",
+      "note": "No attached-odds wager in the current canonical Wager enum. Preserve separate parent contract identity; no synthetic production odds.",
+      "status": "open"
+    },
+    {
+      "evolution_target": "craps.odds.dont-pass.5",
+      "canonical_candidates": [],
+      "classification": "unsupported",
+      "note": "No attached-odds wager in the current canonical Wager enum. Preserve separate parent contract identity; no synthetic production odds.",
+      "status": "open"
+    },
+    {
+      "evolution_target": "craps.odds.dont-pass.6",
+      "canonical_candidates": [],
+      "classification": "unsupported",
+      "note": "No attached-odds wager in the current canonical Wager enum. Preserve separate parent contract identity; no synthetic production odds.",
+      "status": "open"
+    },
+    {
+      "evolution_target": "craps.odds.dont-pass.8",
+      "canonical_candidates": [],
+      "classification": "unsupported",
+      "note": "No attached-odds wager in the current canonical Wager enum. Preserve separate parent contract identity; no synthetic production odds.",
+      "status": "open"
+    },
+    {
+      "evolution_target": "craps.odds.dont-pass.9",
+      "canonical_candidates": [],
+      "classification": "unsupported",
+      "note": "No attached-odds wager in the current canonical Wager enum. Preserve separate parent contract identity; no synthetic production odds.",
+      "status": "open"
+    },
+    {
+      "evolution_target": "craps.odds.dont-pass.10",
+      "canonical_candidates": [],
+      "classification": "unsupported",
+      "note": "No attached-odds wager in the current canonical Wager enum. Preserve separate parent contract identity; no synthetic production odds.",
+      "status": "open"
+    },
+    {
+      "evolution_target": "craps.odds.come.4",
+      "canonical_candidates": [],
+      "classification": "unsupported",
+      "note": "No attached-odds wager in the current canonical Wager enum. Preserve separate parent contract identity; no synthetic production odds.",
+      "status": "open"
+    },
+    {
+      "evolution_target": "craps.odds.come.5",
+      "canonical_candidates": [],
+      "classification": "unsupported",
+      "note": "No attached-odds wager in the current canonical Wager enum. Preserve separate parent contract identity; no synthetic production odds.",
+      "status": "open"
+    },
+    {
+      "evolution_target": "craps.odds.come.6",
+      "canonical_candidates": [],
+      "classification": "unsupported",
+      "note": "No attached-odds wager in the current canonical Wager enum. Preserve separate parent contract identity; no synthetic production odds.",
+      "status": "open"
+    },
+    {
+      "evolution_target": "craps.odds.come.8",
+      "canonical_candidates": [],
+      "classification": "unsupported",
+      "note": "No attached-odds wager in the current canonical Wager enum. Preserve separate parent contract identity; no synthetic production odds.",
+      "status": "open"
+    },
+    {
+      "evolution_target": "craps.odds.come.9",
+      "canonical_candidates": [],
+      "classification": "unsupported",
+      "note": "No attached-odds wager in the current canonical Wager enum. Preserve separate parent contract identity; no synthetic production odds.",
+      "status": "open"
+    },
+    {
+      "evolution_target": "craps.odds.come.10",
+      "canonical_candidates": [],
+      "classification": "unsupported",
+      "note": "No attached-odds wager in the current canonical Wager enum. Preserve separate parent contract identity; no synthetic production odds.",
+      "status": "open"
+    },
+    {
+      "evolution_target": "craps.odds.dont-come.4",
+      "canonical_candidates": [],
+      "classification": "unsupported",
+      "note": "No attached-odds wager in the current canonical Wager enum. Preserve separate parent contract identity; no synthetic production odds.",
+      "status": "open"
+    },
+    {
+      "evolution_target": "craps.odds.dont-come.5",
+      "canonical_candidates": [],
+      "classification": "unsupported",
+      "note": "No attached-odds wager in the current canonical Wager enum. Preserve separate parent contract identity; no synthetic production odds.",
+      "status": "open"
+    },
+    {
+      "evolution_target": "craps.odds.dont-come.6",
+      "canonical_candidates": [],
+      "classification": "unsupported",
+      "note": "No attached-odds wager in the current canonical Wager enum. Preserve separate parent contract identity; no synthetic production odds.",
+      "status": "open"
+    },
+    {
+      "evolution_target": "craps.odds.dont-come.8",
+      "canonical_candidates": [],
+      "classification": "unsupported",
+      "note": "No attached-odds wager in the current canonical Wager enum. Preserve separate parent contract identity; no synthetic production odds.",
+      "status": "open"
+    },
+    {
+      "evolution_target": "craps.odds.dont-come.9",
+      "canonical_candidates": [],
+      "classification": "unsupported",
+      "note": "No attached-odds wager in the current canonical Wager enum. Preserve separate parent contract identity; no synthetic production odds.",
+      "status": "open"
+    },
+    {
+      "evolution_target": "craps.odds.dont-come.10",
+      "canonical_candidates": [],
+      "classification": "unsupported",
+      "note": "No attached-odds wager in the current canonical Wager enum. Preserve separate parent contract identity; no synthetic production odds.",
+      "status": "open"
+    }
+  ],
+  "controls": [
+    {
+      "evolution_control": "craps.control.chip.0-50",
+      "classification": "presentation-candidate",
+      "paper_behavior": "Presentation-only where available; discover exact metadata/receipt dependency before enabling.",
+      "status": "open"
+    },
+    {
+      "evolution_control": "craps.control.chip.1",
+      "classification": "presentation-candidate",
+      "paper_behavior": "Presentation-only where available; discover exact metadata/receipt dependency before enabling.",
+      "status": "open"
+    },
+    {
+      "evolution_control": "craps.control.chip.2",
+      "classification": "presentation-candidate",
+      "paper_behavior": "Presentation-only where available; discover exact metadata/receipt dependency before enabling.",
+      "status": "open"
+    },
+    {
+      "evolution_control": "craps.control.chip.5",
+      "classification": "presentation-candidate",
+      "paper_behavior": "Presentation-only where available; discover exact metadata/receipt dependency before enabling.",
+      "status": "open"
+    },
+    {
+      "evolution_control": "craps.control.chip.25",
+      "classification": "presentation-candidate",
+      "paper_behavior": "Presentation-only where available; discover exact metadata/receipt dependency before enabling.",
+      "status": "open"
+    },
+    {
+      "evolution_control": "craps.control.chip.100",
+      "classification": "presentation-candidate",
+      "paper_behavior": "Presentation-only where available; discover exact metadata/receipt dependency before enabling.",
+      "status": "open"
+    },
+    {
+      "evolution_control": "craps.control.chip.500",
+      "classification": "presentation-candidate",
+      "paper_behavior": "Presentation-only where available; discover exact metadata/receipt dependency before enabling.",
+      "status": "open"
+    },
+    {
+      "evolution_control": "craps.control.amount-entry-discovery",
+      "classification": "presentation-candidate",
+      "paper_behavior": "Presentation-only where available; discover exact metadata/receipt dependency before enabling.",
+      "status": "open"
+    },
+    {
+      "evolution_control": "craps.control.decrement-discovery",
+      "classification": "presentation-candidate",
+      "paper_behavior": "Presentation-only where available; discover exact metadata/receipt dependency before enabling.",
+      "status": "open"
+    },
+    {
+      "evolution_control": "craps.control.undo",
+      "classification": "translated-semantics",
+      "paper_behavior": "Translate to engine-authorized draft/Run/replay actions; no edits or outcome selection after commitment.",
+      "status": "open"
+    },
+    {
+      "evolution_control": "craps.control.double",
+      "classification": "translated-semantics",
+      "paper_behavior": "Translate to engine-authorized draft/Run/replay actions; no edits or outcome selection after commitment.",
+      "status": "open"
+    },
+    {
+      "evolution_control": "craps.control.repeat",
+      "classification": "translated-semantics",
+      "paper_behavior": "Translate to engine-authorized draft/Run/replay actions; no edits or outcome selection after commitment.",
+      "status": "open"
+    },
+    {
+      "evolution_control": "craps.control.clear",
+      "classification": "translated-semantics",
+      "paper_behavior": "Translate to engine-authorized draft/Run/replay actions; no edits or outcome selection after commitment.",
+      "status": "open"
+    },
+    {
+      "evolution_control": "craps.control.full-mode",
+      "classification": "presentation-candidate",
+      "paper_behavior": "Presentation-only where available; discover exact metadata/receipt dependency before enabling.",
+      "status": "open"
+    },
+    {
+      "evolution_control": "craps.control.easy-mode",
+      "classification": "presentation-candidate",
+      "paper_behavior": "Presentation-only where available; discover exact metadata/receipt dependency before enabling.",
+      "status": "open"
+    },
+    {
+      "evolution_control": "craps.control.keep-winners",
+      "classification": "translated-semantics",
+      "paper_behavior": "Translate to engine-authorized draft/Run/replay actions; no edits or outcome selection after commitment.",
+      "status": "open"
+    },
+    {
+      "evolution_control": "craps.control.shoot-dice",
+      "classification": "translated-semantics",
+      "paper_behavior": "Translate to engine-authorized draft/Run/replay actions; no edits or outcome selection after commitment.",
+      "status": "open"
+    },
+    {
+      "evolution_control": "craps.control.off-next",
+      "classification": "translated-semantics",
+      "paper_behavior": "Translate to engine-authorized draft/Run/replay actions; no edits or outcome selection after commitment.",
+      "status": "open"
+    },
+    {
+      "evolution_control": "craps.control.off-next-quota",
+      "classification": "presentation-candidate",
+      "paper_behavior": "Presentation-only where available; discover exact metadata/receipt dependency before enabling.",
+      "status": "open"
+    },
+    {
+      "evolution_control": "craps.control.off-come-out",
+      "classification": "translated-semantics",
+      "paper_behavior": "Translate to engine-authorized draft/Run/replay actions; no edits or outcome selection after commitment.",
+      "status": "open"
+    },
+    {
+      "evolution_control": "craps.control.speed-discovery",
+      "classification": "presentation-candidate",
+      "paper_behavior": "Presentation-only where available; discover exact metadata/receipt dependency before enabling.",
+      "status": "open"
+    },
+    {
+      "evolution_control": "craps.control.volume",
+      "classification": "presentation-candidate",
+      "paper_behavior": "Presentation-only where available; discover exact metadata/receipt dependency before enabling.",
+      "status": "open"
+    },
+    {
+      "evolution_control": "craps.control.help",
+      "classification": "presentation-candidate",
+      "paper_behavior": "Presentation-only where available; discover exact metadata/receipt dependency before enabling.",
+      "status": "open"
+    },
+    {
+      "evolution_control": "craps.control.limits",
+      "classification": "presentation-candidate",
+      "paper_behavior": "Presentation-only where available; discover exact metadata/receipt dependency before enabling.",
+      "status": "open"
+    },
+    {
+      "evolution_control": "craps.control.history",
+      "classification": "presentation-candidate",
+      "paper_behavior": "Presentation-only where available; discover exact metadata/receipt dependency before enabling.",
+      "status": "open"
+    },
+    {
+      "evolution_control": "craps.control.fullscreen",
+      "classification": "presentation-candidate",
+      "paper_behavior": "Presentation-only where available; discover exact metadata/receipt dependency before enabling.",
+      "status": "open"
+    }
+  ]
+}

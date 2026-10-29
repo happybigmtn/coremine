@@ -1,0 +1,18 @@
+{
+  "id": "discovery-v1",
+  "actions": [
+    {
+      "kind": "wait_for",
+      "selector": "[data-role=loading-screen]",
+      "state": "hidden",
+      "id": "ready",
+      "rea": true
+    },
+    {
+      "kind": "click",
+      "selector": "[data-role=help-button]",
+      "id": "help",
+      "rea": true
+    }
+  ]
+}

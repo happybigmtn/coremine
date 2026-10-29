@@ -1,0 +1,155 @@
+{
+  "executable": "/home/r/Coding/Evolution/target/debug/evolution-terminal",
+  "arguments": [
+    "--replay",
+    "games/dragon-tiger/fixtures/ordinary-controls-tiger-dragon-journey-9a7ef72b.json",
+    "--theme",
+    "casino",
+    "--reduced-motion"
+  ],
+  "working_directory": "/home/r/Coding/Evolution",
+  "environment": {
+    "TERM": "xterm-256color",
+    "COLORTERM": "truecolor",
+    "XDG_CONFIG_HOME": "/home/r/Coding/Evolution/research/evidence/terminal/suite-catalog-v6/config",
+    "NO_COLOR": "",
+    "CLICOLOR_FORCE": "1"
+  },
+  "terminal": {
+    "columns": 132,
+    "rows": 40,
+    "scrollback": 100
+  },
+  "events": [
+    {
+      "at_ms": 150,
+      "type": "input",
+      "data": "i2\r"
+    },
+    {
+      "at_ms": 300,
+      "type": "input",
+      "data": "bd\r"
+    },
+    {
+      "at_ms": 420,
+      "type": "input",
+      "data": "bt\r"
+    },
+    {
+      "at_ms": 540,
+      "type": "input",
+      "data": "bti\r"
+    },
+    {
+      "at_ms": 660,
+      "type": "input",
+      "data": "bst\r"
+    },
+    {
+      "at_ms": 1000,
+      "type": "input",
+      "data": " "
+    },
+    {
+      "at_ms": 3900,
+      "type": "input",
+      "data": " "
+    },
+    {
+      "at_ms": 4300,
+      "type": "input",
+      "data": "u"
+    },
+    {
+      "at_ms": 4650,
+      "type": "input",
+      "data": " "
+    },
+    {
+      "at_ms": 5100,
+      "type": "input",
+      "data": " "
+    },
+    {
+      "at_ms": 7950,
+      "type": "input",
+      "data": "v"
+    },
+    {
+      "at_ms": 8150,
+      "type": "input",
+      "data": "\u001b[B"
+    },
+    {
+      "at_ms": 8350,
+      "type": "input",
+      "data": "\u001b"
+    },
+    {
+      "at_ms": 8700,
+      "type": "input",
+      "data": "bd\r"
+    },
+    {
+      "at_ms": 8850,
+      "type": "input",
+      "data": "bt\r"
+    },
+    {
+      "at_ms": 9000,
+      "type": "input",
+      "data": "bti\r"
+    },
+    {
+      "at_ms": 9150,
+      "type": "input",
+      "data": "bst\r"
+    },
+    {
+      "at_ms": 9500,
+      "type": "input",
+      "data": "d"
+    },
+    {
+      "at_ms": 9900,
+      "type": "input",
+      "data": "u"
+    },
+    {
+      "at_ms": 10300,
+      "type": "input",
+      "data": "x"
+    },
+    {
+      "at_ms": 10700,
+      "type": "input",
+      "data": " "
+    },
+    {
+      "at_ms": 11100,
+      "type": "input",
+      "data": " "
+    },
+    {
+      "at_ms": 11500,
+      "type": "input",
+      "data": "u"
+    },
+    {
+      "at_ms": 11900,
+      "type": "input",
+      "data": "q"
+    }
+  ],
+  "timeout_ms": 20000,
+  "idle_timeout_ms": 20000,
+  "settle_ms": 150,
+  "limits": {
+    "output_bytes": 15000000,
+    "files": 100,
+    "file_bytes": 1000000,
+    "processes": 100,
+    "filesystem_depth": 2
+  }
+}

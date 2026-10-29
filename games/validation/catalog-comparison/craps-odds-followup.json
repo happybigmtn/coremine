@@ -1,0 +1,571 @@
+{
+  "schema_version": 1,
+  "game_id": "craps",
+  "finding_id": "AUD-006",
+  "classification": "unresolved capture; historical contradiction retained",
+  "status": "Bounded fresh ordinary capture unable to establish accepted Pass wager; no new odds settlement witness",
+  "bound": {
+    "maximum_active_browser_minutes": 15,
+    "maximum_fresh_sessions": 2,
+    "maximum_actual_rolls": 12,
+    "actual_fresh_sessions": 2,
+    "actual_completed_rolls": 0,
+    "accepted_wagers": 0,
+    "active_browser_start_utc": "2026-10-13T03:28:29.255Z",
+    "active_browser_stop_utc": "2026-10-13T03:40:08Z",
+    "elapsed_browser_minutes_upper_bound": 11.66,
+    "stop_reason": "Both permitted profiles used; repeated attributable no-debit/no-receipt native attempts; no rare-outcome or manual-shoot chase"
+  },
+  "completion": {
+    "capture": "Scoped ordinary Pass/odds acceptance and settlement blocked by current companion input/readiness behavior; fresh iframe/CDN/startup acquired",
+    "specification": "Limitation addendum complete; no rules newly established, existing specification/ledger unchanged",
+    "terminal_validation": "Not run: no qualified new ordinary witness, no fixture manufactured",
+    "engine_integration": "Deferred; no PaperRNG/EDGE/onchain work"
+  },
+  "baseline": {
+    "observation_mode": "normal-demo",
+    "reduced_motion": "no-preference",
+    "service_workers": "normal/allow fresh owned Chromium",
+    "viewport": {
+      "width": 941,
+      "height": 1063,
+      "device_scale_factor": 2
+    },
+    "passive_prelaunch_network": true,
+    "timestamped_continuous_frames": true,
+    "total_frames": 1654,
+    "outcome_session_synthesis": false,
+    "debugger_pause_V8_timing_patch": false,
+    "manual_shoot_attempts": 0,
+    "limitations": "Read-only REA page inspections included. Later native chip locator scrolled/clipped embedding and canvas y changed; retain raw geometry, do not claim camera/animation parity."
+  },
+  "schema_boundary": {
+    "installed_REA": "6.2.0",
+    "installed_package": {
+      "path": "/home/r/.npm/_npx/af752b90495482d7/node_modules/rea-agents/package.json",
+      "sha256": "6eb8d762ec057c872d33c6924ce04b13e4a059abd778f25f650eee51da12b1b4"
+    },
+    "installed_browser_schema": {
+      "path": "research/evidence/catalog-comparison/environment/browserScenarioInputSchema.json",
+      "sha256": "be4a8e65cc843bcb0f936c0c1ee748d73c71726328f3157d3f341193c8439966"
+    },
+    "newer_6_4_source_docs_not_installed_capability": true
+  },
+  "sessions": [
+    {
+      "session": "session-1",
+      "started_at": "2026-10-13T03:28:29.255Z",
+      "duration_ms": 146032.83812099998,
+      "frames": 437,
+      "all_frame_sha_verified": true,
+      "max_frame_gap_ms": 2535.020969000001,
+      "network_events": 78,
+      "dropped_network_events": 0,
+      "actual_completed_rolls": 0,
+      "roll_attempt_counter": 1,
+      "roll_counter_limitation": "Counter increments before click; first-session counter1 is a failed command, not a roll",
+      "accepted_wagers": 0,
+      "SET_CHIPS_events": [],
+      "state_event_indices": [
+        10
+      ],
+      "unique_state_identities": 1,
+      "initial_point": "off",
+      "initial_balance_cents": 100000,
+      "final_balance_cents": 100000,
+      "final_active_cents": 0,
+      "failures": [
+        {
+          "command_kind": "canvas",
+          "command_id": "pass-place",
+          "error": "State readiness deadline",
+          "at_ms": 67355.546518
+        },
+        {
+          "command_kind": "roll",
+          "command_id": "roll1-establish",
+          "error": "locator.click: Timeout 30000ms exceeded.",
+          "at_ms": 100543.992014
+        }
+      ],
+      "recording": {
+        "path": "research/evidence/catalog-comparison/craps-odds/session-1/recording.json",
+        "sha256": "4898be27b48324a2c30104e255a248141552bbea355ec352db2c0a9f4764a8a9"
+      },
+      "network": {
+        "path": "research/evidence/catalog-comparison/craps-odds/session-1/websocket.json",
+        "sha256": "9beadd057edba11f8ba4bfd727a6afdeafa5dd33856be0578593e1c5aa83aca5"
+      },
+      "source_manifest": {
+        "path": "research/evidence/catalog-comparison/craps-odds/session-1/cdn-sources.json",
+        "sha256": "c83149a52e04731424a705238dee0906b88b038a3278772044946d41324b2ed6"
+      },
+      "source_artifacts": [
+        {
+          "url": {
+            "origin": "https://static.egcdn.com",
+            "path": "/frontend/evo/r2/js/rngcraps.795c3bbe.js"
+          },
+          "status": 200,
+          "file": "cdn/18fef90dfef183f540e76424314459e6d52db77aa768ef6ae383fe010df20332.js",
+          "bytes": 1338999,
+          "sha256": "18fef90dfef183f540e76424314459e6d52db77aa768ef6ae383fe010df20332",
+          "producer": "passive Network.getResponseBody"
+        },
+        {
+          "url": {
+            "origin": "https://static.egcdn.com",
+            "path": "/frontend/evo/r2/js/craps.DicePhysicsUtils.7d911fa6.js"
+          },
+          "status": 200,
+          "file": "cdn/6c26275ef3dfdb1f34ae2f51dcc313a74480e49544c74296f67c17b4e521fcc1.js",
+          "bytes": 135481,
+          "sha256": "6c26275ef3dfdb1f34ae2f51dcc313a74480e49544c74296f67c17b4e521fcc1",
+          "producer": "passive Network.getResponseBody"
+        }
+      ],
+      "snapshots": [
+        {
+          "path": "research/evidence/catalog-comparison/craps-odds/session-1/product-state.json",
+          "sha256": "3ce1460becb830153461a4116355a293f7abd8a69359b2e1cb657451d097ad64",
+          "at_ms": 939.8257580000001,
+          "balance_cents": 100000,
+          "total_bet_cents": 0
+        },
+        {
+          "path": "research/evidence/catalog-comparison/craps-odds/session-1/ordinary-entry-state.json",
+          "sha256": "1ccbfdd656dad9f4d69f800801fa53da569046f5257549fd0f3cb69047542078",
+          "at_ms": 9735.269146,
+          "balance_cents": 100000,
+          "total_bet_cents": 0
+        },
+        {
+          "path": "research/evidence/catalog-comparison/craps-odds/session-1/approach-table-state.json",
+          "sha256": "8c661034adc0ddc3830439f7f4230737439ad84c9a064be31f21e65d64ab739d",
+          "at_ms": 42861.444690000004,
+          "balance_cents": 100000,
+          "total_bet_cents": 0
+        },
+        {
+          "path": "research/evidence/catalog-comparison/craps-odds/session-1/close-table-ready-state.json",
+          "sha256": "cbfb3a78d89021ed0cfb1d391ac7b1bae88129edcc800cfab763cd293f0bcdf1",
+          "at_ms": 45710.274956,
+          "balance_cents": 100000,
+          "total_bet_cents": 0
+        },
+        {
+          "path": "research/evidence/catalog-comparison/craps-odds/session-1/pass-place-failure-state.json",
+          "sha256": "d94a698d48a1255e8135951047b97605640853f4f1ea5c4c87e6e4311a0cbe1a",
+          "at_ms": 67927.854617,
+          "balance_cents": 100000,
+          "total_bet_cents": 0
+        },
+        {
+          "path": "research/evidence/catalog-comparison/craps-odds/session-1/roll1-establish-failure-state.json",
+          "sha256": "cffb32d4f48607beb401989a4235ed27d18892ab376d207f9752b6751f6ad907",
+          "at_ms": 100933.434076,
+          "balance_cents": 100000,
+          "total_bet_cents": 0
+        }
+      ]
+    },
+    {
+      "session": "session-2",
+      "started_at": "2026-10-13T03:30:58.678Z",
+      "duration_ms": 549023.393257,
+      "frames": 1217,
+      "all_frame_sha_verified": true,
+      "max_frame_gap_ms": 3202.4823689999757,
+      "network_events": 257,
+      "dropped_network_events": 0,
+      "actual_completed_rolls": 0,
+      "roll_attempt_counter": 0,
+      "roll_counter_limitation": "Counter increments before click; first-session counter1 is a failed command, not a roll",
+      "accepted_wagers": 0,
+      "SET_CHIPS_events": [],
+      "state_event_indices": [
+        10
+      ],
+      "unique_state_identities": 1,
+      "initial_point": "off",
+      "initial_balance_cents": 100000,
+      "final_balance_cents": 100000,
+      "final_active_cents": 0,
+      "failures": [
+        {
+          "command_kind": "canvas",
+          "command_id": "pass-place",
+          "error": "State readiness deadline",
+          "at_ms": 66902.084179
+        },
+        {
+          "command_kind": "click",
+          "command_id": "chip-half-explicit",
+          "error": "locator.click: Timeout 15000ms exceeded.",
+          "at_ms": 414443.840073
+        }
+      ],
+      "recording": {
+        "path": "research/evidence/catalog-comparison/craps-odds/session-2/recording.json",
+        "sha256": "d07ddb356f3fe55c0c41b3cf08ae987fcc457b0c64a06f822964b43c41532e6a"
+      },
+      "network": {
+        "path": "research/evidence/catalog-comparison/craps-odds/session-2/websocket.json",
+        "sha256": "2338115821fa29a44e03ee3f6d91fd49d555f7604035cb847f2e0ded4c2538b8"
+      },
+      "source_manifest": {
+        "path": "research/evidence/catalog-comparison/craps-odds/session-2/cdn-sources.json",
+        "sha256": "7bd31cef4e35ad3b3549e39b80fe6b9f7c1151a7e3fa259d05b8eff87ef1269b"
+      },
+      "source_artifacts": [
+        {
+          "url": {
+            "origin": "https://static.egcdn.com",
+            "path": "/frontend/evo/r2/js/rngcraps.795c3bbe.js"
+          },
+          "status": 200,
+          "file": "cdn/18fef90dfef183f540e76424314459e6d52db77aa768ef6ae383fe010df20332.js",
+          "bytes": 1338999,
+          "sha256": "18fef90dfef183f540e76424314459e6d52db77aa768ef6ae383fe010df20332",
+          "producer": "passive Network.getResponseBody"
+        },
+        {
+          "url": {
+            "origin": "https://static.egcdn.com",
+            "path": "/frontend/evo/r2/js/craps.DicePhysicsUtils.7d911fa6.js"
+          },
+          "status": 200,
+          "file": "cdn/6c26275ef3dfdb1f34ae2f51dcc313a74480e49544c74296f67c17b4e521fcc1.js",
+          "bytes": 135481,
+          "sha256": "6c26275ef3dfdb1f34ae2f51dcc313a74480e49544c74296f67c17b4e521fcc1",
+          "producer": "passive Network.getResponseBody"
+        }
+      ],
+      "snapshots": [
+        {
+          "path": "research/evidence/catalog-comparison/craps-odds/session-2/product-state.json",
+          "sha256": "6eda357e0482dec505512c234ca6172eef9a0c05bced4d0404d8df17fa2ab88a",
+          "at_ms": 1505.130027,
+          "balance_cents": 100000,
+          "total_bet_cents": 0
+        },
+        {
+          "path": "research/evidence/catalog-comparison/craps-odds/session-2/ordinary-entry-state.json",
+          "sha256": "f5758455e7c2b5d1be6e48049267d90bd603880c1177ddcffc19b6e2d09af9f5",
+          "at_ms": 24549.158247,
+          "balance_cents": 100000,
+          "total_bet_cents": 0
+        },
+        {
+          "path": "research/evidence/catalog-comparison/craps-odds/session-2/approach-table-state.json",
+          "sha256": "be5e4eaa27d1902934551955e4c56b1b81b112ae36a129f76c0de9c994143cfd",
+          "at_ms": 33666.111763,
+          "balance_cents": 100000,
+          "total_bet_cents": 0
+        },
+        {
+          "path": "research/evidence/catalog-comparison/craps-odds/session-2/close-table-ready-state.json",
+          "sha256": "8ba31226fc284e9632fbf6645febd9e8fe9f866b3ec0597324d33f67e9db4b6b",
+          "at_ms": 35788.41188,
+          "balance_cents": 100000,
+          "total_bet_cents": 0
+        },
+        {
+          "path": "research/evidence/catalog-comparison/craps-odds/session-2/pass-place-failure-state.json",
+          "sha256": "1e978e1184dc14b76166d74d86537671a47734cfb32ad4b704fde1ac870b62ac",
+          "at_ms": 67139.072242,
+          "balance_cents": 100000,
+          "total_bet_cents": 0
+        },
+        {
+          "path": "research/evidence/catalog-comparison/craps-odds/session-2/pass-external-validated-state.json",
+          "sha256": "8c69a51996af24c49822521f30231252cebc3c3ecfed714e2617fcaf93c9df4b",
+          "at_ms": 211053.71901899998,
+          "balance_cents": 100000,
+          "total_bet_cents": 0
+        },
+        {
+          "path": "research/evidence/catalog-comparison/craps-odds/session-2/pass-iframe-result-state.json",
+          "sha256": "96b1b0486392aca3ba10d52f28468127ecf7669409d53b6610c6b4feb3e78aba",
+          "at_ms": 321714.630611,
+          "balance_cents": 100000,
+          "total_bet_cents": 0
+        },
+        {
+          "path": "research/evidence/catalog-comparison/craps-odds/session-2/chip-half-explicit-failure-state.json",
+          "sha256": "41c4f263fc36c384dca0e21edcbd8f41bea4abe3cba9a4aee7f2ca68fa1dcc11",
+          "at_ms": 414827.831832,
+          "balance_cents": 100000,
+          "total_bet_cents": 0
+        },
+        {
+          "path": "research/evidence/catalog-comparison/craps-odds/session-2/final-pass-scene-state.json",
+          "sha256": "ed3c5771db69b042c77253fbfec590892736c510d9fd730159ade67dc8a2fba2",
+          "at_ms": 452942.73765100003,
+          "balance_cents": 100000,
+          "total_bet_cents": 0
+        },
+        {
+          "path": "research/evidence/catalog-comparison/craps-odds/session-2/final-close-ready-state.json",
+          "sha256": "c40b13493de7334ac7b6f78f3b19f95e78feffc25e50409020319df0c42c652a",
+          "at_ms": 504630.846556,
+          "balance_cents": 100000,
+          "total_bet_cents": 0
+        }
+      ]
+    }
+  ],
+  "external_pointer_attempts": [
+    {
+      "path": "research/evidence/catalog-comparison/craps-odds/session-2/final-approach-hover-external-pointer.json",
+      "sha256": "1276aad1d13e4cf21ecfcb51828d28f127ae21a62065b20bf8122b290708d237",
+      "id": "final-approach-hover",
+      "kind": "native-hover",
+      "at": "2026-10-13T03:39:25.761Z",
+      "relative": {
+        "x": 0.45,
+        "y": 0.6
+      },
+      "actual": {
+        "x": 425.078125,
+        "y": 296.38124999999997
+      },
+      "local": null,
+      "input_scope": "page-native pointer at readback canvas/outer geometry",
+      "canvas_before": {
+        "x": 0.28125,
+        "y": -62,
+        "width": 908.4375,
+        "height": 511,
+        "top": -62,
+        "right": 908.71875,
+        "bottom": 449,
+        "left": 0.28125
+      },
+      "canvas_after": {
+        "x": 0.28125,
+        "y": -18,
+        "width": 908.4375,
+        "height": 511,
+        "top": -18,
+        "right": 908.71875,
+        "bottom": 493,
+        "left": 0.28125
+      },
+      "before_balance_cents": 100000,
+      "after_balance_cents": 100000,
+      "before_active_cents": 0,
+      "after_active_cents": 0,
+      "closure": "failed target validation; no bet receipt"
+    },
+    {
+      "path": "research/evidence/catalog-comparison/craps-odds/session-2/pass-corrected-place-external-pointer.json",
+      "sha256": "5321e10142cbd4e47f7d99e6ec8509f29a6a5166ecab4f8fe3c5555056c67e3b",
+      "id": "pass-corrected-place",
+      "kind": "native-canvas",
+      "at": "2026-10-13T03:34:20.067Z",
+      "relative": {
+        "x": 0.36,
+        "y": 0.757
+      },
+      "actual": {
+        "x": 343.31874999999997,
+        "y": 679.60825
+      },
+      "local": null,
+      "input_scope": "page-native pointer at readback canvas/outer geometry",
+      "canvas_before": {
+        "x": 0.28125,
+        "y": 0,
+        "width": 908.4375,
+        "height": 511,
+        "top": 0,
+        "right": 908.71875,
+        "bottom": 511,
+        "left": 0.28125
+      },
+      "canvas_after": {
+        "x": 0.28125,
+        "y": 0,
+        "width": 908.4375,
+        "height": 511,
+        "top": 0,
+        "right": 908.71875,
+        "bottom": 511,
+        "left": 0.28125
+      },
+      "before_balance_cents": 100000,
+      "after_balance_cents": 100000,
+      "before_active_cents": 0,
+      "after_active_cents": 0,
+      "closure": "failed target validation; no bet receipt"
+    },
+    {
+      "path": "research/evidence/catalog-comparison/craps-odds/session-2/pass-hold500-place-external-pointer.json",
+      "sha256": "b61badbe932c486c2a92dae315fc2ba2fde67ca3be35a14b89121c2ed6abc2ba",
+      "id": "pass-hold500-place",
+      "kind": "native-canvas",
+      "at": "2026-10-13T03:38:03.244Z",
+      "relative": {
+        "x": 0.36,
+        "y": 0.757
+      },
+      "actual": {
+        "x": 343.31874999999997,
+        "y": 376.60825
+      },
+      "local": null,
+      "input_scope": "page-native pointer at readback canvas/outer geometry",
+      "canvas_before": {
+        "x": 0.28125,
+        "y": -62,
+        "width": 908.4375,
+        "height": 511,
+        "top": -62,
+        "right": 908.71875,
+        "bottom": 449,
+        "left": 0.28125
+      },
+      "canvas_after": {
+        "x": 0.28125,
+        "y": -18,
+        "width": 908.4375,
+        "height": 511,
+        "top": -18,
+        "right": 908.71875,
+        "bottom": 493,
+        "left": 0.28125
+      },
+      "before_balance_cents": 100000,
+      "after_balance_cents": 100000,
+      "before_active_cents": 0,
+      "after_active_cents": 0,
+      "closure": "failed target validation; no bet receipt"
+    },
+    {
+      "path": "research/evidence/catalog-comparison/craps-odds/session-2/pass-iframe-place-external-pointer.json",
+      "sha256": "f1db308426412b602d0e3d2104929235e0ee1c938e18dc1cd8ba241efa43be29",
+      "id": "pass-iframe-place",
+      "kind": "native-canvas",
+      "at": "2026-10-13T03:36:06.576Z",
+      "relative": {
+        "x": 0.36,
+        "y": 0.757
+      },
+      "actual": {
+        "x": 343.31874999999997,
+        "y": 679.60825
+      },
+      "local": {
+        "x": 327.31874999999997,
+        "y": 386.827
+      },
+      "input_scope": "actual canvas iframe target; local CSS coordinates",
+      "canvas_before": {
+        "x": 0.28125,
+        "y": 0,
+        "width": 908.4375,
+        "height": 511,
+        "top": 0,
+        "right": 908.71875,
+        "bottom": 511,
+        "left": 0.28125
+      },
+      "canvas_after": {
+        "x": 0.28125,
+        "y": 0,
+        "width": 908.4375,
+        "height": 511,
+        "top": 0,
+        "right": 908.71875,
+        "bottom": 511,
+        "left": 0.28125
+      },
+      "before_balance_cents": 100000,
+      "after_balance_cents": 100000,
+      "before_active_cents": 0,
+      "after_active_cents": 0,
+      "closure": "failed target validation; no bet receipt"
+    }
+  ],
+  "historical_conflict": {
+    "evidence": {
+      "path": "games/craps/parallel-passodds-discrepancy.json",
+      "sha256": "7cd8c2f74125981d7229ca4c682503c00ba7a909848cbef92523110138194c83"
+    },
+    "pass_parent_point": 8,
+    "base_cents": 50,
+    "attached_odds_cents": 50,
+    "subsequent_dice": [
+      1,
+      6
+    ],
+    "mixed_book": "PassLine0.50+PassLineOdds0.50+Come0.50+DontCome0.50",
+    "public_final_balance_cents": 99800,
+    "late_native_demo_balance_cents": 99900,
+    "public_last_win_cents": 100,
+    "credit_delay_after_state_ms": 17574,
+    "closure": "Still contradictory. Fresh no-op captures cannot resolve or invalidate either historical receipt."
+  },
+  "requirements": [
+    {
+      "id": "AUDIT.AUD-006",
+      "case_ids": [
+        "craps.odds.pass.8.attach.normal-demo",
+        "craps.odds.pass.8.loss.normal-demo",
+        "craps.odds.pass.8.fractional-win.normal-demo",
+        "craps.odds.pass.8.neutral.normal-demo"
+      ],
+      "new_verified_cases": 0,
+      "status": "open",
+      "next_evidence": "Accepted scene-specific Pass then1x odds, fresh completed roll, individually tracked principal/odds/gross/refund, public LASTWIN and stable late balance/control receipts"
+    }
+  ],
+  "next_decisive_action": "Repair companion native input/readiness in a separately authorized bounded run before resuming odds capture; preferably reuse historically successful viewport/DPR/provider arrangement. Count a wager only after intended-target SET_CHIPS plus actual debit. Do not infer a payout or produce a parity fixture from historical contradictory balances.",
+  "scope_limitations": [
+    "No eligibility, point transition, odds attachment, retention/refund or settlement reached in this slice",
+    "No new terminal/source/package admission",
+    "No claim that Evolution wagering is broken: observed failure is this automation/environment boundary"
+  ],
+  "issue_reference": ".scratch/edge-suite/issues/02-craps.md",
+  "source_locations": [
+    "src/app.rs:417",
+    "src/ui.rs:499",
+    "games/craps/specs/product.md:50"
+  ],
+  "cleanup": {
+    "owned_browser_contexts_closed_before_report": true,
+    "owned_CDP_port_9355_confirmed_closed": true,
+    "capture_Node_providers_required_SIGINT_after_artifacts_written_and_browser_close": true
+  },
+  "private_scripts": [
+    {
+      "path": "research/evidence/catalog-comparison/craps-odds/capture.mjs",
+      "sha256": "ed52b41c075642003a81ac9aaae9bad00bb29df283119208124e14ec661d775e"
+    },
+    {
+      "path": "research/evidence/catalog-comparison/craps-odds/capture-v2.mjs",
+      "sha256": "d248f080f8b175c07dcfccd109aa8983e94e320378b57199dd20d5ad28673483"
+    },
+    {
+      "path": "research/evidence/catalog-comparison/craps-odds/native-pointer.mjs",
+      "sha256": "c3d37f7a95529fe7fba5068dfc291963bd506224976b45d44d54a5a8dd837b33"
+    },
+    {
+      "path": "research/evidence/catalog-comparison/craps-odds/native-pointer-iframe.mjs",
+      "sha256": "f92c9c92d8ea4ff33f5d60e2af6b6818fe208fa0aaa0265bcc9c54ad8ee09602"
+    },
+    {
+      "path": "research/evidence/catalog-comparison/craps-odds/native-pointer-hold500.mjs",
+      "sha256": "e21d7a5e40be576cbd37013a3c8a14402130808fdb784fa981aee872a10e1445"
+    },
+    {
+      "path": "research/evidence/catalog-comparison/craps-odds/inspect-contexts.mjs",
+      "sha256": "31559d816b396ccca4b6e1e923f790a4e3a6a7d9ccfe265d5d0f9ade4619b2c5"
+    },
+    {
+      "path": "research/evidence/catalog-comparison/craps-odds/inspect-elements.mjs",
+      "sha256": "74ccc22b26110ed47a4144629f334b431401008ef5201faf6204ef33f0c8c9df"
+    }
+  ]
+}

@@ -1,0 +1,244 @@
+{
+  "schema_version": 1,
+  "observation_mode": "terminal-design-and-native-fixtures",
+  "baseline_sha": "3469e171f41aecb03ca90f9cd8c222620ef7a628",
+  "source_status": "uncommitted coordinator-owned integration; worker source frozen after focused checks",
+  "source_sha256": {
+    "src/xxxtreme_lightning_roulette/app.rs": "24d4751fac1fe6fcde419ad03621af8560a9a6b698421eaa84f0f81a67d94659",
+    "src/xxxtreme_lightning_roulette/ui.rs": "761e73b5ac847eafa6cb687b9008cb9b485825e6f3de49d1c2ebd6340b3c0d39",
+    "src/xxxtreme_lightning_roulette/rules.rs": "5f5c7aa24fcfdb6229d5ea9d316455419131b39f090dfdd8557112f64ebbb935",
+    "tests/xxxtreme_lightning_roulette.rs": "42128126e504b51afa34cd8950f9d60fff87a40fd17028dcba9cbcd0f6eb651c",
+    "games/xxxtreme-lightning-roulette/specs/contextual-guidance.md": "73ae5bbf669c0be598a648a479e176e450f86a25b771085ece76710b12d71756"
+  },
+  "source_cases_added": 0,
+  "checks": {
+    "command": "cargo test --test xxxtreme_lightning_roulette --test roulette_grid",
+    "passed": 26,
+    "game_checks": 19,
+    "grid_checks": 7,
+    "log": "research/evidence/roulette/parallel-20261014-guidance/focused-tests.log",
+    "diff_check": "git diff --check clean",
+    "format_check": "rustfmt --check owned Rust files clean"
+  },
+  "red_evidence": {
+    "test": "contextual_guidance_tracks_geometry_members_and_cost_without_a_tutorial_debit",
+    "initial_failure": "initial.contains(\"Centers: Straight\") failed before implementation",
+    "intermediate_failure": "64x22 guide wrapped the LAST paragraph and hid Esc closes; shortened before final pass",
+    "transient_shared_failure": "Golden Wealth owner had E0716 at ui.rs:177; owner fixed title binding; final focused retry passed"
+  },
+  "implemented": [
+    "inline initial center/edge/corner guidance without tutorial state or debit",
+    "exact covered member set for all157 supported targets in compact context",
+    "actual capped next debit or Enter blocked with legality reason",
+    "straight-only lightning heading and LAST result/quote labels",
+    "compact v/V/? row visible beside shared global controls",
+    "sixteen-line optional guide including chain additions and additive double strikes",
+    "saturated target gives target-limit rejection instead of minimum-step message"
+  ],
+  "packaged_validation": {
+    "status": "two original guidance/receipt journeys plus one normal ANSI-color supplement pass on unchanged coordinator common executable",
+    "executable_sha256": "0245dc171dec88f8b5d430f38fadd65e1594805915f87ba85eb1dc72927ee5cc",
+    "private_campaign": "research/evidence/roulette/parallel-20261014-guidance",
+    "scope": "No-debit first-play geometry/help, covered members/cost, visible footer, original full37 recorded600x settlement, LAST labels, receipts/rebet/undo/resize and exit",
+    "cases": [
+      {
+        "id": "normal64",
+        "evidence_id": "ev_1b251c1aa6e3cbef1854f474a38225f33f051e1714731702b4c88ceed8221c66",
+        "evidence_sha256": "85fced74e480d59a375e6de32a4459a8e7e9a1eb242d8891a8ad2c0a142ea29e",
+        "rendered_frames": 240,
+        "checks": {
+          "rea65": true,
+          "pinned_executable": true,
+          "untruncated": true,
+          "exit_zero": true,
+          "owned_group_cleanup": true,
+          "temporary_root_cleanup": true,
+          "geometry_hint": true,
+          "straight_only_lightning": true,
+          "split_exact_members": true,
+          "corner_exact_members_and_cost": true,
+          "straight_exact_members": true,
+          "focus_never_debits": true,
+          "empty_spin_rejected_with_reason": true,
+          "guide_chain_double_and_exit_readable": true,
+          "guide_never_debits": true,
+          "guide_closes_to_same_target": true,
+          "footer_coexists_with_shell": true,
+          "full37_exact_debit": true,
+          "exact_return_net_balance": true,
+          "completed_quotes_are_previous": true,
+          "winner_receipt_identity": true,
+          "receipt_readonly_edits": true,
+          "rebet_exact_cost_and_last_quote": true,
+          "prior_receipt_balance_survives_new_book": true,
+          "resize_keeps_receipt": true,
+          "undo_restores_balance": true,
+          "normal_buffer_restored": true,
+          "first_multiplier_without_second": true,
+          "no_early_double": true,
+          "compact_public_addition": true,
+          "result_hidden_during_double": true,
+          "public_number_precedes_credit": true
+        },
+        "passed": true
+      },
+      {
+        "id": "reduced132",
+        "evidence_id": "ev_fc34dd7d492ff0327002a8b3e3e0a1335ab996a4441115a1c1092cac88126acf",
+        "evidence_sha256": "ddbf61c60992b64aa39187cbad6a3478d7cec009abac2749a4de7a7e76caa339",
+        "rendered_frames": 227,
+        "checks": {
+          "rea65": true,
+          "pinned_executable": true,
+          "untruncated": true,
+          "exit_zero": true,
+          "owned_group_cleanup": true,
+          "temporary_root_cleanup": true,
+          "geometry_hint": true,
+          "straight_only_lightning": true,
+          "split_exact_members": true,
+          "corner_exact_members_and_cost": true,
+          "straight_exact_members": true,
+          "focus_never_debits": true,
+          "empty_spin_rejected_with_reason": true,
+          "guide_chain_double_and_exit_readable": true,
+          "guide_never_debits": true,
+          "guide_closes_to_same_target": true,
+          "footer_coexists_with_shell": true,
+          "full37_exact_debit": true,
+          "exact_return_net_balance": true,
+          "completed_quotes_are_previous": true,
+          "winner_receipt_identity": true,
+          "receipt_readonly_edits": true,
+          "rebet_exact_cost_and_last_quote": true,
+          "prior_receipt_balance_survives_new_book": true,
+          "resize_keeps_receipt": true,
+          "undo_restores_balance": true,
+          "normal_buffer_restored": true
+        },
+        "passed": true
+      }
+    ],
+    "limitations": [
+      "No new browser witnesses or source case closures",
+      "Actual PTY text renders omit colors; no cross-medium pixel comparison",
+      "REA executable identity is a prelaunch file sample",
+      "Kernel termios independent measurement and common suite admission belong to coordinator",
+      "Full source/visual parity and engine integration remain open"
+    ],
+    "screenshots": [
+      "normal64-corner.png",
+      "normal64-guide.png",
+      "normal64-last-quote.png",
+      "reduced132-corner.png",
+      "normal64-receipt.png"
+    ],
+    "visual_review": "Actual companion PTY images inspected: geometry/context/no debit, readable chain/double/Esc guide, compact v/V/? beside global controls, LAST result/quote and full37 receipt. Text projections omit colors.",
+    "failed_evidence_retained": {
+      "file": "failed-first-verifier.json",
+      "reason": "Reduced132 initial empty-spin response was sampled at180ms before its visible190ms frame. Final check samples the same unchanged capture at280ms, before the first directional input at300ms. No capture repeated or values normalized."
+    },
+    "color_supplement": {
+      "observation_mode": "actual-native-ANSI-color; replay-of-retained-ordinary-demo",
+      "reason": "Inherited NO_COLOR=1 suppressed all RGB ANSI in original two geometry/accounting journeys. One supplementary normal capture with explicit empty NO_COLOR uses unchanged 0245 executable.",
+      "capture": "normal64-color-rea65.json",
+      "scenario": "normal64-color-scenario.json",
+      "evidence_id": "ev_bbe1a16f62cdbf3be9b8432f1a0d2c16f1b28917b34d7883ccc362055339c89e",
+      "evidence_sha256": "9825cee1878db990500cd5fb2399aaebbf6f46764561bf17e901e05aba8d90a3",
+      "verifier": "color-capture-verification.json",
+      "passed": true,
+      "checks": {
+        "rea65": true,
+        "pinned_executable": true,
+        "untruncated": true,
+        "exit_zero": true,
+        "owned_group_cleanup": true,
+        "temporary_root_cleanup": true,
+        "geometry_hint": true,
+        "straight_only_lightning": true,
+        "split_exact_members": true,
+        "corner_exact_members_and_cost": true,
+        "straight_exact_members": true,
+        "focus_never_debits": true,
+        "empty_spin_rejected_with_reason": true,
+        "guide_chain_double_and_exit_readable": true,
+        "guide_never_debits": true,
+        "guide_closes_to_same_target": true,
+        "footer_coexists_with_shell": true,
+        "full37_exact_debit": true,
+        "exact_return_net_balance": true,
+        "completed_quotes_are_previous": true,
+        "winner_receipt_identity": true,
+        "receipt_readonly_edits": true,
+        "rebet_exact_cost_and_last_quote": true,
+        "prior_receipt_balance_survives_new_book": true,
+        "resize_keeps_receipt": true,
+        "undo_restores_balance": true,
+        "normal_buffer_restored": true,
+        "first_multiplier_without_second": true,
+        "no_early_double": true,
+        "compact_public_addition": true,
+        "result_hidden_during_double": true,
+        "public_number_precedes_credit": true
+      },
+      "rendered_frames": 322,
+      "renderer": [
+        "render-color.mjs",
+        "render-color.py"
+      ],
+      "cells": "color-cells.json",
+      "contact_sheet": "color-contact-sheet.png",
+      "actual_inspection": [
+        "Corner at470ms: aligned green felt, red/white pocket colors, gold selected boundary, exact 1/2/4/5 members and cost, balance unchanged.",
+        "Guide at1090ms: full16 lines including chain/double explanation and Esc exit; compact v/V/? coexist with F1/F3/q.",
+        "Before spin3300ms:37 gold target-local stake chips, wallet99630c, active370c.",
+        "Yellow4500ms and chain5060ms: result hidden and first100x values public; no early600x.",
+        "Double6000ms: red additive100+500=600x; result still hidden, wallet remains99630c.",
+        "Number7000ms: public1 while wallet99630c; settled7500ms credits105630c and dims losing stake badges.",
+        "Ready8270ms: LASTRESULT1 and LASTLIGHTNING600x, returned6000c/net5630c; receipt8900ms shows green Straight1 matched600x net5990c while losses muted."
+      ],
+      "cleanup": {
+        "owned_process_group": "verified",
+        "temporary_root": "removed",
+        "unverified_processes": [
+          {
+            "pid": 1075499,
+            "reason": "EACCES: permission denied, open '/proc/1075499/environ'"
+          },
+          {
+            "pid": 1075593,
+            "reason": "EACCES: permission denied, open '/proc/1075593/environ'"
+          },
+          {
+            "pid": 1075602,
+            "reason": "EACCES: permission denied, open '/proc/1075602/environ'"
+          },
+          {
+            "pid": 1075603,
+            "reason": "EACCES: permission denied, open '/proc/1075603/environ'"
+          }
+        ]
+      },
+      "cleanup_scope": "Owned process group verified; temporary root removed; terminal normal buffer restored. Four unrelated process environments unreadable to REA remain in raw cleanup report; no claim all host processes inspected.",
+      "limitations": [
+        "Native colors verified, no new browser/source case closure",
+        "Native4.6s choreography remains adaptation; exact source phase cadence/camera/audio unavailable",
+        "Full37 fixture has no nonempty chain link list; colored chain paths require a separate supported witness",
+        "Earlier two captures still truthfully remain colorless; this supplement does not recolor them",
+        "No cross-medium pixel equivalence or full visual parity claim"
+      ]
+    }
+  },
+  "completion": {
+    "source_capture": "partial and unchanged",
+    "specification": "partial; native design adaptation documented",
+    "terminal": "26 focused checks, two guidance/receipt journeys and one normal ANSI-color supplement pass on0245; shared admission coordinator-owned",
+    "engine_integration": "deferred"
+  },
+  "open": [
+    "No new ordinary source cases",
+    "Complete source/visual parity",
+    "Inside/outside ordinary mixed settlement, chain-winning receipts, caps and advanced controls",
+    "Cross-game shared qualification belongs to coordinator"
+  ]
+}

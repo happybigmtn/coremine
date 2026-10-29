@@ -1,0 +1,41 @@
+{
+  "id": "double-zero-v1",
+  "actions": [
+    {
+      "kind": "wait_for",
+      "selector": "[data-role=loading-screen]",
+      "state": "hidden",
+      "timeout": 60000,
+      "id": "ready"
+    },
+    {
+      "kind": "click",
+      "selector": "[data-role=toast-close]",
+      "id": "notice-dismissed"
+    },
+    {
+      "kind": "frame_canvas",
+      "x": 0.23,
+      "y": 0.39,
+      "target": "Straight DoubleZero 00",
+      "total": 0.1,
+      "id": "double-zero-place",
+      "rea": true
+    },
+    {
+      "kind": "press",
+      "key": "Space",
+      "id": "spin"
+    },
+    {
+      "kind": "network",
+      "type": "GameResult",
+      "id": "fresh-result"
+    },
+    {
+      "kind": "round_ready",
+      "id": "settled-ready",
+      "rea": true
+    }
+  ]
+}

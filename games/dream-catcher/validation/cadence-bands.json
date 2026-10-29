@@ -1,0 +1,2581 @@
+{
+ "schema_version": 1,
+ "campaign": "games-dream-catcher-rea (2026-10-21)",
+ "reference": "Evolution First Person Dream Catcher public demo (table rng-dreamcatcher), game bundle rngmoneywh.horizon.a6d78ca3.js, 3D bundle rngdc.branding.standard.2978441f.js",
+ "clock": "ms. anchor commit = the SPIN input (epoch); anchor stop = the history row changing (the wheel's final stop, the same rAF frame as the TOTAL BET/LAST WIN change); duration = end - start of the same beat. Page clock for DOM, screencast compositor time for video, null-sink capture wall clock for audio (raw, Chromium output latency not removed).",
+ "playback_rates": {
+  "fast": "Fast",
+  "normal": "Normal (the default on a fresh profile)",
+  "relax": "Relax (internal speed mode \"slow\")"
+ },
+ "branches": {
+  "single": "rounds whose outcome is a number (one spin)",
+  "win": "number rounds with a winning bet",
+  "no-win": "number rounds with no winning bet",
+  "multiplier": "rounds whose first stop is 2X or 7X (re-spin with the book retained)"
+ },
+ "tolerance_ms": {
+  "dom": 50,
+  "video": 100,
+  "audio": 150
+ },
+ "check": "a timing test passes when an EDGE beat falls inside [min - tol, max + tol] of its row; configured values come from the shipped bundles (bundle-facts.json) and are the target where the observed band is wide",
+ "profiles": {
+  "normal": {
+   "desktop": {
+    "rounds": 41,
+    "branches": {
+     "win": 28,
+     "no-win": 12,
+     "multiplier": 1
+    },
+    "sessions": [
+     "desktop-normal-c1",
+     "desktop-normal-c2",
+     "desktop-normal-music-c1",
+     "desktop-normal-x-c1"
+    ],
+    "beats": [
+     {
+      "cue": "Commit",
+      "beat": "spin_accepted",
+      "branch": "all",
+      "anchor": "commit",
+      "kind": "dom",
+      "observed": {
+       "n": 41,
+       "min": 171.2,
+       "p10": 192.0,
+       "median": 258.3,
+       "p90": 381.1,
+       "max": 854.9
+      },
+      "tolerance_ms": 50
+     },
+     {
+      "cue": "Board leaves",
+      "beat": "grid_out_start",
+      "branch": "all",
+      "anchor": "commit",
+      "kind": "dom",
+      "observed": {
+       "n": 41,
+       "min": 231.5,
+       "p10": 272.0,
+       "median": 409.4,
+       "p90": 606.6,
+       "max": 1020.3
+      },
+      "tolerance_ms": 50
+     },
+     {
+      "cue": "Board leaves",
+      "beat": "grid_out_end",
+      "branch": "all",
+      "anchor": "commit",
+      "kind": "dom",
+      "observed": {
+       "n": 41,
+       "min": 1112.7,
+       "p10": 1158.6,
+       "median": 1278.2,
+       "p90": 1473.5,
+       "max": 1972.7
+      },
+      "tolerance_ms": 50
+     },
+     {
+      "cue": "Camera to wheel",
+      "beat": "cam_to_wheel_start",
+      "branch": "all",
+      "anchor": "commit",
+      "kind": "video",
+      "observed": {
+       "n": 41,
+       "min": 299.9,
+       "p10": 336.6,
+       "median": 473.3,
+       "p90": 685.3,
+       "max": 1129.2
+      },
+      "tolerance_ms": 100
+     },
+     {
+      "cue": "Camera to wheel",
+      "beat": "cam_to_wheel_end",
+      "branch": "all",
+      "anchor": "commit",
+      "kind": "video",
+      "observed": {
+       "n": 41,
+       "min": 3118.4,
+       "p10": 3178.3,
+       "median": 3340.7,
+       "p90": 3536.6,
+       "max": 3854.6
+      },
+      "tolerance_ms": 100
+     },
+     {
+      "cue": "Camera to wheel",
+      "beat": "cam_to_wheel_duration",
+      "branch": "all",
+      "anchor": "duration",
+      "kind": "video",
+      "observed": {
+       "n": 41,
+       "min": 2683.0,
+       "p10": 2724.3,
+       "median": 2854.1,
+       "p90": 2985.5,
+       "max": 3215.1
+      },
+      "tolerance_ms": 100,
+      "configured": 3000
+     },
+     {
+      "cue": "Spin",
+      "beat": "spin_start_sound",
+      "branch": "all",
+      "anchor": "commit",
+      "kind": "audio",
+      "observed": {
+       "n": 35,
+       "min": 201.3,
+       "p10": 234.1,
+       "median": 315.4,
+       "p90": 425.7,
+       "max": 675.5
+      },
+      "tolerance_ms": 150,
+      "source": "music-bus-muted sessions"
+     },
+     {
+      "cue": "Wheel stops",
+      "beat": "stop",
+      "branch": "single",
+      "anchor": "commit",
+      "kind": "dom",
+      "observed": {
+       "n": 40,
+       "min": 5876.0,
+       "p10": 6211.1,
+       "median": 7088.9,
+       "p90": 7926.2,
+       "max": 8135.7
+      },
+      "tolerance_ms": 50
+     },
+     {
+      "cue": "Wheel stops",
+      "beat": "first_stop",
+      "branch": "multiplier",
+      "anchor": "commit",
+      "kind": "dom",
+      "observed": {
+       "n": 1,
+       "min": 6567.5,
+       "p10": 6567.5,
+       "median": 6567.5,
+       "p90": 6567.5,
+       "max": 6567.5
+      },
+      "tolerance_ms": 50
+     },
+     {
+      "cue": "Wheel stops",
+      "beat": "pointer_last_snap",
+      "branch": "single",
+      "anchor": "stop",
+      "kind": "audio",
+      "observed": {
+       "n": 34,
+       "min": -1132.7,
+       "p10": -965.1,
+       "median": -6.7,
+       "p90": 22.7,
+       "max": 28.4
+      },
+      "tolerance_ms": 150,
+      "source": "music-bus-muted sessions"
+     },
+     {
+      "cue": "Wheel stops",
+      "beat": "snap_interval_median",
+      "branch": "all",
+      "anchor": "duration",
+      "kind": "audio",
+      "observed": {
+       "n": 35,
+       "min": 85.0,
+       "p10": 90.0,
+       "median": 105.0,
+       "p90": 105.0,
+       "max": 110.0
+      },
+      "tolerance_ms": 150,
+      "source": "music-bus-muted sessions"
+     },
+     {
+      "cue": "Wheel stops",
+      "beat": "snap_interval_min",
+      "branch": "all",
+      "anchor": "duration",
+      "kind": "audio",
+      "observed": {
+       "n": 35,
+       "min": 40.0,
+       "p10": 40.0,
+       "median": 60.0,
+       "p90": 65.0,
+       "max": 65.0
+      },
+      "tolerance_ms": 150,
+      "source": "music-bus-muted sessions"
+     },
+     {
+      "cue": "Result",
+      "beat": "settle",
+      "branch": "all",
+      "anchor": "stop",
+      "kind": "dom",
+      "observed": {
+       "n": 41,
+       "min": 0.0,
+       "p10": 0.0,
+       "median": 0.0,
+       "p90": 0.0,
+       "max": 0.0
+      },
+      "tolerance_ms": 50
+     },
+     {
+      "cue": "Result",
+      "beat": "result_sound",
+      "branch": "all",
+      "anchor": "stop",
+      "kind": "audio",
+      "observed": {
+       "n": 35,
+       "min": -26.4,
+       "p10": -7.2,
+       "median": 24.7,
+       "p90": 59.0,
+       "max": 338.3
+      },
+      "tolerance_ms": 150,
+      "source": "music-bus-muted sessions"
+     },
+     {
+      "cue": "Result",
+      "beat": "spin_button_hidden",
+      "branch": "all",
+      "anchor": "stop",
+      "kind": "dom",
+      "observed": {
+       "n": 41,
+       "min": 273.0,
+       "p10": 293.7,
+       "median": 370.2,
+       "p90": 574.0,
+       "max": 769.1
+      },
+      "tolerance_ms": 50
+     },
+     {
+      "cue": "Camera to overview",
+      "beat": "cam_to_overview_start",
+      "branch": "all",
+      "anchor": "stop",
+      "kind": "video",
+      "observed": {
+       "n": 40,
+       "min": 87.3,
+       "p10": 134.1,
+       "median": 263.8,
+       "p90": 543.2,
+       "max": 909.7
+      },
+      "tolerance_ms": 100
+     },
+     {
+      "cue": "Camera to overview",
+      "beat": "cam_to_overview_end",
+      "branch": "all",
+      "anchor": "stop",
+      "kind": "video",
+      "observed": {
+       "n": 40,
+       "min": 732.9,
+       "p10": 1220.2,
+       "median": 1682.9,
+       "p90": 1836.7,
+       "max": 2891.3
+      },
+      "tolerance_ms": 100
+     },
+     {
+      "cue": "Camera to overview",
+      "beat": "cam_to_overview_duration",
+      "branch": "all",
+      "anchor": "duration",
+      "kind": "video",
+      "observed": {
+       "n": 40,
+       "min": 277.9,
+       "p10": 823.1,
+       "median": 1427.7,
+       "p90": 1565.4,
+       "max": 2697.4
+      },
+      "tolerance_ms": 100,
+      "configured": 1550
+     },
+     {
+      "cue": "Bets open",
+      "beat": "rebet",
+      "branch": "all",
+      "anchor": "stop",
+      "kind": "dom",
+      "observed": {
+       "n": 41,
+       "min": 1202.3,
+       "p10": 1226.2,
+       "median": 1260.5,
+       "p90": 1352.0,
+       "max": 1471.1
+      },
+      "tolerance_ms": 50,
+      "configured": 1200
+     },
+     {
+      "cue": "Win message",
+      "beat": "win_on",
+      "branch": "win",
+      "anchor": "stop",
+      "kind": "dom",
+      "observed": {
+       "n": 28,
+       "min": 1216.9,
+       "p10": 1271.8,
+       "median": 1320.0,
+       "p90": 1506.7,
+       "max": 1920.1
+      },
+      "tolerance_ms": 50
+     },
+     {
+      "cue": "Win message",
+      "beat": "win_off",
+      "branch": "win",
+      "anchor": "stop",
+      "kind": "dom",
+      "observed": {
+       "n": 28,
+       "min": 1773.5,
+       "p10": 3991.9,
+       "median": 4127.8,
+       "p90": 4529.4,
+       "max": 5507.8
+      },
+      "tolerance_ms": 50
+     },
+     {
+      "cue": "Win message",
+      "beat": "win_visible",
+      "branch": "win",
+      "anchor": "duration",
+      "kind": "dom",
+      "observed": {
+       "n": 28,
+       "min": 208.3,
+       "p10": 2558.9,
+       "median": 2760.4,
+       "p90": 3043.0,
+       "max": 4230.8
+      },
+      "tolerance_ms": 50
+     },
+     {
+      "cue": "Board returns",
+      "beat": "grid_back_start",
+      "branch": "all",
+      "anchor": "stop",
+      "kind": "dom",
+      "observed": {
+       "n": 41,
+       "min": 1301.1,
+       "p10": 1325.0,
+       "median": 1376.8,
+       "p90": 1565.2,
+       "max": 1920.1
+      },
+      "tolerance_ms": 50
+     },
+     {
+      "cue": "Board returns",
+      "beat": "grid_back_end",
+      "branch": "all",
+      "anchor": "stop",
+      "kind": "dom",
+      "observed": {
+       "n": 41,
+       "min": 1447.9,
+       "p10": 2190.2,
+       "median": 2259.2,
+       "p90": 2422.0,
+       "max": 2538.5
+      },
+      "tolerance_ms": 50
+     },
+     {
+      "cue": "Multiplier",
+      "beat": "mult_timer_on",
+      "branch": "multiplier",
+      "anchor": "first_stop",
+      "kind": "dom",
+      "observed": {
+       "n": 1,
+       "min": 1493.0,
+       "p10": 1493.0,
+       "median": 1493.0,
+       "p90": 1493.0,
+       "max": 1493.0
+      },
+      "tolerance_ms": 50
+     },
+     {
+      "cue": "Multiplier",
+      "beat": "mult_countdown",
+      "branch": "multiplier",
+      "anchor": "duration",
+      "kind": "dom",
+      "observed": {
+       "n": 1,
+       "min": 4833.5,
+       "p10": 4833.5,
+       "median": 4833.5,
+       "p90": 4833.5,
+       "max": 4833.5
+      },
+      "tolerance_ms": 50,
+      "configured": 5000
+     },
+     {
+      "cue": "Multiplier",
+      "beat": "mult_respin",
+      "branch": "multiplier",
+      "anchor": "first_stop",
+      "kind": "dom",
+      "observed": {
+       "n": 1,
+       "min": 6326.5,
+       "p10": 6326.5,
+       "median": 6326.5,
+       "p90": 6326.5,
+       "max": 6326.5
+      },
+      "tolerance_ms": 50
+     },
+     {
+      "cue": "Multiplier",
+      "beat": "mult_second_spin",
+      "branch": "multiplier",
+      "anchor": "duration",
+      "kind": "dom",
+      "observed": {
+       "n": 1,
+       "min": 6134.0,
+       "p10": 6134.0,
+       "median": 6134.0,
+       "p90": 6134.0,
+       "max": 6134.0
+      },
+      "tolerance_ms": 50
+     },
+     {
+      "cue": "Multiplier",
+      "beat": "mult_stop_to_stop",
+      "branch": "multiplier",
+      "anchor": "duration",
+      "kind": "dom",
+      "observed": {
+       "n": 1,
+       "min": 12460.5,
+       "p10": 12460.5,
+       "median": 12460.5,
+       "p90": 12460.5,
+       "max": 12460.5
+      },
+      "tolerance_ms": 50
+     }
+    ]
+   },
+   "portrait": {
+    "rounds": 16,
+    "branches": {
+     "win": 11,
+     "no-win": 4,
+     "multiplier": 1
+    },
+    "sessions": [
+     "portrait-normal-c2",
+     "portrait-normal-r-c1"
+    ],
+    "beats": [
+     {
+      "cue": "Commit",
+      "beat": "spin_accepted",
+      "branch": "all",
+      "anchor": "commit",
+      "kind": "dom",
+      "observed": {
+       "n": 16,
+       "min": 150.6,
+       "p10": 265.9,
+       "median": 323.5,
+       "p90": 529.1,
+       "max": 775.8
+      },
+      "tolerance_ms": 50
+     },
+     {
+      "cue": "Board leaves",
+      "beat": "grid_out_start",
+      "branch": "all",
+      "anchor": "commit",
+      "kind": "dom",
+      "observed": {
+       "n": 16,
+       "min": 370.0,
+       "p10": 480.3,
+       "median": 609.5,
+       "p90": 962.7,
+       "max": 1100.7
+      },
+      "tolerance_ms": 50
+     },
+     {
+      "cue": "Board leaves",
+      "beat": "grid_out_end",
+      "branch": "all",
+      "anchor": "commit",
+      "kind": "dom",
+      "observed": {
+       "n": 16,
+       "min": 1050.7,
+       "p10": 1159.9,
+       "median": 1272.6,
+       "p90": 1594.1,
+       "max": 1773.3
+      },
+      "tolerance_ms": 50
+     },
+     {
+      "cue": "Spin",
+      "beat": "spin_start_sound",
+      "branch": "all",
+      "anchor": "commit",
+      "kind": "audio",
+      "observed": {
+       "n": 16,
+       "min": 18.0,
+       "p10": 42.0,
+       "median": 109.0,
+       "p90": 324.2,
+       "max": 466.3
+      },
+      "tolerance_ms": 150,
+      "source": "default mix (music on)"
+     },
+     {
+      "cue": "Wheel stops",
+      "beat": "stop",
+      "branch": "single",
+      "anchor": "commit",
+      "kind": "dom",
+      "observed": {
+       "n": 15,
+       "min": 6225.0,
+       "p10": 6484.0,
+       "median": 7413.8,
+       "p90": 8621.2,
+       "max": 11218.8
+      },
+      "tolerance_ms": 50
+     },
+     {
+      "cue": "Wheel stops",
+      "beat": "first_stop",
+      "branch": "multiplier",
+      "anchor": "commit",
+      "kind": "dom",
+      "observed": {
+       "n": 1,
+       "min": 8761.4,
+       "p10": 8761.4,
+       "median": 8761.4,
+       "p90": 8761.4,
+       "max": 8761.4
+      },
+      "tolerance_ms": 50
+     },
+     {
+      "cue": "Wheel stops",
+      "beat": "pointer_last_snap",
+      "branch": "single",
+      "anchor": "stop",
+      "kind": "audio",
+      "observed": {
+       "n": 15,
+       "min": -1308.9,
+       "p10": -1229.1,
+       "median": -536.0,
+       "p90": 1.4,
+       "max": 14.1
+      },
+      "tolerance_ms": 150,
+      "source": "default mix (music on)"
+     },
+     {
+      "cue": "Wheel stops",
+      "beat": "snap_interval_median",
+      "branch": "all",
+      "anchor": "duration",
+      "kind": "audio",
+      "observed": {
+       "n": 16,
+       "min": 87.5,
+       "p10": 90.0,
+       "median": 97.5,
+       "p90": 105.0,
+       "max": 112.5
+      },
+      "tolerance_ms": 150,
+      "source": "default mix (music on)"
+     },
+     {
+      "cue": "Wheel stops",
+      "beat": "snap_interval_min",
+      "branch": "all",
+      "anchor": "duration",
+      "kind": "audio",
+      "observed": {
+       "n": 16,
+       "min": 40.0,
+       "p10": 40.0,
+       "median": 42.5,
+       "p90": 60.0,
+       "max": 65.0
+      },
+      "tolerance_ms": 150,
+      "source": "default mix (music on)"
+     },
+     {
+      "cue": "Result",
+      "beat": "settle",
+      "branch": "all",
+      "anchor": "stop",
+      "kind": "dom",
+      "observed": {
+       "n": 16,
+       "min": 0.0,
+       "p10": 0.0,
+       "median": 0.0,
+       "p90": 0.0,
+       "max": 0.0
+      },
+      "tolerance_ms": 50
+     },
+     {
+      "cue": "Result",
+      "beat": "result_sound",
+      "branch": "all",
+      "anchor": "stop",
+      "kind": "audio",
+      "observed": {
+       "n": 16,
+       "min": -145.6,
+       "p10": -67.5,
+       "median": 40.0,
+       "p90": 341.9,
+       "max": 592.7
+      },
+      "tolerance_ms": 150,
+      "source": "default mix (music on)"
+     },
+     {
+      "cue": "Result",
+      "beat": "spin_button_hidden",
+      "branch": "all",
+      "anchor": "stop",
+      "kind": "dom",
+      "observed": {
+       "n": 16,
+       "min": 291.9,
+       "p10": 344.8,
+       "median": 526.8,
+       "p90": 977.1,
+       "max": 1303.8
+      },
+      "tolerance_ms": 50
+     },
+     {
+      "cue": "Bets open",
+      "beat": "rebet",
+      "branch": "all",
+      "anchor": "stop",
+      "kind": "dom",
+      "observed": {
+       "n": 16,
+       "min": 1179.8,
+       "p10": 1194.1,
+       "median": 1267.3,
+       "p90": 1357.4,
+       "max": 1392.2
+      },
+      "tolerance_ms": 50,
+      "configured": 1200
+     },
+     {
+      "cue": "Win message",
+      "beat": "win_on",
+      "branch": "win",
+      "anchor": "stop",
+      "kind": "dom",
+      "observed": {
+       "n": 11,
+       "min": 1183.6,
+       "p10": 1303.8,
+       "median": 1365.5,
+       "p90": 1616.7,
+       "max": 1680.2
+      },
+      "tolerance_ms": 50
+     },
+     {
+      "cue": "Win message",
+      "beat": "win_off",
+      "branch": "win",
+      "anchor": "stop",
+      "kind": "dom",
+      "observed": {
+       "n": 11,
+       "min": 2035.6,
+       "p10": 2154.2,
+       "median": 4238.0,
+       "p90": 4487.8,
+       "max": 4764.1
+      },
+      "tolerance_ms": 50
+     },
+     {
+      "cue": "Win message",
+      "beat": "win_visible",
+      "branch": "win",
+      "anchor": "duration",
+      "kind": "dom",
+      "observed": {
+       "n": 11,
+       "min": 355.4,
+       "p10": 651.0,
+       "median": 2761.6,
+       "p90": 3304.2,
+       "max": 3398.6
+      },
+      "tolerance_ms": 50
+     },
+     {
+      "cue": "Board returns",
+      "beat": "grid_back_start",
+      "branch": "all",
+      "anchor": "stop",
+      "kind": "dom",
+      "observed": {
+       "n": 16,
+       "min": 1351.7,
+       "p10": 1389.7,
+       "median": 1490.0,
+       "p90": 1664.7,
+       "max": 1811.8
+      },
+      "tolerance_ms": 50
+     },
+     {
+      "cue": "Board returns",
+      "beat": "grid_back_end",
+      "branch": "all",
+      "anchor": "stop",
+      "kind": "dom",
+      "observed": {
+       "n": 16,
+       "min": 2194.3,
+       "p10": 2199.1,
+       "median": 2372.7,
+       "p90": 2478.2,
+       "max": 2545.7
+      },
+      "tolerance_ms": 50
+     },
+     {
+      "cue": "Multiplier",
+      "beat": "mult_timer_on",
+      "branch": "multiplier",
+      "anchor": "first_stop",
+      "kind": "dom",
+      "observed": {
+       "n": 1,
+       "min": 2243.4,
+       "p10": 2243.4,
+       "median": 2243.4,
+       "p90": 2243.4,
+       "max": 2243.4
+      },
+      "tolerance_ms": 50
+     },
+     {
+      "cue": "Multiplier",
+      "beat": "mult_countdown",
+      "branch": "multiplier",
+      "anchor": "duration",
+      "kind": "dom",
+      "observed": {
+       "n": 1,
+       "min": 4243.7,
+       "p10": 4243.7,
+       "median": 4243.7,
+       "p90": 4243.7,
+       "max": 4243.7
+      },
+      "tolerance_ms": 50,
+      "configured": 5000
+     },
+     {
+      "cue": "Multiplier",
+      "beat": "mult_respin",
+      "branch": "multiplier",
+      "anchor": "first_stop",
+      "kind": "dom",
+      "observed": {
+       "n": 1,
+       "min": 6487.1,
+       "p10": 6487.1,
+       "median": 6487.1,
+       "p90": 6487.1,
+       "max": 6487.1
+      },
+      "tolerance_ms": 50
+     },
+     {
+      "cue": "Multiplier",
+      "beat": "mult_second_spin",
+      "branch": "multiplier",
+      "anchor": "duration",
+      "kind": "dom",
+      "observed": {
+       "n": 1,
+       "min": 8303.1,
+       "p10": 8303.1,
+       "median": 8303.1,
+       "p90": 8303.1,
+       "max": 8303.1
+      },
+      "tolerance_ms": 50
+     },
+     {
+      "cue": "Multiplier",
+      "beat": "mult_stop_to_stop",
+      "branch": "multiplier",
+      "anchor": "duration",
+      "kind": "dom",
+      "observed": {
+       "n": 1,
+       "min": 14790.2,
+       "p10": 14790.2,
+       "median": 14790.2,
+       "p90": 14790.2,
+       "max": 14790.2
+      },
+      "tolerance_ms": 50
+     }
+    ]
+   }
+  },
+  "fast": {
+   "desktop": {
+    "rounds": 27,
+    "branches": {
+     "win": 17,
+     "no-win": 8,
+     "multiplier": 2
+    },
+    "sessions": [
+     "desktop-fast-c1",
+     "desktop-fast-c2"
+    ],
+    "beats": [
+     {
+      "cue": "Commit",
+      "beat": "spin_accepted",
+      "branch": "all",
+      "anchor": "commit",
+      "kind": "dom",
+      "observed": {
+       "n": 27,
+       "min": 560.1,
+       "p10": 596.3,
+       "median": 806.1,
+       "p90": 1171.2,
+       "max": 1406.1
+      },
+      "tolerance_ms": 50
+     },
+     {
+      "cue": "Camera to wheel",
+      "beat": "cam_to_wheel_start",
+      "branch": "all",
+      "anchor": "commit",
+      "kind": "video",
+      "observed": {
+       "n": 27,
+       "min": 359.4,
+       "p10": 520.5,
+       "median": 635.8,
+       "p90": 877.0,
+       "max": 1035.5
+      },
+      "tolerance_ms": 100
+     },
+     {
+      "cue": "Camera to wheel",
+      "beat": "cam_to_wheel_end",
+      "branch": "all",
+      "anchor": "commit",
+      "kind": "video",
+      "observed": {
+       "n": 27,
+       "min": 1442.1,
+       "p10": 1589.9,
+       "median": 1738.1,
+       "p90": 1952.4,
+       "max": 1965.4
+      },
+      "tolerance_ms": 100
+     },
+     {
+      "cue": "Camera to wheel",
+      "beat": "cam_to_wheel_duration",
+      "branch": "all",
+      "anchor": "duration",
+      "kind": "video",
+      "observed": {
+       "n": 27,
+       "min": 740.4,
+       "p10": 930.9,
+       "median": 1092.8,
+       "p90": 1238.3,
+       "max": 1395.3
+      },
+      "tolerance_ms": 100,
+      "configured": 1200
+     },
+     {
+      "cue": "Spin",
+      "beat": "spin_start_sound",
+      "branch": "all",
+      "anchor": "commit",
+      "kind": "audio",
+      "observed": {
+       "n": 27,
+       "min": 260.6,
+       "p10": 307.0,
+       "median": 392.6,
+       "p90": 575.6,
+       "max": 616.0
+      },
+      "tolerance_ms": 150,
+      "source": "music-bus-muted sessions"
+     },
+     {
+      "cue": "Wheel stops",
+      "beat": "stop",
+      "branch": "single",
+      "anchor": "commit",
+      "kind": "dom",
+      "observed": {
+       "n": 25,
+       "min": 3164.6,
+       "p10": 3317.1,
+       "median": 3727.2,
+       "p90": 4225.5,
+       "max": 4332.8
+      },
+      "tolerance_ms": 50
+     },
+     {
+      "cue": "Wheel stops",
+      "beat": "first_stop",
+      "branch": "multiplier",
+      "anchor": "commit",
+      "kind": "dom",
+      "observed": {
+       "n": 2,
+       "min": 4023.7,
+       "p10": 4083.7,
+       "median": 4323.6,
+       "p90": 4563.5,
+       "max": 4623.5
+      },
+      "tolerance_ms": 50
+     },
+     {
+      "cue": "Wheel stops",
+      "beat": "pointer_last_snap",
+      "branch": "single",
+      "anchor": "stop",
+      "kind": "audio",
+      "observed": {
+       "n": 25,
+       "min": -780.7,
+       "p10": -408.9,
+       "median": -8.0,
+       "p90": 26.4,
+       "max": 27.0
+      },
+      "tolerance_ms": 150,
+      "source": "music-bus-muted sessions"
+     },
+     {
+      "cue": "Wheel stops",
+      "beat": "snap_interval_median",
+      "branch": "all",
+      "anchor": "duration",
+      "kind": "audio",
+      "observed": {
+       "n": 27,
+       "min": 45.0,
+       "p10": 49.0,
+       "median": 60.0,
+       "p90": 72.0,
+       "max": 82.5
+      },
+      "tolerance_ms": 150,
+      "source": "music-bus-muted sessions"
+     },
+     {
+      "cue": "Wheel stops",
+      "beat": "snap_interval_min",
+      "branch": "all",
+      "anchor": "duration",
+      "kind": "audio",
+      "observed": {
+       "n": 27,
+       "min": 40.0,
+       "p10": 40.0,
+       "median": 40.0,
+       "p90": 40.0,
+       "max": 40.0
+      },
+      "tolerance_ms": 150,
+      "source": "music-bus-muted sessions"
+     },
+     {
+      "cue": "Result",
+      "beat": "settle",
+      "branch": "all",
+      "anchor": "stop",
+      "kind": "dom",
+      "observed": {
+       "n": 27,
+       "min": 0.0,
+       "p10": 0.0,
+       "median": 0.0,
+       "p90": 0.0,
+       "max": 0.0
+      },
+      "tolerance_ms": 50
+     },
+     {
+      "cue": "Result",
+      "beat": "result_sound",
+      "branch": "all",
+      "anchor": "stop",
+      "kind": "audio",
+      "observed": {
+       "n": 27,
+       "min": -191.1,
+       "p10": -59.0,
+       "median": 26.7,
+       "p90": 325.4,
+       "max": 959.4
+      },
+      "tolerance_ms": 150,
+      "source": "music-bus-muted sessions"
+     },
+     {
+      "cue": "Result",
+      "beat": "spin_button_hidden",
+      "branch": "all",
+      "anchor": "stop",
+      "kind": "dom",
+      "observed": {
+       "n": 11,
+       "min": 1218.1,
+       "p10": 1300.2,
+       "median": 1402.3,
+       "p90": 1520.5,
+       "max": 1542.1
+      },
+      "tolerance_ms": 50
+     },
+     {
+      "cue": "Camera to overview",
+      "beat": "cam_to_overview_start",
+      "branch": "all",
+      "anchor": "stop",
+      "kind": "video",
+      "observed": {
+       "n": 17,
+       "min": 151.7,
+       "p10": 194.1,
+       "median": 312.2,
+       "p90": 443.3,
+       "max": 494.1
+      },
+      "tolerance_ms": 100
+     },
+     {
+      "cue": "Camera to overview",
+      "beat": "cam_to_overview_end",
+      "branch": "all",
+      "anchor": "stop",
+      "kind": "video",
+      "observed": {
+       "n": 17,
+       "min": 589.3,
+       "p10": 731.4,
+       "median": 834.8,
+       "p90": 922.1,
+       "max": 1140.3
+      },
+      "tolerance_ms": 100
+     },
+     {
+      "cue": "Camera to overview",
+      "beat": "cam_to_overview_duration",
+      "branch": "all",
+      "anchor": "duration",
+      "kind": "video",
+      "observed": {
+       "n": 17,
+       "min": 308.2,
+       "p10": 323.8,
+       "median": 547.3,
+       "p90": 684.8,
+       "max": 713.4
+      },
+      "tolerance_ms": 100,
+      "configured": 600
+     },
+     {
+      "cue": "Bets open",
+      "beat": "rebet",
+      "branch": "all",
+      "anchor": "stop",
+      "kind": "dom",
+      "observed": {
+       "n": 27,
+       "min": 1155.4,
+       "p10": 1216.1,
+       "median": 1282.6,
+       "p90": 1440.3,
+       "max": 1629.4
+      },
+      "tolerance_ms": 50,
+      "configured": 1200
+     },
+     {
+      "cue": "Win message",
+      "beat": "win_on",
+      "branch": "win",
+      "anchor": "stop",
+      "kind": "dom",
+      "observed": {
+       "n": 17,
+       "min": 1218.1,
+       "p10": 1314.8,
+       "median": 1435.3,
+       "p90": 1637.0,
+       "max": 1709.5
+      },
+      "tolerance_ms": 50
+     },
+     {
+      "cue": "Win message",
+      "beat": "win_off",
+      "branch": "win",
+      "anchor": "stop",
+      "kind": "dom",
+      "observed": {
+       "n": 17,
+       "min": 1831.5,
+       "p10": 2659.2,
+       "median": 3434.0,
+       "p90": 4553.1,
+       "max": 4996.2
+      },
+      "tolerance_ms": 50
+     },
+     {
+      "cue": "Win message",
+      "beat": "win_visible",
+      "branch": "win",
+      "anchor": "duration",
+      "kind": "dom",
+      "observed": {
+       "n": 17,
+       "min": 234.1,
+       "p10": 1094.0,
+       "median": 2025.4,
+       "p90": 3094.4,
+       "max": 3559.1
+      },
+      "tolerance_ms": 50
+     },
+     {
+      "cue": "Board returns",
+      "beat": "grid_back_start",
+      "branch": "all",
+      "anchor": "stop",
+      "kind": "dom",
+      "observed": {
+       "n": 2,
+       "min": 298.7,
+       "p10": 329.2,
+       "median": 451.1,
+       "p90": 573.0,
+       "max": 603.5
+      },
+      "tolerance_ms": 50
+     },
+     {
+      "cue": "Board returns",
+      "beat": "grid_back_end",
+      "branch": "all",
+      "anchor": "stop",
+      "kind": "dom",
+      "observed": {
+       "n": 2,
+       "min": 990.9,
+       "p10": 1017.7,
+       "median": 1124.8,
+       "p90": 1231.9,
+       "max": 1258.7
+      },
+      "tolerance_ms": 50
+     },
+     {
+      "cue": "Multiplier",
+      "beat": "mult_timer_on",
+      "branch": "multiplier",
+      "anchor": "first_stop",
+      "kind": "dom",
+      "observed": {
+       "n": 2,
+       "min": 1776.2,
+       "p10": 1825.7,
+       "median": 2023.7,
+       "p90": 2221.7,
+       "max": 2271.2
+      },
+      "tolerance_ms": 50
+     },
+     {
+      "cue": "Multiplier",
+      "beat": "mult_countdown",
+      "branch": "multiplier",
+      "anchor": "duration",
+      "kind": "dom",
+      "observed": {
+       "n": 2,
+       "min": 4856.5,
+       "p10": 4867.4,
+       "median": 4910.9,
+       "p90": 4954.4,
+       "max": 4965.3
+      },
+      "tolerance_ms": 50,
+      "configured": 5000
+     },
+     {
+      "cue": "Multiplier",
+      "beat": "mult_respin",
+      "branch": "multiplier",
+      "anchor": "first_stop",
+      "kind": "dom",
+      "observed": {
+       "n": 2,
+       "min": 6741.5,
+       "p10": 6780.1,
+       "median": 6934.6,
+       "p90": 7089.1,
+       "max": 7127.7
+      },
+      "tolerance_ms": 50
+     },
+     {
+      "cue": "Multiplier",
+      "beat": "mult_second_spin",
+      "branch": "multiplier",
+      "anchor": "duration",
+      "kind": "dom",
+      "observed": {
+       "n": 2,
+       "min": 2429.0,
+       "p10": 2454.3,
+       "median": 2555.8,
+       "p90": 2657.2,
+       "max": 2682.5
+      },
+      "tolerance_ms": 50
+     },
+     {
+      "cue": "Multiplier",
+      "beat": "mult_stop_to_stop",
+      "branch": "multiplier",
+      "anchor": "duration",
+      "kind": "dom",
+      "observed": {
+       "n": 2,
+       "min": 9424.0,
+       "p10": 9437.3,
+       "median": 9490.4,
+       "p90": 9543.4,
+       "max": 9556.7
+      },
+      "tolerance_ms": 50
+     }
+    ]
+   },
+   "portrait": {
+    "rounds": 16,
+    "branches": {
+     "win": 12,
+     "no-win": 4
+    },
+    "sessions": [
+     "portrait-fast-c1",
+     "portrait-fast-c2"
+    ],
+    "beats": [
+     {
+      "cue": "Commit",
+      "beat": "spin_accepted",
+      "branch": "all",
+      "anchor": "commit",
+      "kind": "dom",
+      "observed": {
+       "n": 16,
+       "min": 646.4,
+       "p10": 739.3,
+       "median": 1024.2,
+       "p90": 1219.0,
+       "max": 1460.8
+      },
+      "tolerance_ms": 50
+     },
+     {
+      "cue": "Board leaves",
+      "beat": "grid_out_start",
+      "branch": "all",
+      "anchor": "commit",
+      "kind": "dom",
+      "observed": {
+       "n": 16,
+       "min": 415.3,
+       "p10": 458.8,
+       "median": 723.9,
+       "p90": 971.1,
+       "max": 1213.4
+      },
+      "tolerance_ms": 50
+     },
+     {
+      "cue": "Board leaves",
+      "beat": "grid_out_end",
+      "branch": "all",
+      "anchor": "commit",
+      "kind": "dom",
+      "observed": {
+       "n": 16,
+       "min": 1035.3,
+       "p10": 1183.7,
+       "median": 1396.9,
+       "p90": 1509.5,
+       "max": 1721.3
+      },
+      "tolerance_ms": 50
+     },
+     {
+      "cue": "Spin",
+      "beat": "spin_start_sound",
+      "branch": "all",
+      "anchor": "commit",
+      "kind": "audio",
+      "observed": {
+       "n": 16,
+       "min": 16.4,
+       "p10": 65.1,
+       "median": 154.2,
+       "p90": 314.0,
+       "max": 337.5
+      },
+      "tolerance_ms": 150,
+      "source": "default mix (music on)"
+     },
+     {
+      "cue": "Wheel stops",
+      "beat": "stop",
+      "branch": "single",
+      "anchor": "commit",
+      "kind": "dom",
+      "observed": {
+       "n": 16,
+       "min": 3425.7,
+       "p10": 3504.8,
+       "median": 4077.9,
+       "p90": 4851.5,
+       "max": 4910.7
+      },
+      "tolerance_ms": 50
+     },
+     {
+      "cue": "Wheel stops",
+      "beat": "pointer_last_snap",
+      "branch": "single",
+      "anchor": "stop",
+      "kind": "audio",
+      "observed": {
+       "n": 16,
+       "min": -163.7,
+       "p10": -117.3,
+       "median": -39.9,
+       "p90": 10.2,
+       "max": 25.3
+      },
+      "tolerance_ms": 150,
+      "source": "default mix (music on)"
+     },
+     {
+      "cue": "Wheel stops",
+      "beat": "snap_interval_median",
+      "branch": "all",
+      "anchor": "duration",
+      "kind": "audio",
+      "observed": {
+       "n": 16,
+       "min": 75.0,
+       "p10": 81.2,
+       "median": 85.0,
+       "p90": 92.5,
+       "max": 95.0
+      },
+      "tolerance_ms": 150,
+      "source": "default mix (music on)"
+     },
+     {
+      "cue": "Wheel stops",
+      "beat": "snap_interval_min",
+      "branch": "all",
+      "anchor": "duration",
+      "kind": "audio",
+      "observed": {
+       "n": 16,
+       "min": 40.0,
+       "p10": 40.0,
+       "median": 40.0,
+       "p90": 45.0,
+       "max": 45.0
+      },
+      "tolerance_ms": 150,
+      "source": "default mix (music on)"
+     },
+     {
+      "cue": "Result",
+      "beat": "settle",
+      "branch": "all",
+      "anchor": "stop",
+      "kind": "dom",
+      "observed": {
+       "n": 16,
+       "min": 0.0,
+       "p10": 0.0,
+       "median": 0.0,
+       "p90": 0.0,
+       "max": 0.0
+      },
+      "tolerance_ms": 50
+     },
+     {
+      "cue": "Result",
+      "beat": "result_sound",
+      "branch": "all",
+      "anchor": "stop",
+      "kind": "audio",
+      "observed": {
+       "n": 16,
+       "min": -182.7,
+       "p10": -173.1,
+       "median": -45.6,
+       "p90": 55.9,
+       "max": 102.7
+      },
+      "tolerance_ms": 150,
+      "source": "default mix (music on)"
+     },
+     {
+      "cue": "Result",
+      "beat": "spin_button_hidden",
+      "branch": "all",
+      "anchor": "stop",
+      "kind": "dom",
+      "observed": {
+       "n": 10,
+       "min": 1217.4,
+       "p10": 1281.6,
+       "median": 1421.5,
+       "p90": 1660.0,
+       "max": 1687.5
+      },
+      "tolerance_ms": 50
+     },
+     {
+      "cue": "Bets open",
+      "beat": "rebet",
+      "branch": "all",
+      "anchor": "stop",
+      "kind": "dom",
+      "observed": {
+       "n": 16,
+       "min": 1082.1,
+       "p10": 1158.6,
+       "median": 1238.2,
+       "p90": 1418.1,
+       "max": 1457.8
+      },
+      "tolerance_ms": 50,
+      "configured": 1200
+     },
+     {
+      "cue": "Win message",
+      "beat": "win_on",
+      "branch": "win",
+      "anchor": "stop",
+      "kind": "dom",
+      "observed": {
+       "n": 12,
+       "min": 1217.4,
+       "p10": 1288.8,
+       "median": 1496.0,
+       "p90": 1684.5,
+       "max": 1862.7
+      },
+      "tolerance_ms": 50
+     },
+     {
+      "cue": "Win message",
+      "beat": "win_off",
+      "branch": "win",
+      "anchor": "stop",
+      "kind": "dom",
+      "observed": {
+       "n": 12,
+       "min": 2102.6,
+       "p10": 2270.1,
+       "median": 3500.2,
+       "p90": 4486.7,
+       "max": 4870.6
+      },
+      "tolerance_ms": 50
+     },
+     {
+      "cue": "Win message",
+      "beat": "win_visible",
+      "branch": "win",
+      "anchor": "duration",
+      "kind": "dom",
+      "observed": {
+       "n": 12,
+       "min": 568.5,
+       "p10": 716.8,
+       "median": 2016.2,
+       "p90": 2938.7,
+       "max": 3187.5
+      },
+      "tolerance_ms": 50
+     },
+     {
+      "cue": "Board returns",
+      "beat": "grid_back_start",
+      "branch": "all",
+      "anchor": "stop",
+      "kind": "dom",
+      "observed": {
+       "n": 16,
+       "min": 1295.4,
+       "p10": 1366.4,
+       "median": 1557.1,
+       "p90": 1865.2,
+       "max": 1907.1
+      },
+      "tolerance_ms": 50
+     },
+     {
+      "cue": "Board returns",
+      "beat": "grid_back_end",
+      "branch": "all",
+      "anchor": "stop",
+      "kind": "dom",
+      "observed": {
+       "n": 16,
+       "min": 2145.7,
+       "p10": 2171.2,
+       "median": 2303.6,
+       "p90": 2573.3,
+       "max": 2714.5
+      },
+      "tolerance_ms": 50
+     }
+    ]
+   }
+  },
+  "relax": {
+   "desktop": {
+    "rounds": 24,
+    "branches": {
+     "win": 18,
+     "no-win": 6
+    },
+    "sessions": [
+     "desktop-relax-c1",
+     "desktop-relax-c2",
+     "desktop-relax-x-c1"
+    ],
+    "beats": [
+     {
+      "cue": "Commit",
+      "beat": "spin_accepted",
+      "branch": "all",
+      "anchor": "commit",
+      "kind": "dom",
+      "observed": {
+       "n": 24,
+       "min": 164.9,
+       "p10": 185.1,
+       "median": 308.4,
+       "p90": 495.0,
+       "max": 570.0
+      },
+      "tolerance_ms": 50
+     },
+     {
+      "cue": "Board leaves",
+      "beat": "grid_out_start",
+      "branch": "all",
+      "anchor": "commit",
+      "kind": "dom",
+      "observed": {
+       "n": 24,
+       "min": 218.2,
+       "p10": 281.2,
+       "median": 498.6,
+       "p90": 779.2,
+       "max": 905.4
+      },
+      "tolerance_ms": 50
+     },
+     {
+      "cue": "Board leaves",
+      "beat": "grid_out_end",
+      "branch": "all",
+      "anchor": "commit",
+      "kind": "dom",
+      "observed": {
+       "n": 24,
+       "min": 1136.9,
+       "p10": 1178.1,
+       "median": 1353.7,
+       "p90": 1538.0,
+       "max": 1804.0
+      },
+      "tolerance_ms": 50
+     },
+     {
+      "cue": "Camera to wheel",
+      "beat": "cam_to_wheel_start",
+      "branch": "all",
+      "anchor": "commit",
+      "kind": "video",
+      "observed": {
+       "n": 24,
+       "min": -191.9,
+       "p10": -184.7,
+       "median": -141.2,
+       "p90": 672.4,
+       "max": 751.8
+      },
+      "tolerance_ms": 100
+     },
+     {
+      "cue": "Camera to wheel",
+      "beat": "cam_to_wheel_end",
+      "branch": "all",
+      "anchor": "commit",
+      "kind": "video",
+      "observed": {
+       "n": 24,
+       "min": 7563.0,
+       "p10": 7662.3,
+       "median": 7950.9,
+       "p90": 8171.9,
+       "max": 8512.8
+      },
+      "tolerance_ms": 100
+     },
+     {
+      "cue": "Camera to wheel",
+      "beat": "cam_to_wheel_duration",
+      "branch": "all",
+      "anchor": "duration",
+      "kind": "video",
+      "observed": {
+       "n": 24,
+       "min": 7215.2,
+       "p10": 7446.1,
+       "median": 7898.9,
+       "p90": 8181.0,
+       "max": 8691.4
+      },
+      "tolerance_ms": 100,
+      "configured": 7500
+     },
+     {
+      "cue": "Spin",
+      "beat": "spin_start_sound",
+      "branch": "all",
+      "anchor": "commit",
+      "kind": "audio",
+      "observed": {
+       "n": 24,
+       "min": 219.6,
+       "p10": 251.9,
+       "median": 319.8,
+       "p90": 445.9,
+       "max": 615.8
+      },
+      "tolerance_ms": 150,
+      "source": "music-bus-muted sessions"
+     },
+     {
+      "cue": "Wheel stops",
+      "beat": "stop",
+      "branch": "single",
+      "anchor": "commit",
+      "kind": "dom",
+      "observed": {
+       "n": 24,
+       "min": 10993.4,
+       "p10": 11447.5,
+       "median": 12497.0,
+       "p90": 13515.8,
+       "max": 14270.0
+      },
+      "tolerance_ms": 50
+     },
+     {
+      "cue": "Wheel stops",
+      "beat": "pointer_last_snap",
+      "branch": "single",
+      "anchor": "stop",
+      "kind": "audio",
+      "observed": {
+       "n": 24,
+       "min": -1425.2,
+       "p10": -1178.6,
+       "median": -17.1,
+       "p90": 27.5,
+       "max": 29.8
+      },
+      "tolerance_ms": 150,
+      "source": "music-bus-muted sessions"
+     },
+     {
+      "cue": "Wheel stops",
+      "beat": "snap_interval_median",
+      "branch": "all",
+      "anchor": "duration",
+      "kind": "audio",
+      "observed": {
+       "n": 24,
+       "min": 85.0,
+       "p10": 90.8,
+       "median": 105.0,
+       "p90": 110.0,
+       "max": 125.0
+      },
+      "tolerance_ms": 150,
+      "source": "music-bus-muted sessions"
+     },
+     {
+      "cue": "Wheel stops",
+      "beat": "snap_interval_min",
+      "branch": "all",
+      "anchor": "duration",
+      "kind": "audio",
+      "observed": {
+       "n": 24,
+       "min": 40.0,
+       "p10": 40.0,
+       "median": 47.5,
+       "p90": 60.0,
+       "max": 65.0
+      },
+      "tolerance_ms": 150,
+      "source": "music-bus-muted sessions"
+     },
+     {
+      "cue": "Result",
+      "beat": "settle",
+      "branch": "all",
+      "anchor": "stop",
+      "kind": "dom",
+      "observed": {
+       "n": 24,
+       "min": 0.0,
+       "p10": 0.0,
+       "median": 0.0,
+       "p90": 0.0,
+       "max": 0.0
+      },
+      "tolerance_ms": 50
+     },
+     {
+      "cue": "Result",
+      "beat": "result_sound",
+      "branch": "all",
+      "anchor": "stop",
+      "kind": "audio",
+      "observed": {
+       "n": 24,
+       "min": -96.7,
+       "p10": -25.4,
+       "median": 16.1,
+       "p90": 59.1,
+       "max": 954.8
+      },
+      "tolerance_ms": 150,
+      "source": "music-bus-muted sessions"
+     },
+     {
+      "cue": "Result",
+      "beat": "spin_button_hidden",
+      "branch": "all",
+      "anchor": "stop",
+      "kind": "dom",
+      "observed": {
+       "n": 24,
+       "min": 270.5,
+       "p10": 304.3,
+       "median": 479.5,
+       "p90": 804.9,
+       "max": 874.7
+      },
+      "tolerance_ms": 50
+     },
+     {
+      "cue": "Camera to overview",
+      "beat": "cam_to_overview_start",
+      "branch": "all",
+      "anchor": "stop",
+      "kind": "video",
+      "observed": {
+       "n": 21,
+       "min": 134.6,
+       "p10": 183.1,
+       "median": 300.4,
+       "p90": 710.3,
+       "max": 917.8
+      },
+      "tolerance_ms": 100
+     },
+     {
+      "cue": "Camera to overview",
+      "beat": "cam_to_overview_end",
+      "branch": "all",
+      "anchor": "stop",
+      "kind": "video",
+      "observed": {
+       "n": 21,
+       "min": 832.8,
+       "p10": 1195.4,
+       "median": 1288.9,
+       "p90": 2593.6,
+       "max": 2652.5
+      },
+      "tolerance_ms": 100
+     },
+     {
+      "cue": "Camera to overview",
+      "beat": "cam_to_overview_duration",
+      "branch": "all",
+      "anchor": "duration",
+      "kind": "video",
+      "observed": {
+       "n": 21,
+       "min": 370.9,
+       "p10": 446.9,
+       "median": 1058.8,
+       "p90": 2383.0,
+       "max": 2477.8
+      },
+      "tolerance_ms": 100,
+      "configured": 2500
+     },
+     {
+      "cue": "Bets open",
+      "beat": "rebet",
+      "branch": "all",
+      "anchor": "stop",
+      "kind": "dom",
+      "observed": {
+       "n": 24,
+       "min": 1152.7,
+       "p10": 1209.7,
+       "median": 1277.9,
+       "p90": 1397.4,
+       "max": 1524.5
+      },
+      "tolerance_ms": 50,
+      "configured": 1200
+     },
+     {
+      "cue": "Win message",
+      "beat": "win_on",
+      "branch": "win",
+      "anchor": "stop",
+      "kind": "dom",
+      "observed": {
+       "n": 18,
+       "min": 1218.9,
+       "p10": 1245.2,
+       "median": 1370.4,
+       "p90": 1612.9,
+       "max": 1777.2
+      },
+      "tolerance_ms": 50
+     },
+     {
+      "cue": "Win message",
+      "beat": "win_off",
+      "branch": "win",
+      "anchor": "stop",
+      "kind": "dom",
+      "observed": {
+       "n": 18,
+       "min": 1743.8,
+       "p10": 1849.6,
+       "median": 5212.1,
+       "p90": 6744.2,
+       "max": 7005.8
+      },
+      "tolerance_ms": 50
+     },
+     {
+      "cue": "Win message",
+      "beat": "win_visible",
+      "branch": "win",
+      "anchor": "duration",
+      "kind": "dom",
+      "observed": {
+       "n": 18,
+       "min": 443.4,
+       "p10": 502.3,
+       "median": 3812.9,
+       "p90": 5252.2,
+       "max": 5481.3
+      },
+      "tolerance_ms": 50
+     },
+     {
+      "cue": "Board returns",
+      "beat": "grid_back_start",
+      "branch": "all",
+      "anchor": "stop",
+      "kind": "dom",
+      "observed": {
+       "n": 24,
+       "min": 1251.4,
+       "p10": 1380.3,
+       "median": 1514.6,
+       "p90": 1721.6,
+       "max": 1810.9
+      },
+      "tolerance_ms": 50
+     },
+     {
+      "cue": "Board returns",
+      "beat": "grid_back_end",
+      "branch": "all",
+      "anchor": "stop",
+      "kind": "dom",
+      "observed": {
+       "n": 24,
+       "min": 1786.4,
+       "p10": 2204.6,
+       "median": 2310.1,
+       "p90": 2551.0,
+       "max": 2745.2
+      },
+      "tolerance_ms": 50
+     }
+    ]
+   },
+   "portrait": {
+    "rounds": 12,
+    "branches": {
+     "win": 8,
+     "no-win": 4
+    },
+    "sessions": [
+     "portrait-relax-c1",
+     "portrait-relax-x-c1"
+    ],
+    "beats": [
+     {
+      "cue": "Commit",
+      "beat": "spin_accepted",
+      "branch": "all",
+      "anchor": "commit",
+      "kind": "dom",
+      "observed": {
+       "n": 12,
+       "min": 165.2,
+       "p10": 185.9,
+       "median": 308.1,
+       "p90": 410.8,
+       "max": 1311.6
+      },
+      "tolerance_ms": 50
+     },
+     {
+      "cue": "Board leaves",
+      "beat": "grid_out_start",
+      "branch": "all",
+      "anchor": "commit",
+      "kind": "dom",
+      "observed": {
+       "n": 12,
+       "min": 269.4,
+       "p10": 303.8,
+       "median": 501.6,
+       "p90": 671.8,
+       "max": 1820.5
+      },
+      "tolerance_ms": 50
+     },
+     {
+      "cue": "Board leaves",
+      "beat": "grid_out_end",
+      "branch": "all",
+      "anchor": "commit",
+      "kind": "dom",
+      "observed": {
+       "n": 12,
+       "min": 1057.7,
+       "p10": 1100.5,
+       "median": 1255.1,
+       "p90": 1403.6,
+       "max": 2388.5
+      },
+      "tolerance_ms": 50
+     },
+     {
+      "cue": "Spin",
+      "beat": "spin_start_sound",
+      "branch": "all",
+      "anchor": "commit",
+      "kind": "audio",
+      "observed": {
+       "n": 12,
+       "min": 23.6,
+       "p10": 44.9,
+       "median": 104.7,
+       "p90": 280.3,
+       "max": 325.2
+      },
+      "tolerance_ms": 150,
+      "source": "default mix (music on)"
+     },
+     {
+      "cue": "Wheel stops",
+      "beat": "stop",
+      "branch": "single",
+      "anchor": "commit",
+      "kind": "dom",
+      "observed": {
+       "n": 12,
+       "min": 11451.2,
+       "p10": 11781.7,
+       "median": 12813.2,
+       "p90": 16968.0,
+       "max": 21473.8
+      },
+      "tolerance_ms": 50
+     },
+     {
+      "cue": "Wheel stops",
+      "beat": "pointer_last_snap",
+      "branch": "single",
+      "anchor": "stop",
+      "kind": "audio",
+      "observed": {
+       "n": 12,
+       "min": -2354.5,
+       "p10": -769.3,
+       "median": 13.2,
+       "p90": 26.6,
+       "max": 29.7
+      },
+      "tolerance_ms": 150,
+      "source": "default mix (music on)"
+     },
+     {
+      "cue": "Wheel stops",
+      "beat": "snap_interval_median",
+      "branch": "all",
+      "anchor": "duration",
+      "kind": "audio",
+      "observed": {
+       "n": 12,
+       "min": 85.0,
+       "p10": 85.0,
+       "median": 90.0,
+       "p90": 97.2,
+       "max": 110.0
+      },
+      "tolerance_ms": 150,
+      "source": "default mix (music on)"
+     },
+     {
+      "cue": "Wheel stops",
+      "beat": "snap_interval_min",
+      "branch": "all",
+      "anchor": "duration",
+      "kind": "audio",
+      "observed": {
+       "n": 12,
+       "min": 40.0,
+       "p10": 40.0,
+       "median": 40.0,
+       "p90": 40.0,
+       "max": 40.0
+      },
+      "tolerance_ms": 150,
+      "source": "default mix (music on)"
+     },
+     {
+      "cue": "Result",
+      "beat": "settle",
+      "branch": "all",
+      "anchor": "stop",
+      "kind": "dom",
+      "observed": {
+       "n": 12,
+       "min": 0.0,
+       "p10": 0.0,
+       "median": 0.0,
+       "p90": 0.0,
+       "max": 0.0
+      },
+      "tolerance_ms": 50
+     },
+     {
+      "cue": "Result",
+      "beat": "result_sound",
+      "branch": "all",
+      "anchor": "stop",
+      "kind": "audio",
+      "observed": {
+       "n": 12,
+       "min": -60.1,
+       "p10": -33.4,
+       "median": 26.9,
+       "p90": 309.5,
+       "max": 721.8
+      },
+      "tolerance_ms": 150,
+      "source": "default mix (music on)"
+     },
+     {
+      "cue": "Result",
+      "beat": "spin_button_hidden",
+      "branch": "all",
+      "anchor": "stop",
+      "kind": "dom",
+      "observed": {
+       "n": 12,
+       "min": 261.0,
+       "p10": 330.1,
+       "median": 421.8,
+       "p90": 661.8,
+       "max": 776.0
+      },
+      "tolerance_ms": 50
+     },
+     {
+      "cue": "Bets open",
+      "beat": "rebet",
+      "branch": "all",
+      "anchor": "stop",
+      "kind": "dom",
+      "observed": {
+       "n": 12,
+       "min": 1218.0,
+       "p10": 1228.2,
+       "median": 1301.2,
+       "p90": 1347.6,
+       "max": 1647.8
+      },
+      "tolerance_ms": 50,
+      "configured": 1200
+     },
+     {
+      "cue": "Win message",
+      "beat": "win_on",
+      "branch": "win",
+      "anchor": "stop",
+      "kind": "dom",
+      "observed": {
+       "n": 8,
+       "min": 1226.9,
+       "p10": 1304.0,
+       "median": 1418.4,
+       "p90": 1570.4,
+       "max": 1665.3
+      },
+      "tolerance_ms": 50
+     },
+     {
+      "cue": "Win message",
+      "beat": "win_off",
+      "branch": "win",
+      "anchor": "stop",
+      "kind": "dom",
+      "observed": {
+       "n": 8,
+       "min": 2422.8,
+       "p10": 4232.9,
+       "median": 5272.0,
+       "p90": 6079.8,
+       "max": 6786.5
+      },
+      "tolerance_ms": 50
+     },
+     {
+      "cue": "Win message",
+      "beat": "win_visible",
+      "branch": "win",
+      "anchor": "duration",
+      "kind": "dom",
+      "observed": {
+       "n": 8,
+       "min": 979.9,
+       "p10": 2663.4,
+       "median": 3853.6,
+       "p90": 4768.1,
+       "max": 5559.6
+      },
+      "tolerance_ms": 50
+     },
+     {
+      "cue": "Board returns",
+      "beat": "grid_back_start",
+      "branch": "all",
+      "anchor": "stop",
+      "kind": "dom",
+      "observed": {
+       "n": 12,
+       "min": 1403.3,
+       "p10": 1434.1,
+       "median": 1591.3,
+       "p90": 1996.9,
+       "max": 2262.4
+      },
+      "tolerance_ms": 50
+     },
+     {
+      "cue": "Board returns",
+      "beat": "grid_back_end",
+      "branch": "all",
+      "anchor": "stop",
+      "kind": "dom",
+      "observed": {
+       "n": 12,
+       "min": 2198.1,
+       "p10": 2244.6,
+       "median": 2299.9,
+       "p90": 2452.4,
+       "max": 3181.5
+      },
+      "tolerance_ms": 50
+     }
+    ]
+   }
+  }
+ },
+ "multiplier_rounds": [
+  {
+   "session": "desktop-fast-c1",
+   "round": 7,
+   "speed": "fast",
+   "device": "desktop",
+   "outcomes_newest_first": [
+    "2X",
+    "5"
+   ],
+   "stops_ms_from_commit": [
+    4623.5,
+    14180.2
+   ],
+   "gaps_ms": [
+    9556.7
+   ],
+   "cam_moves": [
+    [
+     829.6,
+     1816.0
+    ],
+    [
+     5562.7,
+     6075.4
+    ],
+    [
+     14615.3,
+     19657.6
+    ]
+   ],
+   "win": "YOU WIN $ 1.10 $ 1.10 $ 1.10 $ 1.10 $ 1.10 $ 1.10"
+  },
+  {
+   "session": "desktop-fast-c2",
+   "round": 11,
+   "speed": "fast",
+   "device": "desktop",
+   "outcomes_newest_first": [
+    "7X",
+    "2"
+   ],
+   "stops_ms_from_commit": [
+    4023.7,
+    13447.7
+   ],
+   "gaps_ms": [
+    9424.0
+   ],
+   "cam_moves": [
+    [
+     776.3,
+     1944.4
+    ],
+    [
+     4616.8,
+     5491.6
+    ],
+    [
+     13874.6,
+     18658.6
+    ]
+   ],
+   "win": "YOU WIN $ 1.50 $ 1.50 $ 1.50 $ 1.50 $ 1.50 $ 1.50"
+  },
+  {
+   "session": "desktop-normal-c2",
+   "round": 3,
+   "speed": "normal",
+   "device": "desktop",
+   "outcomes_newest_first": [
+    "7X",
+    "2"
+   ],
+   "stops_ms_from_commit": [
+    6567.5,
+    19028.0
+   ],
+   "gaps_ms": [
+    12460.5
+   ],
+   "cam_moves": [
+    [
+     650.5,
+     3520.6
+    ],
+    [
+     6972.2,
+     7842.9
+    ]
+   ],
+   "win": null
+  },
+  {
+   "session": "portrait-normal-c2",
+   "round": 5,
+   "speed": "normal",
+   "device": "portrait",
+   "outcomes_newest_first": [
+    "2X",
+    "1"
+   ],
+   "stops_ms_from_commit": [
+    8761.4,
+    23551.6
+   ],
+   "gaps_ms": [
+    14790.2
+   ],
+   "cam_moves": null,
+   "win": "YOU WIN $ 0.30 $ 0.30 $ 0.30 $ 0.30 $ 0.30 $ 0.30"
+  }
+ ],
+ "capture_quality": {
+  "note": "The workstation was shared with other capture agents (load average 30-50 on 20 cores) during this campaign. The reference rendered at a median rAF interval of 26-79 ms on desktop and 71-114 ms on the DPR 3 phone (CM-36 had a steady 16.7 ms). The reference times its camera, wheel and UI delays by wall clock (Date.now / tween elapsed), so durations hold, but every DOM beat is quantized to the frame interval of its session and video beats to the screencast delivery interval. Bands are therefore wider than a 60 fps capture would give; the configured values (bundle-facts.json) are the targets where they exist. A re-capture on an idle machine would tighten the phone bands.",
+  "sessions": {
+   "desktop-fast-c1": {
+    "game_frame_ms": {
+     "p50": 58.8,
+     "p90": 161.2,
+     "p99": 307.3
+    },
+    "screencast_fps": 15.7
+   },
+   "desktop-fast-c2": {
+    "game_frame_ms": {
+     "p50": 42.8,
+     "p90": 114.7,
+     "p99": 214.7
+    },
+    "screencast_fps": 17.3
+   },
+   "desktop-normal-c1": {
+    "game_frame_ms": {
+     "p50": 34.0,
+     "p90": 89.7,
+     "p99": 174.0
+    },
+    "screencast_fps": 20.5
+   },
+   "desktop-normal-c2": {
+    "game_frame_ms": {
+     "p50": 43.5,
+     "p90": 117.0,
+     "p99": 228.3
+    },
+    "screencast_fps": 16.2
+   },
+   "desktop-normal-music-c1": {
+    "game_frame_ms": {
+     "p50": 27.8,
+     "p90": 64.9,
+     "p99": 129.7
+    },
+    "screencast_fps": 25.1
+   },
+   "desktop-normal-x-c1": {
+    "game_frame_ms": {
+     "p50": 25.8,
+     "p90": 60.9,
+     "p99": 113.6
+    },
+    "screencast_fps": 25.5
+   },
+   "desktop-relax-c1": {
+    "game_frame_ms": {
+     "p50": 47.3,
+     "p90": 109.1,
+     "p99": 198.7
+    },
+    "screencast_fps": 18.3
+   },
+   "desktop-relax-c2": {
+    "game_frame_ms": {
+     "p50": 78.6,
+     "p90": 172,
+     "p99": 303.1
+    },
+    "screencast_fps": 19.0
+   },
+   "desktop-relax-x-c1": {
+    "game_frame_ms": {
+     "p50": 39.3,
+     "p90": 99.2,
+     "p99": 211.0
+    },
+    "screencast_fps": 19.4
+   },
+   "portrait-fast-c1": {
+    "game_frame_ms": {
+     "p50": 97.8,
+     "p90": 195.3,
+     "p99": 367.8
+    },
+    "screencast_fps": 10.2
+   },
+   "portrait-fast-c2": {
+    "game_frame_ms": {
+     "p50": 114.2,
+     "p90": 228.8,
+     "p99": 391.7
+    },
+    "screencast_fps": 9.9
+   },
+   "portrait-normal-c2": {
+    "game_frame_ms": {
+     "p50": 98.1,
+     "p90": 210.7,
+     "p99": 361.2
+    },
+    "screencast_fps": 9.8
+   },
+   "portrait-normal-r-c1": {
+    "game_frame_ms": {
+     "p50": 94.1,
+     "p90": 185.4,
+     "p99": 343.0
+    },
+    "screencast_fps": 10.4
+   },
+   "portrait-relax-c1": {
+    "game_frame_ms": {
+     "p50": 71.4,
+     "p90": 167.2,
+     "p99": 489.1
+    },
+    "screencast_fps": 12.2
+   },
+   "portrait-relax-x-c1": {
+    "game_frame_ms": {
+     "p50": 75.0,
+     "p90": 159.2,
+     "p99": 301.2
+    },
+    "screencast_fps": 13.2
+   }
+  }
+ },
+ "sources": {
+  "per_round": "rea-20261021/rounds.jsonl",
+  "configured": "rea-20261021/bundle-facts.json",
+  "sound": "rea-20261021/sound-cues.json",
+  "evidence_index": "rea-20261021/evidence-index.json",
+  "research_note": "research/games-local/dream-catcher-rea.md"
+ }
+}

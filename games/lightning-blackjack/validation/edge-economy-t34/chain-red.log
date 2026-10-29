@@ -1,0 +1,19 @@
+    Blocking waiting for file lock on artifact directory
+    Finished `test` profile [unoptimized] target(s) in 8.80s
+     Running tests/lightning_blackjack_economics.rs (target-local/debug/deps/lightning_blackjack_economics-cf37fb209c48ae83)
+
+running 1 test
+
+thread 'carry::fee_round_certifies_every_reachable_successor_before_selling_the_chain' (68806) panicked at tests/lightning_blackjack_economics.rs:1208:9:
+a safe first round cannot sell an unsafe mandatory-fee successor chain
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+test carry::fee_round_certifies_every_reachable_successor_before_selling_the_chain ... FAILED
+
+failures:
+
+failures:
+    carry::fee_round_certifies_every_reachable_successor_before_selling_the_chain
+
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 35 filtered out; finished in 1.00s
+
+error: test failed, to rerun pass `--test lightning_blackjack_economics`

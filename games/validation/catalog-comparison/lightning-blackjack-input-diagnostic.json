@@ -1,0 +1,433 @@
+{
+  "schema_version": 1,
+  "game_id": "lightning-blackjack",
+  "campaign_id": "LBJ-INPUT-DIAGNOSTIC-20261014",
+  "observation_mode": "diagnostic",
+  "new_verified_cases": 0,
+  "source_sha256": "34339f93ba14d8122eb964180f2586ec51116fa5581f1ff2ef163dffe81e03ec",
+  "attempts": [
+    {
+      "attempt": 1,
+      "private_path": "research/evidence/lightning-blackjack/input-diagnostic-20261014-v1",
+      "mode": "diagnostic",
+      "paid_rounds": 0,
+      "source_records": 29,
+      "wire_types": {
+        "chat.player.commands": 1,
+        "chat.player.state": 1,
+        "chat.settings": 1,
+        "FetchState": 1,
+        "null": 8,
+        "appInfo": 1,
+        "balanceUpdated": 1,
+        "State": 1,
+        "metrics.ping": 7,
+        "metrics.pong": 7
+      },
+      "failure": null,
+      "rea_evidence": [
+        {
+          "path": "research/evidence/lightning-blackjack/input-diagnostic-20261014-v1/rea-diagnostic.json",
+          "sha256": "7f62f0adee2dcee1a2f8df07a8039d73abd9c2cdeb8188cac64f3a26fa255910",
+          "evidence_id": "ev_53e3fabd464233e4d38b9fd968efca393e33a94d71074abee4fb633bd12f0ce7"
+        }
+      ],
+      "pointer_observations": [
+        {
+          "name": "after-pointer",
+          "events": [],
+          "balance_cents": 100000,
+          "active_stake_cents": 0
+        }
+      ],
+      "artifact_manifest": "research/evidence/lightning-blackjack/input-diagnostic-20261014-index/attempt-1-artifacts.json",
+      "artifact_manifest_sha256": "c3d9d3b890acb6bd89d2bfc672ec90fb8b61fe780f4c414c2f8fb4907dff6374"
+    },
+    {
+      "attempt": 2,
+      "private_path": "research/evidence/lightning-blackjack/input-diagnostic-20261014-v2",
+      "mode": "diagnostic",
+      "paid_rounds": 0,
+      "source_records": 29,
+      "wire_types": {
+        "chat.player.state": 1,
+        "chat.player.commands": 1,
+        "chat.settings": 1,
+        "FetchState": 1,
+        "null": 8,
+        "balanceUpdated": 1,
+        "appInfo": 1,
+        "State": 1,
+        "metrics.ping": 11,
+        "metrics.pong": 11
+      },
+      "failure": {
+        "message": "browserContext.newCDPSession: This frame does not have a separate CDP session, it is a part of the parent frame's session"
+      },
+      "rea_evidence": [],
+      "pointer_observations": [
+        {
+          "name": "after-pointer",
+          "events": [],
+          "balance_cents": 100000,
+          "active_stake_cents": 0
+        }
+      ],
+      "artifact_manifest": "research/evidence/lightning-blackjack/input-diagnostic-20261014-index/attempt-2-artifacts.json",
+      "artifact_manifest_sha256": "a384fd147962e48520a2287646aaf57cdda0c99217d17c33e5d04c3b7acea208"
+    },
+    {
+      "attempt": 3,
+      "private_path": "research/evidence/lightning-blackjack/input-diagnostic-20261014-v3",
+      "mode": "diagnostic",
+      "paid_rounds": 0,
+      "source_records": 29,
+      "wire_types": {
+        "chat.player.state": 1,
+        "chat.player.commands": 1,
+        "chat.settings": 1,
+        "FetchState": 1,
+        "null": 8,
+        "appInfo": 1,
+        "balanceUpdated": 2,
+        "State": 1,
+        "metrics.ping": 21,
+        "metrics.pong": 21,
+        "fetchBalance": 1
+      },
+      "failure": null,
+      "rea_evidence": [
+        {
+          "path": "research/evidence/lightning-blackjack/input-diagnostic-20261014-v3/rea-diagnostic.json",
+          "sha256": "76d1c3fc92246241cbd024edd77dd22a67806ac91ecd786e9ed5e5f1efda8813",
+          "evidence_id": "ev_d25f6e6032cfd5f1c366dc5a680a75e7036bd440cf6e0fa7dc9ce2868ed6ffe2"
+        }
+      ],
+      "pointer_observations": [
+        {
+          "name": "after-frame-global",
+          "events": [
+            {
+              "type": "pointerdown",
+              "trusted": true,
+              "pointer_type": "mouse",
+              "x": 370.9921875,
+              "y": 291.8999938964844,
+              "target": "CANVAS",
+              "role": "game-3D-canvas",
+              "button": 0,
+              "time": 89276.70000000298
+            },
+            {
+              "type": "pointerup",
+              "trusted": true,
+              "pointer_type": "mouse",
+              "x": 370.9921875,
+              "y": 291.8999938964844,
+              "target": "CANVAS",
+              "role": "game-3D-canvas",
+              "button": 0,
+              "time": 89383.79999999702
+            },
+            {
+              "type": "click",
+              "trusted": true,
+              "pointer_type": "mouse",
+              "x": 370,
+              "y": 291,
+              "target": "CANVAS",
+              "role": "game-3D-canvas",
+              "button": 0,
+              "time": 89385.70000000298
+            }
+          ],
+          "balance_cents": 100000,
+          "active_stake_cents": 0
+        },
+        {
+          "name": "after-frame-local",
+          "events": [
+            {
+              "type": "pointerdown",
+              "trusted": true,
+              "pointer_type": "mouse",
+              "x": 370.9921875,
+              "y": 291.8999938964844,
+              "target": "CANVAS",
+              "role": "game-3D-canvas",
+              "button": 0,
+              "time": 89276.70000000298
+            },
+            {
+              "type": "pointerup",
+              "trusted": true,
+              "pointer_type": "mouse",
+              "x": 370.9921875,
+              "y": 291.8999938964844,
+              "target": "CANVAS",
+              "role": "game-3D-canvas",
+              "button": 0,
+              "time": 89383.79999999702
+            },
+            {
+              "type": "click",
+              "trusted": true,
+              "pointer_type": "mouse",
+              "x": 370,
+              "y": 291,
+              "target": "CANVAS",
+              "role": "game-3D-canvas",
+              "button": 0,
+              "time": 89385.70000000298
+            }
+          ],
+          "balance_cents": 100000,
+          "active_stake_cents": 0
+        },
+        {
+          "name": "after-pointer",
+          "events": [],
+          "balance_cents": 100000,
+          "active_stake_cents": 0
+        }
+      ],
+      "artifact_manifest": "research/evidence/lightning-blackjack/input-diagnostic-20261014-index/attempt-3-artifacts.json",
+      "artifact_manifest_sha256": "e847ac00592e02e7175f7815f7c8a1aa4d0bd984d3be6c4a70a11a2b206aec69"
+    },
+    {
+      "attempt": 4,
+      "private_path": "research/evidence/lightning-blackjack/input-diagnostic-20261014-v4",
+      "mode": "diagnostic",
+      "paid_rounds": 0,
+      "source_records": 29,
+      "wire_types": {
+        "chat.player.commands": 1,
+        "chat.player.state": 1,
+        "chat.settings": 1,
+        "FetchState": 1,
+        "null": 8,
+        "balanceUpdated": 1,
+        "appInfo": 1,
+        "State": 1,
+        "metrics.ping": 17,
+        "metrics.pong": 17
+      },
+      "failure": {
+        "message": "Command failed: /usr/bin/xdotool search --onlyvisible --class chromium\n"
+      },
+      "rea_evidence": [],
+      "pointer_observations": [],
+      "artifact_manifest": "research/evidence/lightning-blackjack/input-diagnostic-20261014-index/attempt-4-artifacts.json",
+      "artifact_manifest_sha256": "bbeee9f4342fd2c51bacd074f54571e7a65963893fa27dfd15c45545244df575"
+    },
+    {
+      "attempt": 5,
+      "private_path": "research/evidence/lightning-blackjack/input-diagnostic-20261014-v5",
+      "mode": "diagnostic",
+      "paid_rounds": 0,
+      "source_records": 29,
+      "wire_types": {
+        "chat.player.state": 1,
+        "chat.player.commands": 1,
+        "chat.settings": 1,
+        "FetchState": 1,
+        "null": 8,
+        "appInfo": 1,
+        "balanceUpdated": 1,
+        "State": 1,
+        "metrics.ping": 6,
+        "metrics.pong": 6
+      },
+      "failure": {
+        "message": "Command failed: /usr/bin/xdotool search --onlyvisible --name .\n"
+      },
+      "rea_evidence": [],
+      "pointer_observations": [],
+      "artifact_manifest": "research/evidence/lightning-blackjack/input-diagnostic-20261014-index/attempt-5-artifacts.json",
+      "artifact_manifest_sha256": "b06e5adcc26dc1f16ac606fbd1d3c430baeb9c591d4b9154639dfdb6aae687ef"
+    },
+    {
+      "attempt": 6,
+      "private_path": "research/evidence/lightning-blackjack/input-diagnostic-20261014-v6",
+      "mode": "diagnostic",
+      "paid_rounds": 0,
+      "source_records": 29,
+      "wire_types": {
+        "chat.player.commands": 1,
+        "chat.player.state": 1,
+        "chat.settings": 1,
+        "FetchState": 1,
+        "null": 8,
+        "appInfo": 1,
+        "balanceUpdated": 2,
+        "State": 1,
+        "metrics.ping": 8,
+        "metrics.pong": 8,
+        "fetchBalance": 1
+      },
+      "failure": null,
+      "rea_evidence": [
+        {
+          "path": "research/evidence/lightning-blackjack/input-diagnostic-20261014-v6/rea-diagnostic.json",
+          "sha256": "8f6ccc5f0e285e2b70154d01dc899f81e8ea9ec6b2746bd9daf214ac6591061b",
+          "evidence_id": "ev_35b0df7fece6ade59e817396c134416bf2ae63aa796f33b040ff7c73ce66f475"
+        }
+      ],
+      "pointer_observations": [
+        {
+          "name": "after-physical-pointer",
+          "events": [
+            {
+              "type": "pointerdown",
+              "trusted": true,
+              "pointer_type": "mouse",
+              "x": 370,
+              "y": 280,
+              "target": "CANVAS",
+              "role": "game-3D-canvas",
+              "button": 0,
+              "time": 34718.79999999702
+            },
+            {
+              "type": "pointerup",
+              "trusted": true,
+              "pointer_type": "mouse",
+              "x": 370,
+              "y": 280,
+              "target": "CANVAS",
+              "role": "game-3D-canvas",
+              "button": 0,
+              "time": 34833.29999999702
+            },
+            {
+              "type": "click",
+              "trusted": true,
+              "pointer_type": "mouse",
+              "x": 370,
+              "y": 280,
+              "target": "CANVAS",
+              "role": "game-3D-canvas",
+              "button": 0,
+              "time": 34835
+            }
+          ],
+          "balance_cents": 100000,
+          "active_stake_cents": 0
+        }
+      ],
+      "artifact_manifest": "research/evidence/lightning-blackjack/input-diagnostic-20261014-index/attempt-6-artifacts.json",
+      "artifact_manifest_sha256": "ba1cdd3dd2632234f0a59f858b9de3f80d60760f3c4f1866cc8d4584121c82bd"
+    },
+    {
+      "attempt": 7,
+      "private_path": "research/evidence/lightning-blackjack/input-diagnostic-20261014-v7",
+      "mode": "diagnostic",
+      "paid_rounds": 0,
+      "source_records": 29,
+      "wire_types": {
+        "chat.player.commands": 1,
+        "chat.player.state": 1,
+        "chat.settings": 1,
+        "FetchState": 1,
+        "null": 8,
+        "appInfo": 1,
+        "balanceUpdated": 2,
+        "State": 1,
+        "metrics.ping": 7,
+        "metrics.pong": 7,
+        "fetchBalance": 1
+      },
+      "failure": null,
+      "rea_evidence": [
+        {
+          "path": "research/evidence/lightning-blackjack/input-diagnostic-20261014-v7/rea-diagnostic.json",
+          "sha256": "0d4e1bf86d862449e655a979fff6a2a20b989985355c6e70b89ffb98b80205fe",
+          "evidence_id": "ev_44c4f7a123a2ab512eb6655e052b8079d481276f0dc2323082d8d4821e40e165"
+        }
+      ],
+      "pointer_observations": [
+        {
+          "name": "after-physical-pointer",
+          "events": [
+            {
+              "type": "pointermove",
+              "trusted": true,
+              "pointer_type": "mouse",
+              "x": 370,
+              "y": 282,
+              "target": "CANVAS",
+              "role": "game-3D-canvas",
+              "button": -1,
+              "time": 28372.60000000894
+            },
+            {
+              "type": "pointermove",
+              "trusted": true,
+              "pointer_type": "mouse",
+              "x": 371,
+              "y": 294,
+              "target": "CANVAS",
+              "role": "game-3D-canvas",
+              "button": -1,
+              "time": 28830
+            },
+            {
+              "type": "pointerdown",
+              "trusted": true,
+              "pointer_type": "mouse",
+              "x": 371,
+              "y": 294,
+              "target": "CANVAS",
+              "role": "game-3D-canvas",
+              "button": 0,
+              "time": 29260.20000000298
+            },
+            {
+              "type": "pointerup",
+              "trusted": true,
+              "pointer_type": "mouse",
+              "x": 371,
+              "y": 294,
+              "target": "CANVAS",
+              "role": "game-3D-canvas",
+              "button": 0,
+              "time": 29360.30000001192
+            },
+            {
+              "type": "click",
+              "trusted": true,
+              "pointer_type": "mouse",
+              "x": 371,
+              "y": 294,
+              "target": "CANVAS",
+              "role": "game-3D-canvas",
+              "button": 0,
+              "time": 29362
+            }
+          ],
+          "balance_cents": 100000,
+          "active_stake_cents": 0
+        }
+      ],
+      "artifact_manifest": "research/evidence/lightning-blackjack/input-diagnostic-20261014-index/attempt-7-artifacts.json",
+      "artifact_manifest_sha256": "2b3450495a9786957510d2f859cf4a2687fa083556f085daf1d479a69defe889"
+    }
+  ],
+  "native_308_inputs_match_worktree_and_HEAD": true,
+  "stable_binary_unchanged": true,
+  "limitations": [
+    "Passive pointer listeners exclude these runs from ordinary animation qualification.",
+    "Root mouse did not reach actual frame; direct frame-local CDP did reach canvas without reservation.",
+    "Attempts4/5 found no X11 window; no OS input issued; headed backend isolation unconfirmed.",
+    "Attempts6/7 explicitly used X11 on isolated Xvfb.",
+    "Attempt6 delivered12px above target; attempt7 calibrated actual pointer to target within2px before native button press.",
+    "Attempt7 trusted pointer at371,294 still produced no reservation. Handler availability and mesh picking remain unresolved.",
+    "No observed wager rejection, Double restriction, payout, RNG or reconstruction closure inferred."
+  ],
+  "native_qualification_context": {
+    "git_commit": "774ae8fc720a43a5f8a49ca90e96a8a707634988",
+    "guarded_inputs": 308,
+    "binary_sha256": "a6d74f7ef82938ea454802328b1c6279c0458711b8d6f9ce7c082a3f733806f9",
+    "scope": "Historical diagnostic qualification before the separate Craps schema5 implementation; not current candidate admission"
+  }
+}

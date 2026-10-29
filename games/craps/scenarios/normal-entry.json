@@ -1,0 +1,28 @@
+{
+  "id": "normal-entry-v2",
+  "mode": "normal-demo",
+  "actions": [
+    {
+      "id": "tutorial-exit",
+      "kind": "click",
+      "selector": "[data-role='close']"
+    },
+    {
+      "id": "camera-normal",
+      "kind": "wait",
+      "ms": 1000
+    },
+    {
+      "id": "place-win6",
+      "kind": "canvas",
+      "target_id": "craps.win.6",
+      "x": 0.408,
+      "y": 0.375
+    },
+    {
+      "id": "placed-state",
+      "kind": "wait",
+      "ms": 800
+    }
+  ]
+}

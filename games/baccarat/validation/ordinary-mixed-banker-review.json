@@ -1,0 +1,9 @@
+{
+  "review_kind": "primary-agent source and mapping review; not independent qualification",
+  "evidence": "games/baccarat/validation/ordinary-mixed-banker.json",
+  "source_frames_reviewed": ["frames/01346.jpg", "frames/01407.jpg", "final-observed-state.png", "live-restored-readback.png", "before-main.png"],
+  "observations": ["Scene-specific Player/Banker rectangles and explicit $1 chip", "Winning Banker stake and0.95 profit remain on Banker while losing Player collected", "YOU WIN1.95 precedes final wallet999.95", "LAST WIN replaces TOTAL BET, so footer value195c is not an active wager", "Restored blue REBET is observed but not clicked"],
+  "source_verifier": "research/evidence/parallel-baccarat-v1/verify.py --verify-only",
+  "terminal_verification": "prepared meaningful tests; root execution/admission pending",
+  "later_stages": "expected-cost math, economics, social simulation and production authority unchanged/pending"
+}

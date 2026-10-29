@@ -1,0 +1,16 @@
+[
+  {
+    "mutation": "variance_ignores_gain_interval",
+    "test": "a5_variance_bounds_rational_gain_rounding_with_partial_eligibility",
+    "exit_code": 101,
+    "killed_by_executed_assertion": true,
+    "original_sha256": "547c5c30ffc4a1229a4da836dfab5dd435625ba7a595efc1bb3948da02e7ee17"
+  },
+  {
+    "mutation": "variance_ignores_probability_residual",
+    "test": "a5_variance_reserves_probability_residual_at_the_largest_squared_endpoint",
+    "exit_code": 101,
+    "killed_by_executed_assertion": true,
+    "original_sha256": "547c5c30ffc4a1229a4da836dfab5dd435625ba7a595efc1bb3948da02e7ee17"
+  }
+]

@@ -1,0 +1,22 @@
+{
+  "id": "speed-v1",
+  "actions": [
+    {
+      "kind": "wait_for",
+      "selector": "[data-role=loading-screen]",
+      "state": "hidden",
+      "id": "ready"
+    },
+    {
+      "kind": "click",
+      "selector": "[data-role=toast-close]",
+      "id": "notice-dismissed"
+    },
+    {
+      "kind": "click",
+      "selector": "[data-role=dropdown-button]",
+      "id": "speed-options",
+      "rea": true
+    }
+  ]
+}

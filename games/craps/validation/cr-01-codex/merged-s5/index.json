@@ -1,0 +1,130 @@
+{
+  "ticket": "CR-01",
+  "branch": "g/craps/01-codex",
+  "source_commit": "55c140574ef3817783d1471bb3043e9c67fa54f2",
+  "baseline_commit": "44201d4d1",
+  "test_commits": [
+    "6f41350d1",
+    "c40098a23"
+  ],
+  "environment": {
+    "priority": "nice -n 15 ionice -c3",
+    "CARGO_BUILD_JOBS": "4",
+    "CARGO_TARGET_DIR": "/home/edgedev/.cache/edge-targets/codex-craps",
+    "TMPDIR": "/home/edgedev/.cache/edge-tmp"
+  },
+  "acceptance": {
+    "all_28_targets": "placed and decided at least once; every per-wager receipt and book settlement compared with terminal DemoTable/Seat; balance checked against both economy journals after every roll",
+    "dark_locks": "established DontPass and travelled DontCome; exact LOCKED_CONTRACT removal refusal",
+    "all_refused_roll": "fresh Crap 2 reservation preserved, riding Place 6 taken down with principal returned, no draw or settlement, subsequent draw matches the unconsumed RNG",
+    "hidden_dice": "public ADR 0003 seed derivation; same-reply commitment/intent provenance, path-aware raw JSON probe, exact historical prefixes and raw event reads; repeated-face precommit canary",
+    "obligation": "all established dark contracts named in wager order on one line",
+    "repeatability_and_replay": "two seeded real MCP servers plus browser WebSocket journey; equal dice and canonical journals; each transcript replays to exact snapshot and economy journal",
+    "fold": "served snapshot equals fold after every tested command, including reads and refusals"
+  },
+  "red_green": {
+    "probe-red.log": "canary fails because original probe did not reject a repeated-face leak",
+    "probe-green.log": "5 tests passed after hardening",
+    "mutation-dark-lock.log": "removable dark contracts rejected by test",
+    "mutation-dice-stream.log": "altered RNG range rejected by public seed derivation",
+    "mutation-settlement.log": "one-cent gross error rejected by terminal oracle"
+  },
+  "iterations": {
+    "first.log": "initial harness assumed snapshot history was bare dice; corrected to outcome records; seed first roll was 7 so riding fixture now waits for survival",
+    "second.log": "real node rate limit reached by event reads; harness now retries rate refusals without changing limits; empty locked omitted by protocol",
+    "third.log": "single-book settlement omits book_id; oracle resolves that sole book while preserving exact money assertions",
+    "clippy-first.log": "test helper split and lint fixes",
+    "clippy-final.log": "path-aware probe lint fixes; superseded by final package clippy"
+  },
+  "limitations": [
+    "Browser UI acceptance belongs to CR-02; this ticket proves browser transport parity.",
+    "No visual capture or executable promotion is claimed.",
+    "Global cargo fmt --all -- --check fails in unchanged tests/economy_craps_cm80_review.rs:32; focused package fmt passes.",
+    "Hygiene and --apply reported 132 GB free (below 150 GB); existing worktree/cached target used for bounded builds."
+  ],
+  "reviews": {
+    "coverage_and_spec": "read-only subagent review: no blockers after clock/probe corrections",
+    "probe_and_replay": "read-only subagent review: no blockers after raw JSON/intent/path corrections",
+    "refusal_and_dark_contracts": "read-only subagent review: no blockers"
+  },
+  "checks": {
+    "package_tests": {
+      "exit": 0,
+      "log": "package-tests.log",
+      "suites": 68,
+      "passed": 352,
+      "failed": 0,
+      "ignored": 1,
+      "ignored_reason": "existing Blackjack restart test: S4 needs restore_blackjack public on owner (E1)"
+    },
+    "package_clippy": {
+      "exit": 0,
+      "log": "clippy-package.log"
+    },
+    "economic_guard": {
+      "exit": 0,
+      "log": "economic-guard.log"
+    },
+    "package_fmt": {
+      "exit": 0,
+      "log": "package-fmt.log"
+    },
+    "global_fmt": {
+      "exit": 1,
+      "log": "fmt.log",
+      "finding": "unchanged tests/economy_craps_cm80_review.rs:32"
+    }
+  },
+  "commands": {
+    "package_tests": "nice -n 15 ionice -c3 env CARGO_BUILD_JOBS=4 CARGO_TARGET_DIR=/home/edgedev/.cache/edge-targets/codex-craps TMPDIR=/home/edgedev/.cache/edge-tmp cargo test -p edge-table-server -- --test-threads=4",
+    "package_clippy": "nice -n 15 ionice -c3 env CARGO_BUILD_JOBS=4 CARGO_TARGET_DIR=/home/edgedev/.cache/edge-targets/codex-craps TMPDIR=/home/edgedev/.cache/edge-tmp cargo clippy -p edge-table-server --all-targets -- -D warnings",
+    "economic_guard": "nice -n 15 ionice -c3 env CARGO_BUILD_JOBS=4 CARGO_TARGET_DIR=/home/edgedev/.cache/edge-targets/codex-craps TMPDIR=/home/edgedev/.cache/edge-tmp scripts/economic-guard",
+    "package_fmt": "nice -n 15 ionice -c3 env CARGO_BUILD_JOBS=4 CARGO_TARGET_DIR=/home/edgedev/.cache/edge-targets/codex-craps TMPDIR=/home/edgedev/.cache/edge-tmp cargo fmt -p edge-table-server -- --check",
+    "global_fmt": "nice -n 15 ionice -c3 env CARGO_BUILD_JOBS=4 CARGO_TARGET_DIR=/home/edgedev/.cache/edge-targets/codex-craps TMPDIR=/home/edgedev/.cache/edge-tmp cargo fmt --all -- --check",
+    "focused_baseline": "nice -n 15 ionice -c3 env CARGO_BUILD_JOBS=4 CARGO_TARGET_DIR=/home/edgedev/.cache/edge-targets/codex-craps TMPDIR=/home/edgedev/.cache/edge-tmp cargo test -p edge-table-server --test craps_skeleton -- --test-threads=1",
+    "probe_canary_red": "nice -n 15 ionice -c3 env CARGO_BUILD_JOBS=4 CARGO_TARGET_DIR=/home/edgedev/.cache/edge-targets/codex-craps TMPDIR=/home/edgedev/.cache/edge-tmp cargo test -p edge-table-server --test craps_skeleton the_probe_rejects_a_precommit_leak_even_when_the_faces_repeat -- --exact"
+  },
+  "sha256": {
+    "binary": "a1226206a67bc6ee14fa1e19287c3552dbeed30acdceedd1cc214fbc871f59e6",
+    "test_source": "0efee9c36313e7d5fa5810aaa6296a616ddc63b66ca3265db96c6f2e5d8cec26",
+    "lockfile": "0c8c4b393d7d9ef406cef42ad810e48de9da78b231dc9a76704a834d8344e193",
+    "source_manifest": "3458448a7858275380825070ad8232c2d6ffd6d33aba3a2fae4722a8c5488653"
+  },
+  "evidence_hashes": {
+    "all-targets-journal.jsonl": "3e93d6a41b1239b843ecd6fd9446d982188a0bafaa5cc3f7ed34a364339e2762",
+    "all-targets-transcript.jsonl": "689194967bda0f2ebdc0d2acd89664cfcaceb85a2e1428b29d02dba5d1a3ebae",
+    "baseline.log": "d293a91abe3288285620f997ac3f8e1c3eb8c38b2bbbfa33819a6874a97aa322",
+    "binary-dep-info.d": "69274a33f440c8d0e4021852cdf4e34164547043402d6d4d96e056a2e8890897",
+    "clippy-baseline.log": "80f15581ab9882518b0a7c8accc12c61718d8562e698cbdc91540b62655be43a",
+    "clippy-final.log": "0c295bf5dc1045672b792336378241bc6c88c64ea2d34ab7f208a6d654e625f6",
+    "clippy-first.log": "01b8ab20ac59da72e70c3b7e9ed498f82e537f3ccd98c3afa1e84081aca0a1b3",
+    "clippy-package.log": "8d4897dfdae9b63ad7e7a3d322fd51e92aa7959525e14af2c5302c3fb6639043",
+    "coverage.json": "cb5af8f3a13cd3d85133f70b2f954de890a667c7f2072a6faa2ab2dba76dfa6e",
+    "dark-journal.jsonl": "e84e581891d6ea665087ddb208c8880b01d026448952eb5b16c1bc59fbbe79c7",
+    "dark-transcript.jsonl": "d67d0b0925030337b006e8dec6f8b56a3611287943044ea33dc1cf6256aef865",
+    "dep-info.log": "3ec4bf568a11c85cf1b62b2ca886074712cc9f93d268f4b28494cd18cc32a52c",
+    "economic-guard.log": "6d02d1ddf3b9e477d5b73009a97fb57fa45de6d5354ed4f9e217d5a65c3fe48e",
+    "first.log": "9b10fd1648176c19979e4353c3988292ed16ce258ae5c8ee218ef1c8da2f8232",
+    "fmt.log": "440542b1b739d71f68cd38a7e036b66a34d39b6cd62b4341256be92585a1a25d",
+    "mutation-cases.json": "9a73ad39fb67d44603fc2d952ad6a63c4e87cf6b1900aa3f0ea140409eea393c",
+    "mutation-dark-lock.log": "187c91f7fd22660a9659874f8e5247f29fe79b75cb38b7052d9f2f4739412c65",
+    "mutation-dice-stream.log": "d0dce7815db1020f32dcabde661e10275fe63a71dedff91ab019f638f74ff85b",
+    "mutation-settlement.log": "aa1e4b290bbe474cfe24f7ddeb73a67e83ea65bd29aeb6f5089db9cb620326f5",
+    "package-fmt.log": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b",
+    "package-tests.log": "250754fb93cade6e91e454c7df9f50cd33010a254e5b4541af30683c6d4227ac",
+    "probe-green.log": "261d78b24addee9326987e77c8136866004bb6d851c741c8f293e761093a88d3",
+    "probe-red.log": "3ad0f2b5b1b88e914cb1242d823091f570efbf2fc767ece6c2d0ea7717616bf1",
+    "refused-journal.jsonl": "4c758c11594390205368675c7813529013200b87bdfc2573bf9713a7fea527a5",
+    "refused-transcript.jsonl": "c4c944cdb192fc1ebf39b942e8e5327feb6c56fd81212f7322ed7a13ef4caf1a",
+    "replay-a-journal.jsonl": "63d9ad094db109ffbc1ed752354532353a532f5e987144a9317e51eef2a54e61",
+    "replay-a-transcript.jsonl": "83e1b6c20ca5f2ae02042d17349b571105335dc4eed4bbc1ff215ab3ef5ed6e0",
+    "replay-b-journal.jsonl": "d35c83695512c66bdc43a41a42fa20b3dd8aaa54505afe63f6b7c9c583e8b079",
+    "replay-b-transcript.jsonl": "38b3789a400636c97e6150977d4a7318b258bd742d22ac3530a7344d3847d827",
+    "replay-browser-journal.jsonl": "54517f66e327d8ec5fa8f8e5058ee2fb86af2452ded085798fe45d026d01fe76",
+    "replay-browser-transcript.jsonl": "fbac87281787803b209df06dcac83084c84bae8d93ecff15b29d4ab1217e4494",
+    "second.log": "94ed1e407b917ab3168917c123dd3d3a5f2f4f6b6b79b7f8b524aac789ea6a28",
+    "source-tree.txt": "3458448a7858275380825070ad8232c2d6ffd6d33aba3a2fae4722a8c5488653",
+    "third.log": "9e9a8bb2dda2d04a2892c58bbab204c8a10e3960f39f36b544282b2824c6f134"
+  },
+  "mutation_restoration": "All temporary production changes restored byte-for-byte before the final package build; production diff is empty."
+}

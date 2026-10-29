@@ -1,0 +1,10 @@
+   Compiling edge-table-server v0.1.0 (/home/edgedev/Projects/edge-worktrees/codex-craps/crates/edge-table-server)
+    Finished `test` profile [unoptimized] target(s) in 1.93s
+     Running tests/slot_boundary.rs (/home/edgedev/.cache/edge-targets/codex-craps/debug/deps/slot_boundary-baf199d120443865)
+
+running 3 tests
+test every_game_but_american_roulette_has_a_server_slot_directory ... ok
+test the_boundary_check_finds_a_mention_and_spares_what_is_allowed ... ok
+test no_file_outside_a_games_slot_names_that_game ... ok
+
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.60s

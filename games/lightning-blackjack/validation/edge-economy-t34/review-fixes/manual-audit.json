@@ -1,0 +1,86 @@
+{
+  "scope": "Review fixes; manually includes macro-hidden conditions and let-else; excludes straight-line ?.",
+  "counts": {
+    "admit": {
+      "decisions": 6,
+      "explanation": "base1 + loop1 + if3 + let-else1"
+    },
+    "draw_risk_with_carry": {
+      "decisions": 3,
+      "explanation": "base1 + if1 + &&1"
+    },
+    "sync_carry": {
+      "decisions": 8,
+      "explanation": "base1 + let-else1 + if4 + ||1 + &&1"
+    },
+    "catch_up_carry_clock": {
+      "decisions": 3,
+      "explanation": "base1 + if2"
+    },
+    "offers": {
+      "decisions": 1,
+      "explanation": "straight-line composition"
+    },
+    "next_hand_text": {
+      "decisions": 5,
+      "explanation": "base1 + if3 + &&1"
+    },
+    "carry_life_text": {
+      "decisions": 3,
+      "explanation": "base1 + three match alternatives minus1"
+    },
+    "render_offers": {
+      "decisions": 5,
+      "explanation": "base1 + loop1 + &&1 + if1 + macro-hidden if1"
+    }
+  },
+  "max_changed_span": 91,
+  "new_wide_lines": [],
+  "inherited_unchanged_dispatch_exceptions": [
+    {
+      "path": "src/economy/journal/events.rs",
+      "name": "kind",
+      "line": 469,
+      "end": 494,
+      "physical_lines": 26,
+      "complexity": 22,
+      "counts": {
+        "match alternatives": 21
+      }
+    },
+    {
+      "path": "src/economy/journal/ledger.rs",
+      "name": "apply",
+      "line": 463,
+      "end": 488,
+      "physical_lines": 26,
+      "complexity": 22,
+      "counts": {
+        "match alternatives": 21
+      }
+    },
+    {
+      "path": "src/economy/quote/games.rs",
+      "name": "model_id",
+      "line": 43,
+      "end": 57,
+      "physical_lines": 15,
+      "complexity": 11,
+      "counts": {
+        "match alternatives": 10
+      }
+    },
+    {
+      "path": "tests/economy_custody.rs",
+      "name": "mutate",
+      "line": 1372,
+      "end": 1402,
+      "physical_lines": 31,
+      "complexity": 21,
+      "counts": {
+        "match alternatives": 20
+      }
+    }
+  ],
+  "domain_matches": "All12 reviewer locations resolved: 3 complexity and9 explicit domain fallback locations. Inherited original fallback arms not conceptually changed remain outside this delta."
+}

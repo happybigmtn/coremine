@@ -1,0 +1,24 @@
+   Compiling craps-terminal v0.1.0 (/home/r/Coding/Evolution-wt/t34)
+    Finished `test` profile [unoptimized] target(s) in 15.26s
+     Running tests/lightning_blackjack_economics.rs (target-local/debug/deps/lightning_blackjack_economics-cf37fb209c48ae83)
+
+running 1 test
+test carry::replay_rejects_overlapping_main_before_it_can_create_an_overwriting_carry ... FAILED
+
+failures:
+
+---- carry::replay_rejects_overlapping_main_before_it_can_create_an_overwriting_carry stdout ----
+
+thread 'carry::replay_rejects_overlapping_main_before_it_can_create_an_overwriting_carry' (120141) panicked at tests/lightning_blackjack_economics.rs:2032:9:
+assertion `left == right` failed
+  left: Digest(826ada6d548f1a2cbc5fe2bf7ecb560e2f26fcecb79a92e2ec548ec754c965f6)
+ right: Digest(e63920446814adcf03274d621188c6b4e8c593276f44f79feaeace712f15d96c)
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+
+failures:
+    carry::replay_rejects_overlapping_main_before_it_can_create_an_overwriting_carry
+
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 45 filtered out; finished in 0.87s
+
+error: test failed, to rerun pass `--test lightning_blackjack_economics`

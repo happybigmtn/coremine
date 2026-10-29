@@ -1,0 +1,118 @@
+{
+  "schema_version": 1,
+  "game_id": "mega-ball",
+  "installed_rea_version": "6.2.0",
+  "newer_source_docs_version": "6.4.0",
+  "schema_capability_reference": "games/blackjack/validation/capture-index.json; installed schema actions inspected separately, no coordinates/drag",
+  "public_evidence_types": [
+    "normal-demo",
+    "exposed-help",
+    "static-full-client-inference",
+    "synthetic-terminal-fixtures"
+  ],
+  "normal_clean_run": "ordinary-v4",
+  "normal_witness_failed_harness": "ordinary-v3",
+  "source": {
+    "origin": "https://static.egcdn.com",
+    "path": "/frontend/evo/r2/js/rngmegabal.f85408b9.js",
+    "sha256": "7548031dd3f6f7ea9c1d24ac265301580e690d869c0affc5d4cc6ba6bf9110e2",
+    "bytes": 613252
+  },
+  "private_evidence_root": "research/evidence/mega-ball; ignored, session/CDN bytes remain private",
+  "runs": [
+    {
+      "id": "ordinary-v2",
+      "status": "failed-final-readiness-predicate-full-native-witness",
+      "frame_count": 1296,
+      "duration_seconds": 123.24776792526245,
+      "recording_sha256": "c6a9498fbf7d378f5859050b42aad596d0ba38bd628dd5f204c6945c09b95cc6",
+      "reduced_motion": "no-preference",
+      "precise_v8": false
+    },
+    {
+      "id": "ordinary-v3",
+      "status": "failed-final-readiness-predicate-full-native-witness",
+      "frame_count": 935,
+      "duration_seconds": 144.36091017723083,
+      "recording_sha256": "dbed68c645469f4ca6bd3090adbc3ef0fb8c54b2f829930e06b9cb1480215918",
+      "reduced_motion": "no-preference",
+      "precise_v8": false
+    },
+    {
+      "id": "ordinary-v4",
+      "status": "passed",
+      "frame_count": 601,
+      "duration_seconds": 38.597983837127686,
+      "recording_sha256": "156c5ea2a31447d59be04b2bd5c1465c269428c841e4523ffbf45d988d9d1026",
+      "reduced_motion": "no-preference",
+      "precise_v8": false
+    }
+  ],
+  "rea_evidence": [
+    {
+      "type": "launcher-page",
+      "evidence_id": "ev_4df3e3005f8c9f80a7f02afcd631e99af76bcd20e6f26863461dd8c1b1139109",
+      "operation": "inspect_web_page",
+      "mode": "separate-passive-inspection-after-baseline",
+      "target_scope": "https://games.evolution.com/first-person/first-person-mega-ball/; not successful game-iframe inspection"
+    },
+    {
+      "type": "launcher-viewport",
+      "evidence_id": "ev_07e4eca7ce75d6e8daa76e810d969e474f737c41202403dd2582b90ffab54235",
+      "operation": "capture_web_screenshot",
+      "mode": "separate-passive-inspection-after-baseline",
+      "target_scope": "https://games.evolution.com/first-person/first-person-mega-ball/; not successful game-iframe inspection"
+    }
+  ],
+  "rea_actual_iframe_attempt": {
+    "operation": "inspect_web_page",
+    "result": "rejected",
+    "error": "Browser observation inspect_web_page failed: target_not_allowed",
+    "evidence_id": null,
+    "failure_file": "rea-iframe-inspect/page-failure.json",
+    "failure_sha256": "71bd2e5fc53aebd1a1ad5d64fd651bd3e50b3f9eaa71fee6e159c25d517558bc",
+    "limitation": "Retained failure has message only; exact failed target identifier and detailed provider cause were not retained."
+  },
+  "rea_successful_target": {
+    "type": "page",
+    "target_id": "9C2BB751B636CA204398F5B5898E0ABE",
+    "origin": "https://games.evolution.com",
+    "path": "/first-person/first-person-mega-ball/",
+    "returned_frames": "one launcher frame",
+    "inspection_completeness": [
+      "policy_filtered",
+      "attach_limited"
+    ],
+    "claim_boundary": "Launcher evidence only; excludes success claims about actual game iframe.",
+    "screenshot_completeness": "complete_within_window for launcher viewport only"
+  },
+  "companion_actual_game": {
+    "driver": "scripts/mega-ball-capture.mjs",
+    "collector": "scripts/passive-network.mjs",
+    "cdp_endpoint": "http://127.0.0.1:9333",
+    "origin": "https://showcase.evo-games.com",
+    "path": "/frontend/evo/r2/",
+    "scope": "Actual native game-frame DOM, scene-specific native inputs, same-game receipts, loaded CDN response bytes and continuous normal-motion frames",
+    "motion": "no-preference; everyNthFrame3 CDP screencast, variable cadence; no precise V8 or speed instrumentation",
+    "runs": [
+      {
+        "id": "ordinary-v4",
+        "entry_sha256": "13a8999f5b353facb7a53019d56376ca601c3c403c1b0a2fb3062de0f7782d80",
+        "network_sha256": "1ddcd42fea9397013983675b6377bf5eb9abe1fd8d31b2d1cfe6f4c76d05e7f2",
+        "script_response_records": 12,
+        "network_limits": {
+          "dropped": 0
+        }
+      },
+      {
+        "id": "ordinary-v3",
+        "entry_sha256": "b8c0a3d1be7abf3ac4c58326fd6b1a45c31d4a0ff97400b780d65f325bb3a08c",
+        "network_sha256": "0f88c726c96f894118fa3ff050f5580fe95d310750a3d5393fe6f6d08b36e172",
+        "script_response_records": 12,
+        "network_limits": {
+          "dropped": 0
+        }
+      }
+    ]
+  }
+}

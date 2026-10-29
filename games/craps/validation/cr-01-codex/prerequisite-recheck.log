@@ -1,0 +1,24 @@
+   Compiling edge-math v0.1.0 (/home/edgedev/Projects/edge-worktrees/codex-craps/crates/edge-math)
+   Compiling craps-terminal v0.1.0 (/home/edgedev/Projects/edge-worktrees/codex-craps)
+   Compiling edge-table-server v0.1.0 (/home/edgedev/Projects/edge-worktrees/codex-craps/crates/edge-table-server)
+    Finished `test` profile [unoptimized] target(s) in 10.65s
+     Running tests/craps_skeleton.rs (/home/edgedev/.cache/edge-targets/codex-craps/debug/deps/craps_skeleton-ce7302143a4278d1)
+
+running 1 test
+test craps_opens_over_mcp_before_skeleton_acceptance ... FAILED
+
+failures:
+
+---- craps_opens_over_mcp_before_skeleton_acceptance stdout ----
+
+thread 'craps_opens_over_mcp_before_skeleton_acceptance' (1074163) panicked at crates/edge-table-server/tests/craps_skeleton.rs:24:5:
+CR-01 requires merged S5: Craps must open over MCP: {"events":[{"command":"open_table","intent":null,"kind":"refused","live_limit":null,"reason":"Arriving: this table is being built","rule":"table_unavailable","seq":1,"v":1}],"refused":{"live_limit":null,"reason":"Arriving: this table is being built","rule":"table_unavailable"},"seq":1,"state":{"balance":0,"book":{},"chip":null,"history":[],"intent":null,"last_net":null,"phase":"closed","rate":"normal","run":null,"schema":1,"seq":1,"table":null,"total_bet":0}}
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+
+failures:
+    craps_opens_over_mcp_before_skeleton_acceptance
+
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.25s
+
+error: test failed, to rerun pass `-p edge-table-server --test craps_skeleton`

@@ -1,0 +1,513 @@
+{
+ "schema_version": 1,
+ "campaign": "games-blackjack-rea (2026-10-21/22), derived from client code, no live capture",
+ "reference": {
+  "bundle": {
+   "file": "rngblackja.horizon.24fe2bb4.js",
+   "sha256": "e3dbcbc63c110b6f003e9ff01c1f1586b55fe6a5fbb0e9d4449c7b4fe34a3819",
+   "origin": "https://static.egcdn.com/frontend/evo/r2/js/",
+   "matches_capture": "BJ-NORMAL-001 (2026-10-12) loaded this exact client",
+   "commons": {
+    "commons.rng.bafa111f.js": "6a7c0e2a7d50...",
+    "commons.10c9b41f.js": "6de9ab8cb708..."
+   }
+  },
+  "model": {
+   "file": "models/desktop.bj.bc7ee027.babylon",
+   "origin": "https://static.egcdn.com/frontend/evo/r2/",
+   "note": "anchor nodes identical in bj.c4156a25, bjtable.192cdece, tablebj.*, desktop.bjtable.6836dfaf (checked)"
+  }
+ },
+ "clock": "ms of client animation time at 60 fps; excludes server/network latency between a command and its answering message (unmeasured)",
+ "tolerance_ms": {
+  "code-constant": 50,
+  "code-formula+assumed-shoe": 100,
+  "derived-sum": 250
+ },
+ "check": "a timing test passes when an EDGE beat falls inside [min - tol, max + tol]; a scalar value v is the band [v, v]; a list is [low, mid, high]; null means untimed (waits for the player)",
+ "playback_rates": {
+  "offered": [
+   "normal",
+   "fast"
+  ],
+  "default": "normal",
+  "labels": {
+   "normal": "normal",
+   "fast": "fast"
+  },
+  "evidence": "speed enum normal/fast/slow, blackjack offers JK=[fast, normal] (offset 865507); Speed menu in settings and the SpeedMode help chapter; persisted as blackjack.common.speedMode; default UL=Normal (constants module 3842)",
+  "fast_rule": "Fast halves camera moves and card/chip tweens, skips the WN pauses (1000/500 ms), pays all stacks at once with a 60 ms hold, keeps the 1000 ms result hold and the 500 ms collect wait"
+ },
+ "card_flight_assumption": {
+  "shoe_world_m": [
+   0.398453,
+   0.942274,
+   0.294144
+  ],
+  "range_m": 0.1,
+  "transforms": {
+   "cardshoe": {
+    "position": [
+     0.6,
+     0.933,
+     0.335
+    ],
+    "yaw_rad": -0.2,
+    "scale": [
+     0.87,
+     0.87,
+     0.87
+    ]
+   },
+   "cardshoe_inside": {
+    "position": [
+     -0.173,
+     0.046,
+     0.0
+    ],
+    "scale": [
+     0.975,
+     0.93,
+     0.93
+    ]
+   },
+   "card_ontable_position": {
+    "position": [
+     -0.065,
+     -0.038,
+     0.0
+    ]
+   }
+  },
+  "source": "setupShoeTask (offset 757623) local transforms composed through the desktop.cardshoe.2ff10ce4.babylon hierarchy cardshoe > cardshoe_inside > card_ontable_position (BJ-19 C6)",
+  "why": "the origin is the card mouth as the client places it; the range covers the card-set offsets from the bet-spot centres, which are created at runtime and not in the retained model",
+  "superseded": "BJ-19 replaced the earlier assumed origin [0.40, 0.95, 0.30] (dealer's left, from the marketing still), 0.0098 m from the recovered one"
+ },
+ "beats": [
+  {
+   "cue": "Deal pose",
+   "beat": "camera_betting_to_dealing",
+   "kind": "code-constant",
+   "source": "desktop getDealingPosition animateFrom Betting duration 0 (offset ~328900)",
+   "normal_ms": 0,
+   "fast_ms": 0,
+   "note": "desktop camera does not move for the deal; betting, dealing, insurance and payout share one pose"
+  },
+  {
+   "cue": "Card from shoe",
+   "beat": "shoe_nudge_per_card",
+   "kind": "code-constant",
+   "source": "nq() 0.05 s (offset ~210000)",
+   "normal_ms": 50,
+   "fast_ms": 50
+  },
+  {
+   "cue": "Card from shoe",
+   "beat": "card_flight_seat0",
+   "kind": "code-formula+assumed-shoe",
+   "source": "moveCardToPlayerHand: distance/2.5 m/s, fast /2 (offset 211900)",
+   "normal_ms": [
+    134,
+    174,
+    214
+   ],
+   "fast_ms": [
+    67,
+    87,
+    107
+   ],
+   "note": "[low, mid, high] for shoe position +-0.10 m"
+  },
+  {
+   "cue": "Card from shoe",
+   "beat": "card_flight_seat1",
+   "kind": "code-formula+assumed-shoe",
+   "source": "moveCardToPlayerHand: distance/2.5 m/s, fast /2 (offset 211900)",
+   "normal_ms": [
+    211,
+    251,
+    291
+   ],
+   "fast_ms": [
+    106,
+    126,
+    146
+   ],
+   "note": "[low, mid, high] for shoe position +-0.10 m"
+  },
+  {
+   "cue": "Card from shoe",
+   "beat": "card_flight_seat2",
+   "kind": "code-formula+assumed-shoe",
+   "source": "moveCardToPlayerHand: distance/2.5 m/s, fast /2 (offset 211900)",
+   "normal_ms": [
+    292,
+    332,
+    372
+   ],
+   "fast_ms": [
+    146,
+    166,
+    186
+   ],
+   "note": "[low, mid, high] for shoe position +-0.10 m"
+  },
+  {
+   "cue": "Card from shoe",
+   "beat": "card_flight_seat3",
+   "kind": "code-formula+assumed-shoe",
+   "source": "moveCardToPlayerHand: distance/2.5 m/s, fast /2 (offset 211900)",
+   "normal_ms": [
+    359,
+    399,
+    439
+   ],
+   "fast_ms": [
+    179,
+    199,
+    219
+   ],
+   "note": "[low, mid, high] for shoe position +-0.10 m"
+  },
+  {
+   "cue": "Card from shoe",
+   "beat": "card_flight_seat4",
+   "kind": "code-formula+assumed-shoe",
+   "source": "moveCardToPlayerHand: distance/2.5 m/s, fast /2 (offset 211900)",
+   "normal_ms": [
+    403,
+    443,
+    483
+   ],
+   "fast_ms": [
+    202,
+    222,
+    242
+   ],
+   "note": "[low, mid, high] for shoe position +-0.10 m"
+  },
+  {
+   "cue": "Dealer card",
+   "beat": "card_flight_dealer_up",
+   "kind": "code-formula+assumed-shoe",
+   "source": "moveCardToDealerHand: 1.2*distance/2.5 m/s, face-up branch not speed-scaled (offset 213741)",
+   "normal_ms": [
+    179,
+    227,
+    275
+   ],
+   "fast_ms": [
+    179,
+    227,
+    275
+   ]
+  },
+  {
+   "cue": "Dealer card",
+   "beat": "card_flight_dealer_hole",
+   "kind": "code-formula+assumed-shoe",
+   "source": "moveCardToDealerHand hidden branch, fast /2",
+   "normal_ms": [
+    179,
+    227,
+    275
+   ],
+   "fast_ms": [
+    90,
+    114,
+    138
+   ]
+  },
+  {
+   "cue": "Opening deal",
+   "beat": "opening_deal_total_centre_seat_only",
+   "kind": "derived-sum",
+   "source": "dK order: seat pass, dealer up, seat pass, dealer hole; each card awaited",
+   "normal_ms": [
+    1142,
+    1318,
+    1494
+   ],
+   "fast_ms": [
+    761,
+    873,
+    985
+   ]
+  },
+  {
+   "cue": "Opening deal",
+   "beat": "opening_deal_total_five_seats",
+   "kind": "derived-sum",
+   "source": "same, seats 0..4 (server seat order; seat 0 is the player's far right)",
+   "normal_ms": [
+    3756,
+    4252,
+    4748
+   ],
+   "fast_ms": [
+    2269,
+    2541,
+    2813
+   ]
+  },
+  {
+   "cue": "Decision",
+   "beat": "camera_to_seat",
+   "kind": "code-constant",
+   "source": "ZM: SineEase out, 1 s / 0.5 s (offset 189733); getSeatPosition from Dealing/Insurance/PlayerSeat",
+   "normal_ms": 1000,
+   "fast_ms": 500
+  },
+  {
+   "cue": "Insurance",
+   "beat": "camera_seat_to_insurance",
+   "kind": "code-constant",
+   "source": "kM: SineEase out 1.25 s / 0.625 s; from Dealing duration 0",
+   "normal_ms": 1250,
+   "fast_ms": 625
+  },
+  {
+   "cue": "Insurance",
+   "beat": "dealer_peek_message_hold",
+   "kind": "code-constant",
+   "source": "DealerHasBlackjack / DealerDoesNotHaveBlackjack status hold (offset 155421)",
+   "normal_ms": 2000,
+   "fast_ms": 1000
+  },
+  {
+   "cue": "Even money",
+   "beat": "even_money_chip_hold",
+   "kind": "code-constant",
+   "source": "offset 151223",
+   "normal_ms": 1000,
+   "fast_ms": 500
+  },
+  {
+   "cue": "Decision",
+   "beat": "decision_window",
+   "kind": "code-structure",
+   "source": "no countdown in the RNG client; the round waits for the player; idle camera tour after 15 s (wM(15e3), offset ~170000)",
+   "normal_ms": null,
+   "fast_ms": null,
+   "note": "disconnection auto-resolve delay is server configuration (gameAutoResolveDelay), unknown"
+  },
+  {
+   "cue": "Split",
+   "beat": "split_lift_card",
+   "kind": "code-constant",
+   "source": "liftSplitCard",
+   "normal_ms": 50,
+   "fast_ms": 25
+  },
+  {
+   "cue": "Split",
+   "beat": "split_place_card",
+   "kind": "code-constant",
+   "source": "placeSplitCard",
+   "normal_ms": 140,
+   "fast_ms": 70
+  },
+  {
+   "cue": "Split",
+   "beat": "split_hand_slide",
+   "kind": "code-constant",
+   "source": "moveSplitHand / moveSplitHandChipStack",
+   "normal_ms": 140,
+   "fast_ms": 70
+  },
+  {
+   "cue": "Reveal",
+   "beat": "pre_reveal_pause",
+   "kind": "code-constant",
+   "source": "WN(1000) after Resolved, skipped in Fast (offset 164787)",
+   "normal_ms": 1000,
+   "fast_ms": 0
+  },
+  {
+   "cue": "Reveal",
+   "beat": "camera_to_dealer",
+   "kind": "code-constant",
+   "source": "FlyToDealerDesktop, ZM",
+   "normal_ms": 1000,
+   "fast_ms": 500
+  },
+  {
+   "cue": "Reveal",
+   "beat": "hole_card_flip",
+   "kind": "code-constant",
+   "source": "openDealersCard: 0.15+0.15+0.05 s (offset 214565); cardFlip cue at start",
+   "normal_ms": 350,
+   "fast_ms": 175
+  },
+  {
+   "cue": "Reveal",
+   "beat": "post_flip_pause",
+   "kind": "code-constant",
+   "source": "WN(500), skipped in Fast",
+   "normal_ms": 500,
+   "fast_ms": 0
+  },
+  {
+   "cue": "Reveal",
+   "beat": "dealer_draw_each",
+   "kind": "code-formula+assumed-shoe",
+   "source": "per dealer hit card, sequential",
+   "normal_ms": [
+    229,
+    277,
+    325
+   ],
+   "fast_ms": [
+    229,
+    277,
+    325
+   ]
+  },
+  {
+   "cue": "Settle",
+   "beat": "camera_dealer_to_payout",
+   "kind": "code-constant",
+   "source": "FlyToPayoutDesktop, kM",
+   "normal_ms": 1250,
+   "fast_ms": 625
+  },
+  {
+   "cue": "Settle",
+   "beat": "payout_stack_to_hand",
+   "kind": "code-constant",
+   "source": "dq: CubicEase in 0.48 s / 0.24 s",
+   "normal_ms": 480,
+   "fast_ms": 240
+  },
+  {
+   "cue": "Settle",
+   "beat": "chip_from_rack",
+   "kind": "code-constant",
+   "source": "xq: QuadraticEase in 0.6 s / 0.3 s",
+   "normal_ms": 600,
+   "fast_ms": 300
+  },
+  {
+   "cue": "Settle",
+   "beat": "post_payout_hold",
+   "kind": "code-constant",
+   "source": "after payout stacks (offset 167573); stacks animate one by one in Normal, together in Fast",
+   "normal_ms": 700,
+   "fast_ms": 60
+  },
+  {
+   "cue": "Settle",
+   "beat": "result_hold",
+   "kind": "code-constant",
+   "source": "unconditional 1 s before clearRound (offset 168192)",
+   "normal_ms": 1000,
+   "fast_ms": 1000
+  },
+  {
+   "cue": "Collect",
+   "beat": "cards_gather",
+   "kind": "code-constant",
+   "source": "each card 0.35 s / 0.175 s with random delay 0..0.5 s",
+   "normal_ms": [
+    350,
+    600,
+    850
+   ],
+   "fast_ms": [
+    175,
+    425,
+    675
+   ]
+  },
+  {
+   "cue": "Collect",
+   "beat": "stack_flip",
+   "kind": "code-constant",
+   "source": "CardStackContainer rotation, parallel with the move",
+   "normal_ms": 400,
+   "fast_ms": 200
+  },
+  {
+   "cue": "Collect",
+   "beat": "stack_to_holder",
+   "kind": "code-constant",
+   "source": "QuadraticEase out",
+   "normal_ms": 600,
+   "fast_ms": 300
+  },
+  {
+   "cue": "Collect",
+   "beat": "post_collect_wait",
+   "kind": "code-constant",
+   "source": "await new p(500) after collectCards",
+   "normal_ms": 500,
+   "fast_ms": 500
+  },
+  {
+   "cue": "Rebet",
+   "beat": "camera_payout_to_betting",
+   "kind": "code-constant",
+   "source": "standard table: getPayoutPosition == betting pose, Betting from Payout duration 0",
+   "normal_ms": 0,
+   "fast_ms": 0
+  },
+  {
+   "cue": "Rebet",
+   "beat": "betting_window",
+   "kind": "code-structure",
+   "source": "no betting timer in the RNG client: bets open until the player deals (Space or DEAL); REBET / REBET+DEAL offered",
+   "normal_ms": null,
+   "fast_ms": null
+  }
+ ],
+ "derived_round_chains": {
+  "normal_draws0_nowin": {
+   "resolved_to_result_ms": 4100,
+   "resolved_to_bets_open_ms": 6800
+  },
+  "normal_draws0_win": {
+   "resolved_to_result_ms": 4100,
+   "resolved_to_bets_open_ms": 7980
+  },
+  "normal_draws1_nowin": {
+   "resolved_to_result_ms": 4377,
+   "resolved_to_bets_open_ms": 7077
+  },
+  "normal_draws1_win": {
+   "resolved_to_result_ms": 4377,
+   "resolved_to_bets_open_ms": 8257
+  },
+  "normal_draws2_nowin": {
+   "resolved_to_result_ms": 4654,
+   "resolved_to_bets_open_ms": 7354
+  },
+  "normal_draws2_win": {
+   "resolved_to_result_ms": 4654,
+   "resolved_to_bets_open_ms": 8534
+  },
+  "fast_draws0_nowin": {
+   "resolved_to_result_ms": 1300,
+   "resolved_to_bets_open_ms": 3525
+  },
+  "fast_draws0_win": {
+   "resolved_to_result_ms": 1300,
+   "resolved_to_bets_open_ms": 3825
+  },
+  "fast_draws1_nowin": {
+   "resolved_to_result_ms": 1577,
+   "resolved_to_bets_open_ms": 3802
+  },
+  "fast_draws1_win": {
+   "resolved_to_result_ms": 1577,
+   "resolved_to_bets_open_ms": 4102
+  },
+  "fast_draws2_nowin": {
+   "resolved_to_result_ms": 1854,
+   "resolved_to_bets_open_ms": 4079
+  },
+  "fast_draws2_win": {
+   "resolved_to_result_ms": 1854,
+   "resolved_to_bets_open_ms": 4379
+  }
+ }
+}

@@ -1,0 +1,509 @@
+diff --git c/crates/edge-math/tests/law.rs w/crates/edge-math/tests/law.rs
+index 298e207..c096c89 100644
+--- c/crates/edge-math/tests/law.rs
++++ w/crates/edge-math/tests/law.rs
+@@ -92,21 +92,31 @@ fn fractional_gain_cumulant_preserves_sub_atomic_potential() {
+     let scale = 10_i128.pow(18);
+     let outcomes = [outcome(scale / 2, 1), outcome(-scale / 4, 1)];
+     let rate = Fixed::from_raw(scale / 100);
+-    let actual = Law::new(&outcomes, 2)
+-        .unwrap()
+-        .cumulant_fixed_up(rate)
+-        .unwrap()
+-        .raw();
+-    let expected = ((-0.005_f64).exp() / 2.0 + 0.0025_f64.exp() / 2.0).ln();
+-    let actual_float = actual.to_string().parse::<f64>().unwrap() / 1e18;
+-    assert!(actual_float >= expected - 1e-15 && actual_float <= expected + 1e-15);
++    let actual = match Law::new(&outcomes, 2).and_then(|law| law.cumulant_fixed_up(rate)) {
++        Ok(value) => value.raw(),
++        Err(error) => panic!("fractional-law pricing failed: {error}"),
++    };
++    // Independent Decimal90: ln((exp(-0.005) + exp(0.0025))/2) × 10^18
++    // = -1242968766479430.3896681100875728540244123703454663584085255...
++    // Both exponents are exact here. The documented cumulant error is at most
++    // 2 + ceil((n + 2)/p_min) = 10 raw units (n = 2, p_min = 1/2).
++    let minimum = -1_242_968_766_479_430;
++    let maximum = -1_242_968_766_479_431 + 10;
++    assert!(
++        (minimum..=maximum).contains(&actual),
++        "directed-up cumulant: {actual}"
++    );
+     // Integer-unit input under the fractional API is the same law after scaling.
+     let integers = [outcome(2, 1), outcome(-1, 1)];
+     let fixed = [outcome(2 * scale, 1), outcome(-scale, 1)];
+-    assert_eq!(
+-        Law::new(&integers, 2).unwrap().cumulant_up(rate),
+-        Law::new(&fixed, 2).unwrap().cumulant_fixed_up(rate)
+-    );
++    let integer = Law::new(&integers, 2).and_then(|law| law.cumulant_up(rate));
++    let fractional = Law::new(&fixed, 2).and_then(|law| law.cumulant_fixed_up(rate));
++    match (integer, fractional) {
++        (Ok(integer), Ok(fractional)) => assert_eq!(integer, fractional),
++        (Err(error), _) | (_, Err(error)) => {
++            panic!("integer/fractional-law pricing failed: {error}")
++        }
++    }
+ }
+ 
+ #[test]
+diff --git c/src/economy/admission/mod.rs w/src/economy/admission/mod.rs
+index 636801e..967da4a 100644
+--- c/src/economy/admission/mod.rs
++++ w/src/economy/admission/mod.rs
+@@ -300,17 +300,9 @@ pub fn admit(
+             margin: Margin::Cents(room),
+         });
+     }
+-    let Some(mut risk) = draw::draw_risk(state, quotes, terms, draw, live.rate) else {
++    let Some(risk) = draw_risk_with_carry(state, quotes, terms, draw, live.rate) else {
+         return refuse_at(state, quotes, terms, draw, AdmissionRule::A6);
+     };
+-    if terms.redeemed_carry().is_some() && state.exposure.members(draw).next().is_some() {
+-        let Some(chain) = carry::risk(terms, quotes, live.rate) else {
+-            return refuse_at(state, quotes, terms, draw, AdmissionRule::A6);
+-        };
+-        risk.mean = risk.mean.min(chain.mean);
+-        risk.variance = risk.variance.max(chain.variance);
+-        risk.cumulant = risk.cumulant.max(chain.cumulant);
+-    }
+     let (admitted, kelly_room) = kelly(risk.variance, live.capacity, risk.mean)?;
+     if !admitted {
+         return refuse_at(state, quotes, terms, draw, AdmissionRule::A5);
+@@ -323,6 +315,24 @@ pub fn admit(
+     Ok(offered_for_value(state, terms).unwrap_or(Verdict::Accept(margins)))
+ }
+ 
++/// A shared draw also preserves the carry chain's pre-admission envelope.
++fn draw_risk_with_carry(
++    state: &LedgerState,
++    quotes: &QuoteService,
++    terms: &QuoteTerms,
++    draw: &DrawKey,
++    rate: Fixed,
++) -> Option<draw::DrawRisk> {
++    let mut risk = draw::draw_risk(state, quotes, terms, draw, rate)?;
++    if terms.redeemed_carry().is_some() && state.exposure.members(draw).next().is_some() {
++        let chain = carry::risk(terms, quotes, rate)?;
++        risk.mean = risk.mean.min(chain.mean);
++        risk.variance = risk.variance.max(chain.variance);
++        risk.cumulant = risk.cumulant.max(chain.cumulant);
++    }
++    Some(risk)
++}
++
+ /// A8: on the mainnet profile a book with a leg not offered for value is refused.
+ fn offered_for_value(state: &LedgerState, terms: &QuoteTerms) -> Option<Verdict> {
+     match (state.genesis.profile, terms.eligibility) {
+diff --git c/src/economy/quote/types.rs w/src/economy/quote/types.rs
+index 9dfeb0a..8fdd48f 100644
+--- c/src/economy/quote/types.rs
++++ w/src/economy/quote/types.rs
+@@ -247,9 +247,20 @@ impl QuoteRequest {
+                     .any(|leg| NO_COMMISSION_LAWS.contains(&leg.law.as_str())),
+             },
+             (Information::RemainingShoe { shoe }, _) => TableState::Shoe { shoe: *shoe },
+-            (Information::LightningCarry { carry }, _) => {
+-                TableState::LightningCarry { carry: *carry }
+-            }
++            (
++                Information::LightningCarry { carry },
++                GameId::Craps
++                | GameId::Baccarat
++                | GameId::AmericanRoulette
++                | GameId::XxxtremeLightningRoulette
++                | GameId::Blackjack
++                | GameId::LightningBaccarat
++                | GameId::GoldenWealthBaccarat
++                | GameId::LightningBlackjack
++                | GameId::DragonTiger
++                | GameId::DreamCatcher
++                | GameId::MegaBall,
++            ) => TableState::LightningCarry { carry: *carry },
+             (Information::FreshShoe, game) => {
+                 return Err(QuoteError::WrongTableState {
+                     game,
+@@ -507,6 +518,7 @@ pub struct QuoteTerms {
+     pub fees: Cents,
+     /// The life of a boost earned by this Lightning Blackjack round, in daily closes.
+     /// Absent for games without a carry contract.
++    #[serde(default, skip_serializing_if = "Option::is_none")]
+     pub carry_life_epochs: Option<u32>,
+     pub pricing: Pricing,
+     /// C / stake.
+@@ -541,16 +553,24 @@ impl QuoteTerms {
+     /// every other game.
+     #[must_use]
+     pub fn redeemed_carry(&self) -> Option<Carry> {
+-        match (&self.information, self.game) {
+-            (Information::LightningCarry { carry }, GameId::LightningBlackjack) => Some(*carry),
+-            (
+-                Information::LightningCarry { .. }
+-                | Information::Public
++        match self.game {
++            GameId::LightningBlackjack => match &self.information {
++                Information::LightningCarry { carry } => Some(*carry),
++                Information::Public
+                 | Information::FreshShoe
+                 | Information::RemainingShoe { .. }
+-                | Information::CrapsPoint { .. },
+-                _,
+-            ) => None,
++                | Information::CrapsPoint { .. } => None,
++            },
++            GameId::Craps
++            | GameId::Baccarat
++            | GameId::AmericanRoulette
++            | GameId::XxxtremeLightningRoulette
++            | GameId::Blackjack
++            | GameId::LightningBaccarat
++            | GameId::GoldenWealthBaccarat
++            | GameId::DragonTiger
++            | GameId::DreamCatcher
++            | GameId::MegaBall => None,
+         }
+     }
+ }
+diff --git c/src/lightning_blackjack/app.rs w/src/lightning_blackjack/app.rs
+index 40baaff..a377762 100644
+--- c/src/lightning_blackjack/app.rs
++++ w/src/lightning_blackjack/app.rs
+@@ -359,11 +359,8 @@ impl App {
+         if !self.cards.table.betting() || self.cards.busy() {
+             return;
+         }
+-        if catch_up {
+-            if let Err(error) = wallet.tick() {
+-                self.message = format!("Economy error: {error}");
+-                return;
+-            }
++        if !self.catch_up_carry_clock(&wallet, catch_up) {
++            return;
+         }
+         let open = wallet.open_carry();
+         self.carry_life = open.map(|(_, left)| left);
+@@ -377,6 +374,16 @@ impl App {
+             self.clear_forfeited_carry();
+         }
+     }
++    /// Catching up can fail without changing the table's view of its carry.
++    fn catch_up_carry_clock(&mut self, wallet: &Wallet, catch_up: bool) -> bool {
++        if catch_up {
++            if let Err(error) = wallet.tick() {
++                self.message = format!("Economy error: {error}");
++                return false;
++            }
++        }
++        true
++    }
+     fn clear_forfeited_carry(&mut self) {
+         self.lightning.forfeit();
+         for (_, eligible) in &mut self.book_history {
+diff --git c/src/lightning_blackjack/board.rs w/src/lightning_blackjack/board.rs
+index 117260f..7f25e5e 100644
+--- c/src/lightning_blackjack/board.rs
++++ w/src/lightning_blackjack/board.rs
+@@ -14,7 +14,12 @@ use ratatui::{
+ 
+ pub fn offers(frame: &mut Frame, app: &mut App, area: Rect) {
+     let book = HandBook::public(app);
+-    let next = if app.cards.table.phase == Phase::Settled {
++    let next = next_hand_text(app);
++    render_offers(frame, app, area, &book, next);
++}
++
++fn next_hand_text(app: &App) -> String {
++    if app.cards.table.phase == Phase::Settled {
+         if app.lightning.eligible_limit > 0 {
+             format!(
+                 "NEXT HAND {}x · up to {}",
+@@ -30,15 +35,22 @@ pub fn offers(frame: &mut Frame, app: &mut App, area: Rect) {
+             app.lightning.carried_multiplier,
+             money(app.lightning.eligible_limit),
+             money(app.lightning.reserved_exposure()),
+-            match app.carry_life {
+-                Some(1) => " · last epoch".to_owned(),
+-                Some(left) => format!(" · {left} epochs left"),
+-                None => String::new(),
+-            }
++            carry_life_text(app.carry_life)
+         )
+     } else {
+         "NEXT HAND · earned only by a winning hand".into()
+-    };
++    }
++}
++
++fn carry_life_text(life: Option<u32>) -> String {
++    match life {
++        Some(1) => " · last epoch".to_owned(),
++        Some(left) => format!(" · {left} epochs left"),
++        None => String::new(),
++    }
++}
++
++fn render_offers(frame: &mut Frame, app: &mut App, area: Rect, book: &HandBook, next: String) {
+     frame.render_widget(
+         text(
+             format!(
+diff --git c/tests/fixtures/economy/american-roulette-tracer.jsonl w/tests/fixtures/economy/american-roulette-tracer.jsonl
+index 2c52bde..cc26692 100644
+--- c/tests/fixtures/economy/american-roulette-tracer.jsonl
++++ w/tests/fixtures/economy/american-roulette-tracer.jsonl
+@@ -1,13 +1,13 @@
+ {"format":"edge-economy-log","version":2,"atomic_per_chip":100}
+-{"seq":1,"event_id":"policy_activated-1","predecessor":null,"payload_hash":"44ac97b6be7621042f50daf2ad1d7740a8c3b3e33384dec453486eba9524d1e5","event":{"type":"policy_activated","policy_hash":"13e8ae4d974cf96d44fa64374acb44cd11088bf7d6597e37eea07e1793405a49","effective_epoch":0,"genesis":1791201600}}
++{"seq":1,"event_id":"policy_activated-1","predecessor":null,"payload_hash":"fce57029fafe0e2586edbf12fa7a7c9c757c7e4bb63ea46ab385534c444f17d4","event":{"type":"policy_activated","policy_hash":"fe23d66b4b9caee056916b9138eaa5633bb1c96e28687279e57155caabbfa659","effective_epoch":0,"genesis":1791201600}}
+ {"seq":2,"event_id":"capital_event-2","predecessor":"policy_activated-1","payload_hash":"4d137baa44f517d7b14fc22f07199b35cff8789511f0a004fe71ad1223a07ef9","event":{"type":"capital_event","kind":"genesis_floor","amount":50000000,"counterparty":0}}
+ {"seq":3,"event_id":"capital_event-3","predecessor":"capital_event-2","payload_hash":"fb5c97be5f559892455da0058a03c6d2d7af7535d4ab2a60a303c8ae87e828d9","event":{"type":"capital_event","kind":"fund_prefund","amount":6000000,"counterparty":0}}
+ {"seq":4,"event_id":"capital_event-4","predecessor":"capital_event-3","payload_hash":"2c798439cfa9109db34f62e8aa4e3f65186b79fc950bb8fea13df29b4be08c0a","event":{"type":"capital_event","kind":"treasury_prefund","amount":1944000,"counterparty":0}}
+ {"seq":5,"event_id":"deposited-5","predecessor":"capital_event-4","payload_hash":"9a1b9de77167ed40fd46e4d34a1192f92cea5ee8839ef99c4f893213649ab9f1","event":{"type":"deposited","account":1,"amount":100000,"source":"faucet"}}
+-{"seq":6,"event_id":"accepted-6","predecessor":"deposited-5","payload_hash":"91fde03ff691de0c5d9eeb75ec50551912728546417792e05e0025b21e81f090","event":{"type":"accepted","book":1,"account":1,"table":"american-roulette","run":null,"quote":{"id":"f1390689e5f0dbdc69a09dc3b0511f123fd14f52ce77f5ac6a6c079356be590a","terms":{"game":"american-roulette","legs":[{"family":"Straight","target":16,"law":"american-roulette.straight","stake":10,"fee":0,"cost":"10/19","max_profit":350,"horizon":{"kind":"single_draw"}}],"stake":10,"max_contingent_stake":0,"fees":0,"pricing":{"status":"exact","cost":"10/19"},"rate_stake":"1/19","rate_all_in":"1/19","max_profit":350,"max_profit_basis":"joint","draw_law_id":"american-roulette:spin","model_id":"captured:american-roulette","law_hash":"a3277f7ca07be1754a7f40ac6a564a01d1d5a1bace2bfdf03d174e3d2faa7d9a","decision_policy":"no_decisions","policy_hash":"13e8ae4d974cf96d44fa64374acb44cd11088bf7d6597e37eea07e1793405a49","information":{"kind":"public"},"payout_policy":{"floor_cents_per_leg":true,"round_cap":null},"eligibility":{"status":"earns"},"credit":"10/19","moments":{"status":"exact","law":{"points":[{"probability":"37/38","net":-10},{"probability":"1/38","net":350}]},"mean_house_gain":"10/19","variance":{"kind":"exact","value":"1198800/361"}}}},"multiplier":100,"epoch":0,"draw_key":"american-roulette:draw:6","margins":[{"rule":"A1","margin":{"unit":"cents","value":999650}},{"rule":"A2","margin":{"unit":"cents","value":4999650}},{"rule":"A3","margin":{"unit":"cents","value":4999650}},{"rule":"A4","margin":{"unit":"cents","value":49999650}},{"rule":"A5","margin":{"unit":"scaled","value":4532445440476930244771712}},{"rule":"A6","margin":{"unit":"scaled","value":134708447631}}]}}
++{"seq":6,"event_id":"accepted-6","predecessor":"deposited-5","payload_hash":"acc49a8ede113846e59fdc8d522f695dd185fd0bc1dbed05b9d445095e136e7b","event":{"type":"accepted","book":1,"account":1,"table":"american-roulette","run":null,"quote":{"id":"35562c9945470b19957f3bf9bde13dd055ffecee51d16cb8b1cd5c4a97763013","terms":{"game":"american-roulette","legs":[{"family":"Straight","target":16,"law":"american-roulette.straight","stake":10,"fee":0,"cost":"10/19","max_profit":350,"horizon":{"kind":"single_draw"}}],"stake":10,"max_contingent_stake":0,"fees":0,"pricing":{"status":"exact","cost":"10/19"},"rate_stake":"1/19","rate_all_in":"1/19","max_profit":350,"max_profit_basis":"joint","draw_law_id":"american-roulette:spin","model_id":"captured:american-roulette","law_hash":"a3277f7ca07be1754a7f40ac6a564a01d1d5a1bace2bfdf03d174e3d2faa7d9a","decision_policy":"no_decisions","policy_hash":"fe23d66b4b9caee056916b9138eaa5633bb1c96e28687279e57155caabbfa659","information":{"kind":"public"},"payout_policy":{"floor_cents_per_leg":true,"round_cap":null},"eligibility":{"status":"earns"},"credit":"10/19","moments":{"status":"exact","law":{"points":[{"probability":"37/38","net":-10},{"probability":"1/38","net":350}]},"mean_house_gain":"10/19","variance":{"kind":"exact","value":"1198800/361"}}}},"multiplier":100,"epoch":0,"draw_key":"american-roulette:draw:6","margins":[{"rule":"A1","margin":{"unit":"cents","value":999650}},{"rule":"A2","margin":{"unit":"cents","value":4999650}},{"rule":"A3","margin":{"unit":"cents","value":4999650}},{"rule":"A4","margin":{"unit":"cents","value":49999650}},{"rule":"A5","margin":{"unit":"scaled","value":4532445440476930244771712}},{"rule":"A6","margin":{"unit":"scaled","value":134708447631}}]}}
+ {"seq":7,"event_id":"settled-7","predecessor":"accepted-6","payload_hash":"90c5425f7285902202735384034102787920f197140e0a52eef8deaf74b49118","event":{"type":"settled","book":1,"gross":360,"paid_now":360,"queued":0,"tranche":12}}
+ {"seq":8,"event_id":"finalized-8","predecessor":"settled-7","payload_hash":"4611f1956d6651d79673cdb69db16b6cae34f21e75e6732e9b360aabc7522487","event":{"type":"finalized","book":1,"epoch":0,"units":"10/19"}}
+-{"seq":9,"event_id":"accepted-9","predecessor":"finalized-8","payload_hash":"723053e4c20b958beac75fe68b00ecdcf362af80f37b23cd8b462643b7ef1df1","event":{"type":"accepted","book":2,"account":1,"table":"american-roulette","run":null,"quote":{"id":"44a644a781cebda91c544a4665f3d1ad40a2a3ba14481e010e6f0105c4666f36","terms":{"game":"american-roulette","legs":[{"family":"Straight","target":0,"law":"american-roulette.straight","stake":10,"fee":0,"cost":"10/19","max_profit":350,"horizon":{"kind":"single_draw"}}],"stake":10,"max_contingent_stake":0,"fees":0,"pricing":{"status":"exact","cost":"10/19"},"rate_stake":"1/19","rate_all_in":"1/19","max_profit":350,"max_profit_basis":"joint","draw_law_id":"american-roulette:spin","model_id":"captured:american-roulette","law_hash":"a3277f7ca07be1754a7f40ac6a564a01d1d5a1bace2bfdf03d174e3d2faa7d9a","decision_policy":"no_decisions","policy_hash":"13e8ae4d974cf96d44fa64374acb44cd11088bf7d6597e37eea07e1793405a49","information":{"kind":"public"},"payout_policy":{"floor_cents_per_leg":true,"round_cap":null},"eligibility":{"status":"earns"},"credit":"10/19","moments":{"status":"exact","law":{"points":[{"probability":"37/38","net":-10},{"probability":"1/38","net":350}]},"mean_house_gain":"10/19","variance":{"kind":"exact","value":"1198800/361"}}}},"multiplier":100,"epoch":0,"draw_key":"american-roulette:draw:9","margins":[{"rule":"A1","margin":{"unit":"cents","value":999643}},{"rule":"A2","margin":{"unit":"cents","value":4999300}},{"rule":"A3","margin":{"unit":"cents","value":4999615}},{"rule":"A4","margin":{"unit":"cents","value":49999300}},{"rule":"A5","margin":{"unit":"scaled","value":4532413690113417543379113}},{"rule":"A6","margin":{"unit":"scaled","value":134708447631}}]}}
++{"seq":9,"event_id":"accepted-9","predecessor":"finalized-8","payload_hash":"3a303aba95f1b0a174dcff9e22b182f6383f5fa8839ad0c9a8b42445c2e5c113","event":{"type":"accepted","book":2,"account":1,"table":"american-roulette","run":null,"quote":{"id":"09a9ab67dd71ba07656106e21aa8740b61c632fafbe1030dc21fcafbd9aa0821","terms":{"game":"american-roulette","legs":[{"family":"Straight","target":0,"law":"american-roulette.straight","stake":10,"fee":0,"cost":"10/19","max_profit":350,"horizon":{"kind":"single_draw"}}],"stake":10,"max_contingent_stake":0,"fees":0,"pricing":{"status":"exact","cost":"10/19"},"rate_stake":"1/19","rate_all_in":"1/19","max_profit":350,"max_profit_basis":"joint","draw_law_id":"american-roulette:spin","model_id":"captured:american-roulette","law_hash":"a3277f7ca07be1754a7f40ac6a564a01d1d5a1bace2bfdf03d174e3d2faa7d9a","decision_policy":"no_decisions","policy_hash":"fe23d66b4b9caee056916b9138eaa5633bb1c96e28687279e57155caabbfa659","information":{"kind":"public"},"payout_policy":{"floor_cents_per_leg":true,"round_cap":null},"eligibility":{"status":"earns"},"credit":"10/19","moments":{"status":"exact","law":{"points":[{"probability":"37/38","net":-10},{"probability":"1/38","net":350}]},"mean_house_gain":"10/19","variance":{"kind":"exact","value":"1198800/361"}}}},"multiplier":100,"epoch":0,"draw_key":"american-roulette:draw:9","margins":[{"rule":"A1","margin":{"unit":"cents","value":999643}},{"rule":"A2","margin":{"unit":"cents","value":4999300}},{"rule":"A3","margin":{"unit":"cents","value":4999615}},{"rule":"A4","margin":{"unit":"cents","value":49999300}},{"rule":"A5","margin":{"unit":"scaled","value":4532413690113417543379113}},{"rule":"A6","margin":{"unit":"scaled","value":134708447631}}]}}
+ {"seq":10,"event_id":"settled-10","predecessor":"accepted-9","payload_hash":"a67d87822b2952bba6cc91080fe3fb68ab451e89b800dd014aad9011f999fa90","event":{"type":"settled","book":2,"gross":0,"paid_now":0,"queued":0,"tranche":12}}
+ {"seq":11,"event_id":"finalized-11","predecessor":"settled-10","payload_hash":"187937db1bcf82aadac26357038a3554062770290441dc4be5c52acf89dc997f","event":{"type":"finalized","book":2,"epoch":0,"units":"10/19"}}
+ {"seq":12,"event_id":"withdrawn-12","predecessor":"finalized-11","payload_hash":"c88bb8ba94a58351c0594b28de07db449bcd54db328b60cb34eedf92450fbe89","event":{"type":"withdrawn","account":1,"amount":100335,"source":"external"}}
+diff --git c/tests/lightning_blackjack_economics.rs w/tests/lightning_blackjack_economics.rs
+index e0efca2..24c157c 100644
+--- c/tests/lightning_blackjack_economics.rs
++++ w/tests/lightning_blackjack_economics.rs
+@@ -659,7 +659,27 @@ mod economy {
+             .iter()
+             .filter_map(|e| match &e.event {
+                 EconomicEvent::CarryBooked(booked) => Some(*booked),
+-                _ => None,
++                EconomicEvent::Deposited(_)
++                | EconomicEvent::Withdrawn(_)
++                | EconomicEvent::Accepted(_)
++                | EconomicEvent::Refused(_)
++                | EconomicEvent::StakeAdded(_)
++                | EconomicEvent::ContractAdvanced(_)
++                | EconomicEvent::Settled(_)
++                | EconomicEvent::Finalized(_)
++                | EconomicEvent::Voided(_)
++                | EconomicEvent::CarryForfeited(_)
++                | EconomicEvent::QueuePaid(_)
++                | EconomicEvent::CapitalEvent(_)
++                | EconomicEvent::CouponIssued(_)
++                | EconomicEvent::HourClosed(_)
++                | EconomicEvent::EpochClosed(_)
++                | EconomicEvent::CostPaid(_)
++                | EconomicEvent::Claimed(_)
++                | EconomicEvent::Swept(_)
++                | EconomicEvent::PolicyActivated(_)
++                | EconomicEvent::AdmissionHalted(_)
++                | EconomicEvent::AdmissionResumed(_) => None,
+             })
+             .collect()
+     }
+@@ -981,7 +1001,27 @@ mod carry {
+         events(economy)
+             .filter_map(|event| match event {
+                 EconomicEvent::CarryBooked(booked) => Some(*booked),
+-                _ => None,
++                EconomicEvent::Deposited(_)
++                | EconomicEvent::Withdrawn(_)
++                | EconomicEvent::Accepted(_)
++                | EconomicEvent::Refused(_)
++                | EconomicEvent::StakeAdded(_)
++                | EconomicEvent::ContractAdvanced(_)
++                | EconomicEvent::Settled(_)
++                | EconomicEvent::Finalized(_)
++                | EconomicEvent::Voided(_)
++                | EconomicEvent::CarryForfeited(_)
++                | EconomicEvent::QueuePaid(_)
++                | EconomicEvent::CapitalEvent(_)
++                | EconomicEvent::CouponIssued(_)
++                | EconomicEvent::HourClosed(_)
++                | EconomicEvent::EpochClosed(_)
++                | EconomicEvent::CostPaid(_)
++                | EconomicEvent::Claimed(_)
++                | EconomicEvent::Swept(_)
++                | EconomicEvent::PolicyActivated(_)
++                | EconomicEvent::AdmissionHalted(_)
++                | EconomicEvent::AdmissionResumed(_) => None,
+             })
+             .collect()
+     }
+@@ -990,7 +1030,27 @@ mod carry {
+         events(economy)
+             .filter_map(|event| match event {
+                 EconomicEvent::CarryForfeited(forfeit) => Some(*forfeit),
+-                _ => None,
++                EconomicEvent::Deposited(_)
++                | EconomicEvent::Withdrawn(_)
++                | EconomicEvent::Accepted(_)
++                | EconomicEvent::Refused(_)
++                | EconomicEvent::StakeAdded(_)
++                | EconomicEvent::ContractAdvanced(_)
++                | EconomicEvent::Settled(_)
++                | EconomicEvent::Finalized(_)
++                | EconomicEvent::Voided(_)
++                | EconomicEvent::CarryBooked(_)
++                | EconomicEvent::QueuePaid(_)
++                | EconomicEvent::CapitalEvent(_)
++                | EconomicEvent::CouponIssued(_)
++                | EconomicEvent::HourClosed(_)
++                | EconomicEvent::EpochClosed(_)
++                | EconomicEvent::CostPaid(_)
++                | EconomicEvent::Claimed(_)
++                | EconomicEvent::Swept(_)
++                | EconomicEvent::PolicyActivated(_)
++                | EconomicEvent::AdmissionHalted(_)
++                | EconomicEvent::AdmissionResumed(_) => None,
+             })
+             .collect()
+     }
+@@ -1002,7 +1062,27 @@ mod carry {
+                 EconomicEvent::EpochClosed(closed) => {
+                     Some((closed.epoch.0, closed.distributable.0))
+                 }
+-                _ => None,
++                EconomicEvent::Deposited(_)
++                | EconomicEvent::Withdrawn(_)
++                | EconomicEvent::Accepted(_)
++                | EconomicEvent::Refused(_)
++                | EconomicEvent::StakeAdded(_)
++                | EconomicEvent::ContractAdvanced(_)
++                | EconomicEvent::Settled(_)
++                | EconomicEvent::Finalized(_)
++                | EconomicEvent::Voided(_)
++                | EconomicEvent::CarryBooked(_)
++                | EconomicEvent::CarryForfeited(_)
++                | EconomicEvent::QueuePaid(_)
++                | EconomicEvent::CapitalEvent(_)
++                | EconomicEvent::CouponIssued(_)
++                | EconomicEvent::HourClosed(_)
++                | EconomicEvent::CostPaid(_)
++                | EconomicEvent::Claimed(_)
++                | EconomicEvent::Swept(_)
++                | EconomicEvent::PolicyActivated(_)
++                | EconomicEvent::AdmissionHalted(_)
++                | EconomicEvent::AdmissionResumed(_) => None,
+             })
+             .collect()
+     }
+@@ -1011,7 +1091,27 @@ mod carry {
+         let accepted = events(economy)
+             .filter_map(|event| match event {
+                 EconomicEvent::Accepted(accepted) => Some(accepted),
+-                _ => None,
++                EconomicEvent::Deposited(_)
++                | EconomicEvent::Withdrawn(_)
++                | EconomicEvent::Refused(_)
++                | EconomicEvent::StakeAdded(_)
++                | EconomicEvent::ContractAdvanced(_)
++                | EconomicEvent::Settled(_)
++                | EconomicEvent::Finalized(_)
++                | EconomicEvent::Voided(_)
++                | EconomicEvent::CarryBooked(_)
++                | EconomicEvent::CarryForfeited(_)
++                | EconomicEvent::QueuePaid(_)
++                | EconomicEvent::CapitalEvent(_)
++                | EconomicEvent::CouponIssued(_)
++                | EconomicEvent::HourClosed(_)
++                | EconomicEvent::EpochClosed(_)
++                | EconomicEvent::CostPaid(_)
++                | EconomicEvent::Claimed(_)
++                | EconomicEvent::Swept(_)
++                | EconomicEvent::PolicyActivated(_)
++                | EconomicEvent::AdmissionHalted(_)
++                | EconomicEvent::AdmissionResumed(_) => None,
+             })
+             .last()
+             .unwrap();
+@@ -1046,6 +1146,44 @@ mod carry {
+         assert_eq!(policy["lightning_carry_life_epochs"], 7);
+     }
+ 
++    #[test]
++    fn optional_carry_life_preserves_legacy_quote_identity_and_binds_lightning_life() {
++        use craps_terminal::economy::quote::types::Quote;
++
++        let fixture = include_str!("fixtures/economy/american-roulette-tracer.jsonl");
++        let mut accepted: serde_json::Value = fixture
++            .lines()
++            .map(|line| serde_json::from_str::<serde_json::Value>(line).unwrap())
++            .find(|line| line["event"]["type"] == "accepted")
++            .unwrap();
++        // Before ticket 34 added the global policy's carry-life commitment. The quote
++        // remains sealed under that original identity, even after the fixture is refreshed.
++        accepted["event"]["quote"]["id"] =
++            serde_json::json!("f1390689e5f0dbdc69a09dc3b0511f123fd14f52ce77f5ac6a6c079356be590a");
++        accepted["event"]["quote"]["terms"]["policy_hash"] =
++            serde_json::json!("13e8ae4d974cf96d44fa64374acb44cd11088bf7d6597e37eea07e1793405a49");
++        let legacy: Quote = serde_json::from_value(accepted["event"]["quote"].clone()).unwrap();
++        assert_eq!(legacy.terms.carry_life_epochs, None);
++        assert!(
++            legacy.is_sealed(),
++            "absent carry terms preserve the legacy digest"
++        );
++        let encoded = serde_json::to_value(&legacy.terms).unwrap();
++        assert!(encoded.get("carry_life_epochs").is_none());
++
++        let (economy, _clock) = economy();
++        let lightning = economy.quotes().quote(&request(MAIN, Carry::NONE)).unwrap();
++        assert_eq!(lightning.terms.carry_life_epochs, Some(7));
++        let encoded = serde_json::to_value(&lightning.terms).unwrap();
++        assert_eq!(encoded["carry_life_epochs"], 7);
++        let mut changed = lightning.terms.clone();
++        changed.carry_life_epochs = Some(6);
++        assert_ne!(Quote::seal(changed).unwrap().id, lightning.id);
++        let mut absent = lightning.terms;
++        absent.carry_life_epochs = None;
++        assert_ne!(Quote::seal(absent).unwrap().id, lightning.id);
++    }
++
+     #[test]
+     fn a_carry_holds_its_payable_back_from_x_and_is_forfeited_once_at_the_7th_close() {
+         let (mut economy, clock, player) = income_and_a_max_carry();
+@@ -1567,7 +1705,27 @@ mod carry {
+         let mut duplicate = events(&economy)
+             .find_map(|event| match event {
+                 EconomicEvent::Accepted(accepted) => Some(accepted.clone()),
+-                _ => None,
++                EconomicEvent::Deposited(_)
++                | EconomicEvent::Withdrawn(_)
++                | EconomicEvent::Refused(_)
++                | EconomicEvent::StakeAdded(_)
++                | EconomicEvent::ContractAdvanced(_)
++                | EconomicEvent::Settled(_)
++                | EconomicEvent::Finalized(_)
++                | EconomicEvent::Voided(_)
++                | EconomicEvent::CarryBooked(_)
++                | EconomicEvent::CarryForfeited(_)
++                | EconomicEvent::QueuePaid(_)
++                | EconomicEvent::CapitalEvent(_)
++                | EconomicEvent::CouponIssued(_)
++                | EconomicEvent::HourClosed(_)
++                | EconomicEvent::EpochClosed(_)
++                | EconomicEvent::CostPaid(_)
++                | EconomicEvent::Claimed(_)
++                | EconomicEvent::Swept(_)
++                | EconomicEvent::PolicyActivated(_)
++                | EconomicEvent::AdmissionHalted(_)
++                | EconomicEvent::AdmissionResumed(_) => None,
+             })
+             .unwrap();
+         duplicate.book = BookId(99);
+@@ -2073,7 +2231,16 @@ mod carry {
+         assert_eq!(journal.state_digest().unwrap(), before);
+         match outcome {
+             ApplyOutcome::Quarantined(QuarantineReason::Rejected { error }) => error,
+-            other => panic!("expected a ledger refusal, got {other:?}"),
++            other @ (ApplyOutcome::Applied { .. }
++            | ApplyOutcome::Duplicate
++            | ApplyOutcome::Buffered
++            | ApplyOutcome::Quarantined(
++                QuarantineReason::PayloadHashMismatch { .. }
++                | QuarantineReason::ConflictingPayload { .. }
++                | QuarantineReason::DuplicateEventId { .. }
++                | QuarantineReason::SequenceTaken { .. }
++                | QuarantineReason::PredecessorMismatch { .. },
++            )) => panic!("expected a ledger refusal, got {other:?}"),
+         }
+     }
+ 

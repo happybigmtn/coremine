@@ -1,0 +1,43 @@
+{
+  "reviewer": "primary-adversarial-self-review",
+  "independent_certification": false,
+  "findings": [],
+  "reviewed_implementation": [
+    "src/baccarat/timing.rs",
+    "src/baccarat/app.rs",
+    "src/baccarat/ui.rs",
+    "tests/baccarat_timing.rs"
+  ],
+  "attacks": [
+    {
+      "scenario": "Skip before arrival, before a face, during result hold, then tick again",
+      "result": "One receipt and one credit; tested at six boundaries"
+    },
+    {
+      "scenario": "Pause in game selector and return while a mixed book is committed",
+      "result": "Shared host pauses presentation; receipt and balance preserved"
+    },
+    {
+      "scenario": "Resize between public result and final restoration",
+      "result": "Chip anchors reproject without changing wagers or credit"
+    },
+    {
+      "scenario": "Render between each back arrival and each separate Player/Banker face",
+      "result": "Twenty fresh completed-draw checkpoints show only public prefix"
+    },
+    {
+      "scenario": "Reduced motion or five/six-card hand uses the shared timing clock",
+      "result": "Reduced motion finishes immediately; third-card paths use bounded native extensions"
+    }
+  ],
+  "residual_risks": [
+    "Source credits before controls restore; native still combines credit and restoration",
+    "Third-card timings are terminal choices rather than ordinary natural-hand witnesses",
+    "3D camera/flight, preparation/burn, source collection paths and audio remain open",
+    "One source hand and finite native tests cannot certify eleven-game parity"
+  ],
+  "testing_gaps": [
+    "Other ordinary shoes and non-natural timing need separate evidence"
+  ],
+  "REA_reconstruction_closure": "unknown"
+}

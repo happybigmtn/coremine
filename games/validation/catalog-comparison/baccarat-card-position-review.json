@@ -1,0 +1,33 @@
+{
+  "reviewer": "adversarial",
+  "review_method": "Primary self-review; no independent qualification",
+  "binary_sha256": "7ce25bc9ad88d5254a4b64de647b7fc7e5bec7733f154a8b68bc38b62cd6f628",
+  "findings": [],
+  "resolved_findings": [
+    {
+      "scenario": "Player third card appears to the right despite source-left placement",
+      "resolution": "Player slots use [1,2,0] from the start; Banker retains [0,1,2]. Actual compact/wide normal/reduced frames match public source positions without changing card/flip order."
+    },
+    {
+      "scenario": "Slot layout reveals whether the selected hidden hand has a third card",
+      "resolution": "Three slots are reserved before reveal; synthetic four-back comparison of source five-card and natural four-card hands is identical. No future-card count changes geometry."
+    },
+    {
+      "scenario": "A failed mixed attempt is mistaken for Banker payout evidence",
+      "resolution": "New source closes only the accepted Banker25 placement. Driver exit1/no paid hand, unacknowledged second Player and unresolved picking cause stay explicit."
+    },
+    {
+      "scenario": "Full-bundle static parsing is presented as complete application/runtime reconstruction",
+      "resolution": "REA parsed actual849203-byte game artifact with368 modules; shared engine imports omitted. Narrow incoming trace and first no-match seed preserved; all paths remain static."
+    }
+  ],
+  "residual_risks": [
+    "3D card rotation, source cadence/collection and preparation remain unimplemented",
+    "Second-target pointer failure needs separate runtime diagnostic evidence",
+    "Banker/Super6 payouts and other G/H-L journeys remain open"
+  ],
+  "testing_gaps": [
+    "28 finite current journeys; other historical admission scopes not current",
+    "No later economics/engine/onchain qualification"
+  ]
+}

@@ -1,0 +1,76 @@
+{
+  "schema_version": 2,
+  "observation_mode": "synthetic-fixture",
+  "binary_sha256": "21d074b8196af73a956fedef10ed4ea0064dd0c12d3676a30494f819aba2fa13",
+  "lockfile_sha256": "8ec640d3698f1e550e0d4f090644a97fdb60f7361d24ae4d943bf833f3aa64bf",
+  "cases": [
+    {
+      "game_id": "craps",
+      "ending": "quit",
+      "exit_code": 0,
+      "checks": {
+        "exit_zero": true,
+        "termios_restored": true,
+        "alternate_screen_entered": true,
+        "alternate_screen_left": true,
+        "mouse_enabled": true,
+        "mouse_disabled": true,
+        "intended_scene_seen": true
+      },
+      "passed": true,
+      "stdout_sha256": "152eec49bcbf137af140f93fc28b74d17d1fc53595930e219eaaec2eacc567b9",
+      "duration_seconds": 1.0513369529944612
+    },
+    {
+      "game_id": "craps",
+      "ending": "ctrl-c",
+      "exit_code": 0,
+      "checks": {
+        "exit_zero": true,
+        "termios_restored": true,
+        "alternate_screen_entered": true,
+        "alternate_screen_left": true,
+        "mouse_enabled": true,
+        "mouse_disabled": true,
+        "intended_scene_seen": true
+      },
+      "passed": true,
+      "stdout_sha256": "09c95f8ff1a0e9a6c1042c7b3553f7922858f884bc2ac685b7ab984c40b9e0e2",
+      "duration_seconds": 1.0539408790064044
+    },
+    {
+      "game_id": "craps",
+      "ending": "sigint",
+      "exit_code": 0,
+      "checks": {
+        "exit_zero": true,
+        "termios_restored": true,
+        "alternate_screen_entered": true,
+        "alternate_screen_left": true,
+        "mouse_enabled": true,
+        "mouse_disabled": true,
+        "intended_scene_seen": true
+      },
+      "passed": true,
+      "stdout_sha256": "6bff46f2a06a921c8b6b9b9f45d974a2fc81f4b086174264db99eb9941e0b902",
+      "duration_seconds": 1.077266095991945
+    },
+    {
+      "game_id": "craps",
+      "ending": "sigterm",
+      "exit_code": 0,
+      "checks": {
+        "exit_zero": true,
+        "termios_restored": true,
+        "alternate_screen_entered": true,
+        "alternate_screen_left": true,
+        "mouse_enabled": true,
+        "mouse_disabled": true,
+        "intended_scene_seen": true
+      },
+      "passed": true,
+      "stdout_sha256": "e3b8299a3135e74605cfed64b50574f599ace90fba25eee916ced323ab6af0bf",
+      "duration_seconds": 1.0549021110055037
+    }
+  ]
+}

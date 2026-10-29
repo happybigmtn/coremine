@@ -1,0 +1,584 @@
+{
+  "generator": "tests/xxxtreme_lightning_roulette_branch_outcomes.rs generate()",
+  "schema": 1,
+  "source": "branches.json (the same ledger, seed and book)",
+  "spins": [
+    {
+      "book": {
+        "red": 10
+      },
+      "book_id": "1",
+      "branch": "strikes_only",
+      "outcome": {
+        "forks": [],
+        "hit": null,
+        "pocket": "17",
+        "restrikes": [],
+        "strikes": [
+          {
+            "pocket": "32",
+            "value": 300
+          },
+          {
+            "pocket": "23",
+            "value": 350
+          }
+        ],
+        "struck": [
+          {
+            "pocket": "32",
+            "tier": "strike",
+            "value": 300
+          },
+          {
+            "pocket": "23",
+            "tier": "strike",
+            "value": 350
+          }
+        ]
+      },
+      "spin": 1
+    },
+    {
+      "book": {
+        "red": 10
+      },
+      "book_id": "17",
+      "branch": "one_fork",
+      "outcome": {
+        "forks": [
+          {
+            "from": "5",
+            "to": "31",
+            "value": 50
+          }
+        ],
+        "hit": null,
+        "pocket": "16",
+        "restrikes": [],
+        "strikes": [
+          {
+            "pocket": "5",
+            "value": 100
+          },
+          {
+            "pocket": "19",
+            "value": 100
+          },
+          {
+            "pocket": "25",
+            "value": 50
+          },
+          {
+            "pocket": "28",
+            "value": 50
+          }
+        ],
+        "struck": [
+          {
+            "pocket": "5",
+            "tier": "strike",
+            "value": 100
+          },
+          {
+            "pocket": "19",
+            "tier": "strike",
+            "value": 100
+          },
+          {
+            "pocket": "25",
+            "tier": "strike",
+            "value": 50
+          },
+          {
+            "pocket": "28",
+            "tier": "strike",
+            "value": 50
+          },
+          {
+            "pocket": "31",
+            "tier": "fork",
+            "value": 50
+          }
+        ]
+      },
+      "spin": 17
+    },
+    {
+      "book": {
+        "red": 10
+      },
+      "book_id": "46",
+      "branch": "three_forks",
+      "outcome": {
+        "forks": [
+          {
+            "from": "18",
+            "to": "2",
+            "value": 50
+          },
+          {
+            "from": "30",
+            "to": "23",
+            "value": 50
+          },
+          {
+            "from": "18",
+            "to": "1",
+            "value": 100
+          }
+        ],
+        "hit": null,
+        "pocket": "7",
+        "restrikes": [],
+        "strikes": [
+          {
+            "pocket": "30",
+            "value": 350
+          },
+          {
+            "pocket": "18",
+            "value": 100
+          }
+        ],
+        "struck": [
+          {
+            "pocket": "30",
+            "tier": "strike",
+            "value": 350
+          },
+          {
+            "pocket": "18",
+            "tier": "strike",
+            "value": 100
+          },
+          {
+            "pocket": "2",
+            "tier": "fork",
+            "value": 50
+          },
+          {
+            "pocket": "23",
+            "tier": "fork",
+            "value": 50
+          },
+          {
+            "pocket": "1",
+            "tier": "fork",
+            "value": 100
+          }
+        ]
+      },
+      "spin": 46
+    },
+    {
+      "book": {
+        "red": 10
+      },
+      "book_id": "6",
+      "branch": "five_forks",
+      "outcome": {
+        "forks": [
+          {
+            "from": "24",
+            "to": "0",
+            "value": 50
+          },
+          {
+            "from": "24",
+            "to": "17",
+            "value": 100
+          },
+          {
+            "from": "3",
+            "to": "11",
+            "value": 50
+          },
+          {
+            "from": "3",
+            "to": "35",
+            "value": 50
+          },
+          {
+            "from": "24",
+            "to": "36",
+            "value": 50
+          }
+        ],
+        "hit": null,
+        "pocket": "6",
+        "restrikes": [],
+        "strikes": [
+          {
+            "pocket": "24",
+            "value": 100
+          },
+          {
+            "pocket": "15",
+            "value": 150
+          },
+          {
+            "pocket": "34",
+            "value": 150
+          },
+          {
+            "pocket": "3",
+            "value": 100
+          }
+        ],
+        "struck": [
+          {
+            "pocket": "24",
+            "tier": "strike",
+            "value": 100
+          },
+          {
+            "pocket": "15",
+            "tier": "strike",
+            "value": 150
+          },
+          {
+            "pocket": "34",
+            "tier": "strike",
+            "value": 150
+          },
+          {
+            "pocket": "3",
+            "tier": "strike",
+            "value": 100
+          },
+          {
+            "pocket": "0",
+            "tier": "fork",
+            "value": 50
+          },
+          {
+            "pocket": "17",
+            "tier": "fork",
+            "value": 100
+          },
+          {
+            "pocket": "11",
+            "tier": "fork",
+            "value": 50
+          },
+          {
+            "pocket": "35",
+            "tier": "fork",
+            "value": 50
+          },
+          {
+            "pocket": "36",
+            "tier": "fork",
+            "value": 50
+          }
+        ]
+      },
+      "spin": 6
+    },
+    {
+      "book": {
+        "red": 10
+      },
+      "book_id": "3",
+      "branch": "restrike",
+      "outcome": {
+        "forks": [],
+        "hit": null,
+        "pocket": "8",
+        "restrikes": [
+          {
+            "first": 500,
+            "pocket": "26",
+            "second": 500,
+            "value": 1000
+          }
+        ],
+        "strikes": [
+          {
+            "pocket": "35",
+            "value": 50
+          },
+          {
+            "pocket": "7",
+            "value": 50
+          },
+          {
+            "pocket": "26",
+            "value": 500
+          },
+          {
+            "pocket": "23",
+            "value": 100
+          }
+        ],
+        "struck": [
+          {
+            "pocket": "35",
+            "tier": "strike",
+            "value": 50
+          },
+          {
+            "pocket": "7",
+            "tier": "strike",
+            "value": 50
+          },
+          {
+            "pocket": "26",
+            "tier": "restrike",
+            "value": 1000
+          },
+          {
+            "pocket": "23",
+            "tier": "strike",
+            "value": 100
+          }
+        ]
+      },
+      "spin": 3
+    },
+    {
+      "book": {
+        "red": 10
+      },
+      "book_id": "7",
+      "branch": "forks_and_restrike",
+      "outcome": {
+        "forks": [
+          {
+            "from": "33",
+            "to": "10",
+            "value": 50
+          }
+        ],
+        "hit": null,
+        "pocket": "21",
+        "restrikes": [
+          {
+            "first": 200,
+            "pocket": "19",
+            "second": 1000,
+            "value": 1200
+          }
+        ],
+        "strikes": [
+          {
+            "pocket": "23",
+            "value": 50
+          },
+          {
+            "pocket": "31",
+            "value": 50
+          },
+          {
+            "pocket": "19",
+            "value": 200
+          },
+          {
+            "pocket": "33",
+            "value": 200
+          },
+          {
+            "pocket": "15",
+            "value": 100
+          }
+        ],
+        "struck": [
+          {
+            "pocket": "23",
+            "tier": "strike",
+            "value": 50
+          },
+          {
+            "pocket": "31",
+            "tier": "strike",
+            "value": 50
+          },
+          {
+            "pocket": "19",
+            "tier": "restrike",
+            "value": 1200
+          },
+          {
+            "pocket": "33",
+            "tier": "strike",
+            "value": 200
+          },
+          {
+            "pocket": "15",
+            "tier": "strike",
+            "value": 100
+          },
+          {
+            "pocket": "10",
+            "tier": "fork",
+            "value": 50
+          }
+        ]
+      },
+      "spin": 7
+    },
+    {
+      "book": {
+        "red": 10
+      },
+      "book_id": "8",
+      "branch": "struck_hit",
+      "outcome": {
+        "forks": [],
+        "hit": {
+          "tier": "strike",
+          "value": 300
+        },
+        "pocket": "5",
+        "restrikes": [],
+        "strikes": [
+          {
+            "pocket": "7",
+            "value": 200
+          },
+          {
+            "pocket": "36",
+            "value": 300
+          },
+          {
+            "pocket": "5",
+            "value": 300
+          },
+          {
+            "pocket": "22",
+            "value": 150
+          }
+        ],
+        "struck": [
+          {
+            "pocket": "7",
+            "tier": "strike",
+            "value": 200
+          },
+          {
+            "pocket": "36",
+            "tier": "strike",
+            "value": 300
+          },
+          {
+            "pocket": "5",
+            "tier": "strike",
+            "value": 300
+          },
+          {
+            "pocket": "22",
+            "tier": "strike",
+            "value": 150
+          }
+        ]
+      },
+      "spin": 8
+    },
+    {
+      "book": {
+        "red": 10
+      },
+      "book_id": "6",
+      "branch": "struck_zero",
+      "outcome": {
+        "forks": [
+          {
+            "from": "24",
+            "to": "0",
+            "value": 50
+          },
+          {
+            "from": "24",
+            "to": "17",
+            "value": 100
+          },
+          {
+            "from": "3",
+            "to": "11",
+            "value": 50
+          },
+          {
+            "from": "3",
+            "to": "35",
+            "value": 50
+          },
+          {
+            "from": "24",
+            "to": "36",
+            "value": 50
+          }
+        ],
+        "hit": null,
+        "pocket": "6",
+        "restrikes": [],
+        "strikes": [
+          {
+            "pocket": "24",
+            "value": 100
+          },
+          {
+            "pocket": "15",
+            "value": 150
+          },
+          {
+            "pocket": "34",
+            "value": 150
+          },
+          {
+            "pocket": "3",
+            "value": 100
+          }
+        ],
+        "struck": [
+          {
+            "pocket": "24",
+            "tier": "strike",
+            "value": 100
+          },
+          {
+            "pocket": "15",
+            "tier": "strike",
+            "value": 150
+          },
+          {
+            "pocket": "34",
+            "tier": "strike",
+            "value": 150
+          },
+          {
+            "pocket": "3",
+            "tier": "strike",
+            "value": 100
+          },
+          {
+            "pocket": "0",
+            "tier": "fork",
+            "value": 50
+          },
+          {
+            "pocket": "17",
+            "tier": "fork",
+            "value": 100
+          },
+          {
+            "pocket": "11",
+            "tier": "fork",
+            "value": 50
+          },
+          {
+            "pocket": "35",
+            "tier": "fork",
+            "value": 50
+          },
+          {
+            "pocket": "36",
+            "tier": "fork",
+            "value": 50
+          }
+        ]
+      },
+      "spin": 6
+    }
+  ]
+}

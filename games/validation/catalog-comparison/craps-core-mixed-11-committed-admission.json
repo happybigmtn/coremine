@@ -1,0 +1,309 @@
+{
+  "schema_version": 1,
+  "source_commit": "daa365552b371b7863f89e53c299739a2abfdbe5",
+  "application_commit": "f3d7e0a873c364224af76366f776cc166ad0fe64",
+  "binary_sha256": "8733f1ac03f430c752e3f4e3ad522853083cc4ecf9f57ddfb77c5b2fa46df444",
+  "all_guarded_git_blobs_match": true,
+  "guarded_git_blobs": [
+    {
+      "path": "src/lib.rs",
+      "sha256": "68fbc4cb1fd6f130d5d5f70317f8bace57f66271f3a041e47e9d3cb7d5d2d9dc"
+    },
+    {
+      "path": "src/view.rs",
+      "sha256": "4076ffe182eccecd4f3e93c45a1c55e1dbc574f9ad30776b7fadb2eda231ccca"
+    },
+    {
+      "path": "src/demo.rs",
+      "sha256": "97ba916fc5d82232a72a72975aa4cf43d29f550374cbc0f2732a3487525af154"
+    },
+    {
+      "path": "src/app.rs",
+      "sha256": "04c38f2ba2fac0a26c96360073ff2ee06beede28b2192c5f3645e88457df62af"
+    },
+    {
+      "path": "src/ui.rs",
+      "sha256": "40706e4b15f9c5331c4ba825ea249fef3125258aa73a7b71481d1fe744dfa50e"
+    },
+    {
+      "path": "src/main.rs",
+      "sha256": "57cde2cfb22d67bd5cc96c6fb759770c67ec5543226e2f88094a8361a7c88c00"
+    },
+    {
+      "path": "src/shell.rs",
+      "sha256": "4bc09de3fab617ed2d22089bab858471f57cf51dd212d7455bf8987884b50bbe"
+    },
+    {
+      "path": "src/capture.rs",
+      "sha256": "1eee2c6407694d8d300c9d4e8c0ece9eb1d58217015b18ced96ffb02604170d3"
+    },
+    {
+      "path": "src/navigation.rs",
+      "sha256": "2d64a32df259ea3d024717ef264314ac3efd5c1b365f28c3b82773e81c303fb6"
+    },
+    {
+      "path": "src/presentation.rs",
+      "sha256": "9a30ebbba2adf675251e3f191b480e4eae3ec9e60b39bcfae6d50c11d6398582"
+    },
+    {
+      "path": "src/casino.rs",
+      "sha256": "79594e7e8db33580523c1fe5c304b999e156ba766b05406286fd67017a8611ed"
+    },
+    {
+      "path": "src/preferences.rs",
+      "sha256": "459f9a63e05144b88266285b9fef73010a757fd9a924c9fa4a8b25e56dbc016a"
+    },
+    {
+      "path": "src/results.rs",
+      "sha256": "c19e42972df032443c1adfceb97519f5aaa232cada2067c27156f6f5fd3a4449"
+    },
+    {
+      "path": "src/baccarat/rules.rs",
+      "sha256": "88445c3801be35b2283fd76c2bc32b448f4bb06057a1e8481a14a16078792f5c"
+    },
+    {
+      "path": "src/baccarat/mod.rs",
+      "sha256": "26b6d8fe987b426184dd772a935e96a32f58b79d96e4a13a2e6de9a3a85db4f9"
+    },
+    {
+      "path": "src/baccarat/capture.rs",
+      "sha256": "b5f720d4605fec142def844b9a75d4a5b92c9baf81a42687070055adbf3d8b80"
+    },
+    {
+      "path": "src/baccarat/app.rs",
+      "sha256": "d23f4c181f0b2f14a1db5c59044b88ba92631a0b3ca8a96d41c636949c4c4ba3"
+    },
+    {
+      "path": "src/baccarat/ui.rs",
+      "sha256": "2f86da2c05cb28ee56b1f777be4a4ce67d868bbf5985b42668b90bd73ff787b8"
+    },
+    {
+      "path": "src/lightning_baccarat/mod.rs",
+      "sha256": "50ef5c47070a93ee3cc7ce8202435ecd517ed467e54461060fedcdfc2438c8c0"
+    },
+    {
+      "path": "src/lightning_baccarat/rules.rs",
+      "sha256": "bdba50906e633f6c7794a8ce064eb6a2c87f1cdcbad7ca9d14d42617e215b070"
+    },
+    {
+      "path": "src/lightning_baccarat/app.rs",
+      "sha256": "85e672d722094748a0fe4275b554ad94562117413a5fd1b835600dffc403aabf"
+    },
+    {
+      "path": "src/lightning_baccarat/ui.rs",
+      "sha256": "cd69c50392aaa59f096b8b2a7bbd2d5866b7e0fdba1145fcc6f65795270812d8"
+    },
+    {
+      "path": "src/blackjack/mod.rs",
+      "sha256": "3c0b2c5b23340c53776f3c0063c0243f5cdbad825dd3652e2126e90227907b7c"
+    },
+    {
+      "path": "src/blackjack/rules.rs",
+      "sha256": "3ac579e15dae03ecf692e34e2c821275c0fb5ff25208f86bc3abd06b835575d0"
+    },
+    {
+      "path": "src/blackjack/app.rs",
+      "sha256": "427042d8a06f95dc49117ea5b6177b0adce51a322c6444110eae776250b3b62b"
+    },
+    {
+      "path": "src/blackjack/ui.rs",
+      "sha256": "8abe009a1d6899cedd97b9c6147e1d976372fc8ec34888b578f846448e979901"
+    },
+    {
+      "path": "src/blackjack/capture.rs",
+      "sha256": "3d5ff5c0da34b008c060de34f4511192fe45a9a1a3d05ad4078f8fcfff85d36b"
+    },
+    {
+      "path": "src/blackjack/journey.rs",
+      "sha256": "0c5b618d020ad0f409739c67669f1f836455918597b3b81c9128f8fde4287264"
+    },
+    {
+      "path": "src/xxxtreme_lightning_roulette/mod.rs",
+      "sha256": "0b7a1457a60a68bed36b891c1ccf4ef2c3248d3c38f5e03d1c98572b4e415f22"
+    },
+    {
+      "path": "src/xxxtreme_lightning_roulette/rules.rs",
+      "sha256": "d136adbb2b3535bcdd95e76d55cbe7c336981236df07a6ac82d53a422ad24a8b"
+    },
+    {
+      "path": "src/xxxtreme_lightning_roulette/capture.rs",
+      "sha256": "0678632d2a6b0e1717f56533d24bf4227bb8a52894794660666556a4b44a4ffb"
+    },
+    {
+      "path": "src/xxxtreme_lightning_roulette/app.rs",
+      "sha256": "3a8cae2994c3f54f0909dd13ee73b22d7ae9a15911e4b11ac86ddac8545238f9"
+    },
+    {
+      "path": "src/xxxtreme_lightning_roulette/ui.rs",
+      "sha256": "f401e5cab86d0b781af23a5ef883d20db3999305f75fefa419b5bdfd47750222"
+    },
+    {
+      "path": "src/boosted_baccarat/mod.rs",
+      "sha256": "b6e5fa1d0992cc9346c4ee98f89987b30442b44769c95dcdb32991cee921a2be"
+    },
+    {
+      "path": "src/boosted_baccarat/rules.rs",
+      "sha256": "b29c405b1de9047d1ac6c2de7c74df960e7b0d5f138a1237a8b433a3399451d6"
+    },
+    {
+      "path": "src/boosted_baccarat/app.rs",
+      "sha256": "2151be4c3399ccc5d2760c4a4c9013266222ad26a97db62ea0f6c0a0c7a07ee1"
+    },
+    {
+      "path": "src/boosted_baccarat/ui.rs",
+      "sha256": "00e697128eefcda6ceb9a763c5cc168d59ae7de8e2c6da03ac402fe5f0d4fb63"
+    },
+    {
+      "path": "src/american_roulette/mod.rs",
+      "sha256": "0fb2f2b6ad2fd6d27f9bcb58582006fc0992028146c95acf86904e6097dfab57"
+    },
+    {
+      "path": "src/american_roulette/rules.rs",
+      "sha256": "13013837cd52bcbee9cceeb54c2ea26b23da18d746db05b1de677bd4b54f2d6c"
+    },
+    {
+      "path": "src/american_roulette/capture.rs",
+      "sha256": "84ed6e695912747781d55c57f8f81a25f52fbdb0c6743897d3ddff8e3b01e121"
+    },
+    {
+      "path": "src/american_roulette/app.rs",
+      "sha256": "1d34f03eeeff1ea90976dfd085fe094a829ebf05560acd77fdc443a0d8afdda9"
+    },
+    {
+      "path": "src/american_roulette/ui.rs",
+      "sha256": "562bbcd2150c0927cbe1e97906797972294ed89c99eb5b6c0947834d2889ce23"
+    },
+    {
+      "path": "src/golden_wealth_baccarat/mod.rs",
+      "sha256": "98a80186b0d568de0b832d9c531f1670fb5caaf4b4c58a3e476156df2d56024d"
+    },
+    {
+      "path": "src/golden_wealth_baccarat/rules.rs",
+      "sha256": "2c8fb9d4d3d1be68d3241b044c073409247493d7092a6d3f1153fd6aafac1d0d"
+    },
+    {
+      "path": "src/golden_wealth_baccarat/app.rs",
+      "sha256": "dc41224fd16aeb51dcc023b046c3eeee7a4abd2b11f2058f64dfd6621d51ed15"
+    },
+    {
+      "path": "src/golden_wealth_baccarat/ui.rs",
+      "sha256": "c3e4bb91cebe2bafc855c6903468f6e88ad9d39183e4f048836197e79ff2a798"
+    },
+    {
+      "path": "src/dream_catcher/mod.rs",
+      "sha256": "74d638e789415330e9ce47652477e6bd22080ba5a6b02afbe94bb868ba0f1422"
+    },
+    {
+      "path": "src/dream_catcher/rules.rs",
+      "sha256": "a2fb2845d9c22d9f08ff1b2c6bd44293ad83f6bcc1579e7a5e388bbc7bbe8766"
+    },
+    {
+      "path": "src/dream_catcher/capture.rs",
+      "sha256": "733850621d0aebae9c7545fffbf02b675e3667dbb6510b6af6d5d5fce2dedd92"
+    },
+    {
+      "path": "src/dream_catcher/app.rs",
+      "sha256": "95454a552c7a3b82654bbcb5058b2c47e82871102bdeb5bceb7498d9ff23b955"
+    },
+    {
+      "path": "src/dream_catcher/ui.rs",
+      "sha256": "6c0b15a065369706f3e9fada0a0c0e737cd39e91945fd0e9046777ef42bab7fe"
+    },
+    {
+      "path": "src/lightning_blackjack/mod.rs",
+      "sha256": "4d6c15c9386f05109445c1593fb2412ac7112309bd12240895b41de02dd04d56"
+    },
+    {
+      "path": "src/lightning_blackjack/rules.rs",
+      "sha256": "15ebc05a5b058c8f1a812ba1549105ab9b000475b050d8e91eb6766448c2ec96"
+    },
+    {
+      "path": "src/lightning_blackjack/app.rs",
+      "sha256": "88aeb3497673532e13718838f7f587e26b335d8f366f1b0d4dd2d06f2028e392"
+    },
+    {
+      "path": "src/lightning_blackjack/capture.rs",
+      "sha256": "8fa291cae4d57186c43d11d420771047cd430811f083e57b796fee7fb5dcd47f"
+    },
+    {
+      "path": "src/lightning_blackjack/ui.rs",
+      "sha256": "7916e8edd21db578b3e28cffc337dc14b949edacb058506b8cea35180cdc9cdc"
+    },
+    {
+      "path": "src/dragon_tiger/mod.rs",
+      "sha256": "1ed77042a7fbf518837e1da4abb678ad6c4be26eb105ba65c29c9062f47f5ee8"
+    },
+    {
+      "path": "src/dragon_tiger/rules.rs",
+      "sha256": "7e6e6c498815e3f976c91676261f252fcc731226baa73ad406bfc9c633259c41"
+    },
+    {
+      "path": "src/dragon_tiger/app.rs",
+      "sha256": "3a84b78938be0ce7e8231e9010c23afae44f70a11c3155baebab548e0851d00d"
+    },
+    {
+      "path": "src/dragon_tiger/ui.rs",
+      "sha256": "232638350f1eb10c17c08ff879b831ed81bc09a326e0e69c4dbf5937940652de"
+    },
+    {
+      "path": "src/mega_ball/mod.rs",
+      "sha256": "8dc104011879893720825a7aa4a2dd57212aad32c4dee0f66963d364d24fcc2d"
+    },
+    {
+      "path": "src/mega_ball/rules.rs",
+      "sha256": "a6593b86605c637c542e0f9d7d6748c2b85bfd6dc8c1098a5df85fcdd7b73718"
+    },
+    {
+      "path": "src/mega_ball/capture.rs",
+      "sha256": "07867c0425426e87bd5fe96d9339c7c419d51cd7a2daf682fac8fa0885df78a5"
+    },
+    {
+      "path": "src/mega_ball/app.rs",
+      "sha256": "e7b9d0991a0b90b44874bc18fe879990136c640125f0c2108a97143a9f3aab91"
+    },
+    {
+      "path": "src/mega_ball/ui.rs",
+      "sha256": "ee2dcf4b8242108041a5d5b7d46ab66e841bc39e37383f200551999ac024243e"
+    },
+    {
+      "path": "Cargo.toml",
+      "sha256": "8c0b2a02e7e00954725a734549d0325549373e857292e7fc83fce6c76b736722"
+    },
+    {
+      "path": "Cargo.lock",
+      "sha256": "8ec640d3698f1e550e0d4f090644a97fdb60f7361d24ae4d943bf833f3aa64bf"
+    },
+    {
+      "path": "games/catalog.json",
+      "sha256": "d0b7aa3920663e56cb4ce0c55a24de0e54c07c7be0fde38da2c92402cf2053c3"
+    },
+    {
+      "path": "games/craps/fixtures/ordinary-field11-seven-craps-mixed-6bbff499.json",
+      "sha256": "1a3f19bd4c712ef45b125a3a5d8b0e4f4299637b703dca12641aad1ba9d406b8"
+    },
+    {
+      "path": "tests/craps_mixed_field_capture.rs",
+      "sha256": "c9c3082c73119fd74c2707a522d0bc8bfa2446558667576be84163200ddfb193"
+    },
+    {
+      "path": "tests/craps_contract_capture.rs",
+      "sha256": "4fc011f6609857a106516c8ad1328c57e86fe92be86148857ee521e12f9662c2"
+    },
+    {
+      "path": "games/validation/catalog-comparison/craps-core-mixed-11-evidence.json",
+      "sha256": "172c64083cc4ea9179546c6c2880f4c71e34f2a4cb78088ce74cd2add76185fd"
+    },
+    {
+      "path": "scripts/rea-terminal-capture.mjs",
+      "sha256": "9466d9c08d925b43b818f919e24c7505bd98856a98c33ab826600bf2c3decaf3"
+    }
+  ],
+  "retained_private_scenario_inputs": [
+    "research/evidence/terminal/craps-core-mixed-11-v3/scenarios/core-mixed-64-normal.json",
+    "research/evidence/terminal/craps-core-mixed-11-v3/scenarios/core-mixed-64-reduced.json",
+    "research/evidence/terminal/craps-core-mixed-11-v3/scenarios/core-mixed-132-normal.json",
+    "research/evidence/terminal/craps-core-mixed-11-v3/scenarios/core-mixed-132-reduced.json"
+  ],
+  "native_admission": "craps-core-mixed-11-native-admission.json",
+  "scope": "Committed extension inputs match actual four-process focused admission; application executable unchanged. Original full-catalog admission remains its finite historical contract. Primary qualification only."
+}

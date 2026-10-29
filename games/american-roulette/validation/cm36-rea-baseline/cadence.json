@@ -1,0 +1,4449 @@
+{
+ "schema_version": 1,
+ "campaign": "CM-36",
+ "clock": "ms; anchor commit = the SPIN input, result = the result tile appearing (DOM), bets_open = the result tile removed (DOM); page clock (epoch) for DOM, compositor frame time for video, capture packet wall clock for audio (a sound started on the frame of a DOM change is recorded about 40 ms after it)",
+ "tolerance_ms": {
+  "dom": 50,
+  "video": 100,
+  "audio": 150,
+  "wheel": 150
+ },
+ "check": "a timing test passes when an EDGE beat falls inside [min - tol, max + tol] of its row",
+ "profiles": {
+  "normal": {
+   "desktop": {
+    "device": "desktop 1440x900 (headless GPU, 60 fps screencast)",
+    "rounds": 22,
+    "outcomes": {
+     "win": 9,
+     "loss": 13
+    },
+    "sessions": [
+     "desktop-normal-c1",
+     "desktop-normal-c2"
+    ],
+    "beats": [
+     {
+      "cue": "Commit",
+      "beat": "commit",
+      "branch": "all",
+      "anchor": "commit",
+      "kind": "dom",
+      "observed": {
+       "n": 22,
+       "min": 0,
+       "p10": 0,
+       "median": 0,
+       "p90": 0,
+       "max": 0
+      },
+      "tolerance_ms": 50
+     },
+     {
+      "cue": "Camera to wheel",
+      "beat": "cam_to_wheel_start",
+      "branch": "all",
+      "anchor": "commit",
+      "kind": "video",
+      "observed": {
+       "n": 22,
+       "min": 120.1,
+       "p10": 151.8,
+       "median": 169.2,
+       "p90": 222.1,
+       "max": 242.4
+      },
+      "tolerance_ms": 100
+     },
+     {
+      "cue": "Camera to wheel",
+      "beat": "cam_to_wheel_end",
+      "branch": "all",
+      "anchor": "commit",
+      "kind": "video",
+      "observed": {
+       "n": 22,
+       "min": 1906.3,
+       "p10": 1930.9,
+       "median": 1949.2,
+       "p90": 1990.0,
+       "max": 2023.4
+      },
+      "tolerance_ms": 100
+     },
+     {
+      "cue": "Camera to wheel",
+      "beat": "cam_to_wheel_duration",
+      "branch": "all",
+      "anchor": "duration",
+      "kind": "video",
+      "observed": {
+       "n": 22,
+       "min": 1748.6,
+       "p10": 1761.3,
+       "median": 1777.8,
+       "p90": 1793.9,
+       "max": 1798.2
+      },
+      "tolerance_ms": 100,
+      "configured": 1800
+     },
+     {
+      "cue": "Launch",
+      "beat": "ball_roll_sound_start",
+      "branch": "all",
+      "anchor": "commit",
+      "kind": "audio",
+      "observed": {
+       "n": 8,
+       "min": 385.0,
+       "p10": 388.5,
+       "median": 432.0,
+       "p90": 553.5,
+       "max": 654.9
+      },
+      "tolerance_ms": 150,
+      "source": "headful music-off sessions"
+     },
+     {
+      "cue": "Launch",
+      "beat": "ui_click_sound",
+      "branch": "all",
+      "anchor": "commit",
+      "kind": "audio",
+      "observed": {
+       "n": 8,
+       "min": 130.0,
+       "p10": 147.5,
+       "median": 183.0,
+       "p90": 219.0,
+       "max": 274.9
+      },
+      "tolerance_ms": 150,
+      "source": "headful music-off sessions"
+     },
+     {
+      "cue": "Pre-roll",
+      "beat": "first_impact_sound",
+      "branch": "all",
+      "anchor": "commit",
+      "kind": "audio",
+      "observed": {
+       "n": 8,
+       "min": 6691.0,
+       "p10": 10599.8,
+       "median": 12594.5,
+       "p90": 13515.2,
+       "max": 14434.9
+      },
+      "tolerance_ms": 150,
+      "source": "headful music-off sessions"
+     },
+     {
+      "cue": "Landing",
+      "beat": "last_impact_sound_to_result",
+      "branch": "all",
+      "anchor": "duration",
+      "kind": "audio",
+      "observed": {
+       "n": 8,
+       "min": 236.6,
+       "p10": 309.3,
+       "median": 420.4,
+       "p90": 563.8,
+       "max": 567.7
+      },
+      "tolerance_ms": 150,
+      "source": "headful music-off sessions"
+     },
+     {
+      "cue": "Result",
+      "beat": "result",
+      "branch": "all",
+      "anchor": "commit",
+      "kind": "dom",
+      "observed": {
+       "n": 22,
+       "min": 12788.1,
+       "p10": 14147.1,
+       "median": 15202.5,
+       "p90": 16072.0,
+       "max": 16132.6
+      },
+      "tolerance_ms": 50
+     },
+     {
+      "cue": "Result",
+      "beat": "tile_in_start",
+      "branch": "all",
+      "anchor": "result",
+      "kind": "dom",
+      "observed": {
+       "n": 22,
+       "min": 32.6,
+       "p10": 35.34,
+       "median": 48.75,
+       "p90": 61.52,
+       "max": 81.0
+      },
+      "tolerance_ms": 50
+     },
+     {
+      "cue": "Result",
+      "beat": "tile_in_duration",
+      "branch": "all",
+      "anchor": "duration",
+      "kind": "dom",
+      "observed": {
+       "n": 22,
+       "min": 365.2,
+       "p10": 370.2,
+       "median": 384.1,
+       "p90": 388.4,
+       "max": 392.0
+      },
+      "tolerance_ms": 50
+     },
+     {
+      "cue": "Credit",
+      "beat": "credit",
+      "branch": "win",
+      "anchor": "result",
+      "kind": "dom",
+      "observed": {
+       "n": 9,
+       "min": -48.0,
+       "p10": -43.44,
+       "median": -30.6,
+       "p90": -24.78,
+       "max": -22.3
+      },
+      "tolerance_ms": 50
+     },
+     {
+      "cue": "Credit",
+      "beat": "win_amount_in",
+      "branch": "win",
+      "anchor": "result",
+      "kind": "dom",
+      "observed": {
+       "n": 9,
+       "min": 0.0,
+       "p10": 0.0,
+       "median": 0.0,
+       "p90": 0.0,
+       "max": 0.0
+      },
+      "tolerance_ms": 50
+     },
+     {
+      "cue": "Collection",
+      "beat": "losing_chip_fade_start",
+      "branch": "all",
+      "anchor": "result",
+      "kind": "video",
+      "observed": {
+       "n": 21,
+       "min": 7.0,
+       "p10": 7.4,
+       "median": 12.6,
+       "p90": 22.8,
+       "max": 35.2
+      },
+      "tolerance_ms": 100,
+      "configured": 3000
+     },
+     {
+      "cue": "Collection",
+      "beat": "losing_chip_fade_end",
+      "branch": "all",
+      "anchor": "result",
+      "kind": "video",
+      "observed": {
+       "n": 21,
+       "min": 707.9,
+       "p10": 727.3,
+       "median": 740.6,
+       "p90": 759.7,
+       "max": 772.6
+      },
+      "tolerance_ms": 100
+     },
+     {
+      "cue": "Collection",
+      "beat": "winning_chips_removed",
+      "branch": "win",
+      "anchor": "result",
+      "kind": "video",
+      "observed": {
+       "n": 8,
+       "min": 4482.2,
+       "p10": 4489.3,
+       "median": 4515.7,
+       "p90": 4547.1,
+       "max": 4548.8
+      },
+      "tolerance_ms": 100,
+      "configured": 4000
+     },
+     {
+      "cue": "Collection",
+      "beat": "win_chip_sound",
+      "branch": "win",
+      "anchor": "result",
+      "kind": "audio",
+      "observed": {
+       "n": 3,
+       "min": 4302.0,
+       "p10": 4317.7,
+       "median": 4380.5,
+       "p90": 4408.2,
+       "max": 4415.1
+      },
+      "tolerance_ms": 150,
+      "source": "headful music-off sessions"
+     },
+     {
+      "cue": "Rebet window",
+      "beat": "rebet_pills_in_start",
+      "branch": "all",
+      "anchor": "result",
+      "kind": "dom",
+      "observed": {
+       "n": 22,
+       "min": 9.9,
+       "p10": 11.27,
+       "median": 16.4,
+       "p90": 19.89,
+       "max": 26.9
+      },
+      "tolerance_ms": 50
+     },
+     {
+      "cue": "Rebet window",
+      "beat": "rebet_pills_in_duration",
+      "branch": "all",
+      "anchor": "duration",
+      "kind": "dom",
+      "observed": {
+       "n": 22,
+       "min": 349.3,
+       "p10": 363.4,
+       "median": 373.9,
+       "p90": 384.3,
+       "max": 387.4
+      },
+      "tolerance_ms": 50
+     },
+     {
+      "cue": "Rebet window",
+      "beat": "rebet_pills_hold",
+      "branch": "all",
+      "anchor": "duration",
+      "kind": "dom",
+      "observed": {
+       "n": 22,
+       "min": 3585.6,
+       "p10": 3630.0,
+       "median": 3632.6,
+       "p90": 3644.8,
+       "max": 3650.4
+      },
+      "tolerance_ms": 50,
+      "configured": 4000
+     },
+     {
+      "cue": "Rebet window",
+      "beat": "rebet_pills_out_start",
+      "branch": "all",
+      "anchor": "result",
+      "kind": "dom",
+      "observed": {
+       "n": 22,
+       "min": 3982.2,
+       "p10": 4009.2,
+       "median": 4022.9,
+       "p90": 4035.4,
+       "max": 4043.1
+      },
+      "tolerance_ms": 50
+     },
+     {
+      "cue": "Rebet window",
+      "beat": "rebet_pills_out_end",
+      "branch": "all",
+      "anchor": "result",
+      "kind": "dom",
+      "observed": {
+       "n": 22,
+       "min": 4368.3,
+       "p10": 4390.1,
+       "median": 4406.9,
+       "p90": 4417.5,
+       "max": 4452.4
+      },
+      "tolerance_ms": 50
+     },
+     {
+      "cue": "Camera to grid",
+      "beat": "leave_wheel_start_win",
+      "branch": "win",
+      "anchor": "result",
+      "kind": "video",
+      "observed": {
+       "n": 9,
+       "min": 7982.8,
+       "p10": 7984.4,
+       "median": 8001.4,
+       "p90": 8017.1,
+       "max": 8023.2
+      },
+      "tolerance_ms": 100
+     },
+     {
+      "cue": "Camera to grid",
+      "beat": "leave_wheel_duration_win",
+      "branch": "win",
+      "anchor": "duration",
+      "kind": "video",
+      "observed": {
+       "n": 9,
+       "min": 510.7,
+       "p10": 514.1,
+       "median": 530.1,
+       "p90": 541.3,
+       "max": 550.7
+      },
+      "tolerance_ms": 100,
+      "configured": 1000
+     },
+     {
+      "cue": "Camera to grid",
+      "beat": "leave_wheel_start_loss",
+      "branch": "loss",
+      "anchor": "result",
+      "kind": "video",
+      "observed": {
+       "n": 13,
+       "min": 3985.0,
+       "p10": 3996.8,
+       "median": 4007.1,
+       "p90": 4019.1,
+       "max": 4023.8
+      },
+      "tolerance_ms": 100
+     },
+     {
+      "cue": "Camera to grid",
+      "beat": "leave_wheel_duration_loss",
+      "branch": "loss",
+      "anchor": "duration",
+      "kind": "video",
+      "observed": {
+       "n": 13,
+       "min": 493.5,
+       "p10": 507.2,
+       "median": 515.2,
+       "p90": 533.5,
+       "max": 534.4
+      },
+      "tolerance_ms": 100,
+      "configured": 1000
+     },
+     {
+      "cue": "Bets open",
+      "beat": "tile_out_start_win",
+      "branch": "win",
+      "anchor": "result",
+      "kind": "dom",
+      "observed": {
+       "n": 9,
+       "min": 8050.8,
+       "p10": 8072.9,
+       "median": 8090.1,
+       "p90": 8107.3,
+       "max": 8127.2
+      },
+      "tolerance_ms": 50
+     },
+     {
+      "cue": "Bets open",
+      "beat": "tile_out_start_loss",
+      "branch": "loss",
+      "anchor": "result",
+      "kind": "dom",
+      "observed": {
+       "n": 13,
+       "min": 5415.1,
+       "p10": 5420.4,
+       "median": 5442.7,
+       "p90": 5498.8,
+       "max": 5528.0
+      },
+      "tolerance_ms": 50
+     },
+     {
+      "cue": "Bets open",
+      "beat": "tile_out_duration",
+      "branch": "all",
+      "anchor": "duration",
+      "kind": "dom",
+      "observed": {
+       "n": 22,
+       "min": 217.4,
+       "p10": 229.1,
+       "median": 233.0,
+       "p90": 237.9,
+       "max": 247.7
+      },
+      "tolerance_ms": 50
+     },
+     {
+      "cue": "Bets open",
+      "beat": "bets_open_win",
+      "branch": "win",
+      "anchor": "result",
+      "kind": "dom",
+      "observed": {
+       "n": 9,
+       "min": 8299.1,
+       "p10": 8321.3,
+       "median": 8351.7,
+       "p90": 8377.5,
+       "max": 8442.6
+      },
+      "tolerance_ms": 50
+     },
+     {
+      "cue": "Bets open",
+      "beat": "bets_open_loss",
+      "branch": "loss",
+      "anchor": "result",
+      "kind": "dom",
+      "observed": {
+       "n": 13,
+       "min": 5662.9,
+       "p10": 5665.8,
+       "median": 5695.2,
+       "p90": 5743.4,
+       "max": 5771.3
+      },
+      "tolerance_ms": 50
+     },
+     {
+      "cue": "Bets open",
+      "beat": "cycle_win",
+      "branch": "win",
+      "anchor": "commit",
+      "kind": "dom",
+      "observed": {
+       "n": 9,
+       "min": 21522.8,
+       "p10": 22249.3,
+       "median": 22995.8,
+       "p90": 24195.3,
+       "max": 24298.5
+      },
+      "tolerance_ms": 50
+     },
+     {
+      "cue": "Bets open",
+      "beat": "cycle_loss",
+      "branch": "loss",
+      "anchor": "commit",
+      "kind": "dom",
+      "observed": {
+       "n": 13,
+       "min": 18537.4,
+       "p10": 20103.2,
+       "median": 21092.3,
+       "p90": 21793.5,
+       "max": 21830.3
+      },
+      "tolerance_ms": 50
+     },
+     {
+      "cue": "Bets open",
+      "beat": "rebet_button_sound_after_bets_open",
+      "branch": "all",
+      "anchor": "bets_open",
+      "kind": "audio",
+      "observed": {
+       "n": 7,
+       "min": 1943.7,
+       "p10": 1959.5,
+       "median": 1992.6,
+       "p90": 2070.3,
+       "max": 2129.9
+      },
+      "tolerance_ms": 150,
+      "source": "headful music-off sessions"
+     }
+    ],
+    "motion": {
+     "rotor_w": {
+      "n": 22,
+      "min": 61.58,
+      "p10": 61.888,
+      "median": 62.495,
+      "p90": 62.925,
+      "max": 63.61
+     },
+     "rotor_decay_per_s": {
+      "n": 22,
+      "min": -0.0039,
+      "p10": -0.002,
+      "median": 0.001,
+      "p90": 0.0021,
+      "max": 0.015
+     },
+     "rotor_dir": [
+      1
+     ],
+     "ball_dir": {
+      "-1": 0,
+      "0": 0,
+      "1": 0
+     }
+    }
+   },
+   "portrait": {
+    "device": "phone portrait 390x844 DPR 3",
+    "rounds": 33,
+    "outcomes": {
+     "win": 20,
+     "loss": 13
+    },
+    "sessions": [
+     "portrait-nomusic-normal-c1",
+     "portrait-normalx-c1",
+     "portrait-normalx-c2"
+    ],
+    "beats": [
+     {
+      "cue": "Commit",
+      "beat": "commit",
+      "branch": "all",
+      "anchor": "commit",
+      "kind": "dom",
+      "observed": {
+       "n": 33,
+       "min": 0,
+       "p10": 0,
+       "median": 0,
+       "p90": 0,
+       "max": 0
+      },
+      "tolerance_ms": 50
+     },
+     {
+      "cue": "Camera to wheel",
+      "beat": "cam_to_wheel_start",
+      "branch": "all",
+      "anchor": "commit",
+      "kind": "video",
+      "observed": {
+       "n": 33,
+       "min": 99.3,
+       "p10": 115.2,
+       "median": 167.2,
+       "p90": 217.9,
+       "max": 328.1
+      },
+      "tolerance_ms": 100
+     },
+     {
+      "cue": "Camera to wheel",
+      "beat": "cam_to_wheel_end",
+      "branch": "all",
+      "anchor": "commit",
+      "kind": "video",
+      "observed": {
+       "n": 33,
+       "min": 1610.3,
+       "p10": 1623.0,
+       "median": 1682.7,
+       "p90": 1742.4,
+       "max": 1777.5
+      },
+      "tolerance_ms": 100
+     },
+     {
+      "cue": "Camera to wheel",
+      "beat": "cam_to_wheel_duration",
+      "branch": "all",
+      "anchor": "duration",
+      "kind": "video",
+      "observed": {
+       "n": 33,
+       "min": 1415.4,
+       "p10": 1489.0,
+       "median": 1511.1,
+       "p90": 1537.7,
+       "max": 1591.3
+      },
+      "tolerance_ms": 100,
+      "configured": 1500
+     },
+     {
+      "cue": "Launch",
+      "beat": "ball_roll_sound_start",
+      "branch": "all",
+      "anchor": "commit",
+      "kind": "audio",
+      "observed": {
+       "n": 11,
+       "min": 363.9,
+       "p10": 369.9,
+       "median": 409.9,
+       "p90": 454.4,
+       "max": 475.0
+      },
+      "tolerance_ms": 150,
+      "source": "music-off sessions of this device"
+     },
+     {
+      "cue": "Launch",
+      "beat": "ui_click_sound",
+      "branch": "all",
+      "anchor": "commit",
+      "kind": "audio",
+      "observed": {
+       "n": 11,
+       "min": 134.9,
+       "p10": 135.0,
+       "median": 140.0,
+       "p90": 153.9,
+       "max": 159.9
+      },
+      "tolerance_ms": 150,
+      "source": "music-off sessions of this device"
+     },
+     {
+      "cue": "Pre-roll",
+      "beat": "first_impact_sound",
+      "branch": "all",
+      "anchor": "commit",
+      "kind": "audio",
+      "observed": {
+       "n": 11,
+       "min": 11695.0,
+       "p10": 12250.0,
+       "median": 12950.9,
+       "p90": 13308.9,
+       "max": 14065.0
+      },
+      "tolerance_ms": 150,
+      "source": "music-off sessions of this device"
+     },
+     {
+      "cue": "Pre-roll",
+      "beat": "ball_first_seen_on_track",
+      "branch": "all",
+      "anchor": "commit",
+      "kind": "wheel",
+      "observed": {
+       "n": 33,
+       "min": 1661.4,
+       "p10": 1690.0,
+       "median": 1772.9,
+       "p90": 1894.1,
+       "max": 1993.8
+      },
+      "tolerance_ms": 150
+     },
+     {
+      "cue": "Pre-roll",
+      "beat": "ball_leaves_track",
+      "branch": "all",
+      "anchor": "commit",
+      "kind": "wheel",
+      "observed": {
+       "n": 33,
+       "min": 10830.7,
+       "p10": 11399.6,
+       "median": 12397.0,
+       "p90": 12843.9,
+       "max": 13465.7
+      },
+      "tolerance_ms": 150,
+      "configured": [
+       7000,
+       8000
+      ]
+     },
+     {
+      "cue": "Landing",
+      "beat": "ball_settled_in_pocket",
+      "branch": "all",
+      "anchor": "commit",
+      "kind": "wheel",
+      "observed": {
+       "n": 29,
+       "min": 11774.4,
+       "p10": 12105.3,
+       "median": 12823.3,
+       "p90": 13571.0,
+       "max": 14008.6
+      },
+      "tolerance_ms": 150
+     },
+     {
+      "cue": "Landing",
+      "beat": "ball_settled_to_result",
+      "branch": "all",
+      "anchor": "duration",
+      "kind": "wheel",
+      "observed": {
+       "n": 29,
+       "min": 1027.8,
+       "p10": 1171.3,
+       "median": 1901.3,
+       "p90": 2560.5,
+       "max": 2616.4
+      },
+      "tolerance_ms": 150
+     },
+     {
+      "cue": "Landing",
+      "beat": "last_impact_sound_to_result",
+      "branch": "all",
+      "anchor": "duration",
+      "kind": "audio",
+      "observed": {
+       "n": 11,
+       "min": 179.2,
+       "p10": 186.2,
+       "median": 270.7,
+       "p90": 430.7,
+       "max": 613.4
+      },
+      "tolerance_ms": 150,
+      "source": "music-off sessions of this device"
+     },
+     {
+      "cue": "Result",
+      "beat": "result",
+      "branch": "all",
+      "anchor": "commit",
+      "kind": "dom",
+      "observed": {
+       "n": 33,
+       "min": 12879.9,
+       "p10": 13499.7,
+       "median": 15173.4,
+       "p90": 15848.2,
+       "max": 16014.4
+      },
+      "tolerance_ms": 50
+     },
+     {
+      "cue": "Result",
+      "beat": "tile_in_start",
+      "branch": "all",
+      "anchor": "result",
+      "kind": "dom",
+      "observed": {
+       "n": 33,
+       "min": 35.9,
+       "p10": 40.78,
+       "median": 49.3,
+       "p90": 101.4,
+       "max": 129.8
+      },
+      "tolerance_ms": 50
+     },
+     {
+      "cue": "Result",
+      "beat": "tile_in_duration",
+      "branch": "all",
+      "anchor": "duration",
+      "kind": "dom",
+      "observed": {
+       "n": 33,
+       "min": 287.6,
+       "p10": 360.7,
+       "median": 383.3,
+       "p90": 391.3,
+       "max": 404.1
+      },
+      "tolerance_ms": 50
+     },
+     {
+      "cue": "Result",
+      "beat": "zoom_at_result_start",
+      "branch": "all",
+      "anchor": "result",
+      "kind": "video",
+      "observed": {
+       "n": 30,
+       "min": -34.9,
+       "p10": -0.14,
+       "median": 8.3,
+       "p90": 14.28,
+       "max": 21.9
+      },
+      "tolerance_ms": 100
+     },
+     {
+      "cue": "Result",
+      "beat": "zoom_at_result_duration",
+      "branch": "all",
+      "anchor": "duration",
+      "kind": "video",
+      "observed": {
+       "n": 30,
+       "min": 414.5,
+       "p10": 425.4,
+       "median": 439.2,
+       "p90": 505.9,
+       "max": 810.1
+      },
+      "tolerance_ms": 100,
+      "configured": 500
+     },
+     {
+      "cue": "Credit",
+      "beat": "credit",
+      "branch": "win",
+      "anchor": "result",
+      "kind": "dom",
+      "observed": {
+       "n": 20,
+       "min": 0.0,
+       "p10": 0.0,
+       "median": 0.0,
+       "p90": 0.0,
+       "max": 0.0
+      },
+      "tolerance_ms": 50
+     },
+     {
+      "cue": "Credit",
+      "beat": "win_amount_in",
+      "branch": "win",
+      "anchor": "result",
+      "kind": "dom",
+      "observed": {
+       "n": 20,
+       "min": 0.0,
+       "p10": 0.0,
+       "median": 0.0,
+       "p90": 0.0,
+       "max": 0.0
+      },
+      "tolerance_ms": 50
+     },
+     {
+      "cue": "Collection",
+      "beat": "win_chip_sound",
+      "branch": "win",
+      "anchor": "result",
+      "kind": "audio",
+      "observed": {
+       "n": 7,
+       "min": 5948.8,
+       "p10": 5949.9,
+       "median": 5958.8,
+       "p90": 5973.4,
+       "max": 5984.8
+      },
+      "tolerance_ms": 150,
+      "source": "music-off sessions of this device"
+     },
+     {
+      "cue": "Rebet window",
+      "beat": "rebet_pills_in_start",
+      "branch": "all",
+      "anchor": "result",
+      "kind": "dom",
+      "observed": {
+       "n": 33,
+       "min": 6.8,
+       "p10": 9.72,
+       "median": 15.5,
+       "p90": 25.72,
+       "max": 38.6
+      },
+      "tolerance_ms": 50
+     },
+     {
+      "cue": "Rebet window",
+      "beat": "rebet_pills_in_duration",
+      "branch": "all",
+      "anchor": "duration",
+      "kind": "dom",
+      "observed": {
+       "n": 33,
+       "min": 316.1,
+       "p10": 366.4,
+       "median": 379.4,
+       "p90": 386.4,
+       "max": 414.1
+      },
+      "tolerance_ms": 50
+     },
+     {
+      "cue": "Rebet window",
+      "beat": "rebet_pills_hold",
+      "branch": "all",
+      "anchor": "duration",
+      "kind": "dom",
+      "observed": {
+       "n": 33,
+       "min": 3593.7,
+       "p10": 3621.3,
+       "median": 3633.6,
+       "p90": 3662.6,
+       "max": 3683.5
+      },
+      "tolerance_ms": 50,
+      "configured": 4000
+     },
+     {
+      "cue": "Rebet window",
+      "beat": "rebet_pills_out_start",
+      "branch": "all",
+      "anchor": "result",
+      "kind": "dom",
+      "observed": {
+       "n": 33,
+       "min": 3976.5,
+       "p10": 4019.3,
+       "median": 4024.9,
+       "p90": 4055.3,
+       "max": 4070.0
+      },
+      "tolerance_ms": 50
+     },
+     {
+      "cue": "Rebet window",
+      "beat": "rebet_pills_out_end",
+      "branch": "all",
+      "anchor": "result",
+      "kind": "dom",
+      "observed": {
+       "n": 33,
+       "min": 4363.6,
+       "p10": 4399.8,
+       "median": 4413.1,
+       "p90": 4446.3,
+       "max": 4474.4
+      },
+      "tolerance_ms": 50
+     },
+     {
+      "cue": "Camera to grid",
+      "beat": "leave_wheel_start_win",
+      "branch": "win",
+      "anchor": "result",
+      "kind": "video",
+      "observed": {
+       "n": 20,
+       "min": 3960.0,
+       "p10": 3983.2,
+       "median": 4002.0,
+       "p90": 4018.4,
+       "max": 4038.4
+      },
+      "tolerance_ms": 100
+     },
+     {
+      "cue": "Camera to grid",
+      "beat": "leave_wheel_duration_win",
+      "branch": "win",
+      "anchor": "duration",
+      "kind": "video",
+      "observed": {
+       "n": 20,
+       "min": 1508.0,
+       "p10": 1515.7,
+       "median": 1533.0,
+       "p90": 1612.3,
+       "max": 1631.5
+      },
+      "tolerance_ms": 100,
+      "configured": 1500
+     },
+     {
+      "cue": "Camera to grid",
+      "beat": "leave_wheel_start_loss",
+      "branch": "loss",
+      "anchor": "result",
+      "kind": "video",
+      "observed": {
+       "n": 13,
+       "min": 3996.9,
+       "p10": 3999.5,
+       "median": 4008.5,
+       "p90": 4030.1,
+       "max": 4050.2
+      },
+      "tolerance_ms": 100
+     },
+     {
+      "cue": "Camera to grid",
+      "beat": "leave_wheel_duration_loss",
+      "branch": "loss",
+      "anchor": "duration",
+      "kind": "video",
+      "observed": {
+       "n": 13,
+       "min": 815.5,
+       "p10": 816.0,
+       "median": 826.6,
+       "p90": 845.1,
+       "max": 921.2
+      },
+      "tolerance_ms": 100,
+      "configured": 800
+     },
+     {
+      "cue": "Camera to grid",
+      "beat": "final_return_start_win",
+      "branch": "win",
+      "anchor": "result",
+      "kind": "video",
+      "observed": {
+       "n": 20,
+       "min": 9559.3,
+       "p10": 9566.5,
+       "median": 9581.1,
+       "p90": 9656.2,
+       "max": 9843.7
+      },
+      "tolerance_ms": 100
+     },
+     {
+      "cue": "Camera to grid",
+      "beat": "final_return_duration_win",
+      "branch": "win",
+      "anchor": "duration",
+      "kind": "video",
+      "observed": {
+       "n": 20,
+       "min": 575.1,
+       "p10": 776.4,
+       "median": 799.5,
+       "p90": 831.7,
+       "max": 893.6
+      },
+      "tolerance_ms": 100,
+      "configured": 800
+     },
+     {
+      "cue": "Bets open",
+      "beat": "tile_out_start_win",
+      "branch": "win",
+      "anchor": "result",
+      "kind": "dom",
+      "observed": {
+       "n": 20,
+       "min": 9616.9,
+       "p10": 9623.0,
+       "median": 9659.5,
+       "p90": 9718.5,
+       "max": 9741.3
+      },
+      "tolerance_ms": 50
+     },
+     {
+      "cue": "Bets open",
+      "beat": "tile_out_start_loss",
+      "branch": "loss",
+      "anchor": "result",
+      "kind": "dom",
+      "observed": {
+       "n": 13,
+       "min": 6526.4,
+       "p10": 6541.7,
+       "median": 6560.0,
+       "p90": 6618.7,
+       "max": 6637.5
+      },
+      "tolerance_ms": 50
+     },
+     {
+      "cue": "Bets open",
+      "beat": "tile_out_duration",
+      "branch": "all",
+      "anchor": "duration",
+      "kind": "dom",
+      "observed": {
+       "n": 33,
+       "min": 159.2,
+       "p10": 208.6,
+       "median": 232.0,
+       "p90": 240.9,
+       "max": 296.2
+      },
+      "tolerance_ms": 50
+     },
+     {
+      "cue": "Bets open",
+      "beat": "bets_open_win",
+      "branch": "win",
+      "anchor": "result",
+      "kind": "dom",
+      "observed": {
+       "n": 20,
+       "min": 9868.0,
+       "p10": 9873.6,
+       "median": 9921.9,
+       "p90": 9997.6,
+       "max": 10062.9
+      },
+      "tolerance_ms": 50
+     },
+     {
+      "cue": "Bets open",
+      "beat": "bets_open_loss",
+      "branch": "loss",
+      "anchor": "result",
+      "kind": "dom",
+      "observed": {
+       "n": 13,
+       "min": 6742.2,
+       "p10": 6757.1,
+       "median": 6781.4,
+       "p90": 6795.4,
+       "max": 6869.1
+      },
+      "tolerance_ms": 50
+     },
+     {
+      "cue": "Bets open",
+      "beat": "cycle_win",
+      "branch": "win",
+      "anchor": "commit",
+      "kind": "dom",
+      "observed": {
+       "n": 20,
+       "min": 22934.3,
+       "p10": 23395.4,
+       "median": 25067.8,
+       "p90": 25661.4,
+       "max": 25804.4
+      },
+      "tolerance_ms": 50
+     },
+     {
+      "cue": "Bets open",
+      "beat": "cycle_loss",
+      "branch": "loss",
+      "anchor": "commit",
+      "kind": "dom",
+      "observed": {
+       "n": 13,
+       "min": 19659.5,
+       "p10": 20522.6,
+       "median": 21926.1,
+       "p90": 22671.3,
+       "max": 22756.6
+      },
+      "tolerance_ms": 50
+     },
+     {
+      "cue": "Bets open",
+      "beat": "rebet_button_sound_after_bets_open",
+      "branch": "all",
+      "anchor": "bets_open",
+      "kind": "audio",
+      "observed": {
+       "n": 9,
+       "min": 1946.2,
+       "p10": 1956.4,
+       "median": 1975.4,
+       "p90": 2021.3,
+       "max": 2029.2
+      },
+      "tolerance_ms": 150,
+      "source": "music-off sessions of this device"
+     }
+    ],
+    "motion": {
+     "rotor_w": {
+      "n": 33,
+      "min": 62.49,
+      "p10": 62.65,
+      "median": 63.1,
+      "p90": 63.702,
+      "max": 63.86
+     },
+     "rotor_decay_per_s": {
+      "n": 31,
+      "min": -0.0032,
+      "p10": -0.0015,
+      "median": 0.0003,
+      "p90": 0.002,
+      "max": 0.0036
+     },
+     "ball_first_seen": {
+      "n": 33,
+      "min": 1661.4,
+      "p10": 1690.0,
+      "median": 1772.9,
+      "p90": 1894.1,
+      "max": 1993.8
+     },
+     "ball_w_first": {
+      "n": 33,
+      "min": 0.0,
+      "p10": 257.3,
+      "median": 437.2,
+      "p90": 472.9,
+      "max": 571.7
+     },
+     "ball_leave_track": {
+      "n": 33,
+      "min": 10830.7,
+      "p10": 11399.6,
+      "median": 12397.0,
+      "p90": 12843.9,
+      "max": 13465.7
+     },
+     "ball_w_at_leave": {
+      "n": 33,
+      "min": 125.9,
+      "p10": 131.5,
+      "median": 153.0,
+      "p90": 172.7,
+      "max": 179.8
+     },
+     "ball_revs_on_track_seen": {
+      "n": 33,
+      "min": 7.02,
+      "p10": 8.15,
+      "median": 8.8,
+      "p90": 10.25,
+      "max": 10.49
+     },
+     "ball_track_decay_per_s": {
+      "n": 33,
+      "min": 0.0801,
+      "p10": 0.0891,
+      "median": 0.0992,
+      "p90": 0.1123,
+      "max": 0.142
+     },
+     "ball_settled": {
+      "n": 29,
+      "min": 11774.4,
+      "p10": 12105.3,
+      "median": 12823.3,
+      "p90": 13571.0,
+      "max": 14008.6
+     },
+     "ball_descent_ms": {
+      "n": 29,
+      "min": 248.3,
+      "p10": 495.5,
+      "median": 719.2,
+      "p90": 999.0,
+      "max": 1098.1
+     },
+     "ball_rel_rotor_deg_in_descent": {
+      "n": 29,
+      "min": 7.3,
+      "p10": 61.58,
+      "median": 104.2,
+      "p90": 142.5,
+      "max": 201.4
+     },
+     "ball_radial_rebounds": {
+      "n": 29,
+      "min": 0.0,
+      "p10": 0.0,
+      "median": 1.0,
+      "p90": 1.0,
+      "max": 2.0
+     },
+     "ball_revs_on_track_from_launch_est": {
+      "n": 33,
+      "min": 8.44,
+      "p10": 9.578,
+      "median": 10.49,
+      "p90": 11.93,
+      "max": 12.29
+     },
+     "ball_w_fit_at_launch": {
+      "n": 33,
+      "min": 438.1,
+      "p10": 488.8,
+      "median": 539.8,
+      "p90": 641.7,
+      "max": 693.4
+     },
+     "rotor_dir": [
+      1
+     ],
+     "ball_dir": {
+      "-1": 33,
+      "0": 0,
+      "1": 0
+     }
+    }
+   },
+   "landscape": {
+    "device": "phone landscape 844x390 DPR 3",
+    "rounds": 6,
+    "outcomes": {
+     "win": 4,
+     "loss": 2
+    },
+    "sessions": [
+     "landscape-normal-c1"
+    ],
+    "beats": [
+     {
+      "cue": "Commit",
+      "beat": "commit",
+      "branch": "all",
+      "anchor": "commit",
+      "kind": "dom",
+      "observed": {
+       "n": 6,
+       "min": 0,
+       "p10": 0,
+       "median": 0,
+       "p90": 0,
+       "max": 0
+      },
+      "tolerance_ms": 50
+     },
+     {
+      "cue": "Camera to wheel",
+      "beat": "cam_to_wheel_start",
+      "branch": "all",
+      "anchor": "commit",
+      "kind": "video",
+      "observed": {
+       "n": 6,
+       "min": 120.0,
+       "p10": 123.0,
+       "median": 138.7,
+       "p90": 146.4,
+       "max": 147.1
+      },
+      "tolerance_ms": 100
+     },
+     {
+      "cue": "Camera to wheel",
+      "beat": "cam_to_wheel_end",
+      "branch": "all",
+      "anchor": "commit",
+      "kind": "video",
+      "observed": {
+       "n": 6,
+       "min": 1633.9,
+       "p10": 1637.1,
+       "median": 1645.0,
+       "p90": 1650.2,
+       "max": 1651.8
+      },
+      "tolerance_ms": 100
+     },
+     {
+      "cue": "Camera to wheel",
+      "beat": "cam_to_wheel_duration",
+      "branch": "all",
+      "anchor": "duration",
+      "kind": "video",
+      "observed": {
+       "n": 6,
+       "min": 1497.7,
+       "p10": 1501.8,
+       "median": 1508.4,
+       "p90": 1514.1,
+       "max": 1514.3
+      },
+      "tolerance_ms": 100,
+      "configured": 1500
+     },
+     {
+      "cue": "Result",
+      "beat": "result",
+      "branch": "all",
+      "anchor": "commit",
+      "kind": "dom",
+      "observed": {
+       "n": 6,
+       "min": 13399.7,
+       "p10": 14200.8,
+       "median": 16163.8,
+       "p90": 16481.8,
+       "max": 16496.1
+      },
+      "tolerance_ms": 50
+     },
+     {
+      "cue": "Result",
+      "beat": "tile_in_start",
+      "branch": "all",
+      "anchor": "result",
+      "kind": "dom",
+      "observed": {
+       "n": 6,
+       "min": 39.0,
+       "p10": 39.45,
+       "median": 43.55,
+       "p90": 55.4,
+       "max": 58.9
+      },
+      "tolerance_ms": 50
+     },
+     {
+      "cue": "Result",
+      "beat": "tile_in_duration",
+      "branch": "all",
+      "anchor": "duration",
+      "kind": "dom",
+      "observed": {
+       "n": 6,
+       "min": 364.4,
+       "p10": 373.5,
+       "median": 383.4,
+       "p90": 393.5,
+       "max": 400.1
+      },
+      "tolerance_ms": 50
+     },
+     {
+      "cue": "Credit",
+      "beat": "credit",
+      "branch": "win",
+      "anchor": "result",
+      "kind": "dom",
+      "observed": {
+       "n": 4,
+       "min": 0.0,
+       "p10": 0.0,
+       "median": 0.0,
+       "p90": 0.0,
+       "max": 0.0
+      },
+      "tolerance_ms": 50
+     },
+     {
+      "cue": "Credit",
+      "beat": "win_amount_in",
+      "branch": "win",
+      "anchor": "result",
+      "kind": "dom",
+      "observed": {
+       "n": 4,
+       "min": 0.0,
+       "p10": 0.0,
+       "median": 0.0,
+       "p90": 0.0,
+       "max": 0.0
+      },
+      "tolerance_ms": 50
+     },
+     {
+      "cue": "Rebet window",
+      "beat": "rebet_pills_in_start",
+      "branch": "all",
+      "anchor": "result",
+      "kind": "dom",
+      "observed": {
+       "n": 6,
+       "min": 8.9,
+       "p10": 9.85,
+       "median": 13.7,
+       "p90": 16.2,
+       "max": 17.5
+      },
+      "tolerance_ms": 50
+     },
+     {
+      "cue": "Rebet window",
+      "beat": "rebet_pills_in_duration",
+      "branch": "all",
+      "anchor": "duration",
+      "kind": "dom",
+      "observed": {
+       "n": 6,
+       "min": 375.0,
+       "p10": 377.7,
+       "median": 382.6,
+       "p90": 388.4,
+       "max": 391.1
+      },
+      "tolerance_ms": 50
+     },
+     {
+      "cue": "Rebet window",
+      "beat": "rebet_pills_hold",
+      "branch": "all",
+      "anchor": "duration",
+      "kind": "dom",
+      "observed": {
+       "n": 6,
+       "min": 3616.1,
+       "p10": 3617.1,
+       "median": 3628.9,
+       "p90": 3633.3,
+       "max": 3634.5
+      },
+      "tolerance_ms": 50,
+      "configured": 4000
+     },
+     {
+      "cue": "Rebet window",
+      "beat": "rebet_pills_out_start",
+      "branch": "all",
+      "anchor": "result",
+      "kind": "dom",
+      "observed": {
+       "n": 6,
+       "min": 4015.2,
+       "p10": 4018.1,
+       "median": 4022.3,
+       "p90": 4027.4,
+       "max": 4030.1
+      },
+      "tolerance_ms": 50
+     },
+     {
+      "cue": "Rebet window",
+      "beat": "rebet_pills_out_end",
+      "branch": "all",
+      "anchor": "result",
+      "kind": "dom",
+      "observed": {
+       "n": 6,
+       "min": 4400.9,
+       "p10": 4402.5,
+       "median": 4406.1,
+       "p90": 4410.1,
+       "max": 4411.6
+      },
+      "tolerance_ms": 50
+     },
+     {
+      "cue": "Camera to grid",
+      "beat": "leave_wheel_start_win",
+      "branch": "win",
+      "anchor": "result",
+      "kind": "video",
+      "observed": {
+       "n": 4,
+       "min": 4014.1,
+       "p10": 4014.2,
+       "median": 4018.4,
+       "p90": 4027.8,
+       "max": 4030.1
+      },
+      "tolerance_ms": 100
+     },
+     {
+      "cue": "Camera to grid",
+      "beat": "leave_wheel_duration_win",
+      "branch": "win",
+      "anchor": "duration",
+      "kind": "video",
+      "observed": {
+       "n": 4,
+       "min": 1502.8,
+       "p10": 1506.3,
+       "median": 1515.8,
+       "p90": 1518.9,
+       "max": 1519.7
+      },
+      "tolerance_ms": 100,
+      "configured": 1500
+     },
+     {
+      "cue": "Camera to grid",
+      "beat": "leave_wheel_start_loss",
+      "branch": "loss",
+      "anchor": "result",
+      "kind": "video",
+      "observed": {
+       "n": 2,
+       "min": 4024.0,
+       "p10": 4024.6,
+       "median": 4026.9,
+       "p90": 4029.3,
+       "max": 4029.9
+      },
+      "tolerance_ms": 100
+     },
+     {
+      "cue": "Camera to grid",
+      "beat": "leave_wheel_duration_loss",
+      "branch": "loss",
+      "anchor": "duration",
+      "kind": "video",
+      "observed": {
+       "n": 2,
+       "min": 797.4,
+       "p10": 797.8,
+       "median": 799.5,
+       "p90": 801.1,
+       "max": 801.5
+      },
+      "tolerance_ms": 100,
+      "configured": 800
+     },
+     {
+      "cue": "Camera to grid",
+      "beat": "final_return_start_win",
+      "branch": "win",
+      "anchor": "result",
+      "kind": "video",
+      "observed": {
+       "n": 4,
+       "min": 9561.5,
+       "p10": 9562.6,
+       "median": 9569.2,
+       "p90": 9577.1,
+       "max": 9578.8
+      },
+      "tolerance_ms": 100
+     },
+     {
+      "cue": "Camera to grid",
+      "beat": "final_return_duration_win",
+      "branch": "win",
+      "anchor": "duration",
+      "kind": "video",
+      "observed": {
+       "n": 4,
+       "min": 784.9,
+       "p10": 788.8,
+       "median": 799.2,
+       "p90": 811.6,
+       "max": 816.3
+      },
+      "tolerance_ms": 100,
+      "configured": 800
+     },
+     {
+      "cue": "Bets open",
+      "beat": "tile_out_start_win",
+      "branch": "win",
+      "anchor": "result",
+      "kind": "dom",
+      "observed": {
+       "n": 4,
+       "min": 9622.6,
+       "p10": 9626.1,
+       "median": 9636.2,
+       "p90": 9638.7,
+       "max": 9638.9
+      },
+      "tolerance_ms": 50
+     },
+     {
+      "cue": "Bets open",
+      "beat": "tile_out_start_loss",
+      "branch": "loss",
+      "anchor": "result",
+      "kind": "dom",
+      "observed": {
+       "n": 2,
+       "min": 6539.4,
+       "p10": 6540.0,
+       "median": 6542.5,
+       "p90": 6545.1,
+       "max": 6545.7
+      },
+      "tolerance_ms": 50
+     },
+     {
+      "cue": "Bets open",
+      "beat": "tile_out_duration",
+      "branch": "all",
+      "anchor": "duration",
+      "kind": "dom",
+      "observed": {
+       "n": 6,
+       "min": 233.6,
+       "p10": 233.6,
+       "median": 234.7,
+       "p90": 243.8,
+       "max": 251.9
+      },
+      "tolerance_ms": 50
+     },
+     {
+      "cue": "Bets open",
+      "beat": "bets_open_win",
+      "branch": "win",
+      "anchor": "result",
+      "kind": "dom",
+      "observed": {
+       "n": 4,
+       "min": 9871.8,
+       "p10": 9881.5,
+       "median": 9905.4,
+       "p90": 9917.9,
+       "max": 9922.8
+      },
+      "tolerance_ms": 50
+     },
+     {
+      "cue": "Bets open",
+      "beat": "bets_open_loss",
+      "branch": "loss",
+      "anchor": "result",
+      "kind": "dom",
+      "observed": {
+       "n": 2,
+       "min": 6773.1,
+       "p10": 6773.7,
+       "median": 6776.2,
+       "p90": 6778.7,
+       "max": 6779.3
+      },
+      "tolerance_ms": 50
+     },
+     {
+      "cue": "Bets open",
+      "beat": "cycle_win",
+      "branch": "win",
+      "anchor": "commit",
+      "kind": "dom",
+      "observed": {
+       "n": 4,
+       "min": 23306.2,
+       "p10": 24086.4,
+       "median": 26077.3,
+       "p90": 26311.8,
+       "max": 26339.3
+      },
+      "tolerance_ms": 50
+     },
+     {
+      "cue": "Bets open",
+      "beat": "cycle_loss",
+      "branch": "loss",
+      "anchor": "commit",
+      "kind": "dom",
+      "observed": {
+       "n": 2,
+       "min": 21781.2,
+       "p10": 21930.0,
+       "median": 22525.2,
+       "p90": 23120.4,
+       "max": 23269.2
+      },
+      "tolerance_ms": 50
+     }
+    ]
+   },
+   "small": {
+    "device": "desktop 1024x768",
+    "rounds": 6,
+    "outcomes": {
+     "win": 4,
+     "loss": 2
+    },
+    "sessions": [
+     "small-normal-c1"
+    ],
+    "beats": [
+     {
+      "cue": "Commit",
+      "beat": "commit",
+      "branch": "all",
+      "anchor": "commit",
+      "kind": "dom",
+      "observed": {
+       "n": 6,
+       "min": 0,
+       "p10": 0,
+       "median": 0,
+       "p90": 0,
+       "max": 0
+      },
+      "tolerance_ms": 50
+     },
+     {
+      "cue": "Camera to wheel",
+      "beat": "cam_to_wheel_start",
+      "branch": "all",
+      "anchor": "commit",
+      "kind": "video",
+      "observed": {
+       "n": 6,
+       "min": 169.0,
+       "p10": 171.4,
+       "median": 186.4,
+       "p90": 198.2,
+       "max": 198.4
+      },
+      "tolerance_ms": 100
+     },
+     {
+      "cue": "Camera to wheel",
+      "beat": "cam_to_wheel_end",
+      "branch": "all",
+      "anchor": "commit",
+      "kind": "video",
+      "observed": {
+       "n": 6,
+       "min": 1917.3,
+       "p10": 1929.2,
+       "median": 1953.7,
+       "p90": 1971.1,
+       "max": 1976.2
+      },
+      "tolerance_ms": 100
+     },
+     {
+      "cue": "Camera to wheel",
+      "beat": "cam_to_wheel_duration",
+      "branch": "all",
+      "anchor": "duration",
+      "kind": "video",
+      "observed": {
+       "n": 6,
+       "min": 1743.5,
+       "p10": 1750.0,
+       "median": 1765.0,
+       "p90": 1782.9,
+       "max": 1783.3
+      },
+      "tolerance_ms": 100,
+      "configured": 1800
+     },
+     {
+      "cue": "Result",
+      "beat": "result",
+      "branch": "all",
+      "anchor": "commit",
+      "kind": "dom",
+      "observed": {
+       "n": 6,
+       "min": 13405.5,
+       "p10": 13445.0,
+       "median": 14416.5,
+       "p90": 15791.8,
+       "max": 16271.3
+      },
+      "tolerance_ms": 50
+     },
+     {
+      "cue": "Result",
+      "beat": "tile_in_start",
+      "branch": "all",
+      "anchor": "result",
+      "kind": "dom",
+      "observed": {
+       "n": 6,
+       "min": 67.4,
+       "p10": 68.05,
+       "median": 75.05,
+       "p90": 124.1,
+       "max": 168.0
+      },
+      "tolerance_ms": 50
+     },
+     {
+      "cue": "Result",
+      "beat": "tile_in_duration",
+      "branch": "all",
+      "anchor": "duration",
+      "kind": "dom",
+      "observed": {
+       "n": 6,
+       "min": 281.1,
+       "p10": 321.1,
+       "median": 393.3,
+       "p90": 420.2,
+       "max": 431.5
+      },
+      "tolerance_ms": 50
+     },
+     {
+      "cue": "Credit",
+      "beat": "credit",
+      "branch": "win",
+      "anchor": "result",
+      "kind": "dom",
+      "observed": {
+       "n": 4,
+       "min": -70.9,
+       "p10": -65.56,
+       "median": -52.45,
+       "p90": -43.82,
+       "max": -40.4
+      },
+      "tolerance_ms": 50
+     },
+     {
+      "cue": "Credit",
+      "beat": "win_amount_in",
+      "branch": "win",
+      "anchor": "result",
+      "kind": "dom",
+      "observed": {
+       "n": 4,
+       "min": 0.0,
+       "p10": 0.0,
+       "median": 0.0,
+       "p90": 0.0,
+       "max": 0.0
+      },
+      "tolerance_ms": 50
+     },
+     {
+      "cue": "Rebet window",
+      "beat": "rebet_pills_in_start",
+      "branch": "all",
+      "anchor": "result",
+      "kind": "dom",
+      "observed": {
+       "n": 6,
+       "min": 13.0,
+       "p10": 17.85,
+       "median": 27.95,
+       "p90": 35.65,
+       "max": 39.8
+      },
+      "tolerance_ms": 50
+     },
+     {
+      "cue": "Rebet window",
+      "beat": "rebet_pills_in_duration",
+      "branch": "all",
+      "anchor": "duration",
+      "kind": "dom",
+      "observed": {
+       "n": 6,
+       "min": 324.6,
+       "p10": 340.0,
+       "median": 372.0,
+       "p90": 401.0,
+       "max": 405.4
+      },
+      "tolerance_ms": 50
+     },
+     {
+      "cue": "Rebet window",
+      "beat": "rebet_pills_hold",
+      "branch": "all",
+      "anchor": "duration",
+      "kind": "dom",
+      "observed": {
+       "n": 6,
+       "min": 3558.1,
+       "p10": 3573.6,
+       "median": 3616.9,
+       "p90": 3628.2,
+       "max": 3629.5
+      },
+      "tolerance_ms": 50,
+      "configured": 4000
+     },
+     {
+      "cue": "Rebet window",
+      "beat": "rebet_pills_out_start",
+      "branch": "all",
+      "anchor": "result",
+      "kind": "dom",
+      "observed": {
+       "n": 6,
+       "min": 3981.2,
+       "p10": 3985.9,
+       "median": 4007.8,
+       "p90": 4019.5,
+       "max": 4021.7
+      },
+      "tolerance_ms": 50
+     },
+     {
+      "cue": "Rebet window",
+      "beat": "rebet_pills_out_end",
+      "branch": "all",
+      "anchor": "result",
+      "kind": "dom",
+      "observed": {
+       "n": 6,
+       "min": 4351.0,
+       "p10": 4368.8,
+       "median": 4397.9,
+       "p90": 4417.8,
+       "max": 4430.1
+      },
+      "tolerance_ms": 50
+     },
+     {
+      "cue": "Camera to grid",
+      "beat": "leave_wheel_start_win",
+      "branch": "win",
+      "anchor": "result",
+      "kind": "video",
+      "observed": {
+       "n": 4,
+       "min": 7966.2,
+       "p10": 7967.3,
+       "median": 7984.7,
+       "p90": 8025.1,
+       "max": 8036.1
+      },
+      "tolerance_ms": 100
+     },
+     {
+      "cue": "Camera to grid",
+      "beat": "leave_wheel_duration_win",
+      "branch": "win",
+      "anchor": "duration",
+      "kind": "video",
+      "observed": {
+       "n": 4,
+       "min": 505.1,
+       "p10": 506.7,
+       "median": 511.6,
+       "p90": 523.2,
+       "max": 527.7
+      },
+      "tolerance_ms": 100,
+      "configured": 1000
+     },
+     {
+      "cue": "Camera to grid",
+      "beat": "leave_wheel_start_loss",
+      "branch": "loss",
+      "anchor": "result",
+      "kind": "video",
+      "observed": {
+       "n": 2,
+       "min": 3992.0,
+       "p10": 3993.8,
+       "median": 4000.8,
+       "p90": 4007.8,
+       "max": 4009.5
+      },
+      "tolerance_ms": 100
+     },
+     {
+      "cue": "Camera to grid",
+      "beat": "leave_wheel_duration_loss",
+      "branch": "loss",
+      "anchor": "duration",
+      "kind": "video",
+      "observed": {
+       "n": 2,
+       "min": 501.0,
+       "p10": 502.2,
+       "median": 506.9,
+       "p90": 511.5,
+       "max": 512.7
+      },
+      "tolerance_ms": 100,
+      "configured": 1000
+     },
+     {
+      "cue": "Bets open",
+      "beat": "tile_out_start_win",
+      "branch": "win",
+      "anchor": "result",
+      "kind": "dom",
+      "observed": {
+       "n": 4,
+       "min": 8065.5,
+       "p10": 8073.1,
+       "median": 8096.2,
+       "p90": 8156.4,
+       "max": 8180.0
+      },
+      "tolerance_ms": 50
+     },
+     {
+      "cue": "Bets open",
+      "beat": "tile_out_start_loss",
+      "branch": "loss",
+      "anchor": "result",
+      "kind": "dom",
+      "observed": {
+       "n": 2,
+       "min": 5439.3,
+       "p10": 5441.0,
+       "median": 5448.0,
+       "p90": 5455.0,
+       "max": 5456.7
+      },
+      "tolerance_ms": 50
+     },
+     {
+      "cue": "Bets open",
+      "beat": "tile_out_duration",
+      "branch": "all",
+      "anchor": "duration",
+      "kind": "dom",
+      "observed": {
+       "n": 6,
+       "min": 209.6,
+       "p10": 211.1,
+       "median": 219.4,
+       "p90": 226.5,
+       "max": 227.2
+      },
+      "tolerance_ms": 50
+     },
+     {
+      "cue": "Bets open",
+      "beat": "bets_open_win",
+      "branch": "win",
+      "anchor": "result",
+      "kind": "dom",
+      "observed": {
+       "n": 4,
+       "min": 8327.6,
+       "p10": 8334.3,
+       "median": 8351.2,
+       "p90": 8400.8,
+       "max": 8421.5
+      },
+      "tolerance_ms": 50
+     },
+     {
+      "cue": "Bets open",
+      "beat": "bets_open_loss",
+      "branch": "loss",
+      "anchor": "result",
+      "kind": "dom",
+      "observed": {
+       "n": 2,
+       "min": 5648.9,
+       "p10": 5654.0,
+       "median": 5674.6,
+       "p90": 5695.2,
+       "max": 5700.3
+      },
+      "tolerance_ms": 50
+     },
+     {
+      "cue": "Bets open",
+      "beat": "cycle_win",
+      "branch": "win",
+      "anchor": "commit",
+      "kind": "dom",
+      "observed": {
+       "n": 4,
+       "min": 21733.1,
+       "p10": 21855.8,
+       "median": 22767.8,
+       "p90": 23631.8,
+       "max": 23733.9
+      },
+      "tolerance_ms": 50
+     },
+     {
+      "cue": "Bets open",
+      "beat": "cycle_loss",
+      "branch": "loss",
+      "anchor": "commit",
+      "kind": "dom",
+      "observed": {
+       "n": 2,
+       "min": 19133.3,
+       "p10": 19417.1,
+       "median": 20552.4,
+       "p90": 21687.8,
+       "max": 21971.6
+      },
+      "tolerance_ms": 50
+     }
+    ]
+   }
+  },
+  "fast": {
+   "desktop": {
+    "device": "desktop 1440x900 (headless GPU, 60 fps screencast)",
+    "rounds": 24,
+    "outcomes": {
+     "win": 11,
+     "loss": 13
+    },
+    "sessions": [
+     "desktop-fast-c1",
+     "desktop-fast-c2"
+    ],
+    "beats": [
+     {
+      "cue": "Commit",
+      "beat": "commit",
+      "branch": "all",
+      "anchor": "commit",
+      "kind": "dom",
+      "observed": {
+       "n": 24,
+       "min": 0,
+       "p10": 0,
+       "median": 0,
+       "p90": 0,
+       "max": 0
+      },
+      "tolerance_ms": 50
+     },
+     {
+      "cue": "Camera to wheel",
+      "beat": "cam_to_wheel_start",
+      "branch": "all",
+      "anchor": "commit",
+      "kind": "video",
+      "observed": {
+       "n": 24,
+       "min": 136.7,
+       "p10": 160.6,
+       "median": 191.5,
+       "p90": 219.0,
+       "max": 249.9
+      },
+      "tolerance_ms": 100
+     },
+     {
+      "cue": "Camera to wheel",
+      "beat": "cam_to_wheel_end",
+      "branch": "all",
+      "anchor": "commit",
+      "kind": "video",
+      "observed": {
+       "n": 24,
+       "min": 1922.0,
+       "p10": 1941.7,
+       "median": 1963.7,
+       "p90": 2004.7,
+       "max": 2022.3
+      },
+      "tolerance_ms": 100
+     },
+     {
+      "cue": "Camera to wheel",
+      "beat": "cam_to_wheel_duration",
+      "branch": "all",
+      "anchor": "duration",
+      "kind": "video",
+      "observed": {
+       "n": 24,
+       "min": 1740.5,
+       "p10": 1764.8,
+       "median": 1775.7,
+       "p90": 1792.6,
+       "max": 1798.3
+      },
+      "tolerance_ms": 100,
+      "configured": 1800
+     },
+     {
+      "cue": "Launch",
+      "beat": "ball_roll_sound_start",
+      "branch": "all",
+      "anchor": "commit",
+      "kind": "audio",
+      "observed": {
+       "n": 10,
+       "min": 316.0,
+       "p10": 332.5,
+       "median": 362.4,
+       "p90": 393.4,
+       "max": 425.0
+      },
+      "tolerance_ms": 150,
+      "source": "headful music-off sessions"
+     },
+     {
+      "cue": "Launch",
+      "beat": "ui_click_sound",
+      "branch": "all",
+      "anchor": "commit",
+      "kind": "audio",
+      "observed": {
+       "n": 10,
+       "min": 120.0,
+       "p10": 120.9,
+       "median": 130.9,
+       "p90": 151.4,
+       "max": 154.9
+      },
+      "tolerance_ms": 150,
+      "source": "headful music-off sessions"
+     },
+     {
+      "cue": "Landing",
+      "beat": "last_impact_sound_to_result",
+      "branch": "all",
+      "anchor": "duration",
+      "kind": "audio",
+      "observed": {
+       "n": 10,
+       "min": -279.8,
+       "p10": -163.0,
+       "median": 213.1,
+       "p90": 414.4,
+       "max": 657.4
+      },
+      "tolerance_ms": 150,
+      "source": "headful music-off sessions"
+     },
+     {
+      "cue": "Result",
+      "beat": "result",
+      "branch": "all",
+      "anchor": "commit",
+      "kind": "dom",
+      "observed": {
+       "n": 24,
+       "min": 6598.0,
+       "p10": 7184.8,
+       "median": 8519.0,
+       "p90": 9287.1,
+       "max": 9681.1
+      },
+      "tolerance_ms": 50
+     },
+     {
+      "cue": "Result",
+      "beat": "tile_in_start",
+      "branch": "all",
+      "anchor": "result",
+      "kind": "dom",
+      "observed": {
+       "n": 24,
+       "min": 35.1,
+       "p10": 42.28,
+       "median": 56.6,
+       "p90": 79.5,
+       "max": 91.0
+      },
+      "tolerance_ms": 50
+     },
+     {
+      "cue": "Result",
+      "beat": "tile_in_duration",
+      "branch": "all",
+      "anchor": "duration",
+      "kind": "dom",
+      "observed": {
+       "n": 24,
+       "min": 353.3,
+       "p10": 371.3,
+       "median": 383.7,
+       "p90": 395.9,
+       "max": 431.4
+      },
+      "tolerance_ms": 50
+     },
+     {
+      "cue": "Credit",
+      "beat": "credit",
+      "branch": "win",
+      "anchor": "result",
+      "kind": "dom",
+      "observed": {
+       "n": 11,
+       "min": -68.6,
+       "p10": -53.2,
+       "median": -33.9,
+       "p90": -19.1,
+       "max": -18.1
+      },
+      "tolerance_ms": 50
+     },
+     {
+      "cue": "Credit",
+      "beat": "win_amount_in",
+      "branch": "win",
+      "anchor": "result",
+      "kind": "dom",
+      "observed": {
+       "n": 11,
+       "min": 0.0,
+       "p10": 0.0,
+       "median": 0.0,
+       "p90": 0.0,
+       "max": 0.0
+      },
+      "tolerance_ms": 50
+     },
+     {
+      "cue": "Collection",
+      "beat": "losing_chip_fade_start",
+      "branch": "all",
+      "anchor": "result",
+      "kind": "video",
+      "observed": {
+       "n": 24,
+       "min": 7.1,
+       "p10": 10.39,
+       "median": 15.1,
+       "p90": 36.93,
+       "max": 45.4
+      },
+      "tolerance_ms": 100,
+      "configured": 2000
+     },
+     {
+      "cue": "Collection",
+      "beat": "losing_chip_fade_end",
+      "branch": "all",
+      "anchor": "result",
+      "kind": "video",
+      "observed": {
+       "n": 24,
+       "min": 727.3,
+       "p10": 733.3,
+       "median": 752.0,
+       "p90": 784.0,
+       "max": 823.7
+      },
+      "tolerance_ms": 100
+     },
+     {
+      "cue": "Collection",
+      "beat": "winning_chips_removed",
+      "branch": "win",
+      "anchor": "result",
+      "kind": "video",
+      "observed": {
+       "n": 11,
+       "min": 3267.8,
+       "p10": 3315.7,
+       "median": 3329.8,
+       "p90": 3366.8,
+       "max": 3385.1
+      },
+      "tolerance_ms": 100,
+      "configured": 700
+     },
+     {
+      "cue": "Collection",
+      "beat": "win_chip_sound",
+      "branch": "win",
+      "anchor": "result",
+      "kind": "audio",
+      "observed": {
+       "n": 5,
+       "min": 3152.6,
+       "p10": 3161.2,
+       "median": 3182.6,
+       "p90": 3188.7,
+       "max": 3190.5
+      },
+      "tolerance_ms": 150,
+      "source": "headful music-off sessions"
+     },
+     {
+      "cue": "Rebet window",
+      "beat": "rebet_pills_in_start",
+      "branch": "all",
+      "anchor": "result",
+      "kind": "dom",
+      "observed": {
+       "n": 24,
+       "min": 11.4,
+       "p10": 13.13,
+       "median": 21.35,
+       "p90": 33.18,
+       "max": 58.1
+      },
+      "tolerance_ms": 50
+     },
+     {
+      "cue": "Rebet window",
+      "beat": "rebet_pills_in_duration",
+      "branch": "all",
+      "anchor": "duration",
+      "kind": "dom",
+      "observed": {
+       "n": 24,
+       "min": 330.7,
+       "p10": 353.5,
+       "median": 367.3,
+       "p90": 377.0,
+       "max": 387.3
+      },
+      "tolerance_ms": 50
+     },
+     {
+      "cue": "Rebet window",
+      "beat": "rebet_pills_hold",
+      "branch": "all",
+      "anchor": "duration",
+      "kind": "dom",
+      "observed": {
+       "n": 24,
+       "min": 2596.2,
+       "p10": 2618.2,
+       "median": 2643.1,
+       "p90": 2673.4,
+       "max": 2733.9
+      },
+      "tolerance_ms": 50,
+      "configured": 3000
+     },
+     {
+      "cue": "Rebet window",
+      "beat": "rebet_pills_out_start",
+      "branch": "all",
+      "anchor": "result",
+      "kind": "dom",
+      "observed": {
+       "n": 24,
+       "min": 2962.0,
+       "p10": 3013.1,
+       "median": 3030.8,
+       "p90": 3064.7,
+       "max": 3111.2
+      },
+      "tolerance_ms": 50
+     },
+     {
+      "cue": "Rebet window",
+      "beat": "rebet_pills_out_end",
+      "branch": "all",
+      "anchor": "result",
+      "kind": "dom",
+      "observed": {
+       "n": 24,
+       "min": 3346.5,
+       "p10": 3387.8,
+       "median": 3416.8,
+       "p90": 3447.9,
+       "max": 3473.6
+      },
+      "tolerance_ms": 50
+     },
+     {
+      "cue": "Camera to grid",
+      "beat": "leave_wheel_start_win",
+      "branch": "win",
+      "anchor": "result",
+      "kind": "video",
+      "observed": {
+       "n": 11,
+       "min": 3658.5,
+       "p10": 3707.0,
+       "median": 3747.6,
+       "p90": 3763.9,
+       "max": 3785.5
+      },
+      "tolerance_ms": 100
+     },
+     {
+      "cue": "Camera to grid",
+      "beat": "leave_wheel_duration_win",
+      "branch": "win",
+      "anchor": "duration",
+      "kind": "video",
+      "observed": {
+       "n": 11,
+       "min": 508.9,
+       "p10": 510.6,
+       "median": 532.7,
+       "p90": 562.9,
+       "max": 564.5
+      },
+      "tolerance_ms": 100,
+      "configured": 500
+     },
+     {
+      "cue": "Camera to grid",
+      "beat": "leave_wheel_start_loss",
+      "branch": "loss",
+      "anchor": "result",
+      "kind": "video",
+      "observed": {
+       "n": 13,
+       "min": 2978.2,
+       "p10": 2991.1,
+       "median": 3016.3,
+       "p90": 3025.0,
+       "max": 3059.2
+      },
+      "tolerance_ms": 100
+     },
+     {
+      "cue": "Camera to grid",
+      "beat": "leave_wheel_duration_loss",
+      "branch": "loss",
+      "anchor": "duration",
+      "kind": "video",
+      "observed": {
+       "n": 13,
+       "min": 492.2,
+       "p10": 509.3,
+       "median": 517.9,
+       "p90": 555.6,
+       "max": 592.1
+      },
+      "tolerance_ms": 100,
+      "configured": 500
+     },
+     {
+      "cue": "Bets open",
+      "beat": "tile_out_start_win",
+      "branch": "win",
+      "anchor": "result",
+      "kind": "dom",
+      "observed": {
+       "n": 11,
+       "min": 3776.4,
+       "p10": 3796.2,
+       "median": 3843.7,
+       "p90": 3863.6,
+       "max": 3873.5
+      },
+      "tolerance_ms": 50
+     },
+     {
+      "cue": "Bets open",
+      "beat": "tile_out_start_loss",
+      "branch": "loss",
+      "anchor": "result",
+      "kind": "dom",
+      "observed": {
+       "n": 13,
+       "min": 4442.2,
+       "p10": 4448.7,
+       "median": 4482.2,
+       "p90": 4522.5,
+       "max": 4539.6
+      },
+      "tolerance_ms": 50
+     },
+     {
+      "cue": "Bets open",
+      "beat": "tile_out_duration",
+      "branch": "all",
+      "anchor": "duration",
+      "kind": "dom",
+      "observed": {
+       "n": 24,
+       "min": 190.7,
+       "p10": 206.2,
+       "median": 229.6,
+       "p90": 250.3,
+       "max": 279.5
+      },
+      "tolerance_ms": 50
+     },
+     {
+      "cue": "Bets open",
+      "beat": "bets_open_win",
+      "branch": "win",
+      "anchor": "result",
+      "kind": "dom",
+      "observed": {
+       "n": 11,
+       "min": 4041.0,
+       "p10": 4056.0,
+       "median": 4081.8,
+       "p90": 4136.6,
+       "max": 4145.6
+      },
+      "tolerance_ms": 50
+     },
+     {
+      "cue": "Bets open",
+      "beat": "bets_open_loss",
+      "branch": "loss",
+      "anchor": "result",
+      "kind": "dom",
+      "observed": {
+       "n": 13,
+       "min": 4685.3,
+       "p10": 4692.0,
+       "median": 4716.2,
+       "p90": 4767.8,
+       "max": 4893.2
+      },
+      "tolerance_ms": 50
+     },
+     {
+      "cue": "Bets open",
+      "beat": "cycle_win",
+      "branch": "win",
+      "anchor": "commit",
+      "kind": "dom",
+      "observed": {
+       "n": 11,
+       "min": 11300.5,
+       "p10": 11856.8,
+       "median": 12673.6,
+       "p90": 13268.4,
+       "max": 13826.7
+      },
+      "tolerance_ms": 50
+     },
+     {
+      "cue": "Bets open",
+      "beat": "cycle_loss",
+      "branch": "loss",
+      "anchor": "commit",
+      "kind": "dom",
+      "observed": {
+       "n": 13,
+       "min": 11367.2,
+       "p10": 11485.3,
+       "median": 12583.2,
+       "p90": 14020.0,
+       "max": 14157.7
+      },
+      "tolerance_ms": 50
+     },
+     {
+      "cue": "Bets open",
+      "beat": "rebet_button_sound_after_bets_open",
+      "branch": "all",
+      "anchor": "bets_open",
+      "kind": "audio",
+      "observed": {
+       "n": 9,
+       "min": 1940.6,
+       "p10": 1950.1,
+       "median": 1975.8,
+       "p90": 1991.9,
+       "max": 1996.6
+      },
+      "tolerance_ms": 150,
+      "source": "headful music-off sessions"
+     }
+    ],
+    "motion": {
+     "rotor_w": {
+      "n": 24,
+      "min": 59.22,
+      "p10": 60.396,
+      "median": 61.71,
+      "p90": 63.047,
+      "max": 63.76
+     },
+     "rotor_dir": [
+      1
+     ],
+     "ball_dir": {
+      "-1": 0,
+      "0": 0,
+      "1": 0
+     }
+    }
+   },
+   "portrait": {
+    "device": "phone portrait 390x844 DPR 3",
+    "rounds": 45,
+    "outcomes": {
+     "win": 25,
+     "loss": 20
+    },
+    "sessions": [
+     "portrait-fast-c1",
+     "portrait-fastA-c1",
+     "portrait-fastA-c2",
+     "portrait-nomusic-fast-c1"
+    ],
+    "beats": [
+     {
+      "cue": "Commit",
+      "beat": "commit",
+      "branch": "all",
+      "anchor": "commit",
+      "kind": "dom",
+      "observed": {
+       "n": 45,
+       "min": 0,
+       "p10": 0,
+       "median": 0,
+       "p90": 0,
+       "max": 0
+      },
+      "tolerance_ms": 50
+     },
+     {
+      "cue": "Camera to wheel",
+      "beat": "cam_to_wheel_start",
+      "branch": "all",
+      "anchor": "commit",
+      "kind": "video",
+      "observed": {
+       "n": 45,
+       "min": 98.1,
+       "p10": 108.7,
+       "median": 140.1,
+       "p90": 192.9,
+       "max": 309.7
+      },
+      "tolerance_ms": 100
+     },
+     {
+      "cue": "Camera to wheel",
+      "beat": "cam_to_wheel_end",
+      "branch": "all",
+      "anchor": "commit",
+      "kind": "video",
+      "observed": {
+       "n": 45,
+       "min": 1096.1,
+       "p10": 1107.5,
+       "median": 1133.7,
+       "p90": 1196.9,
+       "max": 1314.1
+      },
+      "tolerance_ms": 100
+     },
+     {
+      "cue": "Camera to wheel",
+      "beat": "cam_to_wheel_duration",
+      "branch": "all",
+      "anchor": "duration",
+      "kind": "video",
+      "observed": {
+       "n": 45,
+       "min": 955.5,
+       "p10": 977.7,
+       "median": 995.1,
+       "p90": 1012.9,
+       "max": 1083.1
+      },
+      "tolerance_ms": 100,
+      "configured": 1000
+     },
+     {
+      "cue": "Launch",
+      "beat": "ball_roll_sound_start",
+      "branch": "all",
+      "anchor": "commit",
+      "kind": "audio",
+      "observed": {
+       "n": 11,
+       "min": 340.0,
+       "p10": 345.0,
+       "median": 395.0,
+       "p90": 439.9,
+       "max": 440.0
+      },
+      "tolerance_ms": 150,
+      "source": "music-off sessions of this device"
+     },
+     {
+      "cue": "Launch",
+      "beat": "ui_click_sound",
+      "branch": "all",
+      "anchor": "commit",
+      "kind": "audio",
+      "observed": {
+       "n": 11,
+       "min": 111.0,
+       "p10": 120.0,
+       "median": 135.0,
+       "p90": 145.0,
+       "max": 151.0
+      },
+      "tolerance_ms": 150,
+      "source": "music-off sessions of this device"
+     },
+     {
+      "cue": "Pre-roll",
+      "beat": "ball_first_seen_on_track",
+      "branch": "all",
+      "anchor": "commit",
+      "kind": "wheel",
+      "observed": {
+       "n": 45,
+       "min": 1146.7,
+       "p10": 1159.9,
+       "median": 1200.4,
+       "p90": 1339.6,
+       "max": 1411.4
+      },
+      "tolerance_ms": 150
+     },
+     {
+      "cue": "Pre-roll",
+      "beat": "ball_leaves_track",
+      "branch": "all",
+      "anchor": "commit",
+      "kind": "wheel",
+      "observed": {
+       "n": 45,
+       "min": 4231.0,
+       "p10": 4487.8,
+       "median": 5420.0,
+       "p90": 5931.7,
+       "max": 6174.3
+      },
+      "tolerance_ms": 150,
+      "configured": [
+       500,
+       600
+      ]
+     },
+     {
+      "cue": "Landing",
+      "beat": "ball_settled_in_pocket",
+      "branch": "all",
+      "anchor": "commit",
+      "kind": "wheel",
+      "observed": {
+       "n": 38,
+       "min": 5049.7,
+       "p10": 5187.0,
+       "median": 6077.4,
+       "p90": 6620.9,
+       "max": 6856.8
+      },
+      "tolerance_ms": 150
+     },
+     {
+      "cue": "Landing",
+      "beat": "ball_settled_to_result",
+      "branch": "all",
+      "anchor": "duration",
+      "kind": "wheel",
+      "observed": {
+       "n": 38,
+       "min": 1125.8,
+       "p10": 1173.3,
+       "median": 1715.5,
+       "p90": 2521.3,
+       "max": 2600.4
+      },
+      "tolerance_ms": 150
+     },
+     {
+      "cue": "Landing",
+      "beat": "last_impact_sound_to_result",
+      "branch": "all",
+      "anchor": "duration",
+      "kind": "audio",
+      "observed": {
+       "n": 11,
+       "min": -251.0,
+       "p10": -246.4,
+       "median": -147.2,
+       "p90": 360.0,
+       "max": 394.2
+      },
+      "tolerance_ms": 150,
+      "source": "music-off sessions of this device"
+     },
+     {
+      "cue": "Result",
+      "beat": "result",
+      "branch": "all",
+      "anchor": "commit",
+      "kind": "dom",
+      "observed": {
+       "n": 45,
+       "min": 6247.3,
+       "p10": 6406.9,
+       "median": 8000.6,
+       "p90": 8826.6,
+       "max": 9211.0
+      },
+      "tolerance_ms": 50
+     },
+     {
+      "cue": "Result",
+      "beat": "tile_in_start",
+      "branch": "all",
+      "anchor": "result",
+      "kind": "dom",
+      "observed": {
+       "n": 45,
+       "min": 34.9,
+       "p10": 35.74,
+       "median": 44.9,
+       "p90": 57.92,
+       "max": 90.7
+      },
+      "tolerance_ms": 50
+     },
+     {
+      "cue": "Result",
+      "beat": "tile_in_duration",
+      "branch": "all",
+      "anchor": "duration",
+      "kind": "dom",
+      "observed": {
+       "n": 45,
+       "min": 369.6,
+       "p10": 377.7,
+       "median": 383.0,
+       "p90": 388.3,
+       "max": 401.6
+      },
+      "tolerance_ms": 50
+     },
+     {
+      "cue": "Result",
+      "beat": "zoom_at_result_start",
+      "branch": "all",
+      "anchor": "result",
+      "kind": "video",
+      "observed": {
+       "n": 36,
+       "min": -18.3,
+       "p10": 1.3,
+       "median": 6.25,
+       "p90": 15.6,
+       "max": 50.5
+      },
+      "tolerance_ms": 100
+     },
+     {
+      "cue": "Result",
+      "beat": "zoom_at_result_duration",
+      "branch": "all",
+      "anchor": "duration",
+      "kind": "video",
+      "observed": {
+       "n": 36,
+       "min": 386.5,
+       "p10": 419.5,
+       "median": 431.6,
+       "p90": 485.1,
+       "max": 680.3
+      },
+      "tolerance_ms": 100,
+      "configured": 500
+     },
+     {
+      "cue": "Credit",
+      "beat": "credit",
+      "branch": "win",
+      "anchor": "result",
+      "kind": "dom",
+      "observed": {
+       "n": 25,
+       "min": 0.0,
+       "p10": 0.0,
+       "median": 0.0,
+       "p90": 0.0,
+       "max": 0.0
+      },
+      "tolerance_ms": 50
+     },
+     {
+      "cue": "Credit",
+      "beat": "win_amount_in",
+      "branch": "win",
+      "anchor": "result",
+      "kind": "dom",
+      "observed": {
+       "n": 25,
+       "min": 0.0,
+       "p10": 0.0,
+       "median": 0.0,
+       "p90": 0.0,
+       "max": 0.0
+      },
+      "tolerance_ms": 50
+     },
+     {
+      "cue": "Collection",
+      "beat": "win_chip_sound",
+      "branch": "win",
+      "anchor": "result",
+      "kind": "audio",
+      "observed": {
+       "n": 5,
+       "min": 3027.4,
+       "p10": 3586.8,
+       "median": 4434.5,
+       "p90": 4440.8,
+       "max": 4441.4
+      },
+      "tolerance_ms": 150,
+      "source": "music-off sessions of this device"
+     },
+     {
+      "cue": "Rebet window",
+      "beat": "rebet_pills_in_start",
+      "branch": "all",
+      "anchor": "result",
+      "kind": "dom",
+      "observed": {
+       "n": 45,
+       "min": 8.4,
+       "p10": 10.0,
+       "median": 13.7,
+       "p90": 24.5,
+       "max": 64.6
+      },
+      "tolerance_ms": 50
+     },
+     {
+      "cue": "Rebet window",
+      "beat": "rebet_pills_in_duration",
+      "branch": "all",
+      "anchor": "duration",
+      "kind": "dom",
+      "observed": {
+       "n": 45,
+       "min": 329.4,
+       "p10": 365.9,
+       "median": 375.4,
+       "p90": 384.3,
+       "max": 394.9
+      },
+      "tolerance_ms": 50
+     },
+     {
+      "cue": "Rebet window",
+      "beat": "rebet_pills_hold",
+      "branch": "all",
+      "anchor": "duration",
+      "kind": "dom",
+      "observed": {
+       "n": 45,
+       "min": 2595.2,
+       "p10": 2618.5,
+       "median": 2633.5,
+       "p90": 2650.5,
+       "max": 2781.7
+      },
+      "tolerance_ms": 50,
+      "configured": 3000
+     },
+     {
+      "cue": "Rebet window",
+      "beat": "rebet_pills_out_start",
+      "branch": "all",
+      "anchor": "result",
+      "kind": "dom",
+      "observed": {
+       "n": 45,
+       "min": 2983.5,
+       "p10": 3012.7,
+       "median": 3027.2,
+       "p90": 3040.2,
+       "max": 3182.6
+      },
+      "tolerance_ms": 50
+     },
+     {
+      "cue": "Rebet window",
+      "beat": "rebet_pills_out_end",
+      "branch": "all",
+      "anchor": "result",
+      "kind": "dom",
+      "observed": {
+       "n": 45,
+       "min": 3364.1,
+       "p10": 3400.8,
+       "median": 3410.8,
+       "p90": 3423.1,
+       "max": 3542.6
+      },
+      "tolerance_ms": 50
+     },
+     {
+      "cue": "Camera to grid",
+      "beat": "leave_wheel_start_win",
+      "branch": "win",
+      "anchor": "result",
+      "kind": "video",
+      "observed": {
+       "n": 25,
+       "min": 2961.5,
+       "p10": 2989.9,
+       "median": 3005.9,
+       "p90": 3023.4,
+       "max": 3180.4
+      },
+      "tolerance_ms": 100
+     },
+     {
+      "cue": "Camera to grid",
+      "beat": "leave_wheel_duration_win",
+      "branch": "win",
+      "anchor": "duration",
+      "kind": "video",
+      "observed": {
+       "n": 25,
+       "min": 859.9,
+       "p10": 1010.4,
+       "median": 1015.8,
+       "p90": 1051.0,
+       "max": 1114.5
+      },
+      "tolerance_ms": 100,
+      "configured": 1000
+     },
+     {
+      "cue": "Camera to grid",
+      "beat": "leave_wheel_start_loss",
+      "branch": "loss",
+      "anchor": "result",
+      "kind": "video",
+      "observed": {
+       "n": 20,
+       "min": 2960.4,
+       "p10": 2990.2,
+       "median": 3010.2,
+       "p90": 3024.6,
+       "max": 3030.9
+      },
+      "tolerance_ms": 100
+     },
+     {
+      "cue": "Camera to grid",
+      "beat": "leave_wheel_duration_loss",
+      "branch": "loss",
+      "anchor": "duration",
+      "kind": "video",
+      "observed": {
+       "n": 20,
+       "min": 813.4,
+       "p10": 814.2,
+       "median": 818.5,
+       "p90": 876.3,
+       "max": 914.5
+      },
+      "tolerance_ms": 100,
+      "configured": 800
+     },
+     {
+      "cue": "Camera to grid",
+      "beat": "final_return_start_win",
+      "branch": "win",
+      "anchor": "result",
+      "kind": "video",
+      "observed": {
+       "n": 25,
+       "min": 4658.4,
+       "p10": 4736.0,
+       "median": 4759.0,
+       "p90": 4806.4,
+       "max": 4819.7
+      },
+      "tolerance_ms": 100
+     },
+     {
+      "cue": "Camera to grid",
+      "beat": "final_return_duration_win",
+      "branch": "win",
+      "anchor": "duration",
+      "kind": "video",
+      "observed": {
+       "n": 25,
+       "min": 759.2,
+       "p10": 795.5,
+       "median": 808.4,
+       "p90": 831.3,
+       "max": 881.7
+      },
+      "tolerance_ms": 100,
+      "configured": 800
+     },
+     {
+      "cue": "Bets open",
+      "beat": "tile_out_start_win",
+      "branch": "win",
+      "anchor": "result",
+      "kind": "dom",
+      "observed": {
+       "n": 25,
+       "min": 4800.9,
+       "p10": 4801.8,
+       "median": 4820.5,
+       "p90": 4853.8,
+       "max": 4887.6
+      },
+      "tolerance_ms": 50
+     },
+     {
+      "cue": "Bets open",
+      "beat": "tile_out_start_loss",
+      "branch": "loss",
+      "anchor": "result",
+      "kind": "dom",
+      "observed": {
+       "n": 20,
+       "min": 5514.3,
+       "p10": 5538.0,
+       "median": 5547.0,
+       "p90": 5605.4,
+       "max": 5630.1
+      },
+      "tolerance_ms": 50
+     },
+     {
+      "cue": "Bets open",
+      "beat": "tile_out_duration",
+      "branch": "all",
+      "anchor": "duration",
+      "kind": "dom",
+      "observed": {
+       "n": 45,
+       "min": 177.1,
+       "p10": 216.4,
+       "median": 232.1,
+       "p90": 235.7,
+       "max": 243.9
+      },
+      "tolerance_ms": 50
+     },
+     {
+      "cue": "Bets open",
+      "beat": "bets_open_win",
+      "branch": "win",
+      "anchor": "result",
+      "kind": "dom",
+      "observed": {
+       "n": 25,
+       "min": 5056.1,
+       "p10": 5067.8,
+       "median": 5077.4,
+       "p90": 5132.3,
+       "max": 5149.8
+      },
+      "tolerance_ms": 50
+     },
+     {
+      "cue": "Bets open",
+      "beat": "bets_open_loss",
+      "branch": "loss",
+      "anchor": "result",
+      "kind": "dom",
+      "observed": {
+       "n": 20,
+       "min": 5747.9,
+       "p10": 5758.4,
+       "median": 5777.1,
+       "p90": 5801.5,
+       "max": 5845.3
+      },
+      "tolerance_ms": 50
+     },
+     {
+      "cue": "Bets open",
+      "beat": "cycle_win",
+      "branch": "win",
+      "anchor": "commit",
+      "kind": "dom",
+      "observed": {
+       "n": 25,
+       "min": 11347.8,
+       "p10": 11446.3,
+       "median": 13508.2,
+       "p90": 14012.3,
+       "max": 14279.2
+      },
+      "tolerance_ms": 50
+     },
+     {
+      "cue": "Bets open",
+      "beat": "cycle_loss",
+      "branch": "loss",
+      "anchor": "commit",
+      "kind": "dom",
+      "observed": {
+       "n": 20,
+       "min": 12118.2,
+       "p10": 13138.5,
+       "median": 13663.3,
+       "p90": 14334.0,
+       "max": 14988.6
+      },
+      "tolerance_ms": 50
+     },
+     {
+      "cue": "Bets open",
+      "beat": "rebet_button_sound_after_bets_open",
+      "branch": "all",
+      "anchor": "bets_open",
+      "kind": "audio",
+      "observed": {
+       "n": 10,
+       "min": 1957.0,
+       "p10": 1960.6,
+       "median": 1983.3,
+       "p90": 2012.1,
+       "max": 2073.3
+      },
+      "tolerance_ms": 150,
+      "source": "music-off sessions of this device"
+     }
+    ],
+    "motion": {
+     "rotor_w": {
+      "n": 45,
+      "min": 62.46,
+      "p10": 62.65,
+      "median": 62.96,
+      "p90": 64.042,
+      "max": 64.74
+     },
+     "ball_first_seen": {
+      "n": 45,
+      "min": 1146.7,
+      "p10": 1159.9,
+      "median": 1200.4,
+      "p90": 1339.6,
+      "max": 1411.4
+     },
+     "ball_w_first": {
+      "n": 45,
+      "min": 220.0,
+      "p10": 232.8,
+      "median": 250.1,
+      "p90": 337.5,
+      "max": 891.1
+     },
+     "ball_leave_track": {
+      "n": 45,
+      "min": 4231.0,
+      "p10": 4487.8,
+      "median": 5420.0,
+      "p90": 5931.7,
+      "max": 6174.3
+     },
+     "ball_w_at_leave": {
+      "n": 45,
+      "min": 131.1,
+      "p10": 143.7,
+      "median": 161.9,
+      "p90": 176.3,
+      "max": 189.1
+     },
+     "ball_revs_on_track_seen": {
+      "n": 45,
+      "min": 1.71,
+      "p10": 1.85,
+      "median": 2.51,
+      "p90": 2.816,
+      "max": 3.79
+     },
+     "ball_track_decay_per_s": {
+      "n": 45,
+      "min": 0.0825,
+      "p10": 0.0863,
+      "median": 0.1091,
+      "p90": 0.1808,
+      "max": 0.337
+     },
+     "ball_settled": {
+      "n": 38,
+      "min": 5049.7,
+      "p10": 5187.0,
+      "median": 6077.4,
+      "p90": 6620.9,
+      "max": 6856.8
+     },
+     "ball_descent_ms": {
+      "n": 38,
+      "min": 225.9,
+      "p10": 498.5,
+      "median": 670.4,
+      "p90": 1126.4,
+      "max": 1235.0
+     },
+     "ball_rel_rotor_deg_in_descent": {
+      "n": 38,
+      "min": 7.6,
+      "p10": 56.91,
+      "median": 100.2,
+      "p90": 154.2,
+      "max": 208.6
+     },
+     "ball_radial_rebounds": {
+      "n": 38,
+      "min": 0.0,
+      "p10": 0.0,
+      "median": 1.0,
+      "p90": 1.0,
+      "max": 2.0
+     },
+     "ball_revs_on_track_from_launch_est": {
+      "n": 45,
+      "min": 2.17,
+      "p10": 2.278,
+      "median": 3.0,
+      "p90": 3.356,
+      "max": 4.76
+     },
+     "ball_w_fit_at_launch": {
+      "n": 45,
+      "min": 247.0,
+      "p10": 257.0,
+      "median": 272.3,
+      "p90": 370.1,
+      "max": 649.5
+     },
+     "rotor_dir": [
+      1
+     ],
+     "ball_dir": {
+      "-1": 45,
+      "0": 0,
+      "1": 0
+     }
+    }
+   },
+   "landscape": {
+    "device": "phone landscape 844x390 DPR 3",
+    "rounds": 8,
+    "outcomes": {
+     "win": 1,
+     "loss": 7
+    },
+    "sessions": [
+     "landscape-fast-c1"
+    ],
+    "beats": [
+     {
+      "cue": "Commit",
+      "beat": "commit",
+      "branch": "all",
+      "anchor": "commit",
+      "kind": "dom",
+      "observed": {
+       "n": 8,
+       "min": 0,
+       "p10": 0,
+       "median": 0,
+       "p90": 0,
+       "max": 0
+      },
+      "tolerance_ms": 50
+     },
+     {
+      "cue": "Camera to wheel",
+      "beat": "cam_to_wheel_start",
+      "branch": "all",
+      "anchor": "commit",
+      "kind": "video",
+      "observed": {
+       "n": 8,
+       "min": 114.5,
+       "p10": 114.5,
+       "median": 121.6,
+       "p90": 147.9,
+       "max": 153.6
+      },
+      "tolerance_ms": 100
+     },
+     {
+      "cue": "Camera to wheel",
+      "beat": "cam_to_wheel_end",
+      "branch": "all",
+      "anchor": "commit",
+      "kind": "video",
+      "observed": {
+       "n": 8,
+       "min": 1107.4,
+       "p10": 1110.1,
+       "median": 1123.8,
+       "p90": 1148.1,
+       "max": 1160.7
+      },
+      "tolerance_ms": 100
+     },
+     {
+      "cue": "Camera to wheel",
+      "beat": "cam_to_wheel_duration",
+      "branch": "all",
+      "anchor": "duration",
+      "kind": "video",
+      "observed": {
+       "n": 8,
+       "min": 992.9,
+       "p10": 995.5,
+       "median": 997.0,
+       "p90": 1006.8,
+       "max": 1007.1
+      },
+      "tolerance_ms": 100,
+      "configured": 1000
+     },
+     {
+      "cue": "Result",
+      "beat": "result",
+      "branch": "all",
+      "anchor": "commit",
+      "kind": "dom",
+      "observed": {
+       "n": 8,
+       "min": 6374.9,
+       "p10": 7155.7,
+       "median": 7858.6,
+       "p90": 8633.0,
+       "max": 8779.2
+      },
+      "tolerance_ms": 50
+     },
+     {
+      "cue": "Result",
+      "beat": "tile_in_start",
+      "branch": "all",
+      "anchor": "result",
+      "kind": "dom",
+      "observed": {
+       "n": 8,
+       "min": 37.9,
+       "p10": 39.93,
+       "median": 43.95,
+       "p90": 81.16,
+       "max": 135.9
+      },
+      "tolerance_ms": 50
+     },
+     {
+      "cue": "Result",
+      "beat": "tile_in_duration",
+      "branch": "all",
+      "anchor": "duration",
+      "kind": "dom",
+      "observed": {
+       "n": 8,
+       "min": 306.9,
+       "p10": 359.3,
+       "median": 382.5,
+       "p90": 383.1,
+       "max": 383.4
+      },
+      "tolerance_ms": 50
+     },
+     {
+      "cue": "Credit",
+      "beat": "credit",
+      "branch": "win",
+      "anchor": "result",
+      "kind": "dom",
+      "observed": {
+       "n": 1,
+       "min": 0.0,
+       "p10": 0.0,
+       "median": 0.0,
+       "p90": 0.0,
+       "max": 0.0
+      },
+      "tolerance_ms": 50
+     },
+     {
+      "cue": "Credit",
+      "beat": "win_amount_in",
+      "branch": "win",
+      "anchor": "result",
+      "kind": "dom",
+      "observed": {
+       "n": 1,
+       "min": 0.0,
+       "p10": 0.0,
+       "median": 0.0,
+       "p90": 0.0,
+       "max": 0.0
+      },
+      "tolerance_ms": 50
+     },
+     {
+      "cue": "Rebet window",
+      "beat": "rebet_pills_in_start",
+      "branch": "all",
+      "anchor": "result",
+      "kind": "dom",
+      "observed": {
+       "n": 8,
+       "min": 8.9,
+       "p10": 9.6,
+       "median": 12.9,
+       "p90": 24.43,
+       "max": 31.5
+      },
+      "tolerance_ms": 50
+     },
+     {
+      "cue": "Rebet window",
+      "beat": "rebet_pills_in_duration",
+      "branch": "all",
+      "anchor": "duration",
+      "kind": "dom",
+      "observed": {
+       "n": 8,
+       "min": 375.9,
+       "p10": 378.3,
+       "median": 380.9,
+       "p90": 385.4,
+       "max": 391.1
+      },
+      "tolerance_ms": 50
+     },
+     {
+      "cue": "Rebet window",
+      "beat": "rebet_pills_hold",
+      "branch": "all",
+      "anchor": "duration",
+      "kind": "dom",
+      "observed": {
+       "n": 8,
+       "min": 2608.1,
+       "p10": 2610.3,
+       "median": 2632.5,
+       "p90": 2633.4,
+       "max": 2633.4
+      },
+      "tolerance_ms": 50,
+      "configured": 3000
+     },
+     {
+      "cue": "Rebet window",
+      "beat": "rebet_pills_out_start",
+      "branch": "all",
+      "anchor": "result",
+      "kind": "dom",
+      "observed": {
+       "n": 8,
+       "min": 3007.5,
+       "p10": 3011.1,
+       "median": 3023.4,
+       "p90": 3030.4,
+       "max": 3030.7
+      },
+      "tolerance_ms": 50
+     },
+     {
+      "cue": "Rebet window",
+      "beat": "rebet_pills_out_end",
+      "branch": "all",
+      "anchor": "result",
+      "kind": "dom",
+      "observed": {
+       "n": 8,
+       "min": 3388.9,
+       "p10": 3394.6,
+       "median": 3406.8,
+       "p90": 3416.9,
+       "max": 3420.3
+      },
+      "tolerance_ms": 50
+     },
+     {
+      "cue": "Camera to grid",
+      "beat": "leave_wheel_start_win",
+      "branch": "win",
+      "anchor": "result",
+      "kind": "video",
+      "observed": {
+       "n": 1,
+       "min": 3015.8,
+       "p10": 3015.8,
+       "median": 3015.8,
+       "p90": 3015.8,
+       "max": 3015.8
+      },
+      "tolerance_ms": 100
+     },
+     {
+      "cue": "Camera to grid",
+      "beat": "leave_wheel_duration_win",
+      "branch": "win",
+      "anchor": "duration",
+      "kind": "video",
+      "observed": {
+       "n": 1,
+       "min": 980.1,
+       "p10": 980.1,
+       "median": 980.1,
+       "p90": 980.1,
+       "max": 980.1
+      },
+      "tolerance_ms": 100,
+      "configured": 1000
+     },
+     {
+      "cue": "Camera to grid",
+      "beat": "leave_wheel_start_loss",
+      "branch": "loss",
+      "anchor": "result",
+      "kind": "video",
+      "observed": {
+       "n": 7,
+       "min": 3000.5,
+       "p10": 3008.3,
+       "median": 3019.6,
+       "p90": 3022.9,
+       "max": 3025.1
+      },
+      "tolerance_ms": 100
+     },
+     {
+      "cue": "Camera to grid",
+      "beat": "leave_wheel_duration_loss",
+      "branch": "loss",
+      "anchor": "duration",
+      "kind": "video",
+      "observed": {
+       "n": 7,
+       "min": 797.4,
+       "p10": 797.6,
+       "median": 798.6,
+       "p90": 814.4,
+       "max": 817.2
+      },
+      "tolerance_ms": 100,
+      "configured": 800
+     },
+     {
+      "cue": "Camera to grid",
+      "beat": "final_return_start_win",
+      "branch": "win",
+      "anchor": "result",
+      "kind": "video",
+      "observed": {
+       "n": 1,
+       "min": 4763.1,
+       "p10": 4763.1,
+       "median": 4763.1,
+       "p90": 4763.1,
+       "max": 4763.1
+      },
+      "tolerance_ms": 100
+     },
+     {
+      "cue": "Camera to grid",
+      "beat": "final_return_duration_win",
+      "branch": "win",
+      "anchor": "duration",
+      "kind": "video",
+      "observed": {
+       "n": 1,
+       "min": 786.6,
+       "p10": 786.6,
+       "median": 786.6,
+       "p90": 786.6,
+       "max": 786.6
+      },
+      "tolerance_ms": 100,
+      "configured": 800
+     },
+     {
+      "cue": "Bets open",
+      "beat": "tile_out_start_win",
+      "branch": "win",
+      "anchor": "result",
+      "kind": "dom",
+      "observed": {
+       "n": 1,
+       "min": 4806.5,
+       "p10": 4806.5,
+       "median": 4806.5,
+       "p90": 4806.5,
+       "max": 4806.5
+      },
+      "tolerance_ms": 50
+     },
+     {
+      "cue": "Bets open",
+      "beat": "tile_out_start_loss",
+      "branch": "loss",
+      "anchor": "result",
+      "kind": "dom",
+      "observed": {
+       "n": 7,
+       "min": 5511.6,
+       "p10": 5517.3,
+       "median": 5524.0,
+       "p90": 5552.2,
+       "max": 5563.4
+      },
+      "tolerance_ms": 50
+     },
+     {
+      "cue": "Bets open",
+      "beat": "tile_out_duration",
+      "branch": "all",
+      "anchor": "duration",
+      "kind": "dom",
+      "observed": {
+       "n": 8,
+       "min": 216.7,
+       "p10": 217.0,
+       "median": 233.2,
+       "p90": 240.3,
+       "max": 244.8
+      },
+      "tolerance_ms": 50
+     },
+     {
+      "cue": "Bets open",
+      "beat": "bets_open_win",
+      "branch": "win",
+      "anchor": "result",
+      "kind": "dom",
+      "observed": {
+       "n": 1,
+       "min": 5073.4,
+       "p10": 5073.4,
+       "median": 5073.4,
+       "p90": 5073.4,
+       "max": 5073.4
+      },
+      "tolerance_ms": 50
+     },
+     {
+      "cue": "Bets open",
+      "beat": "bets_open_loss",
+      "branch": "loss",
+      "anchor": "result",
+      "kind": "dom",
+      "observed": {
+       "n": 7,
+       "min": 5739.3,
+       "p10": 5748.0,
+       "median": 5761.5,
+       "p90": 5785.0,
+       "max": 5796.5
+      },
+      "tolerance_ms": 50
+     },
+     {
+      "cue": "Bets open",
+      "beat": "cycle_win",
+      "branch": "win",
+      "anchor": "commit",
+      "kind": "dom",
+      "observed": {
+       "n": 1,
+       "min": 13852.6,
+       "p10": 13852.6,
+       "median": 13852.6,
+       "p90": 13852.6,
+       "max": 13852.6
+      },
+      "tolerance_ms": 50
+     },
+     {
+      "cue": "Bets open",
+      "beat": "cycle_loss",
+      "branch": "loss",
+      "anchor": "commit",
+      "kind": "dom",
+      "observed": {
+       "n": 7,
+       "min": 12131.3,
+       "p10": 12803.6,
+       "median": 13471.3,
+       "p90": 14282.0,
+       "max": 14366.8
+      },
+      "tolerance_ms": 50
+     }
+    ]
+   },
+   "small": {
+    "device": "desktop 1024x768",
+    "rounds": 8,
+    "outcomes": {
+     "win": 3,
+     "loss": 5
+    },
+    "sessions": [
+     "small-fast-c1"
+    ],
+    "beats": [
+     {
+      "cue": "Commit",
+      "beat": "commit",
+      "branch": "all",
+      "anchor": "commit",
+      "kind": "dom",
+      "observed": {
+       "n": 8,
+       "min": 0,
+       "p10": 0,
+       "median": 0,
+       "p90": 0,
+       "max": 0
+      },
+      "tolerance_ms": 50
+     },
+     {
+      "cue": "Camera to wheel",
+      "beat": "cam_to_wheel_start",
+      "branch": "all",
+      "anchor": "commit",
+      "kind": "video",
+      "observed": {
+       "n": 8,
+       "min": 125.1,
+       "p10": 143.9,
+       "median": 178.2,
+       "p90": 215.1,
+       "max": 255.2
+      },
+      "tolerance_ms": 100
+     },
+     {
+      "cue": "Camera to wheel",
+      "beat": "cam_to_wheel_end",
+      "branch": "all",
+      "anchor": "commit",
+      "kind": "video",
+      "observed": {
+       "n": 8,
+       "min": 1908.9,
+       "p10": 1921.2,
+       "median": 1953.3,
+       "p90": 2010.0,
+       "max": 2034.1
+      },
+      "tolerance_ms": 100
+     },
+     {
+      "cue": "Camera to wheel",
+      "beat": "cam_to_wheel_duration",
+      "branch": "all",
+      "anchor": "duration",
+      "kind": "video",
+      "observed": {
+       "n": 8,
+       "min": 1767.5,
+       "p10": 1768.1,
+       "median": 1776.7,
+       "p90": 1803.6,
+       "max": 1807.9
+      },
+      "tolerance_ms": 100,
+      "configured": 1800
+     },
+     {
+      "cue": "Result",
+      "beat": "result",
+      "branch": "all",
+      "anchor": "commit",
+      "kind": "dom",
+      "observed": {
+       "n": 8,
+       "min": 6343.2,
+       "p10": 7037.6,
+       "median": 8758.7,
+       "p90": 8798.6,
+       "max": 8801.1
+      },
+      "tolerance_ms": 50
+     },
+     {
+      "cue": "Result",
+      "beat": "tile_in_start",
+      "branch": "all",
+      "anchor": "result",
+      "kind": "dom",
+      "observed": {
+       "n": 8,
+       "min": 52.4,
+       "p10": 56.39,
+       "median": 67.8,
+       "p90": 81.24,
+       "max": 89.5
+      },
+      "tolerance_ms": 50
+     },
+     {
+      "cue": "Result",
+      "beat": "tile_in_duration",
+      "branch": "all",
+      "anchor": "duration",
+      "kind": "dom",
+      "observed": {
+       "n": 8,
+       "min": 370.4,
+       "p10": 370.6,
+       "median": 374.8,
+       "p90": 386.4,
+       "max": 392.8
+      },
+      "tolerance_ms": 50
+     },
+     {
+      "cue": "Credit",
+      "beat": "credit",
+      "branch": "win",
+      "anchor": "result",
+      "kind": "dom",
+      "observed": {
+       "n": 3,
+       "min": -41.0,
+       "p10": -40.88,
+       "median": -40.4,
+       "p90": -38.32,
+       "max": -37.8
+      },
+      "tolerance_ms": 50
+     },
+     {
+      "cue": "Credit",
+      "beat": "win_amount_in",
+      "branch": "win",
+      "anchor": "result",
+      "kind": "dom",
+      "observed": {
+       "n": 3,
+       "min": 0.0,
+       "p10": 0.0,
+       "median": 0.0,
+       "p90": 0.0,
+       "max": 0.0
+      },
+      "tolerance_ms": 50
+     },
+     {
+      "cue": "Rebet window",
+      "beat": "rebet_pills_in_start",
+      "branch": "all",
+      "anchor": "result",
+      "kind": "dom",
+      "observed": {
+       "n": 8,
+       "min": 15.3,
+       "p10": 18.8,
+       "median": 21.9,
+       "p90": 45.13,
+       "max": 66.9
+      },
+      "tolerance_ms": 50
+     },
+     {
+      "cue": "Rebet window",
+      "beat": "rebet_pills_in_duration",
+      "branch": "all",
+      "anchor": "duration",
+      "kind": "dom",
+      "observed": {
+       "n": 8,
+       "min": 299.8,
+       "p10": 327.8,
+       "median": 352.9,
+       "p90": 377.7,
+       "max": 383.0
+      },
+      "tolerance_ms": 50
+     },
+     {
+      "cue": "Rebet window",
+      "beat": "rebet_pills_hold",
+      "branch": "all",
+      "anchor": "duration",
+      "kind": "dom",
+      "observed": {
+       "n": 8,
+       "min": 2615.9,
+       "p10": 2626.1,
+       "median": 2651.1,
+       "p90": 2665.8,
+       "max": 2669.3
+      },
+      "tolerance_ms": 50,
+      "configured": 3000
+     },
+     {
+      "cue": "Rebet window",
+      "beat": "rebet_pills_out_start",
+      "branch": "all",
+      "anchor": "result",
+      "kind": "dom",
+      "observed": {
+       "n": 8,
+       "min": 2992.6,
+       "p10": 3002.4,
+       "median": 3024.8,
+       "p90": 3056.9,
+       "max": 3057.7
+      },
+      "tolerance_ms": 50
+     },
+     {
+      "cue": "Rebet window",
+      "beat": "rebet_pills_out_end",
+      "branch": "all",
+      "anchor": "result",
+      "kind": "dom",
+      "observed": {
+       "n": 8,
+       "min": 3390.9,
+       "p10": 3394.9,
+       "median": 3411.6,
+       "p90": 3434.4,
+       "max": 3436.6
+      },
+      "tolerance_ms": 50
+     },
+     {
+      "cue": "Camera to grid",
+      "beat": "leave_wheel_start_win",
+      "branch": "win",
+      "anchor": "result",
+      "kind": "video",
+      "observed": {
+       "n": 3,
+       "min": 3723.5,
+       "p10": 3729.4,
+       "median": 3752.9,
+       "p90": 3766.1,
+       "max": 3769.4
+      },
+      "tolerance_ms": 100
+     },
+     {
+      "cue": "Camera to grid",
+      "beat": "leave_wheel_duration_win",
+      "branch": "win",
+      "anchor": "duration",
+      "kind": "video",
+      "observed": {
+       "n": 3,
+       "min": 499.9,
+       "p10": 506.1,
+       "median": 530.7,
+       "p90": 543.3,
+       "max": 546.4
+      },
+      "tolerance_ms": 100,
+      "configured": 500
+     },
+     {
+      "cue": "Camera to grid",
+      "beat": "leave_wheel_start_loss",
+      "branch": "loss",
+      "anchor": "result",
+      "kind": "video",
+      "observed": {
+       "n": 5,
+       "min": 2988.7,
+       "p10": 2989.7,
+       "median": 2997.2,
+       "p90": 3016.3,
+       "max": 3021.0
+      },
+      "tolerance_ms": 100
+     },
+     {
+      "cue": "Camera to grid",
+      "beat": "leave_wheel_duration_loss",
+      "branch": "loss",
+      "anchor": "duration",
+      "kind": "video",
+      "observed": {
+       "n": 5,
+       "min": 477.5,
+       "p10": 481.9,
+       "median": 517.8,
+       "p90": 547.2,
+       "max": 555.1
+      },
+      "tolerance_ms": 100,
+      "configured": 500
+     },
+     {
+      "cue": "Bets open",
+      "beat": "tile_out_start_win",
+      "branch": "win",
+      "anchor": "result",
+      "kind": "dom",
+      "observed": {
+       "n": 3,
+       "min": 3801.2,
+       "p10": 3808.9,
+       "median": 3839.9,
+       "p90": 3870.5,
+       "max": 3878.2
+      },
+      "tolerance_ms": 50
+     },
+     {
+      "cue": "Bets open",
+      "beat": "tile_out_start_loss",
+      "branch": "loss",
+      "anchor": "result",
+      "kind": "dom",
+      "observed": {
+       "n": 5,
+       "min": 4422.1,
+       "p10": 4422.2,
+       "median": 4494.1,
+       "p90": 4523.0,
+       "max": 4526.2
+      },
+      "tolerance_ms": 50
+     },
+     {
+      "cue": "Bets open",
+      "beat": "tile_out_duration",
+      "branch": "all",
+      "anchor": "duration",
+      "kind": "dom",
+      "observed": {
+       "n": 8,
+       "min": 204.5,
+       "p10": 218.1,
+       "median": 238.3,
+       "p90": 292.5,
+       "max": 308.6
+      },
+      "tolerance_ms": 50
+     },
+     {
+      "cue": "Bets open",
+      "beat": "bets_open_win",
+      "branch": "win",
+      "anchor": "result",
+      "kind": "dom",
+      "observed": {
+       "n": 3,
+       "min": 4067.9,
+       "p10": 4082.5,
+       "median": 4140.8,
+       "p90": 4165.0,
+       "max": 4171.1
+      },
+      "tolerance_ms": 50
+     },
+     {
+      "cue": "Bets open",
+      "beat": "bets_open_loss",
+      "branch": "loss",
+      "anchor": "result",
+      "kind": "dom",
+      "observed": {
+       "n": 5,
+       "min": 4672.3,
+       "p10": 4680.8,
+       "median": 4749.1,
+       "p90": 4790.9,
+       "max": 4811.8
+      },
+      "tolerance_ms": 50
+     },
+     {
+      "cue": "Bets open",
+      "beat": "cycle_win",
+      "branch": "win",
+      "anchor": "commit",
+      "kind": "dom",
+      "observed": {
+       "n": 3,
+       "min": 11476.0,
+       "p10": 11753.9,
+       "median": 12865.5,
+       "p90": 12950.9,
+       "max": 12972.2
+      },
+      "tolerance_ms": 50
+     },
+     {
+      "cue": "Bets open",
+      "beat": "cycle_loss",
+      "branch": "loss",
+      "anchor": "commit",
+      "kind": "dom",
+      "observed": {
+       "n": 5,
+       "min": 11015.5,
+       "p10": 11719.9,
+       "median": 13473.9,
+       "p90": 13549.1,
+       "max": 13589.0
+      },
+      "tolerance_ms": 50
+     }
+    ]
+   }
+  }
+ }
+}

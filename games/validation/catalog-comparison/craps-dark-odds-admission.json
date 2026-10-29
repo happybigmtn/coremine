@@ -1,0 +1,611 @@
+{
+  "schema_version": 1,
+  "game_id": "craps",
+  "git_state": "Qualified candidate; committed binding follows separately",
+  "binary_sha256": "a6d74f7ef82938ea454802328b1c6279c0458711b8d6f9ce7c082a3f733806f9",
+  "source_and_tests_digest": "bb4d13e184d39443dd4c6aa8d7159e2bc18e3311b00148e3a9dbfacfe2fbcf28",
+  "guarded_input_count": 308,
+  "all_guarded_inputs_match": true,
+  "source_build": "rngcraps.6bbff499",
+  "source_index": "craps-dark-odds-evidence.json",
+  "source_index_sha256": "fd2286ac0a8107609b31c5f893229cd2955790261a6caea8e0b3d932d4ea1652",
+  "source_frames": 2283,
+  "actual_ordinary_rounds": 5,
+  "new_source_verified_cases": [
+    "craps.dont-pass.place.normal-demo",
+    "craps.dont-pass.point-8-travel.normal-demo",
+    "craps.dont-pass.point-8-neutral.normal-demo",
+    "craps.dont-pass.point-8-point-hit.normal-demo",
+    "craps.odds.dont-pass.8.discover-enabled.normal-demo",
+    "craps.odds.dont-pass.8.attach.normal-demo",
+    "craps.odds.dont-pass.8.neutral.normal-demo",
+    "craps.odds.dont-pass.8.loss.normal-demo",
+    "craps.dont-pass.point-6-travel.normal-demo",
+    "craps.dont-pass.point-6-seven.normal-demo",
+    "craps.odds.dont-pass.6.discover-enabled.normal-demo",
+    "craps.odds.dont-pass.6.attach.normal-demo",
+    "craps.odds.dont-pass.6.fractional-win.normal-demo"
+  ],
+  "tests": {
+    "named_passes": 273,
+    "strict_all_target_clippy": "pass",
+    "locked_offline_build": "pass"
+  },
+  "native": {
+    "actual_REA_processes": 32,
+    "source_linked_dark_processes": 8,
+    "focused_mixed_processes": 9,
+    "legacy_odds_and_catalog_vim_processes": 15,
+    "semantic_checks": 295,
+    "rendered_frames": 7791,
+    "actual_color_frame_readbacks": 43,
+    "kernel_TTY_cases": 48,
+    "transient_snapshots": 662
+  },
+  "completion_states": {
+    "capture": "Independent build41/1325verified,1284open; ordinary5rounds; v2 failed rounding assertion retained, exact settlement separately qualified",
+    "specification": "Named betting/contract/precision/animation mapping; full pack partial",
+    "terminal_validation": "273tests/32currentREAprocesses/295checks/43actualSGRreadbacks/48kernelTTYpass; full eleven-game parity remains open",
+    "engine_integration": "Deferred, no PaperRNG/EDGE/onchain change"
+  },
+  "adaptations": [
+    "Independent base/odds return sprites replace previous aggregate gross motion; geometry/cadence/theme remain native translations",
+    "240ms hold/loss fade,460ms return,760ms expiry;1s reveal/1.4s settle/2.4s restore",
+    "Current rounded credit is validated against exact DP6 source wallet, not generalized to unseen bets",
+    "Compact only visible origins; endpoint sprites can coalesce; receipt/aggregate remains authoritative"
+  ],
+  "primary_review": {
+    "path": "craps-dark-odds-review.json",
+    "sha256": "3cddafeee38222ba58dcd0a1bc75fd4a5e4f72b51ce6a6d6fb2a3bbb649d9a6a"
+  },
+  "artifacts": [
+    {
+      "path": "research/evidence/terminal/craps-dark-odds-v2/candidate-before.json",
+      "sha256": "fc8498456c764066e76b99b9cd5696b79c760e2e976b843f9d8c66d5ea838677"
+    },
+    {
+      "path": "research/evidence/terminal/craps-dark-odds-v2/capture-campaign.py",
+      "sha256": "a54ceda91669ad4aa581cef916491f9c9ebf678c70bed6e3d1c1ceabae0e3fbe"
+    },
+    {
+      "path": "research/evidence/terminal/craps-dark-odds-v2/cargo-build.log",
+      "sha256": "a11a1de8037a032bda7e33f88e31dc898d0129cfe94956add639cd289d2ce985"
+    },
+    {
+      "path": "research/evidence/terminal/craps-dark-odds-v2/cargo-clippy.log",
+      "sha256": "b0bba5d7c8bb2feb6192d6bc4f2fa63a4510f6a7050bd60556b96ee28248fb37"
+    },
+    {
+      "path": "research/evidence/terminal/craps-dark-odds-v2/cargo-test.log",
+      "sha256": "21e0288e203d1c82c04bddc81e539cd7171a034255839b042c91bd991b2f6a80"
+    },
+    {
+      "path": "research/evidence/terminal/craps-dark-odds-v2/checker-predecessor-failure.json",
+      "sha256": "58c164eaf0293a5521a01e74d4dcbf6e02aec14bd9a07db74dbe52c00a9b9eff"
+    },
+    {
+      "path": "research/evidence/terminal/craps-dark-odds-v2/commands.json",
+      "sha256": "cd5e302e3633939ec94e409578bb350c82954699c7f1a257bdab861a92fb691b"
+    },
+    {
+      "path": "research/evidence/terminal/craps-dark-odds-v2/core-color-131-normal.command.log",
+      "sha256": "598ce508329866c1254fac3e3306b491e3638fea71f1ff92640d1695c19af725"
+    },
+    {
+      "path": "research/evidence/terminal/craps-dark-odds-v2/core-color-131-normal.json",
+      "sha256": "9c9c3228780c1b045898ac6a92c5c3446f551e8b0a16ef73a1324e16da48f109"
+    },
+    {
+      "path": "research/evidence/terminal/craps-dark-odds-v2/core-color-132-normal.command.log",
+      "sha256": "484cece4c4d0387f6a21aad1899a6ca042a4c785dc71183f014cc91926490819"
+    },
+    {
+      "path": "research/evidence/terminal/craps-dark-odds-v2/core-color-132-normal.json",
+      "sha256": "dcf444cd4211e50a8fd68e5236166ed86ff224c6d2ef8182d2c46f93d0a181e7"
+    },
+    {
+      "path": "research/evidence/terminal/craps-dark-odds-v2/core-color-132-reduced.command.log",
+      "sha256": "2fbf8e3c9a7cde3c9d1662a8d55659ee56cb2e493a0e2a52f9e4339413e4e6f0"
+    },
+    {
+      "path": "research/evidence/terminal/craps-dark-odds-v2/core-color-132-reduced.json",
+      "sha256": "67e1021b1df73136998d8f25d8b79d56da4c8a5b0a29e793c7070453a84b0ae4"
+    },
+    {
+      "path": "research/evidence/terminal/craps-dark-odds-v2/core-color-133-normal.command.log",
+      "sha256": "d4c5b717e973f42b4eeb0e7e41e5963d5542313c7236c56d76d0d8a4c4ad3ab9"
+    },
+    {
+      "path": "research/evidence/terminal/craps-dark-odds-v2/core-color-133-normal.json",
+      "sha256": "72d0fdf11e352b10349d209c8bcd11d731a820e7996280707fbeae064bb4545b"
+    },
+    {
+      "path": "research/evidence/terminal/craps-dark-odds-v2/core-color-64-normal.command.log",
+      "sha256": "1d5c659878e733fc441b4d097cc95253d5b26b4e24a81710ecadbdf1f61bf1d9"
+    },
+    {
+      "path": "research/evidence/terminal/craps-dark-odds-v2/core-color-64-normal.json",
+      "sha256": "86b1ea10297a6bedb00518f80824742e4efceeb61c7964587dac6d9565005f45"
+    },
+    {
+      "path": "research/evidence/terminal/craps-dark-odds-v2/core-color-64-reduced.command.log",
+      "sha256": "c4880d7753a017e35bd431e84171b2683d11aef86303f8b23a18b784231155d8"
+    },
+    {
+      "path": "research/evidence/terminal/craps-dark-odds-v2/core-color-64-reduced.json",
+      "sha256": "1bbdb753452563fb6011e08218d1258f2de5efab8d1c4898158d2af4efee8d58"
+    },
+    {
+      "path": "research/evidence/terminal/craps-dark-odds-v2/core-unselected-132-normal.command.log",
+      "sha256": "c663c56ffac89d37f60e0b617dd261c17518d5822b5f1e4de8a4a628bcdba6df"
+    },
+    {
+      "path": "research/evidence/terminal/craps-dark-odds-v2/core-unselected-132-normal.json",
+      "sha256": "acf97355b9c79320a66085001b576b97e8b03c232cd722320a9ada7cab1e79e9"
+    },
+    {
+      "path": "research/evidence/terminal/craps-dark-odds-v2/dark-admission.json",
+      "sha256": "ac7cabe5f377774c9358d2ea1e8c9d55e1a50268cd538acedc3f39d061760172"
+    },
+    {
+      "path": "research/evidence/terminal/craps-dark-odds-v2/dark-color-readback.json",
+      "sha256": "8c5c7928c593fc09f47dd424533c20c39d8a6a6efa3ef5495086c4600f5d35dd"
+    },
+    {
+      "path": "research/evidence/terminal/craps-dark-odds-v2/draw_boundaries.py",
+      "sha256": "a46276ba4c7a7ee61de0b16f0c769a4aaaac9cff15ea24ddddc8641821527246"
+    },
+    {
+      "path": "research/evidence/terminal/craps-dark-odds-v2/focused-admission.json",
+      "sha256": "96bc08891efcb5c42a364012905afc7e4deffb94ef48f176afa1877b26c284b7"
+    },
+    {
+      "path": "research/evidence/terminal/craps-dark-odds-v2/historical-current-index.json",
+      "sha256": "bc5c57dce694e6a0455d67ffe4f3bbd84944cb1c72e45fd1480bdd18dd74e531"
+    },
+    {
+      "path": "research/evidence/terminal/craps-dark-odds-v2/historical-full-index.json",
+      "sha256": "4a7dffaa54fa300ee68308ba35da174171086281d91bdfb10b3d3a6631981fd4"
+    },
+    {
+      "path": "research/evidence/terminal/craps-dark-odds-v2/independent-american-roulette-ctrl-c.ansi",
+      "sha256": "3276b281cf471795d4266e18f784b2f3bbe709609edb5f92f0ce6d048736cf83"
+    },
+    {
+      "path": "research/evidence/terminal/craps-dark-odds-v2/independent-american-roulette-quit.ansi",
+      "sha256": "f060b56ae48692f3f71e471c86534dbba7d3ce8935fa4331baab079d64802b66"
+    },
+    {
+      "path": "research/evidence/terminal/craps-dark-odds-v2/independent-american-roulette-sigint.ansi",
+      "sha256": "3276b281cf471795d4266e18f784b2f3bbe709609edb5f92f0ce6d048736cf83"
+    },
+    {
+      "path": "research/evidence/terminal/craps-dark-odds-v2/independent-american-roulette-sigterm.ansi",
+      "sha256": "3276b281cf471795d4266e18f784b2f3bbe709609edb5f92f0ce6d048736cf83"
+    },
+    {
+      "path": "research/evidence/terminal/craps-dark-odds-v2/independent-baccarat-ctrl-c.ansi",
+      "sha256": "e380720b5c8210f039045f94b700e7a11b62c95b69762193ce9ba9200bc48ced"
+    },
+    {
+      "path": "research/evidence/terminal/craps-dark-odds-v2/independent-baccarat-quit.ansi",
+      "sha256": "89470dbbe3bd4551ea39e646743a4eb2ce196db39aa8e888e8d35cff755ffcba"
+    },
+    {
+      "path": "research/evidence/terminal/craps-dark-odds-v2/independent-baccarat-sigint.ansi",
+      "sha256": "412de555d05ebb63b7a60168b05a2ad55d8142593f1916d0d39471d1cc846c32"
+    },
+    {
+      "path": "research/evidence/terminal/craps-dark-odds-v2/independent-baccarat-sigterm.ansi",
+      "sha256": "e380720b5c8210f039045f94b700e7a11b62c95b69762193ce9ba9200bc48ced"
+    },
+    {
+      "path": "research/evidence/terminal/craps-dark-odds-v2/independent-blackjack-ctrl-c.ansi",
+      "sha256": "fc177813669afafcd0cb0af26931af95b920fa68f86fb6fc7c8171e30d3192c2"
+    },
+    {
+      "path": "research/evidence/terminal/craps-dark-odds-v2/independent-blackjack-quit.ansi",
+      "sha256": "00fc5ccfae54024dfafef0c7e88072da6df6b3ff20e2a2a605fc30fa0c438d19"
+    },
+    {
+      "path": "research/evidence/terminal/craps-dark-odds-v2/independent-blackjack-sigint.ansi",
+      "sha256": "fc177813669afafcd0cb0af26931af95b920fa68f86fb6fc7c8171e30d3192c2"
+    },
+    {
+      "path": "research/evidence/terminal/craps-dark-odds-v2/independent-blackjack-sigterm.ansi",
+      "sha256": "fc177813669afafcd0cb0af26931af95b920fa68f86fb6fc7c8171e30d3192c2"
+    },
+    {
+      "path": "research/evidence/terminal/craps-dark-odds-v2/independent-craps-ctrl-c.ansi",
+      "sha256": "19f9730111b4a6f9be4e6cd730330f147e138451ec670c58e6dd2e18ffc9b11c"
+    },
+    {
+      "path": "research/evidence/terminal/craps-dark-odds-v2/independent-craps-quit.ansi",
+      "sha256": "19f9730111b4a6f9be4e6cd730330f147e138451ec670c58e6dd2e18ffc9b11c"
+    },
+    {
+      "path": "research/evidence/terminal/craps-dark-odds-v2/independent-craps-sigint.ansi",
+      "sha256": "f0a4493f97d686b194c7397da27d162c6eeacaccbe5aef591cf7d7242a84bf87"
+    },
+    {
+      "path": "research/evidence/terminal/craps-dark-odds-v2/independent-craps-sigterm.ansi",
+      "sha256": "f0a4493f97d686b194c7397da27d162c6eeacaccbe5aef591cf7d7242a84bf87"
+    },
+    {
+      "path": "research/evidence/terminal/craps-dark-odds-v2/independent-dragon-tiger-ctrl-c.ansi",
+      "sha256": "b5e62580b50095796809f172325fcb882f0ec67a99bbd075d1f9e33e9f0712d7"
+    },
+    {
+      "path": "research/evidence/terminal/craps-dark-odds-v2/independent-dragon-tiger-quit.ansi",
+      "sha256": "b5e62580b50095796809f172325fcb882f0ec67a99bbd075d1f9e33e9f0712d7"
+    },
+    {
+      "path": "research/evidence/terminal/craps-dark-odds-v2/independent-dragon-tiger-sigint.ansi",
+      "sha256": "b5e62580b50095796809f172325fcb882f0ec67a99bbd075d1f9e33e9f0712d7"
+    },
+    {
+      "path": "research/evidence/terminal/craps-dark-odds-v2/independent-dragon-tiger-sigterm.ansi",
+      "sha256": "c787884f7f33a7139fb4f7f8264805d86d39761d866bb290fefa16908f9c7160"
+    },
+    {
+      "path": "research/evidence/terminal/craps-dark-odds-v2/independent-dream-catcher-ctrl-c.ansi",
+      "sha256": "d151d5bcc719bcab96ee51cc1816f468b07e69752f94513cd021a707fc7115d0"
+    },
+    {
+      "path": "research/evidence/terminal/craps-dark-odds-v2/independent-dream-catcher-quit.ansi",
+      "sha256": "8e65b7e590d1f265796c1e556914c24d90d6385429de746b349252ffa4963bd9"
+    },
+    {
+      "path": "research/evidence/terminal/craps-dark-odds-v2/independent-dream-catcher-sigint.ansi",
+      "sha256": "8e65b7e590d1f265796c1e556914c24d90d6385429de746b349252ffa4963bd9"
+    },
+    {
+      "path": "research/evidence/terminal/craps-dark-odds-v2/independent-dream-catcher-sigterm.ansi",
+      "sha256": "d151d5bcc719bcab96ee51cc1816f468b07e69752f94513cd021a707fc7115d0"
+    },
+    {
+      "path": "research/evidence/terminal/craps-dark-odds-v2/independent-golden-wealth-baccarat-ctrl-c.ansi",
+      "sha256": "207f0e9b1e6ea933bea9de70e123555b17e23a3c5731f80beb393824542b50ec"
+    },
+    {
+      "path": "research/evidence/terminal/craps-dark-odds-v2/independent-golden-wealth-baccarat-quit.ansi",
+      "sha256": "207f0e9b1e6ea933bea9de70e123555b17e23a3c5731f80beb393824542b50ec"
+    },
+    {
+      "path": "research/evidence/terminal/craps-dark-odds-v2/independent-golden-wealth-baccarat-sigint.ansi",
+      "sha256": "84d92447e396f85e39c430f3fc260234eee6a2edf5a336917f316c7a8126e6d7"
+    },
+    {
+      "path": "research/evidence/terminal/craps-dark-odds-v2/independent-golden-wealth-baccarat-sigterm.ansi",
+      "sha256": "207f0e9b1e6ea933bea9de70e123555b17e23a3c5731f80beb393824542b50ec"
+    },
+    {
+      "path": "research/evidence/terminal/craps-dark-odds-v2/independent-lightning-baccarat-ctrl-c.ansi",
+      "sha256": "1231debbd397f69c15d154a1952a5391fdfe43a14fc232919e270bcac9c9db0a"
+    },
+    {
+      "path": "research/evidence/terminal/craps-dark-odds-v2/independent-lightning-baccarat-quit.ansi",
+      "sha256": "529f0f092618ea49bd4a2a921e3dec44e027a97c4c956b0f1c9a82ab4fccb5ad"
+    },
+    {
+      "path": "research/evidence/terminal/craps-dark-odds-v2/independent-lightning-baccarat-sigint.ansi",
+      "sha256": "529f0f092618ea49bd4a2a921e3dec44e027a97c4c956b0f1c9a82ab4fccb5ad"
+    },
+    {
+      "path": "research/evidence/terminal/craps-dark-odds-v2/independent-lightning-baccarat-sigterm.ansi",
+      "sha256": "ebdbd32f5e97828bafdf5920b28e1318f0ca7fdb294bfb6bbc335267e83d7c20"
+    },
+    {
+      "path": "research/evidence/terminal/craps-dark-odds-v2/independent-lightning-blackjack-ctrl-c.ansi",
+      "sha256": "14a7aae578e75cc479b453a9ac18fd2f6fad5a8f4e26c467dad86b21eaedf88d"
+    },
+    {
+      "path": "research/evidence/terminal/craps-dark-odds-v2/independent-lightning-blackjack-quit.ansi",
+      "sha256": "078b062e84c6d9d3547830d57f4dbbaaf2b068f567d22a1ee6e6353745804991"
+    },
+    {
+      "path": "research/evidence/terminal/craps-dark-odds-v2/independent-lightning-blackjack-sigint.ansi",
+      "sha256": "14a7aae578e75cc479b453a9ac18fd2f6fad5a8f4e26c467dad86b21eaedf88d"
+    },
+    {
+      "path": "research/evidence/terminal/craps-dark-odds-v2/independent-lightning-blackjack-sigterm.ansi",
+      "sha256": "14a7aae578e75cc479b453a9ac18fd2f6fad5a8f4e26c467dad86b21eaedf88d"
+    },
+    {
+      "path": "research/evidence/terminal/craps-dark-odds-v2/independent-mega-ball-ctrl-c.ansi",
+      "sha256": "c066687492f48e6255d558b9d6b58675310a49059f7dabfeda4ec0322e02ba7d"
+    },
+    {
+      "path": "research/evidence/terminal/craps-dark-odds-v2/independent-mega-ball-quit.ansi",
+      "sha256": "5700d587759fd88c46f175d232a10341ca59628d91f7082e94a8009ac6b8ac63"
+    },
+    {
+      "path": "research/evidence/terminal/craps-dark-odds-v2/independent-mega-ball-sigint.ansi",
+      "sha256": "5700d587759fd88c46f175d232a10341ca59628d91f7082e94a8009ac6b8ac63"
+    },
+    {
+      "path": "research/evidence/terminal/craps-dark-odds-v2/independent-mega-ball-sigterm.ansi",
+      "sha256": "c066687492f48e6255d558b9d6b58675310a49059f7dabfeda4ec0322e02ba7d"
+    },
+    {
+      "path": "research/evidence/terminal/craps-dark-odds-v2/independent-selector-ctrl-c.ansi",
+      "sha256": "f0b0701da99b1db5d5616ab31e39696da119c52eccd4e7d8f89775b57060e4f2"
+    },
+    {
+      "path": "research/evidence/terminal/craps-dark-odds-v2/independent-selector-quit.ansi",
+      "sha256": "f0b0701da99b1db5d5616ab31e39696da119c52eccd4e7d8f89775b57060e4f2"
+    },
+    {
+      "path": "research/evidence/terminal/craps-dark-odds-v2/independent-selector-sigint.ansi",
+      "sha256": "f0b0701da99b1db5d5616ab31e39696da119c52eccd4e7d8f89775b57060e4f2"
+    },
+    {
+      "path": "research/evidence/terminal/craps-dark-odds-v2/independent-selector-sigterm.ansi",
+      "sha256": "f0b0701da99b1db5d5616ab31e39696da119c52eccd4e7d8f89775b57060e4f2"
+    },
+    {
+      "path": "research/evidence/terminal/craps-dark-odds-v2/independent-xxxtreme-lightning-roulette-ctrl-c.ansi",
+      "sha256": "fe4403b2e5000c5ef91067e225ebd2316bcd521e17b5b847fb29e67499edb916"
+    },
+    {
+      "path": "research/evidence/terminal/craps-dark-odds-v2/independent-xxxtreme-lightning-roulette-quit.ansi",
+      "sha256": "fe4403b2e5000c5ef91067e225ebd2316bcd521e17b5b847fb29e67499edb916"
+    },
+    {
+      "path": "research/evidence/terminal/craps-dark-odds-v2/independent-xxxtreme-lightning-roulette-sigint.ansi",
+      "sha256": "fe4403b2e5000c5ef91067e225ebd2316bcd521e17b5b847fb29e67499edb916"
+    },
+    {
+      "path": "research/evidence/terminal/craps-dark-odds-v2/independent-xxxtreme-lightning-roulette-sigterm.ansi",
+      "sha256": "fe4403b2e5000c5ef91067e225ebd2316bcd521e17b5b847fb29e67499edb916"
+    },
+    {
+      "path": "research/evidence/terminal/craps-dark-odds-v2/inputs-before.json",
+      "sha256": "8d2ac01b554b055c7ff1ff7cd57262244a04a71c74674667137724c226e2ecbf"
+    },
+    {
+      "path": "research/evidence/terminal/craps-dark-odds-v2/motion-resize.command.log",
+      "sha256": "a0157fa437b064408ba87954b55475107ad508dee6cd45913e589cf5fd3503d4"
+    },
+    {
+      "path": "research/evidence/terminal/craps-dark-odds-v2/motion-resize.json",
+      "sha256": "58d0152078ccd206ffbb802332e776515234488b175bc986b18fcf168ec07e8a"
+    },
+    {
+      "path": "research/evidence/terminal/craps-dark-odds-v2/motion-skip.command.log",
+      "sha256": "1449950793fb186c62e0ae4ba5ac7fa2eb3e950b6657b4daaa0cb601e163e1bf"
+    },
+    {
+      "path": "research/evidence/terminal/craps-dark-odds-v2/motion-skip.json",
+      "sha256": "6bc1396f927eccc23cfe947c0848a36cf2f6c299fd0b8c71f7a34a7f6249f417"
+    },
+    {
+      "path": "research/evidence/terminal/craps-dark-odds-v2/native-color-readback.json",
+      "sha256": "a27ed7cb4c441cc9762ddbef06bb026708a47be084838018ae1888f5db9bf84e"
+    },
+    {
+      "path": "research/evidence/terminal/craps-dark-odds-v2/native-craps-dark-odds-loss-132-normal.command.log",
+      "sha256": "bf0e7c0b23277d145c92d1cbfebd2cbec80d4b60dcfa3f643e1e51058d6ce311"
+    },
+    {
+      "path": "research/evidence/terminal/craps-dark-odds-v2/native-craps-dark-odds-loss-132-normal.json",
+      "sha256": "6df67d46bfca9dc83a276e1d18b16d1c6fbcf4e841287329fac746d88851219a"
+    },
+    {
+      "path": "research/evidence/terminal/craps-dark-odds-v2/native-craps-dark-odds-loss-132-reduced.command.log",
+      "sha256": "dc1ec62ed2c13113222b2ef64df17c7f2be2280dabbbd28c76bd7e5da95242c3"
+    },
+    {
+      "path": "research/evidence/terminal/craps-dark-odds-v2/native-craps-dark-odds-loss-132-reduced.json",
+      "sha256": "549f0938aa62b2a36160e41d942e040c7eb80003eb227e723b51949b8ba76534"
+    },
+    {
+      "path": "research/evidence/terminal/craps-dark-odds-v2/native-craps-dark-odds-loss-64-normal.command.log",
+      "sha256": "2135af909c2d847bcab60b1b37e9c5b5a14fee6dfc3f3dd6da7eb0a67371547a"
+    },
+    {
+      "path": "research/evidence/terminal/craps-dark-odds-v2/native-craps-dark-odds-loss-64-normal.json",
+      "sha256": "32e35ff86fd3d4452c53841da2c16d61c2420181a574f34d0ce3277dce2c3b25"
+    },
+    {
+      "path": "research/evidence/terminal/craps-dark-odds-v2/native-craps-dark-odds-loss-64-reduced.command.log",
+      "sha256": "379aa3dab539fff923a76ec7055d8b3f9814bf62222bcc4ab416a5fceec37cb4"
+    },
+    {
+      "path": "research/evidence/terminal/craps-dark-odds-v2/native-craps-dark-odds-loss-64-reduced.json",
+      "sha256": "15f7ca021c0f1d4650b2765bf1568f95f0840786045219c4b7e33b3e3674cc97"
+    },
+    {
+      "path": "research/evidence/terminal/craps-dark-odds-v2/native-craps-dark-odds-win-132-normal.command.log",
+      "sha256": "407f3381894bf7870925fd8ce3dfd78902ed367d7b8be8db296bbb201ec6f61d"
+    },
+    {
+      "path": "research/evidence/terminal/craps-dark-odds-v2/native-craps-dark-odds-win-132-normal.json",
+      "sha256": "3832345851c5b88e0896eb73ff0f0ded204caef06ad7aef7d960aa10ba7c1378"
+    },
+    {
+      "path": "research/evidence/terminal/craps-dark-odds-v2/native-craps-dark-odds-win-132-reduced.command.log",
+      "sha256": "ab0652a3fc036fe10872f4e0d25fe73dc0af8f8690083db6c4a57f9eb54f4197"
+    },
+    {
+      "path": "research/evidence/terminal/craps-dark-odds-v2/native-craps-dark-odds-win-132-reduced.json",
+      "sha256": "86760e5e2d90f33b13959eb79e6268150337607e5964cf3c0d9eff6f421e21e9"
+    },
+    {
+      "path": "research/evidence/terminal/craps-dark-odds-v2/native-craps-dark-odds-win-64-normal.command.log",
+      "sha256": "768c59d15a2adbd9b440be8b2ac6b38d46925d55984e2fc97502614366973552"
+    },
+    {
+      "path": "research/evidence/terminal/craps-dark-odds-v2/native-craps-dark-odds-win-64-normal.json",
+      "sha256": "68a85f521b9ca7c760b3765519eb276c82e36bf5c65947f89dbe32dd9fae5288"
+    },
+    {
+      "path": "research/evidence/terminal/craps-dark-odds-v2/native-craps-dark-odds-win-64-reduced.command.log",
+      "sha256": "9191f587a2067516d9c3d8844bfbadf3d569aebd9afdb607ac1b3d04f6b4c9fc"
+    },
+    {
+      "path": "research/evidence/terminal/craps-dark-odds-v2/native-craps-dark-odds-win-64-reduced.json",
+      "sha256": "3c8bf21af086608bef6f6b0dbae61319172bb7c25463c2953b491126dac56e9a"
+    },
+    {
+      "path": "research/evidence/terminal/craps-dark-odds-v2/native-craps-dual-odds5-132-normal.command.log",
+      "sha256": "bb8a46dd3eb6367bdda7bdabf9ddfab38f061b5989158674af4fb76885fd0f9c"
+    },
+    {
+      "path": "research/evidence/terminal/craps-dark-odds-v2/native-craps-dual-odds5-132-normal.json",
+      "sha256": "fd8a221445aed2452df6b847b5eb7d27ec3256ea726bc2763a2b1cd72f1b23ee"
+    },
+    {
+      "path": "research/evidence/terminal/craps-dark-odds-v2/native-craps-dual-odds5-132-reduced.command.log",
+      "sha256": "948bc240fe661d6ba0fd9c046657e70085cbb332b64b05a947d463cd5c3f58b4"
+    },
+    {
+      "path": "research/evidence/terminal/craps-dark-odds-v2/native-craps-dual-odds5-132-reduced.json",
+      "sha256": "0bcc51b1d349907fa6427fc87d001fd19187202d4a80e4d1d8142e6af515a595"
+    },
+    {
+      "path": "research/evidence/terminal/craps-dark-odds-v2/native-craps-dual-odds5-64-normal.command.log",
+      "sha256": "1d97ac4c304f683cdb082bf81e1eb5e7e51a4c1deb2b8bc527d5b09cd249adf9"
+    },
+    {
+      "path": "research/evidence/terminal/craps-dark-odds-v2/native-craps-dual-odds5-64-normal.json",
+      "sha256": "43345eda279045a7f3b769636ddf0a561c90aa46c0545a37098cb421cf3f9089"
+    },
+    {
+      "path": "research/evidence/terminal/craps-dark-odds-v2/native-craps-dual-odds5-64-reduced.command.log",
+      "sha256": "21395f898585cd06821dcef2a4fba253e4e1677d8963480d148ad57cdc61e35e"
+    },
+    {
+      "path": "research/evidence/terminal/craps-dark-odds-v2/native-craps-dual-odds5-64-reduced.json",
+      "sha256": "c22f4e3d7e980401ca19655d2eb692360500475fa094521a8769b45f713a0c19"
+    },
+    {
+      "path": "research/evidence/terminal/craps-dark-odds-v2/native-vim-american-roulette.command.log",
+      "sha256": "8205b88bab14f6f0383bafbbb5886abd74b845ba5da0850095e9187a93de8f8e"
+    },
+    {
+      "path": "research/evidence/terminal/craps-dark-odds-v2/native-vim-american-roulette.json",
+      "sha256": "de15778206da2872b14fbece559f0840f4904ab18d002b925277ed80c2a2547e"
+    },
+    {
+      "path": "research/evidence/terminal/craps-dark-odds-v2/native-vim-baccarat.command.log",
+      "sha256": "938d818cfc14731f10c6a8ecfc81e20ea81075cdbd6987eca3fef01abac77553"
+    },
+    {
+      "path": "research/evidence/terminal/craps-dark-odds-v2/native-vim-baccarat.json",
+      "sha256": "e8fa8ac7334c2126affc53e1bf6a23b233519e98f65432d93c38e65764ff01ee"
+    },
+    {
+      "path": "research/evidence/terminal/craps-dark-odds-v2/native-vim-blackjack.command.log",
+      "sha256": "a4644e927fc52189f205f88d0025ad18b5528690ae2c247121ca068f0a6958c0"
+    },
+    {
+      "path": "research/evidence/terminal/craps-dark-odds-v2/native-vim-blackjack.json",
+      "sha256": "ab63a0ed81cb0b382e4fe76d7d9332212d4faf40b8a67c47a23cf32c602debb7"
+    },
+    {
+      "path": "research/evidence/terminal/craps-dark-odds-v2/native-vim-craps.command.log",
+      "sha256": "20d03b2d9006ee30616ce0021e53c3c7de6a90cf6c92d504a9ef0daa9f4792f4"
+    },
+    {
+      "path": "research/evidence/terminal/craps-dark-odds-v2/native-vim-craps.json",
+      "sha256": "fdec09d32ac01fd0213133e1cbeb45d19a66699eaceac89cfd1aa6d4d629318b"
+    },
+    {
+      "path": "research/evidence/terminal/craps-dark-odds-v2/native-vim-dragon-tiger.command.log",
+      "sha256": "e99e44352b093e00bbbe545dc16d4299c7d3d1086f47aea41373f6e85ea73b5f"
+    },
+    {
+      "path": "research/evidence/terminal/craps-dark-odds-v2/native-vim-dragon-tiger.json",
+      "sha256": "8cd698c5fc9ada907750fed61dbb12682a485efffb0ac4ac0a49b19838d7a112"
+    },
+    {
+      "path": "research/evidence/terminal/craps-dark-odds-v2/native-vim-dream-catcher.command.log",
+      "sha256": "e590d79313de41d72785dd43ce2074baf600ce6bb25e1665e9cdf73c9b1c735c"
+    },
+    {
+      "path": "research/evidence/terminal/craps-dark-odds-v2/native-vim-dream-catcher.json",
+      "sha256": "4c2a70431b452b13e5e4a6c15726f3428ca35c5b0cadf4bca2d60a4dab09893b"
+    },
+    {
+      "path": "research/evidence/terminal/craps-dark-odds-v2/native-vim-golden-wealth-baccarat.command.log",
+      "sha256": "6ec5f18a0aa6ca7580fc37099bfd3ee2aea92cf9f409837769ab9a4c4f474d8f"
+    },
+    {
+      "path": "research/evidence/terminal/craps-dark-odds-v2/native-vim-golden-wealth-baccarat.json",
+      "sha256": "9e05d5f3184d8e98ad63be7823b28eab4c2b9c6eb57faf675c12afa911968144"
+    },
+    {
+      "path": "research/evidence/terminal/craps-dark-odds-v2/native-vim-lightning-baccarat.command.log",
+      "sha256": "d3a4d276c6465f57336edbf87e4344042b3cb05aaed866ee706459915b249f26"
+    },
+    {
+      "path": "research/evidence/terminal/craps-dark-odds-v2/native-vim-lightning-baccarat.json",
+      "sha256": "dec9490c4eda9d18f177c4b897f525ea6db9b3e36ef386faaf50830e20322701"
+    },
+    {
+      "path": "research/evidence/terminal/craps-dark-odds-v2/native-vim-lightning-blackjack.command.log",
+      "sha256": "aee05c5a114f1e0ee5812aaf487ae27a9453a008b0eb5e8ffa51ce98cb779a13"
+    },
+    {
+      "path": "research/evidence/terminal/craps-dark-odds-v2/native-vim-lightning-blackjack.json",
+      "sha256": "d3aadd70354cab99385bbd99f309f1368df0fc1839486633366bd1407b90672e"
+    },
+    {
+      "path": "research/evidence/terminal/craps-dark-odds-v2/native-vim-mega-ball.command.log",
+      "sha256": "9c68712aea6478ab418af5e07f69b9f224ce7fb999691c7973c56fb40566b54b"
+    },
+    {
+      "path": "research/evidence/terminal/craps-dark-odds-v2/native-vim-mega-ball.json",
+      "sha256": "963ed3570774430c728f57b276b0eb20bde344d535d5d2f38fe58676bc950637"
+    },
+    {
+      "path": "research/evidence/terminal/craps-dark-odds-v2/native-vim-xxxtreme-lightning-roulette.command.log",
+      "sha256": "fc7f5beb79ced64b23df14464d6b983067d6846dab8b280e42b7da62ef049dae"
+    },
+    {
+      "path": "research/evidence/terminal/craps-dark-odds-v2/native-vim-xxxtreme-lightning-roulette.json",
+      "sha256": "3234dde96e91872f96abe074f3d77579a961333b1e48e3972a71024eba5c27c0"
+    },
+    {
+      "path": "research/evidence/terminal/craps-dark-odds-v2/process-commands.json",
+      "sha256": "9c3b2c1999fadf2cb2ac9181802c4db158f71e3effb5f3c303cdc7f8065ce3ae"
+    },
+    {
+      "path": "research/evidence/terminal/craps-dark-odds-v2/publish.py",
+      "sha256": "ea80fa9b68919839cb549e4e84ae4c55807c051cdde64ad3ad9b574fda1c49d9"
+    },
+    {
+      "path": "research/evidence/terminal/craps-dark-odds-v2/read-colors.mjs",
+      "sha256": "49ef170ce51834786cf78171f92bef1ceef077cdbd3d35646bb1df6176255b2b"
+    },
+    {
+      "path": "research/evidence/terminal/craps-dark-odds-v2/read-dark-colors.mjs",
+      "sha256": "532671a8293bc2974fb19793980852274b464248125644dda6185a77fb36ff59"
+    },
+    {
+      "path": "research/evidence/terminal/craps-dark-odds-v2/regression-admission.json",
+      "sha256": "49607d92c2c0971cdd3a7cde0f91f4489a031e91320b439359c4dcd39de68cf7"
+    },
+    {
+      "path": "research/evidence/terminal/craps-dark-odds-v2/scenario-selection.json",
+      "sha256": "af7d6ae36a653e6cd0d8219658063b8e941771dde09638a5ae73b147b4cd172f"
+    },
+    {
+      "path": "research/evidence/terminal/craps-dark-odds-v2/selected-regressions.json",
+      "sha256": "a64fcca112c078e576f443765955060c5de92a0e73434b29d72df980bced0599"
+    },
+    {
+      "path": "research/evidence/terminal/craps-dark-odds-v2/verify-dark.py",
+      "sha256": "0d4e7b9cebdf41ebfa42490963ba8a963cd574f664f407eb996f5bfab52686e3"
+    },
+    {
+      "path": "research/evidence/terminal/craps-dark-odds-v2/verify-focused.py",
+      "sha256": "5485f32a04b9d1436014bba5152d96a2d4686c4bb9ac5b96694342e075c83dc6"
+    },
+    {
+      "path": "research/evidence/terminal/craps-dark-odds-v2/verify-regressions.py",
+      "sha256": "a2a001806145d4323ea41a98fb10e32298a6e075c5abacf8185794f2e01ef73e"
+    }
+  ]
+}

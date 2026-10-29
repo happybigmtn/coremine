@@ -1,0 +1,74 @@
+{
+  "schema_version": 1,
+  "game_id": "baccarat",
+  "observation_mode": "normal-demo",
+  "source_build": "rngbaccara.regular.52e67a61",
+  "source_sha256": "b186f40e14e24c30312ebe43bbdf1acea58c9e93a6370a00952bb36afde95dd1",
+  "raw_root": "research/evidence/parallel-baccarat-v1",
+  "fixture": "games/baccarat/fixtures/ordinary-player-banker-banker-six-52e67a61.json",
+  "fixture_sha256": "20e0ca33a922f244b7babe0a9c14f1232afa546e0ea3c33a4676c09bc08b5689",
+  "request_index": 51,
+  "result_index": 53,
+  "correlation": {
+    "reply_owns_request": true,
+    "same_source_socket": true,
+    "same_wallet_account": true
+  },
+  "amounts": {
+    "initial_cents": 100000,
+    "placed_cents": 200,
+    "pre_credit_balance_cents": 99800,
+    "gross_cents": 195,
+    "net_cents": -5,
+    "restored_balance_cents": 99995
+  },
+  "cards": [
+    "JS",
+    "QC",
+    "4H",
+    "6H",
+    "TC"
+  ],
+  "round": {
+    "initial": 51,
+    "final": 52
+  },
+  "shoe": {
+    "before": 161,
+    "after": 156
+  },
+  "normal_timestamped_frames": 1758,
+  "cdn_records": 21,
+  "raw_binding": {
+    "network.json": "25f227832cb8b4be35d00dedd009bf884408539ae0fcc71a0e25dab5cfdb8293",
+    "recording.json": "e93f82c64919419074fbd4cc3144a1b6eca6ddc1489299f080e0f5ef6fa7ea35",
+    "driver.mjs": "d4a3b4a322bab4a3f8d04e15b8820e9bcaa8bdad22764e6da9eda4c5e61f656d",
+    "ownership.json": "005a66a3921bd0599b91a59a73208686f3dbf0defeca373ef1ed4c69307e1344",
+    "scene-approved.json": "c15925a548a05f4d22e9aa88c5a3fef2b88478e5a11dea8e7654271c23214d7b",
+    "final-observed-state.json": "0151dcc37fca5ed85b65b60e01d3c7454542a0e0a3b871cf93b0cbd6d19168ab",
+    "final-observed-state.png": "b1e678f1015f528cea2fe1b042589c7368da869bafa131e8ec23850e4e1152e5",
+    "rea-inspection.json": "5701d1d276da9a03f78867a33b565cd0bec088ce27e70fd347778810fd4e8879",
+    "owned-browser-cleanup.json": "7e4732f0bd0d1e221cf0b7d28add251492d539aaef340539af698e39c492cd33",
+    "launch-failure.json": "9dd25980ff55d798c274f17d758503382461d9c557857716e155d4cd315b955a"
+  },
+  "capture_state": "ordinary mixed paid settlement corroborated by literal request/result, same-account wallet and restored-control DOM/screenshot; collector readiness failure retained",
+  "specification_state": "bounded mapped slice; full parity open",
+  "terminal_state": "implementation and tests prepared; root exact candidate validation pending",
+  "engine_integration_state": "deferred",
+  "failures": [
+    {
+      "attempt": "v1",
+      "reason": "collector required footer0 after source changed to LAST WIN195c; full normal recording and final readbacks retained"
+    },
+    {
+      "attempt": "attempt2",
+      "reason": "loading-only; no paid hand or controls; browser closed normally"
+    }
+  ],
+  "ordinary_controls": "post-settlement REBET enabled observed; no REBET/Undo/Double actions completed",
+  "variants": "Commission A only; no NoCommission/sibling inheritance",
+  "instrumentation": "passive CDP Network/Runtime DOM read-only/screencast; no debugger/interception/timing/outcome patches",
+  "installed_rea": "6.2.0",
+  "source_docs_rea": "6.4.0 separately identified, not installed authority",
+  "independent_review": "not performed; primary agent evidence review only"
+}

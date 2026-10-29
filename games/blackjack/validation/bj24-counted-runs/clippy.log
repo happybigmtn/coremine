@@ -1,0 +1,84 @@
+    Checking edge-math v0.1.0 (/home/edgedev/Projects/edge-worktrees/codex-blackjack/crates/edge-math)
+    Checking craps-terminal v0.1.0 (/home/edgedev/Projects/edge-worktrees/codex-blackjack)
+    Checking edge-table-server v0.1.0 (/home/edgedev/Projects/edge-worktrees/codex-blackjack/crates/edge-table-server)
+error: used `expect()` on a `Result` value
+  --> crates/edge-table-server/tests/blackjack_browser_seed.rs:98:21
+   |
+98 |     let mut first = opening(&seed_of(SEED_HEX)).expect("the first pinned opening");
+   |                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+   |
+   = note: if this value is an `Err`, it will panic
+   = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.94.0/index.html#expect_used
+   = note: `-D clippy::expect-used` implied by `-D warnings`
+   = help: to override `-D warnings` add `#[allow(clippy::expect_used)]`
+
+error: used `expect()` on a `Result` value
+  --> crates/edge-table-server/tests/blackjack_browser_seed.rs:99:22
+   |
+99 |     let mut second = opening(&seed_of(HOLE_SEED_HEX)).expect("the second pinned opening");
+   |                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+   |
+   = note: if this value is an `Err`, it will panic
+   = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.94.0/index.html#expect_used
+
+error: used `expect()` on a `Result` value
+   --> crates/edge-table-server/tests/blackjack_browser_seed.rs:113:9
+    |
+113 | /         table
+114 | |             .decide(Decision::DeclineInsurance)
+115 | |             .expect("insurance can be declined");
+    | |________________________________________________^
+    |
+    = note: if this value is an `Err`, it will panic
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.94.0/index.html#expect_used
+
+error: used `expect()` on a `Result` value
+   --> crates/edge-table-server/tests/blackjack_browser_seed.rs:123:17
+    |
+123 |     let first = opening(&seed_of(SEED_HEX)).expect("the first pinned opening");
+    |                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |
+    = note: if this value is an `Err`, it will panic
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.94.0/index.html#expect_used
+
+error: used `expect()` on an `Option` value
+   --> crates/edge-table-server/tests/blackjack_browser_seed.rs:124:17
+    |
+124 |       let found = (0..=u8::MAX)
+    |  _________________^
+125 | |         .flat_map(|low| (0..=u8::MAX).map(move |high| (low, high)))
+126 | |         .find_map(|(low, high)| {
+127 | |             let mut seed = [0x5a; 32];
+...   |
+139 | |         })
+140 | |         .expect("a matching opening in 65536 seeds");
+    | |____________________________________________________^
+    |
+    = note: if this value is `None`, it will panic
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.94.0/index.html#expect_used
+
+error: use of `println!`
+   --> crates/edge-table-server/tests/blackjack_browser_seed.rs:141:5
+    |
+141 | /     println!(
+142 | |         "first dealer {:?}, player {:?}",
+143 | |         first.dealer, first.seats[SEAT].hands[0].cards
+144 | |     );
+    | |_____^
+    |
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.94.0/index.html#print_stdout
+    = note: requested on the command line with `-D clippy::print-stdout`
+
+error: use of `println!`
+   --> crates/edge-table-server/tests/blackjack_browser_seed.rs:145:5
+    |
+145 | /     println!(
+146 | |         "second seed {}, dealer {:?}, player {:?}",
+147 | |         found.0, found.1.dealer, found.1.seats[SEAT].hands[0].cards
+148 | |     );
+    | |_____^
+    |
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.94.0/index.html#print_stdout
+
+error: could not compile `edge-table-server` (test "blackjack_browser_seed") due to 7 previous errors
+warning: build failed, waiting for other jobs to finish...

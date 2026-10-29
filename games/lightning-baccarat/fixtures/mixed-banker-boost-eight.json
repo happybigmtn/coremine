@@ -1,0 +1,83 @@
+{
+  "schema_version": 1,
+  "game_id": "lightning-baccarat",
+  "fixture_id": "mixed-banker-boost-eight",
+  "observation_mode": "normal-demo",
+  "initial_balance_cents": 99595,
+  "initial_round": 23,
+  "book": {
+    "player": 100,
+    "banker": 100,
+    "tie": 100,
+    "player_pair": 100,
+    "banker_pair": 100
+  },
+  "round": {
+    "hand": {
+      "player": [
+        {
+          "rank": 4,
+          "suit": 2
+        },
+        {
+          "rank": 12,
+          "suit": 3
+        },
+        {
+          "rank": 7,
+          "suit": 1
+        }
+      ],
+      "banker": [
+        {
+          "rank": 13,
+          "suit": 3
+        },
+        {
+          "rank": 4,
+          "suit": 1
+        },
+        {
+          "rank": 8,
+          "suit": 2
+        }
+      ],
+      "winner": "Banker",
+      "natural": false
+    },
+    "lightning": [
+      {
+        "card": {
+          "rank": 8,
+          "suit": 3
+        },
+        "multiplier": 3
+      },
+      {
+        "card": {
+          "rank": 13,
+          "suit": 3
+        },
+        "multiplier": 8
+      },
+      {
+        "card": {
+          "rank": 6,
+          "suit": 1
+        },
+        "multiplier": 3
+      },
+      {
+        "card": {
+          "rank": 1,
+          "suit": 3
+        },
+        "multiplier": 3
+      }
+    ]
+  },
+  "after_place_balance_cents": 98995,
+  "gross_cents": 895,
+  "settled_balance_cents": 99890,
+  "initial_cards_dealt": 122
+}

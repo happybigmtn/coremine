@@ -1,0 +1,127 @@
+{
+ "desktop": {
+  "chip": [
+   625,
+   757
+  ],
+  "bets": {
+   "dragon": [
+    380,
+    575
+   ],
+   "tiger": [
+    1060,
+    575
+   ],
+   "tie": [
+    720,
+    500
+   ],
+   "suited": [
+    720,
+    575
+   ]
+  },
+  "touch": false,
+  "sc": {
+   "w": 1440,
+   "h": 900
+  }
+ },
+ "portrait": {
+  "frac": true,
+  "chip": [
+   0.27692307692307694,
+   0,
+   55
+  ],
+  "bets": {
+   "dragon": [
+    0.1794871794871795,
+    0.8360450563204005
+   ],
+   "tiger": [
+    0.823076923076923,
+    0.8360450563204005
+   ],
+   "tie": [
+    0.49743589743589745,
+    0.6145181476846058
+   ],
+   "suited": [
+    0.49743589743589745,
+    0.7259073842302879
+   ]
+  },
+  "touch": false,
+  "sc": {
+   "w": 780,
+   "h": 1688
+  },
+  "note": "mouse events on the emulated phone viewport: CDP touch events did not register while the driver session also enabled touch emulation"
+ },
+ "small": {
+  "frac": true,
+  "chip": [
+   0.4340277777777778,
+   0,
+   54
+  ],
+  "bets": {
+   "dragon": [
+    0.2638888888888889,
+    0.6820987654320988
+   ],
+   "tiger": [
+    0.7361111111111112,
+    0.6820987654320988
+   ],
+   "tie": [
+    0.5,
+    0.5895061728395061
+   ],
+   "suited": [
+    0.5,
+    0.6820987654320988
+   ]
+  },
+  "touch": false,
+  "sc": {
+   "w": 1024,
+   "h": 768
+  },
+  "note": "fractions of the 16:9 canvas from the desktop stills; chip tray offset from the canvas bottom scaled by width (1024/1440)"
+ },
+ "landscape": {
+  "frac": true,
+  "chip": [
+   0.4277251184834123,
+   0,
+   57
+  ],
+  "bets": {
+   "dragon": [
+    0.2950236966824645,
+    0.6028985507246377
+   ],
+   "tiger": [
+    0.7049763033175356,
+    0.6028985507246377
+   ],
+   "tie": [
+    0.5,
+    0.4811594202898551
+   ],
+   "suited": [
+    0.5,
+    0.5971014492753624
+   ]
+  },
+  "touch": false,
+  "sc": {
+   "w": 1688,
+   "h": 780
+  },
+  "note": "fractions of the canvas from layout/landscape-idle.png; mouse events on the emulated phone viewport"
+ }
+}

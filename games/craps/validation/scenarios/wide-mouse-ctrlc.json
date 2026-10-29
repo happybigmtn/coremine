@@ -1,0 +1,41 @@
+{
+  "executable": "/home/r/Coding/Evolution/target/debug/evolution-terminal",
+  "arguments": [
+    "--game",
+    "craps",
+    "--seed",
+    "42"
+  ],
+  "working_directory": "/home/r/Coding/Evolution",
+  "environment": {
+    "TERM": "xterm-256color",
+    "COLORTERM": "truecolor"
+  },
+  "terminal": {
+    "columns": 132,
+    "rows": 40,
+    "scrollback": 100
+  },
+  "events": [
+    {
+      "at_ms": 300,
+      "type": "input",
+      "data": "\u001b[<0;40;26M\u001b[<0;40;26m"
+    },
+    {
+      "at_ms": 700,
+      "type": "input",
+      "data": "\u0003"
+    }
+  ],
+  "timeout_ms": 12000,
+  "idle_timeout_ms": 12000,
+  "settle_ms": 150,
+  "limits": {
+    "output_bytes": 1500000,
+    "files": 100,
+    "file_bytes": 1000000,
+    "processes": 100,
+    "filesystem_depth": 2
+  }
+}

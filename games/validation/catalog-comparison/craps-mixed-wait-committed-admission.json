@@ -1,0 +1,27 @@
+{
+  "schema_version": 1,
+  "implementation_commit": "6cd16d1696142cdc1c2dae8d696e94c9290a851d",
+  "binary_sha256": "bf5c91b2ad622c47bfc1975e5b695331705ea7de5d3700105e9c85636be10f4b",
+  "source_and_tests_digest": "dbb9cbdd96b13411e4be485f62663510878006f33dc9d1ccc83ac41828a21bfd",
+  "guarded_input_count": 314,
+  "all_guarded_git_blobs_match": true,
+  "all_guarded_working_bytes_match": true,
+  "source_index": {
+    "path": "games/validation/catalog-comparison/craps-mixed-wait-evidence.json",
+    "sha256": "ddb87adf5d13b93ec7d447cae70fec847ebebdef5db85f2566b274de3b68a5ce"
+  },
+  "admission": {
+    "path": "games/validation/catalog-comparison/craps-mixed-wait-admission.json",
+    "sha256": "7ee3fb2237e87ecaade4711a57b959bfe60248b671e4f47fbb844088d1ddc7c6"
+  },
+  "stable_executable": "target/evolution-terminal-verified",
+  "previous_executable": "target/evolution-terminal-before-board-wait-a6d74f7e",
+  "independent_copy_verified": true,
+  "validation": "276tests/strictClippy/build,36actualREAprocesses,345semanticchecks,43SGRreadbacks,48kernelTTYcases",
+  "completion_states": {
+    "capture": "Independent6bbff49952/1325verified;1273open; mixed three-round prefix unresolved at end",
+    "specification": "Named standing-wager journey and adaptations mapped; full pack partial",
+    "terminal": "Named native slice qualified; full eleven-game fidelity open",
+    "engine_integration": "Deferred; no PaperRNG/EDGE/onchain changes"
+  }
+}

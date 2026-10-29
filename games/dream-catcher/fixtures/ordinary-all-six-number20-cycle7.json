@@ -1,0 +1,49 @@
+{
+  "schema_version": 1,
+  "game_id": "dream-catcher",
+  "observation_mode": "normal-demo",
+  "initial_balance_cents": 99770,
+  "after_place_balance_cents": 99710,
+  "final_balance_cents": 99920,
+  "gross_return_cents": 210,
+  "net_cents": 150,
+  "bets": [
+    {
+      "bet": "One",
+      "stake_cents": 10
+    },
+    {
+      "bet": "Two",
+      "stake_cents": 10
+    },
+    {
+      "bet": "Five",
+      "stake_cents": 10
+    },
+    {
+      "bet": "Ten",
+      "stake_cents": 10
+    },
+    {
+      "bet": "Twenty",
+      "stake_cents": 10
+    },
+    {
+      "bet": "Forty",
+      "stake_cents": 10
+    }
+  ],
+  "round": {
+    "spins": [
+      {
+        "kind": "number",
+        "value": "Twenty"
+      }
+    ]
+  },
+  "evidence": [
+    "games/validation/catalog-comparison/dream-multiplier-followup.json#cycle-7",
+    "research/evidence/catalog-comparison/dream-multiplier/session-1/cycle-7-fresh-private-result.state.json",
+    "research/evidence/catalog-comparison/dream-multiplier/session-1/cycle-7-settled.state.json"
+  ]
+}

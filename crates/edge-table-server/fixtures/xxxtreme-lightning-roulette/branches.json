@@ -1,0 +1,99 @@
+{
+  "book": {
+    "chip": 10,
+    "note": "every spin plays one chip on red; spin n is the n-th commit after open_table",
+    "target": "red"
+  },
+  "generator": "tests/xxxtreme_lightning_roulette_branches.rs search()",
+  "ledger": {
+    "backend": "local development",
+    "clock": 1792000000,
+    "seed": "07 × 32"
+  },
+  "schema": 1,
+  "spins": [
+    {
+      "book_id": "1",
+      "branch": "strikes_only",
+      "forks": 0,
+      "hit": null,
+      "pocket": "17",
+      "restrikes": 0,
+      "spin": 1,
+      "struck": 2
+    },
+    {
+      "book_id": "17",
+      "branch": "one_fork",
+      "forks": 1,
+      "hit": null,
+      "pocket": "16",
+      "restrikes": 0,
+      "spin": 17,
+      "struck": 5
+    },
+    {
+      "book_id": "46",
+      "branch": "three_forks",
+      "forks": 3,
+      "hit": null,
+      "pocket": "7",
+      "restrikes": 0,
+      "spin": 46,
+      "struck": 5
+    },
+    {
+      "book_id": "6",
+      "branch": "five_forks",
+      "forks": 5,
+      "hit": null,
+      "pocket": "6",
+      "restrikes": 0,
+      "spin": 6,
+      "struck": 9
+    },
+    {
+      "book_id": "3",
+      "branch": "restrike",
+      "forks": 0,
+      "hit": null,
+      "pocket": "8",
+      "restrikes": 1,
+      "spin": 3,
+      "struck": 4
+    },
+    {
+      "book_id": "7",
+      "branch": "forks_and_restrike",
+      "forks": 1,
+      "hit": null,
+      "pocket": "21",
+      "restrikes": 1,
+      "spin": 7,
+      "struck": 6
+    },
+    {
+      "book_id": "8",
+      "branch": "struck_hit",
+      "forks": 0,
+      "hit": {
+        "tier": "strike",
+        "value": 300
+      },
+      "pocket": "5",
+      "restrikes": 0,
+      "spin": 8,
+      "struck": 4
+    },
+    {
+      "book_id": "6",
+      "branch": "struck_zero",
+      "forks": 5,
+      "hit": null,
+      "pocket": "6",
+      "restrikes": 0,
+      "spin": 6,
+      "struck": 9
+    }
+  ]
+}

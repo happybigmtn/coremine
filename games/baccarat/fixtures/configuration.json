@@ -1,0 +1,694 @@
+{
+  "tie_pays_9_to_1": false,
+  "chip_amounts": [],
+  "configurations": {
+    "commissionSetup": {
+      "E": {
+        "bet_limits": {
+          "EitherPair": {
+            "min": 1,
+            "max": 2500
+          },
+          "Player": {
+            "min": 1,
+            "max": 10000
+          },
+          "PerfectPair": {
+            "min": 0.5,
+            "max": 100
+          },
+          "BankerBonus": {
+            "min": 0.5,
+            "max": 500
+          },
+          "PlayerPair": {
+            "min": 1,
+            "max": 2500
+          },
+          "BankerPair": {
+            "min": 1,
+            "max": 2500
+          },
+          "PlayerBonus": {
+            "min": 0.5,
+            "max": 500
+          },
+          "Banker": {
+            "min": 1,
+            "max": 10000
+          },
+          "Tie": {
+            "min": 1,
+            "max": 2500
+          }
+        },
+        "coefficient_reductions": {
+          "PerfectPair": 0.5,
+          "BankerBonus": 0.5,
+          "SuperSix": 0.5,
+          "PlayerBonus": 0.5
+        },
+        "initial_cards_left": 223,
+        "initial_stats": {
+          "gameCount": 36,
+          "playerWins": 26,
+          "bankerWins": 8,
+          "ties": 2,
+          "playerPairs": 5,
+          "bankerPairs": 2
+        }
+      },
+      "F": {
+        "bet_limits": {
+          "EitherPair": {
+            "min": 1,
+            "max": 2500
+          },
+          "Player": {
+            "min": 1,
+            "max": 10000
+          },
+          "PerfectPair": {
+            "min": 0.5,
+            "max": 100
+          },
+          "BankerBonus": {
+            "min": 0.5,
+            "max": 500
+          },
+          "PlayerPair": {
+            "min": 1,
+            "max": 2500
+          },
+          "BankerPair": {
+            "min": 1,
+            "max": 2500
+          },
+          "PlayerBonus": {
+            "min": 0.5,
+            "max": 500
+          },
+          "Banker": {
+            "min": 1,
+            "max": 10000
+          },
+          "Tie": {
+            "min": 1,
+            "max": 2500
+          }
+        },
+        "coefficient_reductions": {
+          "PerfectPair": 0.5,
+          "BankerBonus": 0.5,
+          "SuperSix": 0.5,
+          "PlayerBonus": 0.5
+        },
+        "initial_cards_left": 388,
+        "initial_stats": {
+          "gameCount": 5,
+          "playerWins": 3,
+          "bankerWins": 2,
+          "ties": 0,
+          "playerPairs": 0,
+          "bankerPairs": 0
+        }
+      },
+      "A": {
+        "bet_limits": {
+          "EitherPair": {
+            "min": 1,
+            "max": 2500
+          },
+          "Player": {
+            "min": 1,
+            "max": 10000
+          },
+          "PerfectPair": {
+            "min": 0.5,
+            "max": 100
+          },
+          "BankerBonus": {
+            "min": 0.5,
+            "max": 500
+          },
+          "PlayerPair": {
+            "min": 1,
+            "max": 2500
+          },
+          "BankerPair": {
+            "min": 1,
+            "max": 2500
+          },
+          "PlayerBonus": {
+            "min": 0.5,
+            "max": 500
+          },
+          "Banker": {
+            "min": 1,
+            "max": 10000
+          },
+          "Tie": {
+            "min": 1,
+            "max": 2500
+          }
+        },
+        "coefficient_reductions": {
+          "PerfectPair": 0.5,
+          "BankerBonus": 0.5,
+          "SuperSix": 0.5,
+          "PlayerBonus": 0.5
+        },
+        "initial_cards_left": 374,
+        "initial_stats": {
+          "gameCount": 7,
+          "playerWins": 2,
+          "bankerWins": 5,
+          "ties": 0,
+          "playerPairs": 1,
+          "bankerPairs": 0
+        }
+      },
+      "B": {
+        "bet_limits": {
+          "EitherPair": {
+            "min": 1,
+            "max": 2500
+          },
+          "Player": {
+            "min": 1,
+            "max": 10000
+          },
+          "PerfectPair": {
+            "min": 0.5,
+            "max": 100
+          },
+          "BankerBonus": {
+            "min": 0.5,
+            "max": 500
+          },
+          "PlayerPair": {
+            "min": 1,
+            "max": 2500
+          },
+          "BankerPair": {
+            "min": 1,
+            "max": 2500
+          },
+          "PlayerBonus": {
+            "min": 0.5,
+            "max": 500
+          },
+          "Banker": {
+            "min": 1,
+            "max": 10000
+          },
+          "Tie": {
+            "min": 1,
+            "max": 2500
+          }
+        },
+        "coefficient_reductions": {
+          "PerfectPair": 0.5,
+          "BankerBonus": 0.5,
+          "SuperSix": 0.5,
+          "PlayerBonus": 0.5
+        },
+        "initial_cards_left": 300,
+        "initial_stats": {
+          "gameCount": 24,
+          "playerWins": 12,
+          "bankerWins": 10,
+          "ties": 2,
+          "playerPairs": 2,
+          "bankerPairs": 3
+        }
+      },
+      "C": {
+        "bet_limits": {
+          "EitherPair": {
+            "min": 1,
+            "max": 2500
+          },
+          "Player": {
+            "min": 1,
+            "max": 10000
+          },
+          "PerfectPair": {
+            "min": 0.5,
+            "max": 100
+          },
+          "BankerBonus": {
+            "min": 0.5,
+            "max": 500
+          },
+          "PlayerPair": {
+            "min": 1,
+            "max": 2500
+          },
+          "BankerPair": {
+            "min": 1,
+            "max": 2500
+          },
+          "PlayerBonus": {
+            "min": 0.5,
+            "max": 500
+          },
+          "Banker": {
+            "min": 1,
+            "max": 10000
+          },
+          "Tie": {
+            "min": 1,
+            "max": 2500
+          }
+        },
+        "coefficient_reductions": {
+          "PerfectPair": 0.5,
+          "BankerBonus": 0.5,
+          "SuperSix": 0.5,
+          "PlayerBonus": 0.5
+        },
+        "initial_cards_left": 391,
+        "initial_stats": {
+          "gameCount": 5,
+          "playerWins": 3,
+          "bankerWins": 2,
+          "ties": 0,
+          "playerPairs": 0,
+          "bankerPairs": 0
+        }
+      },
+      "D": {
+        "bet_limits": {
+          "EitherPair": {
+            "min": 1,
+            "max": 2500
+          },
+          "Player": {
+            "min": 1,
+            "max": 10000
+          },
+          "PerfectPair": {
+            "min": 0.5,
+            "max": 100
+          },
+          "BankerBonus": {
+            "min": 0.5,
+            "max": 500
+          },
+          "PlayerPair": {
+            "min": 1,
+            "max": 2500
+          },
+          "BankerPair": {
+            "min": 1,
+            "max": 2500
+          },
+          "PlayerBonus": {
+            "min": 0.5,
+            "max": 500
+          },
+          "Banker": {
+            "min": 1,
+            "max": 10000
+          },
+          "Tie": {
+            "min": 1,
+            "max": 2500
+          }
+        },
+        "coefficient_reductions": {
+          "PerfectPair": 0.5,
+          "BankerBonus": 0.5,
+          "SuperSix": 0.5,
+          "PlayerBonus": 0.5
+        },
+        "initial_cards_left": 378,
+        "initial_stats": {
+          "gameCount": 5,
+          "playerWins": 2,
+          "bankerWins": 3,
+          "ties": 0,
+          "playerPairs": 0,
+          "bankerPairs": 0
+        }
+      }
+    },
+    "noCommissionSetup": {
+      "J": {
+        "bet_limits": {
+          "EitherPair": {
+            "min": 1,
+            "max": 2500
+          },
+          "Player": {
+            "min": 1,
+            "max": 10000
+          },
+          "PerfectPair": {
+            "min": 0.5,
+            "max": 100
+          },
+          "BankerBonus": {
+            "min": 0.5,
+            "max": 500
+          },
+          "PlayerPair": {
+            "min": 1,
+            "max": 2500
+          },
+          "BankerPair": {
+            "min": 1,
+            "max": 2500
+          },
+          "SuperSix": {
+            "min": 0.5,
+            "max": 250
+          },
+          "PlayerBonus": {
+            "min": 0.5,
+            "max": 500
+          },
+          "Banker": {
+            "min": 1,
+            "max": 10000
+          },
+          "Tie": {
+            "min": 1,
+            "max": 2500
+          }
+        },
+        "coefficient_reductions": {
+          "PerfectPair": 0.5,
+          "BankerBonus": 0.5,
+          "SuperSix": 0.5,
+          "PlayerBonus": 0.5
+        },
+        "initial_cards_left": 0,
+        "initial_stats": {
+          "gameCount": 0,
+          "playerWins": 0,
+          "bankerWins": 0,
+          "ties": 0,
+          "playerPairs": 0,
+          "bankerPairs": 0
+        }
+      },
+      "I": {
+        "bet_limits": {
+          "EitherPair": {
+            "min": 1,
+            "max": 2500
+          },
+          "Player": {
+            "min": 1,
+            "max": 10000
+          },
+          "PerfectPair": {
+            "min": 0.5,
+            "max": 100
+          },
+          "BankerBonus": {
+            "min": 0.5,
+            "max": 500
+          },
+          "PlayerPair": {
+            "min": 1,
+            "max": 2500
+          },
+          "BankerPair": {
+            "min": 1,
+            "max": 2500
+          },
+          "SuperSix": {
+            "min": 0.5,
+            "max": 250
+          },
+          "PlayerBonus": {
+            "min": 0.5,
+            "max": 500
+          },
+          "Banker": {
+            "min": 1,
+            "max": 10000
+          },
+          "Tie": {
+            "min": 1,
+            "max": 2500
+          }
+        },
+        "coefficient_reductions": {
+          "PerfectPair": 0.5,
+          "BankerBonus": 0.5,
+          "SuperSix": 0.5,
+          "PlayerBonus": 0.5
+        },
+        "initial_cards_left": 0,
+        "initial_stats": {
+          "gameCount": 0,
+          "playerWins": 0,
+          "bankerWins": 0,
+          "ties": 0,
+          "playerPairs": 0,
+          "bankerPairs": 0
+        }
+      },
+      "G": {
+        "bet_limits": {
+          "EitherPair": {
+            "min": 1,
+            "max": 2500
+          },
+          "Player": {
+            "min": 1,
+            "max": 10000
+          },
+          "PerfectPair": {
+            "min": 0.5,
+            "max": 100
+          },
+          "BankerBonus": {
+            "min": 0.5,
+            "max": 500
+          },
+          "PlayerPair": {
+            "min": 1,
+            "max": 2500
+          },
+          "BankerPair": {
+            "min": 1,
+            "max": 2500
+          },
+          "SuperSix": {
+            "min": 0.5,
+            "max": 250
+          },
+          "PlayerBonus": {
+            "min": 0.5,
+            "max": 500
+          },
+          "Banker": {
+            "min": 1,
+            "max": 10000
+          },
+          "Tie": {
+            "min": 1,
+            "max": 2500
+          }
+        },
+        "coefficient_reductions": {
+          "PerfectPair": 0.5,
+          "BankerBonus": 0.5,
+          "SuperSix": 0.5,
+          "PlayerBonus": 0.5
+        },
+        "initial_cards_left": 0,
+        "initial_stats": {
+          "gameCount": 0,
+          "playerWins": 0,
+          "bankerWins": 0,
+          "ties": 0,
+          "playerPairs": 0,
+          "bankerPairs": 0
+        }
+      },
+      "L": {
+        "bet_limits": {
+          "EitherPair": {
+            "min": 1,
+            "max": 2500
+          },
+          "Player": {
+            "min": 1,
+            "max": 10000
+          },
+          "PerfectPair": {
+            "min": 0.5,
+            "max": 100
+          },
+          "BankerBonus": {
+            "min": 0.5,
+            "max": 500
+          },
+          "PlayerPair": {
+            "min": 1,
+            "max": 2500
+          },
+          "BankerPair": {
+            "min": 1,
+            "max": 2500
+          },
+          "SuperSix": {
+            "min": 0.5,
+            "max": 250
+          },
+          "PlayerBonus": {
+            "min": 0.5,
+            "max": 500
+          },
+          "Banker": {
+            "min": 1,
+            "max": 10000
+          },
+          "Tie": {
+            "min": 1,
+            "max": 2500
+          }
+        },
+        "coefficient_reductions": {
+          "PerfectPair": 0.5,
+          "BankerBonus": 0.5,
+          "SuperSix": 0.5,
+          "PlayerBonus": 0.5
+        },
+        "initial_cards_left": 0,
+        "initial_stats": {
+          "gameCount": 0,
+          "playerWins": 0,
+          "bankerWins": 0,
+          "ties": 0,
+          "playerPairs": 0,
+          "bankerPairs": 0
+        }
+      },
+      "H": {
+        "bet_limits": {
+          "EitherPair": {
+            "min": 1,
+            "max": 2500
+          },
+          "Player": {
+            "min": 1,
+            "max": 10000
+          },
+          "PerfectPair": {
+            "min": 0.5,
+            "max": 100
+          },
+          "BankerBonus": {
+            "min": 0.5,
+            "max": 500
+          },
+          "PlayerPair": {
+            "min": 1,
+            "max": 2500
+          },
+          "BankerPair": {
+            "min": 1,
+            "max": 2500
+          },
+          "SuperSix": {
+            "min": 0.5,
+            "max": 250
+          },
+          "PlayerBonus": {
+            "min": 0.5,
+            "max": 500
+          },
+          "Banker": {
+            "min": 1,
+            "max": 10000
+          },
+          "Tie": {
+            "min": 1,
+            "max": 2500
+          }
+        },
+        "coefficient_reductions": {
+          "PerfectPair": 0.5,
+          "BankerBonus": 0.5,
+          "SuperSix": 0.5,
+          "PlayerBonus": 0.5
+        },
+        "initial_cards_left": 0,
+        "initial_stats": {
+          "gameCount": 0,
+          "playerWins": 0,
+          "bankerWins": 0,
+          "ties": 0,
+          "playerPairs": 0,
+          "bankerPairs": 0
+        }
+      },
+      "K": {
+        "bet_limits": {
+          "EitherPair": {
+            "min": 1,
+            "max": 2500
+          },
+          "Player": {
+            "min": 1,
+            "max": 10000
+          },
+          "PerfectPair": {
+            "min": 0.5,
+            "max": 100
+          },
+          "BankerBonus": {
+            "min": 0.5,
+            "max": 500
+          },
+          "PlayerPair": {
+            "min": 1,
+            "max": 2500
+          },
+          "BankerPair": {
+            "min": 1,
+            "max": 2500
+          },
+          "SuperSix": {
+            "min": 0.5,
+            "max": 250
+          },
+          "PlayerBonus": {
+            "min": 0.5,
+            "max": 500
+          },
+          "Banker": {
+            "min": 1,
+            "max": 10000
+          },
+          "Tie": {
+            "min": 1,
+            "max": 2500
+          }
+        },
+        "coefficient_reductions": {
+          "PerfectPair": 0.5,
+          "BankerBonus": 0.5,
+          "SuperSix": 0.5,
+          "PlayerBonus": 0.5
+        },
+        "initial_cards_left": 0,
+        "initial_stats": {
+          "gameCount": 0,
+          "playerWins": 0,
+          "bankerWins": 0,
+          "ties": 0,
+          "playerPairs": 0,
+          "bankerPairs": 0
+        }
+      }
+    }
+  }
+}

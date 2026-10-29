@@ -1,0 +1,24 @@
+   Compiling craps-terminal v0.1.0 (/home/r/Coding/Evolution-wt/t34)
+    Finished `test` profile [unoptimized] target(s) in 0.36s
+     Running tests/lightning_blackjack_economics.rs (target-local/debug/deps/lightning_blackjack_economics-cf37fb209c48ae83)
+
+running 1 test
+test carry::journal_refuses_an_understated_or_unknown_carry_liability ... FAILED
+
+failures:
+
+---- carry::journal_refuses_an_understated_or_unknown_carry_liability stdout ----
+
+thread 'carry::journal_refuses_an_understated_or_unknown_carry_liability' (37147) panicked at tests/lightning_blackjack_economics.rs:1354:9:
+assertion `left == right` failed
+  left: Digest(93fba45b1b8a8f6cd1aa6ba867969ebd48f354853f3e9bcd9a1ce1b894a01c03)
+ right: Digest(23c01d535796e8f0cf82d19dcc6ac2d8b5544523d6da872a7d3f32404fb7be15)
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+
+failures:
+    carry::journal_refuses_an_understated_or_unknown_carry_liability
+
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 31 filtered out; finished in 0.08s
+
+error: test failed, to rerun pass `--test lightning_blackjack_economics`

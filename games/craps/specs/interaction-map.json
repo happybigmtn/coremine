@@ -1,0 +1,171 @@
+{
+  "schema_version": 1,
+  "game_id": "craps",
+  "scope": "Captured behavior carried into terminal equivalents; absence of a witness remains explicit",
+  "ledger": "../coverage.json",
+  "candidate_validation": "../../validation/index.json",
+  "mappings": [
+    {
+      "captured": "Official age attestation, launch and nested game loading",
+      "evidence": "REA page/source capture and companion launch records",
+      "terminal": "Local offline entry and catalog selector, no external launcher or authentication",
+      "owner": "src/main.rs / src/casino.rs",
+      "status": "deliberately-adapted",
+      "verification": "tests/casino.rs; suite-keyboard-menus PTY",
+      "open": "Continuous gate-to-ready animation and browser active-wager re-entry remain open"
+    },
+    {
+      "captured": "Room, close betting camera, throw camera and stable bet target labels",
+      "evidence": "Timestamped companion frames; scene-specific composed DOM canvas rectangles",
+      "terminal": "Persistent felt layout, named regions, focused selected target and bounded dice stage",
+      "owner": "src/ui.rs / src/app.rs",
+      "status": "deliberately-adapted",
+      "verification": "all_bets_remain_keyboard_reachable_and_rendered_across_sizes; actual PTY resize"
+    },
+    {
+      "captured": "Seven chip placement and all 26 legal OFF-phase base placements, each named receipt and separate .50 debit",
+      "requirements": "Each captured target's REQ.<target>.place; Come/Don't Come remain open",
+      "evidence": [
+        "../fixtures/ordinary-seven-loss-5.json",
+        "../fixtures/ordinary-mixed-off-26-total-5.json"
+      ],
+      "terminal": "b, mnemonic, Enter; shared i chip selector; table arrows/Tab and optional mouse",
+      "owner": "src/navigation.rs / src/presentation.rs / src/app.rs / src/demo.rs",
+      "status": "implemented-capture-linked",
+      "verification": "captured_ordinary_seven_loss_maps_through_native_input_and_animation; captured_mixed_roster_maps_every_debit_and_restored_book",
+      "adaptation": "Keyboard menu is a terminal input convention; chip pulse and flattened geometry replace pointer/3D placement"
+    },
+    {
+      "captured": "Initial native During Come Out false; toggle enabled and active for the captured mixed round",
+      "requirements": [
+        "REQ.control.off-come-out.operate",
+        "REQ.win.5.off-come-out",
+        "REQ.lose.5.off-come-out"
+      ],
+      "evidence": "normal-roster-reconciled-v7 initial and final native state, mixed fixture",
+      "terminal": "s, b, Escape enables the setting; Win5/Lose5 survive matching5",
+      "owner": "src/app.rs / src/demo.rs / src/ui.rs",
+      "status": "implemented-capture-linked",
+      "verification": "captured_mixed_roster_maps_every_debit_and_restored_book",
+      "open": "Other affected families, attached odds, profile persistence and temporary ten-use quota"
+    },
+    {
+      "captured": "Roll submission, locked controls, dice motion, fresh [1,4] outcome, point5 and restored betting",
+      "requirements": [
+        "REQ.animation.auto-shoot",
+        "REQ.animation.input-lock",
+        "REQ.animation.controls-restored"
+      ],
+      "evidence": "321-frame Seven round and 911-frame mixed round, received fresh native round identity plus header SVG pips",
+      "terminal": "Space submits; mutations locked; TachyonFX sweep/fade; explicit motion/reveal/settled phases; stable pips and point; betting restored",
+      "owner": "src/app.rs / src/ui.rs",
+      "status": "implemented-capture-linked",
+      "verification": "Both capture-linked journey tests; Seven capture replay PTY",
+      "adaptation": "1000/1400/2400 ms terminal stages are deliberate timing choices; skip/reduced motion settle the same outcome once"
+    },
+    {
+      "captured": "Seven loss and eight named proposition losses in mixed round, balance987, restored active9, net-4, returned0",
+      "requirements": [
+        "REQ.seven.total-5",
+        "REQ.mixed.aggregate-net-gross"
+      ],
+      "evidence": "Both ordinary semantic projections and explicit native losing spots",
+      "terminal": "Per-target loss labels, exact surviving book, table point and v results with stake/odds/gross/net",
+      "owner": "src/demo.rs / src/view.rs / src/ui.rs",
+      "status": "implemented-capture-linked",
+      "verification": "Both capture-linked journey tests; Seven capture replay PTY",
+      "open": "Ordinary winning payouts, exact fractional rounding, individual contract travel and attached-odds branches"
+    },
+    {
+      "captured": "Transient TOTAL BET0 at dice reveal, later restored TOTAL BET9",
+      "evidence": "normal-roster-reconciled-v7 fresh-result and betting-restored state hashes",
+      "terminal": "Active stake stays visible through reveal, then changes only at semantic settlement",
+      "status": "deliberately-adapted",
+      "owner": "src/app.rs / src/ui.rs",
+      "verification": "captured_mixed_roster_maps_every_debit_and_restored_book"
+    },
+    {
+      "captured": "Puck ON5, surviving Pass/Don't Pass chips and displayed take/lay odds labels 3:2 and2:3",
+      "evidence": "normal-roster-reconciled-v7 restored frame/state",
+      "terminal": "Own point per contract and o contract/odds menu",
+      "status": "implemented-with-inferred-rules",
+      "owner": "src/demo.rs / src/view.rs / src/ui.rs",
+      "verification": "Synthetic own-point and attached-odds journey matrix",
+      "open": "Actual odds attachment, exact individual travel receipts, removal/caps/working and all24 parent-point cases"
+    },
+    {
+      "captured": "My Numbers grouping/possible net, including restored seven preview -3.13",
+      "evidence": "normal-shoot-setup-v1 and mixed restored frame",
+      "terminal": "My Numbers rail, atomic keyboard group placement and local net preview",
+      "status": "implemented-with-known-uncertainty",
+      "owner": "src/app.rs / src/demo.rs / src/ui.rs",
+      "verification": "Synthetic atomic edit and accounting tests",
+      "open": "Q-POINT, Q-ROUNDING: native rounding differs on mixed preview; grouping/legal phase remains partial"
+    },
+    {
+      "captured": "28 tutorial target selections, rule hints and tutorial exit",
+      "evidence": "tutorial-roster-v1; isolated tutorial ledger group",
+      "terminal": "l opens local rule rehearsal with selected target and hypothetical total/doubles",
+      "status": "deliberately-adapted",
+      "owner": "src/app.rs / src/ui.rs",
+      "verification": "Learning balance-isolation test",
+      "open": "Browser controlled-outcome chooser was not discovered; terminal chooser is synthetic and does not prove tutorial parity"
+    },
+    {
+      "captured": "Shoot dice setting and bowl; two failed native drag attempts",
+      "evidence": "normal-manual-shoot-v1/v2; Q-MANUAL",
+      "terminal": "Automatic Space roll only",
+      "status": "omitted-pending-evidence",
+      "open": "Successful manual throw not witnessed; bounded investigation resumes after core settlement coverage"
+    },
+    {
+      "captured": "Chip palette, Repeat available, Keep Winning Bets, Easy/Full, history, limits/help, audio/fullscreen and inactivity overlays",
+      "evidence": "Ordinary controls records and tutorial/source discovery",
+      "terminal": "Shared i chip selector; r repeat, settings retention/off controls, m mode, history and ? help",
+      "status": "partially-implemented",
+      "owner": "src/app.rs / src/ui.rs / src/navigation.rs",
+      "verification": "Local controls, compact reachability and PTY tests",
+      "open": "Craps Repeat was enabled but not operated in these complete witnesses. Retention/mode transitions, full help text, exact amount entry and quota remain open. Audio/fullscreen and authenticated pause/expiry recovery are omitted. External Go Live is deliberately omitted from the offline client."
+    },
+    {
+      "captured": "Come11 win/DC loss while Pass@8 remains held; recorded debits, fresh outcome and restored controls",
+      "evidence": "../fixtures/ordinary-come11-dontcome-loss-pass8-held.json",
+      "terminal": "Schema2 held-book initialization, context c/dc betting, public dice reveal, per-contract returns and surviving chip/odds association",
+      "owner": "src/capture.rs / src/app.rs / src/demo.rs / src/ui.rs",
+      "status": "verified-capture-linked",
+      "verification": "tests/journeys.rs::ordinary_come11_capture_preserves_held_pass_book_and_actual_balance; native-craps-held-pass-come11 packaged scenario",
+      "open": "Other opening outcomes, own-point travel and odds payout witnesses remain open"
+    },
+    {
+      "captured": "Independent6bbff499 Pass8 establishment then PassOdds50/Come5/DC5 neutral travel, separate debits and late restored wallet",
+      "evidence": "../../validation/catalog-comparison/craps-contract-travel-evidence.json",
+      "ledger": "../coverage-6bbff499.json",
+      "terminal": "Keyboard-required parent odds, public dice total, numbered/compact own-point chip flights and empty parent-specific odds ratios",
+      "owner": "src/capture.rs / src/app.rs / src/ui.rs",
+      "status": "verified-capture-linked; full-parity-open",
+      "verification": "tests/craps_contract_capture.rs; six native-craps-pass8/contract5 process journeys; candidate admission separately bound",
+      "open": "All resolving outcomes, attached Come/DC odds, working settings, exact source cadence"
+    },
+    {
+      "captured": "Four ordinary Pass4 rounds:50c Pass,50c attached odds, neutral10/11, then4 returns base100+odds150; emptybook/LASTWIN250/wallet100150",
+      "evidence": "../../validation/catalog-comparison/craps-odds-resolution-evidence.json",
+      "ledger": "../coverage-6bbff499.json",
+      "terminal": "Continuous schema4 keyboard replay with parent odds input, held-only neutral turns, once-only win credit, active0 separate from returned250; finite replay refuses fallback RNG",
+      "owner": "src/capture.rs / src/app.rs / src/ui.rs",
+      "status": "verified-capture-linked; full-parity-open",
+      "verification": "tests/craps_contract_capture.rs; four native-craps-odds4-journey process scenarios; candidate admission separately bound",
+      "open": "Lay/fractional/seven-out and working/retention behaviours, exact cadence, all11fullfidelity"
+    },
+    {
+      "captured": "Ordinary three-target50c Seven/Craps/Field round;5+6, Field gross100 and two losses, wallet99950, emptybook, LASTWIN100 and Repeat/restored rack",
+      "evidence": "../../validation/catalog-comparison/craps-core-mixed-11-evidence.json",
+      "ledger": "../coverage-6bbff499.json",
+      "terminal": "b7/Enter,bx/Enter,bf/Enter then Space; own-space chips, gated dice, once-only100c credit, three separate receipts, active0 distinct from returned100 and net-50; exact chip labels, settled centered gross-win strip despite negative ticket net, center-only effects preserving net color",
+      "owner": "src/capture.rs / src/app.rs / src/demo.rs / src/ui.rs",
+      "status": "verified-capture-linked; full-parity-open",
+      "verification": "tests/craps_mixed_field_capture.rs; craps-reveal-correction-admission.json:12additionalREAprocesses/112checks and12actualcolorreadbacks on the changed candidate",
+      "open": "Physical dice/chip payout and collection transport, exact source cadence, compact simultaneous visibility and independent review. Native Rebet/Undo remain local."
+    }
+  ],
+  "authority": "Local presentation and rule hypotheses; no Evolution server or PaperRNG production authority"
+}

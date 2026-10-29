@@ -1,0 +1,127 @@
+{
+  "schema_version": 1,
+  "game_id": "craps",
+  "source_build": "rngcraps.5ddb7a72",
+  "source_sha256": "9887a144bcebc7aa505257bd737cf184e8294f95be94f9ad7de9c1b7ee77595d",
+  "observation_mode": "normal-demo",
+  "updated_utc": "2026-10-14T16:59:11.232424+00:00",
+  "status": "partial-source-capture; first-wager-acknowledgement-failed",
+  "source": {
+    "url": {
+      "origin": "https://static.egcdn.com",
+      "path": "/frontend/evo/r3/js/rngcraps.5ddb7a72.js"
+    },
+    "bytes": 1408163,
+    "path": "research/evidence/craps/rea-keep-winners-20261014-v4/cdn/9887a144bcebc7aa505257bd737cf184e8294f95be94f9ad7de9c1b7ee77595d.js",
+    "sha256": "9887a144bcebc7aa505257bd737cf184e8294f95be94f9ad7de9c1b7ee77595d",
+    "producer": "passive Network.getResponseBody"
+  },
+  "evidence": [
+    {
+      "path": "research/evidence/craps/rea-keep-winners-20261014-v4/index.json",
+      "sha256": "2717bb1c736408dc887dadea3f7026e273ba02b38b255927998808de1f7845ce"
+    },
+    {
+      "path": "research/evidence/craps/rea-keep-winners-20261014-v4/network.json",
+      "sha256": "ee0cafebb76a957e58423c66473cce3987e41ba0d1f4190f3ecf88dbc85f9c57"
+    },
+    {
+      "path": "research/evidence/craps/rea-keep-winners-20261014-v4/recording.json",
+      "sha256": "ac4fa33f0be00c16f9d272536034f92554c5c68324531f55f0aa453694c2be60"
+    },
+    {
+      "path": "research/evidence/craps/rea-keep-winners-20261014-v4/keep-winners-confirmed.json",
+      "sha256": "af7017a3aa2cd5530fea92f9faa76d095b7c14785d3d97ffff0740c92ec55294"
+    },
+    {
+      "path": "research/evidence/craps/rea-keep-winners-20261014-v4/off-come-out-confirmed.json",
+      "sha256": "ee2c6b6125c32aaec89b1697655a94afbca1227a151eb84e0a721bf12e16d899"
+    },
+    {
+      "path": "research/evidence/craps/rea-keep-winners-20261014-v4/keep-placement-scene.jpg",
+      "sha256": "21f977c0ecfee74dd9e7e2c98a202ff7b70d58bdcd5a8af7cc2bd1c7ea1c4892"
+    },
+    {
+      "path": "research/evidence/craps/rea-keep-winners-20261014-v4/frames/00529.jpg",
+      "sha256": "8c58f73b006685decb28fa142a70ab602ebe60641d1dc6e690d93a9270d4a923"
+    },
+    {
+      "path": "research/evidence/craps/rea-keep-winners-20261014-v4/cleanup-verification.json",
+      "sha256": "b0bfdcb2fb90c697ba8f9e3dd619dae3de2ed6c853fe2faa77411c3ce2014184"
+    },
+    {
+      "path": "research/evidence/craps/rea-keep-winners-20261014-v4/pose-guard-optimized/index.json",
+      "sha256": "1bd49f6532562b065225f79bba32774cc2b53eec0563985614a9b10a490b7cb0"
+    },
+    {
+      "path": "research/evidence/craps/rea-keep-winners-20261014-v4/pose-guard-optimized/benchmark.json",
+      "sha256": "8f149b2f1c2e0e331a1502741f56c88ad83fde12a0091877525fb962af1fa1dd"
+    }
+  ],
+  "observed": {
+    "frames": 544,
+    "network_events": 85,
+    "dropped_network_events": 0,
+    "unique_cdn_scripts": 23,
+    "keep_winning_bets_on": true,
+    "come_out_working": false,
+    "manual_shoot_enabled": false,
+    "accepted_bets": 0,
+    "paid_rolls": 0,
+    "initial_balance_cents": 100000,
+    "final_balance_cents": 100000,
+    "final_total_bet_cents": 0
+  },
+  "failed_input": {
+    "intended_target": "Win4",
+    "stake_cents": 50,
+    "semantic_bet_action_seen": false,
+    "stop_after_first_missing_ack": true,
+    "remaining_budget_ms": 432882,
+    "finding": "Canvas camera pose changed before input despite ready footer.",
+    "root_review": "Close-left placement scene and frame00529 personally viewed; the same canvas rectangle contains a different table pose.",
+    "fresh_frame_before_touch_ms": 203.084
+  },
+  "predecessor_erratum": {
+    "campaign": "rea-keep-winners-20261014-v3",
+    "failure_ms": 1791991157299,
+    "deadline_ms": 1791991157288,
+    "finding": "Failure11ms after hard deadline; malformed touch unproven."
+  },
+  "next_attempt_admission": {
+    "state": "NO_GO under measured resource load",
+    "decoded_comparison_samples": 600,
+    "jpeg_decode_compare_over_250ms": [
+      119,
+      150
+    ],
+    "requirements": [
+      "Fresh scene/target attribution immediately before input",
+      "First semantic target and exact debit ACK before expansion",
+      "Retained pre/post frames and input timestamps",
+      "Independent bounded attempt grant; no automatic retry"
+    ]
+  },
+  "coverage_binding": {
+    "ledger": "games/craps/coverage-5ddb7a72.json",
+    "new_verified_cases": 0,
+    "historical_6bbff499_counts_unchanged": {
+      "verified": 63,
+      "open": 1262
+    },
+    "full_enabled_roster_established": false
+  },
+  "completion": {
+    "capture": "partial",
+    "specification": "partial",
+    "terminal_validation": "no new acceptance",
+    "engine_integration": "deferred"
+  },
+  "limitations": [
+    "No completed paid round, outcome, settlement or restored post-round controls.",
+    "Setting observed separately from positive-winner retention/persistence.",
+    "No tutorial/synthetic witness relabelled ordinary.",
+    "No inherited target or payout coverage from older source builds.",
+    "Whole-bundle recovery is not complete rule/runtime analysis."
+  ]
+}

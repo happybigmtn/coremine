@@ -1,0 +1,37 @@
+{
+  "schema_version": 1,
+  "game_id": "lightning-blackjack",
+  "fixture_id": "ordinary-carried-two-win-001",
+  "observation_mode": "normal-demo",
+  "initial_balance_cents": 99600,
+  "stake_cents": 100,
+  "fee_cents": 100,
+  "after_place_balance_cents": 99400,
+  "player_cards": [
+    "KC",
+    "QS"
+  ],
+  "dealer_cards": [
+    "5H",
+    "TH",
+    "JS"
+  ],
+  "decisions": [
+    "stand"
+  ],
+  "current_multiplier": 2,
+  "initial_eligible_cents": 100,
+  "next_quotes": [
+    2,
+    4,
+    5,
+    6,
+    10,
+    15
+  ],
+  "next_multiplier": 6,
+  "next_eligible_cents": 100,
+  "gross_cents": 300,
+  "net_cents": 100,
+  "final_balance_cents": 99700
+}

@@ -1,0 +1,99 @@
+{
+  "executable": "/home/r/Coding/Evolution/target/debug/evolution-terminal",
+  "arguments": [
+    "--replay",
+    "games/lightning-blackjack/fixtures/ordinary-earned-two-mixed-loss-journey-001.json",
+    "--theme",
+    "casino",
+    "--reduced-motion"
+  ],
+  "working_directory": "/home/r/Coding/Evolution",
+  "environment": {
+    "TERM": "xterm-256color",
+    "COLORTERM": "truecolor",
+    "XDG_CONFIG_HOME": "/home/r/Coding/Evolution/research/evidence/terminal/suite-catalog-v6/config",
+    "NO_COLOR": ""
+  },
+  "terminal": {
+    "columns": 132,
+    "rows": 40,
+    "scrollback": 100
+  },
+  "events": [
+    {
+      "at_ms": 250,
+      "type": "input",
+      "data": "bm\r"
+    },
+    {
+      "at_ms": 900,
+      "type": "input",
+      "data": " "
+    },
+    {
+      "at_ms": 3300,
+      "type": "input",
+      "data": "s"
+    },
+    {
+      "at_ms": 9300,
+      "type": "input",
+      "data": "b"
+    },
+    {
+      "at_ms": 9500,
+      "type": "input",
+      "data": "m"
+    },
+    {
+      "at_ms": 9700,
+      "type": "input",
+      "data": "\r"
+    },
+    {
+      "at_ms": 10200,
+      "type": "input",
+      "data": "\r"
+    },
+    {
+      "at_ms": 10700,
+      "type": "input",
+      "data": " "
+    },
+    {
+      "at_ms": 13100,
+      "type": "input",
+      "data": "s"
+    },
+    {
+      "at_ms": 18800,
+      "type": "input",
+      "data": "r"
+    },
+    {
+      "at_ms": 19300,
+      "type": "input",
+      "data": "u"
+    },
+    {
+      "at_ms": 19800,
+      "type": "input",
+      "data": " "
+    },
+    {
+      "at_ms": 20300,
+      "type": "input",
+      "data": "q"
+    }
+  ],
+  "timeout_ms": 27000,
+  "idle_timeout_ms": 27000,
+  "settle_ms": 150,
+  "limits": {
+    "output_bytes": 15000000,
+    "files": 100,
+    "file_bytes": 1000000,
+    "processes": 100,
+    "filesystem_depth": 2
+  }
+}

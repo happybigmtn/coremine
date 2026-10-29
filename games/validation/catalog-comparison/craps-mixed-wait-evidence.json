@@ -1,0 +1,482 @@
+{
+  "schema_version": 1,
+  "game_id": "craps",
+  "campaign_id": "CRAPS-MIXED-WAIT-20261014",
+  "observation_mode": "normal-demo",
+  "source_sha256": "7978b174d8bd6140b020819de2e81ed880bd35c11f8fbd8b9d69ae205a28f458",
+  "installed_rea": "6.2.0",
+  "newer_source_docs": "6.4.0 kept separate",
+  "attempts": [
+    {
+      "attempt": 1,
+      "private_path": "research/evidence/craps/rea-place-hard-mixed-20261014-v1",
+      "submitted_rolls": 0,
+      "frames": 702,
+      "loaded_script_records": 26,
+      "rea_evidence": [
+        {
+          "path": "research/evidence/craps/rea-place-hard-mixed-20261014-v1/ordinary-ready-rea.json",
+          "sha256": "fa0c8c9a35bb92a248de16e0ef6c1a3fd33ecb4ab41727ae168c3bd84c25b040",
+          "evidence_id": "ev_60b17f27a0e1e0c1e1f90915db7bd413ed16f33c0cdcfb595c8daae4e6974fe2"
+        }
+      ],
+      "placements": [
+        {
+          "kind": "validated-bet",
+          "target": "Win4",
+          "amount": 0.5,
+          "balance_before": 1000,
+          "balance_after": 999.5,
+          "receipt_index": 43,
+          "time_ms": 1791961367383
+        },
+        {
+          "kind": "validated-bet",
+          "target": "Win6",
+          "amount": 0.5,
+          "balance_before": 999.5,
+          "balance_after": 999,
+          "receipt_index": 48,
+          "time_ms": 1791961370624
+        },
+        {
+          "kind": "validated-bet",
+          "target": "Lose5",
+          "amount": 0.5,
+          "balance_before": 999,
+          "balance_after": 998.5,
+          "receipt_index": 51,
+          "time_ms": 1791961372739
+        }
+      ],
+      "failure": {
+        "error": "State-based readiness deadline",
+        "time_ms": 1791961380873
+      },
+      "artifact_manifest": {
+        "path": "research/evidence/craps/rea-place-hard-mixed-20261014-index/attempt-1-artifacts.json",
+        "sha256": "51270053ee4db0bbe9e2a3c44ff13c0e1486579dee159f02d07ecfb2fb79ddc0"
+      }
+    },
+    {
+      "attempt": 2,
+      "private_path": "research/evidence/craps/rea-place-hard-mixed-20261014-v2",
+      "submitted_rolls": 0,
+      "frames": 657,
+      "loaded_script_records": 26,
+      "rea_evidence": [
+        {
+          "path": "research/evidence/craps/rea-place-hard-mixed-20261014-v2/ordinary-ready-rea.json",
+          "sha256": "b8243a88937f19412be39615ee1bb40020a93486a84383066655ad6787698d1d",
+          "evidence_id": "ev_9be082ac4d25bfdca7e3f04c527a8a89dfe011264aa75b767bfab3a261b8167e"
+        }
+      ],
+      "placements": [
+        {
+          "kind": "validated-bet",
+          "target": "Win4",
+          "amount": 0.5,
+          "balance_before": 1000,
+          "balance_after": 999.5,
+          "receipt_index": 37,
+          "time_ms": 1791961492546
+        },
+        {
+          "kind": "validated-bet",
+          "target": "Win6",
+          "amount": 0.5,
+          "balance_before": 999.5,
+          "balance_after": 999,
+          "receipt_index": 40,
+          "time_ms": 1791961495177
+        },
+        {
+          "kind": "validated-bet",
+          "target": "Lose5",
+          "amount": 0.5,
+          "balance_before": 999,
+          "balance_after": 998.5,
+          "receipt_index": 45,
+          "time_ms": 1791961497912
+        },
+        {
+          "kind": "validated-bet",
+          "target": "Hard8",
+          "amount": 0.5,
+          "balance_before": 998.5,
+          "balance_after": 998,
+          "receipt_index": 48,
+          "time_ms": 1791961504561
+        }
+      ],
+      "failure": {
+        "error": "State-based readiness deadline",
+        "time_ms": 1791961519084
+      },
+      "artifact_manifest": {
+        "path": "research/evidence/craps/rea-place-hard-mixed-20261014-index/attempt-2-artifacts.json",
+        "sha256": "87451a1ad29ecc80603c6423b179e841113c13799d0d66d4c94ae7c5277d579e"
+      }
+    },
+    {
+      "attempt": 3,
+      "private_path": "research/evidence/craps/rea-place-hard-mixed-20261014-v3",
+      "submitted_rolls": 0,
+      "frames": 508,
+      "loaded_script_records": 26,
+      "rea_evidence": [
+        {
+          "path": "research/evidence/craps/rea-place-hard-mixed-20261014-v3/ordinary-ready-rea.json",
+          "sha256": "0bd6d9f635253f7bb868a2e5607d07cbb4a5a774a7126faeddfcd1c622190c3a",
+          "evidence_id": "ev_4fa88dfc3db05676a49bf2b1cd3b124290d1efd00d4ee3365e4e88651e96f83b"
+        }
+      ],
+      "placements": [],
+      "failure": {
+        "error": "State-based readiness deadline",
+        "time_ms": 1791961623332
+      },
+      "artifact_manifest": {
+        "path": "research/evidence/craps/rea-place-hard-mixed-20261014-index/attempt-3-artifacts.json",
+        "sha256": "44d0de27f24fb8d1af95bd3cbe1e8721c35da009a83b6ca7534a69202c17b6e0"
+      }
+    },
+    {
+      "attempt": 4,
+      "private_path": "research/evidence/craps/rea-place-hard-mixed-20261014-v4",
+      "submitted_rolls": 0,
+      "frames": 698,
+      "loaded_script_records": 26,
+      "rea_evidence": [
+        {
+          "path": "research/evidence/craps/rea-place-hard-mixed-20261014-v4/ordinary-ready-rea.json",
+          "sha256": "103d7e37df1e0e7d074fe679e9ea1d339f30a9d1c5e96b403fe9b4dd48cebebf",
+          "evidence_id": "ev_7ae96b2f4050f6f797f4901b847a5889242e5e0987fe922a0eac03a0f29b5e4a"
+        }
+      ],
+      "placements": [
+        {
+          "kind": "validated-bet",
+          "target": "Win4",
+          "amount": 0.5,
+          "balance_before": 1000,
+          "balance_after": 999.5,
+          "receipt_index": 34,
+          "time_ms": 1791961761174
+        },
+        {
+          "kind": "validated-bet",
+          "target": "Win6",
+          "amount": 0.5,
+          "balance_before": 999.5,
+          "balance_after": 999,
+          "receipt_index": 41,
+          "time_ms": 1791961767710
+        },
+        {
+          "kind": "validated-bet",
+          "target": "Lose5",
+          "amount": 0.5,
+          "balance_before": 999,
+          "balance_after": 998.5,
+          "receipt_index": 46,
+          "time_ms": 1791961773540
+        },
+        {
+          "kind": "validated-bet",
+          "target": "Hard8",
+          "amount": 0.5,
+          "balance_before": 998.5,
+          "balance_after": 998,
+          "receipt_index": 53,
+          "time_ms": 1791961782698
+        }
+      ],
+      "failure": {
+        "error": "Ordinary ROLL is not actionable",
+        "time_ms": 1791961794835
+      },
+      "artifact_manifest": {
+        "path": "research/evidence/craps/rea-place-hard-mixed-20261014-index/attempt-4-artifacts.json",
+        "sha256": "10383842e16c66a546bed2480ecbcef13a1c0f28eec56ec35c8b53e59b9a2008"
+      }
+    },
+    {
+      "attempt": 5,
+      "private_path": "research/evidence/craps/rea-place-hard-mixed-20261014-v5",
+      "submitted_rolls": 0,
+      "frames": 876,
+      "loaded_script_records": 26,
+      "rea_evidence": [
+        {
+          "path": "research/evidence/craps/rea-place-hard-mixed-20261014-v5/ordinary-ready-rea.json",
+          "sha256": "19bad357d26e693d66c85b83b943b29b83501fe0976bc31846ba7069a6e7d477",
+          "evidence_id": "ev_83d1fa217b7db78edf42f27f09c9fd2b306b1e0a97d4d0651db3953397f2fc1c"
+        }
+      ],
+      "placements": [
+        {
+          "kind": "validated-bet",
+          "target": "Win4",
+          "amount": 0.5,
+          "balance_before": 1000,
+          "balance_after": 999.5,
+          "receipt_index": 44,
+          "time_ms": 1791961931325
+        },
+        {
+          "kind": "validated-bet",
+          "target": "Win6",
+          "amount": 0.5,
+          "balance_before": 999.5,
+          "balance_after": 999,
+          "receipt_index": 50,
+          "time_ms": 1791961938571
+        },
+        {
+          "kind": "validated-bet",
+          "target": "Lose5",
+          "amount": 0.5,
+          "balance_before": 999,
+          "balance_after": 998.5,
+          "receipt_index": 56,
+          "time_ms": 1791961946996
+        },
+        {
+          "kind": "validated-bet",
+          "target": "Hard8",
+          "amount": 0.5,
+          "balance_before": 998.5,
+          "balance_after": 998,
+          "receipt_index": 63,
+          "time_ms": 1791961956666
+        },
+        {
+          "kind": "validated-bet",
+          "target": "PassLine",
+          "amount": 0.5,
+          "balance_before": 998,
+          "balance_after": 997.5,
+          "receipt_index": 72,
+          "time_ms": 1791961966442
+        }
+      ],
+      "failure": {
+        "error": "Ordinary ROLL locator is not unique",
+        "time_ms": 1791961976770
+      },
+      "artifact_manifest": {
+        "path": "research/evidence/craps/rea-place-hard-mixed-20261014-index/attempt-5-artifacts.json",
+        "sha256": "67262f6dde8479b7df4a1f3a0604b7eae426007269717ed6a7383a7e1943c4b1"
+      }
+    },
+    {
+      "attempt": 6,
+      "private_path": "research/evidence/craps/rea-place-hard-mixed-20261014-v6",
+      "submitted_rolls": 0,
+      "frames": 391,
+      "loaded_script_records": 26,
+      "rea_evidence": [
+        {
+          "path": "research/evidence/craps/rea-place-hard-mixed-20261014-v6/ordinary-ready-rea.json",
+          "sha256": "533b262f9d1cd8bea2bfbf280ac34cafbd2f6fb8cd1e42d9eebddb17df5e1991",
+          "evidence_id": "ev_e9d827bea0870fb0ff18b38c4db18f81ade7a8caf89c68aefac74f31948afdd4"
+        }
+      ],
+      "placements": [],
+      "failure": {
+        "error": "State-based readiness deadline",
+        "time_ms": 1791962116623
+      },
+      "artifact_manifest": {
+        "path": "research/evidence/craps/rea-place-hard-mixed-20261014-index/attempt-6-artifacts.json",
+        "sha256": "e839973fe20806b485e5069676dde0099e6ce411a5b15a2ef2164b11ae14688a"
+      }
+    },
+    {
+      "attempt": 7,
+      "private_path": "research/evidence/craps/rea-place-hard-mixed-20261014-v7",
+      "submitted_rolls": 3,
+      "frames": 1765,
+      "loaded_script_records": 26,
+      "rea_evidence": [
+        {
+          "path": "research/evidence/craps/rea-place-hard-mixed-20261014-v7/ordinary-ready-rea.json",
+          "sha256": "2245ecb74b0efe5ce74b179cd930ac1b35e8a6b15e42710ed3bdb5d657b42a80",
+          "evidence_id": "ev_59dbbb507ef071bb9563e7f20ab18911000f4bc95b4c9212309e04eca94ffa62"
+        },
+        {
+          "path": "research/evidence/craps/rea-place-hard-mixed-20261014-v7/ordinary-settled-rea.json",
+          "sha256": "e265f1d6d75b704faea1390c8da570f129d897e10efb328b5bf582d465157c76",
+          "evidence_id": "ev_4072ad6496d56ce6c999a2d69e4684f87a0ca63bfda3f3c580bca295f5ff5b08"
+        }
+      ],
+      "placements": [
+        {
+          "kind": "validated-bet",
+          "target": "Win4",
+          "amount": 0.5,
+          "balance_before": 1000,
+          "balance_after": 999.5,
+          "receipt_index": 32,
+          "time_ms": 1791962402056
+        },
+        {
+          "kind": "validated-bet",
+          "target": "Win6",
+          "amount": 0.5,
+          "balance_before": 999.5,
+          "balance_after": 999,
+          "receipt_index": 37,
+          "time_ms": 1791962405305
+        },
+        {
+          "kind": "validated-bet",
+          "target": "Lose5",
+          "amount": 0.5,
+          "balance_before": 999,
+          "balance_after": 998.5,
+          "receipt_index": 42,
+          "time_ms": 1791962408573
+        },
+        {
+          "kind": "validated-bet",
+          "target": "Hard8",
+          "amount": 0.5,
+          "balance_before": 998.5,
+          "balance_after": 998,
+          "receipt_index": 47,
+          "time_ms": 1791962412139
+        },
+        {
+          "kind": "validated-bet",
+          "target": "PassLine",
+          "amount": 0.5,
+          "balance_before": 998,
+          "balance_after": 997.5,
+          "receipt_index": 52,
+          "time_ms": 1791962416695
+        }
+      ],
+      "failure": null,
+      "artifact_manifest": {
+        "path": "research/evidence/craps/rea-place-hard-mixed-20261014-index/attempt-7-artifacts.json",
+        "sha256": "635e6f955f91f37c7f5cbc0d3b25a878f7471aacdc0a6ec8274dfd3d541878c0"
+      }
+    }
+  ],
+  "ordinary_rounds": [
+    {
+      "round": 1,
+      "dice": [
+        2,
+        4
+      ],
+      "balance_cents": 99750,
+      "active_stake_cents": 250,
+      "point": 6,
+      "gross_return_cents": 0,
+      "net_cents": 0,
+      "held_source_book": {
+        "Hard8": 0.5,
+        "Win4": 0.5,
+        "Lose5": 0.5,
+        "Win6": 0.5,
+        "PassLine": 0.5
+      },
+      "source_off_during_come_out": true,
+      "evidence": [
+        {
+          "path": "research/evidence/craps/rea-place-hard-mixed-20261014-v7/mixed-place-hard-followup-1-fresh-result.json",
+          "sha256": "80ca73927ed9ade7e43af1e96a4bbff3f8390636b52f47d13bbab22172292e52"
+        },
+        {
+          "path": "research/evidence/craps/rea-place-hard-mixed-20261014-v7/mixed-place-hard-followup-1-wallet-observed.json",
+          "sha256": "77485cb452a8ecb1637ad3bc6a1247558826640f43db9e6ebb1e6afb0f43002c"
+        },
+        {
+          "path": "research/evidence/craps/rea-place-hard-mixed-20261014-v7/mixed-place-hard-followup-1-wallet-observed.png",
+          "sha256": "b57057dea9caf53e0d02a54cf81faf21a67828d2bc33a5e78c392f845ce4764c"
+        }
+      ]
+    },
+    {
+      "round": 2,
+      "dice": [
+        1,
+        1
+      ],
+      "balance_cents": 99750,
+      "active_stake_cents": 250,
+      "point": 6,
+      "gross_return_cents": 0,
+      "net_cents": 0,
+      "held_source_book": {
+        "Hard8": 0.5,
+        "Win4": 0.5,
+        "Lose5": 0.5,
+        "Win6": 0.5,
+        "PassLine": 0.5
+      },
+      "source_off_during_come_out": true,
+      "evidence": [
+        {
+          "path": "research/evidence/craps/rea-place-hard-mixed-20261014-v7/mixed-place-hard-followup-2-fresh-result.json",
+          "sha256": "a50135900495179f216d32de9142ababe3b2001e1134d661e3fba1a0ddf28c86"
+        },
+        {
+          "path": "research/evidence/craps/rea-place-hard-mixed-20261014-v7/mixed-place-hard-followup-2-wallet-observed.json",
+          "sha256": "5ba4bb66ff878c76c95821c6a9f918397d64e0957af28f025cd7df0c6154d06f"
+        },
+        {
+          "path": "research/evidence/craps/rea-place-hard-mixed-20261014-v7/mixed-place-hard-followup-2-wallet-observed.png",
+          "sha256": "52a5abe0d4e7d5e7c0e0e0ee40a296c38b3c7a725d970314ef70c156a96df4ce"
+        }
+      ]
+    },
+    {
+      "round": 3,
+      "dice": [
+        6,
+        6
+      ],
+      "balance_cents": 99750,
+      "active_stake_cents": 250,
+      "point": 6,
+      "gross_return_cents": 0,
+      "net_cents": 0,
+      "held_source_book": {
+        "Hard8": 0.5,
+        "Win4": 0.5,
+        "Lose5": 0.5,
+        "Win6": 0.5,
+        "PassLine": 0.5
+      },
+      "source_off_during_come_out": true,
+      "evidence": [
+        {
+          "path": "research/evidence/craps/rea-place-hard-mixed-20261014-v7/mixed-place-hard-followup-3-fresh-result.json",
+          "sha256": "568b2d7c69a2e84f58e672a44cf28457bd907691d14b8a05d08458722a5e6686"
+        },
+        {
+          "path": "research/evidence/craps/rea-place-hard-mixed-20261014-v7/mixed-place-hard-followup-3-wallet-observed.json",
+          "sha256": "8b67f772d2e22132015318ddba50c92a013f0b614662a42336d04315b4219bae"
+        },
+        {
+          "path": "research/evidence/craps/rea-place-hard-mixed-20261014-v7/mixed-place-hard-followup-3-wallet-observed.png",
+          "sha256": "e6ba9fa7793c4822a3b732f95783a4ae12962876361f3ebb118f22db4d454276"
+        }
+      ]
+    }
+  ],
+  "frames": 5597,
+  "loaded_script_records": 182,
+  "submitted_rolls": 3,
+  "rejected_inference": "All-off wagers do not establish disabled ROLL: v5 actual native button enabled before PassLine. Proposed terminal rule reverted.",
+  "limitations": [
+    "Three fresh rounds, not exhaustive outcome coverage.",
+    "No new positive payout, working-setting toggle or amount boundary.",
+    "Six failed attempts retained separately.",
+    "Exact physical camera/chip cadence and independent review remain open."
+  ]
+}

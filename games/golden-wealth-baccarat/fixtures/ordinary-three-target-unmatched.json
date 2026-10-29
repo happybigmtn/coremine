@@ -1,0 +1,88 @@
+{
+  "schema_version": 1,
+  "game_id": "golden-wealth-baccarat",
+  "fixture_id": "ordinary-three-target-unmatched",
+  "observation_mode": "normal-demo",
+  "initial_balance_cents": 100000,
+  "initial_round": 17,
+  "initial_cards_dealt": 93,
+  "book": {
+    "player": 200,
+    "banker": 200,
+    "tie": 100
+  },
+  "round": {
+    "hand": {
+      "player": [
+        {
+          "rank": 2,
+          "suit": 3
+        },
+        {
+          "rank": 10,
+          "suit": 3
+        },
+        {
+          "rank": 9,
+          "suit": 2
+        }
+      ],
+      "banker": [
+        {
+          "rank": 10,
+          "suit": 3
+        },
+        {
+          "rank": 13,
+          "suit": 0
+        },
+        {
+          "rank": 5,
+          "suit": 1
+        }
+      ],
+      "winner": "Banker",
+      "natural": false
+    },
+    "lightning": [
+      {
+        "card": {
+          "rank": 4,
+          "suit": 0
+        },
+        "multiplier": 3
+      },
+      {
+        "card": {
+          "rank": 6,
+          "suit": 3
+        },
+        "multiplier": 3
+      },
+      {
+        "card": {
+          "rank": 13,
+          "suit": 3
+        },
+        "multiplier": 3
+      },
+      {
+        "card": {
+          "rank": 10,
+          "suit": 2
+        },
+        "multiplier": 2
+      },
+      {
+        "card": {
+          "rank": 4,
+          "suit": 1
+        },
+        "multiplier": 2
+      }
+    ]
+  },
+  "after_place_balance_cents": 99400,
+  "gross_cents": 390,
+  "settled_balance_cents": 99790
+}

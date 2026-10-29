@@ -1,0 +1,71 @@
+{
+  "schema_version": 1,
+  "schema_authority": "Project cross-medium mapping; not an installed REA input schema",
+  "source_reference": {
+    "path": "games/validation/catalog-comparison/baccarat-g-four-target-evidence.json",
+    "sha256": "cafae408fec9b8d6f6441efa4ee89fc0d492ec38106a20d19c9a8cce32245a23",
+    "source_sha256": "ac5702bb091187b9281c1e4d01a9d32f3d32e35a98a559483b25c29d5acf7b18",
+    "source_cases": [
+      "baccarat.no-commission.player.win.normal-demo",
+      "baccarat.no-commission.banker.loss.normal-demo",
+      "baccarat.no-commission.tie.loss.normal-demo",
+      "baccarat.no-commission.super-six.loss.normal-demo",
+      "baccarat.discovery.mixed-winner-loser-accounting.normal-demo"
+    ],
+    "frame_review": {
+      "path": "research/evidence/baccarat/rea-no-commission-mixed-20261014-v3/ordinary-mixed-review.json",
+      "sha256": "7ba419f086cb5bf756366153372a8c784172b3563e03b83851a51493ce61c65a",
+      "frame_files": [
+        "frames/00914.jpg",
+        "frames/00964.jpg",
+        "frames/00997.jpg",
+        "frames/01033.jpg"
+      ]
+    }
+  },
+  "implementation_owner": "src/baccarat/chips.rs; src/baccarat/ui.rs; src/baccarat/app.rs",
+  "implementation_digest": "f4d380853ef4ab5378812d1f8b591080acdeecb4e1ff2a4cfc4f456c2ba86605",
+  "binary_sha256": "b8e64c0a26ea84567c9f0d8f94e11c7b26ab8ab968fc7811ab06401e376be6a5",
+  "source_coverage_delta": 0,
+  "requirements": [
+    {
+      "requirement_id": "baccarat.visual.loss-collection-before-credit",
+      "observation_mode": "normal-demo",
+      "source_frame": "frames/00997.jpg",
+      "native_verification": "16SGR record: normal collecting/public phases and pending972/28; collected at4200ms",
+      "closure": "verified",
+      "verification_scope": "verified-scoped-translation"
+    },
+    {
+      "requirement_id": "baccarat.visual.winning-principal-profit",
+      "observation_mode": "normal-demo",
+      "source_frame": "frames/00997.jpg",
+      "native_verification": "\u25cf1 \u25c9+1 Player-local/gold at64x22/132x40; exact separate195c Commission buffer test",
+      "closure": "verified",
+      "verification_scope": "verified-scoped-translation"
+    },
+    {
+      "requirement_id": "baccarat.visual.exact-source-cadence-camera",
+      "observation_mode": "normal-demo",
+      "closure": "open",
+      "next_evidence": "Compare finer source-camera/collection timeline; native180/220ms are design durations"
+    },
+    {
+      "requirement_id": "baccarat.visual.refund-and-high-side-values",
+      "observation_mode": "synthetic-fixture",
+      "closure": "verified",
+      "next_evidence": "Capture ordinary source tie/refund and high-value side-win branches",
+      "verification_scope": "verified-terminal-only"
+    }
+  ],
+  "verifier": {
+    "method": "Primary complete-draw/actualSGR comparator; tests; REA process and kernelTTY capture",
+    "independent_certification": false,
+    "REA_reconstruction_closure": "unknown"
+  },
+  "admission": {
+    "path": "games/validation/catalog-comparison/baccarat-chip-collection-admission.json",
+    "sha256": "d81b89281247fedd58e49afaecf3fa1352c1907c31120eae65bd54c7606994f3"
+  },
+  "implementation_commit": "08f438629e532bf5d49c62e329a3dcc57c4c423f"
+}

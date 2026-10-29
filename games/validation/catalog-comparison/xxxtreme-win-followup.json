@@ -1,0 +1,2304 @@
+{
+  "schema_version": 1,
+  "game_id": "xxxtreme-lightning-roulette",
+  "finding_id": "AUD-005",
+  "classification": "verified-ordinary-capture-native-integration-pending",
+  "status": "Decisive boosted winning mixed straight book captured; scoped closure only",
+  "completion": {
+    "capture": "complete for this exact full37-straight600x winning round",
+    "specification": "evidence-linked follow-up complete; owning pack unchanged",
+    "terminal_validation": "not run in this follow-up; fixture integration and keyboard/reveal/accounting test pending",
+    "engine_integration": "PaperRNG/economics/onchain deferred"
+  },
+  "bound": {
+    "maximum_browser_minutes": 15,
+    "maximum_fresh_profiles": 2,
+    "maximum_actual_spins": 12,
+    "actual_fresh_profiles": 1,
+    "actual_spins": 1,
+    "accepted_targets": 37,
+    "recorded_minutes": 13.28241429855,
+    "stop_reason": "first actual spin produced decisive600x ordinary win; no further spins"
+  },
+  "baseline": {
+    "observation_mode": "normal-demo",
+    "fresh_owned_profile": true,
+    "reduced_motion": false,
+    "explicit_game_speed": "Normal",
+    "service_workers": "normal/allow",
+    "passive_network": true,
+    "v8_instrumentation": false,
+    "outcome_or_session_replacement": false,
+    "timing_patches": false,
+    "input": "native companion OOPIF CDP canvas clicks and native Space spin; scene-specific geometry"
+  },
+  "schema_boundary": {
+    "installed_version": "6.2.0",
+    "installed_package_sha256": "6eb8d762ec057c872d33c6924ce04b13e4a059abd778f25f650eee51da12b1b4",
+    "installed_scenario_schema": {
+      "path": "research/evidence/catalog-comparison/environment/browserScenarioInputSchema.json",
+      "sha256": "be4a8e65cc843bcb0f936c0c1ee748d73c71726328f3157d3f341193c8439966"
+    },
+    "newer_source_version": "6.4.0",
+    "newer_source_docs_are_not_installed_capability": true,
+    "companion_reason": "Installed6.2 scenario schema has no explicit coordinate/drag actions"
+  },
+  "configuration": {
+    "network_index": 11,
+    "version": "14.20260930.071017-2fbb562b",
+    "tableName": "First Person XXXtreme Lightning Roulette",
+    "currency": "USD",
+    "language": "en",
+    "chipAmounts": [
+      0.1,
+      0.5,
+      1,
+      5,
+      25,
+      100,
+      500
+    ],
+    "source": {
+      "url": {
+        "origin": "https://static.egcdn.com",
+        "path": "/frontend/evo/r2/js/rngroulett.horizon.preview.a6accfb7.js"
+      },
+      "status": 200,
+      "file": "cdn/5ccf529ae129df76a9c49b2ffa4c06254b15928c3ab299df690dacd5b077a10b.js",
+      "bytes": 1469866,
+      "sha256": "5ccf529ae129df76a9c49b2ffa4c06254b15928c3ab299df690dacd5b077a10b",
+      "producer": "passive Network.getResponseBody"
+    },
+    "source_sha_verified": true,
+    "actual_iframe_origin": "https://showcase.evo-games.com",
+    "actual_iframe_path": "/frontend/evo/r2/",
+    "canvas_css": {
+      "x": 0,
+      "y": 0.3125,
+      "width": 742,
+      "height": 417.375
+    },
+    "parent_viewport": {
+      "width": 1280,
+      "height": 900,
+      "dpr": 2
+    },
+    "mapping": {
+      "classification": "static-corroborated-by-actual37-target-request-and-payout",
+      "zero_spot": 2,
+      "straight_1_to_36_spot": "number+3",
+      "zero_firstId_character_offset": 802984,
+      "straight_firstId_character_offset": 803136
+    }
+  },
+  "ordinary_round": {
+    "fresh_actual_spin_ordinal": 1,
+    "request_index": 278,
+    "result_index": 282,
+    "distinct_fresh_result_id_count": 1,
+    "initial_balance_cents": 100000,
+    "total_stake_cents": 370,
+    "after_place_balance_cents": 99630,
+    "winning_number": 1,
+    "winning_multiplier": 600,
+    "double_strike": {
+      "number": 1,
+      "first": 100,
+      "second": 500,
+      "final": 600
+    },
+    "winning_gross_cents": 6000,
+    "book_gross_cents": 6000,
+    "book_net_cents": 5630,
+    "final_balance_cents": 105630,
+    "winner_net_cents": 5990,
+    "loser_count": 36,
+    "loser_net_cents": -360,
+    "payout_interpretation": "Observed10-cent winning stake\u00d7600=$60 gross; no extra winning10-cent principal added",
+    "receipts": [
+      {
+        "index": 278,
+        "type": "PlayGame",
+        "direction": "Network.webSocketFrameSent",
+        "received_at": "2026-10-13T03:54:37.029Z",
+        "bets": [
+          {
+            "spot": "2",
+            "amount": 0.1
+          },
+          {
+            "spot": "4",
+            "amount": 0.1
+          },
+          {
+            "spot": "5",
+            "amount": 0.1
+          },
+          {
+            "spot": "6",
+            "amount": 0.1
+          },
+          {
+            "spot": "7",
+            "amount": 0.1
+          },
+          {
+            "spot": "8",
+            "amount": 0.1
+          },
+          {
+            "spot": "9",
+            "amount": 0.1
+          },
+          {
+            "spot": "10",
+            "amount": 0.1
+          },
+          {
+            "spot": "11",
+            "amount": 0.1
+          },
+          {
+            "spot": "12",
+            "amount": 0.1
+          },
+          {
+            "spot": "13",
+            "amount": 0.1
+          },
+          {
+            "spot": "14",
+            "amount": 0.1
+          },
+          {
+            "spot": "15",
+            "amount": 0.1
+          },
+          {
+            "spot": "16",
+            "amount": 0.1
+          },
+          {
+            "spot": "17",
+            "amount": 0.1
+          },
+          {
+            "spot": "18",
+            "amount": 0.1
+          },
+          {
+            "spot": "19",
+            "amount": 0.1
+          },
+          {
+            "spot": "20",
+            "amount": 0.1
+          },
+          {
+            "spot": "21",
+            "amount": 0.1
+          },
+          {
+            "spot": "22",
+            "amount": 0.1
+          },
+          {
+            "spot": "23",
+            "amount": 0.1
+          },
+          {
+            "spot": "24",
+            "amount": 0.1
+          },
+          {
+            "spot": "25",
+            "amount": 0.1
+          },
+          {
+            "spot": "26",
+            "amount": 0.1
+          },
+          {
+            "spot": "27",
+            "amount": 0.1
+          },
+          {
+            "spot": "28",
+            "amount": 0.1
+          },
+          {
+            "spot": "29",
+            "amount": 0.1
+          },
+          {
+            "spot": "30",
+            "amount": 0.1
+          },
+          {
+            "spot": "31",
+            "amount": 0.1
+          },
+          {
+            "spot": "32",
+            "amount": 0.1
+          },
+          {
+            "spot": "33",
+            "amount": 0.1
+          },
+          {
+            "spot": "34",
+            "amount": 0.1
+          },
+          {
+            "spot": "35",
+            "amount": 0.1
+          },
+          {
+            "spot": "36",
+            "amount": 0.1
+          },
+          {
+            "spot": "37",
+            "amount": 0.1
+          },
+          {
+            "spot": "38",
+            "amount": 0.1
+          },
+          {
+            "spot": "39",
+            "amount": 0.1
+          }
+        ]
+      },
+      {
+        "index": 281,
+        "type": "balanceUpdated",
+        "direction": "Network.webSocketFrameReceived",
+        "received_at": "2026-10-13T03:54:37.662Z",
+        "balances": [
+          {
+            "amount_cents": 99630,
+            "version": 2
+          }
+        ]
+      },
+      {
+        "index": 282,
+        "type": "GameResult",
+        "direction": "Network.webSocketFrameReceived",
+        "received_at": "2026-10-13T03:54:38.064Z",
+        "outcome": {
+          "balls": [
+            {
+              "number": "1",
+              "multiplier": 600
+            }
+          ],
+          "luckyNumbers": [
+            {
+              "number": "22",
+              "multiplier": 100
+            },
+            {
+              "number": "1",
+              "multiplier": 600
+            },
+            {
+              "number": "33",
+              "multiplier": 100
+            }
+          ],
+          "luckySplits": {
+            "1": [
+              100,
+              500
+            ]
+          }
+        },
+        "payouts": [
+          {
+            "spot": "10",
+            "amount": 0.1,
+            "payout": 0.0
+          },
+          {
+            "spot": "11",
+            "amount": 0.1,
+            "payout": 0.0
+          },
+          {
+            "spot": "12",
+            "amount": 0.1,
+            "payout": 0.0
+          },
+          {
+            "spot": "13",
+            "amount": 0.1,
+            "payout": 0.0
+          },
+          {
+            "spot": "14",
+            "amount": 0.1,
+            "payout": 0.0
+          },
+          {
+            "spot": "15",
+            "amount": 0.1,
+            "payout": 0.0
+          },
+          {
+            "spot": "16",
+            "amount": 0.1,
+            "payout": 0.0
+          },
+          {
+            "spot": "17",
+            "amount": 0.1,
+            "payout": 0.0
+          },
+          {
+            "spot": "18",
+            "amount": 0.1,
+            "payout": 0.0
+          },
+          {
+            "spot": "19",
+            "amount": 0.1,
+            "payout": 0.0
+          },
+          {
+            "spot": "2",
+            "amount": 0.1,
+            "payout": 0.0
+          },
+          {
+            "spot": "20",
+            "amount": 0.1,
+            "payout": 0.0
+          },
+          {
+            "spot": "21",
+            "amount": 0.1,
+            "payout": 0.0
+          },
+          {
+            "spot": "22",
+            "amount": 0.1,
+            "payout": 0.0
+          },
+          {
+            "spot": "23",
+            "amount": 0.1,
+            "payout": 0.0
+          },
+          {
+            "spot": "24",
+            "amount": 0.1,
+            "payout": 0.0
+          },
+          {
+            "spot": "25",
+            "amount": 0.1,
+            "payout": 0.0
+          },
+          {
+            "spot": "26",
+            "amount": 0.1,
+            "payout": 0.0
+          },
+          {
+            "spot": "27",
+            "amount": 0.1,
+            "payout": 0.0
+          },
+          {
+            "spot": "28",
+            "amount": 0.1,
+            "payout": 0.0
+          },
+          {
+            "spot": "29",
+            "amount": 0.1,
+            "payout": 0.0
+          },
+          {
+            "spot": "30",
+            "amount": 0.1,
+            "payout": 0.0
+          },
+          {
+            "spot": "31",
+            "amount": 0.1,
+            "payout": 0.0
+          },
+          {
+            "spot": "32",
+            "amount": 0.1,
+            "payout": 0.0
+          },
+          {
+            "spot": "33",
+            "amount": 0.1,
+            "payout": 0.0
+          },
+          {
+            "spot": "34",
+            "amount": 0.1,
+            "payout": 0.0
+          },
+          {
+            "spot": "35",
+            "amount": 0.1,
+            "payout": 0.0
+          },
+          {
+            "spot": "36",
+            "amount": 0.1,
+            "payout": 0.0
+          },
+          {
+            "spot": "37",
+            "amount": 0.1,
+            "payout": 0.0
+          },
+          {
+            "spot": "38",
+            "amount": 0.1,
+            "payout": 0.0
+          },
+          {
+            "spot": "39",
+            "amount": 0.1,
+            "payout": 0.0
+          },
+          {
+            "spot": "4",
+            "amount": 0.1,
+            "payout": 60.0
+          },
+          {
+            "spot": "5",
+            "amount": 0.1,
+            "payout": 0.0
+          },
+          {
+            "spot": "6",
+            "amount": 0.1,
+            "payout": 0.0
+          },
+          {
+            "spot": "7",
+            "amount": 0.1,
+            "payout": 0.0
+          },
+          {
+            "spot": "8",
+            "amount": 0.1,
+            "payout": 0.0
+          },
+          {
+            "spot": "9",
+            "amount": 0.1,
+            "payout": 0.0
+          }
+        ],
+        "pre_settlement_balance_cents": 99630
+      },
+      {
+        "index": 285,
+        "type": "balanceUpdated",
+        "direction": "Network.webSocketFrameReceived",
+        "received_at": "2026-10-13T03:54:38.065Z",
+        "balances": [
+          {
+            "amount_cents": 105630,
+            "version": 3
+          }
+        ]
+      }
+    ],
+    "accepted_target_bindings": [
+      {
+        "number": 17,
+        "spot": 20,
+        "stake_cents": 10,
+        "before_balance_cents": 100000,
+        "after_balance_cents": 99990,
+        "after_total_stake_cents": 10,
+        "classification": "ordinary-accepted",
+        "evidence": [
+          {
+            "path": "research/evidence/catalog-comparison/xxxtreme-win/session-1/straight17-place.state.json",
+            "sha256": "36550edaa0f4cbb8de583a471a4239a27f7cfdf434c49cc000d6cc17d463428f"
+          }
+        ],
+        "coordinate": {
+          "input": "native-OOPIF-CDP-canvas",
+          "at_ms": 92111.050967,
+          "relative": {
+            "x": 0.49,
+            "y": 0.46
+          },
+          "actual": {
+            "x": 363.58,
+            "y": 192.305
+          },
+          "local": {
+            "x": 0,
+            "y": 0.3125,
+            "width": 742,
+            "height": 417.375,
+            "top": 0.3125,
+            "right": 742,
+            "bottom": 417.6875,
+            "left": 0
+          }
+        },
+        "accepted_request_index": 278,
+        "returned_payout_index": 282
+      },
+      {
+        "number": 1,
+        "spot": 4,
+        "stake_cents": 10,
+        "before_balance_cents": 99990,
+        "after_balance_cents": 99980,
+        "after_total_stake_cents": 20,
+        "classification": "ordinary-accepted-readiness-expectation-failed",
+        "evidence": [
+          {
+            "path": "research/evidence/catalog-comparison/xxxtreme-win/session-1/straight1-place-failure.state.json",
+            "sha256": "1f61bb27700edc991e13d9f226931258d2503e973b2e23b655430705b62ea75e"
+          }
+        ],
+        "coordinate": {
+          "input": "native-OOPIF-CDP-canvas",
+          "at_ms": 185001.127954,
+          "relative": {
+            "x": 0.252,
+            "y": 0.567
+          },
+          "actual": {
+            "x": 186.984,
+            "y": 236.96412499999997
+          },
+          "local": {
+            "x": 0,
+            "y": 0.3125,
+            "width": 742,
+            "height": 417.375,
+            "top": 0.3125,
+            "right": 742,
+            "bottom": 417.6875,
+            "left": 0
+          }
+        },
+        "accepted_request_index": 278,
+        "returned_payout_index": 282
+      },
+      {
+        "number": 2,
+        "spot": 5,
+        "stake_cents": 10,
+        "before_balance_cents": 99980,
+        "after_balance_cents": 99970,
+        "after_total_stake_cents": 30,
+        "classification": "ordinary-accepted-readiness-expectation-failed",
+        "evidence": [
+          {
+            "path": "research/evidence/catalog-comparison/xxxtreme-win/session-1/straight2-place-failure.state.json",
+            "sha256": "e50833cf0a20686be51ae4569dafa996b70956a37c824293069ee3b42d4c4702"
+          }
+        ],
+        "coordinate": {
+          "input": "native-OOPIF-CDP-canvas",
+          "at_ms": 202649.183048,
+          "relative": {
+            "x": 0.257,
+            "y": 0.466
+          },
+          "actual": {
+            "x": 190.69400000000002,
+            "y": 194.80925000000002
+          },
+          "local": {
+            "x": 0,
+            "y": 0.3125,
+            "width": 742,
+            "height": 417.375,
+            "top": 0.3125,
+            "right": 742,
+            "bottom": 417.6875,
+            "left": 0
+          }
+        },
+        "accepted_request_index": 278,
+        "returned_payout_index": 282
+      },
+      {
+        "number": 3,
+        "spot": 6,
+        "stake_cents": 10,
+        "before_balance_cents": 99970,
+        "after_balance_cents": 99960,
+        "after_total_stake_cents": 40,
+        "classification": "ordinary-accepted-readiness-expectation-failed",
+        "evidence": [
+          {
+            "path": "research/evidence/catalog-comparison/xxxtreme-win/session-1/straight3-place-failure.state.json",
+            "sha256": "05c93b62ef67be4002a20f413f5158513a640ca92460a99dbad6d6ba92337c60"
+          }
+        ],
+        "coordinate": {
+          "input": "native-OOPIF-CDP-canvas",
+          "at_ms": 221068.408859,
+          "relative": {
+            "x": 0.264,
+            "y": 0.37
+          },
+          "actual": {
+            "x": 195.888,
+            "y": 154.74125
+          },
+          "local": {
+            "x": 0,
+            "y": 0.3125,
+            "width": 742,
+            "height": 417.375,
+            "top": 0.3125,
+            "right": 742,
+            "bottom": 417.6875,
+            "left": 0
+          }
+        },
+        "accepted_request_index": 278,
+        "returned_payout_index": 282
+      },
+      {
+        "number": 4,
+        "spot": 7,
+        "stake_cents": 10,
+        "before_balance_cents": 99960,
+        "after_balance_cents": 99950,
+        "after_total_stake_cents": 50,
+        "classification": "ordinary-accepted-readiness-expectation-failed",
+        "evidence": [
+          {
+            "path": "research/evidence/catalog-comparison/xxxtreme-win/session-1/straight4-place-failure.state.json",
+            "sha256": "d585f7b89378c9e4de20e0fb2353c2813da416320f113b879fe872ce66b2f808"
+          }
+        ],
+        "coordinate": {
+          "input": "native-OOPIF-CDP-canvas",
+          "at_ms": 235446.3798,
+          "relative": {
+            "x": 0.2999,
+            "y": 0.567
+          },
+          "actual": {
+            "x": 222.5258,
+            "y": 236.96412499999997
+          },
+          "local": {
+            "x": 0,
+            "y": 0.3125,
+            "width": 742,
+            "height": 417.375,
+            "top": 0.3125,
+            "right": 742,
+            "bottom": 417.6875,
+            "left": 0
+          }
+        },
+        "accepted_request_index": 278,
+        "returned_payout_index": 282
+      },
+      {
+        "number": 5,
+        "spot": 8,
+        "stake_cents": 10,
+        "before_balance_cents": 99950,
+        "after_balance_cents": 99940,
+        "after_total_stake_cents": 60,
+        "classification": "ordinary-accepted-readiness-expectation-failed",
+        "evidence": [
+          {
+            "path": "research/evidence/catalog-comparison/xxxtreme-win/session-1/straight5-place-failure.state.json",
+            "sha256": "00c89cc4fd54565baa20b53aecae284bd321ff4535d425c1d2f87b19df3ac752"
+          }
+        ],
+        "coordinate": {
+          "input": "native-OOPIF-CDP-canvas",
+          "at_ms": 256465.41793999998,
+          "relative": {
+            "x": 0.3032,
+            "y": 0.466
+          },
+          "actual": {
+            "x": 224.97440000000003,
+            "y": 194.80925000000002
+          },
+          "local": {
+            "x": 0,
+            "y": 0.3125,
+            "width": 742,
+            "height": 417.375,
+            "top": 0.3125,
+            "right": 742,
+            "bottom": 417.6875,
+            "left": 0
+          }
+        },
+        "accepted_request_index": 278,
+        "returned_payout_index": 282
+      },
+      {
+        "number": 6,
+        "spot": 9,
+        "stake_cents": 10,
+        "before_balance_cents": 99940,
+        "after_balance_cents": 99930,
+        "after_total_stake_cents": 70,
+        "classification": "ordinary-accepted-before-corrected-zero-overlap",
+        "evidence": [
+          {
+            "path": "research/evidence/catalog-comparison/xxxtreme-win/session-1/zero-corrected-place-external-pointer.json",
+            "sha256": "c3253caea12356b93a674f63eacfa4de47ae36694a1740e5b09267968cef2d63"
+          }
+        ],
+        "coordinate": {
+          "input": "native-OOPIF-CDP-canvas",
+          "at_ms": 278859.729537,
+          "relative": {
+            "x": 0.30920000000000003,
+            "y": 0.37
+          },
+          "actual": {
+            "x": 229.42640000000003,
+            "y": 154.74125
+          },
+          "local": {
+            "x": 0,
+            "y": 0.3125,
+            "width": 742,
+            "height": 417.375,
+            "top": 0.3125,
+            "right": 742,
+            "bottom": 417.6875,
+            "left": 0
+          }
+        },
+        "accepted_request_index": 278,
+        "returned_payout_index": 282
+      },
+      {
+        "number": 0,
+        "spot": 2,
+        "stake_cents": 10,
+        "before_balance_cents": 99930,
+        "after_balance_cents": 99920,
+        "after_total_stake_cents": 80,
+        "classification": "ordinary-accepted-corrected-coordinate",
+        "evidence": [
+          {
+            "path": "research/evidence/catalog-comparison/xxxtreme-win/session-1/zero-corrected-place-external-pointer.json",
+            "sha256": "c3253caea12356b93a674f63eacfa4de47ae36694a1740e5b09267968cef2d63"
+          }
+        ],
+        "coordinate": {
+          "at": "2026-10-13T03:50:56.518Z",
+          "relative": {
+            "x": 0.222,
+            "y": 0.478
+          },
+          "actual": {
+            "x": 245.224,
+            "y": 568.0052499999999
+          },
+          "local": {
+            "x": 164.724,
+            "y": 199.81775
+          },
+          "input_scope": "actual canvas iframe target; local CSS coordinates",
+          "outer": {
+            "x": 80.5,
+            "y": 368.1875,
+            "width": 742,
+            "height": 417.375,
+            "top": 368.1875,
+            "right": 822.5,
+            "bottom": 785.5625,
+            "left": 80.5
+          }
+        },
+        "accepted_request_index": 278,
+        "returned_payout_index": 282
+      },
+      {
+        "number": 7,
+        "spot": 10,
+        "stake_cents": 10,
+        "before_balance_cents": 99920,
+        "after_balance_cents": 99910,
+        "after_total_stake_cents": 90,
+        "classification": "ordinary-accepted",
+        "evidence": [
+          {
+            "path": "research/evidence/catalog-comparison/xxxtreme-win/session-1/straight7-place.state.json",
+            "sha256": "77fd40452360756472d4d45fd89c2b863791958cb0a0b328921b3e8f837d570c"
+          }
+        ],
+        "coordinate": {
+          "input": "native-OOPIF-CDP-canvas",
+          "at_ms": 308665.9671,
+          "relative": {
+            "x": 0.3478,
+            "y": 0.567
+          },
+          "actual": {
+            "x": 258.06759999999997,
+            "y": 236.96412499999997
+          },
+          "local": {
+            "x": 0,
+            "y": 0.3125,
+            "width": 742,
+            "height": 417.375,
+            "top": 0.3125,
+            "right": 742,
+            "bottom": 417.6875,
+            "left": 0
+          }
+        },
+        "accepted_request_index": 278,
+        "returned_payout_index": 282
+      },
+      {
+        "number": 8,
+        "spot": 11,
+        "stake_cents": 10,
+        "before_balance_cents": 99910,
+        "after_balance_cents": 99900,
+        "after_total_stake_cents": 100,
+        "classification": "ordinary-accepted",
+        "evidence": [
+          {
+            "path": "research/evidence/catalog-comparison/xxxtreme-win/session-1/straight8-place.state.json",
+            "sha256": "da06cb423634506d4d6bfc1957e6276f452729fd9390efee43747aaa67d9f9e8"
+          }
+        ],
+        "coordinate": {
+          "input": "native-OOPIF-CDP-canvas",
+          "at_ms": 320056.451757,
+          "relative": {
+            "x": 0.3494,
+            "y": 0.466
+          },
+          "actual": {
+            "x": 259.2548,
+            "y": 194.80925000000002
+          },
+          "local": {
+            "x": 0,
+            "y": 0.3125,
+            "width": 742,
+            "height": 417.375,
+            "top": 0.3125,
+            "right": 742,
+            "bottom": 417.6875,
+            "left": 0
+          }
+        },
+        "accepted_request_index": 278,
+        "returned_payout_index": 282
+      },
+      {
+        "number": 9,
+        "spot": 12,
+        "stake_cents": 10,
+        "before_balance_cents": 99900,
+        "after_balance_cents": 99890,
+        "after_total_stake_cents": 110,
+        "classification": "ordinary-accepted",
+        "evidence": [
+          {
+            "path": "research/evidence/catalog-comparison/xxxtreme-win/session-1/straight9-place.state.json",
+            "sha256": "4ea624b90d2d0989f2487643d7cfce04ef696a8d5d06180ee35d27d1e871cc78"
+          }
+        ],
+        "coordinate": {
+          "input": "native-OOPIF-CDP-canvas",
+          "at_ms": 330080.772401,
+          "relative": {
+            "x": 0.3544,
+            "y": 0.37
+          },
+          "actual": {
+            "x": 262.96479999999997,
+            "y": 154.74125
+          },
+          "local": {
+            "x": 0,
+            "y": 0.3125,
+            "width": 742,
+            "height": 417.375,
+            "top": 0.3125,
+            "right": 742,
+            "bottom": 417.6875,
+            "left": 0
+          }
+        },
+        "accepted_request_index": 278,
+        "returned_payout_index": 282
+      },
+      {
+        "number": 10,
+        "spot": 13,
+        "stake_cents": 10,
+        "before_balance_cents": 99890,
+        "after_balance_cents": 99880,
+        "after_total_stake_cents": 120,
+        "classification": "ordinary-accepted",
+        "evidence": [
+          {
+            "path": "research/evidence/catalog-comparison/xxxtreme-win/session-1/straight10-place.state.json",
+            "sha256": "13d50eb21ee5ebe70bd51a98e0b4425823c0623e82ff51f49f29ca8ba3d2508b"
+          }
+        ],
+        "coordinate": {
+          "input": "native-OOPIF-CDP-canvas",
+          "at_ms": 334643.13896400004,
+          "relative": {
+            "x": 0.3957,
+            "y": 0.567
+          },
+          "actual": {
+            "x": 293.6094,
+            "y": 236.96412499999997
+          },
+          "local": {
+            "x": 0,
+            "y": 0.3125,
+            "width": 742,
+            "height": 417.375,
+            "top": 0.3125,
+            "right": 742,
+            "bottom": 417.6875,
+            "left": 0
+          }
+        },
+        "accepted_request_index": 278,
+        "returned_payout_index": 282
+      },
+      {
+        "number": 11,
+        "spot": 14,
+        "stake_cents": 10,
+        "before_balance_cents": 99880,
+        "after_balance_cents": 99870,
+        "after_total_stake_cents": 130,
+        "classification": "ordinary-accepted",
+        "evidence": [
+          {
+            "path": "research/evidence/catalog-comparison/xxxtreme-win/session-1/straight11-place.state.json",
+            "sha256": "763fd76188c3c4cc0ef52f9334e7888441bd695332870d51572b113f3b48db09"
+          }
+        ],
+        "coordinate": {
+          "input": "native-OOPIF-CDP-canvas",
+          "at_ms": 342146.820978,
+          "relative": {
+            "x": 0.3956,
+            "y": 0.466
+          },
+          "actual": {
+            "x": 293.53520000000003,
+            "y": 194.80925000000002
+          },
+          "local": {
+            "x": 0,
+            "y": 0.3125,
+            "width": 742,
+            "height": 417.375,
+            "top": 0.3125,
+            "right": 742,
+            "bottom": 417.6875,
+            "left": 0
+          }
+        },
+        "accepted_request_index": 278,
+        "returned_payout_index": 282
+      },
+      {
+        "number": 12,
+        "spot": 15,
+        "stake_cents": 10,
+        "before_balance_cents": 99870,
+        "after_balance_cents": 99860,
+        "after_total_stake_cents": 140,
+        "classification": "ordinary-accepted",
+        "evidence": [
+          {
+            "path": "research/evidence/catalog-comparison/xxxtreme-win/session-1/straight12-place.state.json",
+            "sha256": "3fceacdeaa619122425a99ff0774dbf58e103566b47ebea4bca41144635e8921"
+          }
+        ],
+        "coordinate": {
+          "input": "native-OOPIF-CDP-canvas",
+          "at_ms": 349825.23109300004,
+          "relative": {
+            "x": 0.3996,
+            "y": 0.37
+          },
+          "actual": {
+            "x": 296.5032,
+            "y": 154.74125
+          },
+          "local": {
+            "x": 0,
+            "y": 0.3125,
+            "width": 742,
+            "height": 417.375,
+            "top": 0.3125,
+            "right": 742,
+            "bottom": 417.6875,
+            "left": 0
+          }
+        },
+        "accepted_request_index": 278,
+        "returned_payout_index": 282
+      },
+      {
+        "number": 13,
+        "spot": 16,
+        "stake_cents": 10,
+        "before_balance_cents": 99860,
+        "after_balance_cents": 99850,
+        "after_total_stake_cents": 150,
+        "classification": "ordinary-accepted",
+        "evidence": [
+          {
+            "path": "research/evidence/catalog-comparison/xxxtreme-win/session-1/straight13-place.state.json",
+            "sha256": "eb12d774c0b78081f7f5cf4643edb84c50853793df54d4af80516a3bae597bb2"
+          }
+        ],
+        "coordinate": {
+          "input": "native-OOPIF-CDP-canvas",
+          "at_ms": 357547.110745,
+          "relative": {
+            "x": 0.4436,
+            "y": 0.567
+          },
+          "actual": {
+            "x": 329.1512,
+            "y": 236.96412499999997
+          },
+          "local": {
+            "x": 0,
+            "y": 0.3125,
+            "width": 742,
+            "height": 417.375,
+            "top": 0.3125,
+            "right": 742,
+            "bottom": 417.6875,
+            "left": 0
+          }
+        },
+        "accepted_request_index": 278,
+        "returned_payout_index": 282
+      },
+      {
+        "number": 14,
+        "spot": 17,
+        "stake_cents": 10,
+        "before_balance_cents": 99850,
+        "after_balance_cents": 99840,
+        "after_total_stake_cents": 160,
+        "classification": "ordinary-accepted",
+        "evidence": [
+          {
+            "path": "research/evidence/catalog-comparison/xxxtreme-win/session-1/straight14-place.state.json",
+            "sha256": "0fbd88a4e8d6d79355fd359a12aed58fa9bb00e59dc8c10e6171137e230a9d28"
+          }
+        ],
+        "coordinate": {
+          "input": "native-OOPIF-CDP-canvas",
+          "at_ms": 364577.685497,
+          "relative": {
+            "x": 0.44179999999999997,
+            "y": 0.466
+          },
+          "actual": {
+            "x": 327.81559999999996,
+            "y": 194.80925000000002
+          },
+          "local": {
+            "x": 0,
+            "y": 0.3125,
+            "width": 742,
+            "height": 417.375,
+            "top": 0.3125,
+            "right": 742,
+            "bottom": 417.6875,
+            "left": 0
+          }
+        },
+        "accepted_request_index": 278,
+        "returned_payout_index": 282
+      },
+      {
+        "number": 15,
+        "spot": 18,
+        "stake_cents": 10,
+        "before_balance_cents": 99840,
+        "after_balance_cents": 99830,
+        "after_total_stake_cents": 170,
+        "classification": "ordinary-accepted",
+        "evidence": [
+          {
+            "path": "research/evidence/catalog-comparison/xxxtreme-win/session-1/straight15-place.state.json",
+            "sha256": "508e894a616e652235624141d1739c5714ca9f3288623bc45f2577a342bfd198"
+          }
+        ],
+        "coordinate": {
+          "input": "native-OOPIF-CDP-canvas",
+          "at_ms": 372254.159179,
+          "relative": {
+            "x": 0.4448,
+            "y": 0.37
+          },
+          "actual": {
+            "x": 330.04159999999996,
+            "y": 154.74125
+          },
+          "local": {
+            "x": 0,
+            "y": 0.3125,
+            "width": 742,
+            "height": 417.375,
+            "top": 0.3125,
+            "right": 742,
+            "bottom": 417.6875,
+            "left": 0
+          }
+        },
+        "accepted_request_index": 278,
+        "returned_payout_index": 282
+      },
+      {
+        "number": 16,
+        "spot": 19,
+        "stake_cents": 10,
+        "before_balance_cents": 99830,
+        "after_balance_cents": 99820,
+        "after_total_stake_cents": 180,
+        "classification": "ordinary-accepted",
+        "evidence": [
+          {
+            "path": "research/evidence/catalog-comparison/xxxtreme-win/session-1/straight16-place.state.json",
+            "sha256": "03c5fed90b1c5523f3cd8b921d82c3e96929115d945c67ac93d8a2703a6b886c"
+          }
+        ],
+        "coordinate": {
+          "input": "native-OOPIF-CDP-canvas",
+          "at_ms": 377190.05810200004,
+          "relative": {
+            "x": 0.4915,
+            "y": 0.567
+          },
+          "actual": {
+            "x": 364.693,
+            "y": 236.96412499999997
+          },
+          "local": {
+            "x": 0,
+            "y": 0.3125,
+            "width": 742,
+            "height": 417.375,
+            "top": 0.3125,
+            "right": 742,
+            "bottom": 417.6875,
+            "left": 0
+          }
+        },
+        "accepted_request_index": 278,
+        "returned_payout_index": 282
+      },
+      {
+        "number": 18,
+        "spot": 21,
+        "stake_cents": 10,
+        "before_balance_cents": 99820,
+        "after_balance_cents": 99810,
+        "after_total_stake_cents": 190,
+        "classification": "ordinary-accepted",
+        "evidence": [
+          {
+            "path": "research/evidence/catalog-comparison/xxxtreme-win/session-1/straight18-place.state.json",
+            "sha256": "75248839888905f38d1fbd9c06478d2a3e9c596c1f6ca56411a7b583d265aa83"
+          }
+        ],
+        "coordinate": {
+          "input": "native-OOPIF-CDP-canvas",
+          "at_ms": 384752.37962200004,
+          "relative": {
+            "x": 0.49,
+            "y": 0.37
+          },
+          "actual": {
+            "x": 363.58,
+            "y": 154.74125
+          },
+          "local": {
+            "x": 0,
+            "y": 0.3125,
+            "width": 742,
+            "height": 417.375,
+            "top": 0.3125,
+            "right": 742,
+            "bottom": 417.6875,
+            "left": 0
+          }
+        },
+        "accepted_request_index": 278,
+        "returned_payout_index": 282
+      },
+      {
+        "number": 19,
+        "spot": 22,
+        "stake_cents": 10,
+        "before_balance_cents": 99810,
+        "after_balance_cents": 99800,
+        "after_total_stake_cents": 200,
+        "classification": "ordinary-accepted",
+        "evidence": [
+          {
+            "path": "research/evidence/catalog-comparison/xxxtreme-win/session-1/straight19-place.state.json",
+            "sha256": "df376e7062cdb7995e882bcc9b041ff35bd26549e8d02a7846fbeb0547b77370"
+          }
+        ],
+        "coordinate": {
+          "input": "native-OOPIF-CDP-canvas",
+          "at_ms": 391209.084595,
+          "relative": {
+            "x": 0.5394,
+            "y": 0.567
+          },
+          "actual": {
+            "x": 400.2348,
+            "y": 236.96412499999997
+          },
+          "local": {
+            "x": 0,
+            "y": 0.3125,
+            "width": 742,
+            "height": 417.375,
+            "top": 0.3125,
+            "right": 742,
+            "bottom": 417.6875,
+            "left": 0
+          }
+        },
+        "accepted_request_index": 278,
+        "returned_payout_index": 282
+      },
+      {
+        "number": 20,
+        "spot": 23,
+        "stake_cents": 10,
+        "before_balance_cents": 99800,
+        "after_balance_cents": 99790,
+        "after_total_stake_cents": 210,
+        "classification": "ordinary-accepted",
+        "evidence": [
+          {
+            "path": "research/evidence/catalog-comparison/xxxtreme-win/session-1/straight20-place.state.json",
+            "sha256": "14687ea676e80e0c7ecb9dfc7a6aaf3d63a5f5883d26e761f439e5d02d200190"
+          }
+        ],
+        "coordinate": {
+          "input": "native-OOPIF-CDP-canvas",
+          "at_ms": 397980.43523,
+          "relative": {
+            "x": 0.5342,
+            "y": 0.466
+          },
+          "actual": {
+            "x": 396.3764,
+            "y": 194.80925000000002
+          },
+          "local": {
+            "x": 0,
+            "y": 0.3125,
+            "width": 742,
+            "height": 417.375,
+            "top": 0.3125,
+            "right": 742,
+            "bottom": 417.6875,
+            "left": 0
+          }
+        },
+        "accepted_request_index": 278,
+        "returned_payout_index": 282
+      },
+      {
+        "number": 21,
+        "spot": 24,
+        "stake_cents": 10,
+        "before_balance_cents": 99790,
+        "after_balance_cents": 99780,
+        "after_total_stake_cents": 220,
+        "classification": "ordinary-accepted",
+        "evidence": [
+          {
+            "path": "research/evidence/catalog-comparison/xxxtreme-win/session-1/straight21-place.state.json",
+            "sha256": "a6865c0368eb0a8dc2e5b831f37580fb934cc03deb18c080e079a7f4dc4bb29f"
+          }
+        ],
+        "coordinate": {
+          "input": "native-OOPIF-CDP-canvas",
+          "at_ms": 403691.69610400003,
+          "relative": {
+            "x": 0.5352,
+            "y": 0.37
+          },
+          "actual": {
+            "x": 397.1184,
+            "y": 154.74125
+          },
+          "local": {
+            "x": 0,
+            "y": 0.3125,
+            "width": 742,
+            "height": 417.375,
+            "top": 0.3125,
+            "right": 742,
+            "bottom": 417.6875,
+            "left": 0
+          }
+        },
+        "accepted_request_index": 278,
+        "returned_payout_index": 282
+      },
+      {
+        "number": 22,
+        "spot": 25,
+        "stake_cents": 10,
+        "before_balance_cents": 99780,
+        "after_balance_cents": 99770,
+        "after_total_stake_cents": 230,
+        "classification": "ordinary-accepted",
+        "evidence": [
+          {
+            "path": "research/evidence/catalog-comparison/xxxtreme-win/session-1/straight22-place.state.json",
+            "sha256": "d129b1af7719d55ec6bcaf7fbacd909ea788a5cc0682d7105fdb78f74481d8ff"
+          }
+        ],
+        "coordinate": {
+          "input": "native-OOPIF-CDP-canvas",
+          "at_ms": 411222.99235300004,
+          "relative": {
+            "x": 0.5872999999999999,
+            "y": 0.567
+          },
+          "actual": {
+            "x": 435.7766,
+            "y": 236.96412499999997
+          },
+          "local": {
+            "x": 0,
+            "y": 0.3125,
+            "width": 742,
+            "height": 417.375,
+            "top": 0.3125,
+            "right": 742,
+            "bottom": 417.6875,
+            "left": 0
+          }
+        },
+        "accepted_request_index": 278,
+        "returned_payout_index": 282
+      },
+      {
+        "number": 23,
+        "spot": 26,
+        "stake_cents": 10,
+        "before_balance_cents": 99770,
+        "after_balance_cents": 99760,
+        "after_total_stake_cents": 240,
+        "classification": "ordinary-accepted",
+        "evidence": [
+          {
+            "path": "research/evidence/catalog-comparison/xxxtreme-win/session-1/straight23-place.state.json",
+            "sha256": "9a48d608fff2778f6d7e76c58b0f8ef40b029a586ba1ff7c69430efaeb3286a4"
+          }
+        ],
+        "coordinate": {
+          "input": "native-OOPIF-CDP-canvas",
+          "at_ms": 418488.627615,
+          "relative": {
+            "x": 0.5804,
+            "y": 0.466
+          },
+          "actual": {
+            "x": 430.65680000000003,
+            "y": 194.80925000000002
+          },
+          "local": {
+            "x": 0,
+            "y": 0.3125,
+            "width": 742,
+            "height": 417.375,
+            "top": 0.3125,
+            "right": 742,
+            "bottom": 417.6875,
+            "left": 0
+          }
+        },
+        "accepted_request_index": 278,
+        "returned_payout_index": 282
+      },
+      {
+        "number": 24,
+        "spot": 27,
+        "stake_cents": 10,
+        "before_balance_cents": 99760,
+        "after_balance_cents": 99750,
+        "after_total_stake_cents": 250,
+        "classification": "ordinary-accepted",
+        "evidence": [
+          {
+            "path": "research/evidence/catalog-comparison/xxxtreme-win/session-1/straight24-place.state.json",
+            "sha256": "d0cb369bf17711566484a732b5a18d4617145c24160ea19174d5297a5b2f2c42"
+          }
+        ],
+        "coordinate": {
+          "input": "native-OOPIF-CDP-canvas",
+          "at_ms": 425493.441517,
+          "relative": {
+            "x": 0.5804,
+            "y": 0.37
+          },
+          "actual": {
+            "x": 430.65680000000003,
+            "y": 154.74125
+          },
+          "local": {
+            "x": 0,
+            "y": 0.3125,
+            "width": 742,
+            "height": 417.375,
+            "top": 0.3125,
+            "right": 742,
+            "bottom": 417.6875,
+            "left": 0
+          }
+        },
+        "accepted_request_index": 278,
+        "returned_payout_index": 282
+      },
+      {
+        "number": 25,
+        "spot": 28,
+        "stake_cents": 10,
+        "before_balance_cents": 99750,
+        "after_balance_cents": 99740,
+        "after_total_stake_cents": 260,
+        "classification": "ordinary-accepted",
+        "evidence": [
+          {
+            "path": "research/evidence/catalog-comparison/xxxtreme-win/session-1/straight25-place.state.json",
+            "sha256": "1a87fbce02e81a6f46fbc4a2e06981ac24a8eb6a565fdba3240ea4878e3cd8ed"
+          }
+        ],
+        "coordinate": {
+          "input": "native-OOPIF-CDP-canvas",
+          "at_ms": 431482.24059400003,
+          "relative": {
+            "x": 0.6352,
+            "y": 0.567
+          },
+          "actual": {
+            "x": 471.3184,
+            "y": 236.96412499999997
+          },
+          "local": {
+            "x": 0,
+            "y": 0.3125,
+            "width": 742,
+            "height": 417.375,
+            "top": 0.3125,
+            "right": 742,
+            "bottom": 417.6875,
+            "left": 0
+          }
+        },
+        "accepted_request_index": 278,
+        "returned_payout_index": 282
+      },
+      {
+        "number": 26,
+        "spot": 29,
+        "stake_cents": 10,
+        "before_balance_cents": 99740,
+        "after_balance_cents": 99730,
+        "after_total_stake_cents": 270,
+        "classification": "ordinary-accepted",
+        "evidence": [
+          {
+            "path": "research/evidence/catalog-comparison/xxxtreme-win/session-1/straight26-place.state.json",
+            "sha256": "51951aa4481780e542e2e66d6b75485943d7e06ce9c90c1c95a0c844f160cf13"
+          }
+        ],
+        "coordinate": {
+          "input": "native-OOPIF-CDP-canvas",
+          "at_ms": 436239.22031400003,
+          "relative": {
+            "x": 0.6266,
+            "y": 0.466
+          },
+          "actual": {
+            "x": 464.9372,
+            "y": 194.80925000000002
+          },
+          "local": {
+            "x": 0,
+            "y": 0.3125,
+            "width": 742,
+            "height": 417.375,
+            "top": 0.3125,
+            "right": 742,
+            "bottom": 417.6875,
+            "left": 0
+          }
+        },
+        "accepted_request_index": 278,
+        "returned_payout_index": 282
+      },
+      {
+        "number": 27,
+        "spot": 30,
+        "stake_cents": 10,
+        "before_balance_cents": 99730,
+        "after_balance_cents": 99720,
+        "after_total_stake_cents": 280,
+        "classification": "ordinary-accepted",
+        "evidence": [
+          {
+            "path": "research/evidence/catalog-comparison/xxxtreme-win/session-1/straight27-place.state.json",
+            "sha256": "2cc4c1d204ff5b1bb30eaed85c2b56c2512932e9e68b5fd6bd217570317a35e2"
+          }
+        ],
+        "coordinate": {
+          "input": "native-OOPIF-CDP-canvas",
+          "at_ms": 444180.42386200005,
+          "relative": {
+            "x": 0.6255999999999999,
+            "y": 0.37
+          },
+          "actual": {
+            "x": 464.19519999999994,
+            "y": 154.74125
+          },
+          "local": {
+            "x": 0,
+            "y": 0.3125,
+            "width": 742,
+            "height": 417.375,
+            "top": 0.3125,
+            "right": 742,
+            "bottom": 417.6875,
+            "left": 0
+          }
+        },
+        "accepted_request_index": 278,
+        "returned_payout_index": 282
+      },
+      {
+        "number": 28,
+        "spot": 31,
+        "stake_cents": 10,
+        "before_balance_cents": 99720,
+        "after_balance_cents": 99710,
+        "after_total_stake_cents": 290,
+        "classification": "ordinary-accepted",
+        "evidence": [
+          {
+            "path": "research/evidence/catalog-comparison/xxxtreme-win/session-1/straight28-place.state.json",
+            "sha256": "2400f976ad60e30a6e73100047f37dd429c48d2f016f284ddecd3a2843010569"
+          }
+        ],
+        "coordinate": {
+          "input": "native-OOPIF-CDP-canvas",
+          "at_ms": 450806.29195700004,
+          "relative": {
+            "x": 0.6831,
+            "y": 0.567
+          },
+          "actual": {
+            "x": 506.8602,
+            "y": 236.96412499999997
+          },
+          "local": {
+            "x": 0,
+            "y": 0.3125,
+            "width": 742,
+            "height": 417.375,
+            "top": 0.3125,
+            "right": 742,
+            "bottom": 417.6875,
+            "left": 0
+          }
+        },
+        "accepted_request_index": 278,
+        "returned_payout_index": 282
+      },
+      {
+        "number": 29,
+        "spot": 32,
+        "stake_cents": 10,
+        "before_balance_cents": 99710,
+        "after_balance_cents": 99700,
+        "after_total_stake_cents": 300,
+        "classification": "ordinary-accepted",
+        "evidence": [
+          {
+            "path": "research/evidence/catalog-comparison/xxxtreme-win/session-1/straight29-place.state.json",
+            "sha256": "49eb9f9965cb5287f5b1b1f16605dbcb008cd28e7a278d96e2ac66febae7ee90"
+          }
+        ],
+        "coordinate": {
+          "input": "native-OOPIF-CDP-canvas",
+          "at_ms": 455260.466411,
+          "relative": {
+            "x": 0.6728000000000001,
+            "y": 0.466
+          },
+          "actual": {
+            "x": 499.21760000000006,
+            "y": 194.80925000000002
+          },
+          "local": {
+            "x": 0,
+            "y": 0.3125,
+            "width": 742,
+            "height": 417.375,
+            "top": 0.3125,
+            "right": 742,
+            "bottom": 417.6875,
+            "left": 0
+          }
+        },
+        "accepted_request_index": 278,
+        "returned_payout_index": 282
+      },
+      {
+        "number": 30,
+        "spot": 33,
+        "stake_cents": 10,
+        "before_balance_cents": 99700,
+        "after_balance_cents": 99690,
+        "after_total_stake_cents": 310,
+        "classification": "ordinary-accepted",
+        "evidence": [
+          {
+            "path": "research/evidence/catalog-comparison/xxxtreme-win/session-1/straight30-place.state.json",
+            "sha256": "778356e139cff50ee9d861da764e680c111a6fc099987ac429cf75477a60d7b9"
+          }
+        ],
+        "coordinate": {
+          "input": "native-OOPIF-CDP-canvas",
+          "at_ms": 462495.348636,
+          "relative": {
+            "x": 0.6708000000000001,
+            "y": 0.37
+          },
+          "actual": {
+            "x": 497.7336,
+            "y": 154.74125
+          },
+          "local": {
+            "x": 0,
+            "y": 0.3125,
+            "width": 742,
+            "height": 417.375,
+            "top": 0.3125,
+            "right": 742,
+            "bottom": 417.6875,
+            "left": 0
+          }
+        },
+        "accepted_request_index": 278,
+        "returned_payout_index": 282
+      },
+      {
+        "number": 31,
+        "spot": 34,
+        "stake_cents": 10,
+        "before_balance_cents": 99690,
+        "after_balance_cents": 99680,
+        "after_total_stake_cents": 320,
+        "classification": "ordinary-accepted",
+        "evidence": [
+          {
+            "path": "research/evidence/catalog-comparison/xxxtreme-win/session-1/straight31-place.state.json",
+            "sha256": "c41132b430ef7a05073ce15f308d9339597e73d7366adc621988e53c9bb5f801"
+          }
+        ],
+        "coordinate": {
+          "input": "native-OOPIF-CDP-canvas",
+          "at_ms": 471336.85413800005,
+          "relative": {
+            "x": 0.731,
+            "y": 0.567
+          },
+          "actual": {
+            "x": 542.402,
+            "y": 236.96412499999997
+          },
+          "local": {
+            "x": 0,
+            "y": 0.3125,
+            "width": 742,
+            "height": 417.375,
+            "top": 0.3125,
+            "right": 742,
+            "bottom": 417.6875,
+            "left": 0
+          }
+        },
+        "accepted_request_index": 278,
+        "returned_payout_index": 282
+      },
+      {
+        "number": 32,
+        "spot": 35,
+        "stake_cents": 10,
+        "before_balance_cents": 99680,
+        "after_balance_cents": 99670,
+        "after_total_stake_cents": 330,
+        "classification": "ordinary-accepted",
+        "evidence": [
+          {
+            "path": "research/evidence/catalog-comparison/xxxtreme-win/session-1/straight32-place.state.json",
+            "sha256": "c1aa6d9796bc8630b87c98cef43948150db0a5dd26376cbbb2ad083fc4a01ac1"
+          }
+        ],
+        "coordinate": {
+          "input": "native-OOPIF-CDP-canvas",
+          "at_ms": 479588.638701,
+          "relative": {
+            "x": 0.719,
+            "y": 0.466
+          },
+          "actual": {
+            "x": 533.4979999999999,
+            "y": 194.80925000000002
+          },
+          "local": {
+            "x": 0,
+            "y": 0.3125,
+            "width": 742,
+            "height": 417.375,
+            "top": 0.3125,
+            "right": 742,
+            "bottom": 417.6875,
+            "left": 0
+          }
+        },
+        "accepted_request_index": 278,
+        "returned_payout_index": 282
+      },
+      {
+        "number": 33,
+        "spot": 36,
+        "stake_cents": 10,
+        "before_balance_cents": 99670,
+        "after_balance_cents": 99660,
+        "after_total_stake_cents": 340,
+        "classification": "ordinary-accepted",
+        "evidence": [
+          {
+            "path": "research/evidence/catalog-comparison/xxxtreme-win/session-1/straight33-place.state.json",
+            "sha256": "22172d568f0c19a426821f898e59cfb4a6ff73524ddaa81c2785fdeac622522e"
+          }
+        ],
+        "coordinate": {
+          "input": "native-OOPIF-CDP-canvas",
+          "at_ms": 484016.538528,
+          "relative": {
+            "x": 0.716,
+            "y": 0.37
+          },
+          "actual": {
+            "x": 531.2719999999999,
+            "y": 154.74125
+          },
+          "local": {
+            "x": 0,
+            "y": 0.3125,
+            "width": 742,
+            "height": 417.375,
+            "top": 0.3125,
+            "right": 742,
+            "bottom": 417.6875,
+            "left": 0
+          }
+        },
+        "accepted_request_index": 278,
+        "returned_payout_index": 282
+      },
+      {
+        "number": 34,
+        "spot": 37,
+        "stake_cents": 10,
+        "before_balance_cents": 99660,
+        "after_balance_cents": 99650,
+        "after_total_stake_cents": 350,
+        "classification": "ordinary-accepted",
+        "evidence": [
+          {
+            "path": "research/evidence/catalog-comparison/xxxtreme-win/session-1/straight34-place.state.json",
+            "sha256": "90595e656a63bbe6c9d17f23961513b995cc1b9e65f08c80133c2b975b191b54"
+          }
+        ],
+        "coordinate": {
+          "input": "native-OOPIF-CDP-canvas",
+          "at_ms": 491607.699411,
+          "relative": {
+            "x": 0.7788999999999999,
+            "y": 0.567
+          },
+          "actual": {
+            "x": 577.9437999999999,
+            "y": 236.96412499999997
+          },
+          "local": {
+            "x": 0,
+            "y": 0.3125,
+            "width": 742,
+            "height": 417.375,
+            "top": 0.3125,
+            "right": 742,
+            "bottom": 417.6875,
+            "left": 0
+          }
+        },
+        "accepted_request_index": 278,
+        "returned_payout_index": 282
+      },
+      {
+        "number": 35,
+        "spot": 38,
+        "stake_cents": 10,
+        "before_balance_cents": 99650,
+        "after_balance_cents": 99640,
+        "after_total_stake_cents": 360,
+        "classification": "ordinary-accepted",
+        "evidence": [
+          {
+            "path": "research/evidence/catalog-comparison/xxxtreme-win/session-1/straight35-place.state.json",
+            "sha256": "bed950e40567f827ec7df2edb182648deb190ecd115d04270d2bb1aa55e91849"
+          }
+        ],
+        "coordinate": {
+          "input": "native-OOPIF-CDP-canvas",
+          "at_ms": 498785.79939700005,
+          "relative": {
+            "x": 0.7652,
+            "y": 0.466
+          },
+          "actual": {
+            "x": 567.7784,
+            "y": 194.80925000000002
+          },
+          "local": {
+            "x": 0,
+            "y": 0.3125,
+            "width": 742,
+            "height": 417.375,
+            "top": 0.3125,
+            "right": 742,
+            "bottom": 417.6875,
+            "left": 0
+          }
+        },
+        "accepted_request_index": 278,
+        "returned_payout_index": 282
+      },
+      {
+        "number": 36,
+        "spot": 39,
+        "stake_cents": 10,
+        "before_balance_cents": 99640,
+        "after_balance_cents": 99630,
+        "after_total_stake_cents": 370,
+        "classification": "ordinary-accepted",
+        "evidence": [
+          {
+            "path": "research/evidence/catalog-comparison/xxxtreme-win/session-1/straight36-place.state.json",
+            "sha256": "fd893e470869097d0c88767d77c2c2d87d4e44b036c200bc8cd64b815497275e"
+          }
+        ],
+        "coordinate": {
+          "input": "native-OOPIF-CDP-canvas",
+          "at_ms": 505648.479859,
+          "relative": {
+            "x": 0.7612,
+            "y": 0.37
+          },
+          "actual": {
+            "x": 564.8104,
+            "y": 154.74125
+          },
+          "local": {
+            "x": 0,
+            "y": 0.3125,
+            "width": 742,
+            "height": 417.375,
+            "top": 0.3125,
+            "right": 742,
+            "bottom": 417.6875,
+            "left": 0
+          }
+        },
+        "accepted_request_index": 278,
+        "returned_payout_index": 282
+      }
+    ],
+    "public_checkpoints": [
+      {
+        "id": "straight36-place",
+        "at_ms": 510371.725716,
+        "balance_cents": 99630,
+        "footer_amount_cents": 370,
+        "footer_label": "TOTAL BET",
+        "rebet_state": "Disabled",
+        "double_state": "Disabled",
+        "session_expired": false,
+        "state": {
+          "path": "research/evidence/catalog-comparison/xxxtreme-win/session-1/straight36-place.state.json",
+          "sha256": "fd893e470869097d0c88767d77c2c2d87d4e44b036c200bc8cd64b815497275e"
+        },
+        "image": {
+          "path": "research/evidence/catalog-comparison/xxxtreme-win/session-1/straight36-place.png",
+          "sha256": "5e510209690d7e4108429bc604713226e89c70e023f027c43f0f7f5aa654a881"
+        }
+      },
+      {
+        "id": "r1-fresh-result",
+        "at_ms": 515150.06878800003,
+        "balance_cents": 99630,
+        "footer_amount_cents": 370,
+        "footer_label": "TOTAL BET",
+        "rebet_state": "Disabled",
+        "double_state": "Disabled",
+        "session_expired": false,
+        "state": {
+          "path": "research/evidence/catalog-comparison/xxxtreme-win/session-1/r1-fresh-result.state.json",
+          "sha256": "fd893e470869097d0c88767d77c2c2d87d4e44b036c200bc8cd64b815497275e"
+        },
+        "image": {
+          "path": "research/evidence/catalog-comparison/xxxtreme-win/session-1/r1-fresh-result.png",
+          "sha256": "371c0312c973d39dcd3f11141db833bfef8f04917a2ac2619dd15abf007e4098"
+        }
+      },
+      {
+        "id": "r1-settled-ready",
+        "at_ms": 532709.963872,
+        "balance_cents": 105630,
+        "footer_amount_cents": 6000,
+        "footer_label": "LAST WIN",
+        "rebet_state": "Default",
+        "double_state": "Default",
+        "session_expired": false,
+        "state": {
+          "path": "research/evidence/catalog-comparison/xxxtreme-win/session-1/r1-settled-ready.state.json",
+          "sha256": "41d3343e0acb9c4b4da66369109a9ecfd1bcae6731bdc890ba3c36029566d6aa"
+        },
+        "image": {
+          "path": "research/evidence/catalog-comparison/xxxtreme-win/session-1/r1-settled-ready.png",
+          "sha256": "efb8274e725f3647549b5d56249354f2a981660348b1c1fedb5c0df6af02d28b"
+        }
+      },
+      {
+        "id": "r1-visible-restored",
+        "at_ms": 534307.505993,
+        "balance_cents": 105630,
+        "footer_amount_cents": 6000,
+        "footer_label": "LAST WIN",
+        "rebet_state": "Default",
+        "double_state": "Default",
+        "session_expired": false,
+        "state": {
+          "path": "research/evidence/catalog-comparison/xxxtreme-win/session-1/r1-visible-restored.state.json",
+          "sha256": "104691a6c68bf885cbdf4d79573819a22af9acfd10aa0c68d2d380e3ef910d28"
+        },
+        "image": {
+          "path": "research/evidence/catalog-comparison/xxxtreme-win/session-1/r1-visible-restored.png",
+          "sha256": "f5718e7088495ef731406c34e7993abc8b5102eefbe53694b12bbd39bf585e1e"
+        }
+      },
+      {
+        "id": "r1-receipts",
+        "at_ms": 537101.491315,
+        "balance_cents": 105630,
+        "footer_amount_cents": 6000,
+        "footer_label": "LAST WIN",
+        "rebet_state": "Disabled",
+        "double_state": "Disabled",
+        "session_expired": false,
+        "state": {
+          "path": "research/evidence/catalog-comparison/xxxtreme-win/session-1/r1-receipts.state.json",
+          "sha256": "d381e5a958f63ccb56f8c5e1dd7aa94980332a0684c564a32f7db1b830ffa281"
+        },
+        "image": {
+          "path": "research/evidence/catalog-comparison/xxxtreme-win/session-1/r1-receipts.png",
+          "sha256": "7129e6054552d2d0c839dfdee4822e65e58d4201eae66ae3c859e5ed2bb1afee"
+        }
+      },
+      {
+        "id": "restored-probe-place-failure",
+        "at_ms": 735473.2246930001,
+        "balance_cents": 105630,
+        "footer_amount_cents": 6000,
+        "footer_label": "LAST WIN",
+        "rebet_state": "Disabled",
+        "double_state": "Disabled",
+        "session_expired": true,
+        "state": {
+          "path": "research/evidence/catalog-comparison/xxxtreme-win/session-1/restored-probe-place-failure.state.json",
+          "sha256": "fbbf30a27ed238fd28e896f49e3967abb67c15930376bb66bd9be836d8710665"
+        },
+        "image": {
+          "path": "research/evidence/catalog-comparison/xxxtreme-win/session-1/restored-probe-place-failure.png",
+          "sha256": "4c2d9b9e4e6e141b42a1d8f171bf3f5e9a76a3a2cc0f56ddcc7e56c63638674d"
+        }
+      },
+      {
+        "id": "complete",
+        "at_ms": 796627.449257,
+        "balance_cents": 105630,
+        "footer_amount_cents": 6000,
+        "footer_label": "LAST WIN",
+        "rebet_state": "Disabled",
+        "double_state": "Disabled",
+        "session_expired": true,
+        "state": {
+          "path": "research/evidence/catalog-comparison/xxxtreme-win/session-1/complete.state.json",
+          "sha256": "fbbf30a27ed238fd28e896f49e3967abb67c15930376bb66bd9be836d8710665"
+        },
+        "image": {
+          "path": "research/evidence/catalog-comparison/xxxtreme-win/session-1/complete.png",
+          "sha256": "4c2d9b9e4e6e141b42a1d8f171bf3f5e9a76a3a2cc0f56ddcc7e56c63638674d"
+        }
+      }
+    ]
+  },
+  "fixture": {
+    "path": "research/evidence/catalog-comparison/xxxtreme-win/ordinary-full-straights-600x-win-001.json",
+    "sha256": "ae8c2b98815f954c3e96dd2d6d712e3e309267594caf2e220bc910957141c92c",
+    "schema": "src/xxxtreme_lightning_roulette/capture.rs:10",
+    "semantic_round_schema": "src/xxxtreme_lightning_roulette/rules.rs:178",
+    "schema_mapping_only_not_native_execution": true
+  },
+  "recording": {
+    "recording": {
+      "path": "research/evidence/catalog-comparison/xxxtreme-win/session-1/recording.json",
+      "sha256": "3c1a81eee1cad168426d70732c50bf2ce97eb46e5de87b0d07d617d7c47e022c"
+    },
+    "network": {
+      "path": "research/evidence/catalog-comparison/xxxtreme-win/session-1/network-private.json",
+      "sha256": "bf7f35e445f7e39744be2541e0895723c3b6259d98bc2ddaee92c45485b40b3a"
+    },
+    "sources": {
+      "path": "research/evidence/catalog-comparison/xxxtreme-win/session-1/sources.json",
+      "sha256": "221a97ae7c33cea5ae781f2fffbe5f9bc20506732afd3f1521a9bd9992074c3f"
+    },
+    "started_at": "2026-10-13T03:46:05.465Z",
+    "frames": 612,
+    "all_frame_sha_verified": true,
+    "max_frame_gap_ms": 127384.91836200003,
+    "network_events": 330,
+    "dropped_events": 0,
+    "round_motion_frames": 24,
+    "round_motion_max_gap_ms": 2392.296638999949,
+    "continuous_capture": true,
+    "cadence": "timestamped variable cadence; not constant-FPS video",
+    "timing_limitation": "Approximate public ordering supported. Sparse cadence does not prove crispness or capture every base-to-addition animation frame.",
+    "motion_contact_sheet": {
+      "path": "research/evidence/catalog-comparison/xxxtreme-win/session-1/round-1-motion-contact-sheet.jpg",
+      "sha256": "e72ba9fca97a178886be2f3517a740b282703b8045bafa12f986b4eafe607159"
+    },
+    "milestones": [
+      {
+        "frame": "frames/00496.jpg",
+        "at_ms": 512348.26249600004,
+        "observation": "full chip book on board"
+      },
+      {
+        "frame": "frames/00512.jpg",
+        "observation": "first22/100x lightning tower visible"
+      },
+      {
+        "frame": "frames/00513.jpg",
+        "observation": "22/100x,1/600x,33/100x visible; no winning result panel yet"
+      },
+      {
+        "frame": "frames/00517.jpg",
+        "observation": "bright lightning impact and winning1 result panel"
+      },
+      {
+        "frame": "frames/00518.jpg",
+        "observation": "YOU WIN$60 public result"
+      }
+    ],
+    "private_early_result_policy": "GameResult arrives before public reveal. Its result is private capture evidence, not public revealed state."
+  },
+  "failures": {
+    "retained": true,
+    "driver_failures": [
+      {
+        "id": "notice-dismissed",
+        "at_ms": 58957.158088,
+        "error": "locator.click: Timeout 15000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('[data-role=toast-close]')\u001b[22m\n"
+      },
+      {
+        "id": "straight0-place",
+        "at_ms": 182535.844541,
+        "error": "State readiness deadline"
+      },
+      {
+        "id": "straight1-place",
+        "at_ms": 200045.64717,
+        "error": "State readiness deadline"
+      },
+      {
+        "id": "straight2-place",
+        "at_ms": 218473.879306,
+        "error": "State readiness deadline"
+      },
+      {
+        "id": "straight3-place",
+        "at_ms": 232846.290101,
+        "error": "State readiness deadline"
+      },
+      {
+        "id": "straight4-place",
+        "at_ms": 253007.143453,
+        "error": "State readiness deadline"
+      },
+      {
+        "id": "straight5-place",
+        "at_ms": 274197.797434,
+        "error": "State readiness deadline"
+      },
+      {
+        "id": "straight6-place",
+        "at_ms": 304938.532201,
+        "error": "State readiness deadline"
+      },
+      {
+        "id": "restored-probe-place",
+        "at_ms": 735297.742018,
+        "error": "State readiness deadline"
+      },
+      {
+        "id": "final-stable-balance",
+        "at_ms": 795683.546556,
+        "error": "State readiness deadline"
+      }
+    ],
+    "original_zero": "(.214,.466) no-op, no debit; corrected(.222,.478) independently accepted",
+    "targets_1_to_5": "Accepted10-cent debits but cumulative-total readiness used the missingZero assumption and failed; not coordinate no-ops",
+    "target_6": "Accepted10-cent debit visible in externalZero before-state; correctedZero overlapped the driver debit readiness and caused failure",
+    "optional_after_settlement_probe": "SessionExpired with no new debit. Undo did not prove a removal; no second spin.",
+    "control_contradiction": "Default in settled-ready and visible-restored states, Disabled in next receipt state, later SessionExpired. Stable executable restoration remains unresolved."
+  },
+  "requirements": [
+    {
+      "id": "AUDIT.AUD-005",
+      "case_ids": [
+        "xxxtreme-lightning-roulette.discovery.boosted-winning-settlement.normal-demo",
+        "xxxtreme-lightning-roulette.discovery.mixed-winner-loser-accounting.normal-demo",
+        "xxxtreme-lightning-roulette.behavior.boosted-straight-win.normal-demo"
+      ],
+      "conclusion": "Ordinary capture requirement met for this37-straight book and600x win; full native parity pending",
+      "evidence": [
+        "ordinary_round",
+        "fixture",
+        "recording"
+      ]
+    },
+    {
+      "id": "REQ.xxxtreme-lightning-roulette.repeated-number-double-strikes",
+      "case_ids": [
+        "xxxtreme-lightning-roulette.behavior.double-strike-addition.normal-demo"
+      ],
+      "conclusion": "Actual luckySplits1:[100,500],final600,gross6000 corroborate double strike; separate public100-to600 frame transition not sampled",
+      "evidence": [
+        "ordinary_round.receipts",
+        "recording"
+      ]
+    },
+    {
+      "id": "AUDIT.AUD-014",
+      "conclusion": "37 straight target placements and complete accepted/returned book proved independently. Remaining120 inferred targets and payout families unchanged",
+      "evidence": [
+        "ordinary_round.accepted_target_bindings"
+      ]
+    },
+    {
+      "id": "AUDIT.AUD-017",
+      "conclusion": "Controls visually returnDefault; laterDisabled/expired evidence blocks stable executable restoration claim",
+      "evidence": [
+        "ordinary_round.public_checkpoints",
+        "failures"
+      ]
+    },
+    {
+      "id": "AUDIT.AUD-018",
+      "conclusion": "Ordinary chips/lightning/wheel/winning impact frames exist; continuous native timing and crispness comparison still pending",
+      "evidence": [
+        "recording"
+      ]
+    }
+  ],
+  "counts": {
+    "new_ordinary_sessions": 1,
+    "new_actual_spins": 1,
+    "accepted_straight_targets": 37,
+    "winning_straight_targets": 1,
+    "losing_straight_targets": 36,
+    "owning_coverage_ledger_modified": false,
+    "full_variant_fidelity_percentage": null
+  },
+  "unknowns": [
+    "Remaining120 enabled target placements and their payout families",
+    "Winningchain, unboosted win, cap allocation and fractional boundary",
+    "Continuous native reveal/base-addition timeline and37 keyboard placements",
+    "Stable executable restored controls and session-expiry transition"
+  ],
+  "next_decisive_validation": "Integrate this unchangedfixture; drive all37 targets through shared keyboardbet/chip grammar; verify370-cent debit, ordered public base/addition reveal without future leakage,6000-cent gross,5630-cent net,105630-cent balance, and safe controls. No broad recapture needed for this payout witness.",
+  "issue_reference": ".scratch/edge-suite/issues/04-xxxtreme-lightning-roulette.md",
+  "source_locations": [
+    "src/xxxtreme_lightning_roulette/capture.rs:10",
+    "src/xxxtreme_lightning_roulette/rules.rs:178",
+    "src/xxxtreme_lightning_roulette/rules.rs:352",
+    "src/xxxtreme_lightning_roulette/app.rs:131",
+    "src/xxxtreme_lightning_roulette/app.rs:160"
+  ],
+  "cleanup": {
+    "owned_browser_closed": true,
+    "owned_port9356_closed": true,
+    "provider_node_cleanup": "SIGINT after all artifact writes and owned-browser-closed; only ownTTY"
+  },
+  "custody": {
+    "historical_catalog_audit_unchanged": true,
+    "native_binary_not_executed": true,
+    "repository_source_snapshot_at_report": "63df659ae525c6379d7283742f83a692e43eac0a",
+    "source_changes_owned_by_root_not_this_capture": true
+  }
+}

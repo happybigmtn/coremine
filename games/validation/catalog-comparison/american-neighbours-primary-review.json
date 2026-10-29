@@ -1,0 +1,71 @@
+{
+  "reviewer": "adversarial",
+  "authority": "Primary-agent self-review using the adversarial-reviewer skill; not independent qualification",
+  "scope": "American wheel neighbour composite input, source-linked five-target loss replay, shared-menu composition, target-local chips/receipts, exact large-money display and actual packaged terminal verification",
+  "depth": "deep: game-local balance mutations and composite input",
+  "findings": [],
+  "attacks": [
+    {
+      "scenario": "Five individually affordable chips have an unaffordable total",
+      "evidence": "Five $500 components individually fit the $1000 demo wallet, but the total $2500 entry is disabled. Direct bundle preflight with 40 cents and five ten-cent components rejects with no partial book/debit/undo entry.",
+      "test": "neighbour_menu_previews_total_cost_keeps_query_and_rejects_unaffordable_confirmation"
+    },
+    {
+      "scenario": "A capped middle component leaves earlier bundle members reserved",
+      "evidence": "A synthetic fully capped centre target rejects the entire bundle before mutation; prior book and balance are exact, and Undo reaches the preceding accepted single edit.",
+      "test": "neighbour_bundle_rejection_and_undo_preserve_the_entire_existing_book"
+    },
+    {
+      "scenario": "Repeated bundle input or Undo reverses only some components",
+      "evidence": "Confirmed default five and configured seven-member books create one undo entry each; Enter repeats the selected bundle, and one Undo restores its predecessor without erasing an existing Red wager.",
+      "test": "neighbour_bundle_rejection_and_undo_preserve_the_entire_existing_book"
+    },
+    {
+      "scenario": "Changing count loses the n17 query or debits the new preview",
+      "evidence": "Menu rebuild preserves the typed mnemonic and highlighted centre, shows exact $0.70 for count3, clamps0/9 and leaves all funds unchanged until Enter; Esc also preserves funds.",
+      "test": "neighbour_menu_previews_total_cost_keeps_query_and_rejects_unaffordable_confirmation"
+    },
+    {
+      "scenario": "Wheel wrapping aliases00 to0 or creates duplicate wagers",
+      "evidence": "Explicit own-American windows at17,0,00 plus all38 centres/counts0..9 retain distinct typed pockets,1+2count unique components and exactly one straight winner at the centre; invalid37/count10 reject. The159 payout-target roster is unchanged.",
+      "test": "american_neighbour_windows_preserve_zero_identity_and_wrap_at_every_count"
+    },
+    {
+      "scenario": "Settlement leaks a future outcome or receipt keys reserve a second book",
+      "evidence": "The captured11 is hidden through2299ms, public before settlement, book locked during reveal, all five losses settle once. Receipt b/r/+/Enter/Space cannot reserve; historical balance remains99950 after a synthetic99900 rebet, and finite replay cannot draw another spin.",
+      "test": "ordinary_neighbours17_keyboard_bundle_preserves_each_straight_receipt"
+    },
+    {
+      "scenario": "Column label truncates$1000 into an apparent$10",
+      "evidence": "Two actual native $500 confirmations show label C1\u25cf then complete1000 in the adjacent column row at64/132. Synthetic cap/return cases also preserve6000/18000 and compact even-money10000 without rounding money.",
+      "test": "large_outside_stakes_and_returns_never_clip_into_smaller_money"
+    },
+    {
+      "scenario": "A vanished DOM dialog is reported as proof that all source controls are disabled",
+      "evidence": "211 focused visible-page samples and final canvas image separate the timed Rebet & Spin overlay from the blue canvas REBET affordance. Source operation remains open; no synthetic native rebet is counted as ordinary evidence. Three no-result predecessors remain retained."
+    }
+  ],
+  "residual_risks": [
+    "No actual source canvas Rebet operation or second fresh round; current-build complete ordinary journeys remain zero.",
+    "Only17/default2 has ordinary neighbour input evidence. Other37 centres and all ten count-control operations remain open despite own-wheel static corroboration and local tests.",
+    "Whole-bundle affordability/per-target-cap rejection is a deliberate native policy; source partial-fill/cap behavior remains unknown.",
+    "Native compressed reveal timing, original glyphs and persistent controls are translations; sampled source frames do not certify cadence parity.",
+    "Existing local Table authority assumes valid internal integer balances and roster-sized component sets; this is not a production/onchain accounting boundary.",
+    "Fixture reconciliation is not cryptographic server evidence authentication; executing-image hash observation is not atomic.",
+    "All eleven full-fidelity and later economics/study/exactly101participants/production gates remain open."
+  ],
+  "testing_gaps": [
+    "No independent successor reviewer in this increment; historical independent reviews do not qualify these changes."
+  ],
+  "validation": {
+    "tests": 190,
+    "processes": 88,
+    "rendered": 626,
+    "pty": 48,
+    "guarded_inputs": 218,
+    "binary_sha256": "5840fc8c2e3066f687b3676b80f871138f61d279cfbbb321613aafc7aa4e6bd2",
+    "input_digest": "8cb543820a9d2a3da2ed1eb38cfedfb0db7f554a6bb037a4263e5f3ef45a16a4",
+    "failed_predicate_retained": "research/evidence/terminal/american-neighbours-v1/initial-menu-predicate",
+    "verifier_amendment": "Only indexer predicate changed; all217 other guarded inputs and binary unchanged; all88 existing actual records rechecked by corrected verifier"
+  }
+}

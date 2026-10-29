@@ -1,0 +1,80 @@
+{
+  "schema_version": 1,
+  "game_id": "baccarat",
+  "fixture_id": "baccarat.commission.player-loss-banker-natural-9.normal-demo",
+  "observation_mode": "normal-demo",
+  "configuration": "commission",
+  "initial_balance_cents": 100000,
+  "initial_round_number": 7,
+  "bet": {
+    "target_id": "player",
+    "stake_cents": 100
+  },
+  "after_place": {
+    "balance_cents": 99900,
+    "active_cents": 100
+  },
+  "hand": {
+    "player": [
+      {
+        "rank": 4,
+        "suit": 1
+      },
+      {
+        "rank": 8,
+        "suit": 1
+      }
+    ],
+    "banker": [
+      {
+        "rank": 3,
+        "suit": 0
+      },
+      {
+        "rank": 6,
+        "suit": 2
+      }
+    ],
+    "winner": "Banker",
+    "natural": true
+  },
+  "scores": {
+    "player": 2,
+    "banker": 9
+  },
+  "settlement": {
+    "gross_cents": 0,
+    "net_cents": -100,
+    "balance_cents": 99900,
+    "active_cents": 0
+  },
+  "restored_controls": {
+    "rebet_debit_cents": 100,
+    "rebet_balance_cents": 99800,
+    "undo_balance_cents": 99900
+  },
+  "fresh_round": {
+    "initial": 7,
+    "final": 8
+  },
+  "evidence": {
+    "root": "research/evidence/baccarat/ordinary-player-v4",
+    "network_sha256": "cd19ce30027e2aeac936d2c89a80a91f459eeaf6bb16055bd3982f6919a98016",
+    "recording_sha256": "8ea38514d8f0a471d67166f149c8577db7db7c5217a801afd072895766286fb0",
+    "frames": 341,
+    "snapshots": [
+      "table-joined",
+      "player-placed",
+      "controls-restored",
+      "rebet-confirmed",
+      "undo-restored"
+    ],
+    "source_sha256": "61bd704692d9676293532420b9bef9dfd7f826cbade8317ff7614475f8fc9f59"
+  },
+  "limitations": [
+    "Initial seven historical hands are not reconstructed; initialshoe/carddistribution unknown",
+    "Timing changing V8 coverage absent; passive CDP frame sampling has variableintervals",
+    "Native replay uses capturedhand only; normal localshoe RNG remains separate",
+    "Otherbettargets and commissionmode do not inherit closure"
+  ]
+}

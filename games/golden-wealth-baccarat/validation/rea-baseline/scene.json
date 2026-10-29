@@ -1,0 +1,1191 @@
+{
+ "source": "bundle rngbaccara.goldenweal.59896b8f.js (Golden Wealth table config near char 163,800; desktop camera targets near 192,000; mobile target builder near 326,000) and the scene descriptors loaded with it",
+ "camera": {
+  "type": "Babylon free camera; named targets interpolated with SineEase in-out (export kc: easeInCore = 1 - sin(pi/2 * (1 - t)))",
+  "fov_rad": {
+   "desktop": 0.5632,
+   "mobile": 0.7854
+  },
+  "fov_note": "desktop vertical 32.3 deg (54.4 deg horizontal at 16:9); mobile targets set 45 deg",
+  "desktop_targets": {
+   "RoomFocus_initial": {
+    "target": [
+     0,
+     0.72,
+     0.32
+    ],
+    "alpha_deg": 270,
+    "beta_deg": 72,
+    "radius": 5.871
+   },
+   "TableFocus_betting": {
+    "position": [
+     0,
+     1.68,
+     -1.56
+    ],
+    "target": [
+     0,
+     0.73,
+     0.1
+    ],
+    "radius": 1.913,
+    "elevation_deg": 29.8
+   },
+   "TableDealing_deal": {
+    "position": [
+     0,
+     1.8326,
+     -1.1637
+    ],
+    "target": [
+     0,
+     0.65,
+     0.35
+    ],
+    "radius": 1.921,
+    "elevation_deg": 38.0
+   },
+   "TableWin": "same pose as TableDealing on desktop",
+   "TableIdle": "cameraidle.babylon path (361 keys at 30 fps), idle animation speed ratio 0.1, first frame held 15 s; entered after screenSaverTimeout 20000 ms"
+  },
+  "desktop_moves_configured_s": {
+   "RoomFocus->TableFocus": 5,
+   "TableFocus->TableDealing": 2,
+   "TableDealing->TableWin": 0.8,
+   "TableDealing/TableWin->TableFocus": 1.5,
+   "TableIdle->TableFocus": 0.5
+  },
+  "mobile_targets": {
+   "portrait": {
+    "RoomFocus": {
+     "beta_deg": 30
+    },
+    "TableIdle": {
+     "beta_deg": 30
+    },
+    "TableFocus": {
+     "beta_deg": 30,
+     "fov_deg": 45
+    },
+    "TableDealing": {
+     "beta_deg": 15,
+     "target_offset": [
+      0,
+      0,
+      0.2
+     ],
+     "radius_scale": 0.8
+    },
+    "TableWin": {
+     "beta_deg": 15,
+     "target_offset": [
+      0,
+      0,
+      0.2
+     ],
+     "radius_scale": 0.8
+    }
+   },
+   "landscape": {
+    "RoomFocus": {
+     "beta_deg": 60
+    },
+    "TableIdle": {
+     "beta_deg": 60
+    },
+    "TableFocus": {
+     "beta_deg": 60
+    },
+    "TableDealing": {
+     "beta_deg": 60,
+     "target_offset": [
+      0,
+      0,
+      0.16
+     ],
+     "radius_scale": 0.9
+    },
+    "TableWin": {
+     "beta_deg": 57,
+     "target_offset": [
+      0,
+      0,
+      0.16
+     ],
+     "radius_scale": 0.9
+    }
+   },
+   "alpha_deg": 270,
+   "room_radius": 5.4,
+   "table_size_options": {
+    "portrait": {
+     "borderSize": 0.13,
+     "horizontalScale": 0.65
+    },
+    "landscape": {
+     "borderSize": 0.05,
+     "horizontalScale": 1.7,
+     "ratio_2.2": {
+      "horizontalScale": 2.6,
+      "shiftCameraTargetY": 0.12
+     }
+    }
+   }
+  },
+  "mobile_moves_configured_s": {
+   "TableFocus->TableDealing": 1,
+   "TableDealing->TableWin": 0.8,
+   "TableDealing/TableWin->TableFocus": 1.5,
+   "RoomFocus->TableFocus": 5,
+   "TableIdle->TableFocus": 0.5
+  },
+  "observed_ms": {
+   "desktop": {
+    "to_deal": {
+     "n": 48,
+     "min": 1488,
+     "median": 1994.5,
+     "max": 2311
+    },
+    "to_table": {
+     "n": 41,
+     "min": 765,
+     "median": 1512,
+     "max": 2026
+    }
+   },
+   "small": {
+    "to_deal": {
+     "n": 10,
+     "min": 1914,
+     "median": 2043.0,
+     "max": 2123
+    },
+    "to_table": {
+     "n": 6,
+     "min": 1195,
+     "median": 1493.5,
+     "max": 1827
+    }
+   },
+   "phone_portrait": {
+    "to_deal": {
+     "n": 20,
+     "min": 816,
+     "median": 999.5,
+     "max": 1302
+    },
+    "to_table": {
+     "n": 20,
+     "min": 833,
+     "median": 1513.5,
+     "max": 2209
+    }
+   },
+   "phone_landscape": {
+    "to_deal": {
+     "n": 9,
+     "min": 954,
+     "median": 1003,
+     "max": 1092
+    },
+    "to_table": {
+     "n": 9,
+     "min": 1288,
+     "median": 1489,
+     "max": 2041
+    }
+   }
+  }
+ },
+ "lights": {
+  "Main": {
+   "type": "hemispheric",
+   "direction": [
+    0,
+    1,
+    -1.1
+   ],
+   "intensity": 1,
+   "ground_color": [
+    0,
+    0,
+    0
+   ],
+   "shadows": false
+  },
+  "Shadow": {
+   "type": "spot",
+   "angle_deg": 36.2,
+   "intensity": 0,
+   "specular": [
+    0,
+    0,
+    0
+   ],
+   "shadow_map": 1024,
+   "filter": "PCF on WebGL2 (else blur exponential)",
+   "transparency_shadow": true,
+   "refresh_rate": 0
+  }
+ },
+ "environment": {
+  "texture": "default.env",
+  "level": 1,
+  "rotation_deg": [
+   0,
+   115,
+   0
+  ],
+  "clear_color": "black"
+ },
+ "image_processing": "not recovered for this scene (shared defaults exposure 0.8, contrast 1.2, tone mapping exist in commons but were not traced to this table)",
+ "golden_rack": {
+  "gap": 1.1,
+  "cards_on_full_length": 6,
+  "portrait_screen_x": "0.5 * width, y 0"
+ },
+ "shoe_mobile_portrait_z": 0.36,
+ "table_material_preload": [
+  "room",
+  "room_golive",
+  "multipliers",
+  "table"
+ ],
+ "descriptors": {
+  "riffledeck.4569bf07.babylon": {
+   "meshes": [
+    "riffle_deck",
+    "riffle_deck_mesh"
+   ],
+   "mesh_count": 2,
+   "materials": [
+    {
+     "name": "riffle_deck_sides",
+     "customType": "BABYLON.PBRMetallicRoughnessMaterial",
+     "emissive": [
+      0,
+      0,
+      0
+     ],
+     "metallic": 0,
+     "roughness": 0.4,
+     "alpha": 1,
+     "disableLighting": false
+    },
+    {
+     "name": "card_backside_materail_placeholder",
+     "customType": "BABYLON.StandardMaterial",
+     "diffuse": [
+      1,
+      1,
+      1
+     ],
+     "emissive": [
+      0,
+      0,
+      0
+     ],
+     "alpha": 1,
+     "disableLighting": false
+    }
+   ],
+   "camera_animations": []
+  },
+  "table.incrementa.735c1bab.babylon": {
+   "meshes": [
+    "bac_table",
+    "table_logo",
+    "banker_tag",
+    "player_tag",
+    "position-cardshoe",
+    "position_tombstone",
+    "left_score_landscape",
+    "left_score_portrait",
+    "right_score_portrait",
+    "right_score_landscape",
+    "bac_cloth",
+    "table_base_L",
+    "rim_upper_L",
+    "coins_table",
+    "coin158",
+    "decor_table003",
+    "position-bowl",
+    "win_message",
+    "card_banker_001",
+    "skip_cut_buttons",
+    "position-riffle-split-right",
+    "position-riffle-split-left",
+    "position-riffle-shufle-right",
+    "position-riffle-shufle-left",
+    "card_banker_002",
+    "position-deck-part-right",
+    "position-deck-part-left",
+    "position-deck-assemble",
+    "position-cutcard-2",
+    "position-cutcard-1",
+    "position-cardholder",
+    "card_banker_003",
+    "card_player_003",
+    "card_player_002",
+    "card_player_001",
+    "card_gather",
+    "position-grid",
+    "position_chipstack_desktop",
+    "rim_lower_desktop_R",
+    "rim_lower_mobile_R",
+    "position_chipstack_mobile",
+    "left_score_landscape_mobile",
+    "right_score_landscape_mobile"
+   ],
+   "mesh_count": 43,
+   "materials": [
+    {
+     "name": "table_logo",
+     "customType": "BABYLON.StandardMaterial",
+     "diffuse": [
+      0.8745098,
+      0.8745098,
+      0.9137255
+     ],
+     "emissive": [
+      0.8745098,
+      0.8745098,
+      0.9137255
+     ],
+     "alpha": 1,
+     "disableLighting": true
+    },
+    {
+     "name": "banker_tag",
+     "customType": "BABYLON.StandardMaterial",
+     "diffuse": [
+      1,
+      0.7764706,
+      0.7529412
+     ],
+     "emissive": [
+      1,
+      0.7764706,
+      0.7529412
+     ],
+     "alpha": 1,
+     "disableLighting": true
+    },
+    {
+     "name": "player_tag",
+     "customType": "BABYLON.StandardMaterial",
+     "diffuse": [
+      1,
+      0.7764706,
+      0.7529412
+     ],
+     "emissive": [
+      1,
+      0.7764706,
+      0.7529412
+     ],
+     "alpha": 1,
+     "disableLighting": true
+    },
+    {
+     "name": "table",
+     "customType": "BABYLON.StandardMaterial",
+     "diffuse": [
+      1,
+      1,
+      1
+     ],
+     "emissive": [
+      0,
+      0,
+      0
+     ],
+     "alpha": 1,
+     "disableLighting": false
+    }
+   ],
+   "camera_animations": []
+  },
+  "chipstackg.6f983cee.babylon": {
+   "meshes": [
+    "chipstack_glow"
+   ],
+   "mesh_count": 1,
+   "materials": [
+    {
+     "name": "chipstack_glow",
+     "customType": "BABYLON.StandardMaterial",
+     "diffuse": [
+      1,
+      0.7176,
+      0.2353
+     ],
+     "emissive": [
+      1,
+      0.7176,
+      0.2353
+     ],
+     "alpha": 1,
+     "disableLighting": true
+    }
+   ],
+   "camera_animations": []
+  },
+  "cameraidle.1955358b.babylon": {
+   "meshes": [],
+   "mesh_count": 1,
+   "materials": [],
+   "camera_animations": [
+    {
+     "keys": 361,
+     "fps": 30,
+     "property": "position"
+    }
+   ]
+  },
+  "bowl.12aa3555.babylon": {
+   "meshes": [
+    "bowl",
+    "bowl_inner",
+    "bowl_top_dummy",
+    "bowl_top",
+    "bowl_bottom"
+   ],
+   "mesh_count": 5,
+   "materials": [
+    {
+     "name": "bowl_bottom",
+     "customType": "BABYLON.StandardMaterial",
+     "diffuse": [
+      1,
+      1,
+      1
+     ],
+     "emissive": [
+      0.3,
+      0.3,
+      0.3
+     ],
+     "alpha": 1,
+     "disableLighting": true
+    },
+    {
+     "name": "bowl_top",
+     "customType": "BABYLON.PBRMetallicRoughnessMaterial",
+     "emissive": [
+      0,
+      0,
+      0
+     ],
+     "metallic": 1,
+     "roughness": 1,
+     "alpha": 1,
+     "disableLighting": false
+    }
+   ],
+   "camera_animations": []
+  },
+  "chip.b75698dd.babylon": {
+   "meshes": [
+    "chip"
+   ],
+   "mesh_count": 1,
+   "materials": [
+    {
+     "name": "chip-material"
+    }
+   ],
+   "camera_animations": []
+  },
+  "room.incrementa.cc76dd00.babylon": {
+   "meshes": [
+    "wall_side_L",
+    "tree_trunk_L",
+    "tree_leaves_L",
+    "wall_golive_front_R",
+    "floor02_golive",
+    "floor01_golive",
+    "wall_golive_back",
+    "wall_arc_R",
+    "refl_fake_mirror",
+    "decor_L",
+    "rest_L",
+    "wall_scales_L",
+    "profile_ceiling_R",
+    "dragon_L",
+    "dragon_L_fin76",
+    "dragon_L_fin75",
+    "dragon_L_fin74",
+    "dragon_L_fin73",
+    "dragon_L_fin72",
+    "dragon_L_fin71",
+    "dragon_L_fin70",
+    "dragon_L_fin69",
+    "dragon_L_fin68",
+    "dragon_L_fin67",
+    "dragon_L_fin66",
+    "dragon_L_fin65",
+    "dragon_L_fin64",
+    "dragon_L_fin63",
+    "dragon_L_fin62",
+    "dragon_L_fin61",
+    "dragon_L_fin60",
+    "dragon_L_fin59",
+    "dragon_L_fin58",
+    "dragon_L_fin57",
+    "dragon_L_fin56",
+    "dragon_L_fin55",
+    "dragon_L_fin54",
+    "dragon_L_fin53",
+    "dragon_L_fin52",
+    "dragon_L_fin51",
+    "dragon_L_fin50",
+    "dragon_L_fin49",
+    "dragon_L_fin48",
+    "dragon_L_fin47",
+    "dragon_L_fin46",
+    "dragon_L_fin45",
+    "dragon_L_fin44",
+    "dragon_L_fin43",
+    "dragon_L_fin42",
+    "dragon_L_fin41",
+    "dragon_L_fin40",
+    "dragon_L_fin39",
+    "dragon_L_fin38",
+    "dragon_L_fin37",
+    "dragon_L_fin36",
+    "dragon_L_fin35",
+    "dragon_L_fin34",
+    "dragon_L_fin33",
+    "dragon_L_fin32",
+    "dragon_L_fin31",
+    "dragon_L_fin30",
+    "dragon_L_fin29",
+    "dragon_L_fin28",
+    "dragon_L_fin27",
+    "dragon_L_fin26",
+    "dragon_L_fin25",
+    "dragon_L_fin24",
+    "dragon_L_fin23",
+    "dragon_L_fin22",
+    "dragon_L_fin21",
+    "dragon_L_fin20",
+    "dragon_L_fin19",
+    "dragon_L_fin18",
+    "dragon_L_fin17",
+    "dragon_L_fin16",
+    "dragon_L_fin15",
+    "dragon_L_fin14",
+    "dragon_L_fin13",
+    "dragon_L_fin12",
+    "dragon_L_fin11",
+    "dragon_L_fin10",
+    "dragon_L_fin09",
+    "dragon_L_fin08",
+    "dragon_L_fin07",
+    "dragon_L_fin06",
+    "dragon_L_fin05",
+    "dragon_L_fin04",
+    "dragon_L_fin03",
+    "dragon_L_fin02",
+    "dragon_L_fin01",
+    "dragon_L_fin77",
+    "columns_L",
+    "dragon_R_fin77",
+    "dragon_R_fin01",
+    "dragon_R_fin02",
+    "dragon_R_fin03",
+    "dragon_R_fin04",
+    "dragon_R_fin05",
+    "dragon_R_fin06",
+    "dragon_R_fin07",
+    "dragon_R_fin08",
+    "dragon_R_fin09",
+    "dragon_R_fin10",
+    "dragon_R_fin11",
+    "dragon_R_fin12",
+    "dragon_R_fin13",
+    "dragon_R_fin14",
+    "dragon_R_fin15",
+    "dragon_R_fin16",
+    "dragon_R_fin17",
+    "dragon_R_fin18",
+    "dragon_R_fin19",
+    "dragon_R_fin20",
+    "dragon_R_fin21",
+    "dragon_R_fin22",
+    "dragon_R_fin23",
+    "dragon_R_fin24",
+    "dragon_R_fin25",
+    "dragon_R_fin26",
+    "dragon_R_fin27",
+    "dragon_R_fin28",
+    "dragon_R_fin29",
+    "dragon_R_fin30",
+    "dragon_R_fin31",
+    "dragon_R_fin32",
+    "dragon_R_fin33",
+    "dragon_R_fin34",
+    "dragon_R_fin35",
+    "dragon_R_fin36",
+    "dragon_R_fin37",
+    "dragon_R_fin38",
+    "dragon_R_fin39",
+    "dragon_R_fin40",
+    "dragon_R_fin41",
+    "dragon_R_fin42",
+    "dragon_R_fin43",
+    "dragon_R_fin44",
+    "dragon_R_fin45",
+    "dragon_R_fin46",
+    "dragon_R_fin47",
+    "dragon_R_fin48",
+    "dragon_R_fin49",
+    "dragon_R_fin50",
+    "dragon_R_fin51",
+    "dragon_R_fin52",
+    "dragon_R_fin53",
+    "dragon_R_fin54",
+    "dragon_R_fin55",
+    "dragon_R_fin56",
+    "dragon_R_fin57",
+    "dragon_R_fin58",
+    "dragon_R_fin59",
+    "dragon_R_fin60",
+    "dragon_R_fin61",
+    "dragon_R_fin62",
+    "dragon_R_fin63",
+    "dragon_R_fin64",
+    "dragon_R_fin65",
+    "dragon_R_fin66",
+    "dragon_R_fin67",
+    "dragon_R_fin68",
+    "dragon_R_fin69",
+    "dragon_R_fin70",
+    "dragon_R_fin71",
+    "dragon_R_fin72",
+    "dragon_R_fin73",
+    "dragon_R_fin74",
+    "dragon_R_fin75",
+    "dragon_R_fin76",
+    "mirror_R",
+    "floor_main_L",
+    "plinth_L",
+    "coins_wall",
+    "optical_fiber",
+    "ceiling_refl",
+    "golive_reflection",
+    "table_pivot_001"
+   ],
+   "mesh_count": 177,
+   "materials": [
+    {
+     "name": "room",
+     "customType": "BABYLON.StandardMaterial",
+     "diffuse": [
+      1,
+      1,
+      1
+     ],
+     "emissive": [
+      1,
+      1,
+      1
+     ],
+     "alpha": 1,
+     "disableLighting": true
+    },
+    {
+     "name": "room_golive",
+     "customType": "BABYLON.StandardMaterial",
+     "diffuse": [
+      1,
+      1,
+      1
+     ],
+     "emissive": [
+      1,
+      1,
+      1
+     ],
+     "alpha": 1,
+     "disableLighting": true
+    },
+    {
+     "name": "bonsai",
+     "customType": "BABYLON.StandardMaterial",
+     "diffuse": [
+      1,
+      1,
+      1
+     ],
+     "emissive": [
+      1,
+      1,
+      1
+     ],
+     "alpha": 1,
+     "disableLighting": true
+    },
+    {
+     "name": "fin",
+     "customType": "BABYLON.StandardMaterial",
+     "diffuse": [
+      1,
+      1,
+      1
+     ],
+     "emissive": [
+      0.725,
+      0.482,
+      0.145
+     ],
+     "alpha": 1,
+     "disableLighting": true
+    },
+    {
+     "name": "coins_wall",
+     "customType": "BABYLON.StandardMaterial",
+     "diffuse": [
+      1,
+      1,
+      1
+     ],
+     "emissive": [
+      1,
+      1,
+      1
+     ],
+     "alpha": 1,
+     "disableLighting": true
+    },
+    {
+     "name": "optical_fiber",
+     "customType": "BABYLON.StandardMaterial",
+     "diffuse": [
+      1,
+      1,
+      1
+     ],
+     "emissive": [
+      1,
+      0.9,
+      0.6
+     ],
+     "alpha": 1,
+     "disableLighting": true
+    }
+   ],
+   "camera_animations": []
+  },
+  "common.tombstone.503dcdf0.babylon": {
+   "meshes": [
+    "tombstone",
+    "tombstone_card",
+    "tombstone_text"
+   ],
+   "mesh_count": 3,
+   "materials": [
+    {
+     "name": "table",
+     "customType": "BABYLON.StandardMaterial",
+     "diffuse": [
+      1,
+      1,
+      1
+     ],
+     "emissive": [
+      1,
+      1,
+      1
+     ],
+     "alpha": 1,
+     "disableLighting": true
+    }
+   ],
+   "camera_animations": []
+  },
+  "cardholder.33577bba.babylon": {
+   "meshes": [
+    "cardholder",
+    "card_position"
+   ],
+   "mesh_count": 2,
+   "materials": [
+    {
+     "name": "cardholder",
+     "customType": "BABYLON.StandardMaterial",
+     "diffuse": [
+      1,
+      1,
+      1
+     ],
+     "emissive": [
+      1,
+      1,
+      1
+     ],
+     "alpha": 1,
+     "disableLighting": true
+    }
+   ],
+   "camera_animations": []
+  },
+  "card.c6a28aae.babylon": {
+   "meshes": [
+    "card_static_number",
+    "card_static_rear"
+   ],
+   "mesh_count": 2,
+   "materials": [],
+   "camera_animations": []
+  },
+  "deckstraig.d7d3bc09.babylon": {
+   "meshes": [
+    "deck-straight",
+    "deck-straight-top-part"
+   ],
+   "mesh_count": 2,
+   "materials": [
+    {
+     "name": "cardstack_mat",
+     "customType": "BABYLON.PBRMetallicRoughnessMaterial",
+     "emissive": [
+      0,
+      0,
+      0
+     ],
+     "metallic": 0,
+     "roughness": 0.4,
+     "alpha": 1,
+     "disableLighting": false
+    }
+   ],
+   "camera_animations": []
+  },
+  "plaque.18310964.babylon": {
+   "meshes": [
+    "high-stakes-card"
+   ],
+   "mesh_count": 1,
+   "materials": [
+    {
+     "name": "highstake_mat",
+     "customType": "BABYLON.StandardMaterial",
+     "diffuse": [
+      1,
+      1,
+      1
+     ],
+     "emissive": [
+      1,
+      1,
+      1
+     ],
+     "alpha": 1,
+     "disableLighting": true
+    }
+   ],
+   "camera_animations": []
+  },
+  "card.66dd9601.babylon": {
+   "meshes": [
+    "card_static_rear_elastic",
+    "card_static_number_elastic"
+   ],
+   "mesh_count": 2,
+   "materials": [],
+   "camera_animations": []
+  },
+  "coin.dd17602c.babylon": {
+   "meshes": [
+    "coin_win"
+   ],
+   "mesh_count": 1,
+   "materials": [
+    {
+     "name": "coin_win",
+     "customType": "BABYLON.PBRMetallicRoughnessMaterial",
+     "emissive": [
+      0,
+      0,
+      0
+     ],
+     "metallic": 1,
+     "roughness": 1,
+     "alpha": 1,
+     "disableLighting": false
+    }
+   ],
+   "camera_animations": []
+  },
+  "multiplier.8fd61066.babylon": {
+   "meshes": [
+    "numbers",
+    "number-2",
+    "number-3",
+    "number-5",
+    "number-8",
+    "number-0",
+    "number-1",
+    "number-4",
+    "number-6",
+    "number-7",
+    "number-9",
+    "number-x"
+   ],
+   "mesh_count": 12,
+   "materials": [
+    {
+     "name": "multipliers",
+     "customType": "BABYLON.StandardMaterial",
+     "diffuse": [
+      1,
+      1,
+      1
+     ],
+     "emissive": [
+      1,
+      1,
+      1
+     ],
+     "alpha": 1,
+     "disableLighting": true
+    }
+   ],
+   "camera_animations": []
+  },
+  "cardshoe.15b06a69.babylon": {
+   "meshes": [
+    "cardshoe",
+    "cardshoe_inside",
+    "card_ontable_position",
+    "card_deck_position",
+    "black_part_low_position",
+    "black_part_high_position",
+    "cardshoe_mechanism",
+    "cardshoe_mechanism_inner"
+   ],
+   "mesh_count": 8,
+   "materials": [
+    {
+     "name": "cardshoe",
+     "customType": "BABYLON.StandardMaterial",
+     "diffuse": [
+      1,
+      1,
+      1
+     ],
+     "emissive": [
+      1,
+      1,
+      1
+     ],
+     "alpha": 1,
+     "disableLighting": true
+    },
+    {
+     "name": "cardstack",
+     "customType": "BABYLON.StandardMaterial",
+     "diffuse": [
+      1,
+      1,
+      1
+     ],
+     "emissive": [
+      1,
+      1,
+      1
+     ],
+     "alpha": 1,
+     "disableLighting": true
+    },
+    {
+     "name": "default",
+     "customType": "BABYLON.PBRMetallicRoughnessMaterial",
+     "emissive": [
+      0,
+      0,
+      0
+     ],
+     "metallic": 0,
+     "roughness": 0,
+     "alpha": 1,
+     "disableLighting": false
+    },
+    {
+     "name": "cardshoe_mechanism_inner",
+     "customType": "BABYLON.StandardMaterial",
+     "diffuse": [
+      0.0392,
+      0.0392,
+      0.0392
+     ],
+     "emissive": [
+      0.0392,
+      0.0392,
+      0.0392
+     ],
+     "alpha": 1,
+     "disableLighting": true
+    }
+   ],
+   "camera_animations": []
+  },
+  "grid.79bc5c46.babylon": {
+   "meshes": [
+    "grid",
+    "FiveSpots",
+    "Banker",
+    "Banker.highlight",
+    "Banker.name",
+    "Banker.payout",
+    "Tie",
+    "Tie.highlight",
+    "Tie.name",
+    "Tie.payout",
+    "BankerPair",
+    "BankerPair.highlight",
+    "BankerPair.name",
+    "BankerPair.payout",
+    "Player",
+    "Player.highlight",
+    "Player.name",
+    "Player.payout",
+    "PlayerPair",
+    "PlayerPair.highlight",
+    "PlayerPair.name",
+    "PlayerPair.payout"
+   ],
+   "mesh_count": 22,
+   "materials": [
+    {
+     "name": "five_spots_grid",
+     "customType": "BABYLON.StandardMaterial",
+     "diffuse": [
+      1,
+      0,
+      0
+     ],
+     "emissive": [
+      1,
+      0,
+      0
+     ],
+     "alpha": 1,
+     "disableLighting": true
+    },
+    {
+     "name": "highlight_Banker_4-5-6",
+     "customType": "BABYLON.StandardMaterial",
+     "diffuse": [
+      1,
+      1,
+      1
+     ],
+     "emissive": [
+      1,
+      1,
+      1
+     ],
+     "alpha": 1,
+     "disableLighting": true
+    },
+    {
+     "name": "highlight_tie",
+     "customType": "BABYLON.StandardMaterial",
+     "diffuse": [
+      1,
+      1,
+      1
+     ],
+     "emissive": [
+      1,
+      1,
+      1
+     ],
+     "alpha": 1,
+     "disableLighting": true
+    },
+    {
+     "name": "highlight_BankerPair",
+     "customType": "BABYLON.StandardMaterial",
+     "diffuse": [
+      1,
+      1,
+      1
+     ],
+     "emissive": [
+      1,
+      1,
+      1
+     ],
+     "alpha": 1,
+     "disableLighting": true
+    },
+    {
+     "name": "highlight_Player_4-5-6",
+     "customType": "BABYLON.StandardMaterial",
+     "diffuse": [
+      1,
+      1,
+      1
+     ],
+     "emissive": [
+      1,
+      1,
+      1
+     ],
+     "alpha": 1,
+     "disableLighting": true
+    },
+    {
+     "name": "highlight_PlayerPair",
+     "customType": "BABYLON.StandardMaterial",
+     "diffuse": [
+      1,
+      1,
+      1
+     ],
+     "emissive": [
+      1,
+      1,
+      1
+     ],
+     "alpha": 1,
+     "disableLighting": true
+    }
+   ],
+   "camera_animations": []
+  },
+  "cutcard.a71258c9.babylon": {
+   "meshes": [
+    "cutcard"
+   ],
+   "mesh_count": 1,
+   "materials": [
+    {
+     "name": "cutcard",
+     "customType": "BABYLON.StandardMaterial",
+     "diffuse": [
+      0,
+      0,
+      0
+     ],
+     "emissive": [
+      0.58,
+      0.188,
+      0.188
+     ],
+     "metallic": 0,
+     "roughness": 1,
+     "alpha": 1,
+     "disableLighting": true
+    }
+   ],
+   "camera_animations": []
+  }
+ }
+}

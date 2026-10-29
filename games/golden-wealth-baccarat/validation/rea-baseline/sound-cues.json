@@ -1,0 +1,1577 @@
+{
+ "source": "ecasOptions.json (game evo-baccarat-goldenwealth-rng, version 6.3.1, hash 4b30b16f)",
+ "buses": {
+  "master": 1,
+  "effects": 1,
+  "voice": 1,
+  "music": 1
+ },
+ "stealers": {
+  "Debounce": {
+   "maxVoices": 16,
+   "minTimeBetween": 0.03
+  },
+  "winCounterLoop": {
+   "maxVoices": 1,
+   "strategy": "kill-oldest",
+   "fadeOut": 1
+  },
+  "voice": {
+   "maxVoices": 1,
+   "strategy": "kill-oldest",
+   "fadeOut": 0.1
+  }
+ },
+ "events": {
+  "common_dispose": [
+   {
+    "action": "dispose"
+   }
+  ],
+  "common_stopall": [
+   {
+    "action": "bufferStopAll"
+   },
+   {
+    "action": "audioTagStopAll"
+   }
+  ],
+  "clickUIButton": [
+   {
+    "action": "bufferPlay",
+    "name": "clickUIButton",
+    "bus": "effects",
+    "buffer": {
+     "stealerName": "Debounce"
+    }
+   }
+  ],
+  "repeatDouble": [
+   {
+    "action": "bufferPlay",
+    "name": "repeatDouble",
+    "bus": "effects",
+    "buffer": {
+     "stealerName": "Debounce"
+    }
+   }
+  ],
+  "repeat": [
+   {
+    "action": "bufferPlay",
+    "name": "repeatDouble",
+    "bus": "effects",
+    "buffer": {
+     "stealerName": "Debounce"
+    }
+   }
+  ],
+  "double": [
+   {
+    "action": "bufferPlay",
+    "name": "repeatDouble",
+    "bus": "effects",
+    "buffer": {
+     "stealerName": "Debounce"
+    }
+   }
+  ],
+  "undo": [
+   {
+    "action": "bufferPlay",
+    "name": "undo",
+    "bus": "effects",
+    "buffer": {
+     "stealerName": "Debounce"
+    }
+   }
+  ],
+  "openPopup": [
+   {
+    "action": "bufferPlay",
+    "name": "openPopup",
+    "gain": 0.8,
+    "bus": "effects",
+    "buffer": {
+     "stealerName": "Debounce",
+     "gain": 1
+    }
+   }
+  ],
+  "startAutoPlay": [
+   {
+    "action": "bufferPlay",
+    "name": "startAutoPlay",
+    "gain": 0.4,
+    "bus": "effects",
+    "buffer": {
+     "stealerName": "Debounce",
+     "gain": 1
+    }
+   }
+  ],
+  "clickingFail": [
+   {
+    "action": "bufferPlay",
+    "name": "clickingFail",
+    "bus": "effects",
+    "buffer": {
+     "stealerName": "Debounce"
+    }
+   }
+  ],
+  "selectChip": [
+   {
+    "action": "bufferPlay",
+    "name": "selectChip",
+    "bus": "effects",
+    "buffer": {
+     "stealerName": "Debounce"
+    }
+   }
+  ],
+  "placeChip": [
+   {
+    "action": "bufferPlay",
+    "name": "placeChip",
+    "bus": "effects",
+    "buffer": {
+     "stealerName": "Debounce"
+    }
+   }
+  ],
+  "chipstack": [
+   {
+    "action": "bufferPlay",
+    "name": "chipstack",
+    "bus": "effects",
+    "buffer": {
+     "stealerName": "Debounce"
+    }
+   }
+  ],
+  "timerTick": [
+   {
+    "action": "bufferPlay",
+    "name": "timerTick",
+    "gain": 0.5,
+    "initialDelay": 0.45,
+    "bus": "effects",
+    "buffer": {
+     "stealerName": "Debounce",
+     "gain": 1
+    }
+   }
+  ],
+  "common_pausedByInactivity": [
+   {
+    "action": "mute"
+   }
+  ],
+  "common_resumedFromInactivity": [
+   {
+    "action": "unmute"
+   }
+  ],
+  "common_kickedOut": [
+   {
+    "action": "bufferStopAll",
+    "fadeOut": 0.5,
+    "initialDelay": 1
+   },
+   {
+    "action": "audioTagStopAll",
+    "fadeOut": 0.5,
+    "initialDelay": 1
+   },
+   {
+    "action": "triggerAudioEvent",
+    "event": "common_dispose",
+    "initialDelay": 1.5
+   }
+  ],
+  "cardFlip": [
+   {
+    "action": "bufferPlay",
+    "name": "cards_cardFlip",
+    "gain": 1,
+    "detune": [
+     [
+      -75,
+      75
+     ]
+    ],
+    "highpass": [
+     [
+      20,
+      300
+     ]
+    ],
+    "bus": "effects",
+    "buffer": {}
+   }
+  ],
+  "cardsInHolder": [
+   {
+    "action": "bufferPlay",
+    "name": "cards_cardsInHolder",
+    "gain": 1.2,
+    "detune": [
+     [
+      -50,
+      50
+     ]
+    ],
+    "bus": "effects",
+    "buffer": {}
+   }
+  ],
+  "slideCardFromShoe": [
+   {
+    "action": "bufferPlay",
+    "name": "cards_slideCardFromShoe",
+    "gain": 1,
+    "detune": [
+     [
+      -50,
+      50
+     ]
+    ],
+    "offset": [
+     [
+      0,
+      0.01
+     ]
+    ],
+    "bus": "effects",
+    "buffer": {}
+   }
+  ],
+  "deckDropOnCloth": [
+   {
+    "action": "bufferPlay",
+    "name": "cards_deckDropOnCloth",
+    "gain": 1,
+    "detune": [
+     [
+      -50,
+      50
+     ]
+    ],
+    "bus": "effects",
+    "buffer": {}
+   }
+  ],
+  "deckDropOnDeck": [
+   {
+    "action": "containerPlay",
+    "name": "cards_deckDropOnDeck",
+    "gain": 1,
+    "bus": "effects",
+    "buffer": {},
+    "container": {
+     "strategy": "random-standard",
+     "voices": 2
+    }
+   }
+  ],
+  "riffle": [
+   {
+    "action": "containerPlay",
+    "name": "cards_riffle",
+    "gain": 1,
+    "bus": "effects",
+    "container": {
+     "strategy": "random-shuffle",
+     "voices": 4
+    }
+   }
+  ],
+  "cutCardOutOfDeck": [
+   {
+    "action": "bufferPlay",
+    "name": "cards_cutCardOutOfDeck",
+    "gain": 1,
+    "detune": [
+     [
+      -50,
+      50
+     ]
+    ],
+    "bus": "effects",
+    "buffer": {}
+   }
+  ],
+  "cutCardInDeck": [
+   {
+    "action": "bufferPlay",
+    "name": "cards_cutCardInDeck",
+    "gain": 1,
+    "detune": [
+     [
+      -50,
+      50
+     ]
+    ],
+    "bus": "effects",
+    "buffer": {}
+   }
+  ],
+  "shoeSliderSlideOut": [
+   {
+    "action": "bufferPlay",
+    "name": "cards_shoeSlider",
+    "duration": 0.152,
+    "gain": 1,
+    "bus": "effects",
+    "buffer": {}
+   }
+  ],
+  "shoeSliderSlideInEmptyShoe": [
+   {
+    "action": "bufferPlay",
+    "name": "cards_shoeSlider",
+    "offset": 0.17,
+    "duration": 0.276,
+    "gain": 1,
+    "bus": "effects",
+    "buffer": {}
+   }
+  ],
+  "shoeSliderSlideInDeckInShoe": [
+   {
+    "action": "bufferPlay",
+    "name": "cards_shoeSlider",
+    "offset": 0.46,
+    "gain": 1,
+    "bus": "effects",
+    "buffer": {}
+   }
+  ],
+  "deckOutOfShoe": [
+   {
+    "action": "bufferPlay",
+    "name": "cards_deckOutOfShoe",
+    "gain": 1,
+    "detune": [
+     [
+      -50,
+      50
+     ]
+    ],
+    "bus": "effects",
+    "buffer": {}
+   }
+  ],
+  "deckInShoe": [
+   {
+    "action": "bufferPlay",
+    "name": "cards_deckInShoe",
+    "gain": 1,
+    "detune": [
+     [
+      -10,
+      10
+     ]
+    ],
+    "bus": "effects",
+    "buffer": {}
+   }
+  ],
+  "moveDeck": [
+   {
+    "action": "containerPlay",
+    "name": "cards_moveDeck",
+    "gain": 1,
+    "bus": "effects",
+    "buffer": {},
+    "container": {
+     "strategy": "random-standard",
+     "voices": 4
+    }
+   }
+  ],
+  "moveDeckShort": [
+   {
+    "action": "containerPlay",
+    "name": "cards_moveDeckShort",
+    "gain": 1,
+    "bus": "effects",
+    "buffer": {},
+    "container": {
+     "strategy": "random-standard",
+     "voices": 4
+    }
+   }
+  ],
+  "dealNow": [
+   {
+    "action": "bufferPlay",
+    "name": "tap",
+    "gain": 0.6309573444801932,
+    "bus": "effects",
+    "buffer": {}
+   }
+  ],
+  "ecas-ready": [
+   {
+    "action": "bufferPlay",
+    "name": "goldenshimmer",
+    "bus": "music",
+    "buffer": {
+     "loop": true,
+     "offset": [
+      [
+       0,
+       60
+      ]
+     ],
+     "gain": 0,
+     "envelopes": {
+      "gain": {
+       "curve": "s-curve",
+       "points": [
+        {
+         "dur": 0,
+         "val": 0
+        },
+        {
+         "dur": 4,
+         "val": 0.31622776601683794
+        }
+       ]
+      }
+     }
+    }
+   },
+   {
+    "action": "bufferPlay",
+    "name": "betsClosing",
+    "bus": "effects",
+    "buffer": {}
+   }
+  ],
+  "openBowl": [
+   {
+    "action": "bufferPlay",
+    "name": "goldenOpenPot",
+    "bus": "effects",
+    "buffer": {}
+   }
+  ],
+  "multipliersAppear": [
+   {
+    "action": "bufferPlay",
+    "name": "cardsFly",
+    "bus": "effects",
+    "buffer": {}
+   }
+  ],
+  "gameResultWinWithEffect": [
+   {
+    "action": "bufferPlay",
+    "name": "coinsFly",
+    "bus": "effects",
+    "buffer": {}
+   }
+  ],
+  "gameResultWinTieWithEffect": [
+   {
+    "action": "bufferPlay",
+    "name": "coinsFly",
+    "bus": "effects",
+    "buffer": {}
+   }
+  ],
+  "feeFly": [
+   {
+    "action": "containerPlay",
+    "name": "feePercent",
+    "bus": "effects",
+    "container": {
+     "strategy": "random-standard",
+     "voices": 4
+    }
+   }
+  ],
+  "particlesFly": [
+   {
+    "action": "containerPlay",
+    "name": "particlesFlyFromCard",
+    "bus": "effects",
+    "container": {
+     "strategy": "random-standard",
+     "voices": 4
+    }
+   }
+  ],
+  "particlesFlyFromFee": [
+   {
+    "action": "bufferPlay",
+    "name": "particlesFlyFromFee",
+    "bus": "effects",
+    "buffer": {}
+   }
+  ],
+  "winCounterLoopStart": [
+   {
+    "action": "bufferPlay",
+    "name": "WinCountupLoop",
+    "bus": "effects",
+    "buffer": {
+     "maxWaitTime": 1,
+     "stealerName": "winCounterLoop",
+     "loop": true,
+     "detune": 100,
+     "fadeIn": 0.05,
+     "gain": 0.4
+    }
+   }
+  ],
+  "winCounterLoopEnd": [
+   {
+    "action": "bufferPlay",
+    "name": "WinCountupLoopEnd",
+    "bus": "effects",
+    "buffer": {
+     "maxWaitTime": 1,
+     "loop": false,
+     "detune": 100,
+     "gain": 0.4
+    }
+   },
+   {
+    "action": "bufferStopByName",
+    "name": "WinCountupLoop",
+    "fadeOut": 0.3,
+    "bus": "effects",
+    "buffer": {
+     "maxWaitTime": 1,
+     "stealerName": "winCounterLoop",
+     "loop": true,
+     "detune": 100,
+     "fadeIn": 0.05,
+     "gain": 0.4
+    }
+   }
+  ],
+  "voice_bankerWins": [
+   {
+    "action": "bufferPlay",
+    "name": "voice_bankerWins",
+    "bus": "voice",
+    "buffer": {
+     "stealerName": "voice",
+     "detune": [
+      [
+       -40,
+       30
+      ]
+     ],
+     "gain": 0.6309573444801932
+    }
+   }
+  ],
+  "voice_placeBets": [
+   {
+    "action": "bufferPlay",
+    "name": "voice_placeBets",
+    "bus": "voice",
+    "buffer": {
+     "stealerName": "voice",
+     "detune": [
+      [
+       -40,
+       30
+      ]
+     ],
+     "gain": 0.6309573444801932
+    }
+   }
+  ],
+  "voice_playerWins": [
+   {
+    "action": "bufferPlay",
+    "name": "voice_playerWins",
+    "bus": "voice",
+    "buffer": {
+     "stealerName": "voice",
+     "detune": [
+      [
+       -40,
+       30
+      ]
+     ],
+     "gain": 0.6309573444801932
+    }
+   }
+  ],
+  "voice_tie": [
+   {
+    "action": "bufferPlay",
+    "name": "voice_tie",
+    "bus": "voice",
+    "buffer": {
+     "stealerName": "voice",
+     "detune": [
+      [
+       -40,
+       30
+      ]
+     ],
+     "gain": 0.6309573444801932
+    }
+   }
+  ]
+ },
+ "observed_desktop_music_muted_ms": {
+  "deal_tap_sound": {
+   "all": {
+    "n": 24,
+    "min": -29,
+    "p10": 2,
+    "median": 44.5,
+    "p90": 80,
+    "max": 81,
+    "mean": 42.9,
+    "sd": 30.9
+   },
+   "plain_win": {
+    "n": 16,
+    "min": 10,
+    "p10": 29,
+    "median": 48.0,
+    "p90": 80,
+    "max": 80,
+    "mean": 49.7,
+    "sd": 22.7
+   },
+   "losing_match": {
+    "n": 1,
+    "min": 41,
+    "p10": 41,
+    "median": 41,
+    "p90": 41,
+    "max": 41,
+    "mean": 41,
+    "sd": 0.0
+   },
+   "boosted_win": {
+    "n": 7,
+    "min": -29,
+    "p10": -20,
+    "median": 29,
+    "p90": 80,
+    "max": 81,
+    "mean": 27.6,
+    "sd": 41.8
+   },
+   "cards_4": {
+    "n": 7,
+    "min": -29,
+    "p10": 10,
+    "median": 50,
+    "p90": 79,
+    "max": 79,
+    "mean": 42.9,
+    "sd": 37.0
+   },
+   "cards_5": {
+    "n": 9,
+    "min": 2,
+    "p10": 29,
+    "median": 40,
+    "p90": 80,
+    "max": 80,
+    "mean": 44.2,
+    "sd": 23.1
+   },
+   "cards_6": {
+    "n": 8,
+    "min": -20,
+    "p10": 10,
+    "median": 45.0,
+    "p90": 80,
+    "max": 81,
+    "mean": 41.4,
+    "sd": 32.4
+   }
+  },
+  "hud_cue_sound": {
+   "all": {
+    "n": 24,
+    "min": 939,
+    "p10": 971,
+    "median": 1054.5,
+    "p90": 1141,
+    "max": 1181,
+    "mean": 1055.0,
+    "sd": 69.1
+   },
+   "plain_win": {
+    "n": 16,
+    "min": 939,
+    "p10": 972,
+    "median": 1045.5,
+    "p90": 1171,
+    "max": 1181,
+    "mean": 1050.8,
+    "sd": 69.9
+   },
+   "losing_match": {
+    "n": 1,
+    "min": 1132,
+    "p10": 1132,
+    "median": 1132,
+    "p90": 1132,
+    "max": 1132,
+    "mean": 1132,
+    "sd": 0.0
+   },
+   "boosted_win": {
+    "n": 7,
+    "min": 950,
+    "p10": 1001,
+    "median": 1060,
+    "p90": 1111,
+    "max": 1141,
+    "mean": 1053.4,
+    "sd": 65.5
+   },
+   "cards_4": {
+    "n": 7,
+    "min": 939,
+    "p10": 950,
+    "median": 1030,
+    "p90": 1139,
+    "max": 1171,
+    "mean": 1047,
+    "sd": 84.5
+   },
+   "cards_5": {
+    "n": 9,
+    "min": 972,
+    "p10": 988,
+    "median": 1008,
+    "p90": 1141,
+    "max": 1181,
+    "mean": 1044.6,
+    "sd": 68.1
+   },
+   "cards_6": {
+    "n": 8,
+    "min": 971,
+    "p10": 1041,
+    "median": 1083.0,
+    "p90": 1111,
+    "max": 1132,
+    "mean": 1073.6,
+    "sd": 48.0
+   }
+  },
+  "golden_reveal_sound_start": {
+   "all": {
+    "n": 24,
+    "min": 1908,
+    "p10": 1919,
+    "median": 2024.5,
+    "p90": 2261,
+    "max": 2433,
+    "mean": 2047.3,
+    "sd": 132.3
+   },
+   "plain_win": {
+    "n": 16,
+    "min": 1908,
+    "p10": 1922,
+    "median": 1993.5,
+    "p90": 2149,
+    "max": 2261,
+    "mean": 2013.1,
+    "sd": 91.3
+   },
+   "losing_match": {
+    "n": 1,
+    "min": 2081,
+    "p10": 2081,
+    "median": 2081,
+    "p90": 2081,
+    "max": 2081,
+    "mean": 2081,
+    "sd": 0.0
+   },
+   "boosted_win": {
+    "n": 7,
+    "min": 1919,
+    "p10": 2008,
+    "median": 2041,
+    "p90": 2362,
+    "max": 2433,
+    "mean": 2120.6,
+    "sd": 181.0
+   },
+   "cards_4": {
+    "n": 7,
+    "min": 1919,
+    "p10": 1930,
+    "median": 1978,
+    "p90": 2062,
+    "max": 2092,
+    "mean": 1997.3,
+    "sd": 64.6
+   },
+   "cards_5": {
+    "n": 9,
+    "min": 1908,
+    "p10": 1922,
+    "median": 2040,
+    "p90": 2362,
+    "max": 2433,
+    "mean": 2119.7,
+    "sd": 181.9
+   },
+   "cards_6": {
+    "n": 8,
+    "min": 1910,
+    "p10": 1987,
+    "median": 2013.5,
+    "p90": 2041,
+    "max": 2081,
+    "mean": 2009.6,
+    "sd": 46.3
+   }
+  },
+  "golden_reveal_sound_dur": {
+   "all": {
+    "n": 24,
+    "min": 2209,
+    "p10": 2540,
+    "median": 2599.5,
+    "p90": 2611,
+    "max": 2613,
+    "mean": 2578.7,
+    "sd": 79.8
+   },
+   "plain_win": {
+    "n": 16,
+    "min": 2540,
+    "p10": 2597,
+    "median": 2601.0,
+    "p90": 2611,
+    "max": 2613,
+    "mean": 2596.6,
+    "sd": 20.6
+   },
+   "losing_match": {
+    "n": 1,
+    "min": 2599,
+    "p10": 2599,
+    "median": 2599,
+    "p90": 2599,
+    "max": 2599,
+    "mean": 2599,
+    "sd": 0.0
+   },
+   "boosted_win": {
+    "n": 7,
+    "min": 2209,
+    "p10": 2539,
+    "median": 2599,
+    "p90": 2600,
+    "max": 2600,
+    "mean": 2534.9,
+    "sd": 134.6
+   },
+   "cards_4": {
+    "n": 7,
+    "min": 2539,
+    "p10": 2540,
+    "median": 2598,
+    "p90": 2609,
+    "max": 2611,
+    "mean": 2577.9,
+    "sd": 31.2
+   },
+   "cards_5": {
+    "n": 9,
+    "min": 2209,
+    "p10": 2597,
+    "median": 2599,
+    "p90": 2602,
+    "max": 2613,
+    "mean": 2557.6,
+    "sd": 123.3
+   },
+   "cards_6": {
+    "n": 8,
+    "min": 2599,
+    "p10": 2599,
+    "median": 2600.0,
+    "p90": 2609,
+    "max": 2611,
+    "mean": 2603.2,
+    "sd": 5.0
+   }
+  },
+  "golden_sound_to_first_card": {
+   "all": {
+    "n": 24,
+    "min": 549,
+    "p10": 867,
+    "median": 967.5,
+    "p90": 1110,
+    "max": 1226,
+    "mean": 968.7,
+    "sd": 128.5
+   },
+   "plain_win": {
+    "n": 16,
+    "min": 862,
+    "p10": 931,
+    "median": 990.0,
+    "p90": 1110,
+    "max": 1226,
+    "mean": 999.9,
+    "sd": 86.2
+   },
+   "losing_match": {
+    "n": 1,
+    "min": 1065,
+    "p10": 1065,
+    "median": 1065,
+    "p90": 1065,
+    "max": 1065,
+    "mean": 1065,
+    "sd": 0.0
+   },
+   "boosted_win": {
+    "n": 7,
+    "min": 549,
+    "p10": 867,
+    "median": 889,
+    "p90": 922,
+    "max": 1180,
+    "mean": 883.4,
+    "sd": 169.8
+   },
+   "cards_4": {
+    "n": 7,
+    "min": 880,
+    "p10": 889,
+    "median": 931,
+    "p90": 1001,
+    "max": 1110,
+    "mean": 955.6,
+    "sd": 76.4
+   },
+   "cards_5": {
+    "n": 9,
+    "min": 549,
+    "p10": 862,
+    "median": 954,
+    "p90": 1011,
+    "max": 1025,
+    "mean": 912.9,
+    "sd": 138.1
+   },
+   "cards_6": {
+    "n": 8,
+    "min": 867,
+    "p10": 922,
+    "median": 1047.5,
+    "p90": 1180,
+    "max": 1226,
+    "mean": 1042.9,
+    "sd": 117.5
+   }
+  },
+  "card_slide_1_sound": {
+   "all": {
+    "n": 24,
+    "min": 4942,
+    "p10": 5010,
+    "median": 5236.5,
+    "p90": 5611,
+    "max": 5712,
+    "mean": 5269.4,
+    "sd": 224.6
+   },
+   "plain_win": {
+    "n": 16,
+    "min": 5010,
+    "p10": 5050,
+    "median": 5236.5,
+    "p90": 5557,
+    "max": 5638,
+    "mean": 5255.4,
+    "sd": 192.4
+   },
+   "losing_match": {
+    "n": 1,
+    "min": 5451,
+    "p10": 5451,
+    "median": 5451,
+    "p90": 5451,
+    "max": 5451,
+    "mean": 5451,
+    "sd": 0.0
+   },
+   "boosted_win": {
+    "n": 7,
+    "min": 4942,
+    "p10": 5001,
+    "median": 5108,
+    "p90": 5611,
+    "max": 5712,
+    "mean": 5275.6,
+    "sd": 288.4
+   },
+   "cards_4": {
+    "n": 7,
+    "min": 4942,
+    "p10": 5010,
+    "median": 5109,
+    "p90": 5441,
+    "max": 5557,
+    "mean": 5185,
+    "sd": 210.2
+   },
+   "cards_5": {
+    "n": 9,
+    "min": 5029,
+    "p10": 5070,
+    "median": 5323,
+    "p90": 5638,
+    "max": 5712,
+    "mean": 5351.6,
+    "sd": 246.6
+   },
+   "cards_6": {
+    "n": 8,
+    "min": 5001,
+    "p10": 5050,
+    "median": 5271.0,
+    "p90": 5451,
+    "max": 5457,
+    "mean": 5250.9,
+    "sd": 173.6
+   }
+  },
+  "card_slide_interval": {
+   "all": {
+    "n": 24,
+    "min": 456.0,
+    "p10": 490.3,
+    "median": 531.5,
+    "p90": 576.3,
+    "max": 687.0,
+    "mean": 538.4,
+    "sd": 43.4
+   },
+   "plain_win": {
+    "n": 16,
+    "min": 456.0,
+    "p10": 519.7,
+    "median": 538.0,
+    "p90": 603.7,
+    "max": 687.0,
+    "mean": 545.0,
+    "sd": 47.9
+   },
+   "losing_match": {
+    "n": 1,
+    "min": 529.7,
+    "p10": 529.7,
+    "median": 529.7,
+    "p90": 529.7,
+    "max": 529.7,
+    "mean": 529.7,
+    "sd": 0.0
+   },
+   "boosted_win": {
+    "n": 7,
+    "min": 490.0,
+    "p10": 490.3,
+    "median": 526.3,
+    "p90": 553.3,
+    "max": 576.3,
+    "mean": 524.8,
+    "sd": 30.3
+   },
+   "cards_4": {
+    "n": 7,
+    "min": 503.0,
+    "p10": 527.0,
+    "median": 533.0,
+    "p90": 576.3,
+    "max": 687.0,
+    "mean": 558.2,
+    "sd": 56.8
+   },
+   "cards_5": {
+    "n": 9,
+    "min": 456.0,
+    "p10": 490.3,
+    "median": 526.3,
+    "p90": 543.3,
+    "max": 549.7,
+    "mean": 517.2,
+    "sd": 29.0
+   },
+   "cards_6": {
+    "n": 8,
+    "min": 490.0,
+    "p10": 526.0,
+    "median": 543.7,
+    "p90": 570.0,
+    "max": 603.7,
+    "mean": 545.0,
+    "sd": 31.5
+   }
+  },
+  "card_flip_1_sound": {
+   "all": {
+    "n": 24,
+    "min": 6849,
+    "p10": 6940,
+    "median": 7291.5,
+    "p90": 7560,
+    "max": 7768,
+    "mean": 7294.1,
+    "sd": 246.9
+   },
+   "plain_win": {
+    "n": 16,
+    "min": 6940,
+    "p10": 7059,
+    "median": 7291.5,
+    "p90": 7542,
+    "max": 7768,
+    "mean": 7307.8,
+    "sd": 216.3
+   },
+   "losing_match": {
+    "n": 1,
+    "min": 7400,
+    "p10": 7400,
+    "median": 7400,
+    "p90": 7400,
+    "max": 7400,
+    "mean": 7400,
+    "sd": 0.0
+   },
+   "boosted_win": {
+    "n": 7,
+    "min": 6849,
+    "p10": 6927,
+    "median": 7237,
+    "p90": 7560,
+    "max": 7712,
+    "mean": 7247.7,
+    "sd": 312.9
+   },
+   "cards_4": {
+    "n": 7,
+    "min": 6849,
+    "p10": 7150,
+    "median": 7237,
+    "p90": 7491,
+    "max": 7536,
+    "mean": 7254.9,
+    "sd": 218.9
+   },
+   "cards_5": {
+    "n": 9,
+    "min": 6940,
+    "p10": 7019,
+    "median": 7301,
+    "p90": 7712,
+    "max": 7768,
+    "mean": 7348.9,
+    "sd": 271.0
+   },
+   "cards_6": {
+    "n": 8,
+    "min": 6927,
+    "p10": 6991,
+    "median": 7324.5,
+    "p90": 7508,
+    "max": 7542,
+    "mean": 7266.8,
+    "sd": 230.0
+   }
+  },
+  "flip_sound_to_face": {
+   "all": {
+    "n": 24,
+    "min": 153,
+    "p10": 216,
+    "median": 286.0,
+    "p90": 455,
+    "max": 526,
+    "mean": 320.9,
+    "sd": 93.5
+   },
+   "plain_win": {
+    "n": 16,
+    "min": 153,
+    "p10": 216,
+    "median": 272.5,
+    "p90": 390,
+    "max": 418,
+    "mean": 282.2,
+    "sd": 68.3
+   },
+   "losing_match": {
+    "n": 1,
+    "min": 372,
+    "p10": 372,
+    "median": 372,
+    "p90": 372,
+    "max": 372,
+    "mean": 372,
+    "sd": 0.0
+   },
+   "boosted_win": {
+    "n": 7,
+    "min": 267,
+    "p10": 293,
+    "median": 379,
+    "p90": 517,
+    "max": 526,
+    "mean": 402.1,
+    "sd": 94.6
+   },
+   "cards_4": {
+    "n": 7,
+    "min": 153,
+    "p10": 216,
+    "median": 267,
+    "p90": 390,
+    "max": 526,
+    "mean": 314.3,
+    "sd": 117.5
+   },
+   "cards_5": {
+    "n": 9,
+    "min": 216,
+    "p10": 231,
+    "median": 285,
+    "p90": 336,
+    "max": 517,
+    "mean": 298.3,
+    "sd": 84.2
+   },
+   "cards_6": {
+    "n": 8,
+    "min": 249,
+    "p10": 280,
+    "median": 375.0,
+    "p90": 418,
+    "max": 455,
+    "mean": 352.1,
+    "sd": 67.9
+   }
+  },
+  "result_sound": {
+   "all": {
+    "n": 22,
+    "min": -2125,
+    "p10": -1939,
+    "median": 53.0,
+    "p90": 79,
+    "max": 84,
+    "mean": -357.3,
+    "sd": 771.5
+   },
+   "plain_win": {
+    "n": 16,
+    "min": -18,
+    "p10": -3,
+    "median": 61.5,
+    "p90": 80,
+    "max": 84,
+    "mean": 49.3,
+    "sd": 32.9
+   },
+   "losing_match": {
+    "n": 1,
+    "min": 71,
+    "p10": 71,
+    "median": 71,
+    "p90": 71,
+    "max": 71,
+    "mean": 71,
+    "sd": 0.0
+   },
+   "boosted_win": {
+    "n": 5,
+    "min": -2125,
+    "p10": -2125,
+    "median": -1939,
+    "p90": -1240,
+    "max": -1240,
+    "mean": -1744.2,
+    "sd": 355.0
+   },
+   "cards_4": {
+    "n": 7,
+    "min": -1939,
+    "p10": -1240,
+    "median": 24,
+    "p90": 63,
+    "max": 84,
+    "mean": -423.7,
+    "sd": 761.2
+   },
+   "cards_5": {
+    "n": 8,
+    "min": -2125,
+    "p10": -13,
+    "median": 49.5,
+    "p90": 76,
+    "max": 79,
+    "mean": -227.5,
+    "sd": 717.9
+   },
+   "cards_6": {
+    "n": 7,
+    "min": -2017,
+    "p10": -1400,
+    "median": 69,
+    "p90": 74,
+    "max": 80,
+    "mean": -439.3,
+    "sd": 819.5
+   }
+  },
+  "result_sound_dur": {
+   "all": {
+    "n": 22,
+    "min": 940,
+    "p10": 959,
+    "median": 989.0,
+    "p90": 3090,
+    "max": 5002,
+    "mean": 1615.1,
+    "sd": 1248.1
+   },
+   "plain_win": {
+    "n": 16,
+    "min": 950,
+    "p10": 960,
+    "median": 980.0,
+    "p90": 1000,
+    "max": 1030,
+    "mean": 981.2,
+    "sd": 18.2
+   },
+   "losing_match": {
+    "n": 1,
+    "min": 940,
+    "p10": 940,
+    "median": 940,
+    "p90": 940,
+    "max": 940,
+    "mean": 940,
+    "sd": 0.0
+   },
+   "boosted_win": {
+    "n": 5,
+    "min": 3011,
+    "p10": 3011,
+    "median": 3090,
+    "p90": 5002,
+    "max": 5002,
+    "mean": 3778.6,
+    "sd": 891.6
+   },
+   "cards_4": {
+    "n": 7,
+    "min": 960,
+    "p10": 974,
+    "median": 990,
+    "p90": 3090,
+    "max": 4728,
+    "mean": 1817.3,
+    "sd": 1393.5
+   },
+   "cards_5": {
+    "n": 8,
+    "min": 950,
+    "p10": 959,
+    "median": 984.0,
+    "p90": 1030,
+    "max": 3062,
+    "mean": 1240.8,
+    "sd": 688.7
+   },
+   "cards_6": {
+    "n": 7,
+    "min": 940,
+    "p10": 973,
+    "median": 981,
+    "p90": 3011,
+    "max": 5002,
+    "mean": 1840.9,
+    "sd": 1469.5
+   }
+  },
+  "credit_sound": {
+   "all": {
+    "n": 16,
+    "min": -113,
+    "p10": -67,
+    "median": -24.0,
+    "p90": 22,
+    "max": 165,
+    "mean": -24.4,
+    "sd": 60.2
+   },
+   "plain_win": {
+    "n": 16,
+    "min": -113,
+    "p10": -67,
+    "median": -24.0,
+    "p90": 22,
+    "max": 165,
+    "mean": -24.4,
+    "sd": 60.2
+   },
+   "cards_4": {
+    "n": 5,
+    "min": -113,
+    "p10": -113,
+    "median": -58,
+    "p90": -5,
+    "max": -5,
+    "mean": -65.6,
+    "sd": 38.1
+   },
+   "cards_5": {
+    "n": 7,
+    "min": -67,
+    "p10": -60,
+    "median": -14,
+    "p90": 22,
+    "max": 165,
+    "mean": 4.6,
+    "sd": 72.0
+   },
+   "cards_6": {
+    "n": 4,
+    "min": -26,
+    "p10": -26,
+    "median": -24.0,
+    "p90": -21,
+    "max": -21,
+    "mean": -23.8,
+    "sd": 1.9
+   }
+  },
+  "cam_return_sound": {
+   "all": {
+    "n": 2,
+    "min": -36,
+    "p10": -36,
+    "median": -19.5,
+    "p90": -3,
+    "max": -3,
+    "mean": -19.5,
+    "sd": 16.5
+   },
+   "plain_win": {
+    "n": 2,
+    "min": -36,
+    "p10": -36,
+    "median": -19.5,
+    "p90": -3,
+    "max": -3,
+    "mean": -19.5,
+    "sd": 16.5
+   },
+   "cards_4": {
+    "n": 1,
+    "min": -3,
+    "p10": -3,
+    "median": -3,
+    "p90": -3,
+    "max": -3,
+    "mean": -3,
+    "sd": 0.0
+   },
+   "cards_6": {
+    "n": 1,
+    "min": -36,
+    "p10": -36,
+    "median": -36,
+    "p90": -36,
+    "max": -36,
+    "mean": -36,
+    "sd": 0.0
+   }
+  },
+  "bets_open_sound": {
+   "all": {
+    "n": 14,
+    "min": -61,
+    "p10": 14,
+    "median": 44.5,
+    "p90": 72,
+    "max": 73,
+    "mean": 38.9,
+    "sd": 32.8
+   },
+   "plain_win": {
+    "n": 14,
+    "min": -61,
+    "p10": 14,
+    "median": 44.5,
+    "p90": 72,
+    "max": 73,
+    "mean": 38.9,
+    "sd": 32.8
+   },
+   "cards_4": {
+    "n": 5,
+    "min": 28,
+    "p10": 28,
+    "median": 42,
+    "p90": 73,
+    "max": 73,
+    "mean": 43.8,
+    "sd": 16.3
+   },
+   "cards_5": {
+    "n": 5,
+    "min": 34,
+    "p10": 34,
+    "median": 57,
+    "p90": 72,
+    "max": 72,
+    "mean": 54.6,
+    "sd": 12.3
+   },
+   "cards_6": {
+    "n": 4,
+    "min": -61,
+    "p10": -61,
+    "median": 22.0,
+    "p90": 69,
+    "max": 69,
+    "mean": 13,
+    "sd": 47.2
+   }
+  }
+ },
+ "observed_mapping": {
+  "deal_tap_sound": "dealNow -> tap (commit + 44 ms)",
+  "hud_cue_sound": "unidentified buffer; waveform identical to bets_open_sound (correlation 1.00)",
+  "golden_reveal_sound_start": "openBowl/multipliersAppear bed (goldenOpenPot, cardsFly), 2.6 s",
+  "card_slide_1_sound": "slideCardFromShoe, one per card, every ~530 ms during the deal flight",
+  "card_flip_1_sound": "cardFlip; the face shows ~290 ms later with a soft settle",
+  "result_sound": "voice_playerWins / voice_bankerWins / voice_tie (voiced, ~1 s); boosted rounds: particlesFly + winCounterLoop bed from ~1.9 s before the ribbon",
+  "credit_sound": "at the credit; buffer not identified (coinsFly or chipstack candidates)",
+  "bets_open_sound": "same buffer as hud_cue_sound"
+ }
+}

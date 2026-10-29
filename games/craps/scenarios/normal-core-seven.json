@@ -1,0 +1,79 @@
+{
+  "id": "normal-core-seven-v3",
+  "mode": "normal-demo",
+  "fresh_launch": true,
+  "scene_reference": "close-table-full; validate highlight and chip at Seven before settlement closure",
+  "actions": [
+    {
+      "id": "scene-loaded",
+      "kind": "wait_for",
+      "selector": "[data-role=\"loading-screen\"]",
+      "state": "hidden",
+      "timeout_ms": 45000,
+      "rea": false
+    },
+    {
+      "id": "table-hover",
+      "kind": "hover",
+      "x": 0.45,
+      "y": 0.78,
+      "ms": 500,
+      "capture": false,
+      "rea": false
+    },
+    {
+      "id": "table-ready",
+      "kind": "wait_state",
+      "condition": "chips-visible",
+      "rea": false
+    },
+    {
+      "id": "seven-hover",
+      "kind": "hover",
+      "x": 0.67,
+      "y": 0.45,
+      "ms": 3500,
+      "rea": false
+    },
+    {
+      "id": "seven-place",
+      "kind": "canvas",
+      "x": 0.67,
+      "y": 0.45,
+      "target_id": "craps.seven",
+      "expected_total": 0.5,
+      "expect_total_delta": 0.5,
+      "rea": true
+    },
+    {
+      "id": "roll-ready",
+      "kind": "wait_state",
+      "condition": "roll-ready",
+      "rea": false
+    },
+    {
+      "id": "submit",
+      "kind": "roll",
+      "rea": false
+    },
+    {
+      "id": "fresh-result",
+      "kind": "wait_state",
+      "condition": "fresh-round",
+      "rea": false
+    },
+    {
+      "id": "betting-restored",
+      "kind": "wait_state",
+      "condition": "repeat-ready",
+      "timeout_ms": 45000,
+      "rea": false
+    },
+    {
+      "id": "final-rea-anchor",
+      "kind": "wait_state",
+      "condition": "repeat-ready",
+      "rea": true
+    }
+  ]
+}

@@ -1,0 +1,76 @@
+{
+  "game_id": "baccarat",
+  "campaign_id": "ordinary-cap-settlement-bounded-20261013",
+  "classification": "ordinary-demo-bounded-failure",
+  "capture_state": "partial-no-submitted-round",
+  "specification_state": "existing-minimum-filter-static-evidence-retained; no-new-settlement-requirement-closure",
+  "terminal_validation_state": "not-run-by-this-campaign",
+  "engine_integration_state": "deferred",
+  "fixture": null,
+  "ordinary_witness": {
+    "profile_count": 1,
+    "paid_rounds": 0,
+    "intended_target": "Player",
+    "intended_stake_cents": 100,
+    "target_confirmed_stake_debit": false,
+    "submitted_book": null,
+    "fresh_game_result": null,
+    "settlement": null,
+    "balance_cents_before": 100000,
+    "balance_cents_after_last_observation": 100000,
+    "total_bet_cents_after_last_observation": 0,
+    "restored_controls_after_round": null
+  },
+  "budget": {
+    "start_ms": 1791871183250,
+    "hard_action_deadline_ms": 1791871663250,
+    "last_game_action_ms": 1791871654885,
+    "active_bound_minutes": 8,
+    "round_bound": 3,
+    "cleanup": "separate after deadline; owned port9357 closed"
+  },
+  "configuration": {
+    "scope": "same captured A shoe, independent from earlier A67 report",
+    "network_path": "research/evidence/catalog-comparison/baccarat-cap-settlement/continuation/network.json",
+    "event_index": 68,
+    "version": "14.20260907.160426-98c165e0",
+    "shoe": "A",
+    "game_count": 51,
+    "cards_left": 149,
+    "perfect_pair_min_cents": 50,
+    "perfect_pair_max_cents": 10000,
+    "perfect_pair_coefficient": 0.5,
+    "aged_20percent_coefficient_observed": false
+  },
+  "evidence": {
+    "private_root": "research/evidence/catalog-comparison/baccarat-cap-settlement",
+    "index": "research/evidence/catalog-comparison/baccarat-cap-settlement/evidence-index.json",
+    "timestamped_frames": 255,
+    "normal_motion": true,
+    "instrumentation": "passive Network/screencast and read-only Runtime context inspection; no RNG/interception/provider timing patches",
+    "actual_iframe_observed": true,
+    "actual_cdn_bytes_new_campaign": false,
+    "actual_cdn_attachment_gap": "launcher created new mobile-game popup targets before companion attached; no captured CDN body in this campaign"
+  },
+  "rea": {
+    "installed": "6.2.0",
+    "newer_source_docs": "6.4.0 separately",
+    "schema_projection": "research/evidence/catalog-comparison/baccarat-cap-settlement/installed-schemas.json",
+    "schema_source_hashes": "research/evidence/catalog-comparison/baccarat-cap-settlement/installed-schema-sources.json",
+    "executed": "launcher inspect_web_page and capture_web_screenshot succeeded",
+    "actual_iframe_inspection": "not executed under REA in this bounded campaign",
+    "canvas_driver": "companion mouse actions; direct CDP selected live context19 after default blank/loading-context discrepancy"
+  },
+  "failures": [
+    "Initial short-lived Chromium start did not survive launcher process exit; same profile resumed in retained long-lived shell session.",
+    "Two launcher iframe waits expired; launch created separate mobile-game pages.",
+    "Default attached Playwright/Runtime contexts exposed blank/loading documents while screenshot rendered ordinary hall. Live Runtime context19 had actual roles and A#51.",
+    "One intended Player click at scene-derived coordinate403.2,666.7 did not reserve a wager; no later target/deal actions queued.",
+    "No PerfectPair action, clipped debit, submission, GameResult, payout, or post-round restored controls; cannot create factual replay fixture."
+  ],
+  "unresolved": [
+    "Qualifying minimum-compliant clipped PerfectPair reservation through submitted settlement.",
+    "Invalid below-minimum clipped preview removal/refund through real submission.",
+    "Frame-synchronized companion pointer hold needed to distinguish missed immediate mouse-click events from geometry/input issues; not verified here."
+  ]
+}

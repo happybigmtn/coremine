@@ -1,0 +1,7 @@
+# Seeds for failure cases proptest has generated in the past. It is
+# automatically read and these particular cases re-run before any
+# novel cases are generated.
+#
+# It is recommended to check this file in to source control so that
+# everyone who runs the test benefits from these saved cases.
+cc 50c4010bccdfad58d6f3651a4ce264a963a8c6b88210d6f0fcb6c6fb7751a4f6 # shrinks to (outcomes, denominator, loss, gain) = ([Outcome { net: Atomic(-1), weight: 107 }, Outcome { net: Atomic(9), weight: 60 }, Outcome { net: Atomic(-1), weight: 900 }, Outcome { net: Atomic(9), weight: 49 }, Outcome { net: Atomic(8), weight: 243 }], 1359, 1, 9), a = 682210

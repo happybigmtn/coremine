@@ -1,0 +1,4508 @@
+{
+  "schema_version": 1,
+  "candidate": {
+    "binary_sha256": "7ce25bc9ad88d5254a4b64de647b7fc7e5bec7733f154a8b68bc38b62cd6f628",
+    "source_and_tests_digest": "22c55823753971d59fe473e39e0a4cfcc9e7fc8ccf1c23f3416c0684d0b7bbad",
+    "files": {
+      "Cargo.lock": "8ec640d3698f1e550e0d4f090644a97fdb60f7361d24ae4d943bf833f3aa64bf",
+      "Cargo.toml": "8c0b2a02e7e00954725a734549d0325549373e857292e7fc83fce6c76b736722",
+      "games/american-roulette/fixtures/double-zero-loss.json": "cce38934c7ace8b44c1e5ea729ffd7a768e7c64cd764d053c8e77a13a071d65f",
+      "games/american-roulette/fixtures/mixed-loss.json": "cd44ba9f8cc2fbbe9203ed0aaa0f2ef65e6c39d4d67f3a29ffbec12c239d8736",
+      "games/american-roulette/fixtures/ordinary-dozens-columns-overlap-2-a08ff2c9.json": "bd435cfc9d42278e4c153ec492c4c7ec28dca21e828c8053cb0468e9ce4a0e1d",
+      "games/american-roulette/fixtures/ordinary-neighbours17-canvas-rebet-23-7-a08ff2c9.json": "cd6213e00b715dc498d6896392f1912838e0a61959cc3c81cea18e75c2471e27",
+      "games/american-roulette/fixtures/ordinary-neighbours17-five-straights-loss11-a08ff2c9.json": "602613381715b5db4ae33edf2c6e741638228ddc8e69f6b87294146d6365702e",
+      "games/american-roulette/fixtures/red-black-win.json": "d3c00872b5069096d0ce6a55374061be4d1eb0023c251a80ea601edd7406f339",
+      "games/baccarat/fixtures/configuration.json": "7d86bf472b138e3043cdc67429bc636559243fc7ba4a6f06fbcaa787dedd095d",
+      "games/baccarat/fixtures/ordinary-no-commission-four-target-2a68c59a.json": "1682b159bdfde704219ceab09f871050bb90f6cf6c18bfe06571ac37f6f5138c",
+      "games/baccarat/fixtures/ordinary-no-commission-player-loss-2a68c59a.json": "ff0bc8fc9b459c7fc237d91efbebeb20b3f860e3bb0b910729c097eb155f9b28",
+      "games/baccarat/fixtures/ordinary-player-banker-banker-six-52e67a61.json": "20e0ca33a922f244b7babe0a9c14f1232afa546e0ea3c33a4676c09bc08b5689",
+      "games/baccarat/fixtures/ordinary-player-perfect-pair-clipped-loss.json": "8d9e1bad3ef7ab42e4e763208566c71acc632e314207f38003663a1739f6bb74",
+      "games/baccarat/fixtures/player-loss-natural-nine.json": "ea68e42f7534fb423b399e7b85391251f1c7f6e01d5282620b04b44464e97c18",
+      "games/blackjack/fixtures/ordinary-cashout-acceptance-001.json": "7258752964116479eea53d004fceb6699b847cc55bf1872b5f758947a13304f0",
+      "games/blackjack/fixtures/ordinary-double-win-001.json": "224292ee225dcbfbc7956540a25e056540408e782875a3104d072a2bb9266d52",
+      "games/blackjack/fixtures/ordinary-five-seat-natural-push-16070952.json": "780d58c05b99f74acf089f985aefb0ee938d4856eb1de7bc54c82f4a514b21ba",
+      "games/blackjack/fixtures/ordinary-five-seat-split-safe-hit-16070952.json": "9b19b69b83980a16589afdd025a293ce21d9dbd6ddab0f4b7aaafde67f48ba41",
+      "games/blackjack/fixtures/ordinary-hit-bust-16070952.json": "9aaee034b19651f6b8bfffc07aeb56e7137759f2edb7fca83d2ca1ed3430796f",
+      "games/blackjack/fixtures/ordinary-stand-loss-001.json": "769b8db564badc2042e4a7da98fbf04d7fdae7c21e1995cf865b465952efd127",
+      "games/catalog.json": "d0b7aa3920663e56cb4ce0c55a24de0e54c07c7be0fde38da2c92402cf2053c3",
+      "games/craps/fixtures/ordinary-come11-dontcome-loss-pass8-held.json": "7f3fe68cc31f15f3b18efc21d343396e5c4b8c7475355633e77b61b416a19a44",
+      "games/craps/fixtures/ordinary-come5-dontcome5-dual-odds-five-round-6bbff499.json": "f3f6d42cc4941e27e5819a9f75cf6d4bc0c9464b4b900b59bffb99e7c2ac5a5c",
+      "games/craps/fixtures/ordinary-dontpass6-odds-two-round-seven-win-6bbff499.json": "f94f70f83682581f31970309154c25204fcb2547356e76983db0d5878ab9c4a6",
+      "games/craps/fixtures/ordinary-dontpass8-odds-three-round-loss-6bbff499.json": "0b37fcb635ca75be16e6d7f2f12089af6f198d5012532791cbc10957757bf361",
+      "games/craps/fixtures/ordinary-field11-seven-craps-mixed-6bbff499.json": "1a3f19bd4c712ef45b125a3a5d8b0e4f4299637b703dca12641aad1ba9d406b8",
+      "games/craps/fixtures/ordinary-mixed-off-26-total-5.json": "7e7ea51fa8bdf73d914ae8eaea2d2aa8f7ddf59e9f42ecf68ac6253b1df107a2",
+      "games/craps/fixtures/ordinary-off-board-pass6-mixed-wait-6bbff499.json": "3390a470fed4bfdee5042b82a079a262b59ef875301e6c8b5d1aa86b3e5ec38b",
+      "games/craps/fixtures/ordinary-pass-establish8-6bbff499.json": "093161c1ec2ec10f696b774410d9756f90fb768507793bce8eaf149dd90f7671",
+      "games/craps/fixtures/ordinary-pass4-odds-four-round-win-6bbff499.json": "83b3b59c41281fdafd10b91f4d3cc5b970fc2791e7a322621116e1bbfad48fec",
+      "games/craps/fixtures/ordinary-pass8-odds-come5-dontcome5-6bbff499.json": "b273e03e60c6472521fd55a0763f5fa89fee4447d1cf1e624eb62b255885131f",
+      "games/craps/fixtures/ordinary-seven-loss-5.json": "1cb3e19eb6b5f13f03378ef54bdf616e6eab28e199600b6621fd165e0ca489d3",
+      "games/craps/fixtures/ordinary-working-mixed-6bbff499.json": "90a6e20f2419895dcfa0cd91c097684fc40a427f90eac803ddd720b03e9fbd24",
+      "games/dragon-tiger/fixtures/mixed-dragon-eight.json": "ab0ea2d48f775b482bbeb35393d5ddb434328fb55496065579c7600b112b40e9",
+      "games/dragon-tiger/fixtures/mixed-rank-tie-three.json": "2fcca07c59809d76620107da4e6a891fc9db97847c08193e46ce5a2f9120d477",
+      "games/dragon-tiger/fixtures/ordinary-controls-tiger-dragon-journey-9a7ef72b.json": "508e2163cd177caaa75d8185034a67110565a4b33688fb3421c034b4b17227e3",
+      "games/dragon-tiger/fixtures/ordinary-four-target-tiger-nine-9a7ef72b.json": "82c8c6ca0716a5f25be672ebd0e404e01535913a9c5191c1097a85d8e0de9b1d",
+      "games/dream-catcher/fixtures/all-six-number2.json": "3820bc1c58f8e508a6ea3760b13d47db3a9e246af3db46843c07af02486f256a",
+      "games/dream-catcher/fixtures/ordinary-all-six-2x-one-a67f6798.json": "b361d2ab5c1281091d0acdf7fc50d01a0f410e9df764db209d25de81f11f59b6",
+      "games/dream-catcher/fixtures/ordinary-all-six-number1-cycle1.json": "23a70c60b50975e7ba2d863134d9c94cb6113acbfe35e3455adaabb064c405e0",
+      "games/dream-catcher/fixtures/ordinary-all-six-number20-cycle7.json": "a28d84ff0f920d033e130f3ef53c25044a39d4ff1a0ba843f7f5ae07df1498d3",
+      "games/dream-catcher/fixtures/ordinary-all-six-number5-cycle8.json": "fe69e3fa2b6f39260a6b493bf5b3515121df3c5713bd5847264ebc4bc8065cc7",
+      "games/golden-wealth-baccarat/fixtures/mixed-banker-golden-three.json": "8a900bd14f797f97e0c3a5ac52242bfe699a4512a478b9d9451c57e879f5b3ce",
+      "games/golden-wealth-baccarat/fixtures/ordinary-three-target-unmatched.json": "70a388fe257cc1674e36fad5d3d154de3620f87c2b1e120a9e5a86aebf465eea",
+      "games/lightning-baccarat/fixtures/mixed-banker-boost-eight.json": "ec982b8de3ce6fa2668626c58824386e9e07e4d479993e8c145c97bc1e8f480e",
+      "games/lightning-baccarat/fixtures/mixed-banker-losing-lightning.json": "770c8147d2cbd0b9a7e5252a945f68f9f65fd7c05c7e1e68dfda0c714c527ecc",
+      "games/lightning-baccarat/fixtures/mixed-banker-natural-eight.json": "ca883eff0908b684a9b5e582b37964db8ecd57150baac1b1cbde6170a0f86619",
+      "games/lightning-blackjack/fixtures/ordinary-above-limit-mixed-loss-001.json": "7b71f27e342cfef83d31f1376248ae062857300f1d5a426731ba9ac2157bc6e9",
+      "games/lightning-blackjack/fixtures/ordinary-carried-five-loss-001.json": "294c84a204af6ca330cad694a8a0618f2224952b0cd653229ec693cfd10d7057",
+      "games/lightning-blackjack/fixtures/ordinary-carried-two-win-001.json": "40e35488e9cc310af4dc39ad6321d2efa5160a3fe16b9785a15f10885326afb3",
+      "games/lightning-blackjack/fixtures/ordinary-earned-two-mixed-loss-journey-001.json": "e467fbae9bb31d771a4a0b988f95a0f3a08e0d571e53076773f6d2b98cd4c96f",
+      "games/lightning-blackjack/fixtures/ordinary-main-win-carry6-001.json": "bfaf0b44f9c27e752d83da702b4f7344607421dcc2a3cb84e627a616f8b18f63",
+      "games/mega-ball/fixtures/ordinary-mega-qualified-single-line-001.json": "bff309583fc80d0e515327bb3759c76ca8892492a08aaddc0a08595fbd2b8b93",
+      "games/mega-ball/fixtures/ordinary-one-card-loss-001.json": "2bd1afe2675929ffdc05e22a9cf1d0728900d22a690517c30a218601ed0c7f66",
+      "games/mega-ball/fixtures/ordinary-ten-card-win-001.json": "95835b114d759de09522c1d24c199456651e72bc8e08fbb163abadef12673019",
+      "games/mega-ball/fixtures/ordinary-two-line-unboosted-001.json": "e293ce7fc3ac7fc8a156b1b1758dd3a08b5baed3400accda435ec7de34e7fa5e",
+      "games/validation/scenarios/baccarat-player-capture.json": "7d48cc88f1a99e7f22768ffea8d760ba8227003587308fe58a609cea81e77867",
+      "games/validation/scenarios/compact-reduced-controls.json": "08b8af76f9d2a66b5681de1d550331cc948a76bc07cc49b55fcae6b98ebed265",
+      "games/validation/scenarios/craps-mixed-capture.json": "27fa4636e21d8132c8a75a98ee739eacd97790a77a85fe4915e053552120d832",
+      "games/validation/scenarios/native-american-canvas-rebet-132-normal.json": "751156cb1665d77798c9c2f2d033c4fbbd8939e2a0266de4dd337822c68b4f21",
+      "games/validation/scenarios/native-american-canvas-rebet-132-reduced.json": "9b2d1926a3f2bfa8d4063310079c0bd530d14aae4d325fa4148b0783c946382e",
+      "games/validation/scenarios/native-american-canvas-rebet-64-normal.json": "86032f5401271baafd4374533b18d375d2a42f14239e9ba50e7e78e7a54cc388",
+      "games/validation/scenarios/native-american-canvas-rebet-64-reduced.json": "09e470fe083a5ba8ead74a6d18ee777e20947c6094b7252967e58ce37dba8563",
+      "games/validation/scenarios/native-american-large-money-132.json": "4f6213c0e6e6e4212a8bd0a58c2bdc62f283187d14dfd937fda99918f085afa2",
+      "games/validation/scenarios/native-american-large-money-64.json": "326c391f5c80423c26f270e2bbdf09469e8b6803cd1ffaf06949c986d8cbed17",
+      "games/validation/scenarios/native-american-neighbours-132-normal.json": "c9c5b0891442e906d5ae3357b848ca5451dd16b7bdf8fdcb69dcb6aa8266e1ee",
+      "games/validation/scenarios/native-american-neighbours-132-reduced.json": "0b8ea0f2a80717cd9525b7fe9eeecad6633219f2940336ed4d86de0bfdad8ba1",
+      "games/validation/scenarios/native-american-neighbours-64-normal.json": "07067e37d14ca14b8466d563530f1b88844d8aac5777e7bda277fe77efe48742",
+      "games/validation/scenarios/native-american-neighbours-64-reduced.json": "46b2452e105c3b8f89296cb98fd2ccaa2ecd862068bd9f40737c79bed76d0f4c",
+      "games/validation/scenarios/native-american-outside-132-normal.json": "96f8048a8aabb73295a4bcb94b45be0183ce05dc1c416a2b4daa19ae61cd4baa",
+      "games/validation/scenarios/native-american-outside-132-reduced.json": "b583e12b7398d686366b834d9700ab2d36d91421b7d46e868fd6120f7beb9194",
+      "games/validation/scenarios/native-american-outside-64-normal.json": "36d81ecb7a3cbde8fbe1c0819c72f3237333fc2ca958a8135662e267c54c7b9b",
+      "games/validation/scenarios/native-american-outside-64-reduced.json": "531959e96554d5548e3effd367d69df13dec9b5c4ea4f38b0b70550cf1a49722",
+      "games/validation/scenarios/native-american-roulette-capture.json": "a023cf32602c669d2add76a8b9b6a2fafc10c0550303738390faae667a7015cd",
+      "games/validation/scenarios/native-american-roulette-winning-capture.json": "2ce71d453e0b6acc3adec7229e6789bb0aa31bd4ff38cd0d0a586a012d2d7453",
+      "games/validation/scenarios/native-baccarat-g-banker-placement-132-normal.json": "35f2e5fdb4e3c587d8b5d32404d25b74c27fd6bc94d581b4d85067c566d0ef75",
+      "games/validation/scenarios/native-baccarat-g-banker-placement-132-reduced.json": "7ac6f00363f7757bdaf19954e597a70e3b4ff91b73c395d58710004561c3620b",
+      "games/validation/scenarios/native-baccarat-g-banker-placement-64-normal.json": "164ba40012bcdff79f838c95545c5677b99294859233fed7b918ea3a8476e873",
+      "games/validation/scenarios/native-baccarat-g-banker-placement-64-reduced.json": "11c28fdfca1d1032da459aafc619a3c8f398c2481aa28304fe59f0821afc2adb",
+      "games/validation/scenarios/native-baccarat-g-four-target-132-normal.json": "76a9785f7723456df447abd4b5c4eef9109ea707df415efc00ee092e6ebf5430",
+      "games/validation/scenarios/native-baccarat-g-four-target-132-reduced.json": "fd3bcf73c4a4f7884a48f11b7bc3f17471659ffc6c13daf23556a23b4383d0ae",
+      "games/validation/scenarios/native-baccarat-g-four-target-64-normal.json": "882815c5d76b2d248e0129d7fd5cc37dda7e899c611fbe10a984f50f65468997",
+      "games/validation/scenarios/native-baccarat-g-four-target-64-reduced.json": "75b755a6f686900616d1c94894bd4f0b2c366463ff621709b29dde2281fe2e20",
+      "games/validation/scenarios/native-baccarat-mixed-banker-132-normal.json": "65311e203d3b44f0117a9f4d9b8ee9ce8815288cf0a09ac83968cb45d1a273db",
+      "games/validation/scenarios/native-baccarat-mixed-banker-132-reduced.json": "9246da86e82ef770735cbf89dc8551089ef6a927d0858143558ce9ae7e2c39d7",
+      "games/validation/scenarios/native-baccarat-mixed-banker-64-normal.json": "041b3b3b5ce73d81060e1a88d8c3eb7b5e67f57780a270c857ab7ccddb05ebfd",
+      "games/validation/scenarios/native-baccarat-mixed-banker-64-reduced.json": "2fdd99d86fef5b5d1a07cce3e1994ea7d8c543ba88da8d5467e2acc4e66f7dab",
+      "games/validation/scenarios/native-baccarat-no-commission-132-normal.json": "822267485aa288eea36715f1ddf6bc1cd38a4a6100f04d9915dd9c69661832f2",
+      "games/validation/scenarios/native-baccarat-no-commission-132-reduced.json": "9607a7af74fef638bff07ea613d11573a535b62bcab4458b9f7799703aef08cf",
+      "games/validation/scenarios/native-baccarat-no-commission-64-normal.json": "d4b9a9266ec29f7f4d3dc00b0e2f33c7b12cc97941e42b64ef1b0c1439910c14",
+      "games/validation/scenarios/native-baccarat-no-commission-64-reduced.json": "bff703516a7ad1b1cad4aa4442769808744a4d7f028bc1a8d1250be3b8798c37",
+      "games/validation/scenarios/native-baccarat-ordinary-cap-132-normal.json": "5db8c9cc85a9e3e449ef9886d6dc589114c6e0cccea9357c3dfe1e6e4c1bbae5",
+      "games/validation/scenarios/native-baccarat-ordinary-cap-132-reduced.json": "8b553c0eb68f15498eb02af034b441d91d3f96cb2ca1d69108e3d21e8d2509ce",
+      "games/validation/scenarios/native-baccarat-ordinary-cap-64-normal.json": "2b42685816407948d8273d509c0380fa4e2789b68606ee419a362bd44a397bfc",
+      "games/validation/scenarios/native-baccarat-ordinary-cap-64-reduced.json": "40196096b428c564afcfbecf47237d8bb667524ebc3c53c4181c0089c7979fd8",
+      "games/validation/scenarios/native-baccarat-submission-132-normal.json": "cd6ddcfe2f99a70bc5c33f74c9445d1cae512b18f6176f55a4ab55b826f2ec6e",
+      "games/validation/scenarios/native-baccarat-submission-132-reduced.json": "e5ff457d313b885b3fc3a93e73283f04aba3fefaa17511ce56513a5b1f926af8",
+      "games/validation/scenarios/native-baccarat-submission-64-normal.json": "9fcaa8749b28a8363f4da48c22e15f2a070455cda0bce6da0f55ae7cb6661969",
+      "games/validation/scenarios/native-baccarat-submission-64-reduced.json": "1f98a259c8b368f5ea8502f8f78b3bf87f05aa16000273bb502d829d248ba204",
+      "games/validation/scenarios/native-blackjack-capture.json": "0f01ba5911028aab545a450bae1cbab07779756e19b0fcb43c64ebd5c4225102",
+      "games/validation/scenarios/native-blackjack-cashout-132-normal.json": "f69fd6d2854ae44977bfcd5f6768350a9d8ce9940e4db47b634be7c9b8e515f9",
+      "games/validation/scenarios/native-blackjack-cashout-132-reduced.json": "e4a82c17a02fdf513292ed288a1d71a9333f0dd5be4aca43300d14e93fa67a03",
+      "games/validation/scenarios/native-blackjack-cashout-64-normal.json": "21c00fce63c3aa3e66f98acaa0af62a397c2ba33b8e7a98c774e522d2c9cf86f",
+      "games/validation/scenarios/native-blackjack-cashout-64-reduced.json": "c0c2247417ab4c950cdca81700d9f25d7b4b511c1965443fac0cf4dcb0dd1e4a",
+      "games/validation/scenarios/native-blackjack-double-132-normal.json": "19280068044eb7eede2fee8d773224244b199f2df1b53db63a11342fbdb3bd5c",
+      "games/validation/scenarios/native-blackjack-double-132-reduced.json": "e6c38ffa4808d28b0cdb0c3c2446fb4f8ef21dd89c1b12d75d1bc0c65611c9fd",
+      "games/validation/scenarios/native-blackjack-double-64-normal.json": "f7707b40cd481479577d8a4883f8eb08e07d0c75d946e93e50bc7dc4b55de486",
+      "games/validation/scenarios/native-blackjack-double-64-reduced.json": "f5942255faa4517d9c32ab47a5aa8de30ef0cc1f02e695a8f4dcb7618f501c95",
+      "games/validation/scenarios/native-blackjack-hit-bust-132-normal.json": "f31a943d0d47cea6cefee9a11ffcde2148792c3dc4ddc9adac9cb6e4ecbf1d32",
+      "games/validation/scenarios/native-blackjack-hit-bust-132-reduced.json": "01f91a77104f6190d4ce2f9cf0d31408ff9d6a2d0f6dbecacc06b35be4482e13",
+      "games/validation/scenarios/native-blackjack-hit-bust-64-normal.json": "9b94cab8dc44191e9d8ebb514ad86dca82b93a2bcef57c118b42cfee7dba2cca",
+      "games/validation/scenarios/native-blackjack-hit-bust-64-reduced.json": "d784708d53522b2ce6052714f627343a4dfcf7e1c6ceba5488b5ee747fba1fa4",
+      "games/validation/scenarios/native-blackjack-multiseat-132-normal.json": "9058e1d23a15889cfb35b931c95555b68b39ae5a801027b19b4e66073790839c",
+      "games/validation/scenarios/native-blackjack-multiseat-132-reduced.json": "64c434cf9e95f512cb4f128306d4df38be435cd17bec5c4d9850a0dea9f7ac3a",
+      "games/validation/scenarios/native-blackjack-multiseat-64-normal.json": "68e66c230a31c20e24cd3d7cc804dd4538d352b9c936e90788993b5edb25a83f",
+      "games/validation/scenarios/native-blackjack-multiseat-64-reduced.json": "5e61ea342dba87b4f095955cd842b9400a67bc744271cf0abd0143c85bf2efe2",
+      "games/validation/scenarios/native-blackjack-natural-132-normal.json": "c6fb36a03c18386d881c69bfce9129773069eead443cace7d8ae3eb23cd1d28a",
+      "games/validation/scenarios/native-blackjack-natural-132-reduced.json": "96b7e71c4096800d6b8db9e69899f865d867d28d38fec50f3361a1f0c0cd0470",
+      "games/validation/scenarios/native-blackjack-natural-64-normal.json": "93401bd2fd9d0e1484eecac4ca8a871289798e737b6108c242b5780234703ca8",
+      "games/validation/scenarios/native-blackjack-natural-64-reduced.json": "a7d527348f40cbca31d823f877e4832ae801dbc3f6f376da499e0144dea02aa3",
+      "games/validation/scenarios/native-craps-board-wait-132-normal.json": "79f979ed3cd886b117506f932a609a9fe6e21fc4f2d34c475184b313098af027",
+      "games/validation/scenarios/native-craps-board-wait-132-reduced.json": "b6065f8e505f2edb0ce4b5898b5de393b2efdb69c745860c4651aafe401320f8",
+      "games/validation/scenarios/native-craps-board-wait-64-normal.json": "fbc669cc55bd4c3682bf796d8681ac6088f02a7cdb5c4b5a3b0ff2854e0cc11e",
+      "games/validation/scenarios/native-craps-board-wait-64-reduced.json": "9d476e987b2a75ae4b1ce3e409a011e29e7642d5f81185a76b9bdcc7836d17de",
+      "games/validation/scenarios/native-craps-contract5-132-normal.json": "5cba377e80e763239ca6f4595d5926b73325a459b6dfd6d62879ea78c7b5352b",
+      "games/validation/scenarios/native-craps-contract5-132-reduced.json": "73f335424d3f81cc8092c25190bea6508cbea3f03878d45bda499ac4c8ba5213",
+      "games/validation/scenarios/native-craps-contract5-64-normal.json": "eb11938892b02330ba19631567b00424dd1f24700409a1ec37c5fa429518f4a6",
+      "games/validation/scenarios/native-craps-contract5-64-reduced.json": "305adf3b25e15a0a41008d7140ef93322bbc81f151f356f1056df06731a74a30",
+      "games/validation/scenarios/native-craps-dark-odds-loss-132-normal.json": "1c9628dff3524ad8161bf73f27d0df8ee4bb77cb6b2068e55f8536c0d5121315",
+      "games/validation/scenarios/native-craps-dark-odds-loss-132-reduced.json": "f7dbaf2f9f053235ee28d8f69bd85d485999c1ee6dd24f84acd6ecf51f8451a4",
+      "games/validation/scenarios/native-craps-dark-odds-loss-64-normal.json": "cab65881b92ecc9b02e861412a53d3ac6b5907f419dc174ecb3c52a4fc53aa06",
+      "games/validation/scenarios/native-craps-dark-odds-loss-64-reduced.json": "fc75cbec6e777310b5897bc20775d59702df425c063be160a6b516274d290ea0",
+      "games/validation/scenarios/native-craps-dark-odds-win-132-normal.json": "e8ff995d0a153a4bf4c34b3f34494f8c7eec9c5228b93a6d99550be511ab8358",
+      "games/validation/scenarios/native-craps-dark-odds-win-132-reduced.json": "40fc84ffb788aa0cf57a547a200a6c3258648e8a474732412d340058a2d5808b",
+      "games/validation/scenarios/native-craps-dark-odds-win-64-normal.json": "85306710abdc71d3e8dd800c038afad0eecf7e7d8adbf07685f60bc25253ff3e",
+      "games/validation/scenarios/native-craps-dark-odds-win-64-reduced.json": "1a7c363e85fba92b1ccd839921bbe24decc723d76451f093d06817a0cf1b928e",
+      "games/validation/scenarios/native-craps-dual-odds5-132-normal.json": "498ace6e4d3c4b7361d95a7445ff100821489f3af4f431b6771fb62a3c8907e1",
+      "games/validation/scenarios/native-craps-dual-odds5-132-reduced.json": "ffdebd71f2522268131dd1e85e9857d215f0bf0cb4d60cc02b8e546dc7465910",
+      "games/validation/scenarios/native-craps-dual-odds5-64-normal.json": "97b2794b2e2d514e29898e7b1f5a560223ba5366ef9067955582e03158532768",
+      "games/validation/scenarios/native-craps-dual-odds5-64-reduced.json": "1b1312dc0cf9def0c4334df0fbba0f0c6eb6cbe5cbef4807a4716a742d07a8ba",
+      "games/validation/scenarios/native-craps-held-pass-come11.json": "c69c660368006e58feb3e148bb7fa45d9fec103a301a3e575bf5f0c98d21b126",
+      "games/validation/scenarios/native-craps-odds-menu-132-normal.json": "aebf605e42e42a14c7fcb3217b0d0d406b5e9e5f30ae36b97c8ccc99d568582a",
+      "games/validation/scenarios/native-craps-odds-menu-132-reduced.json": "150da2fa79bf197a8585edf578ff792e75aa1c081ad50310be365a325cd428e4",
+      "games/validation/scenarios/native-craps-odds-menu-64-normal.json": "bf43b5a71aa03c0ce7695fd3036fab32774f4e7eada418f6e566d351736cdf8c",
+      "games/validation/scenarios/native-craps-odds-menu-64-reduced.json": "f1d7ba8ab5440684e8ed7721519135f9fa48400abcb5e8d57872f95c558ac965",
+      "games/validation/scenarios/native-craps-odds4-journey-132-normal.json": "6231590b8beeeb0593a02e55fcbf21aa3056129af1b203c76608eae49cbbaf52",
+      "games/validation/scenarios/native-craps-odds4-journey-132-reduced.json": "cf03b6db9408d4611ebde93c55bffc4fd7bd62ff4b0ec65cda76ba61e7e494f3",
+      "games/validation/scenarios/native-craps-odds4-journey-64-normal.json": "1201c4e97c523628f82a34d0f57c1836e56a1df6e24e6359b3f947b2860f91fb",
+      "games/validation/scenarios/native-craps-odds4-journey-64-reduced.json": "b07ad8416579c3bdb5d268ecfce7ff527b710c6d0c138cbad32b565603209aa4",
+      "games/validation/scenarios/native-craps-pass8-132.json": "0bff1aee0e7e45fd327e5d7b33521350873fea30a750fa712ede9b589e41d8af",
+      "games/validation/scenarios/native-craps-pass8-64.json": "6d1170160233ae5e4191f1d3bbc7169f4ee184afa1a81d8e0a08940700c16c1c",
+      "games/validation/scenarios/native-craps-queued-mouse-64-normal.json": "bd6597e23a69e4ee6337f2b173f9a68d0612eb57d68b49e565b0bc4459882e85",
+      "games/validation/scenarios/native-craps-queued-mouse-64-reduced.json": "3514c6d811ec4b9692dfc1eabfa9838736b6618abb505485b3aa6866e36d6a81",
+      "games/validation/scenarios/native-craps-working-132-normal.json": "34e90afff71c515c7f12b73a29514fe54cc754f4ce84dbea199b2f6166b7cf87",
+      "games/validation/scenarios/native-craps-working-132-reduced.json": "de499da4b03a24d9c7863f9363c0c1042e399ffb083aa74121f2486d2bfc278f",
+      "games/validation/scenarios/native-craps-working-64-normal.json": "761e65eba787b939d78bb3669cea7fae0dbe1bbc79c1e75abfb9eb29a7c6de15",
+      "games/validation/scenarios/native-craps-working-64-reduced.json": "9bba58393f4dae4e3502035c44edcae6cd27142ac84f49044a333186451ee504",
+      "games/validation/scenarios/native-dragon-denomination-132-normal.json": "aba569577761499ec90072f2e4efb4df456e534d355c27859ffc1fffcf9a1742",
+      "games/validation/scenarios/native-dragon-denomination-132-reduced.json": "0b90a597264925f5b96e2fc670ea52508de8d2c5a2edcc5a1717abe86aa8c6b9",
+      "games/validation/scenarios/native-dragon-denomination-64-normal.json": "f2e5ad52a0a42f61d4c01a62f610e5131b9f2f59a6e5cb1ba823151bb4fc95f1",
+      "games/validation/scenarios/native-dragon-denomination-64-reduced.json": "5cc73825597830e1c2a3ea1a2da740e93465001870bad05f7ba53417ee0cc680",
+      "games/validation/scenarios/native-dragon-tiger-controls-132-normal.json": "e879e7ca0983c78c8292f37bb1a2e657c23f3d1bee4c27a0cb685c256fa35410",
+      "games/validation/scenarios/native-dragon-tiger-controls-132-reduced.json": "3157a772ac06a68debd3336a815ac6a2f4eaa0ae3c73ad6e6e8582db82c77393",
+      "games/validation/scenarios/native-dragon-tiger-controls-64-normal.json": "f76c5f1992938ef59f43452d855b173cc6096778c6eee98fdaf309a291db4380",
+      "games/validation/scenarios/native-dragon-tiger-controls-64-reduced.json": "190aa00291f6e0cd48fc806d514ec935324e8250efc4d890a1eb0441fd919c50",
+      "games/validation/scenarios/native-dragon-tiger-mixed-dragon-eight.json": "d49db0f5dabd1af849c3db141f335ea1e4a7b1d34c86009dcb116c798d4a77e1",
+      "games/validation/scenarios/native-dragon-tiger-mixed-rank-tie-three.json": "e1481d780fc764bee5238bd0956331a57994c1408a4f5a8b944be548093ff17e",
+      "games/validation/scenarios/native-dragon-tiger-tiger-132-normal.json": "632089cd6eec7889cbac171d9046e3f3f6915067bfaa72e1f812abde4f4b520c",
+      "games/validation/scenarios/native-dragon-tiger-tiger-132-reduced.json": "188624b66be7b7122dc12e9d2b0296bfb01bb161b7c8026cceea32779682ec89",
+      "games/validation/scenarios/native-dragon-tiger-tiger-64-normal.json": "0a461ae742bc50f9f48622e8cca5aeeea7fe178d82854f125edac450a4937407",
+      "games/validation/scenarios/native-dragon-tiger-tiger-64-reduced.json": "565c9a09149e766bde9fd393653277605c9571d1dbff36c23d985e4884b4566d",
+      "games/validation/scenarios/native-dream-2x-one-132-normal.json": "7ee984688d43cae5807adb4caa054387ad9fe3d603cd032afa6a1ab7925f2b45",
+      "games/validation/scenarios/native-dream-2x-one-132-reduced.json": "9f0472478aa71f26c0fe12bd48923036e2673f9dfcd50f9f2251fb9ff387fe0c",
+      "games/validation/scenarios/native-dream-2x-one-64-normal.json": "c832032b543e8e187a195ab4ff798754895a403a0bce877fa4e67b30deff7370",
+      "games/validation/scenarios/native-dream-2x-one-64-reduced.json": "a511355796f9cae75a256c45fb0d8271b9e72065ef5f6ed35aa23dff6bb1380f",
+      "games/validation/scenarios/native-dream-catcher-capture.json": "05cb33d7d7de1eb70c8ef44578728d784fb630cd09e77f064262e3be9572512a",
+      "games/validation/scenarios/native-dream-number1-132.json": "c0520c06b02e66fe37ae1d74a9fa90818a117aa682b20028e3e844fe5e3ed7bd",
+      "games/validation/scenarios/native-dream-number1-64.json": "8a8535e275bf5283b1b72d35cbf25501c21c90e632540f5b58aa7b082b229ec0",
+      "games/validation/scenarios/native-dream-number20-132.json": "4db69f95a9dbf9579a6b6822bbb8946155607756ab8eaa177204bbd0ac9494aa",
+      "games/validation/scenarios/native-dream-number20-64.json": "419cb8d084947361bd3e3024a1af163919011c67521cc2fff0de4e9107311caa",
+      "games/validation/scenarios/native-dream-number5-132.json": "c4a039110d611c9cb314dbe21a09132cd41614a9f161d2a28cecd913e6be07e7",
+      "games/validation/scenarios/native-dream-number5-64.json": "14c63d3628899a24c02234e0adbe0e1682f39d274043ec2e4f92e6d8690b91ac",
+      "games/validation/scenarios/native-golden-wealth-baccarat-capture.json": "3ec2659ba58522deb4d61ac3b5d76d136eca3e05231256c81c02b4349af056f5",
+      "games/validation/scenarios/native-lbj-partial-journey-132-normal.json": "3e9f88aa0d96ce30974f6ad96446c573a0af74291d7fb13016416c798a8256e8",
+      "games/validation/scenarios/native-lbj-partial-journey-132-reduced.json": "9c8ea4395bc95c73b65c30458eeb839d570d63b96f84bf98e4ea4268e0ee39b1",
+      "games/validation/scenarios/native-lbj-partial-journey-64-normal.json": "ca881736915afc6e3a57dc1306d2d8eac3500eebf697a8d300190545a9fe8266",
+      "games/validation/scenarios/native-lbj-partial-journey-64-reduced.json": "e120f790171ca20f275211eba3ec0856d7acca334ff40ad4a45c7321b09ce159",
+      "games/validation/scenarios/native-lightning-baccarat-capture.json": "710be81725bef34594956bf022691b859e66821660a8d3de305fca4a0c57c7a1",
+      "games/validation/scenarios/native-lightning-blackjack-capture.json": "0f26ec668a65caa7275a11d37c00a2fed3fa4276d26ea88cf565dab7c4e96749",
+      "games/validation/scenarios/native-mega-ball-ordinary-one-card-loss-001.json": "539e3d5f6a74145d8ecfabeca00e12d6de3a140c5ab7c0e01cd0679870e749c0",
+      "games/validation/scenarios/native-mega-ball-ordinary-ten-card-win-001.json": "a14405790c9a9f3450ca6230aa84ad14353fa25c479151f96a7a4dcac6890b17",
+      "games/validation/scenarios/native-mega-ordinary-mega-qualified-single-line-001-132.json": "a47fa4de46f499684524cff63ad483dd5319c7c32c9d7fc3e8686101431766ea",
+      "games/validation/scenarios/native-mega-ordinary-mega-qualified-single-line-001-64.json": "9444c8cdcb353854581a043c6fc5d211036fd2c782b6b384969c56f28e656852",
+      "games/validation/scenarios/native-mega-ordinary-two-line-unboosted-001-132.json": "32756b427b167cc7e34a7e9295a3f49bb792519af490397228e25791267e1647",
+      "games/validation/scenarios/native-mega-ordinary-two-line-unboosted-001-64.json": "1c1b44ae89809ffc1bc8ff2e07602563b59bd7ddc85ce92d805d1d96a83a1302",
+      "games/validation/scenarios/native-roulette-grid-132-normal.json": "814dbe0082a33dea994aafc44eef34dd8238b518a231087c3536a34f34d3abe6",
+      "games/validation/scenarios/native-roulette-grid-132-reduced.json": "32d76e4ffdb92162102163ba998f0b0222b40e9af14d2b4d6d3cf594691a47da",
+      "games/validation/scenarios/native-roulette-grid-64-normal.json": "a350454326612a7209fce4a2bf332cf57c55db35ebd8478e547fc65ee7ec2134",
+      "games/validation/scenarios/native-roulette-grid-64-reduced.json": "7cb46229441fbf1cd14033aebe9cc65b434d0da8caa5c815e5e91c860bcfe27e",
+      "games/validation/scenarios/native-vim-american-roulette.json": "c96f848f4b0f7eaca7fd31b5c74d1bcd02565179c393a978d49128ad4d213594",
+      "games/validation/scenarios/native-vim-baccarat.json": "33d17e3cee917abc52da68075d521795f2a49d8a89d84d8766f294cfe8e29820",
+      "games/validation/scenarios/native-vim-blackjack.json": "77d88d615d2fb35b79207de80ebcd897d6c76e9892ad4b562e42c54c4d5a561f",
+      "games/validation/scenarios/native-vim-craps.json": "c8354d4ed9febaa612a882711ca19156c130d499900ef09068582d03659e5808",
+      "games/validation/scenarios/native-vim-dragon-tiger.json": "abda235f35543d99d6afb89e1ffbe6ad424b99e28b94f97789a734eff6978ea9",
+      "games/validation/scenarios/native-vim-dream-catcher.json": "fe8c39ffc757d87fc6743eb114043f8b8af40683cefb73137f24136461d0cb33",
+      "games/validation/scenarios/native-vim-golden-wealth-baccarat.json": "24673f2b605da0ba490390d3e321baf309f062f35ab369ddcac83fb001cc8910",
+      "games/validation/scenarios/native-vim-lightning-baccarat.json": "c4ea1d1efd4f344b77467c1e1142c4e0c55c1e4aace540d0001e3ff4ace84053",
+      "games/validation/scenarios/native-vim-lightning-blackjack.json": "b8f452640f3ab71b42b268733d1679796d21cb3f3d8e507204f048a4c711774d",
+      "games/validation/scenarios/native-vim-mega-ball.json": "dc455fa87c103e85dfb6c9665bfc88be938179380566ed7eacc64decc34e9467",
+      "games/validation/scenarios/native-vim-xxxtreme-lightning-roulette.json": "49b4df4708d5395a49d18b84762275a62fdcf4514b28ca3590dbb07424520332",
+      "games/validation/scenarios/native-xxxtreme-full-straights-win-132.json": "f064147132d00b4c118281a05ac4a8c2ada4198919f7f49f4d3f91bf44821b62",
+      "games/validation/scenarios/native-xxxtreme-full-straights-win-64.json": "ec8d73615a8879667ff0636dcd64aed7b9e7f1b34285989c3d0bb18d78fa3d5a",
+      "games/validation/scenarios/native-xxxtreme-lightning-roulette-capture.json": "16b63d5777fdff7c77732903eb2789d8eda4f2bf7cc916c72f8f38f88cd36a03",
+      "games/validation/scenarios/ordinary-seven-loss-5.json": "148b026e9109dc3ea232e5e6353e50878c7ac90d06c298798fa502b164d4ab19",
+      "games/validation/scenarios/receipt-baccarat-132x40.json": "0471a435199d1dffd78c7b04d7dc1cf16e8883c15b2685f18f567ecbb5687371",
+      "games/validation/scenarios/receipt-baccarat-64x22.json": "384a4de2b6aa8099481d9211b75d9909d3e883c98ec970a47862d12cafa3be3c",
+      "games/validation/scenarios/receipt-dragon-tiger-132x40.json": "727961b6c0ff66eed217ae9a02f7c1306f6ea2c3f6179951af5c987b34a0e62d",
+      "games/validation/scenarios/receipt-dragon-tiger-64x22.json": "a995ceedabe17d436c0a3ce3a3a799a1f94df812ba60602eca18e1e35a86195c",
+      "games/validation/scenarios/receipt-golden-wealth-baccarat-132x40.json": "1a12c572cba72a77ff8fef21fffbbabe410c578ff4941d8ef6ca59ab760becc0",
+      "games/validation/scenarios/receipt-golden-wealth-baccarat-64x22.json": "3b9d7d7795423ca5e301c3dfcb753bdabf0cab3efbc7fb1affaf70c6ea2e2a38",
+      "games/validation/scenarios/receipt-lightning-baccarat-132x40.json": "f91f17d93a21631bd5bf52930574bcdc151aca64f36d1f895f9e1e3e7b44c9c3",
+      "games/validation/scenarios/receipt-lightning-baccarat-64x22.json": "c423fb3d891269ceb2becba5b9bf45f46e63da20f43b4574dfac64a7cda6487d",
+      "games/validation/scenarios/small-interrupt.json": "491fe9328ebf83763d75f3239bc433c3b5a1c49c74d1a77ff68e69328417d8a8",
+      "games/validation/scenarios/suite-baccarat-mixed.json": "14d35049d2496e609a4f968862230141e60e8d78292928b1fbde828f2a0175bf",
+      "games/validation/scenarios/suite-keyboard-menus.json": "1751c2a6a752d67694c7db84c74b21f68d5c74f110fca88965cd1f37357c05a1",
+      "games/validation/scenarios/suite-theme-cli-confirm.json": "0d69b85a66a0e2905ad4978b5c67c1360873899846cbcf97e9f47a7fed749a6d",
+      "games/validation/scenarios/suite-theme-persists.json": "cae7bfb1229619bb86b33399170ca2bc563e1e02c0fd86348da6e7be90839ea8",
+      "games/validation/scenarios/wide-mouse-ctrlc.json": "8b9d8699f6b2cff28eb8671f86700be4a67d4005f3f6c6fd4f97456df6232514",
+      "games/validation/scenarios/wide-play-resize-quit-complete.json": "ad792b12c09533efbe952ea826050c8431dee5573eeaa8fc5075ed4893a50db7",
+      "games/xxxtreme-lightning-roulette/fixtures/ordinary-full-straights-600x-win-001.json": "ae8c2b98815f954c3e96dd2d6d712e3e309267594caf2e220bc910957141c92c",
+      "games/xxxtreme-lightning-roulette/fixtures/straight-17-loss.json": "9a90941a530b8cdd7fcab6907946d584522d10d51a4ddd9fecc28e343e7c1665",
+      "rust-toolchain.toml": "f53198ae4fdecfd87da36fe431c771b54c51e975d01c0e99f653bc14d5d48211",
+      "scripts/index-terminal-validation.py": "88dfad34a153165d2d6e424b81123c52804ca960464cd3d521aa232bc3dde5e1",
+      "scripts/rea-terminal-capture.mjs": "9466d9c08d925b43b818f919e24c7505bd98856a98c33ab826600bf2c3decaf3",
+      "scripts/validate-candidate.py": "b5f04495f7c6568f7e59765abf5cf050c76ff2dd5bcfed20060841d6bb05e573",
+      "src/american_roulette/app.rs": "1d34f03eeeff1ea90976dfd085fe094a829ebf05560acd77fdc443a0d8afdda9",
+      "src/american_roulette/capture.rs": "84ed6e695912747781d55c57f8f81a25f52fbdb0c6743897d3ddff8e3b01e121",
+      "src/american_roulette/mod.rs": "0fb2f2b6ad2fd6d27f9bcb58582006fc0992028146c95acf86904e6097dfab57",
+      "src/american_roulette/rules.rs": "13013837cd52bcbee9cceeb54c2ea26b23da18d746db05b1de677bd4b54f2d6c",
+      "src/american_roulette/ui.rs": "562bbcd2150c0927cbe1e97906797972294ed89c99eb5b6c0947834d2889ce23",
+      "src/app.rs": "cdc5bdc76b377e2fa6048afa0066734c2fc87f15e7ab7e55f31edcb89550c387",
+      "src/baccarat/app.rs": "c831fcd7efae883d4794ac3dc9c7b7d1d2eef462fb31d2a17d40741e85067c8b",
+      "src/baccarat/capture.rs": "c1f061d8fb44d054c49f58012a6f716fb496390471652e8a6302bc38143d3d98",
+      "src/baccarat/mod.rs": "26b6d8fe987b426184dd772a935e96a32f58b79d96e4a13a2e6de9a3a85db4f9",
+      "src/baccarat/rules.rs": "88445c3801be35b2283fd76c2bc32b448f4bb06057a1e8481a14a16078792f5c",
+      "src/baccarat/ui.rs": "a9daf7c87aaa3ae0ce7698da511e9894bfe6068401b32e2280d5d469f04ca4d3",
+      "src/blackjack/app.rs": "427042d8a06f95dc49117ea5b6177b0adce51a322c6444110eae776250b3b62b",
+      "src/blackjack/capture.rs": "3d5ff5c0da34b008c060de34f4511192fe45a9a1a3d05ad4078f8fcfff85d36b",
+      "src/blackjack/journey.rs": "0c5b618d020ad0f409739c67669f1f836455918597b3b81c9128f8fde4287264",
+      "src/blackjack/mod.rs": "3c0b2c5b23340c53776f3c0063c0243f5cdbad825dd3652e2126e90227907b7c",
+      "src/blackjack/rules.rs": "3ac579e15dae03ecf692e34e2c821275c0fb5ff25208f86bc3abd06b835575d0",
+      "src/blackjack/ui.rs": "8abe009a1d6899cedd97b9c6147e1d976372fc8ec34888b578f846448e979901",
+      "src/boosted_baccarat/app.rs": "2151be4c3399ccc5d2760c4a4c9013266222ad26a97db62ea0f6c0a0c7a07ee1",
+      "src/boosted_baccarat/mod.rs": "b6e5fa1d0992cc9346c4ee98f89987b30442b44769c95dcdb32991cee921a2be",
+      "src/boosted_baccarat/rules.rs": "b29c405b1de9047d1ac6c2de7c74df960e7b0d5f138a1237a8b433a3399451d6",
+      "src/boosted_baccarat/ui.rs": "00e697128eefcda6ceb9a763c5cc168d59ae7de8e2c6da03ac402fe5f0d4fb63",
+      "src/capture.rs": "972b0d5ae64c544742adb28c7dd54622557e1926558531ee2bf533ddc448d6f1",
+      "src/casino.rs": "79594e7e8db33580523c1fe5c304b999e156ba766b05406286fd67017a8611ed",
+      "src/demo.rs": "e331c1a0ee5249c2abc1ef4ae199c74893d67b34356e437226f873db70c88c62",
+      "src/dragon_tiger/app.rs": "3a84b78938be0ce7e8231e9010c23afae44f70a11c3155baebab548e0851d00d",
+      "src/dragon_tiger/mod.rs": "1ed77042a7fbf518837e1da4abb678ad6c4be26eb105ba65c29c9062f47f5ee8",
+      "src/dragon_tiger/rules.rs": "7e6e6c498815e3f976c91676261f252fcc731226baa73ad406bfc9c633259c41",
+      "src/dragon_tiger/ui.rs": "232638350f1eb10c17c08ff879b831ed81bc09a326e0e69c4dbf5937940652de",
+      "src/dream_catcher/app.rs": "95454a552c7a3b82654bbcb5058b2c47e82871102bdeb5bceb7498d9ff23b955",
+      "src/dream_catcher/capture.rs": "733850621d0aebae9c7545fffbf02b675e3667dbb6510b6af6d5d5fce2dedd92",
+      "src/dream_catcher/mod.rs": "74d638e789415330e9ce47652477e6bd22080ba5a6b02afbe94bb868ba0f1422",
+      "src/dream_catcher/rules.rs": "a2fb2845d9c22d9f08ff1b2c6bd44293ad83f6bcc1579e7a5e388bbc7bbe8766",
+      "src/dream_catcher/ui.rs": "6c0b15a065369706f3e9fada0a0c0e737cd39e91945fd0e9046777ef42bab7fe",
+      "src/golden_wealth_baccarat/app.rs": "dc41224fd16aeb51dcc023b046c3eeee7a4abd2b11f2058f64dfd6621d51ed15",
+      "src/golden_wealth_baccarat/mod.rs": "98a80186b0d568de0b832d9c531f1670fb5caaf4b4c58a3e476156df2d56024d",
+      "src/golden_wealth_baccarat/rules.rs": "2c8fb9d4d3d1be68d3241b044c073409247493d7092a6d3f1153fd6aafac1d0d",
+      "src/golden_wealth_baccarat/ui.rs": "c3e4bb91cebe2bafc855c6903468f6e88ad9d39183e4f048836197e79ff2a798",
+      "src/lib.rs": "68fbc4cb1fd6f130d5d5f70317f8bace57f66271f3a041e47e9d3cb7d5d2d9dc",
+      "src/lightning_baccarat/app.rs": "85e672d722094748a0fe4275b554ad94562117413a5fd1b835600dffc403aabf",
+      "src/lightning_baccarat/mod.rs": "50ef5c47070a93ee3cc7ce8202435ecd517ed467e54461060fedcdfc2438c8c0",
+      "src/lightning_baccarat/rules.rs": "bdba50906e633f6c7794a8ce064eb6a2c87f1cdcbad7ca9d14d42617e215b070",
+      "src/lightning_baccarat/ui.rs": "cd69c50392aaa59f096b8b2a7bbd2d5866b7e0fdba1145fcc6f65795270812d8",
+      "src/lightning_blackjack/app.rs": "88aeb3497673532e13718838f7f587e26b335d8f366f1b0d4dd2d06f2028e392",
+      "src/lightning_blackjack/capture.rs": "8fa291cae4d57186c43d11d420771047cd430811f083e57b796fee7fb5dcd47f",
+      "src/lightning_blackjack/mod.rs": "4d6c15c9386f05109445c1593fb2412ac7112309bd12240895b41de02dd04d56",
+      "src/lightning_blackjack/rules.rs": "15ebc05a5b058c8f1a812ba1549105ab9b000475b050d8e91eb6766448c2ec96",
+      "src/lightning_blackjack/ui.rs": "7916e8edd21db578b3e28cffc337dc14b949edacb058506b8cea35180cdc9cdc",
+      "src/main.rs": "57cde2cfb22d67bd5cc96c6fb759770c67ec5543226e2f88094a8361a7c88c00",
+      "src/mega_ball/app.rs": "e7b9d0991a0b90b44874bc18fe879990136c640125f0c2108a97143a9f3aab91",
+      "src/mega_ball/capture.rs": "07867c0425426e87bd5fe96d9339c7c419d51cd7a2daf682fac8fa0885df78a5",
+      "src/mega_ball/mod.rs": "8dc104011879893720825a7aa4a2dd57212aad32c4dee0f66963d364d24fcc2d",
+      "src/mega_ball/rules.rs": "a6593b86605c637c542e0f9d7d6748c2b85bfd6dc8c1098a5df85fcdd7b73718",
+      "src/mega_ball/ui.rs": "ee2dcf4b8242108041a5d5b7d46ab66e841bc39e37383f200551999ac024243e",
+      "src/navigation.rs": "2d64a32df259ea3d024717ef264314ac3efd5c1b365f28c3b82773e81c303fb6",
+      "src/preferences.rs": "459f9a63e05144b88266285b9fef73010a757fd9a924c9fa4a8b25e56dbc016a",
+      "src/presentation.rs": "9a30ebbba2adf675251e3f191b480e4eae3ec9e60b39bcfae6d50c11d6398582",
+      "src/results.rs": "c19e42972df032443c1adfceb97519f5aaa232cada2067c27156f6f5fd3a4449",
+      "src/shell.rs": "4bc09de3fab617ed2d22089bab858471f57cf51dd212d7455bf8987884b50bbe",
+      "src/ui.rs": "574be79be4dc42f35cf0554f0ca048c561ec3279653557f4a101899c5ffcf51d",
+      "src/view.rs": "4076ffe182eccecd4f3e93c45a1c55e1dbc574f9ad30776b7fadb2eda231ccca",
+      "src/xxxtreme_lightning_roulette/app.rs": "3a8cae2994c3f54f0909dd13ee73b22d7ae9a15911e4b11ac86ddac8545238f9",
+      "src/xxxtreme_lightning_roulette/capture.rs": "0678632d2a6b0e1717f56533d24bf4227bb8a52894794660666556a4b44a4ffb",
+      "src/xxxtreme_lightning_roulette/mod.rs": "0b7a1457a60a68bed36b891c1ccf4ef2c3248d3c38f5e03d1c98572b4e415f22",
+      "src/xxxtreme_lightning_roulette/rules.rs": "d136adbb2b3535bcdd95e76d55cbe7c336981236df07a6ac82d53a422ad24a8b",
+      "src/xxxtreme_lightning_roulette/ui.rs": "f401e5cab86d0b781af23a5ef883d20db3999305f75fefa419b5bdfd47750222",
+      "tests/american_roulette.rs": "8752bf9e25d2d4e59125fef26b1fc7df71c70faec6e4526d2f6584e98ea92fd1",
+      "tests/baccarat.rs": "b603deae8c82c5b5d4cb63e0c1553fbc2d0a230989d0f4dcf10560a890e88a40",
+      "tests/baccarat_board_anchors.rs": "72cb8624e83b6e2f7bd35871151647714d42a0aa6d776b4afefe21619b71085f",
+      "tests/baccarat_effect_preservation.rs": "bb7c421efb1d6f10e8e15479476a372b5c590bdb706c3633efb97f0be37783ad",
+      "tests/baccarat_four_target.rs": "0207fa3745801a9ed78cb75e8130fc3dec207302b687b3a6aead922d08ecf5e9",
+      "tests/baccarat_mixed_banker.rs": "50ed30a8c82779a7597825a23b6b40f0c205edd6a001f7069e11a55ab1c4bf1a",
+      "tests/baccarat_no_commission.rs": "462a4a270f0bd921b0cdf7c7ea205e7e24e4a465e84d3083c07a84c3c108a30d",
+      "tests/baccarat_table_preservation.rs": "91c1b22c340fae6edf6317901c70932a651c02708ceb82f5738362fad3a72ced",
+      "tests/blackjack.rs": "d8cf977fc457234ed8680848af213f4a8c5161c4a30f9206f2cf4a7637a8b204",
+      "tests/boosted_presentation.rs": "23d1282f59fc8463f78272c43e218e767133f1662e0dc13699adc1c63685bf4b",
+      "tests/card_arrivals.rs": "486b369e224ddbbf42d911ce5263d09ba44385e030788efea6c27b4b5a5cb2c2",
+      "tests/casino.rs": "f1b8ad4060c9a3e31bfe6134f1872d5da3b8c3748f71406246dfca2631272da2",
+      "tests/compact_labels.rs": "914287d532ba5f4320e13aa3a0506579e9b8943f8213a8bbc329f873e7565039",
+      "tests/craps_board_capture.rs": "2dea366b5f1fd085bd7893c34812f648be6ae338734ab61f56afdc2fe1cae61c",
+      "tests/craps_contract_capture.rs": "4fc011f6609857a106516c8ad1328c57e86fe92be86148857ee521e12f9662c2",
+      "tests/craps_dark_odds_capture.rs": "10d2eb44b812bdbfd0db09625598b82c0502c36d21368ea132f0918d351d2926",
+      "tests/craps_dice_motion.rs": "9c5cdf8bee679564af10488c6a87af8910b5d2451c6d9ccccb982b059d2eff8a",
+      "tests/craps_mixed_field_capture.rs": "0eac836e500fdfea4c3f755cd801b34595a4499b72ad484b377972cc1037de29",
+      "tests/craps_odds_menu.rs": "205a6a44d2310a62350e2fa1d8eb9d2b3969c902a42686ab06be24f9ab0c436f",
+      "tests/craps_odds_policy.rs": "a75cc0caf35ca0cb454b119a612080fadca37f18296c0235a97ce6cc7af5b1c7",
+      "tests/craps_settlement_motion.rs": "1dff6fa0c8f0518e154c8b9c1b68505c7562d8234ff5117f0063bf85e66070c4",
+      "tests/craps_spatial.rs": "7ff0a0b2266212923e79b524645f4163886be682cf2c9b44958e1d665cb09b52",
+      "tests/craps_working_capture.rs": "9b9c37e3ddc366fbc1c7b73ad8a16adfc59ea9378fdd2589353ce406c0a20f4f",
+      "tests/dragon_tiger.rs": "33d2503076baa6875d33d90829cb07b1abf3f3f8bdafd91786e6c21f10183d96",
+      "tests/dream_catcher.rs": "8430ae65bcdfa6004aa3e6eff9d0829f81740fa92b55d8ea538091ac3b91c2df",
+      "tests/dream_replay_boundary.rs": "3e7ebeb52988c638aa3fe7ea0dcdfbe827dcbde8bd4aba2027178ddc3afc7c81",
+      "tests/dream_stage.rs": "2a3655f100bce3379ebea63be7d0a1059223ea0988b22b1ec56c4df1e3fcabd9",
+      "tests/golden_wealth_baccarat.rs": "0a0796c128f2c1e704918c8462e4b37816899a21f99e7e881da175e37ba0b18c",
+      "tests/journeys.rs": "c95cc4fb1a7c5f8a22ccf529ca701057522a78a64e0fdeacf5372206855981d3",
+      "tests/lightning_baccarat.rs": "bec601254ee4e77fb2163c18fe770e851a9c2fa448c4565fe2cb4d4690eb4da5",
+      "tests/lightning_blackjack.rs": "66d0ca35962617f5fe41085418d31561bdf16c66f7444c57fab3af63f893563c",
+      "tests/mega_ball.rs": "a9e7dbd894e64a6d7b767b97c568b9c89adc5793c2d192473623c3be357ecdb2",
+      "tests/navigation.rs": "bd7fb5f036009123d449b6b51dd28e9eee48fbeefef5e682f1e744a51dd14493",
+      "tests/roulette_grid.rs": "50210c114c84b7dee048a936d53215b31806f6a796c960def1e71d95b42d1fd2",
+      "tests/settled_results.rs": "8e632864550330ab37ec3ea03c02cd37091bc628f80770aae01a0e90b715ae16",
+      "tests/vim_navigation.rs": "5b5f4a5aa18b6e90de50fe38da6f2a7e4890f1b73360ee2110b19465809f9f6e",
+      "tests/xxxtreme_lightning_roulette.rs": "00444ea9ca08355af8511dac57affaa343d55b73c7ccdf475d0da2fcff63872a"
+    },
+    "implemented_game_ids": [
+      "craps",
+      "baccarat",
+      "lightning-baccarat",
+      "blackjack",
+      "xxxtreme-lightning-roulette",
+      "american-roulette",
+      "golden-wealth-baccarat",
+      "lightning-blackjack",
+      "dream-catcher",
+      "dragon-tiger",
+      "mega-ball"
+    ],
+    "named_tests": 290,
+    "commands": [
+      {
+        "command": "cargo test --locked --offline",
+        "exit_code": 0,
+        "retained_log": "research/evidence/terminal/baccarat-four-target-v1/cargo-test.log",
+        "log_sha256": "82595530bcc6fa8d9cafdce7938a5dfdac8dfc7fc8e57096e8704a2d05b5e67e"
+      },
+      {
+        "command": "cargo clippy --locked --offline --all-targets -- -D warnings",
+        "exit_code": 0,
+        "retained_log": "research/evidence/terminal/baccarat-four-target-v1/cargo-clippy.log",
+        "log_sha256": "7f8f5a8fb43e41ab85319eb86f16817519b430e09e18940a530c998778938553"
+      },
+      {
+        "command": "cargo build --locked --offline --bin evolution-terminal",
+        "exit_code": 0,
+        "retained_log": "research/evidence/terminal/baccarat-four-target-v1/cargo-build.log",
+        "log_sha256": "a11a1de8037a032bda7e33f88e31dc898d0129cfe94956add639cd289d2ce985"
+      }
+    ],
+    "git_state": "All337 guarded Git blobs and working bytes match committed fixture/test implementation",
+    "digest_algorithm": "SHA256 of json.dumps(files, sort_keys=True).encode(); files map paths to SHA256 bytes",
+    "implementation_commit": "55fde171b6e6c9dd89aa80a0b3e52b8169d0098e",
+    "production_code_changed": false,
+    "stable_executable_unchanged": true
+  },
+  "commands": [
+    {
+      "command": "cargo test --locked --offline",
+      "exit_code": 0,
+      "retained_log": "research/evidence/terminal/baccarat-four-target-v1/cargo-test.log",
+      "log_sha256": "82595530bcc6fa8d9cafdce7938a5dfdac8dfc7fc8e57096e8704a2d05b5e67e"
+    },
+    {
+      "command": "cargo clippy --locked --offline --all-targets -- -D warnings",
+      "exit_code": 0,
+      "retained_log": "research/evidence/terminal/baccarat-four-target-v1/cargo-clippy.log",
+      "log_sha256": "7f8f5a8fb43e41ab85319eb86f16817519b430e09e18940a530c998778938553"
+    },
+    {
+      "command": "cargo build --locked --offline --bin evolution-terminal",
+      "exit_code": 0,
+      "retained_log": "research/evidence/terminal/baccarat-four-target-v1/cargo-build.log",
+      "log_sha256": "a11a1de8037a032bda7e33f88e31dc898d0129cfe94956add639cd289d2ce985"
+    }
+  ],
+  "named_tests": 290,
+  "validation_scope": "Four additional ordinary G wagers/replay; unchanged production executable retains prior28journeys separately",
+  "process_scenarios": [
+    {
+      "scenario_id": "baccarat-player-capture",
+      "evidence_id": "ev_2a8759ec6cc67e0de45242a2a574ece2bd8ac95494fad2cc3ab523173ec95325",
+      "path": "../../research/evidence/terminal/baccarat-card-position-v1/baccarat-player-capture.json",
+      "sha256": "7289191120f0c3ae5d4f7a89673b4347d21c60b66ea12ae94dfcef46bf694cba",
+      "scenario_sha256": "89a1a964adfcde0d145ad408817759dc311e69acbff20ca709cc35104c9f3363",
+      "truncated": false,
+      "exit": {
+        "code": 0,
+        "signal": 0,
+        "reason": "exited"
+      },
+      "rendered_frames": 142,
+      "complete_draw_frames": 134,
+      "transient_snapshot_count": 8,
+      "transient_snapshot_index": "regression-admission.json",
+      "dimensions": [
+        [
+          132,
+          40
+        ]
+      ],
+      "owned_process_cleanup": "verified",
+      "temporary_root_cleanup": "removed"
+    },
+    {
+      "scenario_id": "native-baccarat-mixed-banker-132-normal",
+      "evidence_id": "ev_04536275f0e3eb4c1354c07fe71e66202be1f5184fdc94810a5bc8142de48650",
+      "path": "../../research/evidence/terminal/baccarat-card-position-v1/native-baccarat-mixed-banker-132-normal.json",
+      "sha256": "8ebbf0090b1b1ec0bcd6be01794c23bfc5b1bd986aae0152621df06cb3b25e7a",
+      "scenario_sha256": "30ae490d536716fe5a351e5470e1356d045d9c829cb6069d2b7d2105076a8406",
+      "truncated": false,
+      "exit": {
+        "code": 0,
+        "signal": 0,
+        "reason": "exited"
+      },
+      "rendered_frames": 223,
+      "complete_draw_frames": 186,
+      "transient_snapshot_count": 37,
+      "transient_snapshot_index": "regression-admission.json",
+      "dimensions": [
+        [
+          132,
+          40
+        ]
+      ],
+      "owned_process_cleanup": "verified",
+      "temporary_root_cleanup": "removed"
+    },
+    {
+      "scenario_id": "native-baccarat-mixed-banker-132-reduced",
+      "evidence_id": "ev_89b05a817266c2560f634822998ef3bf5a2832d49f2492d4d1abc4fa5f77240d",
+      "path": "../../research/evidence/terminal/baccarat-card-position-v1/native-baccarat-mixed-banker-132-reduced.json",
+      "sha256": "f4fe125941807c70451ff0ea285271ee39322ebdf9584b35614db0b54ae0b343",
+      "scenario_sha256": "b063b6ab643f5fa0774e94212d9aa2b10c0e6878b641072d6c336dbab685270b",
+      "truncated": false,
+      "exit": {
+        "code": 0,
+        "signal": 0,
+        "reason": "exited"
+      },
+      "rendered_frames": 209,
+      "complete_draw_frames": 185,
+      "transient_snapshot_count": 24,
+      "transient_snapshot_index": "regression-admission.json",
+      "dimensions": [
+        [
+          132,
+          40
+        ]
+      ],
+      "owned_process_cleanup": "verified",
+      "temporary_root_cleanup": "removed"
+    },
+    {
+      "scenario_id": "native-baccarat-mixed-banker-64-normal",
+      "evidence_id": "ev_236b81108ca651b33ba33e5673993a1441c5959719ae355145c6b71668567010",
+      "path": "../../research/evidence/terminal/baccarat-card-position-v1/native-baccarat-mixed-banker-64-normal.json",
+      "sha256": "8712b793d49d95f0996eef19064e73a77f3ebd2f0b44306b20b1fb5b82d65654",
+      "scenario_sha256": "0bf0781b156aae3733e7aadd433aba8f0e62397f5d7dcc1352bd6fab3405f6b0",
+      "truncated": false,
+      "exit": {
+        "code": 0,
+        "signal": 0,
+        "reason": "exited"
+      },
+      "rendered_frames": 197,
+      "complete_draw_frames": 190,
+      "transient_snapshot_count": 7,
+      "transient_snapshot_index": "regression-admission.json",
+      "dimensions": [
+        [
+          64,
+          22
+        ]
+      ],
+      "owned_process_cleanup": "verified",
+      "temporary_root_cleanup": "removed"
+    },
+    {
+      "scenario_id": "native-baccarat-mixed-banker-64-reduced",
+      "evidence_id": "ev_0b1d12ae4a666506cc7d2d42f024e10f2c797fc3ae0d4dd6f86f556d2c146201",
+      "path": "../../research/evidence/terminal/baccarat-card-position-v1/native-baccarat-mixed-banker-64-reduced.json",
+      "sha256": "14a781cb628e111da02069073ee8ca5a36ecd7a1062abdad3acc04db0b26c223",
+      "scenario_sha256": "4ac997e9080aedbba2202a383f15e97959e524a5fd97f892c5395a59cdbc55b3",
+      "truncated": false,
+      "exit": {
+        "code": 0,
+        "signal": 0,
+        "reason": "exited"
+      },
+      "rendered_frames": 199,
+      "complete_draw_frames": 190,
+      "transient_snapshot_count": 9,
+      "transient_snapshot_index": "regression-admission.json",
+      "dimensions": [
+        [
+          64,
+          22
+        ]
+      ],
+      "owned_process_cleanup": "verified",
+      "temporary_root_cleanup": "removed"
+    },
+    {
+      "scenario_id": "native-baccarat-no-commission-132-normal",
+      "evidence_id": "ev_94d722c14afaab37ed3fa951599ebf1389e81abb47f1623fc9534be580d4da63",
+      "path": "../../research/evidence/terminal/baccarat-card-position-v1/native-baccarat-no-commission-132-normal.json",
+      "sha256": "75e7c3e46c987366040e51f7cb15fd4e0336da77269d1dffac1db22f08ba00ac",
+      "scenario_sha256": "ab96e9a69dfb8a7ba05982ae67afb32a5adf0ee899058c62953fb813e7933f75",
+      "truncated": false,
+      "exit": {
+        "code": 0,
+        "signal": 0,
+        "reason": "exited"
+      },
+      "rendered_frames": 236,
+      "complete_draw_frames": 194,
+      "transient_snapshot_count": 42,
+      "transient_snapshot_index": "regression-admission.json",
+      "dimensions": [
+        [
+          132,
+          40
+        ]
+      ],
+      "owned_process_cleanup": "verified",
+      "temporary_root_cleanup": "removed"
+    },
+    {
+      "scenario_id": "native-baccarat-no-commission-132-reduced",
+      "evidence_id": "ev_f9ea65ccd6c7e75e1bf5760bbc13e8278f94db014d806281274959275b387dc7",
+      "path": "../../research/evidence/terminal/baccarat-card-position-v1/native-baccarat-no-commission-132-reduced.json",
+      "sha256": "28363bebd133bf281b7bb2abb45cdaf74d2aa0e5be3950c226b34996dd995efb",
+      "scenario_sha256": "eab69a462f74ebdfb106f6f9a7e7839c550ef4be49ca3f9800bcb7f78e351e63",
+      "truncated": false,
+      "exit": {
+        "code": 0,
+        "signal": 0,
+        "reason": "exited"
+      },
+      "rendered_frames": 213,
+      "complete_draw_frames": 194,
+      "transient_snapshot_count": 19,
+      "transient_snapshot_index": "regression-admission.json",
+      "dimensions": [
+        [
+          132,
+          40
+        ]
+      ],
+      "owned_process_cleanup": "verified",
+      "temporary_root_cleanup": "removed"
+    },
+    {
+      "scenario_id": "native-baccarat-no-commission-64-normal",
+      "evidence_id": "ev_4ea0c66a7ea4a67d2e036afa3045dbcc32b9fd98555964e9716eb1b794a8b416",
+      "path": "../../research/evidence/terminal/baccarat-card-position-v1/native-baccarat-no-commission-64-normal.json",
+      "sha256": "c66c4d970c459044de8f9ffa07432d488a2499165f7e57705ddcb67ff09e83a1",
+      "scenario_sha256": "e0e29b0d4c9d171b98ffc95d30c22d327ace5bc028540bf9f936af3c2b43cbce",
+      "truncated": false,
+      "exit": {
+        "code": 0,
+        "signal": 0,
+        "reason": "exited"
+      },
+      "rendered_frames": 212,
+      "complete_draw_frames": 199,
+      "transient_snapshot_count": 13,
+      "transient_snapshot_index": "regression-admission.json",
+      "dimensions": [
+        [
+          64,
+          22
+        ]
+      ],
+      "owned_process_cleanup": "verified",
+      "temporary_root_cleanup": "removed"
+    },
+    {
+      "scenario_id": "native-baccarat-no-commission-64-reduced",
+      "evidence_id": "ev_9aa55e95f144c6676f5590955e4a228dfa90f069ad85c9b2c5a4db6731a67670",
+      "path": "../../research/evidence/terminal/baccarat-card-position-v1/native-baccarat-no-commission-64-reduced.json",
+      "sha256": "4c5eeb2a76619184dff9e7ffb3920a6785b0116f5bf05e5bd1d429e11421913f",
+      "scenario_sha256": "6023c2a256e8cd87df76861a8e244b385ccefdf7e8952b7d903d26c8034f485f",
+      "truncated": false,
+      "exit": {
+        "code": 0,
+        "signal": 0,
+        "reason": "exited"
+      },
+      "rendered_frames": 211,
+      "complete_draw_frames": 198,
+      "transient_snapshot_count": 13,
+      "transient_snapshot_index": "regression-admission.json",
+      "dimensions": [
+        [
+          64,
+          22
+        ]
+      ],
+      "owned_process_cleanup": "verified",
+      "temporary_root_cleanup": "removed"
+    },
+    {
+      "scenario_id": "native-baccarat-ordinary-cap-132-normal",
+      "evidence_id": "ev_627f7d7d4f1438e65d99f45433de4c75e649dd863a3a0424ec6e194f7c239842",
+      "path": "../../research/evidence/terminal/baccarat-card-position-v1/native-baccarat-ordinary-cap-132-normal.json",
+      "sha256": "4540749bd9bbb98914171f400963265befd8fbf63e464cdd1b9ff0566cb036ad",
+      "scenario_sha256": "2375a461fbe7e2bf3a32a09971901864f604e1ff5e0f0d1938afcf5a533ba7d7",
+      "truncated": false,
+      "exit": {
+        "code": 0,
+        "signal": 0,
+        "reason": "exited"
+      },
+      "rendered_frames": 239,
+      "complete_draw_frames": 190,
+      "transient_snapshot_count": 49,
+      "transient_snapshot_index": "regression-admission.json",
+      "dimensions": [
+        [
+          132,
+          40
+        ]
+      ],
+      "owned_process_cleanup": "verified",
+      "temporary_root_cleanup": "removed"
+    },
+    {
+      "scenario_id": "native-baccarat-ordinary-cap-132-reduced",
+      "evidence_id": "ev_31f249b7bbe06192e025f72e702cdac867a3812dd107b8b8a4b4a59e0504563f",
+      "path": "../../research/evidence/terminal/baccarat-card-position-v1/native-baccarat-ordinary-cap-132-reduced.json",
+      "sha256": "96840c0119221aa0d486408fa65b402d23aaf791aa48dcf391841847de1ade23",
+      "scenario_sha256": "d02dbf1dd65b2f693db3fe06ce4b68c41b20319369625f6ff0f4c4575b1971a1",
+      "truncated": false,
+      "exit": {
+        "code": 0,
+        "signal": 0,
+        "reason": "exited"
+      },
+      "rendered_frames": 129,
+      "complete_draw_frames": 108,
+      "transient_snapshot_count": 21,
+      "transient_snapshot_index": "regression-admission.json",
+      "dimensions": [
+        [
+          132,
+          40
+        ]
+      ],
+      "owned_process_cleanup": "verified",
+      "temporary_root_cleanup": "removed"
+    },
+    {
+      "scenario_id": "native-baccarat-ordinary-cap-64-normal",
+      "evidence_id": "ev_642b467cf7c3f3d7ad3f5c4f9fe2e0d2306c78a93f4c55e917cffb53e9536996",
+      "path": "../../research/evidence/terminal/baccarat-card-position-v1/native-baccarat-ordinary-cap-64-normal.json",
+      "sha256": "9a78bc3ab1d1705e028921d89b65d10b5938dfb48c3addab6d24d5e3de11d2e7",
+      "scenario_sha256": "88847cb3e87f6123489655d5b15ac529bfbaf045a1409254573f6c30564cc373",
+      "truncated": false,
+      "exit": {
+        "code": 0,
+        "signal": 0,
+        "reason": "exited"
+      },
+      "rendered_frames": 204,
+      "complete_draw_frames": 195,
+      "transient_snapshot_count": 9,
+      "transient_snapshot_index": "regression-admission.json",
+      "dimensions": [
+        [
+          64,
+          22
+        ]
+      ],
+      "owned_process_cleanup": "verified",
+      "temporary_root_cleanup": "removed"
+    },
+    {
+      "scenario_id": "native-baccarat-ordinary-cap-64-reduced",
+      "evidence_id": "ev_364320e09c393bb6d46dc8be2aae54d818c3dd2543f8fe9ec373321660957ba8",
+      "path": "../../research/evidence/terminal/baccarat-card-position-v1/native-baccarat-ordinary-cap-64-reduced.json",
+      "sha256": "1bf05509b41bbd8794c29f63213876c1dd55406c0de3e3cf1491579c7082d51a",
+      "scenario_sha256": "a6c019e693b962ba8f56492d5131f156290807fd94dd50b18267132bebdafb98",
+      "truncated": false,
+      "exit": {
+        "code": 0,
+        "signal": 0,
+        "reason": "exited"
+      },
+      "rendered_frames": 119,
+      "complete_draw_frames": 109,
+      "transient_snapshot_count": 10,
+      "transient_snapshot_index": "regression-admission.json",
+      "dimensions": [
+        [
+          64,
+          22
+        ]
+      ],
+      "owned_process_cleanup": "verified",
+      "temporary_root_cleanup": "removed"
+    },
+    {
+      "scenario_id": "native-vim-american-roulette",
+      "evidence_id": "ev_0e93fd4b44ec6df324dad4d3dbfb6eeed0ae69dbcbf6f1e1b1cd87d7538a5c13",
+      "path": "../../research/evidence/terminal/baccarat-card-position-v1/native-vim-american-roulette.json",
+      "sha256": "6efbc3dba7146aa59ddac8e6d73911849fcba8101af725937765113240f40f69",
+      "scenario_sha256": "6e77ad1b23973948734f77faf7b702cdca3d23cc793001434a7c74ac7a21e020",
+      "truncated": false,
+      "exit": {
+        "code": 0,
+        "signal": 0,
+        "reason": "exited"
+      },
+      "rendered_frames": 74,
+      "complete_draw_frames": 66,
+      "transient_snapshot_count": 8,
+      "transient_snapshot_index": "regression-admission.json",
+      "dimensions": [
+        [
+          64,
+          22
+        ]
+      ],
+      "owned_process_cleanup": "verified",
+      "temporary_root_cleanup": "removed"
+    },
+    {
+      "scenario_id": "native-vim-baccarat",
+      "evidence_id": "ev_76e501064145be3b10c4a19536f2d23405e94e587638cad9e21b8c635044dcd0",
+      "path": "../../research/evidence/terminal/baccarat-card-position-v1/native-vim-baccarat.json",
+      "sha256": "82c482ddb07d648287e7586d7c1ef5e8cbd0e45dcbf6aa84f77b99c38e81b921",
+      "scenario_sha256": "37d9359484d18bb3df2b00d78f793ed8050518d86c31d9f25f9cc2f93028b42a",
+      "truncated": false,
+      "exit": {
+        "code": 0,
+        "signal": 0,
+        "reason": "exited"
+      },
+      "rendered_frames": 69,
+      "complete_draw_frames": 66,
+      "transient_snapshot_count": 3,
+      "transient_snapshot_index": "regression-admission.json",
+      "dimensions": [
+        [
+          64,
+          22
+        ]
+      ],
+      "owned_process_cleanup": "verified",
+      "temporary_root_cleanup": "removed"
+    },
+    {
+      "scenario_id": "native-vim-blackjack",
+      "evidence_id": "ev_f32029eed3404950882970b917b19f0daa3eace4074b51eeec61e83dc6c08e25",
+      "path": "../../research/evidence/terminal/baccarat-card-position-v1/native-vim-blackjack.json",
+      "sha256": "048fb2d58008a15859408c9ccda423d1614ba481c2be2a95a564dfb17e15cba6",
+      "scenario_sha256": "8bf8e00f71dd3b1ee681378d68a00e0ecfb5a24839d4fb1e4a2ea2cd140cf48e",
+      "truncated": false,
+      "exit": {
+        "code": 0,
+        "signal": 0,
+        "reason": "exited"
+      },
+      "rendered_frames": 70,
+      "complete_draw_frames": 66,
+      "transient_snapshot_count": 4,
+      "transient_snapshot_index": "regression-admission.json",
+      "dimensions": [
+        [
+          64,
+          22
+        ]
+      ],
+      "owned_process_cleanup": "verified",
+      "temporary_root_cleanup": "removed"
+    },
+    {
+      "scenario_id": "native-vim-craps",
+      "evidence_id": "ev_752b64b1c2e16d71a0e56f3df1263722b011b7316af0fd4d6dadb8336e2beb63",
+      "path": "../../research/evidence/terminal/baccarat-card-position-v1/native-vim-craps.json",
+      "sha256": "88d8f0d630bc8d9dd08a0101e202235545a8f056e4f2adcc947555a8828abf5a",
+      "scenario_sha256": "4423aca74459eb80f6e4ca613670cf017144a7ac7b4b23b14bfa8edfd2b3e67e",
+      "truncated": false,
+      "exit": {
+        "code": 0,
+        "signal": 0,
+        "reason": "exited"
+      },
+      "rendered_frames": 73,
+      "complete_draw_frames": 66,
+      "transient_snapshot_count": 7,
+      "transient_snapshot_index": "regression-admission.json",
+      "dimensions": [
+        [
+          64,
+          22
+        ]
+      ],
+      "owned_process_cleanup": "verified",
+      "temporary_root_cleanup": "removed"
+    },
+    {
+      "scenario_id": "native-vim-dragon-tiger",
+      "evidence_id": "ev_86b668f9d8fefe3ecbc443fc6e0c2d1622b7b5a450d5760f1a412177fda11b98",
+      "path": "../../research/evidence/terminal/baccarat-card-position-v1/native-vim-dragon-tiger.json",
+      "sha256": "8124a3a11106a62ae5fb336c5c22d27d0a7e8e13c10d0cbe9adf5ea09ede0d14",
+      "scenario_sha256": "355b32d22dcf2d7afb8a97792ec95ab1de512f62907511356bbcfb3b0fb87207",
+      "truncated": false,
+      "exit": {
+        "code": 0,
+        "signal": 0,
+        "reason": "exited"
+      },
+      "rendered_frames": 72,
+      "complete_draw_frames": 66,
+      "transient_snapshot_count": 6,
+      "transient_snapshot_index": "regression-admission.json",
+      "dimensions": [
+        [
+          64,
+          22
+        ]
+      ],
+      "owned_process_cleanup": "verified",
+      "temporary_root_cleanup": "removed"
+    },
+    {
+      "scenario_id": "native-vim-dream-catcher",
+      "evidence_id": "ev_7f28e76c5097a71673d28f56141cad3a6cc5bb45c336174df04e560ca1b2e83e",
+      "path": "../../research/evidence/terminal/baccarat-card-position-v1/native-vim-dream-catcher.json",
+      "sha256": "2633519f94d1e10e6a0c985d3da378989a82bd48e53ab8fc6f7a40cde16cd086",
+      "scenario_sha256": "5a94c396a253d6ab71ee62f97a4c20c56849f45e48509d5d4787273ab574ab9f",
+      "truncated": false,
+      "exit": {
+        "code": 0,
+        "signal": 0,
+        "reason": "exited"
+      },
+      "rendered_frames": 72,
+      "complete_draw_frames": 66,
+      "transient_snapshot_count": 6,
+      "transient_snapshot_index": "regression-admission.json",
+      "dimensions": [
+        [
+          64,
+          22
+        ]
+      ],
+      "owned_process_cleanup": "verified",
+      "temporary_root_cleanup": "removed"
+    },
+    {
+      "scenario_id": "native-vim-golden-wealth-baccarat",
+      "evidence_id": "ev_d0fd1c1158f97b1aff7abad39e366a9bee25ea583699159cc007d38bc7061095",
+      "path": "../../research/evidence/terminal/baccarat-card-position-v1/native-vim-golden-wealth-baccarat.json",
+      "sha256": "a1f726004c524cdd9187f8d1daf10ad700cedc68aabe4431869814002bcc5a7e",
+      "scenario_sha256": "1e34a147923f2fcd3e25f190694ea542df9baaf1c9aee6552d86ee827db73864",
+      "truncated": false,
+      "exit": {
+        "code": 0,
+        "signal": 0,
+        "reason": "exited"
+      },
+      "rendered_frames": 71,
+      "complete_draw_frames": 66,
+      "transient_snapshot_count": 5,
+      "transient_snapshot_index": "regression-admission.json",
+      "dimensions": [
+        [
+          64,
+          22
+        ]
+      ],
+      "owned_process_cleanup": "verified",
+      "temporary_root_cleanup": "removed"
+    },
+    {
+      "scenario_id": "native-vim-lightning-baccarat",
+      "evidence_id": "ev_1ec04a5bbc27537c7654d777732cf370aa6f984cce60c5368d70b762b03a5efb",
+      "path": "../../research/evidence/terminal/baccarat-card-position-v1/native-vim-lightning-baccarat.json",
+      "sha256": "4415e1977b262d737c0d9a05161d2ae6f9b6c80f87c0c8b0bdaf4c9831c7ba02",
+      "scenario_sha256": "325adbe043b9932cf77b31ad38e5029e6ccef55333d01615c185eacb51d1cf3a",
+      "truncated": false,
+      "exit": {
+        "code": 0,
+        "signal": 0,
+        "reason": "exited"
+      },
+      "rendered_frames": 72,
+      "complete_draw_frames": 66,
+      "transient_snapshot_count": 6,
+      "transient_snapshot_index": "regression-admission.json",
+      "dimensions": [
+        [
+          64,
+          22
+        ]
+      ],
+      "owned_process_cleanup": "verified",
+      "temporary_root_cleanup": "removed"
+    },
+    {
+      "scenario_id": "native-vim-lightning-blackjack",
+      "evidence_id": "ev_d6bf95b45bcaa19bb3cf08f820b602275fa5b215e3fe9c4ef5a943f25c2b4c30",
+      "path": "../../research/evidence/terminal/baccarat-card-position-v1/native-vim-lightning-blackjack.json",
+      "sha256": "eb5b12a3bf1757f13c46fa47db2d32d0897582e1508b2d9ea64fb9ba64b4ee7a",
+      "scenario_sha256": "76ef3f9a322188ec272d18833f3ac08e1c10259b8f6168bc3cd09fbe2c9a4dca",
+      "truncated": false,
+      "exit": {
+        "code": 0,
+        "signal": 0,
+        "reason": "exited"
+      },
+      "rendered_frames": 71,
+      "complete_draw_frames": 66,
+      "transient_snapshot_count": 5,
+      "transient_snapshot_index": "regression-admission.json",
+      "dimensions": [
+        [
+          64,
+          22
+        ]
+      ],
+      "owned_process_cleanup": "verified",
+      "temporary_root_cleanup": "removed"
+    },
+    {
+      "scenario_id": "native-vim-mega-ball",
+      "evidence_id": "ev_270a04f69c527608c762a771b90a0bdf17beb2e43465cbd7c824515795c3bcd4",
+      "path": "../../research/evidence/terminal/baccarat-card-position-v1/native-vim-mega-ball.json",
+      "sha256": "795399c54751e72df143c900fa14d7365439696b7fe56976ef9489104da8a1de",
+      "scenario_sha256": "0258df640f9d2307eb7351a9700751a1ffa769db04efbf42cd8cd561033d6e14",
+      "truncated": false,
+      "exit": {
+        "code": 0,
+        "signal": 0,
+        "reason": "exited"
+      },
+      "rendered_frames": 71,
+      "complete_draw_frames": 66,
+      "transient_snapshot_count": 5,
+      "transient_snapshot_index": "regression-admission.json",
+      "dimensions": [
+        [
+          64,
+          22
+        ]
+      ],
+      "owned_process_cleanup": "verified",
+      "temporary_root_cleanup": "removed"
+    },
+    {
+      "scenario_id": "native-vim-xxxtreme-lightning-roulette",
+      "evidence_id": "ev_3ae54cc616d6b658d5bb918016519a77a35adc9b5ce02ebb36440f289f5c093c",
+      "path": "../../research/evidence/terminal/baccarat-card-position-v1/native-vim-xxxtreme-lightning-roulette.json",
+      "sha256": "b42cc2ee4a0f71afe24e7f099d6468e9830f5ce8014ad730d900f83dce9e3d87",
+      "scenario_sha256": "4d870da1eb3d770c5ad101d25eeb8159ca68f1063445beaa4e862c8eddd4aad6",
+      "truncated": false,
+      "exit": {
+        "code": 0,
+        "signal": 0,
+        "reason": "exited"
+      },
+      "rendered_frames": 74,
+      "complete_draw_frames": 66,
+      "transient_snapshot_count": 8,
+      "transient_snapshot_index": "regression-admission.json",
+      "dimensions": [
+        [
+          64,
+          22
+        ]
+      ],
+      "owned_process_cleanup": "verified",
+      "temporary_root_cleanup": "removed"
+    },
+    {
+      "scenario_id": "native-baccarat-g-banker-placement-132-normal",
+      "evidence_id": "ev_a6d36485ae9a4d662a96dd31142e7c620d56285ffede6dbf1210fd0c6730fca7",
+      "path": "../../research/evidence/terminal/baccarat-card-position-v1/native-baccarat-g-banker-placement-132-normal.json",
+      "sha256": "c7da14cfd0321fbd05c1335ce9d910a7eca90b1c7a59400580527f745c1569bd",
+      "scenario_sha256": "4d1325029841fecb7c5e5d82bc50959252d560cfeea4387b7c9cd8d6b66c3b14",
+      "truncated": false,
+      "exit": {
+        "code": 0,
+        "signal": 0,
+        "reason": "exited"
+      },
+      "rendered_frames": 43,
+      "complete_draw_frames": 38,
+      "transient_snapshot_count": 5,
+      "transient_snapshot_index": "regression-admission.json",
+      "dimensions": [
+        [
+          132,
+          40
+        ]
+      ],
+      "owned_process_cleanup": "verified",
+      "temporary_root_cleanup": "removed"
+    },
+    {
+      "scenario_id": "native-baccarat-g-banker-placement-132-reduced",
+      "evidence_id": "ev_37fd1801885ab56a55ec3edaff17f6ed2b69e2bec9bf8edc79d1cda7c0a93243",
+      "path": "../../research/evidence/terminal/baccarat-card-position-v1/native-baccarat-g-banker-placement-132-reduced.json",
+      "sha256": "fb4cd23b5be0600910ad7b4d31fd73df25022d21c279030fa4f7ef7bb9ab1153",
+      "scenario_sha256": "b632949d4275aa90e287cdf4588f5136ff6c311754a93644d5a2c24a6573c69e",
+      "truncated": false,
+      "exit": {
+        "code": 0,
+        "signal": 0,
+        "reason": "exited"
+      },
+      "rendered_frames": 42,
+      "complete_draw_frames": 37,
+      "transient_snapshot_count": 5,
+      "transient_snapshot_index": "regression-admission.json",
+      "dimensions": [
+        [
+          132,
+          40
+        ]
+      ],
+      "owned_process_cleanup": "verified",
+      "temporary_root_cleanup": "removed"
+    },
+    {
+      "scenario_id": "native-baccarat-g-banker-placement-64-normal",
+      "evidence_id": "ev_76eec8c3e5c5560a5ec250da33ad51175b2f77a176b045ec3dafe7160432a018",
+      "path": "../../research/evidence/terminal/baccarat-card-position-v1/native-baccarat-g-banker-placement-64-normal.json",
+      "sha256": "26b5168feb3129473b59b76f7ba8b0bdf3d1d6ee6c5f45505e122fc62b60a423",
+      "scenario_sha256": "e2676f037e2f09da4660226627b755a9ec40b291421b59f096418d37cbb7e600",
+      "truncated": false,
+      "exit": {
+        "code": 0,
+        "signal": 0,
+        "reason": "exited"
+      },
+      "rendered_frames": 41,
+      "complete_draw_frames": 38,
+      "transient_snapshot_count": 3,
+      "transient_snapshot_index": "regression-admission.json",
+      "dimensions": [
+        [
+          64,
+          22
+        ]
+      ],
+      "owned_process_cleanup": "verified",
+      "temporary_root_cleanup": "removed"
+    },
+    {
+      "scenario_id": "native-baccarat-g-banker-placement-64-reduced",
+      "evidence_id": "ev_74e3ee3cbc561ae6217284805a7cd43162a96580d61d44182e423b2ee973e3d4",
+      "path": "../../research/evidence/terminal/baccarat-card-position-v1/native-baccarat-g-banker-placement-64-reduced.json",
+      "sha256": "652e7c8c525987f8cabdebefbdb67d19163361fc3673d826e0ec097d573fa9f6",
+      "scenario_sha256": "302326f49953d32666bb4e18291805831ade09bd2bc2ff1820ce17d3c1b01213",
+      "truncated": false,
+      "exit": {
+        "code": 0,
+        "signal": 0,
+        "reason": "exited"
+      },
+      "rendered_frames": 43,
+      "complete_draw_frames": 39,
+      "transient_snapshot_count": 4,
+      "transient_snapshot_index": "regression-admission.json",
+      "dimensions": [
+        [
+          64,
+          22
+        ]
+      ],
+      "owned_process_cleanup": "verified",
+      "temporary_root_cleanup": "removed"
+    },
+    {
+      "scenario_id": "native-baccarat-g-four-target-64-normal",
+      "evidence_id": "ev_f052273c253b256bbb7bbeebb6ffee516c3974f968c05bbe5c964e985944d6f9",
+      "path": "../../research/evidence/terminal/baccarat-four-target-v1/native-baccarat-g-four-target-64-normal.json",
+      "sha256": "ad7659dbacf92712badcd6728ecf2377a8363398aa4e9c49f05962eee35c54aa",
+      "scenario_sha256": "882815c5d76b2d248e0129d7fd5cc37dda7e899c611fbe10a984f50f65468997",
+      "truncated": false,
+      "exit": {
+        "code": 0,
+        "signal": 0,
+        "reason": "exited"
+      },
+      "rendered_frames": 237,
+      "complete_draw_frames": 227,
+      "transient_snapshot_count": 10,
+      "dimensions": [
+        [
+          64,
+          22
+        ]
+      ],
+      "owned_process_cleanup": "verified",
+      "temporary_root_cleanup": "removed"
+    },
+    {
+      "scenario_id": "native-baccarat-g-four-target-64-reduced",
+      "evidence_id": "ev_20bbadc34129e56320ef9e6dddbe8fc798bfd917a874683038b0bcf4220cadf2",
+      "path": "../../research/evidence/terminal/baccarat-four-target-v1/native-baccarat-g-four-target-64-reduced.json",
+      "sha256": "9e0ed720b496805dcb50de12c75b7129df22085b6ee68d5b6ade59b6d896c63a",
+      "scenario_sha256": "75b755a6f686900616d1c94894bd4f0b2c366463ff621709b29dde2281fe2e20",
+      "truncated": false,
+      "exit": {
+        "code": 0,
+        "signal": 0,
+        "reason": "exited"
+      },
+      "rendered_frames": 237,
+      "complete_draw_frames": 226,
+      "transient_snapshot_count": 11,
+      "dimensions": [
+        [
+          64,
+          22
+        ]
+      ],
+      "owned_process_cleanup": "verified",
+      "temporary_root_cleanup": "removed"
+    },
+    {
+      "scenario_id": "native-baccarat-g-four-target-132-normal",
+      "evidence_id": "ev_eb5c1e8fb32540e7a4efa1654cdca4517d46f186bab450b91a0fe9c5aefbf5c2",
+      "path": "../../research/evidence/terminal/baccarat-four-target-v1/native-baccarat-g-four-target-132-normal.json",
+      "sha256": "1a9c0c90a14981cc78e37fc0904153f50fb2ad7cda1f7f912197f04f57b26047",
+      "scenario_sha256": "76a9785f7723456df447abd4b5c4eef9109ea707df415efc00ee092e6ebf5430",
+      "truncated": false,
+      "exit": {
+        "code": 0,
+        "signal": 0,
+        "reason": "exited"
+      },
+      "rendered_frames": 259,
+      "complete_draw_frames": 223,
+      "transient_snapshot_count": 36,
+      "dimensions": [
+        [
+          132,
+          40
+        ]
+      ],
+      "owned_process_cleanup": "verified",
+      "temporary_root_cleanup": "removed"
+    },
+    {
+      "scenario_id": "native-baccarat-g-four-target-132-reduced",
+      "evidence_id": "ev_69fc79fba049775aa57db363bb53444408525b8bd8b49dee50a587ccaf2e08fc",
+      "path": "../../research/evidence/terminal/baccarat-four-target-v1/native-baccarat-g-four-target-132-reduced.json",
+      "sha256": "e3849ddb35d379e887a219277cce5e2be6e1fc8493da074a6eaa01811a233b31",
+      "scenario_sha256": "fd3bcf73c4a4f7884a48f11b7bc3f17471659ffc6c13daf23556a23b4383d0ae",
+      "truncated": false,
+      "exit": {
+        "code": 0,
+        "signal": 0,
+        "reason": "exited"
+      },
+      "rendered_frames": 238,
+      "complete_draw_frames": 223,
+      "transient_snapshot_count": 15,
+      "dimensions": [
+        [
+          132,
+          40
+        ]
+      ],
+      "owned_process_cleanup": "verified",
+      "temporary_root_cleanup": "removed"
+    }
+  ],
+  "semantic_frame_checks": [
+    {
+      "check": "Persistent capture identity and debit",
+      "scenario_id": "baccarat-player-capture",
+      "interval_ms": [
+        400,
+        680
+      ],
+      "required": [
+        "CAPTURE REPLAY",
+        "Balance $999.00",
+        "Active $1.00"
+      ],
+      "witness_at_ms": 400,
+      "passed": true
+    },
+    {
+      "check": "Baccarat restored settlement",
+      "scenario_id": "baccarat-player-capture",
+      "interval_ms": [
+        3560,
+        3780
+      ],
+      "required": [
+        "Balance $999.00",
+        "Active $0.00",
+        "Net -$1.00",
+        "TOTAL 2",
+        "TOTAL 9"
+      ],
+      "witness_at_ms": 3590,
+      "passed": true
+    },
+    {
+      "check": "Baccarat repeat debit",
+      "scenario_id": "baccarat-player-capture",
+      "interval_ms": [
+        3850,
+        4080
+      ],
+      "required": [
+        "Balance $998.00",
+        "Active $1.00"
+      ],
+      "witness_at_ms": 3850,
+      "passed": true
+    },
+    {
+      "check": "Baccarat undo refund",
+      "scenario_id": "baccarat-player-capture",
+      "interval_ms": [
+        4150,
+        4550
+      ],
+      "required": [
+        "Balance $999.00",
+        "Active $0.00"
+      ],
+      "witness_at_ms": 4150,
+      "passed": true
+    },
+    {
+      "check": "Baccarat ordinary clipped book 64 normal Player debit",
+      "scenario_id": "native-baccarat-ordinary-cap-64-normal",
+      "interval_ms": [
+        400,
+        640
+      ],
+      "required": [
+        "Balance $999.00",
+        "Active $1.00"
+      ],
+      "witness_at_ms": 420,
+      "passed": true
+    },
+    {
+      "check": "Baccarat ordinary clipped book 64 normal side quote before debit",
+      "scenario_id": "native-baccarat-ordinary-cap-64-normal",
+      "interval_ms": [
+        800,
+        950
+      ],
+      "required": [
+        "+$0.50 of $1.00",
+        "Balance $999.00"
+      ],
+      "witness_at_ms": 800,
+      "passed": true
+    },
+    {
+      "check": "Baccarat ordinary clipped book 64 normal clipped side reservation",
+      "scenario_id": "native-baccarat-ordinary-cap-64-normal",
+      "interval_ms": [
+        1140,
+        1350
+      ],
+      "required": [
+        "Balance $998.50",
+        "Active $1.50",
+        "Requested $1.00 \u00b7 reserved $0.50"
+      ],
+      "witness_at_ms": 1140,
+      "passed": true
+    },
+    {
+      "check": "Baccarat ordinary clipped book 64 normal fresh round and once-only loss",
+      "scenario_id": "native-baccarat-ordinary-cap-64-normal",
+      "interval_ms": [
+        4400,
+        4580
+      ],
+      "required": [
+        "Last R10",
+        "Balance $998.50",
+        "Active $0.00",
+        "Returned $0.00",
+        "Net -$1.50"
+      ],
+      "witness_at_ms": 4420,
+      "passed": true
+    },
+    {
+      "check": "Baccarat ordinary clipped book 64 normal two submitted receipt rows",
+      "scenario_id": "native-baccarat-ordinary-cap-64-normal",
+      "interval_ms": [
+        4800,
+        5100
+      ],
+      "required": [
+        "LAST COMPLETED",
+        "Player",
+        "Perfect Pair",
+        "$1.00",
+        "$0.50",
+        "Net -$0.50",
+        "Balance after R10 $998.50"
+      ],
+      "witness_at_ms": 4810,
+      "passed": true
+    },
+    {
+      "check": "Baccarat ordinary clipped book 64 normal native-only Repeat continuation",
+      "scenario_id": "native-baccarat-ordinary-cap-64-normal",
+      "interval_ms": [
+        5620,
+        5800
+      ],
+      "required": [
+        "Balance $997.00",
+        "Active $1.50",
+        "Last R10"
+      ],
+      "witness_at_ms": 5640,
+      "passed": true
+    },
+    {
+      "check": "Baccarat ordinary clipped book 64 normal native-only Undo continuation",
+      "scenario_id": "native-baccarat-ordinary-cap-64-normal",
+      "interval_ms": [
+        6100,
+        6350
+      ],
+      "required": [
+        "Balance $998.50",
+        "Active $0.00",
+        "Last R10"
+      ],
+      "witness_at_ms": 6110,
+      "passed": true
+    },
+    {
+      "check": "Baccarat ordinary clipped book 64 normal public backs before faces",
+      "scenario_id": "native-baccarat-ordinary-cap-64-normal",
+      "interval_ms": [
+        1640,
+        2000
+      ],
+      "required": [
+        "THE DEAL",
+        "\u25a7",
+        "Balance $998.50",
+        "Active $1.50"
+      ],
+      "witness_at_ms": 1640,
+      "passed": true
+    },
+    {
+      "check": "Baccarat ordinary clipped book 64 normal initial four public faces",
+      "scenario_id": "native-baccarat-ordinary-cap-64-normal",
+      "interval_ms": [
+        2820,
+        2930
+      ],
+      "required": [
+        "7\u2663",
+        "5\u2663",
+        "9\u2666",
+        "7\u2660",
+        "Balance $998.50"
+      ],
+      "witness_at_ms": 2830,
+      "passed": true
+    },
+    {
+      "check": "Baccarat ordinary clipped book 64 normal Player third face before settlement",
+      "scenario_id": "native-baccarat-ordinary-cap-64-normal",
+      "interval_ms": [
+        3100,
+        3500
+      ],
+      "required": [
+        "J\u2666",
+        "BANKER \u00b7 WINS",
+        "Balance $998.50",
+        "Active $1.50"
+      ],
+      "witness_at_ms": 3170,
+      "passed": true
+    },
+    {
+      "check": "Baccarat ordinary clipped book 64 reduced Player debit",
+      "scenario_id": "native-baccarat-ordinary-cap-64-reduced",
+      "interval_ms": [
+        400,
+        640
+      ],
+      "required": [
+        "Balance $999.00",
+        "Active $1.00"
+      ],
+      "witness_at_ms": 420,
+      "passed": true
+    },
+    {
+      "check": "Baccarat ordinary clipped book 64 reduced side quote before debit",
+      "scenario_id": "native-baccarat-ordinary-cap-64-reduced",
+      "interval_ms": [
+        800,
+        950
+      ],
+      "required": [
+        "+$0.50 of $1.00",
+        "Balance $999.00"
+      ],
+      "witness_at_ms": 810,
+      "passed": true
+    },
+    {
+      "check": "Baccarat ordinary clipped book 64 reduced clipped side reservation",
+      "scenario_id": "native-baccarat-ordinary-cap-64-reduced",
+      "interval_ms": [
+        1140,
+        1350
+      ],
+      "required": [
+        "Balance $998.50",
+        "Active $1.50",
+        "Requested $1.00 \u00b7 reserved $0.50"
+      ],
+      "witness_at_ms": 1140,
+      "passed": true
+    },
+    {
+      "check": "Baccarat ordinary clipped book 64 reduced fresh round and once-only loss",
+      "scenario_id": "native-baccarat-ordinary-cap-64-reduced",
+      "interval_ms": [
+        1500,
+        1750
+      ],
+      "required": [
+        "Last R10",
+        "Balance $998.50",
+        "Active $0.00",
+        "Returned $0.00",
+        "Net -$1.50"
+      ],
+      "witness_at_ms": 1500,
+      "passed": true
+    },
+    {
+      "check": "Baccarat ordinary clipped book 64 reduced two submitted receipt rows",
+      "scenario_id": "native-baccarat-ordinary-cap-64-reduced",
+      "interval_ms": [
+        1950,
+        2200
+      ],
+      "required": [
+        "LAST COMPLETED",
+        "Player",
+        "Perfect Pair",
+        "$1.00",
+        "$0.50",
+        "Net -$0.50",
+        "Balance after R10 $998.50"
+      ],
+      "witness_at_ms": 1970,
+      "passed": true
+    },
+    {
+      "check": "Baccarat ordinary clipped book 64 reduced native-only Repeat continuation",
+      "scenario_id": "native-baccarat-ordinary-cap-64-reduced",
+      "interval_ms": [
+        2700,
+        2900
+      ],
+      "required": [
+        "Balance $997.00",
+        "Active $1.50",
+        "Last R10"
+      ],
+      "witness_at_ms": 2700,
+      "passed": true
+    },
+    {
+      "check": "Baccarat ordinary clipped book 64 reduced native-only Undo continuation",
+      "scenario_id": "native-baccarat-ordinary-cap-64-reduced",
+      "interval_ms": [
+        3130,
+        3350
+      ],
+      "required": [
+        "Balance $998.50",
+        "Active $0.00",
+        "Last R10"
+      ],
+      "witness_at_ms": 3140,
+      "passed": true
+    },
+    {
+      "check": "Baccarat ordinary clipped book 132 normal Player debit",
+      "scenario_id": "native-baccarat-ordinary-cap-132-normal",
+      "interval_ms": [
+        400,
+        640
+      ],
+      "required": [
+        "Balance $999.00",
+        "Active $1.00"
+      ],
+      "witness_at_ms": 430,
+      "passed": true
+    },
+    {
+      "check": "Baccarat ordinary clipped book 132 normal side quote before debit",
+      "scenario_id": "native-baccarat-ordinary-cap-132-normal",
+      "interval_ms": [
+        800,
+        950
+      ],
+      "required": [
+        "+$0.50 of $1.00",
+        "Balance $999.00"
+      ],
+      "witness_at_ms": 810,
+      "passed": true
+    },
+    {
+      "check": "Baccarat ordinary clipped book 132 normal clipped side reservation",
+      "scenario_id": "native-baccarat-ordinary-cap-132-normal",
+      "interval_ms": [
+        1140,
+        1350
+      ],
+      "required": [
+        "Balance $998.50",
+        "Active $1.50",
+        "Requested $1.00 \u00b7 reserved $0.50"
+      ],
+      "witness_at_ms": 1140,
+      "passed": true
+    },
+    {
+      "check": "Baccarat ordinary clipped book 132 normal fresh round and once-only loss",
+      "scenario_id": "native-baccarat-ordinary-cap-132-normal",
+      "interval_ms": [
+        4400,
+        4580
+      ],
+      "required": [
+        "Last R10",
+        "Balance $998.50",
+        "Active $0.00",
+        "Returned $0.00",
+        "Net -$1.50"
+      ],
+      "witness_at_ms": 4410,
+      "passed": true
+    },
+    {
+      "check": "Baccarat ordinary clipped book 132 normal two submitted receipt rows",
+      "scenario_id": "native-baccarat-ordinary-cap-132-normal",
+      "interval_ms": [
+        4800,
+        5100
+      ],
+      "required": [
+        "LAST COMPLETED",
+        "Player",
+        "Perfect Pair",
+        "$1.00",
+        "$0.50",
+        "Net -$0.50",
+        "Balance after R10 $998.50"
+      ],
+      "witness_at_ms": 4820,
+      "passed": true
+    },
+    {
+      "check": "Baccarat ordinary clipped book 132 normal native-only Repeat continuation",
+      "scenario_id": "native-baccarat-ordinary-cap-132-normal",
+      "interval_ms": [
+        5620,
+        5800
+      ],
+      "required": [
+        "Balance $997.00",
+        "Active $1.50",
+        "Last R10"
+      ],
+      "witness_at_ms": 5640,
+      "passed": true
+    },
+    {
+      "check": "Baccarat ordinary clipped book 132 normal native-only Undo continuation",
+      "scenario_id": "native-baccarat-ordinary-cap-132-normal",
+      "interval_ms": [
+        6100,
+        6350
+      ],
+      "required": [
+        "Balance $998.50",
+        "Active $0.00",
+        "Last R10"
+      ],
+      "witness_at_ms": 6110,
+      "passed": true
+    },
+    {
+      "check": "Baccarat ordinary clipped book 132 normal public backs before faces",
+      "scenario_id": "native-baccarat-ordinary-cap-132-normal",
+      "interval_ms": [
+        1640,
+        2000
+      ],
+      "required": [
+        "THE DEAL",
+        "\u25a7",
+        "Balance $998.50",
+        "Active $1.50"
+      ],
+      "witness_at_ms": 1650,
+      "passed": true
+    },
+    {
+      "check": "Baccarat ordinary clipped book 132 normal initial four public faces",
+      "scenario_id": "native-baccarat-ordinary-cap-132-normal",
+      "interval_ms": [
+        2820,
+        2930
+      ],
+      "required": [
+        "7\u2663",
+        "5\u2663",
+        "9\u2666",
+        "7\u2660",
+        "Balance $998.50"
+      ],
+      "witness_at_ms": 2840,
+      "passed": true
+    },
+    {
+      "check": "Baccarat ordinary clipped book 132 normal Player third face before settlement",
+      "scenario_id": "native-baccarat-ordinary-cap-132-normal",
+      "interval_ms": [
+        3100,
+        3500
+      ],
+      "required": [
+        "J\u2666",
+        "BANKER \u00b7 WINS",
+        "Balance $998.50",
+        "Active $1.50"
+      ],
+      "witness_at_ms": 3190,
+      "passed": true
+    },
+    {
+      "check": "Baccarat ordinary clipped book 132 reduced Player debit",
+      "scenario_id": "native-baccarat-ordinary-cap-132-reduced",
+      "interval_ms": [
+        400,
+        640
+      ],
+      "required": [
+        "Balance $999.00",
+        "Active $1.00"
+      ],
+      "witness_at_ms": 430,
+      "passed": true
+    },
+    {
+      "check": "Baccarat ordinary clipped book 132 reduced side quote before debit",
+      "scenario_id": "native-baccarat-ordinary-cap-132-reduced",
+      "interval_ms": [
+        800,
+        950
+      ],
+      "required": [
+        "+$0.50 of $1.00",
+        "Balance $999.00"
+      ],
+      "witness_at_ms": 810,
+      "passed": true
+    },
+    {
+      "check": "Baccarat ordinary clipped book 132 reduced clipped side reservation",
+      "scenario_id": "native-baccarat-ordinary-cap-132-reduced",
+      "interval_ms": [
+        1140,
+        1350
+      ],
+      "required": [
+        "Balance $998.50",
+        "Active $1.50",
+        "Requested $1.00 \u00b7 reserved $0.50"
+      ],
+      "witness_at_ms": 1140,
+      "passed": true
+    },
+    {
+      "check": "Baccarat ordinary clipped book 132 reduced fresh round and once-only loss",
+      "scenario_id": "native-baccarat-ordinary-cap-132-reduced",
+      "interval_ms": [
+        1500,
+        1750
+      ],
+      "required": [
+        "Last R10",
+        "Balance $998.50",
+        "Active $0.00",
+        "Returned $0.00",
+        "Net -$1.50"
+      ],
+      "witness_at_ms": 1510,
+      "passed": true
+    },
+    {
+      "check": "Baccarat ordinary clipped book 132 reduced two submitted receipt rows",
+      "scenario_id": "native-baccarat-ordinary-cap-132-reduced",
+      "interval_ms": [
+        1950,
+        2200
+      ],
+      "required": [
+        "LAST COMPLETED",
+        "Player",
+        "Perfect Pair",
+        "$1.00",
+        "$0.50",
+        "Net -$0.50",
+        "Balance after R10 $998.50"
+      ],
+      "witness_at_ms": 1950,
+      "passed": true
+    },
+    {
+      "check": "Baccarat ordinary clipped book 132 reduced native-only Repeat continuation",
+      "scenario_id": "native-baccarat-ordinary-cap-132-reduced",
+      "interval_ms": [
+        2700,
+        2900
+      ],
+      "required": [
+        "Balance $997.00",
+        "Active $1.50",
+        "Last R10"
+      ],
+      "witness_at_ms": 2710,
+      "passed": true
+    },
+    {
+      "check": "Baccarat ordinary clipped book 132 reduced native-only Undo continuation",
+      "scenario_id": "native-baccarat-ordinary-cap-132-reduced",
+      "interval_ms": [
+        3130,
+        3350
+      ],
+      "required": [
+        "Balance $998.50",
+        "Active $0.00",
+        "Last R10"
+      ],
+      "witness_at_ms": 3140,
+      "passed": true
+    },
+    {
+      "check": "Baccarat ordinary mixed Banker 64/normal Player independent reservation",
+      "scenario_id": "native-baccarat-mixed-banker-64-normal",
+      "interval_ms": [
+        430,
+        580
+      ],
+      "required": [
+        "Balance $999.00",
+        "Active $1.00"
+      ],
+      "witness_at_ms": 440,
+      "passed": true
+    },
+    {
+      "check": "Baccarat ordinary mixed Banker 64/normal mixed Banker reservation",
+      "scenario_id": "native-baccarat-mixed-banker-64-normal",
+      "interval_ms": [
+        790,
+        920
+      ],
+      "required": [
+        "Balance $998.00",
+        "Active $2.00"
+      ],
+      "witness_at_ms": 790,
+      "passed": true
+    },
+    {
+      "check": "Baccarat ordinary mixed Banker 64/normal literal195c gross and exact5c book loss",
+      "scenario_id": "native-baccarat-mixed-banker-64-normal",
+      "interval_ms": [
+        3910,
+        4060
+      ],
+      "required": [
+        "BANKER \u00b7 WINS",
+        "Balance $999.95",
+        "Active $0.00",
+        "Returned $1.95",
+        "Net -$0.05"
+      ],
+      "witness_at_ms": 3920,
+      "passed": true
+    },
+    {
+      "check": "Baccarat ordinary mixed Banker 64/normal read-only Banker receipt",
+      "scenario_id": "native-baccarat-mixed-banker-64-normal",
+      "interval_ms": [
+        4590,
+        4710
+      ],
+      "required": [
+        "LAST COMPLETED",
+        "Banker",
+        "Returned $1.95",
+        "Net +$0.95"
+      ],
+      "witness_at_ms": 4610,
+      "passed": true
+    },
+    {
+      "check": "Baccarat ordinary mixed Banker 64/normal repeat restores both targets as native adaptation",
+      "scenario_id": "native-baccarat-mixed-banker-64-normal",
+      "interval_ms": [
+        5250,
+        5390
+      ],
+      "required": [
+        "Balance $997.95",
+        "Active $2.00"
+      ],
+      "witness_at_ms": 5260,
+      "passed": true
+    },
+    {
+      "check": "Baccarat ordinary mixed Banker 64/normal undo cannot repeat settled credit",
+      "scenario_id": "native-baccarat-mixed-banker-64-normal",
+      "interval_ms": [
+        5970,
+        6110
+      ],
+      "required": [
+        "Balance $999.95",
+        "Active $0.00"
+      ],
+      "witness_at_ms": 5990,
+      "passed": true
+    },
+    {
+      "check": "Baccarat ordinary mixed Banker 64/normal public five-card result remains credit pending",
+      "scenario_id": "native-baccarat-mixed-banker-64-normal",
+      "interval_ms": [
+        2940,
+        3510
+      ],
+      "required": [
+        "BANKER \u00b7 WINS",
+        "WIN $1.95 pending",
+        "credit pending",
+        "Balance $998.00"
+      ],
+      "witness_at_ms": 2940,
+      "passed": true
+    },
+    {
+      "check": "Baccarat ordinary mixed Banker 64/reduced Player independent reservation",
+      "scenario_id": "native-baccarat-mixed-banker-64-reduced",
+      "interval_ms": [
+        430,
+        580
+      ],
+      "required": [
+        "Balance $999.00",
+        "Active $1.00"
+      ],
+      "witness_at_ms": 440,
+      "passed": true
+    },
+    {
+      "check": "Baccarat ordinary mixed Banker 64/reduced mixed Banker reservation",
+      "scenario_id": "native-baccarat-mixed-banker-64-reduced",
+      "interval_ms": [
+        790,
+        920
+      ],
+      "required": [
+        "Balance $998.00",
+        "Active $2.00"
+      ],
+      "witness_at_ms": 790,
+      "passed": true
+    },
+    {
+      "check": "Baccarat ordinary mixed Banker 64/reduced literal195c gross and exact5c book loss",
+      "scenario_id": "native-baccarat-mixed-banker-64-reduced",
+      "interval_ms": [
+        1200,
+        1350
+      ],
+      "required": [
+        "BANKER \u00b7 WINS",
+        "Balance $999.95",
+        "Active $0.00",
+        "Returned $1.95",
+        "Net -$0.05"
+      ],
+      "witness_at_ms": 1210,
+      "passed": true
+    },
+    {
+      "check": "Baccarat ordinary mixed Banker 64/reduced read-only Banker receipt",
+      "scenario_id": "native-baccarat-mixed-banker-64-reduced",
+      "interval_ms": [
+        4590,
+        4710
+      ],
+      "required": [
+        "LAST COMPLETED",
+        "Banker",
+        "Returned $1.95",
+        "Net +$0.95"
+      ],
+      "witness_at_ms": 4610,
+      "passed": true
+    },
+    {
+      "check": "Baccarat ordinary mixed Banker 64/reduced repeat restores both targets as native adaptation",
+      "scenario_id": "native-baccarat-mixed-banker-64-reduced",
+      "interval_ms": [
+        5250,
+        5390
+      ],
+      "required": [
+        "Balance $997.95",
+        "Active $2.00"
+      ],
+      "witness_at_ms": 5260,
+      "passed": true
+    },
+    {
+      "check": "Baccarat ordinary mixed Banker 64/reduced undo cannot repeat settled credit",
+      "scenario_id": "native-baccarat-mixed-banker-64-reduced",
+      "interval_ms": [
+        5970,
+        6110
+      ],
+      "required": [
+        "Balance $999.95",
+        "Active $0.00"
+      ],
+      "witness_at_ms": 5990,
+      "passed": true
+    },
+    {
+      "check": "Baccarat ordinary mixed Banker 132/normal Player independent reservation",
+      "scenario_id": "native-baccarat-mixed-banker-132-normal",
+      "interval_ms": [
+        430,
+        580
+      ],
+      "required": [
+        "Balance $999.00",
+        "Active $1.00"
+      ],
+      "witness_at_ms": 440,
+      "passed": true
+    },
+    {
+      "check": "Baccarat ordinary mixed Banker 132/normal mixed Banker reservation",
+      "scenario_id": "native-baccarat-mixed-banker-132-normal",
+      "interval_ms": [
+        790,
+        920
+      ],
+      "required": [
+        "Balance $998.00",
+        "Active $2.00"
+      ],
+      "witness_at_ms": 800,
+      "passed": true
+    },
+    {
+      "check": "Baccarat ordinary mixed Banker 132/normal literal195c gross and exact5c book loss",
+      "scenario_id": "native-baccarat-mixed-banker-132-normal",
+      "interval_ms": [
+        3910,
+        4060
+      ],
+      "required": [
+        "BANKER \u00b7 WINS",
+        "Balance $999.95",
+        "Active $0.00",
+        "Returned $1.95",
+        "Net -$0.05"
+      ],
+      "witness_at_ms": 3910,
+      "passed": true
+    },
+    {
+      "check": "Baccarat ordinary mixed Banker 132/normal read-only Banker receipt",
+      "scenario_id": "native-baccarat-mixed-banker-132-normal",
+      "interval_ms": [
+        4590,
+        4710
+      ],
+      "required": [
+        "LAST COMPLETED",
+        "Banker",
+        "Returned $1.95",
+        "Net +$0.95"
+      ],
+      "witness_at_ms": 4610,
+      "passed": true
+    },
+    {
+      "check": "Baccarat ordinary mixed Banker 132/normal repeat restores both targets as native adaptation",
+      "scenario_id": "native-baccarat-mixed-banker-132-normal",
+      "interval_ms": [
+        5250,
+        5390
+      ],
+      "required": [
+        "Balance $997.95",
+        "Active $2.00"
+      ],
+      "witness_at_ms": 5260,
+      "passed": true
+    },
+    {
+      "check": "Baccarat ordinary mixed Banker 132/normal undo cannot repeat settled credit",
+      "scenario_id": "native-baccarat-mixed-banker-132-normal",
+      "interval_ms": [
+        5970,
+        6110
+      ],
+      "required": [
+        "Balance $999.95",
+        "Active $0.00"
+      ],
+      "witness_at_ms": 5990,
+      "passed": true
+    },
+    {
+      "check": "Baccarat ordinary mixed Banker 132/normal public five-card result remains credit pending",
+      "scenario_id": "native-baccarat-mixed-banker-132-normal",
+      "interval_ms": [
+        2940,
+        3510
+      ],
+      "required": [
+        "BANKER \u00b7 WINS",
+        "WIN $1.95 pending",
+        "credit pending",
+        "Balance $998.00"
+      ],
+      "witness_at_ms": 2960,
+      "passed": true
+    },
+    {
+      "check": "Baccarat ordinary mixed Banker 132/reduced Player independent reservation",
+      "scenario_id": "native-baccarat-mixed-banker-132-reduced",
+      "interval_ms": [
+        430,
+        580
+      ],
+      "required": [
+        "Balance $999.00",
+        "Active $1.00"
+      ],
+      "witness_at_ms": 450,
+      "passed": true
+    },
+    {
+      "check": "Baccarat ordinary mixed Banker 132/reduced mixed Banker reservation",
+      "scenario_id": "native-baccarat-mixed-banker-132-reduced",
+      "interval_ms": [
+        790,
+        920
+      ],
+      "required": [
+        "Balance $998.00",
+        "Active $2.00"
+      ],
+      "witness_at_ms": 800,
+      "passed": true
+    },
+    {
+      "check": "Baccarat ordinary mixed Banker 132/reduced literal195c gross and exact5c book loss",
+      "scenario_id": "native-baccarat-mixed-banker-132-reduced",
+      "interval_ms": [
+        1200,
+        1350
+      ],
+      "required": [
+        "BANKER \u00b7 WINS",
+        "Balance $999.95",
+        "Active $0.00",
+        "Returned $1.95",
+        "Net -$0.05"
+      ],
+      "witness_at_ms": 1220,
+      "passed": true
+    },
+    {
+      "check": "Baccarat ordinary mixed Banker 132/reduced read-only Banker receipt",
+      "scenario_id": "native-baccarat-mixed-banker-132-reduced",
+      "interval_ms": [
+        4590,
+        4710
+      ],
+      "required": [
+        "LAST COMPLETED",
+        "Banker",
+        "Returned $1.95",
+        "Net +$0.95"
+      ],
+      "witness_at_ms": 4610,
+      "passed": true
+    },
+    {
+      "check": "Baccarat ordinary mixed Banker 132/reduced repeat restores both targets as native adaptation",
+      "scenario_id": "native-baccarat-mixed-banker-132-reduced",
+      "interval_ms": [
+        5250,
+        5390
+      ],
+      "required": [
+        "Balance $997.95",
+        "Active $2.00"
+      ],
+      "witness_at_ms": 5260,
+      "passed": true
+    },
+    {
+      "check": "Baccarat ordinary mixed Banker 132/reduced undo cannot repeat settled credit",
+      "scenario_id": "native-baccarat-mixed-banker-132-reduced",
+      "interval_ms": [
+        5970,
+        6110
+      ],
+      "required": [
+        "Balance $999.95",
+        "Active $0.00"
+      ],
+      "witness_at_ms": 6000,
+      "passed": true
+    },
+    {
+      "check": "Baccarat ordinary No Commission G 64/normal configuration and independent shoe",
+      "scenario_id": "native-baccarat-no-commission-64-normal",
+      "interval_ms": [
+        220,
+        270
+      ],
+      "required": [
+        "TABLE G",
+        "No Commission",
+        "Balance $1000.00"
+      ],
+      "witness_at_ms": 220,
+      "passed": true
+    },
+    {
+      "check": "Baccarat ordinary No Commission G 64/normal intended25-dollar reservation",
+      "scenario_id": "native-baccarat-no-commission-64-normal",
+      "interval_ms": [
+        450,
+        610
+      ],
+      "required": [
+        "Balance $975.00",
+        "Active $25.00"
+      ],
+      "witness_at_ms": 470,
+      "passed": true
+    },
+    {
+      "check": "Baccarat ordinary No Commission G 64/normal Super6 quote without another debit",
+      "scenario_id": "native-baccarat-no-commission-64-normal",
+      "interval_ms": [
+        930,
+        1010
+      ],
+      "required": [
+        "Super 6",
+        "$12.50",
+        "Balance $975.00",
+        "Active $25.00"
+      ],
+      "witness_at_ms": 960,
+      "passed": true
+    },
+    {
+      "check": "Baccarat ordinary No Commission G 64/normal literal Player loss and cleared book",
+      "scenario_id": "native-baccarat-no-commission-64-normal",
+      "interval_ms": [
+        4220,
+        4370
+      ],
+      "required": [
+        "BANKER \u00b7 WINS",
+        "Balance $975.00",
+        "Active $0.00",
+        "Net -$25.00"
+      ],
+      "witness_at_ms": 4220,
+      "passed": true
+    },
+    {
+      "check": "Baccarat ordinary No Commission G 64/normal read-only Player receipt",
+      "scenario_id": "native-baccarat-no-commission-64-normal",
+      "interval_ms": [
+        4650,
+        4900
+      ],
+      "required": [
+        "LAST COMPLETED",
+        "Player",
+        "Returned $0.00",
+        "Net -$25.00"
+      ],
+      "witness_at_ms": 4670,
+      "passed": true
+    },
+    {
+      "check": "Baccarat ordinary No Commission G 64/normal ordinary source-matched Repeat",
+      "scenario_id": "native-baccarat-no-commission-64-normal",
+      "interval_ms": [
+        5580,
+        5710
+      ],
+      "required": [
+        "Balance $950.00",
+        "Active $25.00"
+      ],
+      "witness_at_ms": 5590,
+      "passed": true
+    },
+    {
+      "check": "Baccarat ordinary No Commission G 64/normal one-shot replay refuses a second result",
+      "scenario_id": "native-baccarat-no-commission-64-normal",
+      "interval_ms": [
+        5930,
+        6060
+      ],
+      "required": [
+        "Capture replay complete",
+        "Balance $950.00",
+        "Active $25.00"
+      ],
+      "witness_at_ms": 5940,
+      "passed": true
+    },
+    {
+      "check": "Baccarat ordinary No Commission G 64/normal ordinary source-matched Undo",
+      "scenario_id": "native-baccarat-no-commission-64-normal",
+      "interval_ms": [
+        6280,
+        6430
+      ],
+      "required": [
+        "Balance $975.00",
+        "Active $0.00"
+      ],
+      "witness_at_ms": 6290,
+      "passed": true
+    },
+    {
+      "check": "Baccarat ordinary No Commission G 64/normal public five-card result before settlement",
+      "scenario_id": "native-baccarat-no-commission-64-normal",
+      "interval_ms": [
+        3200,
+        3800
+      ],
+      "required": [
+        "K\u2665",
+        "K\u2666",
+        "K\u2660",
+        "5\u2666",
+        "2\u2660",
+        "BANKER \u00b7 WINS",
+        "Balance $975.00",
+        "Active $25.00",
+        "credit pending"
+      ],
+      "witness_at_ms": 3200,
+      "passed": true
+    },
+    {
+      "check": "Baccarat ordinary No Commission G 64/reduced configuration and independent shoe",
+      "scenario_id": "native-baccarat-no-commission-64-reduced",
+      "interval_ms": [
+        220,
+        270
+      ],
+      "required": [
+        "TABLE G",
+        "No Commission",
+        "Balance $1000.00"
+      ],
+      "witness_at_ms": 220,
+      "passed": true
+    },
+    {
+      "check": "Baccarat ordinary No Commission G 64/reduced intended25-dollar reservation",
+      "scenario_id": "native-baccarat-no-commission-64-reduced",
+      "interval_ms": [
+        450,
+        610
+      ],
+      "required": [
+        "Balance $975.00",
+        "Active $25.00"
+      ],
+      "witness_at_ms": 470,
+      "passed": true
+    },
+    {
+      "check": "Baccarat ordinary No Commission G 64/reduced Super6 quote without another debit",
+      "scenario_id": "native-baccarat-no-commission-64-reduced",
+      "interval_ms": [
+        930,
+        1010
+      ],
+      "required": [
+        "Super 6",
+        "$12.50",
+        "Balance $975.00",
+        "Active $25.00"
+      ],
+      "witness_at_ms": 950,
+      "passed": true
+    },
+    {
+      "check": "Baccarat ordinary No Commission G 64/reduced literal Player loss and cleared book",
+      "scenario_id": "native-baccarat-no-commission-64-reduced",
+      "interval_ms": [
+        1500,
+        1650
+      ],
+      "required": [
+        "BANKER \u00b7 WINS",
+        "Balance $975.00",
+        "Active $0.00",
+        "Net -$25.00"
+      ],
+      "witness_at_ms": 1510,
+      "passed": true
+    },
+    {
+      "check": "Baccarat ordinary No Commission G 64/reduced read-only Player receipt",
+      "scenario_id": "native-baccarat-no-commission-64-reduced",
+      "interval_ms": [
+        4650,
+        4900
+      ],
+      "required": [
+        "LAST COMPLETED",
+        "Player",
+        "Returned $0.00",
+        "Net -$25.00"
+      ],
+      "witness_at_ms": 4670,
+      "passed": true
+    },
+    {
+      "check": "Baccarat ordinary No Commission G 64/reduced ordinary source-matched Repeat",
+      "scenario_id": "native-baccarat-no-commission-64-reduced",
+      "interval_ms": [
+        5580,
+        5710
+      ],
+      "required": [
+        "Balance $950.00",
+        "Active $25.00"
+      ],
+      "witness_at_ms": 5590,
+      "passed": true
+    },
+    {
+      "check": "Baccarat ordinary No Commission G 64/reduced one-shot replay refuses a second result",
+      "scenario_id": "native-baccarat-no-commission-64-reduced",
+      "interval_ms": [
+        5930,
+        6060
+      ],
+      "required": [
+        "Capture replay complete",
+        "Balance $950.00",
+        "Active $25.00"
+      ],
+      "witness_at_ms": 5940,
+      "passed": true
+    },
+    {
+      "check": "Baccarat ordinary No Commission G 64/reduced ordinary source-matched Undo",
+      "scenario_id": "native-baccarat-no-commission-64-reduced",
+      "interval_ms": [
+        6280,
+        6430
+      ],
+      "required": [
+        "Balance $975.00",
+        "Active $0.00"
+      ],
+      "witness_at_ms": 6290,
+      "passed": true
+    },
+    {
+      "check": "Baccarat ordinary No Commission G 132/normal configuration and independent shoe",
+      "scenario_id": "native-baccarat-no-commission-132-normal",
+      "interval_ms": [
+        220,
+        270
+      ],
+      "required": [
+        "TABLE G",
+        "No Commission",
+        "Balance $1000.00"
+      ],
+      "witness_at_ms": 220,
+      "passed": true
+    },
+    {
+      "check": "Baccarat ordinary No Commission G 132/normal intended25-dollar reservation",
+      "scenario_id": "native-baccarat-no-commission-132-normal",
+      "interval_ms": [
+        450,
+        610
+      ],
+      "required": [
+        "Balance $975.00",
+        "Active $25.00"
+      ],
+      "witness_at_ms": 480,
+      "passed": true
+    },
+    {
+      "check": "Baccarat ordinary No Commission G 132/normal Super6 quote without another debit",
+      "scenario_id": "native-baccarat-no-commission-132-normal",
+      "interval_ms": [
+        930,
+        1010
+      ],
+      "required": [
+        "Super 6",
+        "$12.50",
+        "Balance $975.00",
+        "Active $25.00"
+      ],
+      "witness_at_ms": 960,
+      "passed": true
+    },
+    {
+      "check": "Baccarat ordinary No Commission G 132/normal literal Player loss and cleared book",
+      "scenario_id": "native-baccarat-no-commission-132-normal",
+      "interval_ms": [
+        4220,
+        4370
+      ],
+      "required": [
+        "BANKER \u00b7 WINS",
+        "Balance $975.00",
+        "Active $0.00",
+        "Net -$25.00"
+      ],
+      "witness_at_ms": 4240,
+      "passed": true
+    },
+    {
+      "check": "Baccarat ordinary No Commission G 132/normal read-only Player receipt",
+      "scenario_id": "native-baccarat-no-commission-132-normal",
+      "interval_ms": [
+        4650,
+        4900
+      ],
+      "required": [
+        "LAST COMPLETED",
+        "Player",
+        "Returned $0.00",
+        "Net -$25.00"
+      ],
+      "witness_at_ms": 4650,
+      "passed": true
+    },
+    {
+      "check": "Baccarat ordinary No Commission G 132/normal ordinary source-matched Repeat",
+      "scenario_id": "native-baccarat-no-commission-132-normal",
+      "interval_ms": [
+        5580,
+        5710
+      ],
+      "required": [
+        "Balance $950.00",
+        "Active $25.00"
+      ],
+      "witness_at_ms": 5590,
+      "passed": true
+    },
+    {
+      "check": "Baccarat ordinary No Commission G 132/normal one-shot replay refuses a second result",
+      "scenario_id": "native-baccarat-no-commission-132-normal",
+      "interval_ms": [
+        5930,
+        6060
+      ],
+      "required": [
+        "Capture replay complete",
+        "Balance $950.00",
+        "Active $25.00"
+      ],
+      "witness_at_ms": 5940,
+      "passed": true
+    },
+    {
+      "check": "Baccarat ordinary No Commission G 132/normal ordinary source-matched Undo",
+      "scenario_id": "native-baccarat-no-commission-132-normal",
+      "interval_ms": [
+        6280,
+        6430
+      ],
+      "required": [
+        "Balance $975.00",
+        "Active $0.00"
+      ],
+      "witness_at_ms": 6290,
+      "passed": true
+    },
+    {
+      "check": "Baccarat ordinary No Commission G 132/normal public five-card result before settlement",
+      "scenario_id": "native-baccarat-no-commission-132-normal",
+      "interval_ms": [
+        3200,
+        3800
+      ],
+      "required": [
+        "K\u2665",
+        "K\u2666",
+        "K\u2660",
+        "5\u2666",
+        "2\u2660",
+        "BANKER \u00b7 WINS",
+        "Balance $975.00",
+        "Active $25.00",
+        "credit pending"
+      ],
+      "witness_at_ms": 3230,
+      "passed": true
+    },
+    {
+      "check": "Baccarat ordinary No Commission G 132/reduced configuration and independent shoe",
+      "scenario_id": "native-baccarat-no-commission-132-reduced",
+      "interval_ms": [
+        220,
+        270
+      ],
+      "required": [
+        "TABLE G",
+        "No Commission",
+        "Balance $1000.00"
+      ],
+      "witness_at_ms": 220,
+      "passed": true
+    },
+    {
+      "check": "Baccarat ordinary No Commission G 132/reduced intended25-dollar reservation",
+      "scenario_id": "native-baccarat-no-commission-132-reduced",
+      "interval_ms": [
+        450,
+        610
+      ],
+      "required": [
+        "Balance $975.00",
+        "Active $25.00"
+      ],
+      "witness_at_ms": 450,
+      "passed": true
+    },
+    {
+      "check": "Baccarat ordinary No Commission G 132/reduced Super6 quote without another debit",
+      "scenario_id": "native-baccarat-no-commission-132-reduced",
+      "interval_ms": [
+        930,
+        1010
+      ],
+      "required": [
+        "Super 6",
+        "$12.50",
+        "Balance $975.00",
+        "Active $25.00"
+      ],
+      "witness_at_ms": 930,
+      "passed": true
+    },
+    {
+      "check": "Baccarat ordinary No Commission G 132/reduced literal Player loss and cleared book",
+      "scenario_id": "native-baccarat-no-commission-132-reduced",
+      "interval_ms": [
+        1500,
+        1650
+      ],
+      "required": [
+        "BANKER \u00b7 WINS",
+        "Balance $975.00",
+        "Active $0.00",
+        "Net -$25.00"
+      ],
+      "witness_at_ms": 1520,
+      "passed": true
+    },
+    {
+      "check": "Baccarat ordinary No Commission G 132/reduced read-only Player receipt",
+      "scenario_id": "native-baccarat-no-commission-132-reduced",
+      "interval_ms": [
+        4650,
+        4900
+      ],
+      "required": [
+        "LAST COMPLETED",
+        "Player",
+        "Returned $0.00",
+        "Net -$25.00"
+      ],
+      "witness_at_ms": 4650,
+      "passed": true
+    },
+    {
+      "check": "Baccarat ordinary No Commission G 132/reduced ordinary source-matched Repeat",
+      "scenario_id": "native-baccarat-no-commission-132-reduced",
+      "interval_ms": [
+        5580,
+        5710
+      ],
+      "required": [
+        "Balance $950.00",
+        "Active $25.00"
+      ],
+      "witness_at_ms": 5590,
+      "passed": true
+    },
+    {
+      "check": "Baccarat ordinary No Commission G 132/reduced one-shot replay refuses a second result",
+      "scenario_id": "native-baccarat-no-commission-132-reduced",
+      "interval_ms": [
+        5930,
+        6060
+      ],
+      "required": [
+        "Capture replay complete",
+        "Balance $950.00",
+        "Active $25.00"
+      ],
+      "witness_at_ms": 5940,
+      "passed": true
+    },
+    {
+      "check": "Baccarat ordinary No Commission G 132/reduced ordinary source-matched Undo",
+      "scenario_id": "native-baccarat-no-commission-132-reduced",
+      "interval_ms": [
+        6280,
+        6430
+      ],
+      "required": [
+        "Balance $975.00",
+        "Active $0.00"
+      ],
+      "witness_at_ms": 6290,
+      "passed": true
+    },
+    {
+      "check": "Baccarat G Banker placement 64/normal No Commission group and shoe",
+      "scenario_id": "native-baccarat-g-banker-placement-64-normal",
+      "interval_ms": [
+        460,
+        600
+      ],
+      "required": [
+        "TABLE G",
+        "No Commission",
+        "Balance $1000.00"
+      ],
+      "witness_at_ms": 470,
+      "passed": true
+    },
+    {
+      "check": "Baccarat G Banker placement 64/normal intended Banker chip and debit",
+      "scenario_id": "native-baccarat-g-banker-placement-64-normal",
+      "interval_ms": [
+        980,
+        1140
+      ],
+      "required": [
+        "BANKER",
+        "\u25cf$25.00",
+        "Balance $975.00",
+        "Active $25.00"
+      ],
+      "witness_at_ms": 990,
+      "passed": true
+    },
+    {
+      "check": "Baccarat G Banker placement 64/reduced No Commission group and shoe",
+      "scenario_id": "native-baccarat-g-banker-placement-64-reduced",
+      "interval_ms": [
+        460,
+        600
+      ],
+      "required": [
+        "TABLE G",
+        "No Commission",
+        "Balance $1000.00"
+      ],
+      "witness_at_ms": 470,
+      "passed": true
+    },
+    {
+      "check": "Baccarat G Banker placement 64/reduced intended Banker chip and debit",
+      "scenario_id": "native-baccarat-g-banker-placement-64-reduced",
+      "interval_ms": [
+        980,
+        1140
+      ],
+      "required": [
+        "BANKER",
+        "\u25cf$25.00",
+        "Balance $975.00",
+        "Active $25.00"
+      ],
+      "witness_at_ms": 990,
+      "passed": true
+    },
+    {
+      "check": "Baccarat G Banker placement 132/normal No Commission group and shoe",
+      "scenario_id": "native-baccarat-g-banker-placement-132-normal",
+      "interval_ms": [
+        460,
+        600
+      ],
+      "required": [
+        "TABLE G",
+        "No Commission",
+        "Balance $1000.00"
+      ],
+      "witness_at_ms": 480,
+      "passed": true
+    },
+    {
+      "check": "Baccarat G Banker placement 132/normal intended Banker chip and debit",
+      "scenario_id": "native-baccarat-g-banker-placement-132-normal",
+      "interval_ms": [
+        980,
+        1140
+      ],
+      "required": [
+        "BANKER",
+        "\u25cf$25.00",
+        "Balance $975.00",
+        "Active $25.00"
+      ],
+      "witness_at_ms": 980,
+      "passed": true
+    },
+    {
+      "check": "Baccarat G Banker placement 132/reduced No Commission group and shoe",
+      "scenario_id": "native-baccarat-g-banker-placement-132-reduced",
+      "interval_ms": [
+        460,
+        600
+      ],
+      "required": [
+        "TABLE G",
+        "No Commission",
+        "Balance $1000.00"
+      ],
+      "witness_at_ms": 480,
+      "passed": true
+    },
+    {
+      "check": "Baccarat G Banker placement 132/reduced intended Banker chip and debit",
+      "scenario_id": "native-baccarat-g-banker-placement-132-reduced",
+      "interval_ms": [
+        980,
+        1140
+      ],
+      "required": [
+        "BANKER",
+        "\u25cf$25.00",
+        "Balance $975.00",
+        "Active $25.00"
+      ],
+      "witness_at_ms": 1000,
+      "passed": true
+    },
+    {
+      "check": "craps Vim chip j previews next without confirmation",
+      "scenario_id": "native-vim-craps",
+      "interval_ms": [
+        570,
+        660
+      ],
+      "required": [
+        "2 / 7",
+        "Shortcut: _"
+      ],
+      "witness_at_ms": 570,
+      "passed": true
+    },
+    {
+      "check": "craps Vim chip k previews previous",
+      "scenario_id": "native-vim-craps",
+      "interval_ms": [
+        770,
+        860
+      ],
+      "required": [
+        "1 / 7",
+        "Shortcut: _"
+      ],
+      "witness_at_ms": 770,
+      "passed": true
+    },
+    {
+      "check": "craps Vim chip l previews next",
+      "scenario_id": "native-vim-craps",
+      "interval_ms": [
+        970,
+        1060
+      ],
+      "required": [
+        "2 / 7",
+        "Shortcut: _"
+      ],
+      "witness_at_ms": 970,
+      "passed": true
+    },
+    {
+      "check": "craps Vim navigation restores controls without a wager",
+      "scenario_id": "native-vim-craps",
+      "interval_ms": [
+        2000,
+        2160
+      ],
+      "required": [
+        "$1000.00",
+        "$0.00"
+      ],
+      "witness_at_ms": 2000,
+      "passed": true
+    },
+    {
+      "check": "baccarat Vim chip j previews next without confirmation",
+      "scenario_id": "native-vim-baccarat",
+      "interval_ms": [
+        570,
+        660
+      ],
+      "required": [
+        "2 / 7",
+        "Shortcut: _"
+      ],
+      "witness_at_ms": 570,
+      "passed": true
+    },
+    {
+      "check": "baccarat Vim chip k previews previous",
+      "scenario_id": "native-vim-baccarat",
+      "interval_ms": [
+        770,
+        860
+      ],
+      "required": [
+        "1 / 7",
+        "Shortcut: _"
+      ],
+      "witness_at_ms": 770,
+      "passed": true
+    },
+    {
+      "check": "baccarat Vim chip l previews next",
+      "scenario_id": "native-vim-baccarat",
+      "interval_ms": [
+        970,
+        1060
+      ],
+      "required": [
+        "2 / 7",
+        "Shortcut: _"
+      ],
+      "witness_at_ms": 970,
+      "passed": true
+    },
+    {
+      "check": "baccarat Vim navigation restores controls without a wager",
+      "scenario_id": "native-vim-baccarat",
+      "interval_ms": [
+        2000,
+        2160
+      ],
+      "required": [
+        "Balance $1000.00",
+        "Active $0.00"
+      ],
+      "witness_at_ms": 2000,
+      "passed": true
+    },
+    {
+      "check": "xxxtreme-lightning-roulette Vim chip j previews next without confirmation",
+      "scenario_id": "native-vim-xxxtreme-lightning-roulette",
+      "interval_ms": [
+        570,
+        660
+      ],
+      "required": [
+        "2 / 7",
+        "Shortcut: _"
+      ],
+      "witness_at_ms": 580,
+      "passed": true
+    },
+    {
+      "check": "xxxtreme-lightning-roulette Vim chip k previews previous",
+      "scenario_id": "native-vim-xxxtreme-lightning-roulette",
+      "interval_ms": [
+        770,
+        860
+      ],
+      "required": [
+        "1 / 7",
+        "Shortcut: _"
+      ],
+      "witness_at_ms": 770,
+      "passed": true
+    },
+    {
+      "check": "xxxtreme-lightning-roulette Vim chip l previews next",
+      "scenario_id": "native-vim-xxxtreme-lightning-roulette",
+      "interval_ms": [
+        970,
+        1060
+      ],
+      "required": [
+        "2 / 7",
+        "Shortcut: _"
+      ],
+      "witness_at_ms": 970,
+      "passed": true
+    },
+    {
+      "check": "xxxtreme-lightning-roulette Vim navigation restores controls without a wager",
+      "scenario_id": "native-vim-xxxtreme-lightning-roulette",
+      "interval_ms": [
+        2000,
+        2160
+      ],
+      "required": [
+        "Balance $1000.00",
+        "On table $0.00"
+      ],
+      "witness_at_ms": 2010,
+      "passed": true
+    },
+    {
+      "check": "lightning-blackjack Vim chip j previews next without confirmation",
+      "scenario_id": "native-vim-lightning-blackjack",
+      "interval_ms": [
+        570,
+        660
+      ],
+      "required": [
+        "2 / 6",
+        "Shortcut: _"
+      ],
+      "witness_at_ms": 570,
+      "passed": true
+    },
+    {
+      "check": "lightning-blackjack Vim chip k previews previous",
+      "scenario_id": "native-vim-lightning-blackjack",
+      "interval_ms": [
+        770,
+        860
+      ],
+      "required": [
+        "1 / 6",
+        "Shortcut: _"
+      ],
+      "witness_at_ms": 770,
+      "passed": true
+    },
+    {
+      "check": "lightning-blackjack Vim chip l previews next",
+      "scenario_id": "native-vim-lightning-blackjack",
+      "interval_ms": [
+        970,
+        1060
+      ],
+      "required": [
+        "2 / 6",
+        "Shortcut: _"
+      ],
+      "witness_at_ms": 970,
+      "passed": true
+    },
+    {
+      "check": "lightning-blackjack Vim navigation restores controls without a wager",
+      "scenario_id": "native-vim-lightning-blackjack",
+      "interval_ms": [
+        2000,
+        2160
+      ],
+      "required": [
+        "$1000.00"
+      ],
+      "witness_at_ms": 2000,
+      "passed": true
+    },
+    {
+      "check": "lightning-baccarat Vim chip j previews next without confirmation",
+      "scenario_id": "native-vim-lightning-baccarat",
+      "interval_ms": [
+        570,
+        660
+      ],
+      "required": [
+        "2 / 7",
+        "Shortcut: _"
+      ],
+      "witness_at_ms": 570,
+      "passed": true
+    },
+    {
+      "check": "lightning-baccarat Vim chip k previews previous",
+      "scenario_id": "native-vim-lightning-baccarat",
+      "interval_ms": [
+        770,
+        860
+      ],
+      "required": [
+        "1 / 7",
+        "Shortcut: _"
+      ],
+      "witness_at_ms": 770,
+      "passed": true
+    },
+    {
+      "check": "lightning-baccarat Vim chip l previews next",
+      "scenario_id": "native-vim-lightning-baccarat",
+      "interval_ms": [
+        970,
+        1060
+      ],
+      "required": [
+        "2 / 7",
+        "Shortcut: _"
+      ],
+      "witness_at_ms": 970,
+      "passed": true
+    },
+    {
+      "check": "lightning-baccarat Vim navigation restores controls without a wager",
+      "scenario_id": "native-vim-lightning-baccarat",
+      "interval_ms": [
+        2000,
+        2160
+      ],
+      "required": [
+        "Bal $1000.00",
+        "Active $0.00"
+      ],
+      "witness_at_ms": 2000,
+      "passed": true
+    },
+    {
+      "check": "golden-wealth-baccarat Vim chip j previews next without confirmation",
+      "scenario_id": "native-vim-golden-wealth-baccarat",
+      "interval_ms": [
+        570,
+        660
+      ],
+      "required": [
+        "2 / 7",
+        "Shortcut: _"
+      ],
+      "witness_at_ms": 570,
+      "passed": true
+    },
+    {
+      "check": "golden-wealth-baccarat Vim chip k previews previous",
+      "scenario_id": "native-vim-golden-wealth-baccarat",
+      "interval_ms": [
+        770,
+        860
+      ],
+      "required": [
+        "1 / 7",
+        "Shortcut: _"
+      ],
+      "witness_at_ms": 770,
+      "passed": true
+    },
+    {
+      "check": "golden-wealth-baccarat Vim chip l previews next",
+      "scenario_id": "native-vim-golden-wealth-baccarat",
+      "interval_ms": [
+        970,
+        1060
+      ],
+      "required": [
+        "2 / 7",
+        "Shortcut: _"
+      ],
+      "witness_at_ms": 970,
+      "passed": true
+    },
+    {
+      "check": "golden-wealth-baccarat Vim navigation restores controls without a wager",
+      "scenario_id": "native-vim-golden-wealth-baccarat",
+      "interval_ms": [
+        2000,
+        2160
+      ],
+      "required": [
+        "Bal $1000.00",
+        "Active $0.00"
+      ],
+      "witness_at_ms": 2000,
+      "passed": true
+    },
+    {
+      "check": "mega-ball Vim chip j previews next without confirmation",
+      "scenario_id": "native-vim-mega-ball",
+      "interval_ms": [
+        570,
+        660
+      ],
+      "required": [
+        "2 / 12",
+        "Shortcut: _"
+      ],
+      "witness_at_ms": 570,
+      "passed": true
+    },
+    {
+      "check": "mega-ball Vim chip k previews previous",
+      "scenario_id": "native-vim-mega-ball",
+      "interval_ms": [
+        770,
+        860
+      ],
+      "required": [
+        "1 / 12",
+        "Shortcut: _"
+      ],
+      "witness_at_ms": 770,
+      "passed": true
+    },
+    {
+      "check": "mega-ball Vim chip l previews next",
+      "scenario_id": "native-vim-mega-ball",
+      "interval_ms": [
+        970,
+        1060
+      ],
+      "required": [
+        "2 / 12",
+        "Shortcut: _"
+      ],
+      "witness_at_ms": 970,
+      "passed": true
+    },
+    {
+      "check": "dream-catcher Vim chip j previews next without confirmation",
+      "scenario_id": "native-vim-dream-catcher",
+      "interval_ms": [
+        570,
+        660
+      ],
+      "required": [
+        "2 / 7",
+        "Shortcut: _"
+      ],
+      "witness_at_ms": 570,
+      "passed": true
+    },
+    {
+      "check": "dream-catcher Vim chip k previews previous",
+      "scenario_id": "native-vim-dream-catcher",
+      "interval_ms": [
+        770,
+        860
+      ],
+      "required": [
+        "1 / 7",
+        "Shortcut: _"
+      ],
+      "witness_at_ms": 770,
+      "passed": true
+    },
+    {
+      "check": "dream-catcher Vim chip l previews next",
+      "scenario_id": "native-vim-dream-catcher",
+      "interval_ms": [
+        970,
+        1060
+      ],
+      "required": [
+        "2 / 7",
+        "Shortcut: _"
+      ],
+      "witness_at_ms": 970,
+      "passed": true
+    },
+    {
+      "check": "dream-catcher Vim navigation restores controls without a wager",
+      "scenario_id": "native-vim-dream-catcher",
+      "interval_ms": [
+        2000,
+        2160
+      ],
+      "required": [
+        "Balance $1000.00",
+        "On table $0.00"
+      ],
+      "witness_at_ms": 2010,
+      "passed": true
+    },
+    {
+      "check": "dragon-tiger Vim chip j previews next without confirmation",
+      "scenario_id": "native-vim-dragon-tiger",
+      "interval_ms": [
+        570,
+        660
+      ],
+      "required": [
+        "2 / 7",
+        "Shortcut: _"
+      ],
+      "witness_at_ms": 570,
+      "passed": true
+    },
+    {
+      "check": "dragon-tiger Vim chip k previews previous",
+      "scenario_id": "native-vim-dragon-tiger",
+      "interval_ms": [
+        770,
+        860
+      ],
+      "required": [
+        "1 / 7",
+        "Shortcut: _"
+      ],
+      "witness_at_ms": 770,
+      "passed": true
+    },
+    {
+      "check": "dragon-tiger Vim chip l previews next",
+      "scenario_id": "native-vim-dragon-tiger",
+      "interval_ms": [
+        970,
+        1060
+      ],
+      "required": [
+        "2 / 7",
+        "Shortcut: _"
+      ],
+      "witness_at_ms": 970,
+      "passed": true
+    },
+    {
+      "check": "dragon-tiger Vim navigation restores controls without a wager",
+      "scenario_id": "native-vim-dragon-tiger",
+      "interval_ms": [
+        2000,
+        2160
+      ],
+      "required": [
+        "Balance $1000.00",
+        "Active $0.00"
+      ],
+      "witness_at_ms": 2000,
+      "passed": true
+    },
+    {
+      "check": "blackjack Vim chip j previews next without confirmation",
+      "scenario_id": "native-vim-blackjack",
+      "interval_ms": [
+        570,
+        660
+      ],
+      "required": [
+        "2 / 6",
+        "Shortcut: _"
+      ],
+      "witness_at_ms": 570,
+      "passed": true
+    },
+    {
+      "check": "blackjack Vim chip k previews previous",
+      "scenario_id": "native-vim-blackjack",
+      "interval_ms": [
+        770,
+        860
+      ],
+      "required": [
+        "1 / 6",
+        "Shortcut: _"
+      ],
+      "witness_at_ms": 770,
+      "passed": true
+    },
+    {
+      "check": "blackjack Vim chip l previews next",
+      "scenario_id": "native-vim-blackjack",
+      "interval_ms": [
+        970,
+        1060
+      ],
+      "required": [
+        "2 / 6",
+        "Shortcut: _"
+      ],
+      "witness_at_ms": 970,
+      "passed": true
+    },
+    {
+      "check": "blackjack Vim navigation restores controls without a wager",
+      "scenario_id": "native-vim-blackjack",
+      "interval_ms": [
+        2000,
+        2160
+      ],
+      "required": [
+        "$1000.00"
+      ],
+      "witness_at_ms": 2000,
+      "passed": true
+    },
+    {
+      "check": "american-roulette Vim chip j previews next without confirmation",
+      "scenario_id": "native-vim-american-roulette",
+      "interval_ms": [
+        570,
+        660
+      ],
+      "required": [
+        "2 / 7",
+        "Shortcut: _"
+      ],
+      "witness_at_ms": 570,
+      "passed": true
+    },
+    {
+      "check": "american-roulette Vim chip k previews previous",
+      "scenario_id": "native-vim-american-roulette",
+      "interval_ms": [
+        770,
+        860
+      ],
+      "required": [
+        "1 / 7",
+        "Shortcut: _"
+      ],
+      "witness_at_ms": 770,
+      "passed": true
+    },
+    {
+      "check": "american-roulette Vim chip l previews next",
+      "scenario_id": "native-vim-american-roulette",
+      "interval_ms": [
+        970,
+        1060
+      ],
+      "required": [
+        "2 / 7",
+        "Shortcut: _"
+      ],
+      "witness_at_ms": 970,
+      "passed": true
+    },
+    {
+      "check": "american-roulette Vim navigation restores controls without a wager",
+      "scenario_id": "native-vim-american-roulette",
+      "interval_ms": [
+        2000,
+        2160
+      ],
+      "required": [
+        "Balance $1000.00",
+        "On table $0.00"
+      ],
+      "witness_at_ms": 2010,
+      "passed": true
+    },
+    {
+      "scenario_id": "native-baccarat-g-four-target-64-normal",
+      "check": "Banker debit",
+      "interval_ms": [
+        540,
+        630
+      ],
+      "required": [
+        "Balance $975.00",
+        "Active $25.00",
+        "\u25cf$25.00"
+      ],
+      "witness_at_ms": 560,
+      "sequence": 19,
+      "passed": true
+    },
+    {
+      "scenario_id": "native-baccarat-g-four-target-64-normal",
+      "check": "Four target book",
+      "interval_ms": [
+        1950,
+        2150
+      ],
+      "required": [
+        "Balance $972.00",
+        "Active $28.00",
+        "\u25cf$25.00",
+        "s6 \u25cf$1.00"
+      ],
+      "witness_at_ms": 1950,
+      "sequence": 61,
+      "passed": true
+    },
+    {
+      "scenario_id": "native-baccarat-g-four-target-64-normal",
+      "check": "Settled result",
+      "interval_ms": [
+        5200,
+        5350
+      ],
+      "required": [
+        "Balance $974.00",
+        "Active $0.00",
+        "Returned $2.00",
+        "Net -$26.00",
+        "PLAYER \u00b7 WINS",
+        "J\u2666",
+        "9\u2660",
+        "5\u2665",
+        "A\u2660"
+      ],
+      "witness_at_ms": 5230,
+      "sequence": 160,
+      "passed": true
+    },
+    {
+      "scenario_id": "native-baccarat-g-four-target-64-normal",
+      "check": "Four independent receipts",
+      "interval_ms": [
+        5580,
+        5800
+      ],
+      "required": [
+        "Player  WIN",
+        "Banker  LOSS",
+        "Tie     LOSS",
+        "Super 6 LOSS",
+        "$28.00",
+        "-$26.00"
+      ],
+      "witness_at_ms": 5580,
+      "sequence": 173,
+      "passed": true
+    },
+    {
+      "scenario_id": "native-baccarat-g-four-target-64-normal",
+      "check": "Full repeat",
+      "interval_ms": [
+        6450,
+        6600
+      ],
+      "required": [
+        "Balance $946.00",
+        "Active $28.00",
+        "Last R5"
+      ],
+      "witness_at_ms": 6480,
+      "sequence": 203,
+      "passed": true
+    },
+    {
+      "scenario_id": "native-baccarat-g-four-target-64-normal",
+      "check": "Undo preserves completion",
+      "interval_ms": [
+        7200,
+        7450
+      ],
+      "required": [
+        "Balance $974.00",
+        "Active $0.00",
+        "Returned $2.00",
+        "Net -$26.00",
+        "Capture replay complete"
+      ],
+      "witness_at_ms": 7210,
+      "sequence": 226,
+      "passed": true
+    },
+    {
+      "scenario_id": "native-baccarat-g-four-target-64-normal",
+      "check": "Public pending credit",
+      "interval_ms": [
+        4200,
+        4350
+      ],
+      "required": [
+        "Balance $972.00",
+        "Active $28.00",
+        "Return $2.00",
+        "Net -$26.00",
+        "credit pending",
+        "PLAYER \u00b7 WINS"
+      ],
+      "witness_at_ms": 4210,
+      "sequence": 130,
+      "passed": true
+    },
+    {
+      "scenario_id": "native-baccarat-g-four-target-64-reduced",
+      "check": "Banker debit",
+      "interval_ms": [
+        540,
+        630
+      ],
+      "required": [
+        "Balance $975.00",
+        "Active $25.00",
+        "\u25cf$25.00"
+      ],
+      "witness_at_ms": 560,
+      "sequence": 20,
+      "passed": true
+    },
+    {
+      "scenario_id": "native-baccarat-g-four-target-64-reduced",
+      "check": "Four target book",
+      "interval_ms": [
+        1950,
+        2150
+      ],
+      "required": [
+        "Balance $972.00",
+        "Active $28.00",
+        "\u25cf$25.00",
+        "s6 \u25cf$1.00"
+      ],
+      "witness_at_ms": 1980,
+      "sequence": 63,
+      "passed": true
+    },
+    {
+      "scenario_id": "native-baccarat-g-four-target-64-reduced",
+      "check": "Settled result",
+      "interval_ms": [
+        5200,
+        5350
+      ],
+      "required": [
+        "Balance $974.00",
+        "Active $0.00",
+        "Returned $2.00",
+        "Net -$26.00",
+        "PLAYER \u00b7 WINS",
+        "J\u2666",
+        "9\u2660",
+        "5\u2665",
+        "A\u2660"
+      ],
+      "witness_at_ms": 5220,
+      "sequence": 160,
+      "passed": true
+    },
+    {
+      "scenario_id": "native-baccarat-g-four-target-64-reduced",
+      "check": "Four independent receipts",
+      "interval_ms": [
+        5580,
+        5800
+      ],
+      "required": [
+        "Player  WIN",
+        "Banker  LOSS",
+        "Tie     LOSS",
+        "Super 6 LOSS",
+        "$28.00",
+        "-$26.00"
+      ],
+      "witness_at_ms": 5580,
+      "sequence": 172,
+      "passed": true
+    },
+    {
+      "scenario_id": "native-baccarat-g-four-target-64-reduced",
+      "check": "Full repeat",
+      "interval_ms": [
+        6450,
+        6600
+      ],
+      "required": [
+        "Balance $946.00",
+        "Active $28.00",
+        "Last R5"
+      ],
+      "witness_at_ms": 6470,
+      "sequence": 203,
+      "passed": true
+    },
+    {
+      "scenario_id": "native-baccarat-g-four-target-64-reduced",
+      "check": "Undo preserves completion",
+      "interval_ms": [
+        7200,
+        7450
+      ],
+      "required": [
+        "Balance $974.00",
+        "Active $0.00",
+        "Returned $2.00",
+        "Net -$26.00",
+        "Capture replay complete"
+      ],
+      "witness_at_ms": 7210,
+      "sequence": 226,
+      "passed": true
+    },
+    {
+      "scenario_id": "native-baccarat-g-four-target-132-normal",
+      "check": "Banker debit",
+      "interval_ms": [
+        540,
+        630
+      ],
+      "required": [
+        "Balance $975.00",
+        "Active $25.00",
+        "\u25cf$25.00"
+      ],
+      "witness_at_ms": 560,
+      "sequence": 21,
+      "passed": true
+    },
+    {
+      "scenario_id": "native-baccarat-g-four-target-132-normal",
+      "check": "Four target book",
+      "interval_ms": [
+        1950,
+        2150
+      ],
+      "required": [
+        "Balance $972.00",
+        "Active $28.00",
+        "\u25cf$25.00",
+        "s6 \u25cf$1.00"
+      ],
+      "witness_at_ms": 1960,
+      "sequence": 63,
+      "passed": true
+    },
+    {
+      "scenario_id": "native-baccarat-g-four-target-132-normal",
+      "check": "Settled result",
+      "interval_ms": [
+        5200,
+        5350
+      ],
+      "required": [
+        "Balance $974.00",
+        "Active $0.00",
+        "Returned $2.00",
+        "Net -$26.00",
+        "PLAYER \u00b7 WINS",
+        "J\u2666",
+        "9\u2660",
+        "5\u2665",
+        "A\u2660"
+      ],
+      "witness_at_ms": 5210,
+      "sequence": 174,
+      "passed": true
+    },
+    {
+      "scenario_id": "native-baccarat-g-four-target-132-normal",
+      "check": "Four independent receipts",
+      "interval_ms": [
+        5580,
+        5800
+      ],
+      "required": [
+        "Player  WIN",
+        "Banker  LOSS",
+        "Tie     LOSS",
+        "Super 6 LOSS",
+        "$28.00",
+        "-$26.00"
+      ],
+      "witness_at_ms": 5580,
+      "sequence": 192,
+      "passed": true
+    },
+    {
+      "scenario_id": "native-baccarat-g-four-target-132-normal",
+      "check": "Full repeat",
+      "interval_ms": [
+        6450,
+        6600
+      ],
+      "required": [
+        "Balance $946.00",
+        "Active $28.00",
+        "Last R5"
+      ],
+      "witness_at_ms": 6480,
+      "sequence": 226,
+      "passed": true
+    },
+    {
+      "scenario_id": "native-baccarat-g-four-target-132-normal",
+      "check": "Undo preserves completion",
+      "interval_ms": [
+        7200,
+        7450
+      ],
+      "required": [
+        "Balance $974.00",
+        "Active $0.00",
+        "Returned $2.00",
+        "Net -$26.00",
+        "Capture replay complete"
+      ],
+      "witness_at_ms": 7210,
+      "sequence": 248,
+      "passed": true
+    },
+    {
+      "scenario_id": "native-baccarat-g-four-target-132-normal",
+      "check": "Public pending credit",
+      "interval_ms": [
+        4200,
+        4350
+      ],
+      "required": [
+        "Balance $972.00",
+        "Active $28.00",
+        "Return $2.00",
+        "Net -$26.00",
+        "credit pending",
+        "PLAYER \u00b7 WINS"
+      ],
+      "witness_at_ms": 4200,
+      "sequence": 136,
+      "passed": true
+    },
+    {
+      "scenario_id": "native-baccarat-g-four-target-132-reduced",
+      "check": "Banker debit",
+      "interval_ms": [
+        540,
+        630
+      ],
+      "required": [
+        "Balance $975.00",
+        "Active $25.00",
+        "\u25cf$25.00"
+      ],
+      "witness_at_ms": 570,
+      "sequence": 21,
+      "passed": true
+    },
+    {
+      "scenario_id": "native-baccarat-g-four-target-132-reduced",
+      "check": "Four target book",
+      "interval_ms": [
+        1950,
+        2150
+      ],
+      "required": [
+        "Balance $972.00",
+        "Active $28.00",
+        "\u25cf$25.00",
+        "s6 \u25cf$1.00"
+      ],
+      "witness_at_ms": 1960,
+      "sequence": 63,
+      "passed": true
+    },
+    {
+      "scenario_id": "native-baccarat-g-four-target-132-reduced",
+      "check": "Settled result",
+      "interval_ms": [
+        5200,
+        5350
+      ],
+      "required": [
+        "Balance $974.00",
+        "Active $0.00",
+        "Returned $2.00",
+        "Net -$26.00",
+        "PLAYER \u00b7 WINS",
+        "J\u2666",
+        "9\u2660",
+        "5\u2665",
+        "A\u2660"
+      ],
+      "witness_at_ms": 5220,
+      "sequence": 158,
+      "passed": true
+    },
+    {
+      "scenario_id": "native-baccarat-g-four-target-132-reduced",
+      "check": "Four independent receipts",
+      "interval_ms": [
+        5580,
+        5800
+      ],
+      "required": [
+        "Player  WIN",
+        "Banker  LOSS",
+        "Tie     LOSS",
+        "Super 6 LOSS",
+        "$28.00",
+        "-$26.00"
+      ],
+      "witness_at_ms": 5590,
+      "sequence": 175,
+      "passed": true
+    },
+    {
+      "scenario_id": "native-baccarat-g-four-target-132-reduced",
+      "check": "Full repeat",
+      "interval_ms": [
+        6450,
+        6600
+      ],
+      "required": [
+        "Balance $946.00",
+        "Active $28.00",
+        "Last R5"
+      ],
+      "witness_at_ms": 6450,
+      "sequence": 203,
+      "passed": true
+    },
+    {
+      "scenario_id": "native-baccarat-g-four-target-132-reduced",
+      "check": "Undo preserves completion",
+      "interval_ms": [
+        7200,
+        7450
+      ],
+      "required": [
+        "Balance $974.00",
+        "Active $0.00",
+        "Returned $2.00",
+        "Net -$26.00",
+        "Capture replay complete"
+      ],
+      "witness_at_ms": 7220,
+      "sequence": 227,
+      "passed": true
+    }
+  ],
+  "independent_pty": {
+    "path": "pty-cleanup.json",
+    "sha256": "fac12d73db48047059d0de588fc58a69b8dd04a914e7987e1129d0c4fcea36f9",
+    "cases": 48,
+    "passed": 48
+  },
+  "historical_admissions": [
+    {
+      "path": "visual-parity-corrections-committed-admission.json",
+      "scope": "Historical8733 finite admission; retained unmodified"
+    },
+    {
+      "git_commit": "eed0d4c03de3447e2c5d1e24a31a043d7442bbd3",
+      "original_path": "games/validation/index.json",
+      "original_sha256": "4a7dffaa54fa300ee68308ba35da174171086281d91bdfb10b3d3a6631981fd4",
+      "binary_sha256": "20ce6b89796b70a413006772fd9b851a6eee7b5bff462af3929b90d13edde3c3",
+      "process_scenarios": 145,
+      "semantic_checks": 1109,
+      "scope": "Previous full suite admission remains historical; raw captures retained; old resize-index projection is superseded by journal association"
+    },
+    {
+      "git_commit": "2fc3c5a56dbae3715eacc0addce7ff8f1eebf721",
+      "original_path": "games/validation/index.json",
+      "original_sha256": "bc5c57dce694e6a0455d67ffe4f3bbd84944cb1c72e45fd1480bdd18dd74e531",
+      "binary_sha256": "d3067728976cee1eff2da2b159fc20f42f8618f43473c7a1525bd51a6b6ef1d0",
+      "process_scenarios": 48,
+      "semantic_checks": 343,
+      "scope": "Previous48-process collection qualification remains historical; no current count inheritance"
+    },
+    {
+      "git_commit": "774ae8fc720a43a5f8a49ca90e96a8a707634988",
+      "original_path": "games/validation/index.json",
+      "original_sha256": "ffdbe947c92808eeca9377370ac4b2bda2a63a2cacd3f7f48c64dc4bdb35ab78",
+      "binary_sha256": "a6d74f7ef82938ea454802328b1c6279c0458711b8d6f9ce7c082a3f733806f9",
+      "process_scenarios": 32,
+      "semantic_checks": 295,
+      "scope": "Previous32-process/295-check qualification remains historical; no current count inheritance"
+    },
+    {
+      "git_commit": "76a114d44f42e173cdf3541ebb2b532c3a2f6abd",
+      "original_path": "games/validation/index.json",
+      "original_sha256": "11ece46bffeb554cd7496789cdb0d97ad588afc3ed26600f26872041e5defbb2",
+      "binary_sha256": "bf5c91b2ad622c47bfc1975e5b695331705ea7de5d3700105e9c85636be10f4b",
+      "process_scenarios": 36,
+      "semantic_checks": 345,
+      "scope": "Previous36/345 qualification historical; all36 rerun on current binary"
+    },
+    {
+      "git_commit": "e3d01d07138adf123b0078103e3b8e9a99fe5829",
+      "original_path": "games/validation/index.json",
+      "original_sha256": "342ec9d93b73c563b155ef119e76c9beb603a5bdd56315bb8b7f5b9db3b5364b",
+      "binary_sha256": "c0870e71f3f8d0979d56930783a0ab9f3d63a6e5c22510900991eadc6190cfe9",
+      "process_scenarios": 40,
+      "semantic_checks": 417,
+      "scope": "Previous40/417 qualification historical; all40 rerun on new motion binary"
+    },
+    {
+      "git_commit": "719b99858ae4a92d44ebf368c71d64fad7880cba",
+      "original_path": "games/validation/index.json",
+      "original_sha256": "c85c08cbdb5539a4d88d777887735923b438a1746849d78c938e5d15e14e4ddf",
+      "binary_sha256": "8048018228d6e37dfdc8474f5732050d39ed24740a098ff75685a648883e59d0",
+      "process_scenarios": 40,
+      "semantic_checks": 417,
+      "scope": "Previous dice-impact qualification historical; no new Craps ordinary outcomes this increment"
+    },
+    {
+      "git_commit": "615bbb781f9eb70a775ecd027799d0c9ac0a0de9",
+      "original_path": "games/validation/index.json",
+      "original_sha256": "26d67009a4ccaa980bc26eda20b3985db8782e0d2f6f4d5601eb41b6c6a43847",
+      "binary_sha256": "7535625493a641442088c8f2d346c7ed6bc33466fb6e91fd0771b456090f8584",
+      "process_scenarios": 24,
+      "semantic_checks": 141,
+      "scope": "Previous No Commission replay admission historical; all24 journeys rerun on new geometry bytes"
+    }
+  ],
+  "focused_extensions": [
+    {
+      "path": "catalog-comparison/baccarat-card-position-admission.json",
+      "sha256": "edbf464d257b32353dd24d8e0d74c5bc800d494bb9341be04f2b41a71c35018b",
+      "binary_sha256": "7ce25bc9ad88d5254a4b64de647b7fc7e5bec7733f154a8b68bc38b62cd6f628",
+      "scope": "Source-matched card layout and accepted Banker placement; full fidelity open"
+    },
+    {
+      "path": "catalog-comparison/baccarat-g-four-target-admission.json",
+      "sha256": "d6c2ed43bf28b6a618ec7bb2cedfc7f7cc4030abd09b2f869dab1c004b47e6d2",
+      "binary_sha256": "7ce25bc9ad88d5254a4b64de647b7fc7e5bec7733f154a8b68bc38b62cd6f628",
+      "scope": "Four new journeys; financial/public-state parity; source collection/cadence and denomination open"
+    }
+  ],
+  "game_completion_states": [
+    {
+      "game_id": "craps",
+      "enabled_in_binary": true,
+      "required_cases": 1325,
+      "verified_cases": 77,
+      "open_cases": 1248,
+      "closure_counts": {
+        "verified": 77,
+        "open": 1248
+      },
+      "capture": "partial-independent-evidence",
+      "specification": "partial-evidence-linked",
+      "terminal_validation": "290tests pass; prior catalog Vim smoke retained on identical executable; full source/native parity remains open",
+      "verified_by_observation_mode": {
+        "normal-demo": 49,
+        "tutorial": 28
+      },
+      "variants": [
+        {
+          "variant_id": "craps.us-ny.en-GB.usd.rngcraps-795c3bbe",
+          "roster_state": "28-base-and-24-odds-discovered; ordinary-odds-attachments-open",
+          "capture": "partial-ordinary-and-tutorial",
+          "specification": "partial-evidence-linked",
+          "terminal": "playable-capture-linked-slices; full-parity-open",
+          "engine_integration": "deferred-until-eleven-clients",
+          "required_cases": 1325,
+          "verified_by_mode": {
+            "normal-demo": 49,
+            "tutorial": 28
+          }
+        },
+        {
+          "variant_id": "craps.usd.rngcraps-6bbff499",
+          "source_build": "rngcraps.6bbff499",
+          "source_sha256": "7978b174d8bd6140b020819de2e81ed880bd35c11f8fbd8b9d69ae205a28f458",
+          "currency": "USD",
+          "jurisdiction": "Current launcher permitted the ordinary demo; exact jurisdiction not independently retained",
+          "locale": "English visible; exact locale not independently retained",
+          "coverage_ledger": "coverage-6bbff499.json",
+          "required_cases": 1325,
+          "verified_by_mode": {
+            "normal-demo": 63
+          },
+          "remaining_cases": 1262,
+          "capture": "partial-independent-ordinary; no historical build inheritance",
+          "specification": "partial-evidence-linked",
+          "terminal": "Current complete working mixed, wait, odds and mixed slices; full parity open",
+          "engine_integration": "deferred-until-eleven-reference-clients",
+          "open_wallet_restoration": "Come5/DC5 odds point-hit final server100025 and visible99900 diverge; Q-WALLET-SYNC-6BBFF499",
+          "latest_source_extension": "../validation/catalog-comparison/craps-working-mixed-evidence.json"
+        }
+      ],
+      "engine_integration": "deferred-until-all-eleven-reference-clients",
+      "historical_capture_linked_terminal_cases": 47,
+      "independent_newer_build": {
+        "build": "rngcraps.6bbff499",
+        "ordinary_verified": 63,
+        "planned": 1325,
+        "open": 1262
+      }
+    },
+    {
+      "game_id": "baccarat",
+      "enabled_in_binary": true,
+      "required_cases": 382,
+      "verified_cases": 25,
+      "open_cases": 357,
+      "closure_counts": {
+        "open": 357,
+        "verified": 25
+      },
+      "capture": "partial-independent-evidence",
+      "specification": "partial-evidence-linked",
+      "terminal_validation": "290tests,4newREAprocesses/26checks/14SGR plus28retained unchanged-binary journeys/149checks and48same-binary kernelTTY cases; full fidelity open.",
+      "verified_by_observation_mode": {
+        "normal-demo": 25
+      },
+      "variants": [
+        {
+          "variant_id": "baccarat.commission.rngbaccara-f73e7557",
+          "shoes": [
+            "A",
+            "B",
+            "C",
+            "D",
+            "E",
+            "F"
+          ],
+          "enabled_bets": [
+            "Player",
+            "Banker",
+            "Tie",
+            "PlayerPair",
+            "BankerPair",
+            "PerfectPair",
+            "EitherPair",
+            "PlayerBonus",
+            "BankerBonus"
+          ],
+          "capture": "partial; completePlayerlossjourney",
+          "specification": "partial evidence-bound",
+          "terminal": "playableofflinepack; parityopen",
+          "engine_integration": "deferred"
+        },
+        {
+          "variant_id": "baccarat.no-commission.rngbaccara-f73e7557",
+          "shoes": [
+            "G",
+            "H",
+            "I",
+            "J",
+            "K",
+            "L"
+          ],
+          "enabled_bets": [
+            "Player",
+            "Banker",
+            "Tie",
+            "PlayerPair",
+            "BankerPair",
+            "PerfectPair",
+            "EitherPair",
+            "PlayerBonus",
+            "BankerBonus",
+            "SuperSix"
+          ],
+          "roster_authority": "normalinitialGameSetupandhelp; ordinaryNoCommissionplacementnotwitnessed",
+          "capture": "configuration/help-only; normalgameplayopen",
+          "specification": "partial",
+          "terminal": "localconfiguredmode; parityopen",
+          "engine_integration": "deferred"
+        },
+        {
+          "variant_id": "baccarat.commission.rngbaccara-52e67a61",
+          "shoes": [
+            "A"
+          ],
+          "enabled_bets": [
+            "Player",
+            "Banker",
+            "Tie",
+            "PlayerPair",
+            "BankerPair",
+            "PerfectPair",
+            "EitherPair",
+            "PlayerBonus",
+            "BankerBonus"
+          ],
+          "roster_authority": "Actual GameSetup index12 and next policy in GameResult40; SuperSix coefficient does not enable target",
+          "capture": "partial; ordinary Player/PerfectPair half-cap mixed loss and Player-only third card",
+          "specification": "partial evidence-linked",
+          "terminal": "schema2 captured projection; full parity open",
+          "engine_integration": "deferred",
+          "policy_scope": "Observed A9/357 cards -> A10/352; no transition threshold inferred"
+        },
+        {
+          "variant_id": "baccarat.no-commission.rngbaccara-2a68c59a",
+          "shoes": [
+            "G"
+          ],
+          "other_shoes": "H-L independently open",
+          "enabled_bets": [
+            "EitherPair",
+            "Player",
+            "PerfectPair",
+            "BankerBonus",
+            "PlayerPair",
+            "BankerPair",
+            "SuperSix",
+            "PlayerBonus",
+            "Banker",
+            "Tie"
+          ],
+          "capture": "34/214 independent source cases; two ordinary resolved hands including four-targetmixed/actual fullRepeatUndo;180open",
+          "specification": "Named evidence-bound requirements and deliberate adaptations mapped",
+          "terminal": "290tests,4newREAprocesses/26checks/14SGR plus28retained unchanged-binary journeys/149checks and48same-binary kernelTTY cases; full fidelity open.",
+          "engine_integration": "deferred",
+          "coverage": "coverage-2a68c59a-no-commission.json",
+          "coverage_inheritance": "none"
+        }
+      ],
+      "engine_integration": "deferred-until-all-eleven-reference-clients",
+      "historical_capture_linked_terminal_cases": 13,
+      "independent_no_commission_build": {
+        "coverage": "games/baccarat/coverage-2a68c59a-no-commission.json",
+        "ordinary_verified": 34,
+        "required": 214,
+        "open": 180,
+        "inheritance": "none"
+      }
+    },
+    {
+      "game_id": "xxxtreme-lightning-roulette",
+      "enabled_in_binary": true,
+      "required_cases": 679,
+      "verified_cases": 75,
+      "open_cases": 603,
+      "closure_counts": {
+        "open": 603,
+        "verified": 75,
+        "partial": 1
+      },
+      "capture": "partial-independent-evidence",
+      "specification": "partial-evidence-linked",
+      "terminal_validation": "290tests pass; prior catalog Vim smoke retained on identical executable; full source/native parity remains open",
+      "verified_by_observation_mode": {
+        "normal-demo": 75
+      },
+      "variants": [
+        {
+          "variant_id": "xxxtreme-lightning-roulette.USD.14.20260930.071017-2fbb562b",
+          "roster_state": "37straight targets independently accepted;120remaining targets in157base topology inferred",
+          "capture": "partial: original loss and ordinary37straight mixed600x win; transient controls/recovery and source component timing unresolved",
+          "specification": "partial evidence-linked base client and explicit omissions",
+          "terminal": "Implemented;10focused tests and two new packaged37target journeys pass at64x22/132x40 normal/reduced; exact145test/34scenario candidate in ../validation/index.json; full fidelity open",
+          "engine_integration": "not-started",
+          "chip_cents": [
+            10,
+            50,
+            100,
+            500,
+            2500,
+            10000,
+            50000
+          ],
+          "rules_authority": "captured help/config; server randomness undiscovered; local synthetic demonstration only"
+        }
+      ],
+      "engine_integration": "deferred-until-all-eleven-reference-clients",
+      "historical_capture_linked_terminal_cases": 74
+    },
+    {
+      "game_id": "lightning-blackjack",
+      "enabled_in_binary": true,
+      "required_cases": 96,
+      "verified_cases": 16,
+      "open_cases": 80,
+      "closure_counts": {
+        "verified": 16,
+        "open": 80
+      },
+      "capture": "partial-independent-evidence",
+      "specification": "partial-evidence-linked",
+      "terminal_validation": "290tests pass; prior catalog Vim smoke retained on identical executable; full source/native parity remains open",
+      "verified_by_observation_mode": {
+        "normal-demo": 16
+      },
+      "variants": [
+        {
+          "variant_id": "lightning"
+        }
+      ],
+      "engine_integration": "deferred-until-all-eleven-reference-clients",
+      "historical_capture_linked_terminal_cases": 16
+    },
+    {
+      "game_id": "lightning-baccarat",
+      "enabled_in_binary": true,
+      "required_cases": 150,
+      "verified_cases": 56,
+      "open_cases": 94,
+      "closure_counts": {
+        "verified": 56,
+        "open": 94
+      },
+      "capture": "partial-independent-evidence",
+      "specification": "partial-evidence-linked",
+      "terminal_validation": "290tests pass; prior catalog Vim smoke retained on identical executable; full source/native parity remains open",
+      "verified_by_observation_mode": {
+        "normal-demo": 47,
+        "official-description": 6,
+        "static-inference": 3
+      },
+      "variants": [
+        {
+          "variant_id": "lightning-baccarat.usd-commission-A"
+        }
+      ],
+      "engine_integration": "deferred-until-all-eleven-reference-clients",
+      "historical_capture_linked_terminal_cases": 39
+    },
+    {
+      "game_id": "golden-wealth-baccarat",
+      "enabled_in_binary": true,
+      "required_cases": 159,
+      "verified_cases": 55,
+      "open_cases": 94,
+      "closure_counts": {
+        "verified": 55,
+        "open": 94,
+        "not-applicable": 10
+      },
+      "capture": "partial-independent-evidence",
+      "specification": "partial-evidence-linked",
+      "terminal_validation": "290tests pass; prior catalog Vim smoke retained on identical executable; full source/native parity remains open",
+      "verified_by_observation_mode": {
+        "normal-demo": 49,
+        "official-description": 6
+      },
+      "variants": [
+        {
+          "variant_id": "golden-wealth-baccarat.usd-commission-A"
+        }
+      ],
+      "engine_integration": "deferred-until-all-eleven-reference-clients",
+      "historical_capture_linked_terminal_cases": 38
+    },
+    {
+      "game_id": "mega-ball",
+      "enabled_in_binary": true,
+      "required_cases": 119,
+      "verified_cases": 18,
+      "open_cases": 101,
+      "closure_counts": {
+        "verified": 18,
+        "open": 101
+      },
+      "capture": "partial-independent-evidence",
+      "specification": "partial-evidence-linked",
+      "terminal_validation": "290tests pass; prior catalog Vim smoke retained on identical executable; full source/native parity remains open",
+      "verified_by_observation_mode": {
+        "normal-demo": 18
+      },
+      "variants": [
+        {
+          "variant_id": "undiscovered"
+        }
+      ],
+      "engine_integration": "deferred-until-all-eleven-reference-clients",
+      "historical_capture_linked_terminal_cases": 16
+    },
+    {
+      "game_id": "dream-catcher",
+      "enabled_in_binary": true,
+      "required_cases": 109,
+      "verified_cases": 16,
+      "open_cases": 93,
+      "closure_counts": {
+        "open": 93,
+        "verified": 16
+      },
+      "capture": "partial-independent-evidence",
+      "specification": "partial-evidence-linked",
+      "terminal_validation": "290tests pass; prior catalog Vim smoke retained on identical executable; full source/native parity remains open",
+      "verified_by_observation_mode": {
+        "normal-demo": 16
+      },
+      "variants": [
+        {
+          "variant_id": "dream-catcher.USD.2.20261009.082918-f83523c3",
+          "capture": "partial: ordinaryall6 placements+fresh2 mixedsettlement/restoredbetting; continuousNormalframes; multiplierordinarybranchesopen",
+          "specification": "partial evidence-linked capbasis/advancedgaps",
+          "terminal": "implemented bounded client; ordinary fixture-bound native tests linked in coverage/public-projections; full fidelity partial; exact candidate and PTY/process admission in ../validation/index.json",
+          "engine_integration": "not-started",
+          "roster_state": "all6 independentlyplaced; allwin/lossoutcomes+multiplierchainsstillopen",
+          "chip_cents": [
+            10,
+            50,
+            100,
+            500,
+            2500,
+            10000,
+            50000
+          ],
+          "cap_basis": "provisional profitcap20000x/winnerstake andUSD500k; exact servercapbasisunresolved"
+        }
+      ],
+      "engine_integration": "deferred-until-all-eleven-reference-clients",
+      "historical_capture_linked_terminal_cases": 16
+    },
+    {
+      "game_id": "dragon-tiger",
+      "enabled_in_binary": true,
+      "required_cases": 135,
+      "verified_cases": 51,
+      "open_cases": 76,
+      "closure_counts": {
+        "verified": 51,
+        "open": 76,
+        "not-applicable": 8
+      },
+      "capture": "partial-independent-evidence",
+      "specification": "partial-evidence-linked",
+      "terminal_validation": "290tests pass; prior catalog Vim smoke retained on identical executable; full source/native parity remains open",
+      "verified_by_observation_mode": {
+        "normal-demo": 45,
+        "official-description": 5,
+        "static-inference": 1
+      },
+      "variants": [
+        {
+          "variant_id": "dragon-tiger.usd-standard"
+        }
+      ],
+      "engine_integration": "deferred-until-all-eleven-reference-clients",
+      "historical_capture_linked_terminal_cases": 35
+    },
+    {
+      "game_id": "blackjack",
+      "enabled_in_binary": true,
+      "required_cases": 266,
+      "verified_cases": 15,
+      "open_cases": 251,
+      "closure_counts": {
+        "open": 251,
+        "verified": 15
+      },
+      "capture": "partial-independent-evidence",
+      "specification": "partial-evidence-linked",
+      "terminal_validation": "290tests pass; prior catalog Vim smoke retained on identical executable; full source/native parity remains open",
+      "verified_by_observation_mode": {
+        "normal-demo": 15
+      },
+      "variants": [
+        {
+          "variant_id": "standard.24fe2bb4",
+          "source_build": "rngblackja.horizon.24fe2bb4.js",
+          "source_sha256": "e3dbcbc63c110b6f003e9ff01c1f1586b55fe6a5fbb0e9d4449c7b4fe34a3819",
+          "coverage": "coverage.json",
+          "capture": "Historical15/266; independent original source; complete fidelity open"
+        },
+        {
+          "variant_id": "standard.16070952",
+          "source_build": "rngblackja.horizon.16070952.js",
+          "source_sha256": "005c511cb1fc6dfca0ba4063770b8fe72565524c3474b5ef43de1b81e035398f",
+          "coverage": "coverage-16070952.json",
+          "capture": "33/270 scoped cases,237open; two scoped reconciled ordinary sequences: priorHit-bust and five-Main natural/push through early restored controls; Split/safeHit visible-wallet discrepancy remains open",
+          "terminal": "Scoped natural/push, Hit-bust and five-seat Split/safeHit admitted:202tests/104actualREAprocesses/828renderedchecks/48PTY;12actualSGRreadbacks; full fidelity open"
+        }
+      ],
+      "engine_integration": "deferred-until-all-eleven-reference-clients",
+      "historical_capture_linked_terminal_cases": 15
+    },
+    {
+      "game_id": "american-roulette",
+      "enabled_in_binary": true,
+      "required_cases": 683,
+      "verified_cases": 11,
+      "open_cases": 672,
+      "closure_counts": {
+        "open": 672,
+        "verified": 11
+      },
+      "capture": "partial-independent-evidence",
+      "specification": "partial-evidence-linked",
+      "terminal_validation": "290tests pass; prior catalog Vim smoke retained on identical executable; full source/native parity remains open",
+      "verified_by_observation_mode": {
+        "normal-demo": 11
+      },
+      "variants": [
+        {
+          "variant_id": "american-roulette.USD.14.20260930.071017-2fbb562b",
+          "capture": "partial: independent00/mixed0-17-Red losses and Red-Black mixedwin; continuousNormal motion; advanced gaps",
+          "specification": "partial evidence-linked; advanced journeys open",
+          "terminal": "implemented bounded client; ordinary fixture-bound native tests linked in coverage/public-projections; full fidelity partial; exact candidate and PTY/process admission in ../validation/index.json",
+          "engine_integration": "not-started",
+          "roster_state": "159 own American source targets;5 independentlyplaced, 10 targetplacement/outcome rows closed",
+          "chip_cents": [
+            10,
+            50,
+            100,
+            500,
+            2500,
+            10000,
+            50000
+          ],
+          "rules_authority": "own GameSetup/help plus own actualCDN American mapping",
+          "rng_authority": "local uniform demonstration, captured server RNG undiscovered"
+        },
+        {
+          "variant_id": "american-roulette.USD.14.20260930.071017-2fbb562b.a08ff2c9",
+          "main_source_sha256": "35474f95ce7a87192a1954435b38749b613a83a3f142d0b54e7238d2314878c3",
+          "coverage_ledger": "coverage-a08ff2c9.json",
+          "capture": "partial full game: one qualified ordinary two-round Neighbours17/canvasRebet loss journey, exact wallets/fresh results/restored controls; other targets/configurations open",
+          "specification": "Canvas Rebet reserve vs separate Spin, flat continuous wallet/book transitions and target-local cue translation mapped; other controls/cadence open",
+          "terminal": "schema3 continuous source-linked two-round replay and visible accepted/restored target cues admitted in194tests/92processes/682renderedchecks/48PTY; four actual colored-cue readbacks; full fidelity open",
+          "engine_integration": "not-started",
+          "chip_cents": [
+            10,
+            50,
+            100,
+            500,
+            2500,
+            10000,
+            50000
+          ],
+          "coverage_inheritance": "none; historical eleven closures do not transfer",
+          "bet_targets": 159,
+          "neighbour_centre_actions": 38,
+          "neighbour_count_values": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9
+          ]
+        }
+      ],
+      "engine_integration": "deferred-until-all-eleven-reference-clients",
+      "historical_capture_linked_terminal_cases": 11
+    }
+  ],
+  "limits": [
+    "32 finite same-binary journeys:4new+28retained; all preceding331inputs unchanged",
+    "All eleven independent reference packs remain partial",
+    "Primary project comparator/self-review; no full REA cross-medium certification",
+    "Only twelve named G source cases close; diagnostic and failed attempts close none"
+  ]
+}

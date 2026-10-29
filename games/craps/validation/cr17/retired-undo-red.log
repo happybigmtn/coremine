@@ -1,0 +1,51 @@
+   Compiling rustix v1.1.5
+   Compiling rand_core v0.10.1
+   Compiling getrandom v0.4.3
+   Compiling autocfg v1.5.1
+   Compiling fastrand v2.5.0
+   Compiling wait-timeout v0.2.1
+   Compiling num-traits v0.2.19
+   Compiling quick-error v1.2.3
+   Compiling bit-vec v0.10.1
+   Compiling fnv v1.0.7
+   Compiling rand v0.10.3
+   Compiling bit-set v0.11.1
+   Compiling rand_xorshift v0.5.0
+   Compiling chacha20 v0.10.2
+   Compiling regex-syntax v0.8.11
+   Compiling core_detect v1.0.0
+   Compiling unarray v0.1.4
+   Compiling crossterm v0.29.0
+   Compiling tempfile v3.27.0
+   Compiling rusty-fork v0.3.1
+   Compiling proptest v1.12.0
+   Compiling ratatui-crossterm v0.1.2
+   Compiling ratatui v0.30.2
+   Compiling craps-terminal v0.1.0 (/home/edgedev/Projects/edge-worktrees/codex-craps)
+    Finished `test` profile [unoptimized] target(s) in 1m 01s
+     Running tests/economy_craps_retired_undo.rs (/home/edgedev/.cache/edge-targets/codex-craps/debug/deps/economy_craps_retired_undo-98b93010c7866996)
+
+running 2 tests
+
+thread 'stopped_re_admission_cannot_undo_a_retired_identity' (1598487) panicked at tests/economy_craps_retired_undo.rs:102:5:
+assertion `left == right` failed: economy error: the journal quarantined the owner's craps_started event: Rejected { error: "contract state of BookId(0) is invalid: Craps retired identifier reused" }
+  left: 1
+ right: 2
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+test stopped_re_admission_cannot_undo_a_retired_identity ... FAILED
+
+thread 'reopened_stopped_re_admission_cannot_undo_a_retired_identity' (1598486) panicked at tests/economy_craps_retired_undo.rs:102:5:
+assertion `left == right` failed: economy error: the journal quarantined the owner's craps_started event: Rejected { error: "contract state of BookId(0) is invalid: Craps retired identifier reused" }
+  left: 1
+ right: 2
+test reopened_stopped_re_admission_cannot_undo_a_retired_identity ... FAILED
+
+failures:
+
+failures:
+    reopened_stopped_re_admission_cannot_undo_a_retired_identity
+    stopped_re_admission_cannot_undo_a_retired_identity
+
+test result: FAILED. 0 passed; 2 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.64s
+
+error: test failed, to rerun pass `-p craps-terminal --test economy_craps_retired_undo`

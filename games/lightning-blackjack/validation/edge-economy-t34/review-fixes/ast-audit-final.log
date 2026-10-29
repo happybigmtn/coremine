@@ -1,0 +1,50 @@
+{
+  "definition": "Rust AST spans and authored decisions; excludes straight-line ? propagation.",
+  "new_wide_lines": [],
+  "over_limit": [
+    {
+      "path": "src/economy/journal/events.rs",
+      "name": "kind",
+      "line": 469,
+      "end": 494,
+      "physical_lines": 26,
+      "complexity": 22,
+      "counts": {
+        "match alternatives": 21
+      }
+    },
+    {
+      "path": "src/economy/journal/ledger.rs",
+      "name": "apply",
+      "line": 463,
+      "end": 488,
+      "physical_lines": 26,
+      "complexity": 22,
+      "counts": {
+        "match alternatives": 21
+      }
+    },
+    {
+      "path": "src/economy/quote/games.rs",
+      "name": "model_id",
+      "line": 43,
+      "end": 57,
+      "physical_lines": 15,
+      "complexity": 11,
+      "counts": {
+        "match alternatives": 10
+      }
+    },
+    {
+      "path": "tests/economy_custody.rs",
+      "name": "mutate",
+      "line": 1372,
+      "end": 1402,
+      "physical_lines": 31,
+      "complexity": 21,
+      "counts": {
+        "match alternatives": 20
+      }
+    }
+  ]
+}

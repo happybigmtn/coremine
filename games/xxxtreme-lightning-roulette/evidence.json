@@ -1,0 +1,188 @@
+{
+  "schema_version": 1,
+  "installed_rea": {
+    "version": "6.2.0",
+    "schemas": "installed dist/domain/browserObservation.js and webScreenshot.js checked separately",
+    "source_reference_version": "6.4.0",
+    "source_pin": "bb266226707135ad9f181e6c3afd6af0ef62fb22"
+  },
+  "ordinary-v4": {
+    "mode": "normal-demo",
+    "closure": "complete-core-loss-cycle",
+    "speed": "Normal",
+    "reduced_motion": false,
+    "iframe_origin": "https://showcase.evo-games.com",
+    "iframe_path": "/frontend/evo/r2/",
+    "rea_evidence_ids": [
+      "ev_0249ee209e3404b15d3fbfda4bad97b359f88490a1488f86e15428624b30237b",
+      "ev_f8f5184b112ed70fe798cd61cd2ce221ececc522c8148bff519b93ca61ca099f",
+      "ev_c51dc948d3acee6d7eba048dd270ea06244694d4fac3fae761acab00f9841e08",
+      "ev_d3c0635dffbc17ce0b370804c9a19c57d94a455e5b0c01655e6b34da947d4769",
+      "ev_1e002e7baf8ae2a178f000bd39eedfefbe87ae257b0eafb71273ac012184012b",
+      "ev_8f5fa890bfee8922e7e78778045c4ed23c75d831470fcc848a121a030665bbd6"
+    ],
+    "frame_count": 774,
+    "duration_ms": 29840.255519000002,
+    "recording_path": "research/evidence/xxxtreme-lightning-roulette/straight-17-v4/recording.json",
+    "recording_sha256": "1c68ceaf9091aa08cd927648f2ffcf2626a9a4e95912581cdfc1f5bab94b9c39",
+    "network_sha256": "764d1d52244c61c09e27cc2e0044017b260e783d11b2eed6a7e079c894d4df75",
+    "wager": {
+      "visual_number": 17,
+      "server_spot": "20",
+      "mapping_basis": "captured CDN European straight firstId4, number1; number17 maps20",
+      "stake_cents": 10
+    },
+    "result": {
+      "number": 4,
+      "lightning": [
+        {
+          "number": 12,
+          "multiplier": 50
+        },
+        {
+          "number": 5,
+          "multiplier": 50
+        },
+        {
+          "number": 32,
+          "multiplier": 500
+        },
+        {
+          "number": 17,
+          "multiplier": 100
+        },
+        {
+          "number": 2,
+          "multiplier": 100
+        },
+        {
+          "number": 18,
+          "multiplier": 50
+        }
+      ],
+      "chains": [
+        {
+          "from": 5,
+          "to": 2
+        },
+        {
+          "from": 5,
+          "to": 18
+        },
+        {
+          "from": 32,
+          "to": 17
+        }
+      ],
+      "doubles": []
+    },
+    "balance_cents": {
+      "initial": 100000,
+      "after_place": 99990,
+      "settled": 99990
+    },
+    "controls": [
+      "rebet-repeat data-state Default",
+      "rebet-double data-state Default",
+      "active total0 at complete"
+    ],
+    "driver_exception": "controls-restored step had zero attempts and did NOT prove a new wager; complete snapshot independently proves restored Default controls. Backspace during locked animation was ignored. v5 records a corrected native restoration probe.",
+    "native_replay": {
+      "public_projection": "public-projections.json#straight-17-loss",
+      "native_test": {
+        "path": "../../tests/xxxtreme_lightning_roulette.rs",
+        "test": "captured_loss_reconciles_exact_debit_and_settlement",
+        "fixture": "fixtures/straight-17-loss.json",
+        "scope": "USD 1000.00 -> 999.90 -> 999.90; Straight17 loses on fresh4 despite a public chain boost; book empty; repeated finish cannot duplicate history"
+      },
+      "candidate_validation_index": "../validation/index.json",
+      "scope": "Captured fixture replay; not full renderer, timing or browser-controls certification"
+    }
+  },
+  "failed_campaigns": [
+    {
+      "id": "straight-17-v1",
+      "failure": "parent-composed canvas native input produced no debit"
+    },
+    {
+      "id": "straight-17-v2",
+      "failure": "corrected parent-composed input still produced no debit"
+    },
+    {
+      "id": "straight-17-v3",
+      "failure": "round succeeded, but fresh GameResult waiter was anchored after immediate response; retained as partial ordinary witness"
+    }
+  ],
+  "official-description": {
+    "path": "research/evidence/xxxtreme-lightning-roulette/help-v1/help.state.json",
+    "scope": "help payout/limits/bundles/control description; no ordinary branch closure"
+  },
+  "tutorial": "not used or claimed",
+  "static-inference": {
+    "partial": true,
+    "cdn": "https://static.egcdn.com/frontend/evo/r2/js/rngroulett.horizon.preview.a6accfb7.js",
+    "bytes": 1469866,
+    "sha256": "5ccf529ae129df76a9c49b2ffa4c06254b15928c3ab299df690dacd5b077a10b",
+    "scope": "full actual game bundle captured; only mapper/control/variant event snippets analyzed; not a complete module graph"
+  },
+  "synthetic": "local event probabilities and Rust generated branch tests; no server RTP claim",
+  "ordinary-v5-partial": {
+    "mode": "normal-demo",
+    "closure": "partial-driver-readiness-failure",
+    "intended_target": 17,
+    "stake_cents": 10,
+    "outcome": {
+      "balls": [
+        {
+          "number": "17",
+          "multiplier": null
+        }
+      ],
+      "luckyNumbers": [
+        {
+          "number": "5",
+          "multiplier": 600
+        },
+        {
+          "number": "20",
+          "multiplier": 50
+        }
+      ],
+      "luckySplits": {
+        "5": [
+          100,
+          500
+        ]
+      }
+    },
+    "payouts": [
+      {
+        "spot": "20",
+        "amount": 0.1,
+        "payout": 2
+      }
+    ],
+    "balance_cents": 99990,
+    "error": "restore predicate requires TOTAL BET0; winning footer switches to LAST WIN2. No native probe proof obtained.",
+    "private_recording": "research/evidence/xxxtreme-lightning-roulette/straight-17-v5/recording.json"
+  },
+  "ordinary-full-straights-600x-win-001": {
+    "mode": "normal-demo",
+    "closure": "scoped37target debit-and-settlement witness; recovery partial",
+    "report": "../validation/catalog-comparison/xxxtreme-win-followup.json",
+    "report_sha256": "c682bef32d69a2f462c84559f497a27a36714d3683e93badb38815f8306a593d",
+    "fixture": "fixtures/ordinary-full-straights-600x-win-001.json",
+    "fixture_sha256": "ae8c2b98815f954c3e96dd2d6d712e3e309267594caf2e220bc910957141c92c",
+    "actual_rounds": 1,
+    "frames": 612,
+    "network_events": 330,
+    "dropped_events": 0,
+    "timing_patches": false,
+    "outcome_patches": false,
+    "limitations": [
+      "Default controls transient then Disabled/expiry; no ordinary rebet executed",
+      "Distinct100-to600 source visual transition cadence not resolved",
+      "All other36straight winners and nonstraight accepted-target journeys remain open"
+    ]
+  }
+}

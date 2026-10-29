@@ -1,0 +1,12 @@
+   Compiling edge-math v0.1.0 (/home/edgedev/Projects/edge-worktrees/codex-lightning-baccarat/crates/edge-math)
+   Compiling craps-terminal v0.1.0 (/home/edgedev/Projects/edge-worktrees/codex-lightning-baccarat)
+   Compiling edge-table-server v0.1.0 (/home/edgedev/Projects/edge-worktrees/codex-lightning-baccarat/crates/edge-table-server)
+error[E0432]: unresolved import `edge_table_server::games::lightning_baccarat::roads`
+ --> crates/edge-table-server/tests/lightning_baccarat_roads.rs:2:51
+  |
+2 | use edge_table_server::games::lightning_baccarat::roads::{
+  |                                                   ^^^^^ could not find `roads` in `lightning_baccarat`
+
+For more information about this error, try `rustc --explain E0432`.
+error: could not compile `edge-table-server` (test "lightning_baccarat_roads") due to 1 previous error
+warning: build failed, waiting for other jobs to finish...

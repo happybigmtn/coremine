@@ -1,0 +1,242 @@
+{
+  "executable": "/home/r/Coding/Evolution/target/debug/evolution-terminal",
+  "arguments": [
+    "--replay",
+    "games/xxxtreme-lightning-roulette/fixtures/ordinary-full-straights-600x-win-001.json",
+    "--theme",
+    "casino"
+  ],
+  "working_directory": "/home/r/Coding/Evolution",
+  "environment": {
+    "TERM": "xterm-256color",
+    "COLORTERM": "truecolor",
+    "XDG_CONFIG_HOME": "/home/r/Coding/Evolution/research/evidence/terminal/suite-catalog-v6/config"
+  },
+  "terminal": {
+    "columns": 64,
+    "rows": 22,
+    "scrollback": 100
+  },
+  "events": [
+    {
+      "at_ms": 100,
+      "type": "input",
+      "data": "i1\r"
+    },
+    {
+      "at_ms": 250,
+      "type": "input",
+      "data": "b0\r"
+    },
+    {
+      "at_ms": 290,
+      "type": "input",
+      "data": "b1\r"
+    },
+    {
+      "at_ms": 330,
+      "type": "input",
+      "data": "b2\r"
+    },
+    {
+      "at_ms": 370,
+      "type": "input",
+      "data": "b3\r"
+    },
+    {
+      "at_ms": 410,
+      "type": "input",
+      "data": "b4\r"
+    },
+    {
+      "at_ms": 450,
+      "type": "input",
+      "data": "b5\r"
+    },
+    {
+      "at_ms": 490,
+      "type": "input",
+      "data": "b6\r"
+    },
+    {
+      "at_ms": 530,
+      "type": "input",
+      "data": "b7\r"
+    },
+    {
+      "at_ms": 570,
+      "type": "input",
+      "data": "b8\r"
+    },
+    {
+      "at_ms": 610,
+      "type": "input",
+      "data": "b9\r"
+    },
+    {
+      "at_ms": 650,
+      "type": "input",
+      "data": "b10\r"
+    },
+    {
+      "at_ms": 690,
+      "type": "input",
+      "data": "b11\r"
+    },
+    {
+      "at_ms": 730,
+      "type": "input",
+      "data": "b12\r"
+    },
+    {
+      "at_ms": 770,
+      "type": "input",
+      "data": "b13\r"
+    },
+    {
+      "at_ms": 810,
+      "type": "input",
+      "data": "b14\r"
+    },
+    {
+      "at_ms": 850,
+      "type": "input",
+      "data": "b15\r"
+    },
+    {
+      "at_ms": 890,
+      "type": "input",
+      "data": "b16\r"
+    },
+    {
+      "at_ms": 930,
+      "type": "input",
+      "data": "b17\r"
+    },
+    {
+      "at_ms": 970,
+      "type": "input",
+      "data": "b18\r"
+    },
+    {
+      "at_ms": 1010,
+      "type": "input",
+      "data": "b19\r"
+    },
+    {
+      "at_ms": 1050,
+      "type": "input",
+      "data": "b20\r"
+    },
+    {
+      "at_ms": 1090,
+      "type": "input",
+      "data": "b21\r"
+    },
+    {
+      "at_ms": 1130,
+      "type": "input",
+      "data": "b22\r"
+    },
+    {
+      "at_ms": 1170,
+      "type": "input",
+      "data": "b23\r"
+    },
+    {
+      "at_ms": 1210,
+      "type": "input",
+      "data": "b24\r"
+    },
+    {
+      "at_ms": 1250,
+      "type": "input",
+      "data": "b25\r"
+    },
+    {
+      "at_ms": 1290,
+      "type": "input",
+      "data": "b26\r"
+    },
+    {
+      "at_ms": 1330,
+      "type": "input",
+      "data": "b27\r"
+    },
+    {
+      "at_ms": 1370,
+      "type": "input",
+      "data": "b28\r"
+    },
+    {
+      "at_ms": 1410,
+      "type": "input",
+      "data": "b29\r"
+    },
+    {
+      "at_ms": 1450,
+      "type": "input",
+      "data": "b30\r"
+    },
+    {
+      "at_ms": 1490,
+      "type": "input",
+      "data": "b31\r"
+    },
+    {
+      "at_ms": 1530,
+      "type": "input",
+      "data": "b32\r"
+    },
+    {
+      "at_ms": 1570,
+      "type": "input",
+      "data": "b33\r"
+    },
+    {
+      "at_ms": 1610,
+      "type": "input",
+      "data": "b34\r"
+    },
+    {
+      "at_ms": 1650,
+      "type": "input",
+      "data": "b35\r"
+    },
+    {
+      "at_ms": 1690,
+      "type": "input",
+      "data": "b36\r"
+    },
+    {
+      "at_ms": 2000,
+      "type": "input",
+      "data": " "
+    },
+    {
+      "at_ms": 7000,
+      "type": "input",
+      "data": "r"
+    },
+    {
+      "at_ms": 7500,
+      "type": "input",
+      "data": "u"
+    },
+    {
+      "at_ms": 8000,
+      "type": "input",
+      "data": "q"
+    }
+  ],
+  "timeout_ms": 15000,
+  "idle_timeout_ms": 15000,
+  "settle_ms": 150,
+  "limits": {
+    "output_bytes": 15000000,
+    "files": 100,
+    "file_bytes": 1000000,
+    "processes": 100,
+    "filesystem_depth": 2
+  }
+}

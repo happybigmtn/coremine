@@ -1,0 +1,4472 @@
+{
+  "schema_version": 1,
+  "game_id": "mega-ball",
+  "required_next_step": "Independently capture unresolved card-price/control/line/bonus/cap branches and native timing; full reference parity remains open",
+  "cases": [
+    {
+      "case_id": "MB-ordinary-intent",
+      "game_id": "mega-ball",
+      "variant_id": "mega-ball.rngmegabal-f85408b9.demo-usd",
+      "requirement_ids": [
+        "REQ.mega-ball.MB-ordinary-intent"
+      ],
+      "behavioral_group": "ordinary",
+      "priority": 0,
+      "observation_mode": "normal-demo",
+      "closure": "verified",
+      "initial_state": "Demo100000c balance;20c percard;one card",
+      "actions": "Native accepted bundle;per-bundle debit;StartGame;continuous normal BallDrawing\u2192PowerBallDrawing\u2192GameResolved\u2192restored controls",
+      "observed_outcome": "Intended one-card20c target",
+      "evidence": [
+        {
+          "producer": "companion actual game frame/passive receipts/normal screencast",
+          "path": "research/evidence/mega-ball/ordinary-v4"
+        },
+        {
+          "producer": "sanitized projection",
+          "path": "games/mega-ball/fixtures/ordinary-one-card-loss-001.json"
+        },
+        {
+          "producer": "sanitized provenance index",
+          "path": "games/mega-ball/validation/capture-index.json"
+        }
+      ],
+      "source_sha256": "7548031dd3f6f7ea9c1d24ac265301580e690d869c0affc5d4cc6ba6bf9110e2",
+      "terminal_fixture_ids": [
+        "ordinary-one-card-loss-001"
+      ],
+      "implementation_owner": "src/mega_ball",
+      "verifier": {
+        "kind": "focused-native-terminal-test",
+        "named_tests": [
+          "ordinary_capture_reconciles_cards_and_loss"
+        ],
+        "status": "focused-pass-root-reported",
+        "boundary": "Captured fixture projection and local client invariants; no new browser coverage"
+      },
+      "limitations": [
+        "Narrow branch only; reused journey, not independent per-row round",
+        "Named local packaged slices pass; full reference parity remains open"
+      ],
+      "next_evidence": "Remaining controls/outcomes independently captured; exact timing/full branch parity still open",
+      "behavior": "Intended one-card20c target",
+      "priority_label": "P0",
+      "capture_status": "bound-normal",
+      "terminal_status": "implemented-adaptation",
+      "terminal_validation_status": "focused-pass-root-reported",
+      "unresolved_question": null,
+      "terminal_state": "verified-capture-linked",
+      "implementation_digest": "cdc56e38f8ccfd4be9f9bb9d529cda6bc9ae563056a2ca4db448f17949c7a3f0",
+      "candidate_validation": "../validation/index.json"
+    },
+    {
+      "case_id": "MB-ordinary-debit",
+      "game_id": "mega-ball",
+      "variant_id": "mega-ball.rngmegabal-f85408b9.demo-usd",
+      "requirement_ids": [
+        "REQ.mega-ball.MB-ordinary-debit"
+      ],
+      "behavioral_group": "ordinary",
+      "priority": 0,
+      "observation_mode": "normal-demo",
+      "closure": "verified",
+      "initial_state": "Demo100000c balance;20c percard;one card",
+      "actions": "Native accepted bundle;per-bundle debit;StartGame;continuous normal BallDrawing\u2192PowerBallDrawing\u2192GameResolved\u2192restored controls",
+      "observed_outcome": "20c accepted debit1000\u2192999.80",
+      "evidence": [
+        {
+          "producer": "companion actual game frame/passive receipts/normal screencast",
+          "path": "research/evidence/mega-ball/ordinary-v4"
+        },
+        {
+          "producer": "sanitized projection",
+          "path": "games/mega-ball/fixtures/ordinary-one-card-loss-001.json"
+        },
+        {
+          "producer": "sanitized provenance index",
+          "path": "games/mega-ball/validation/capture-index.json"
+        }
+      ],
+      "source_sha256": "7548031dd3f6f7ea9c1d24ac265301580e690d869c0affc5d4cc6ba6bf9110e2",
+      "terminal_fixture_ids": [
+        "ordinary-one-card-loss-001"
+      ],
+      "implementation_owner": "src/mega_ball",
+      "verifier": {
+        "kind": "focused-native-terminal-test",
+        "named_tests": [
+          "ordinary_capture_reconciles_cards_and_loss"
+        ],
+        "status": "focused-pass-root-reported",
+        "boundary": "Captured fixture projection and local client invariants; no new browser coverage"
+      },
+      "limitations": [
+        "Narrow branch only; reused journey, not independent per-row round",
+        "Named local packaged slices pass; full reference parity remains open"
+      ],
+      "next_evidence": "Remaining controls/outcomes independently captured; exact timing/full branch parity still open",
+      "behavior": "20c accepted debit1000\u2192999.80",
+      "priority_label": "P0",
+      "capture_status": "bound-normal",
+      "terminal_status": "implemented-adaptation",
+      "terminal_validation_status": "focused-pass-root-reported",
+      "unresolved_question": null,
+      "terminal_state": "verified-capture-linked",
+      "implementation_digest": "cdc56e38f8ccfd4be9f9bb9d529cda6bc9ae563056a2ca4db448f17949c7a3f0",
+      "candidate_validation": "../validation/index.json"
+    },
+    {
+      "case_id": "MB-ordinary-fresh",
+      "game_id": "mega-ball",
+      "variant_id": "mega-ball.rngmegabal-f85408b9.demo-usd",
+      "requirement_ids": [
+        "REQ.mega-ball.MB-ordinary-fresh"
+      ],
+      "behavioral_group": "ordinary",
+      "priority": 0,
+      "observation_mode": "normal-demo",
+      "closure": "verified",
+      "initial_state": "Demo100000c balance;20c percard;one card",
+      "actions": "Native accepted bundle;per-bundle debit;StartGame;continuous normal BallDrawing\u2192PowerBallDrawing\u2192GameResolved\u2192restored controls",
+      "observed_outcome": "Fresh same-game accepted StartGame",
+      "evidence": [
+        {
+          "producer": "companion actual game frame/passive receipts/normal screencast",
+          "path": "research/evidence/mega-ball/ordinary-v4"
+        },
+        {
+          "producer": "sanitized projection",
+          "path": "games/mega-ball/fixtures/ordinary-one-card-loss-001.json"
+        },
+        {
+          "producer": "sanitized provenance index",
+          "path": "games/mega-ball/validation/capture-index.json"
+        }
+      ],
+      "source_sha256": "7548031dd3f6f7ea9c1d24ac265301580e690d869c0affc5d4cc6ba6bf9110e2",
+      "terminal_fixture_ids": [
+        "ordinary-one-card-loss-001"
+      ],
+      "implementation_owner": "src/mega_ball",
+      "verifier": {
+        "kind": "focused-native-terminal-test",
+        "named_tests": [],
+        "status": "not-independently-tested",
+        "boundary": "Fresh browser round linkage is captured evidence, not independently tested by terminal fixture"
+      },
+      "limitations": [
+        "Narrow branch only; reused journey, not independent per-row round",
+        "Named local packaged slices pass; full reference parity remains open"
+      ],
+      "next_evidence": "Remaining controls/outcomes independently captured; exact timing/full branch parity still open",
+      "behavior": "Fresh same-game accepted StartGame",
+      "priority_label": "P0",
+      "capture_status": "bound-normal",
+      "terminal_status": "implemented-adaptation",
+      "terminal_validation_status": "not-independently-verified",
+      "unresolved_question": null,
+      "terminal_state": "captured-only-native-identity-open"
+    },
+    {
+      "case_id": "MB-ordinary-numbered",
+      "game_id": "mega-ball",
+      "variant_id": "mega-ball.rngmegabal-f85408b9.demo-usd",
+      "requirement_ids": [
+        "REQ.mega-ball.MB-ordinary-numbered"
+      ],
+      "behavioral_group": "ordinary",
+      "priority": 0,
+      "observation_mode": "normal-demo",
+      "closure": "verified",
+      "initial_state": "Demo100000c balance;20c percard;one card",
+      "actions": "Native accepted bundle;per-bundle debit;StartGame;continuous normal BallDrawing\u2192PowerBallDrawing\u2192GameResolved\u2192restored controls",
+      "observed_outcome": "Twenty numbered draws exactorder",
+      "evidence": [
+        {
+          "producer": "companion actual game frame/passive receipts/normal screencast",
+          "path": "research/evidence/mega-ball/ordinary-v4"
+        },
+        {
+          "producer": "sanitized projection",
+          "path": "games/mega-ball/fixtures/ordinary-one-card-loss-001.json"
+        },
+        {
+          "producer": "sanitized provenance index",
+          "path": "games/mega-ball/validation/capture-index.json"
+        }
+      ],
+      "source_sha256": "7548031dd3f6f7ea9c1d24ac265301580e690d869c0affc5d4cc6ba6bf9110e2",
+      "terminal_fixture_ids": [
+        "ordinary-one-card-loss-001"
+      ],
+      "implementation_owner": "src/mega_ball",
+      "verifier": {
+        "kind": "focused-native-terminal-test",
+        "named_tests": [
+          "normal_and_reduced_final_parity_and_public_prefix"
+        ],
+        "status": "focused-pass-root-reported",
+        "boundary": "Captured fixture projection and local client invariants; no new browser coverage"
+      },
+      "limitations": [
+        "Narrow branch only; reused journey, not independent per-row round",
+        "Named local packaged slices pass; full reference parity remains open"
+      ],
+      "next_evidence": "Remaining controls/outcomes independently captured; exact timing/full branch parity still open",
+      "behavior": "Twenty numbered draws exactorder",
+      "priority_label": "P0",
+      "capture_status": "bound-normal",
+      "terminal_status": "implemented-adaptation",
+      "terminal_validation_status": "focused-pass-root-reported",
+      "unresolved_question": null,
+      "terminal_state": "verified-capture-linked",
+      "implementation_digest": "cdc56e38f8ccfd4be9f9bb9d529cda6bc9ae563056a2ca4db448f17949c7a3f0",
+      "candidate_validation": "../validation/index.json"
+    },
+    {
+      "case_id": "MB-ordinary-mega",
+      "game_id": "mega-ball",
+      "variant_id": "mega-ball.rngmegabal-f85408b9.demo-usd",
+      "requirement_ids": [
+        "REQ.mega-ball.MB-ordinary-mega"
+      ],
+      "behavioral_group": "ordinary",
+      "priority": 0,
+      "observation_mode": "normal-demo",
+      "closure": "verified",
+      "initial_state": "Demo100000c balance;20c percard;one card",
+      "actions": "Native accepted bundle;per-bundle debit;StartGame;continuous normal BallDrawing\u2192PowerBallDrawing\u2192GameResolved\u2192restored controls",
+      "observed_outcome": "Mega47\u00d710 publicarrival",
+      "evidence": [
+        {
+          "producer": "companion actual game frame/passive receipts/normal screencast",
+          "path": "research/evidence/mega-ball/ordinary-v4"
+        },
+        {
+          "producer": "sanitized projection",
+          "path": "games/mega-ball/fixtures/ordinary-one-card-loss-001.json"
+        },
+        {
+          "producer": "sanitized provenance index",
+          "path": "games/mega-ball/validation/capture-index.json"
+        }
+      ],
+      "source_sha256": "7548031dd3f6f7ea9c1d24ac265301580e690d869c0affc5d4cc6ba6bf9110e2",
+      "terminal_fixture_ids": [
+        "ordinary-one-card-loss-001"
+      ],
+      "implementation_owner": "src/mega_ball",
+      "verifier": {
+        "kind": "focused-native-terminal-test",
+        "named_tests": [
+          "normal_and_reduced_final_parity_and_public_prefix"
+        ],
+        "status": "focused-pass-root-reported",
+        "boundary": "Captured fixture projection and local client invariants; no new browser coverage"
+      },
+      "limitations": [
+        "Narrow branch only; reused journey, not independent per-row round",
+        "Named local packaged slices pass; full reference parity remains open"
+      ],
+      "next_evidence": "Remaining controls/outcomes independently captured; exact timing/full branch parity still open",
+      "behavior": "Mega47\u00d710 publicarrival",
+      "priority_label": "P0",
+      "capture_status": "bound-normal",
+      "terminal_status": "implemented-adaptation",
+      "terminal_validation_status": "focused-pass-root-reported",
+      "unresolved_question": null,
+      "terminal_state": "verified-capture-linked",
+      "implementation_digest": "cdc56e38f8ccfd4be9f9bb9d529cda6bc9ae563056a2ca4db448f17949c7a3f0",
+      "candidate_validation": "../validation/index.json"
+    },
+    {
+      "case_id": "MB-ordinary-outcome",
+      "game_id": "mega-ball",
+      "variant_id": "mega-ball.rngmegabal-f85408b9.demo-usd",
+      "requirement_ids": [
+        "REQ.mega-ball.MB-ordinary-outcome"
+      ],
+      "behavioral_group": "ordinary",
+      "priority": 0,
+      "observation_mode": "normal-demo",
+      "closure": "verified",
+      "initial_state": "Demo100000c balance;20c percard;one card",
+      "actions": "Native accepted bundle;per-bundle debit;StartGame;continuous normal BallDrawing\u2192PowerBallDrawing\u2192GameResolved\u2192restored controls",
+      "observed_outcome": "No completed winningline",
+      "evidence": [
+        {
+          "producer": "companion actual game frame/passive receipts/normal screencast",
+          "path": "research/evidence/mega-ball/ordinary-v4"
+        },
+        {
+          "producer": "sanitized projection",
+          "path": "games/mega-ball/fixtures/ordinary-one-card-loss-001.json"
+        },
+        {
+          "producer": "sanitized provenance index",
+          "path": "games/mega-ball/validation/capture-index.json"
+        }
+      ],
+      "source_sha256": "7548031dd3f6f7ea9c1d24ac265301580e690d869c0affc5d4cc6ba6bf9110e2",
+      "terminal_fixture_ids": [
+        "ordinary-one-card-loss-001"
+      ],
+      "implementation_owner": "src/mega_ball",
+      "verifier": {
+        "kind": "focused-native-terminal-test",
+        "named_tests": [
+          "ordinary_capture_reconciles_cards_and_loss"
+        ],
+        "status": "focused-pass-root-reported",
+        "boundary": "Captured fixture projection and local client invariants; no new browser coverage"
+      },
+      "limitations": [
+        "Narrow branch only; reused journey, not independent per-row round",
+        "Named local packaged slices pass; full reference parity remains open"
+      ],
+      "next_evidence": "Remaining controls/outcomes independently captured; exact timing/full branch parity still open",
+      "behavior": "No completed winningline",
+      "priority_label": "P0",
+      "capture_status": "bound-normal",
+      "terminal_status": "implemented-adaptation",
+      "terminal_validation_status": "focused-pass-root-reported",
+      "unresolved_question": null,
+      "terminal_state": "verified-capture-linked",
+      "implementation_digest": "cdc56e38f8ccfd4be9f9bb9d529cda6bc9ae563056a2ca4db448f17949c7a3f0",
+      "candidate_validation": "../validation/index.json"
+    },
+    {
+      "case_id": "MB-ordinary-settlement",
+      "game_id": "mega-ball",
+      "variant_id": "mega-ball.rngmegabal-f85408b9.demo-usd",
+      "requirement_ids": [
+        "REQ.mega-ball.MB-ordinary-settlement"
+      ],
+      "behavioral_group": "ordinary",
+      "priority": 0,
+      "observation_mode": "normal-demo",
+      "closure": "verified",
+      "initial_state": "Demo100000c balance;20c percard;one card",
+      "actions": "Native accepted bundle;per-bundle debit;StartGame;continuous normal BallDrawing\u2192PowerBallDrawing\u2192GameResolved\u2192restored controls",
+      "observed_outcome": "gross0/net\u221220c",
+      "evidence": [
+        {
+          "producer": "companion actual game frame/passive receipts/normal screencast",
+          "path": "research/evidence/mega-ball/ordinary-v4"
+        },
+        {
+          "producer": "sanitized projection",
+          "path": "games/mega-ball/fixtures/ordinary-one-card-loss-001.json"
+        },
+        {
+          "producer": "sanitized provenance index",
+          "path": "games/mega-ball/validation/capture-index.json"
+        }
+      ],
+      "source_sha256": "7548031dd3f6f7ea9c1d24ac265301580e690d869c0affc5d4cc6ba6bf9110e2",
+      "terminal_fixture_ids": [
+        "ordinary-one-card-loss-001"
+      ],
+      "implementation_owner": "src/mega_ball",
+      "verifier": {
+        "kind": "focused-native-terminal-test",
+        "named_tests": [
+          "ordinary_capture_reconciles_cards_and_loss"
+        ],
+        "status": "focused-pass-root-reported",
+        "boundary": "Captured fixture projection and local client invariants; no new browser coverage"
+      },
+      "limitations": [
+        "Narrow branch only; reused journey, not independent per-row round",
+        "Named local packaged slices pass; full reference parity remains open"
+      ],
+      "next_evidence": "Remaining controls/outcomes independently captured; exact timing/full branch parity still open",
+      "behavior": "gross0/net\u221220c",
+      "priority_label": "P0",
+      "capture_status": "bound-normal",
+      "terminal_status": "implemented-adaptation",
+      "terminal_validation_status": "focused-pass-root-reported",
+      "unresolved_question": null,
+      "terminal_state": "verified-capture-linked",
+      "implementation_digest": "cdc56e38f8ccfd4be9f9bb9d529cda6bc9ae563056a2ca4db448f17949c7a3f0",
+      "candidate_validation": "../validation/index.json"
+    },
+    {
+      "case_id": "MB-ordinary-balance",
+      "game_id": "mega-ball",
+      "variant_id": "mega-ball.rngmegabal-f85408b9.demo-usd",
+      "requirement_ids": [
+        "REQ.mega-ball.MB-ordinary-balance"
+      ],
+      "behavioral_group": "ordinary",
+      "priority": 0,
+      "observation_mode": "normal-demo",
+      "closure": "verified",
+      "initial_state": "Demo100000c balance;20c percard;one card",
+      "actions": "Native accepted bundle;per-bundle debit;StartGame;continuous normal BallDrawing\u2192PowerBallDrawing\u2192GameResolved\u2192restored controls",
+      "observed_outcome": "Final999.80",
+      "evidence": [
+        {
+          "producer": "companion actual game frame/passive receipts/normal screencast",
+          "path": "research/evidence/mega-ball/ordinary-v4"
+        },
+        {
+          "producer": "sanitized projection",
+          "path": "games/mega-ball/fixtures/ordinary-one-card-loss-001.json"
+        },
+        {
+          "producer": "sanitized provenance index",
+          "path": "games/mega-ball/validation/capture-index.json"
+        }
+      ],
+      "source_sha256": "7548031dd3f6f7ea9c1d24ac265301580e690d869c0affc5d4cc6ba6bf9110e2",
+      "terminal_fixture_ids": [
+        "ordinary-one-card-loss-001"
+      ],
+      "implementation_owner": "src/mega_ball",
+      "verifier": {
+        "kind": "focused-native-terminal-test",
+        "named_tests": [
+          "ordinary_capture_reconciles_cards_and_loss",
+          "normal_and_reduced_final_parity_and_public_prefix"
+        ],
+        "status": "focused-pass-root-reported",
+        "boundary": "Captured fixture projection and local client invariants; no new browser coverage"
+      },
+      "limitations": [
+        "Narrow branch only; reused journey, not independent per-row round",
+        "Named local packaged slices pass; full reference parity remains open"
+      ],
+      "next_evidence": "Remaining controls/outcomes independently captured; exact timing/full branch parity still open",
+      "behavior": "Final999.80",
+      "priority_label": "P0",
+      "capture_status": "bound-normal",
+      "terminal_status": "implemented-adaptation",
+      "terminal_validation_status": "focused-pass-root-reported",
+      "unresolved_question": null,
+      "terminal_state": "verified-capture-linked",
+      "implementation_digest": "cdc56e38f8ccfd4be9f9bb9d529cda6bc9ae563056a2ca4db448f17949c7a3f0",
+      "candidate_validation": "../validation/index.json"
+    },
+    {
+      "case_id": "MB-ordinary-restored",
+      "game_id": "mega-ball",
+      "variant_id": "mega-ball.rngmegabal-f85408b9.demo-usd",
+      "requirement_ids": [
+        "REQ.mega-ball.MB-ordinary-restored"
+      ],
+      "behavioral_group": "ordinary",
+      "priority": 0,
+      "observation_mode": "normal-demo",
+      "closure": "verified",
+      "initial_state": "Demo100000c balance;20c percard;one card",
+      "actions": "Native accepted bundle;per-bundle debit;StartGame;continuous normal BallDrawing\u2192PowerBallDrawing\u2192GameResolved\u2192restored controls",
+      "observed_outcome": "Bundles/Repeat total0 restored",
+      "evidence": [
+        {
+          "producer": "companion actual game frame/passive receipts/normal screencast",
+          "path": "research/evidence/mega-ball/ordinary-v4"
+        },
+        {
+          "producer": "sanitized projection",
+          "path": "games/mega-ball/fixtures/ordinary-one-card-loss-001.json"
+        },
+        {
+          "producer": "sanitized provenance index",
+          "path": "games/mega-ball/validation/capture-index.json"
+        }
+      ],
+      "source_sha256": "7548031dd3f6f7ea9c1d24ac265301580e690d869c0affc5d4cc6ba6bf9110e2",
+      "terminal_fixture_ids": [
+        "ordinary-one-card-loss-001"
+      ],
+      "implementation_owner": "src/mega_ball",
+      "verifier": {
+        "kind": "focused-native-terminal-test",
+        "named_tests": [
+          "ordinary_capture_reconciles_cards_and_loss"
+        ],
+        "status": "focused-pass-root-reported",
+        "boundary": "Captured fixture projection and local client invariants; no new browser coverage"
+      },
+      "limitations": [
+        "Narrow branch only; reused journey, not independent per-row round",
+        "Named local packaged slices pass; full reference parity remains open"
+      ],
+      "next_evidence": "Remaining controls/outcomes independently captured; exact timing/full branch parity still open",
+      "behavior": "Bundles/Repeat total0 restored",
+      "priority_label": "P0",
+      "capture_status": "bound-normal",
+      "terminal_status": "implemented-adaptation",
+      "terminal_validation_status": "focused-pass-root-reported",
+      "unresolved_question": null,
+      "terminal_state": "verified-capture-linked",
+      "implementation_digest": "cdc56e38f8ccfd4be9f9bb9d529cda6bc9ae563056a2ca4db448f17949c7a3f0",
+      "candidate_validation": "../validation/index.json"
+    },
+    {
+      "case_id": "MB-ten-intent",
+      "game_id": "mega-ball",
+      "variant_id": "mega-ball.rngmegabal-f85408b9.demo-usd",
+      "requirement_ids": [
+        "REQ.mega-ball.MB-ten-intent"
+      ],
+      "behavioral_group": "ordinary",
+      "priority": 0,
+      "observation_mode": "normal-demo",
+      "closure": "verified",
+      "initial_state": "Demo100000c balance;20c percard;ten cards",
+      "actions": "Native accepted bundle;per-bundle debit;StartGame;continuous normal BallDrawing\u2192PowerBallDrawing\u2192GameResolved\u2192restored controls",
+      "observed_outcome": "Buy10cards at20c",
+      "evidence": [
+        {
+          "producer": "companion actual game frame/passive receipts/normal screencast",
+          "path": "research/evidence/mega-ball/ordinary-v3"
+        },
+        {
+          "producer": "sanitized projection",
+          "path": "games/mega-ball/fixtures/ordinary-ten-card-win-001.json"
+        },
+        {
+          "producer": "sanitized provenance index",
+          "path": "games/mega-ball/validation/capture-index.json"
+        }
+      ],
+      "source_sha256": "7548031dd3f6f7ea9c1d24ac265301580e690d869c0affc5d4cc6ba6bf9110e2",
+      "terminal_fixture_ids": [
+        "ordinary-ten-card-win-001"
+      ],
+      "implementation_owner": "src/mega_ball",
+      "verifier": {
+        "kind": "focused-native-terminal-test",
+        "named_tests": [
+          "independent_normal_and_boosted_card_returns_are_not_merged"
+        ],
+        "status": "focused-pass-root-reported",
+        "boundary": "Captured fixture projection and local client invariants; no new browser coverage"
+      },
+      "limitations": [
+        "Narrow branch only; reused journey, not independent per-row round",
+        "Complete ordinary winning witness; final restored-footer readiness predicate failed and failure retained",
+        "Named local packaged slices pass; full reference parity remains open"
+      ],
+      "next_evidence": "Remaining controls/outcomes independently captured; exact timing/full branch parity still open",
+      "behavior": "Buy10cards at20c",
+      "priority_label": "P0",
+      "capture_status": "bound-normal-witness-harness-failed",
+      "terminal_status": "implemented-adaptation",
+      "terminal_validation_status": "focused-pass-root-reported",
+      "unresolved_question": null,
+      "terminal_state": "verified-capture-linked",
+      "implementation_digest": "cdc56e38f8ccfd4be9f9bb9d529cda6bc9ae563056a2ca4db448f17949c7a3f0",
+      "candidate_validation": "../validation/index.json"
+    },
+    {
+      "case_id": "MB-ten-debit",
+      "game_id": "mega-ball",
+      "variant_id": "mega-ball.rngmegabal-f85408b9.demo-usd",
+      "requirement_ids": [
+        "REQ.mega-ball.MB-ten-debit"
+      ],
+      "behavioral_group": "ordinary",
+      "priority": 0,
+      "observation_mode": "normal-demo",
+      "closure": "verified",
+      "initial_state": "Demo100000c balance;20c percard;ten cards",
+      "actions": "Native accepted bundle;per-bundle debit;StartGame;continuous normal BallDrawing\u2192PowerBallDrawing\u2192GameResolved\u2192restored controls",
+      "observed_outcome": "$2stake debited",
+      "evidence": [
+        {
+          "producer": "companion actual game frame/passive receipts/normal screencast",
+          "path": "research/evidence/mega-ball/ordinary-v3"
+        },
+        {
+          "producer": "sanitized projection",
+          "path": "games/mega-ball/fixtures/ordinary-ten-card-win-001.json"
+        },
+        {
+          "producer": "sanitized provenance index",
+          "path": "games/mega-ball/validation/capture-index.json"
+        }
+      ],
+      "source_sha256": "7548031dd3f6f7ea9c1d24ac265301580e690d869c0affc5d4cc6ba6bf9110e2",
+      "terminal_fixture_ids": [
+        "ordinary-ten-card-win-001"
+      ],
+      "implementation_owner": "src/mega_ball",
+      "verifier": {
+        "kind": "focused-native-terminal-test",
+        "named_tests": [
+          "delayed_tick_catches_up_and_skip_settles_once"
+        ],
+        "status": "focused-pass-root-reported",
+        "boundary": "Captured fixture projection and local client invariants; no new browser coverage"
+      },
+      "limitations": [
+        "Narrow branch only; reused journey, not independent per-row round",
+        "Complete ordinary winning witness; final restored-footer readiness predicate failed and failure retained",
+        "Named local packaged slices pass; full reference parity remains open"
+      ],
+      "next_evidence": "Remaining controls/outcomes independently captured; exact timing/full branch parity still open",
+      "behavior": "$2stake debited",
+      "priority_label": "P0",
+      "capture_status": "bound-normal-witness-harness-failed",
+      "terminal_status": "implemented-adaptation",
+      "terminal_validation_status": "focused-pass-root-reported",
+      "unresolved_question": null,
+      "terminal_state": "verified-capture-linked",
+      "implementation_digest": "cdc56e38f8ccfd4be9f9bb9d529cda6bc9ae563056a2ca4db448f17949c7a3f0",
+      "candidate_validation": "../validation/index.json"
+    },
+    {
+      "case_id": "MB-ten-fresh",
+      "game_id": "mega-ball",
+      "variant_id": "mega-ball.rngmegabal-f85408b9.demo-usd",
+      "requirement_ids": [
+        "REQ.mega-ball.MB-ten-fresh"
+      ],
+      "behavioral_group": "ordinary",
+      "priority": 0,
+      "observation_mode": "normal-demo",
+      "closure": "verified",
+      "initial_state": "Demo100000c balance;20c percard;ten cards",
+      "actions": "Native accepted bundle;per-bundle debit;StartGame;continuous normal BallDrawing\u2192PowerBallDrawing\u2192GameResolved\u2192restored controls",
+      "observed_outcome": "Ten distinct accepted grids/freshround",
+      "evidence": [
+        {
+          "producer": "companion actual game frame/passive receipts/normal screencast",
+          "path": "research/evidence/mega-ball/ordinary-v3"
+        },
+        {
+          "producer": "sanitized projection",
+          "path": "games/mega-ball/fixtures/ordinary-ten-card-win-001.json"
+        },
+        {
+          "producer": "sanitized provenance index",
+          "path": "games/mega-ball/validation/capture-index.json"
+        }
+      ],
+      "source_sha256": "7548031dd3f6f7ea9c1d24ac265301580e690d869c0affc5d4cc6ba6bf9110e2",
+      "terminal_fixture_ids": [
+        "ordinary-ten-card-win-001"
+      ],
+      "implementation_owner": "src/mega_ball",
+      "verifier": {
+        "kind": "focused-native-terminal-test",
+        "named_tests": [],
+        "status": "not-independently-tested",
+        "boundary": "Fresh browser round linkage is captured evidence, not independently tested by terminal fixture"
+      },
+      "limitations": [
+        "Narrow branch only; reused journey, not independent per-row round",
+        "Complete ordinary winning witness; final restored-footer readiness predicate failed and failure retained",
+        "Named local packaged slices pass; full reference parity remains open"
+      ],
+      "next_evidence": "Remaining controls/outcomes independently captured; exact timing/full branch parity still open",
+      "behavior": "Ten distinct accepted grids/freshround",
+      "priority_label": "P0",
+      "capture_status": "bound-normal-witness-harness-failed",
+      "terminal_status": "implemented-adaptation",
+      "terminal_validation_status": "not-independently-verified",
+      "unresolved_question": null,
+      "terminal_state": "captured-only-native-identity-open"
+    },
+    {
+      "case_id": "MB-ten-win",
+      "game_id": "mega-ball",
+      "variant_id": "mega-ball.rngmegabal-f85408b9.demo-usd",
+      "requirement_ids": [
+        "REQ.mega-ball.MB-ten-win"
+      ],
+      "behavioral_group": "ordinary",
+      "priority": 0,
+      "observation_mode": "normal-demo",
+      "closure": "verified",
+      "initial_state": "Demo100000c balance;20c percard;ten cards",
+      "actions": "Native accepted bundle;per-bundle debit;StartGame;continuous normal BallDrawing\u2192PowerBallDrawing\u2192GameResolved\u2192restored controls",
+      "observed_outcome": "New R2 completesMega44\u00d710 returns200c",
+      "evidence": [
+        {
+          "producer": "companion actual game frame/passive receipts/normal screencast",
+          "path": "research/evidence/mega-ball/ordinary-v3"
+        },
+        {
+          "producer": "sanitized projection",
+          "path": "games/mega-ball/fixtures/ordinary-ten-card-win-001.json"
+        },
+        {
+          "producer": "sanitized provenance index",
+          "path": "games/mega-ball/validation/capture-index.json"
+        }
+      ],
+      "source_sha256": "7548031dd3f6f7ea9c1d24ac265301580e690d869c0affc5d4cc6ba6bf9110e2",
+      "terminal_fixture_ids": [
+        "ordinary-ten-card-win-001"
+      ],
+      "implementation_owner": "src/mega_ball",
+      "verifier": {
+        "kind": "focused-native-terminal-test",
+        "named_tests": [
+          "independent_normal_and_boosted_card_returns_are_not_merged"
+        ],
+        "status": "focused-pass-root-reported",
+        "boundary": "Captured fixture projection and local client invariants; no new browser coverage"
+      },
+      "limitations": [
+        "Narrow branch only; reused journey, not independent per-row round",
+        "Complete ordinary winning witness; final restored-footer readiness predicate failed and failure retained",
+        "Named local packaged slices pass; full reference parity remains open"
+      ],
+      "next_evidence": "Remaining controls/outcomes independently captured; exact timing/full branch parity still open",
+      "behavior": "New R2 completesMega44\u00d710 returns200c",
+      "priority_label": "P0",
+      "capture_status": "bound-normal-witness-harness-failed",
+      "terminal_status": "implemented-adaptation",
+      "terminal_validation_status": "focused-pass-root-reported",
+      "unresolved_question": null,
+      "terminal_state": "verified-capture-linked",
+      "implementation_digest": "cdc56e38f8ccfd4be9f9bb9d529cda6bc9ae563056a2ca4db448f17949c7a3f0",
+      "candidate_validation": "../validation/index.json"
+    },
+    {
+      "case_id": "MB-ten-ordinary",
+      "game_id": "mega-ball",
+      "variant_id": "mega-ball.rngmegabal-f85408b9.demo-usd",
+      "requirement_ids": [
+        "REQ.mega-ball.MB-ten-ordinary"
+      ],
+      "behavioral_group": "ordinary",
+      "priority": 0,
+      "observation_mode": "normal-demo",
+      "closure": "verified",
+      "initial_state": "Demo100000c balance;20c percard;ten cards",
+      "actions": "Native accepted bundle;per-bundle debit;StartGame;continuous normal BallDrawing\u2192PowerBallDrawing\u2192GameResolved\u2192restored controls",
+      "observed_outcome": "Other C4 remains20c though44elsewhere",
+      "evidence": [
+        {
+          "producer": "companion actual game frame/passive receipts/normal screencast",
+          "path": "research/evidence/mega-ball/ordinary-v3"
+        },
+        {
+          "producer": "sanitized projection",
+          "path": "games/mega-ball/fixtures/ordinary-ten-card-win-001.json"
+        },
+        {
+          "producer": "sanitized provenance index",
+          "path": "games/mega-ball/validation/capture-index.json"
+        }
+      ],
+      "source_sha256": "7548031dd3f6f7ea9c1d24ac265301580e690d869c0affc5d4cc6ba6bf9110e2",
+      "terminal_fixture_ids": [
+        "ordinary-ten-card-win-001"
+      ],
+      "implementation_owner": "src/mega_ball",
+      "verifier": {
+        "kind": "focused-native-terminal-test",
+        "named_tests": [
+          "independent_normal_and_boosted_card_returns_are_not_merged"
+        ],
+        "status": "focused-pass-root-reported",
+        "boundary": "Captured fixture projection and local client invariants; no new browser coverage"
+      },
+      "limitations": [
+        "Narrow branch only; reused journey, not independent per-row round",
+        "Complete ordinary winning witness; final restored-footer readiness predicate failed and failure retained",
+        "Named local packaged slices pass; full reference parity remains open"
+      ],
+      "next_evidence": "Remaining controls/outcomes independently captured; exact timing/full branch parity still open",
+      "behavior": "Other C4 remains20c though44elsewhere",
+      "priority_label": "P0",
+      "capture_status": "bound-normal-witness-harness-failed",
+      "terminal_status": "implemented-adaptation",
+      "terminal_validation_status": "focused-pass-root-reported",
+      "unresolved_question": null,
+      "terminal_state": "verified-capture-linked",
+      "implementation_digest": "cdc56e38f8ccfd4be9f9bb9d529cda6bc9ae563056a2ca4db448f17949c7a3f0",
+      "candidate_validation": "../validation/index.json"
+    },
+    {
+      "case_id": "MB-ten-total",
+      "game_id": "mega-ball",
+      "variant_id": "mega-ball.rngmegabal-f85408b9.demo-usd",
+      "requirement_ids": [
+        "REQ.mega-ball.MB-ten-total"
+      ],
+      "behavioral_group": "ordinary",
+      "priority": 0,
+      "observation_mode": "normal-demo",
+      "closure": "verified",
+      "initial_state": "Demo100000c balance;20c percard;ten cards",
+      "actions": "Native accepted bundle;per-bundle debit;StartGame;continuous normal BallDrawing\u2192PowerBallDrawing\u2192GameResolved\u2192restored controls",
+      "observed_outcome": "gross220/net20/final100020c",
+      "evidence": [
+        {
+          "producer": "companion actual game frame/passive receipts/normal screencast",
+          "path": "research/evidence/mega-ball/ordinary-v3"
+        },
+        {
+          "producer": "sanitized projection",
+          "path": "games/mega-ball/fixtures/ordinary-ten-card-win-001.json"
+        },
+        {
+          "producer": "sanitized provenance index",
+          "path": "games/mega-ball/validation/capture-index.json"
+        }
+      ],
+      "source_sha256": "7548031dd3f6f7ea9c1d24ac265301580e690d869c0affc5d4cc6ba6bf9110e2",
+      "terminal_fixture_ids": [
+        "ordinary-ten-card-win-001"
+      ],
+      "implementation_owner": "src/mega_ball",
+      "verifier": {
+        "kind": "focused-native-terminal-test",
+        "named_tests": [
+          "independent_normal_and_boosted_card_returns_are_not_merged",
+          "delayed_tick_catches_up_and_skip_settles_once"
+        ],
+        "status": "focused-pass-root-reported",
+        "boundary": "Captured fixture projection and local client invariants; no new browser coverage"
+      },
+      "limitations": [
+        "Narrow branch only; reused journey, not independent per-row round",
+        "Complete ordinary winning witness; final restored-footer readiness predicate failed and failure retained",
+        "Named local packaged slices pass; full reference parity remains open"
+      ],
+      "next_evidence": "Remaining controls/outcomes independently captured; exact timing/full branch parity still open",
+      "behavior": "gross220/net20/final100020c",
+      "priority_label": "P0",
+      "capture_status": "bound-normal-witness-harness-failed",
+      "terminal_status": "implemented-adaptation",
+      "terminal_validation_status": "focused-pass-root-reported",
+      "unresolved_question": null,
+      "terminal_state": "verified-capture-linked",
+      "implementation_digest": "cdc56e38f8ccfd4be9f9bb9d529cda6bc9ae563056a2ca4db448f17949c7a3f0",
+      "candidate_validation": "../validation/index.json"
+    },
+    {
+      "case_id": "MB-ten-restored",
+      "game_id": "mega-ball",
+      "variant_id": "mega-ball.rngmegabal-f85408b9.demo-usd",
+      "requirement_ids": [
+        "REQ.mega-ball.MB-ten-restored"
+      ],
+      "behavioral_group": "ordinary",
+      "priority": 0,
+      "observation_mode": "normal-demo",
+      "closure": "verified",
+      "initial_state": "Demo100000c balance;20c percard;ten cards",
+      "actions": "Native accepted bundle;per-bundle debit;StartGame;continuous normal BallDrawing\u2192PowerBallDrawing\u2192GameResolved\u2192restored controls",
+      "observed_outcome": "FooterLASTWIN220c/Repeatrestored",
+      "evidence": [
+        {
+          "producer": "companion actual game frame/passive receipts/normal screencast",
+          "path": "research/evidence/mega-ball/ordinary-v3"
+        },
+        {
+          "producer": "sanitized projection",
+          "path": "games/mega-ball/fixtures/ordinary-ten-card-win-001.json"
+        },
+        {
+          "producer": "sanitized provenance index",
+          "path": "games/mega-ball/validation/capture-index.json"
+        }
+      ],
+      "source_sha256": "7548031dd3f6f7ea9c1d24ac265301580e690d869c0affc5d4cc6ba6bf9110e2",
+      "terminal_fixture_ids": [
+        "ordinary-ten-card-win-001"
+      ],
+      "implementation_owner": "src/mega_ball",
+      "verifier": {
+        "kind": "focused-native-terminal-test",
+        "named_tests": [
+          "delayed_tick_catches_up_and_skip_settles_once"
+        ],
+        "status": "focused-pass-root-reported",
+        "boundary": "Captured fixture projection and local client invariants; no new browser coverage"
+      },
+      "limitations": [
+        "Narrow branch only; reused journey, not independent per-row round",
+        "Complete ordinary winning witness; final restored-footer readiness predicate failed and failure retained",
+        "Named local packaged slices pass; full reference parity remains open"
+      ],
+      "next_evidence": "Remaining controls/outcomes independently captured; exact timing/full branch parity still open",
+      "behavior": "FooterLASTWIN220c/Repeatrestored",
+      "priority_label": "P0",
+      "capture_status": "bound-normal-witness-harness-failed",
+      "terminal_status": "implemented-adaptation",
+      "terminal_validation_status": "focused-pass-root-reported",
+      "unresolved_question": null,
+      "terminal_state": "verified-capture-linked",
+      "implementation_digest": "cdc56e38f8ccfd4be9f9bb9d529cda6bc9ae563056a2ca4db448f17949c7a3f0",
+      "candidate_validation": "../validation/index.json"
+    },
+    {
+      "case_id": "MB-buy-1-empty-book",
+      "game_id": "mega-ball",
+      "variant_id": "mega-ball.rngmegabal-f85408b9.demo-usd",
+      "requirement_ids": [
+        "REQ.mega-ball.MB-buy-1-empty-book"
+      ],
+      "observation_mode": "normal-demo",
+      "closure": "open",
+      "initial_state": "Exact ordinary target, stake, book and current public round state require capture",
+      "actions": "Buy1 inempty-book",
+      "observed_outcome": null,
+      "evidence": [],
+      "source_sha256": null,
+      "implementation_owner": "src/mega_ball",
+      "verifier": null,
+      "next_evidence": "Ordinary reference receipt/frame witness required",
+      "behavioral_group": "purchase",
+      "behavior": "Buy1 inempty-book",
+      "priority_label": "P0",
+      "priority": 0,
+      "capture_status": "open",
+      "terminal_status": "implemented-adaptation",
+      "terminal_validation_status": "not-independently-verified",
+      "unresolved_question": "Ordinary reference receipt/frame witness required",
+      "terminal_state": "open"
+    },
+    {
+      "case_id": "MB-buy-1-add-to-book",
+      "game_id": "mega-ball",
+      "variant_id": "mega-ball.rngmegabal-f85408b9.demo-usd",
+      "requirement_ids": [
+        "REQ.mega-ball.MB-buy-1-add-to-book"
+      ],
+      "observation_mode": "normal-demo",
+      "closure": "open",
+      "initial_state": "Exact ordinary target, stake, book and current public round state require capture",
+      "actions": "Buy1 inadd-to-book",
+      "observed_outcome": null,
+      "evidence": [],
+      "source_sha256": null,
+      "implementation_owner": "src/mega_ball",
+      "verifier": null,
+      "next_evidence": "Ordinary reference receipt/frame witness required",
+      "behavioral_group": "purchase",
+      "behavior": "Buy1 inadd-to-book",
+      "priority_label": "P0",
+      "priority": 0,
+      "capture_status": "open",
+      "terminal_status": "implemented-adaptation",
+      "terminal_validation_status": "not-independently-verified",
+      "unresolved_question": "Ordinary reference receipt/frame witness required",
+      "terminal_state": "open"
+    },
+    {
+      "case_id": "MB-buy-1-near-limit",
+      "game_id": "mega-ball",
+      "variant_id": "mega-ball.rngmegabal-f85408b9.demo-usd",
+      "requirement_ids": [
+        "REQ.mega-ball.MB-buy-1-near-limit"
+      ],
+      "observation_mode": "normal-demo",
+      "closure": "open",
+      "initial_state": "Exact ordinary target, stake, book and current public round state require capture",
+      "actions": "Buy1 innear-limit",
+      "observed_outcome": null,
+      "evidence": [],
+      "source_sha256": null,
+      "implementation_owner": "src/mega_ball",
+      "verifier": null,
+      "next_evidence": "Ordinary reference receipt/frame witness required",
+      "behavioral_group": "purchase",
+      "behavior": "Buy1 innear-limit",
+      "priority_label": "P0",
+      "priority": 0,
+      "capture_status": "open",
+      "terminal_status": "implemented-adaptation",
+      "terminal_validation_status": "not-independently-verified",
+      "unresolved_question": "Ordinary reference receipt/frame witness required",
+      "terminal_state": "open"
+    },
+    {
+      "case_id": "MB-buy-10-empty-book",
+      "game_id": "mega-ball",
+      "variant_id": "mega-ball.rngmegabal-f85408b9.demo-usd",
+      "requirement_ids": [
+        "REQ.mega-ball.MB-buy-10-empty-book"
+      ],
+      "observation_mode": "normal-demo",
+      "closure": "open",
+      "initial_state": "Exact ordinary target, stake, book and current public round state require capture",
+      "actions": "Buy10 inempty-book",
+      "observed_outcome": null,
+      "evidence": [],
+      "source_sha256": null,
+      "implementation_owner": "src/mega_ball",
+      "verifier": null,
+      "next_evidence": "Ordinary reference receipt/frame witness required",
+      "behavioral_group": "purchase",
+      "behavior": "Buy10 inempty-book",
+      "priority_label": "P0",
+      "priority": 0,
+      "capture_status": "open",
+      "terminal_status": "implemented-adaptation",
+      "terminal_validation_status": "not-independently-verified",
+      "unresolved_question": "Ordinary reference receipt/frame witness required",
+      "terminal_state": "open"
+    },
+    {
+      "case_id": "MB-buy-10-add-to-book",
+      "game_id": "mega-ball",
+      "variant_id": "mega-ball.rngmegabal-f85408b9.demo-usd",
+      "requirement_ids": [
+        "REQ.mega-ball.MB-buy-10-add-to-book"
+      ],
+      "observation_mode": "normal-demo",
+      "closure": "open",
+      "initial_state": "Exact ordinary target, stake, book and current public round state require capture",
+      "actions": "Buy10 inadd-to-book",
+      "observed_outcome": null,
+      "evidence": [],
+      "source_sha256": null,
+      "implementation_owner": "src/mega_ball",
+      "verifier": null,
+      "next_evidence": "Ordinary reference receipt/frame witness required",
+      "behavioral_group": "purchase",
+      "behavior": "Buy10 inadd-to-book",
+      "priority_label": "P0",
+      "priority": 0,
+      "capture_status": "open",
+      "terminal_status": "implemented-adaptation",
+      "terminal_validation_status": "not-independently-verified",
+      "unresolved_question": "Ordinary reference receipt/frame witness required",
+      "terminal_state": "open"
+    },
+    {
+      "case_id": "MB-buy-10-near-limit",
+      "game_id": "mega-ball",
+      "variant_id": "mega-ball.rngmegabal-f85408b9.demo-usd",
+      "requirement_ids": [
+        "REQ.mega-ball.MB-buy-10-near-limit"
+      ],
+      "observation_mode": "normal-demo",
+      "closure": "open",
+      "initial_state": "Exact ordinary target, stake, book and current public round state require capture",
+      "actions": "Buy10 innear-limit",
+      "observed_outcome": null,
+      "evidence": [],
+      "source_sha256": null,
+      "implementation_owner": "src/mega_ball",
+      "verifier": null,
+      "next_evidence": "Ordinary reference receipt/frame witness required",
+      "behavioral_group": "purchase",
+      "behavior": "Buy10 innear-limit",
+      "priority_label": "P0",
+      "priority": 0,
+      "capture_status": "open",
+      "terminal_status": "implemented-adaptation",
+      "terminal_validation_status": "not-independently-verified",
+      "unresolved_question": "Ordinary reference receipt/frame witness required",
+      "terminal_state": "open"
+    },
+    {
+      "case_id": "MB-buy-25-empty-book",
+      "game_id": "mega-ball",
+      "variant_id": "mega-ball.rngmegabal-f85408b9.demo-usd",
+      "requirement_ids": [
+        "REQ.mega-ball.MB-buy-25-empty-book"
+      ],
+      "observation_mode": "normal-demo",
+      "closure": "open",
+      "initial_state": "Exact ordinary target, stake, book and current public round state require capture",
+      "actions": "Buy25 inempty-book",
+      "observed_outcome": null,
+      "evidence": [],
+      "source_sha256": null,
+      "implementation_owner": "src/mega_ball",
+      "verifier": null,
+      "next_evidence": "Ordinary reference receipt/frame witness required",
+      "behavioral_group": "purchase",
+      "behavior": "Buy25 inempty-book",
+      "priority_label": "P0",
+      "priority": 0,
+      "capture_status": "open",
+      "terminal_status": "implemented-adaptation",
+      "terminal_validation_status": "not-independently-verified",
+      "unresolved_question": "Ordinary reference receipt/frame witness required",
+      "terminal_state": "open"
+    },
+    {
+      "case_id": "MB-buy-25-add-to-book",
+      "game_id": "mega-ball",
+      "variant_id": "mega-ball.rngmegabal-f85408b9.demo-usd",
+      "requirement_ids": [
+        "REQ.mega-ball.MB-buy-25-add-to-book"
+      ],
+      "observation_mode": "normal-demo",
+      "closure": "open",
+      "initial_state": "Exact ordinary target, stake, book and current public round state require capture",
+      "actions": "Buy25 inadd-to-book",
+      "observed_outcome": null,
+      "evidence": [],
+      "source_sha256": null,
+      "implementation_owner": "src/mega_ball",
+      "verifier": null,
+      "next_evidence": "Ordinary reference receipt/frame witness required",
+      "behavioral_group": "purchase",
+      "behavior": "Buy25 inadd-to-book",
+      "priority_label": "P0",
+      "priority": 0,
+      "capture_status": "open",
+      "terminal_status": "implemented-adaptation",
+      "terminal_validation_status": "not-independently-verified",
+      "unresolved_question": "Ordinary reference receipt/frame witness required",
+      "terminal_state": "open"
+    },
+    {
+      "case_id": "MB-buy-25-near-limit",
+      "game_id": "mega-ball",
+      "variant_id": "mega-ball.rngmegabal-f85408b9.demo-usd",
+      "requirement_ids": [
+        "REQ.mega-ball.MB-buy-25-near-limit"
+      ],
+      "observation_mode": "normal-demo",
+      "closure": "open",
+      "initial_state": "Exact ordinary target, stake, book and current public round state require capture",
+      "actions": "Buy25 innear-limit",
+      "observed_outcome": null,
+      "evidence": [],
+      "source_sha256": null,
+      "implementation_owner": "src/mega_ball",
+      "verifier": null,
+      "next_evidence": "Ordinary reference receipt/frame witness required",
+      "behavioral_group": "purchase",
+      "behavior": "Buy25 innear-limit",
+      "priority_label": "P0",
+      "priority": 0,
+      "capture_status": "open",
+      "terminal_status": "implemented-adaptation",
+      "terminal_validation_status": "not-independently-verified",
+      "unresolved_question": "Ordinary reference receipt/frame witness required",
+      "terminal_state": "open"
+    },
+    {
+      "case_id": "MB-buy-100-empty-book",
+      "game_id": "mega-ball",
+      "variant_id": "mega-ball.rngmegabal-f85408b9.demo-usd",
+      "requirement_ids": [
+        "REQ.mega-ball.MB-buy-100-empty-book"
+      ],
+      "observation_mode": "normal-demo",
+      "closure": "open",
+      "initial_state": "Exact ordinary target, stake, book and current public round state require capture",
+      "actions": "Buy100 inempty-book",
+      "observed_outcome": null,
+      "evidence": [],
+      "source_sha256": null,
+      "implementation_owner": "src/mega_ball",
+      "verifier": null,
+      "next_evidence": "Ordinary reference receipt/frame witness required",
+      "behavioral_group": "purchase",
+      "behavior": "Buy100 inempty-book",
+      "priority_label": "P0",
+      "priority": 0,
+      "capture_status": "open",
+      "terminal_status": "implemented-adaptation",
+      "terminal_validation_status": "not-independently-verified",
+      "unresolved_question": "Ordinary reference receipt/frame witness required",
+      "terminal_state": "open"
+    },
+    {
+      "case_id": "MB-buy-100-add-to-book",
+      "game_id": "mega-ball",
+      "variant_id": "mega-ball.rngmegabal-f85408b9.demo-usd",
+      "requirement_ids": [
+        "REQ.mega-ball.MB-buy-100-add-to-book"
+      ],
+      "observation_mode": "normal-demo",
+      "closure": "open",
+      "initial_state": "Exact ordinary target, stake, book and current public round state require capture",
+      "actions": "Buy100 inadd-to-book",
+      "observed_outcome": null,
+      "evidence": [],
+      "source_sha256": null,
+      "implementation_owner": "src/mega_ball",
+      "verifier": null,
+      "next_evidence": "Ordinary reference receipt/frame witness required",
+      "behavioral_group": "purchase",
+      "behavior": "Buy100 inadd-to-book",
+      "priority_label": "P0",
+      "priority": 0,
+      "capture_status": "open",
+      "terminal_status": "implemented-adaptation",
+      "terminal_validation_status": "not-independently-verified",
+      "unresolved_question": "Ordinary reference receipt/frame witness required",
+      "terminal_state": "open"
+    },
+    {
+      "case_id": "MB-buy-100-near-limit",
+      "game_id": "mega-ball",
+      "variant_id": "mega-ball.rngmegabal-f85408b9.demo-usd",
+      "requirement_ids": [
+        "REQ.mega-ball.MB-buy-100-near-limit"
+      ],
+      "observation_mode": "normal-demo",
+      "closure": "open",
+      "initial_state": "Exact ordinary target, stake, book and current public round state require capture",
+      "actions": "Buy100 innear-limit",
+      "observed_outcome": null,
+      "evidence": [],
+      "source_sha256": null,
+      "implementation_owner": "src/mega_ball",
+      "verifier": null,
+      "next_evidence": "Ordinary reference receipt/frame witness required",
+      "behavioral_group": "purchase",
+      "behavior": "Buy100 innear-limit",
+      "priority_label": "P0",
+      "priority": 0,
+      "capture_status": "open",
+      "terminal_status": "implemented-adaptation",
+      "terminal_validation_status": "not-independently-verified",
+      "unresolved_question": "Ordinary reference receipt/frame witness required",
+      "terminal_state": "open"
+    },
+    {
+      "case_id": "MB-stake-1-select-empty",
+      "game_id": "mega-ball",
+      "variant_id": "mega-ball.rngmegabal-f85408b9.demo-usd",
+      "requirement_ids": [
+        "REQ.mega-ball.MB-stake-1-select-empty"
+      ],
+      "observation_mode": "normal-demo",
+      "closure": "open",
+      "initial_state": "Exact ordinary target, stake, book and current public round state require capture",
+      "actions": "1c percardselect-empty",
+      "observed_outcome": null,
+      "evidence": [],
+      "source_sha256": null,
+      "implementation_owner": "src/mega_ball",
+      "verifier": null,
+      "next_evidence": "Ordinary reference receipt/frame witness required",
+      "behavioral_group": "stake",
+      "behavior": "1c percardselect-empty",
+      "priority_label": "P1",
+      "priority": 1,
+      "capture_status": "open",
+      "terminal_status": "implemented-adaptation",
+      "terminal_validation_status": "not-independently-verified",
+      "unresolved_question": "Ordinary reference receipt/frame witness required",
+      "terminal_state": "open"
+    },
+    {
+      "case_id": "MB-stake-1-reprice-book",
+      "game_id": "mega-ball",
+      "variant_id": "mega-ball.rngmegabal-f85408b9.demo-usd",
+      "requirement_ids": [
+        "REQ.mega-ball.MB-stake-1-reprice-book"
+      ],
+      "observation_mode": "normal-demo",
+      "closure": "open",
+      "initial_state": "Exact ordinary target, stake, book and current public round state require capture",
+      "actions": "1c percardreprice-book",
+      "observed_outcome": null,
+      "evidence": [],
+      "source_sha256": null,
+      "implementation_owner": "src/mega_ball",
+      "verifier": null,
+      "next_evidence": "Ordinary reference receipt/frame witness required",
+      "behavioral_group": "stake",
+      "behavior": "1c percardreprice-book",
+      "priority_label": "P1",
+      "priority": 1,
+      "capture_status": "open",
+      "terminal_status": "implemented-adaptation",
+      "terminal_validation_status": "not-independently-verified",
+      "unresolved_question": "Ordinary reference receipt/frame witness required",
+      "terminal_state": "open"
+    },
+    {
+      "case_id": "MB-stake-2-select-empty",
+      "game_id": "mega-ball",
+      "variant_id": "mega-ball.rngmegabal-f85408b9.demo-usd",
+      "requirement_ids": [
+        "REQ.mega-ball.MB-stake-2-select-empty"
+      ],
+      "observation_mode": "normal-demo",
+      "closure": "open",
+      "initial_state": "Exact ordinary target, stake, book and current public round state require capture",
+      "actions": "2c percardselect-empty",
+      "observed_outcome": null,
+      "evidence": [],
+      "source_sha256": null,
+      "implementation_owner": "src/mega_ball",
+      "verifier": null,
+      "next_evidence": "Ordinary reference receipt/frame witness required",
+      "behavioral_group": "stake",
+      "behavior": "2c percardselect-empty",
+      "priority_label": "P1",
+      "priority": 1,
+      "capture_status": "open",
+      "terminal_status": "implemented-adaptation",
+      "terminal_validation_status": "not-independently-verified",
+      "unresolved_question": "Ordinary reference receipt/frame witness required",
+      "terminal_state": "open"
+    },
+    {
+      "case_id": "MB-stake-2-reprice-book",
+      "game_id": "mega-ball",
+      "variant_id": "mega-ball.rngmegabal-f85408b9.demo-usd",
+      "requirement_ids": [
+        "REQ.mega-ball.MB-stake-2-reprice-book"
+      ],
+      "observation_mode": "normal-demo",
+      "closure": "open",
+      "initial_state": "Exact ordinary target, stake, book and current public round state require capture",
+      "actions": "2c percardreprice-book",
+      "observed_outcome": null,
+      "evidence": [],
+      "source_sha256": null,
+      "implementation_owner": "src/mega_ball",
+      "verifier": null,
+      "next_evidence": "Ordinary reference receipt/frame witness required",
+      "behavioral_group": "stake",
+      "behavior": "2c percardreprice-book",
+      "priority_label": "P1",
+      "priority": 1,
+      "capture_status": "open",
+      "terminal_status": "implemented-adaptation",
+      "terminal_validation_status": "not-independently-verified",
+      "unresolved_question": "Ordinary reference receipt/frame witness required",
+      "terminal_state": "open"
+    },
+    {
+      "case_id": "MB-stake-5-select-empty",
+      "game_id": "mega-ball",
+      "variant_id": "mega-ball.rngmegabal-f85408b9.demo-usd",
+      "requirement_ids": [
+        "REQ.mega-ball.MB-stake-5-select-empty"
+      ],
+      "observation_mode": "normal-demo",
+      "closure": "open",
+      "initial_state": "Exact ordinary target, stake, book and current public round state require capture",
+      "actions": "5c percardselect-empty",
+      "observed_outcome": null,
+      "evidence": [],
+      "source_sha256": null,
+      "implementation_owner": "src/mega_ball",
+      "verifier": null,
+      "next_evidence": "Ordinary reference receipt/frame witness required",
+      "behavioral_group": "stake",
+      "behavior": "5c percardselect-empty",
+      "priority_label": "P1",
+      "priority": 1,
+      "capture_status": "open",
+      "terminal_status": "implemented-adaptation",
+      "terminal_validation_status": "not-independently-verified",
+      "unresolved_question": "Ordinary reference receipt/frame witness required",
+      "terminal_state": "open"
+    },
+    {
+      "case_id": "MB-stake-5-reprice-book",
+      "game_id": "mega-ball",
+      "variant_id": "mega-ball.rngmegabal-f85408b9.demo-usd",
+      "requirement_ids": [
+        "REQ.mega-ball.MB-stake-5-reprice-book"
+      ],
+      "observation_mode": "normal-demo",
+      "closure": "open",
+      "initial_state": "Exact ordinary target, stake, book and current public round state require capture",
+      "actions": "5c percardreprice-book",
+      "observed_outcome": null,
+      "evidence": [],
+      "source_sha256": null,
+      "implementation_owner": "src/mega_ball",
+      "verifier": null,
+      "next_evidence": "Ordinary reference receipt/frame witness required",
+      "behavioral_group": "stake",
+      "behavior": "5c percardreprice-book",
+      "priority_label": "P1",
+      "priority": 1,
+      "capture_status": "open",
+      "terminal_status": "implemented-adaptation",
+      "terminal_validation_status": "not-independently-verified",
+      "unresolved_question": "Ordinary reference receipt/frame witness required",
+      "terminal_state": "open"
+    },
+    {
+      "case_id": "MB-stake-10-select-empty",
+      "game_id": "mega-ball",
+      "variant_id": "mega-ball.rngmegabal-f85408b9.demo-usd",
+      "requirement_ids": [
+        "REQ.mega-ball.MB-stake-10-select-empty"
+      ],
+      "observation_mode": "normal-demo",
+      "closure": "open",
+      "initial_state": "Exact ordinary target, stake, book and current public round state require capture",
+      "actions": "10c percardselect-empty",
+      "observed_outcome": null,
+      "evidence": [],
+      "source_sha256": null,
+      "implementation_owner": "src/mega_ball",
+      "verifier": null,
+      "next_evidence": "Ordinary reference receipt/frame witness required",
+      "behavioral_group": "stake",
+      "behavior": "10c percardselect-empty",
+      "priority_label": "P1",
+      "priority": 1,
+      "capture_status": "open",
+      "terminal_status": "implemented-adaptation",
+      "terminal_validation_status": "not-independently-verified",
+      "unresolved_question": "Ordinary reference receipt/frame witness required",
+      "terminal_state": "open"
+    },
+    {
+      "case_id": "MB-stake-10-reprice-book",
+      "game_id": "mega-ball",
+      "variant_id": "mega-ball.rngmegabal-f85408b9.demo-usd",
+      "requirement_ids": [
+        "REQ.mega-ball.MB-stake-10-reprice-book"
+      ],
+      "observation_mode": "normal-demo",
+      "closure": "open",
+      "initial_state": "Exact ordinary target, stake, book and current public round state require capture",
+      "actions": "10c percardreprice-book",
+      "observed_outcome": null,
+      "evidence": [],
+      "source_sha256": null,
+      "implementation_owner": "src/mega_ball",
+      "verifier": null,
+      "next_evidence": "Ordinary reference receipt/frame witness required",
+      "behavioral_group": "stake",
+      "behavior": "10c percardreprice-book",
+      "priority_label": "P1",
+      "priority": 1,
+      "capture_status": "open",
+      "terminal_status": "implemented-adaptation",
+      "terminal_validation_status": "not-independently-verified",
+      "unresolved_question": "Ordinary reference receipt/frame witness required",
+      "terminal_state": "open"
+    },
+    {
+      "case_id": "MB-stake-20-select-empty",
+      "game_id": "mega-ball",
+      "variant_id": "mega-ball.rngmegabal-f85408b9.demo-usd",
+      "requirement_ids": [
+        "REQ.mega-ball.MB-stake-20-select-empty"
+      ],
+      "observation_mode": "normal-demo",
+      "closure": "open",
+      "initial_state": "Exact ordinary target, stake, book and current public round state require capture",
+      "actions": "20c percardselect-empty",
+      "observed_outcome": null,
+      "evidence": [],
+      "source_sha256": null,
+      "implementation_owner": "src/mega_ball",
+      "verifier": null,
+      "next_evidence": "Ordinary reference receipt/frame witness required",
+      "behavioral_group": "stake",
+      "behavior": "20c percardselect-empty",
+      "priority_label": "P1",
+      "priority": 1,
+      "capture_status": "open",
+      "terminal_status": "implemented-adaptation",
+      "terminal_validation_status": "not-independently-verified",
+      "unresolved_question": "Ordinary reference receipt/frame witness required",
+      "terminal_state": "open"
+    },
+    {
+      "case_id": "MB-stake-20-reprice-book",
+      "game_id": "mega-ball",
+      "variant_id": "mega-ball.rngmegabal-f85408b9.demo-usd",
+      "requirement_ids": [
+        "REQ.mega-ball.MB-stake-20-reprice-book"
+      ],
+      "observation_mode": "normal-demo",
+      "closure": "open",
+      "initial_state": "Exact ordinary target, stake, book and current public round state require capture",
+      "actions": "20c percardreprice-book",
+      "observed_outcome": null,
+      "evidence": [],
+      "source_sha256": null,
+      "implementation_owner": "src/mega_ball",
+      "verifier": null,
+      "next_evidence": "Ordinary reference receipt/frame witness required",
+      "behavioral_group": "stake",
+      "behavior": "20c percardreprice-book",
+      "priority_label": "P1",
+      "priority": 1,
+      "capture_status": "open",
+      "terminal_status": "implemented-adaptation",
+      "terminal_validation_status": "not-independently-verified",
+      "unresolved_question": "Ordinary reference receipt/frame witness required",
+      "terminal_state": "open"
+    },
+    {
+      "case_id": "MB-stake-50-select-empty",
+      "game_id": "mega-ball",
+      "variant_id": "mega-ball.rngmegabal-f85408b9.demo-usd",
+      "requirement_ids": [
+        "REQ.mega-ball.MB-stake-50-select-empty"
+      ],
+      "observation_mode": "normal-demo",
+      "closure": "open",
+      "initial_state": "Exact ordinary target, stake, book and current public round state require capture",
+      "actions": "50c percardselect-empty",
+      "observed_outcome": null,
+      "evidence": [],
+      "source_sha256": null,
+      "implementation_owner": "src/mega_ball",
+      "verifier": null,
+      "next_evidence": "Ordinary reference receipt/frame witness required",
+      "behavioral_group": "stake",
+      "behavior": "50c percardselect-empty",
+      "priority_label": "P1",
+      "priority": 1,
+      "capture_status": "open",
+      "terminal_status": "implemented-adaptation",
+      "terminal_validation_status": "not-independently-verified",
+      "unresolved_question": "Ordinary reference receipt/frame witness required",
+      "terminal_state": "open"
+    },
+    {
+      "case_id": "MB-stake-50-reprice-book",
+      "game_id": "mega-ball",
+      "variant_id": "mega-ball.rngmegabal-f85408b9.demo-usd",
+      "requirement_ids": [
+        "REQ.mega-ball.MB-stake-50-reprice-book"
+      ],
+      "observation_mode": "normal-demo",
+      "closure": "open",
+      "initial_state": "Exact ordinary target, stake, book and current public round state require capture",
+      "actions": "50c percardreprice-book",
+      "observed_outcome": null,
+      "evidence": [],
+      "source_sha256": null,
+      "implementation_owner": "src/mega_ball",
+      "verifier": null,
+      "next_evidence": "Ordinary reference receipt/frame witness required",
+      "behavioral_group": "stake",
+      "behavior": "50c percardreprice-book",
+      "priority_label": "P1",
+      "priority": 1,
+      "capture_status": "open",
+      "terminal_status": "implemented-adaptation",
+      "terminal_validation_status": "not-independently-verified",
+      "unresolved_question": "Ordinary reference receipt/frame witness required",
+      "terminal_state": "open"
+    },
+    {
+      "case_id": "MB-stake-100-select-empty",
+      "game_id": "mega-ball",
+      "variant_id": "mega-ball.rngmegabal-f85408b9.demo-usd",
+      "requirement_ids": [
+        "REQ.mega-ball.MB-stake-100-select-empty"
+      ],
+      "observation_mode": "normal-demo",
+      "closure": "open",
+      "initial_state": "Exact ordinary target, stake, book and current public round state require capture",
+      "actions": "100c percardselect-empty",
+      "observed_outcome": null,
+      "evidence": [],
+      "source_sha256": null,
+      "implementation_owner": "src/mega_ball",
+      "verifier": null,
+      "next_evidence": "Ordinary reference receipt/frame witness required",
+      "behavioral_group": "stake",
+      "behavior": "100c percardselect-empty",
+      "priority_label": "P1",
+      "priority": 1,
+      "capture_status": "open",
+      "terminal_status": "implemented-adaptation",
+      "terminal_validation_status": "not-independently-verified",
+      "unresolved_question": "Ordinary reference receipt/frame witness required",
+      "terminal_state": "open"
+    },
+    {
+      "case_id": "MB-stake-100-reprice-book",
+      "game_id": "mega-ball",
+      "variant_id": "mega-ball.rngmegabal-f85408b9.demo-usd",
+      "requirement_ids": [
+        "REQ.mega-ball.MB-stake-100-reprice-book"
+      ],
+      "observation_mode": "normal-demo",
+      "closure": "open",
+      "initial_state": "Exact ordinary target, stake, book and current public round state require capture",
+      "actions": "100c percardreprice-book",
+      "observed_outcome": null,
+      "evidence": [],
+      "source_sha256": null,
+      "implementation_owner": "src/mega_ball",
+      "verifier": null,
+      "next_evidence": "Ordinary reference receipt/frame witness required",
+      "behavioral_group": "stake",
+      "behavior": "100c percardreprice-book",
+      "priority_label": "P1",
+      "priority": 1,
+      "capture_status": "open",
+      "terminal_status": "implemented-adaptation",
+      "terminal_validation_status": "not-independently-verified",
+      "unresolved_question": "Ordinary reference receipt/frame witness required",
+      "terminal_state": "open"
+    },
+    {
+      "case_id": "MB-stake-200-select-empty",
+      "game_id": "mega-ball",
+      "variant_id": "mega-ball.rngmegabal-f85408b9.demo-usd",
+      "requirement_ids": [
+        "REQ.mega-ball.MB-stake-200-select-empty"
+      ],
+      "observation_mode": "normal-demo",
+      "closure": "open",
+      "initial_state": "Exact ordinary target, stake, book and current public round state require capture",
+      "actions": "200c percardselect-empty",
+      "observed_outcome": null,
+      "evidence": [],
+      "source_sha256": null,
+      "implementation_owner": "src/mega_ball",
+      "verifier": null,
+      "next_evidence": "Ordinary reference receipt/frame witness required",
+      "behavioral_group": "stake",
+      "behavior": "200c percardselect-empty",
+      "priority_label": "P1",
+      "priority": 1,
+      "capture_status": "open",
+      "terminal_status": "implemented-adaptation",
+      "terminal_validation_status": "not-independently-verified",
+      "unresolved_question": "Ordinary reference receipt/frame witness required",
+      "terminal_state": "open"
+    },
+    {
+      "case_id": "MB-stake-200-reprice-book",
+      "game_id": "mega-ball",
+      "variant_id": "mega-ball.rngmegabal-f85408b9.demo-usd",
+      "requirement_ids": [
+        "REQ.mega-ball.MB-stake-200-reprice-book"
+      ],
+      "observation_mode": "normal-demo",
+      "closure": "open",
+      "initial_state": "Exact ordinary target, stake, book and current public round state require capture",
+      "actions": "200c percardreprice-book",
+      "observed_outcome": null,
+      "evidence": [],
+      "source_sha256": null,
+      "implementation_owner": "src/mega_ball",
+      "verifier": null,
+      "next_evidence": "Ordinary reference receipt/frame witness required",
+      "behavioral_group": "stake",
+      "behavior": "200c percardreprice-book",
+      "priority_label": "P1",
+      "priority": 1,
+      "capture_status": "open",
+      "terminal_status": "implemented-adaptation",
+      "terminal_validation_status": "not-independently-verified",
+      "unresolved_question": "Ordinary reference receipt/frame witness required",
+      "terminal_state": "open"
+    },
+    {
+      "case_id": "MB-stake-500-select-empty",
+      "game_id": "mega-ball",
+      "variant_id": "mega-ball.rngmegabal-f85408b9.demo-usd",
+      "requirement_ids": [
+        "REQ.mega-ball.MB-stake-500-select-empty"
+      ],
+      "observation_mode": "normal-demo",
+      "closure": "open",
+      "initial_state": "Exact ordinary target, stake, book and current public round state require capture",
+      "actions": "500c percardselect-empty",
+      "observed_outcome": null,
+      "evidence": [],
+      "source_sha256": null,
+      "implementation_owner": "src/mega_ball",
+      "verifier": null,
+      "next_evidence": "Ordinary reference receipt/frame witness required",
+      "behavioral_group": "stake",
+      "behavior": "500c percardselect-empty",
+      "priority_label": "P1",
+      "priority": 1,
+      "capture_status": "open",
+      "terminal_status": "implemented-adaptation",
+      "terminal_validation_status": "not-independently-verified",
+      "unresolved_question": "Ordinary reference receipt/frame witness required",
+      "terminal_state": "open"
+    },
+    {
+      "case_id": "MB-stake-500-reprice-book",
+      "game_id": "mega-ball",
+      "variant_id": "mega-ball.rngmegabal-f85408b9.demo-usd",
+      "requirement_ids": [
+        "REQ.mega-ball.MB-stake-500-reprice-book"
+      ],
+      "observation_mode": "normal-demo",
+      "closure": "open",
+      "initial_state": "Exact ordinary target, stake, book and current public round state require capture",
+      "actions": "500c percardreprice-book",
+      "observed_outcome": null,
+      "evidence": [],
+      "source_sha256": null,
+      "implementation_owner": "src/mega_ball",
+      "verifier": null,
+      "next_evidence": "Ordinary reference receipt/frame witness required",
+      "behavioral_group": "stake",
+      "behavior": "500c percardreprice-book",
+      "priority_label": "P1",
+      "priority": 1,
+      "capture_status": "open",
+      "terminal_status": "implemented-adaptation",
+      "terminal_validation_status": "not-independently-verified",
+      "unresolved_question": "Ordinary reference receipt/frame witness required",
+      "terminal_state": "open"
+    },
+    {
+      "case_id": "MB-stake-1000-select-empty",
+      "game_id": "mega-ball",
+      "variant_id": "mega-ball.rngmegabal-f85408b9.demo-usd",
+      "requirement_ids": [
+        "REQ.mega-ball.MB-stake-1000-select-empty"
+      ],
+      "observation_mode": "normal-demo",
+      "closure": "open",
+      "initial_state": "Exact ordinary target, stake, book and current public round state require capture",
+      "actions": "1000c percardselect-empty",
+      "observed_outcome": null,
+      "evidence": [],
+      "source_sha256": null,
+      "implementation_owner": "src/mega_ball",
+      "verifier": null,
+      "next_evidence": "Ordinary reference receipt/frame witness required",
+      "behavioral_group": "stake",
+      "behavior": "1000c percardselect-empty",
+      "priority_label": "P1",
+      "priority": 1,
+      "capture_status": "open",
+      "terminal_status": "implemented-adaptation",
+      "terminal_validation_status": "not-independently-verified",
+      "unresolved_question": "Ordinary reference receipt/frame witness required",
+      "terminal_state": "open"
+    },
+    {
+      "case_id": "MB-stake-1000-reprice-book",
+      "game_id": "mega-ball",
+      "variant_id": "mega-ball.rngmegabal-f85408b9.demo-usd",
+      "requirement_ids": [
+        "REQ.mega-ball.MB-stake-1000-reprice-book"
+      ],
+      "observation_mode": "normal-demo",
+      "closure": "open",
+      "initial_state": "Exact ordinary target, stake, book and current public round state require capture",
+      "actions": "1000c percardreprice-book",
+      "observed_outcome": null,
+      "evidence": [],
+      "source_sha256": null,
+      "implementation_owner": "src/mega_ball",
+      "verifier": null,
+      "next_evidence": "Ordinary reference receipt/frame witness required",
+      "behavioral_group": "stake",
+      "behavior": "1000c percardreprice-book",
+      "priority_label": "P1",
+      "priority": 1,
+      "capture_status": "open",
+      "terminal_status": "implemented-adaptation",
+      "terminal_validation_status": "not-independently-verified",
+      "unresolved_question": "Ordinary reference receipt/frame witness required",
+      "terminal_state": "open"
+    },
+    {
+      "case_id": "MB-stake-2500-select-empty",
+      "game_id": "mega-ball",
+      "variant_id": "mega-ball.rngmegabal-f85408b9.demo-usd",
+      "requirement_ids": [
+        "REQ.mega-ball.MB-stake-2500-select-empty"
+      ],
+      "observation_mode": "normal-demo",
+      "closure": "open",
+      "initial_state": "Exact ordinary target, stake, book and current public round state require capture",
+      "actions": "2500c percardselect-empty",
+      "observed_outcome": null,
+      "evidence": [],
+      "source_sha256": null,
+      "implementation_owner": "src/mega_ball",
+      "verifier": null,
+      "next_evidence": "Ordinary reference receipt/frame witness required",
+      "behavioral_group": "stake",
+      "behavior": "2500c percardselect-empty",
+      "priority_label": "P1",
+      "priority": 1,
+      "capture_status": "open",
+      "terminal_status": "implemented-adaptation",
+      "terminal_validation_status": "not-independently-verified",
+      "unresolved_question": "Ordinary reference receipt/frame witness required",
+      "terminal_state": "open"
+    },
+    {
+      "case_id": "MB-stake-2500-reprice-book",
+      "game_id": "mega-ball",
+      "variant_id": "mega-ball.rngmegabal-f85408b9.demo-usd",
+      "requirement_ids": [
+        "REQ.mega-ball.MB-stake-2500-reprice-book"
+      ],
+      "observation_mode": "normal-demo",
+      "closure": "open",
+      "initial_state": "Exact ordinary target, stake, book and current public round state require capture",
+      "actions": "2500c percardreprice-book",
+      "observed_outcome": null,
+      "evidence": [],
+      "source_sha256": null,
+      "implementation_owner": "src/mega_ball",
+      "verifier": null,
+      "next_evidence": "Ordinary reference receipt/frame witness required",
+      "behavioral_group": "stake",
+      "behavior": "2500c percardreprice-book",
+      "priority_label": "P1",
+      "priority": 1,
+      "capture_status": "open",
+      "terminal_status": "implemented-adaptation",
+      "terminal_validation_status": "not-independently-verified",
+      "unresolved_question": "Ordinary reference receipt/frame witness required",
+      "terminal_state": "open"
+    },
+    {
+      "case_id": "MB-stake-10000-select-empty",
+      "game_id": "mega-ball",
+      "variant_id": "mega-ball.rngmegabal-f85408b9.demo-usd",
+      "requirement_ids": [
+        "REQ.mega-ball.MB-stake-10000-select-empty"
+      ],
+      "observation_mode": "normal-demo",
+      "closure": "open",
+      "initial_state": "Exact ordinary target, stake, book and current public round state require capture",
+      "actions": "10000c percardselect-empty",
+      "observed_outcome": null,
+      "evidence": [],
+      "source_sha256": null,
+      "implementation_owner": "src/mega_ball",
+      "verifier": null,
+      "next_evidence": "Ordinary reference receipt/frame witness required",
+      "behavioral_group": "stake",
+      "behavior": "10000c percardselect-empty",
+      "priority_label": "P1",
+      "priority": 1,
+      "capture_status": "open",
+      "terminal_status": "implemented-adaptation",
+      "terminal_validation_status": "not-independently-verified",
+      "unresolved_question": "Ordinary reference receipt/frame witness required",
+      "terminal_state": "open"
+    },
+    {
+      "case_id": "MB-stake-10000-reprice-book",
+      "game_id": "mega-ball",
+      "variant_id": "mega-ball.rngmegabal-f85408b9.demo-usd",
+      "requirement_ids": [
+        "REQ.mega-ball.MB-stake-10000-reprice-book"
+      ],
+      "observation_mode": "normal-demo",
+      "closure": "open",
+      "initial_state": "Exact ordinary target, stake, book and current public round state require capture",
+      "actions": "10000c percardreprice-book",
+      "observed_outcome": null,
+      "evidence": [],
+      "source_sha256": null,
+      "implementation_owner": "src/mega_ball",
+      "verifier": null,
+      "next_evidence": "Ordinary reference receipt/frame witness required",
+      "behavioral_group": "stake",
+      "behavior": "10000c percardreprice-book",
+      "priority_label": "P1",
+      "priority": 1,
+      "capture_status": "open",
+      "terminal_status": "implemented-adaptation",
+      "terminal_validation_status": "not-independently-verified",
+      "unresolved_question": "Ordinary reference receipt/frame witness required",
+      "terminal_state": "open"
+    },
+    {
+      "case_id": "MB-control-undo-one",
+      "game_id": "mega-ball",
+      "variant_id": "mega-ball.rngmegabal-f85408b9.demo-usd",
+      "requirement_ids": [
+        "REQ.mega-ball.MB-control-undo-one"
+      ],
+      "observation_mode": "normal-demo",
+      "closure": "open",
+      "initial_state": "Exact ordinary target, stake, book and current public round state require capture",
+      "actions": "undo-one",
+      "observed_outcome": null,
+      "evidence": [],
+      "source_sha256": null,
+      "implementation_owner": "src/mega_ball",
+      "verifier": null,
+      "next_evidence": "Ordinary reference receipt/frame witness required",
+      "behavioral_group": "control",
+      "behavior": "undo-one",
+      "priority_label": "P1",
+      "priority": 1,
+      "capture_status": "open",
+      "terminal_status": "implemented-adaptation",
+      "terminal_validation_status": "not-independently-verified",
+      "unresolved_question": "Ordinary reference receipt/frame witness required",
+      "terminal_state": "open"
+    },
+    {
+      "case_id": "MB-control-undo-mixed-bundles",
+      "game_id": "mega-ball",
+      "variant_id": "mega-ball.rngmegabal-f85408b9.demo-usd",
+      "requirement_ids": [
+        "REQ.mega-ball.MB-control-undo-mixed-bundles"
+      ],
+      "observation_mode": "normal-demo",
+      "closure": "open",
+      "initial_state": "Exact ordinary target, stake, book and current public round state require capture",
+      "actions": "undo-mixed-bundles",
+      "observed_outcome": null,
+      "evidence": [],
+      "source_sha256": null,
+      "implementation_owner": "src/mega_ball",
+      "verifier": null,
+      "next_evidence": "Ordinary reference receipt/frame witness required",
+      "behavioral_group": "control",
+      "behavior": "undo-mixed-bundles",
+      "priority_label": "P1",
+      "priority": 1,
+      "capture_status": "open",
+      "terminal_status": "implemented-adaptation",
+      "terminal_validation_status": "not-independently-verified",
+      "unresolved_question": "Ordinary reference receipt/frame witness required",
+      "terminal_state": "open"
+    },
+    {
+      "case_id": "MB-control-undo-all",
+      "game_id": "mega-ball",
+      "variant_id": "mega-ball.rngmegabal-f85408b9.demo-usd",
+      "requirement_ids": [
+        "REQ.mega-ball.MB-control-undo-all"
+      ],
+      "observation_mode": "normal-demo",
+      "closure": "open",
+      "initial_state": "Exact ordinary target, stake, book and current public round state require capture",
+      "actions": "undo-all",
+      "observed_outcome": null,
+      "evidence": [],
+      "source_sha256": null,
+      "implementation_owner": "src/mega_ball",
+      "verifier": null,
+      "next_evidence": "Ordinary reference receipt/frame witness required",
+      "behavioral_group": "control",
+      "behavior": "undo-all",
+      "priority_label": "P1",
+      "priority": 1,
+      "capture_status": "open",
+      "terminal_status": "implemented-adaptation",
+      "terminal_validation_status": "not-independently-verified",
+      "unresolved_question": "Ordinary reference receipt/frame witness required",
+      "terminal_state": "open"
+    },
+    {
+      "case_id": "MB-control-clear-empty",
+      "game_id": "mega-ball",
+      "variant_id": "mega-ball.rngmegabal-f85408b9.demo-usd",
+      "requirement_ids": [
+        "REQ.mega-ball.MB-control-clear-empty"
+      ],
+      "observation_mode": "normal-demo",
+      "closure": "open",
+      "initial_state": "Exact ordinary target, stake, book and current public round state require capture",
+      "actions": "clear-empty",
+      "observed_outcome": null,
+      "evidence": [],
+      "source_sha256": null,
+      "implementation_owner": "src/mega_ball",
+      "verifier": null,
+      "next_evidence": "Ordinary reference receipt/frame witness required",
+      "behavioral_group": "control",
+      "behavior": "clear-empty",
+      "priority_label": "P1",
+      "priority": 1,
+      "capture_status": "open",
+      "terminal_status": "implemented-adaptation",
+      "terminal_validation_status": "not-independently-verified",
+      "unresolved_question": "Ordinary reference receipt/frame witness required",
+      "terminal_state": "open"
+    },
+    {
+      "case_id": "MB-control-repeat-one",
+      "game_id": "mega-ball",
+      "variant_id": "mega-ball.rngmegabal-f85408b9.demo-usd",
+      "requirement_ids": [
+        "REQ.mega-ball.MB-control-repeat-one"
+      ],
+      "observation_mode": "normal-demo",
+      "closure": "open",
+      "initial_state": "Exact ordinary target, stake, book and current public round state require capture",
+      "actions": "repeat-one",
+      "observed_outcome": null,
+      "evidence": [],
+      "source_sha256": null,
+      "implementation_owner": "src/mega_ball",
+      "verifier": null,
+      "next_evidence": "Ordinary reference receipt/frame witness required",
+      "behavioral_group": "control",
+      "behavior": "repeat-one",
+      "priority_label": "P1",
+      "priority": 1,
+      "capture_status": "open",
+      "terminal_status": "implemented-adaptation",
+      "terminal_validation_status": "not-independently-verified",
+      "unresolved_question": "Ordinary reference receipt/frame witness required",
+      "terminal_state": "open"
+    },
+    {
+      "case_id": "MB-control-repeat-ten",
+      "game_id": "mega-ball",
+      "variant_id": "mega-ball.rngmegabal-f85408b9.demo-usd",
+      "requirement_ids": [
+        "REQ.mega-ball.MB-control-repeat-ten"
+      ],
+      "observation_mode": "normal-demo",
+      "closure": "open",
+      "initial_state": "Exact ordinary target, stake, book and current public round state require capture",
+      "actions": "repeat-ten",
+      "observed_outcome": null,
+      "evidence": [],
+      "source_sha256": null,
+      "implementation_owner": "src/mega_ball",
+      "verifier": null,
+      "next_evidence": "Ordinary reference receipt/frame witness required",
+      "behavioral_group": "control",
+      "behavior": "repeat-ten",
+      "priority_label": "P1",
+      "priority": 1,
+      "capture_status": "open",
+      "terminal_status": "implemented-adaptation",
+      "terminal_validation_status": "not-independently-verified",
+      "unresolved_question": "Ordinary reference receipt/frame witness required",
+      "terminal_state": "open"
+    },
+    {
+      "case_id": "MB-control-repeat-insufficient",
+      "game_id": "mega-ball",
+      "variant_id": "mega-ball.rngmegabal-f85408b9.demo-usd",
+      "requirement_ids": [
+        "REQ.mega-ball.MB-control-repeat-insufficient"
+      ],
+      "observation_mode": "normal-demo",
+      "closure": "open",
+      "initial_state": "Exact ordinary target, stake, book and current public round state require capture",
+      "actions": "repeat-insufficient",
+      "observed_outcome": null,
+      "evidence": [],
+      "source_sha256": null,
+      "implementation_owner": "src/mega_ball",
+      "verifier": null,
+      "next_evidence": "Ordinary reference receipt/frame witness required",
+      "behavioral_group": "control",
+      "behavior": "repeat-insufficient",
+      "priority_label": "P1",
+      "priority": 1,
+      "capture_status": "open",
+      "terminal_status": "implemented-adaptation",
+      "terminal_validation_status": "not-independently-verified",
+      "unresolved_question": "Ordinary reference receipt/frame witness required",
+      "terminal_state": "open"
+    },
+    {
+      "case_id": "MB-control-regenerate-card",
+      "game_id": "mega-ball",
+      "variant_id": "mega-ball.rngmegabal-f85408b9.demo-usd",
+      "requirement_ids": [
+        "REQ.mega-ball.MB-control-regenerate-card"
+      ],
+      "observation_mode": "normal-demo",
+      "closure": "open",
+      "initial_state": "Exact ordinary target, stake, book and current public round state require capture",
+      "actions": "regenerate-card",
+      "observed_outcome": null,
+      "evidence": [],
+      "source_sha256": null,
+      "implementation_owner": "src/mega_ball",
+      "verifier": null,
+      "next_evidence": "Ordinary reference receipt/frame witness required",
+      "behavioral_group": "control",
+      "behavior": "regenerate-card",
+      "priority_label": "P1",
+      "priority": 1,
+      "capture_status": "open",
+      "terminal_status": "implemented-adaptation",
+      "terminal_validation_status": "not-independently-verified",
+      "unresolved_question": "Ordinary reference receipt/frame witness required",
+      "terminal_state": "open"
+    },
+    {
+      "case_id": "MB-control-card-next",
+      "game_id": "mega-ball",
+      "variant_id": "mega-ball.rngmegabal-f85408b9.demo-usd",
+      "requirement_ids": [
+        "REQ.mega-ball.MB-control-card-next"
+      ],
+      "observation_mode": "normal-demo",
+      "closure": "open",
+      "initial_state": "Exact ordinary target, stake, book and current public round state require capture",
+      "actions": "card-next",
+      "observed_outcome": null,
+      "evidence": [],
+      "source_sha256": null,
+      "implementation_owner": "src/mega_ball",
+      "verifier": null,
+      "next_evidence": "Ordinary reference receipt/frame witness required",
+      "behavioral_group": "control",
+      "behavior": "card-next",
+      "priority_label": "P1",
+      "priority": 1,
+      "capture_status": "open",
+      "terminal_status": "implemented-adaptation",
+      "terminal_validation_status": "not-independently-verified",
+      "unresolved_question": "Ordinary reference receipt/frame witness required",
+      "terminal_state": "open"
+    },
+    {
+      "case_id": "MB-control-card-previous",
+      "game_id": "mega-ball",
+      "variant_id": "mega-ball.rngmegabal-f85408b9.demo-usd",
+      "requirement_ids": [
+        "REQ.mega-ball.MB-control-card-previous"
+      ],
+      "observation_mode": "normal-demo",
+      "closure": "open",
+      "initial_state": "Exact ordinary target, stake, book and current public round state require capture",
+      "actions": "card-previous",
+      "observed_outcome": null,
+      "evidence": [],
+      "source_sha256": null,
+      "implementation_owner": "src/mega_ball",
+      "verifier": null,
+      "next_evidence": "Ordinary reference receipt/frame witness required",
+      "behavioral_group": "control",
+      "behavior": "card-previous",
+      "priority_label": "P1",
+      "priority": 1,
+      "capture_status": "open",
+      "terminal_status": "implemented-adaptation",
+      "terminal_validation_status": "not-independently-verified",
+      "unresolved_question": "Ordinary reference receipt/frame witness required",
+      "terminal_state": "open"
+    },
+    {
+      "case_id": "MB-control-selected-details",
+      "game_id": "mega-ball",
+      "variant_id": "mega-ball.rngmegabal-f85408b9.demo-usd",
+      "requirement_ids": [
+        "REQ.mega-ball.MB-control-selected-details"
+      ],
+      "observation_mode": "normal-demo",
+      "closure": "open",
+      "initial_state": "Exact ordinary target, stake, book and current public round state require capture",
+      "actions": "selected-details",
+      "observed_outcome": null,
+      "evidence": [],
+      "source_sha256": null,
+      "implementation_owner": "src/mega_ball",
+      "verifier": null,
+      "next_evidence": "Ordinary reference receipt/frame witness required",
+      "behavioral_group": "control",
+      "behavior": "selected-details",
+      "priority_label": "P1",
+      "priority": 1,
+      "capture_status": "open",
+      "terminal_status": "implemented-adaptation",
+      "terminal_validation_status": "not-independently-verified",
+      "unresolved_question": "Ordinary reference receipt/frame witness required",
+      "terminal_state": "open"
+    },
+    {
+      "case_id": "MB-control-auto-sort-7",
+      "game_id": "mega-ball",
+      "variant_id": "mega-ball.rngmegabal-f85408b9.demo-usd",
+      "requirement_ids": [
+        "REQ.mega-ball.MB-control-auto-sort-7"
+      ],
+      "observation_mode": "normal-demo",
+      "closure": "open",
+      "initial_state": "Exact ordinary target, stake, book and current public round state require capture",
+      "actions": "auto-sort-7",
+      "observed_outcome": null,
+      "evidence": [],
+      "source_sha256": null,
+      "implementation_owner": "src/mega_ball",
+      "verifier": null,
+      "next_evidence": "Ordinary reference receipt/frame witness required",
+      "behavioral_group": "control",
+      "behavior": "auto-sort-7",
+      "priority_label": "P1",
+      "priority": 1,
+      "capture_status": "open",
+      "terminal_status": "implemented-adaptation",
+      "terminal_validation_status": "not-independently-verified",
+      "unresolved_question": "Ordinary reference receipt/frame witness required",
+      "terminal_state": "open"
+    },
+    {
+      "case_id": "MB-control-auto-sort-13",
+      "game_id": "mega-ball",
+      "variant_id": "mega-ball.rngmegabal-f85408b9.demo-usd",
+      "requirement_ids": [
+        "REQ.mega-ball.MB-control-auto-sort-13"
+      ],
+      "observation_mode": "normal-demo",
+      "closure": "open",
+      "initial_state": "Exact ordinary target, stake, book and current public round state require capture",
+      "actions": "auto-sort-13",
+      "observed_outcome": null,
+      "evidence": [],
+      "source_sha256": null,
+      "implementation_owner": "src/mega_ball",
+      "verifier": null,
+      "next_evidence": "Ordinary reference receipt/frame witness required",
+      "behavioral_group": "control",
+      "behavior": "auto-sort-13",
+      "priority_label": "P1",
+      "priority": 1,
+      "capture_status": "open",
+      "terminal_status": "implemented-adaptation",
+      "terminal_validation_status": "not-independently-verified",
+      "unresolved_question": "Ordinary reference receipt/frame witness required",
+      "terminal_state": "open"
+    },
+    {
+      "case_id": "MB-control-auto-sort-17",
+      "game_id": "mega-ball",
+      "variant_id": "mega-ball.rngmegabal-f85408b9.demo-usd",
+      "requirement_ids": [
+        "REQ.mega-ball.MB-control-auto-sort-17"
+      ],
+      "observation_mode": "normal-demo",
+      "closure": "open",
+      "initial_state": "Exact ordinary target, stake, book and current public round state require capture",
+      "actions": "auto-sort-17",
+      "observed_outcome": null,
+      "evidence": [],
+      "source_sha256": null,
+      "implementation_owner": "src/mega_ball",
+      "verifier": null,
+      "next_evidence": "Ordinary reference receipt/frame witness required",
+      "behavioral_group": "control",
+      "behavior": "auto-sort-17",
+      "priority_label": "P1",
+      "priority": 1,
+      "capture_status": "open",
+      "terminal_status": "implemented-adaptation",
+      "terminal_validation_status": "not-independently-verified",
+      "unresolved_question": "Ordinary reference receipt/frame witness required",
+      "terminal_state": "open"
+    },
+    {
+      "case_id": "MB-control-auto-sort-20",
+      "game_id": "mega-ball",
+      "variant_id": "mega-ball.rngmegabal-f85408b9.demo-usd",
+      "requirement_ids": [
+        "REQ.mega-ball.MB-control-auto-sort-20"
+      ],
+      "observation_mode": "normal-demo",
+      "closure": "open",
+      "initial_state": "Exact ordinary target, stake, book and current public round state require capture",
+      "actions": "auto-sort-20",
+      "observed_outcome": null,
+      "evidence": [],
+      "source_sha256": null,
+      "implementation_owner": "src/mega_ball",
+      "verifier": null,
+      "next_evidence": "Ordinary reference receipt/frame witness required",
+      "behavioral_group": "control",
+      "behavior": "auto-sort-20",
+      "priority_label": "P1",
+      "priority": 1,
+      "capture_status": "open",
+      "terminal_status": "implemented-adaptation",
+      "terminal_validation_status": "not-independently-verified",
+      "unresolved_question": "Ordinary reference receipt/frame witness required",
+      "terminal_state": "open"
+    },
+    {
+      "case_id": "MB-control-autoplay-start",
+      "game_id": "mega-ball",
+      "variant_id": "mega-ball.rngmegabal-f85408b9.demo-usd",
+      "requirement_ids": [
+        "REQ.mega-ball.MB-control-autoplay-start"
+      ],
+      "observation_mode": "normal-demo",
+      "closure": "open",
+      "initial_state": "Exact ordinary target, stake, book and current public round state require capture",
+      "actions": "autoplay-start",
+      "observed_outcome": null,
+      "evidence": [],
+      "source_sha256": null,
+      "implementation_owner": "src/mega_ball",
+      "verifier": null,
+      "next_evidence": "Ordinary reference receipt/frame witness required",
+      "behavioral_group": "control",
+      "behavior": "autoplay-start",
+      "priority_label": "P1",
+      "priority": 1,
+      "capture_status": "open",
+      "terminal_status": "implemented-adaptation",
+      "terminal_validation_status": "not-independently-verified",
+      "unresolved_question": "Ordinary reference receipt/frame witness required",
+      "terminal_state": "open"
+    },
+    {
+      "case_id": "MB-control-autoplay-stop",
+      "game_id": "mega-ball",
+      "variant_id": "mega-ball.rngmegabal-f85408b9.demo-usd",
+      "requirement_ids": [
+        "REQ.mega-ball.MB-control-autoplay-stop"
+      ],
+      "observation_mode": "normal-demo",
+      "closure": "open",
+      "initial_state": "Exact ordinary target, stake, book and current public round state require capture",
+      "actions": "autoplay-stop",
+      "observed_outcome": null,
+      "evidence": [],
+      "source_sha256": null,
+      "implementation_owner": "src/mega_ball",
+      "verifier": null,
+      "next_evidence": "Ordinary reference receipt/frame witness required",
+      "behavioral_group": "control",
+      "behavior": "autoplay-stop",
+      "priority_label": "P1",
+      "priority": 1,
+      "capture_status": "open",
+      "terminal_status": "implemented-adaptation",
+      "terminal_validation_status": "not-independently-verified",
+      "unresolved_question": "Ordinary reference receipt/frame witness required",
+      "terminal_state": "open"
+    },
+    {
+      "case_id": "MB-control-limit400",
+      "game_id": "mega-ball",
+      "variant_id": "mega-ball.rngmegabal-f85408b9.demo-usd",
+      "requirement_ids": [
+        "REQ.mega-ball.MB-control-limit400"
+      ],
+      "observation_mode": "normal-demo",
+      "closure": "open",
+      "initial_state": "Exact ordinary target, stake, book and current public round state require capture",
+      "actions": "limit400",
+      "observed_outcome": null,
+      "evidence": [],
+      "source_sha256": null,
+      "implementation_owner": "src/mega_ball",
+      "verifier": null,
+      "next_evidence": "Ordinary reference receipt/frame witness required",
+      "behavioral_group": "control",
+      "behavior": "limit400",
+      "priority_label": "P1",
+      "priority": 1,
+      "capture_status": "open",
+      "terminal_status": "implemented-adaptation",
+      "terminal_validation_status": "not-independently-verified",
+      "unresolved_question": "Ordinary reference receipt/frame witness required",
+      "terminal_state": "open"
+    },
+    {
+      "case_id": "MB-control-reject401",
+      "game_id": "mega-ball",
+      "variant_id": "mega-ball.rngmegabal-f85408b9.demo-usd",
+      "requirement_ids": [
+        "REQ.mega-ball.MB-control-reject401"
+      ],
+      "observation_mode": "normal-demo",
+      "closure": "open",
+      "initial_state": "Exact ordinary target, stake, book and current public round state require capture",
+      "actions": "reject401",
+      "observed_outcome": null,
+      "evidence": [],
+      "source_sha256": null,
+      "implementation_owner": "src/mega_ball",
+      "verifier": null,
+      "next_evidence": "Ordinary reference receipt/frame witness required",
+      "behavioral_group": "control",
+      "behavior": "reject401",
+      "priority_label": "P1",
+      "priority": 1,
+      "capture_status": "open",
+      "terminal_status": "implemented-adaptation",
+      "terminal_validation_status": "not-independently-verified",
+      "unresolved_question": "Ordinary reference receipt/frame witness required",
+      "terminal_state": "open"
+    },
+    {
+      "case_id": "MB-control-balance-insufficient",
+      "game_id": "mega-ball",
+      "variant_id": "mega-ball.rngmegabal-f85408b9.demo-usd",
+      "requirement_ids": [
+        "REQ.mega-ball.MB-control-balance-insufficient"
+      ],
+      "observation_mode": "normal-demo",
+      "closure": "open",
+      "initial_state": "Exact ordinary target, stake, book and current public round state require capture",
+      "actions": "balance-insufficient",
+      "observed_outcome": null,
+      "evidence": [],
+      "source_sha256": null,
+      "implementation_owner": "src/mega_ball",
+      "verifier": null,
+      "next_evidence": "Ordinary reference receipt/frame witness required",
+      "behavioral_group": "control",
+      "behavior": "balance-insufficient",
+      "priority_label": "P1",
+      "priority": 1,
+      "capture_status": "open",
+      "terminal_status": "implemented-adaptation",
+      "terminal_validation_status": "not-independently-verified",
+      "unresolved_question": "Ordinary reference receipt/frame witness required",
+      "terminal_state": "open"
+    },
+    {
+      "case_id": "MB-control-hidden10",
+      "game_id": "mega-ball",
+      "variant_id": "mega-ball.rngmegabal-f85408b9.demo-usd",
+      "requirement_ids": [
+        "REQ.mega-ball.MB-control-hidden10"
+      ],
+      "observation_mode": "normal-demo",
+      "closure": "open",
+      "initial_state": "Exact ordinary target, stake, book and current public round state require capture",
+      "actions": "hidden10",
+      "observed_outcome": null,
+      "evidence": [],
+      "source_sha256": null,
+      "implementation_owner": "src/mega_ball",
+      "verifier": null,
+      "next_evidence": "Ordinary reference receipt/frame witness required",
+      "behavioral_group": "control",
+      "behavior": "hidden10",
+      "priority_label": "P1",
+      "priority": 1,
+      "capture_status": "open",
+      "terminal_status": "implemented-adaptation",
+      "terminal_validation_status": "not-independently-verified",
+      "unresolved_question": "Ordinary reference receipt/frame witness required",
+      "terminal_state": "open"
+    },
+    {
+      "case_id": "MB-control-hidden25",
+      "game_id": "mega-ball",
+      "variant_id": "mega-ball.rngmegabal-f85408b9.demo-usd",
+      "requirement_ids": [
+        "REQ.mega-ball.MB-control-hidden25"
+      ],
+      "observation_mode": "normal-demo",
+      "closure": "open",
+      "initial_state": "Exact ordinary target, stake, book and current public round state require capture",
+      "actions": "hidden25",
+      "observed_outcome": null,
+      "evidence": [],
+      "source_sha256": null,
+      "implementation_owner": "src/mega_ball",
+      "verifier": null,
+      "next_evidence": "Ordinary reference receipt/frame witness required",
+      "behavioral_group": "control",
+      "behavior": "hidden25",
+      "priority_label": "P1",
+      "priority": 1,
+      "capture_status": "open",
+      "terminal_status": "implemented-adaptation",
+      "terminal_validation_status": "not-independently-verified",
+      "unresolved_question": "Ordinary reference receipt/frame witness required",
+      "terminal_state": "open"
+    },
+    {
+      "case_id": "MB-control-hidden100",
+      "game_id": "mega-ball",
+      "variant_id": "mega-ball.rngmegabal-f85408b9.demo-usd",
+      "requirement_ids": [
+        "REQ.mega-ball.MB-control-hidden100"
+      ],
+      "observation_mode": "normal-demo",
+      "closure": "open",
+      "initial_state": "Exact ordinary target, stake, book and current public round state require capture",
+      "actions": "hidden100",
+      "observed_outcome": null,
+      "evidence": [],
+      "source_sha256": null,
+      "implementation_owner": "src/mega_ball",
+      "verifier": null,
+      "next_evidence": "Ordinary reference receipt/frame witness required",
+      "behavioral_group": "control",
+      "behavior": "hidden100",
+      "priority_label": "P1",
+      "priority": 1,
+      "capture_status": "open",
+      "terminal_status": "implemented-adaptation",
+      "terminal_validation_status": "not-independently-verified",
+      "unresolved_question": "Ordinary reference receipt/frame witness required",
+      "terminal_state": "open"
+    },
+    {
+      "case_id": "MB-outcome-0-ordinary",
+      "game_id": "mega-ball",
+      "variant_id": "mega-ball.rngmegabal-f85408b9.demo-usd",
+      "requirement_ids": [
+        "REQ.mega-ball.MB-outcome-0-ordinary"
+      ],
+      "observation_mode": "normal-demo",
+      "closure": "open",
+      "initial_state": "Exact ordinary target, stake, book and current public round state require capture",
+      "actions": "0completedlines withordinary",
+      "observed_outcome": null,
+      "evidence": [],
+      "source_sha256": null,
+      "implementation_owner": "src/mega_ball",
+      "verifier": null,
+      "next_evidence": "Ordinary reference receipt/frame witness required",
+      "behavioral_group": "settlement",
+      "behavior": "0completedlines withordinary",
+      "priority_label": "P0",
+      "priority": 0,
+      "capture_status": "open",
+      "terminal_status": "implemented-policy",
+      "terminal_validation_status": "not-independently-verified",
+      "unresolved_question": "Ordinary reference receipt/frame witness required",
+      "terminal_state": "open"
+    },
+    {
+      "case_id": "MB-outcome-0-one-mega",
+      "game_id": "mega-ball",
+      "variant_id": "mega-ball.rngmegabal-f85408b9.demo-usd",
+      "requirement_ids": [
+        "REQ.mega-ball.MB-outcome-0-one-mega"
+      ],
+      "observation_mode": "normal-demo",
+      "closure": "open",
+      "initial_state": "Exact ordinary target, stake, book and current public round state require capture",
+      "actions": "0completedlines withone-mega",
+      "observed_outcome": null,
+      "evidence": [],
+      "source_sha256": null,
+      "implementation_owner": "src/mega_ball",
+      "verifier": null,
+      "next_evidence": "Ordinary reference receipt/frame witness required",
+      "behavioral_group": "settlement",
+      "behavior": "0completedlines withone-mega",
+      "priority_label": "P0",
+      "priority": 0,
+      "capture_status": "open",
+      "terminal_status": "implemented-policy",
+      "terminal_validation_status": "not-independently-verified",
+      "unresolved_question": "Ordinary reference receipt/frame witness required",
+      "terminal_state": "open"
+    },
+    {
+      "case_id": "MB-outcome-0-two-mega",
+      "game_id": "mega-ball",
+      "variant_id": "mega-ball.rngmegabal-f85408b9.demo-usd",
+      "requirement_ids": [
+        "REQ.mega-ball.MB-outcome-0-two-mega"
+      ],
+      "observation_mode": "normal-demo",
+      "closure": "open",
+      "initial_state": "Exact ordinary target, stake, book and current public round state require capture",
+      "actions": "0completedlines withtwo-mega",
+      "observed_outcome": null,
+      "evidence": [],
+      "source_sha256": null,
+      "implementation_owner": "src/mega_ball",
+      "verifier": null,
+      "next_evidence": "Ordinary reference receipt/frame witness required",
+      "behavioral_group": "settlement",
+      "behavior": "0completedlines withtwo-mega",
+      "priority_label": "P0",
+      "priority": 0,
+      "capture_status": "open",
+      "terminal_status": "guarded-unresolved",
+      "terminal_validation_status": "not-independently-verified",
+      "unresolved_question": "Ordinary reference receipt/frame witness required",
+      "terminal_state": "open"
+    },
+    {
+      "case_id": "MB-outcome-1-ordinary",
+      "game_id": "mega-ball",
+      "variant_id": "mega-ball.rngmegabal-f85408b9.demo-usd",
+      "requirement_ids": [
+        "REQ.mega-ball.MB-outcome-1-ordinary"
+      ],
+      "observation_mode": "normal-demo",
+      "closure": "open",
+      "initial_state": "Exact ordinary target, stake, book and current public round state require capture",
+      "actions": "1completedlines withordinary",
+      "observed_outcome": null,
+      "evidence": [],
+      "source_sha256": null,
+      "implementation_owner": "src/mega_ball",
+      "verifier": null,
+      "next_evidence": "Ordinary reference receipt/frame witness required",
+      "behavioral_group": "settlement",
+      "behavior": "1completedlines withordinary",
+      "priority_label": "P0",
+      "priority": 0,
+      "capture_status": "open",
+      "terminal_status": "implemented-policy",
+      "terminal_validation_status": "not-independently-verified",
+      "unresolved_question": "Ordinary reference receipt/frame witness required",
+      "terminal_state": "open"
+    },
+    {
+      "case_id": "MB-outcome-1-one-mega",
+      "game_id": "mega-ball",
+      "variant_id": "mega-ball.rngmegabal-f85408b9.demo-usd",
+      "requirement_ids": [
+        "REQ.mega-ball.MB-outcome-1-one-mega"
+      ],
+      "observation_mode": "normal-demo",
+      "closure": "verified",
+      "initial_state": "Balance99760c; ten20c cards",
+      "actions": "1completedlines withone-mega",
+      "observed_outcome": {
+        "primary_card_1_based": 2,
+        "lines": [
+          "C1"
+        ],
+        "primary_gross_cents": 100,
+        "card_returns_cents": [
+          0,
+          100,
+          0,
+          0,
+          0,
+          0,
+          0,
+          20,
+          0,
+          0
+        ],
+        "gross_cents": 120,
+        "net_cents": -80,
+        "final_balance_cents": 99680,
+        "megas": [
+          {
+            "number": 6,
+            "multiplier": 5
+          }
+        ]
+      },
+      "evidence": [
+        {
+          "producer": "ordinary capture supplement",
+          "path": "../validation/catalog-comparison/mega-variants-followup.json"
+        },
+        {
+          "producer": "byte-identical sanitized fixture",
+          "path": "fixtures/ordinary-mega-qualified-single-line-001.json"
+        }
+      ],
+      "source_sha256": "7548031dd3f6f7ea9c1d24ac265301580e690d869c0affc5d4cc6ba6bf9110e2",
+      "implementation_owner": "src/mega_ball",
+      "verifier": {
+        "kind": "native keyboard semantic projection",
+        "named_tests": [
+          "ordinary_two_line_and_qualified_line_keyboard_replays_preserve_each_card_receipt"
+        ],
+        "boundary": "Captured finite one-Mega branch; no inherited boosted multiline/cap/two-Mega closure"
+      },
+      "next_evidence": "Other line counts, twoMega/boostedmulti-line/caps need independent ordinary receipts",
+      "behavioral_group": "settlement",
+      "behavior": "1completedlines withone-mega",
+      "priority_label": "P0",
+      "priority": 0,
+      "capture_status": "verified",
+      "terminal_status": "implemented-captured-branch",
+      "terminal_validation_status": "fixture-bound-keyboard-and-rendered-checks; packaged admission separately bound",
+      "unresolved_question": "General Mega probabilities and advanced allocation remain unknown",
+      "terminal_state": "verified-capture-linked",
+      "terminal_fixture_ids": [
+        "ordinary-mega-qualified-single-line-001"
+      ],
+      "native_test_links": [
+        {
+          "path": "../../tests/mega_ball.rs",
+          "test": "ordinary_two_line_and_qualified_line_keyboard_replays_preserve_each_card_receipt",
+          "fixture": "fixtures/ordinary-mega-qualified-single-line-001.json",
+          "scope": "20c/card, ten literal grids, ordered20 balls plus oneMega, bounded hold before credit, all10 independent returns, primary completed-line identities and qualification; both sizes and normal/reduced"
+        }
+      ],
+      "terminal_public_projection": "public-projections.json#ordinary-mega-qualified-single-line-001",
+      "implementation_digest": "cdc56e38f8ccfd4be9f9bb9d529cda6bc9ae563056a2ca4db448f17949c7a3f0",
+      "candidate_validation": "../validation/index.json"
+    },
+    {
+      "case_id": "MB-outcome-1-two-mega",
+      "game_id": "mega-ball",
+      "variant_id": "mega-ball.rngmegabal-f85408b9.demo-usd",
+      "requirement_ids": [
+        "REQ.mega-ball.MB-outcome-1-two-mega"
+      ],
+      "observation_mode": "normal-demo",
+      "closure": "open",
+      "initial_state": "Exact ordinary target, stake, book and current public round state require capture",
+      "actions": "1completedlines withtwo-mega",
+      "observed_outcome": null,
+      "evidence": [],
+      "source_sha256": null,
+      "implementation_owner": "src/mega_ball",
+      "verifier": null,
+      "next_evidence": "Ordinary reference receipt/frame witness required",
+      "behavioral_group": "settlement",
+      "behavior": "1completedlines withtwo-mega",
+      "priority_label": "P0",
+      "priority": 0,
+      "capture_status": "open",
+      "terminal_status": "guarded-unresolved",
+      "terminal_validation_status": "not-independently-verified",
+      "unresolved_question": "Ordinary reference receipt/frame witness required",
+      "terminal_state": "open"
+    },
+    {
+      "case_id": "MB-outcome-2-ordinary",
+      "game_id": "mega-ball",
+      "variant_id": "mega-ball.rngmegabal-f85408b9.demo-usd",
+      "requirement_ids": [
+        "REQ.mega-ball.MB-outcome-2-ordinary"
+      ],
+      "observation_mode": "normal-demo",
+      "closure": "verified",
+      "initial_state": "Balance100000c; ten20c cards",
+      "actions": "2completedlines withordinary",
+      "observed_outcome": {
+        "primary_card_1_based": 6,
+        "lines": [
+          "R5",
+          "DLR"
+        ],
+        "primary_gross_cents": 100,
+        "card_returns_cents": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          100,
+          20,
+          0,
+          0,
+          0
+        ],
+        "gross_cents": 120,
+        "net_cents": -80,
+        "final_balance_cents": 99920,
+        "megas": [
+          {
+            "number": 13,
+            "multiplier": 10
+          }
+        ]
+      },
+      "evidence": [
+        {
+          "producer": "ordinary capture supplement",
+          "path": "../validation/catalog-comparison/mega-variants-followup.json"
+        },
+        {
+          "producer": "byte-identical sanitized fixture",
+          "path": "fixtures/ordinary-two-line-unboosted-001.json"
+        }
+      ],
+      "source_sha256": "7548031dd3f6f7ea9c1d24ac265301580e690d869c0affc5d4cc6ba6bf9110e2",
+      "implementation_owner": "src/mega_ball",
+      "verifier": {
+        "kind": "native keyboard semantic projection",
+        "named_tests": [
+          "ordinary_two_line_and_qualified_line_keyboard_replays_preserve_each_card_receipt"
+        ],
+        "boundary": "Captured finite one-Mega branch; no inherited boosted multiline/cap/two-Mega closure"
+      },
+      "next_evidence": "Other line counts, twoMega/boostedmulti-line/caps need independent ordinary receipts",
+      "behavioral_group": "settlement",
+      "behavior": "2completedlines withordinary",
+      "priority_label": "P0",
+      "priority": 0,
+      "capture_status": "verified",
+      "terminal_status": "implemented-captured-branch",
+      "terminal_validation_status": "fixture-bound-keyboard-and-rendered-checks; packaged admission separately bound",
+      "unresolved_question": "General Mega probabilities and advanced allocation remain unknown",
+      "terminal_state": "verified-capture-linked",
+      "terminal_fixture_ids": [
+        "ordinary-two-line-unboosted-001"
+      ],
+      "native_test_links": [
+        {
+          "path": "../../tests/mega_ball.rs",
+          "test": "ordinary_two_line_and_qualified_line_keyboard_replays_preserve_each_card_receipt",
+          "fixture": "fixtures/ordinary-two-line-unboosted-001.json",
+          "scope": "20c/card, ten literal grids, ordered20 balls plus oneMega, bounded hold before credit, all10 independent returns, primary completed-line identities and qualification; both sizes and normal/reduced"
+        }
+      ],
+      "terminal_public_projection": "public-projections.json#ordinary-two-line-unboosted-001",
+      "implementation_digest": "cdc56e38f8ccfd4be9f9bb9d529cda6bc9ae563056a2ca4db448f17949c7a3f0",
+      "candidate_validation": "../validation/index.json"
+    },
+    {
+      "case_id": "MB-outcome-2-one-mega",
+      "game_id": "mega-ball",
+      "variant_id": "mega-ball.rngmegabal-f85408b9.demo-usd",
+      "requirement_ids": [
+        "REQ.mega-ball.MB-outcome-2-one-mega"
+      ],
+      "observation_mode": "normal-demo",
+      "closure": "open",
+      "initial_state": "Exact ordinary target, stake, book and current public round state require capture",
+      "actions": "2completedlines withone-mega",
+      "observed_outcome": null,
+      "evidence": [],
+      "source_sha256": null,
+      "implementation_owner": "src/mega_ball",
+      "verifier": null,
+      "next_evidence": "Ordinary reference receipt/frame witness required",
+      "behavioral_group": "settlement",
+      "behavior": "2completedlines withone-mega",
+      "priority_label": "P0",
+      "priority": 0,
+      "capture_status": "open",
+      "terminal_status": "guarded-unresolved",
+      "terminal_validation_status": "not-independently-verified",
+      "unresolved_question": "Ordinary reference receipt/frame witness required",
+      "terminal_state": "open"
+    },
+    {
+      "case_id": "MB-outcome-2-two-mega",
+      "game_id": "mega-ball",
+      "variant_id": "mega-ball.rngmegabal-f85408b9.demo-usd",
+      "requirement_ids": [
+        "REQ.mega-ball.MB-outcome-2-two-mega"
+      ],
+      "observation_mode": "normal-demo",
+      "closure": "open",
+      "initial_state": "Exact ordinary target, stake, book and current public round state require capture",
+      "actions": "2completedlines withtwo-mega",
+      "observed_outcome": null,
+      "evidence": [],
+      "source_sha256": null,
+      "implementation_owner": "src/mega_ball",
+      "verifier": null,
+      "next_evidence": "Ordinary reference receipt/frame witness required",
+      "behavioral_group": "settlement",
+      "behavior": "2completedlines withtwo-mega",
+      "priority_label": "P0",
+      "priority": 0,
+      "capture_status": "open",
+      "terminal_status": "guarded-unresolved",
+      "terminal_validation_status": "not-independently-verified",
+      "unresolved_question": "Ordinary reference receipt/frame witness required",
+      "terminal_state": "open"
+    },
+    {
+      "case_id": "MB-outcome-3-ordinary",
+      "game_id": "mega-ball",
+      "variant_id": "mega-ball.rngmegabal-f85408b9.demo-usd",
+      "requirement_ids": [
+        "REQ.mega-ball.MB-outcome-3-ordinary"
+      ],
+      "observation_mode": "normal-demo",
+      "closure": "open",
+      "initial_state": "Exact ordinary target, stake, book and current public round state require capture",
+      "actions": "3completedlines withordinary",
+      "observed_outcome": null,
+      "evidence": [],
+      "source_sha256": null,
+      "implementation_owner": "src/mega_ball",
+      "verifier": null,
+      "next_evidence": "Ordinary reference receipt/frame witness required",
+      "behavioral_group": "settlement",
+      "behavior": "3completedlines withordinary",
+      "priority_label": "P0",
+      "priority": 0,
+      "capture_status": "open",
+      "terminal_status": "implemented-policy",
+      "terminal_validation_status": "not-independently-verified",
+      "unresolved_question": "Ordinary reference receipt/frame witness required",
+      "terminal_state": "open"
+    },
+    {
+      "case_id": "MB-outcome-3-one-mega",
+      "game_id": "mega-ball",
+      "variant_id": "mega-ball.rngmegabal-f85408b9.demo-usd",
+      "requirement_ids": [
+        "REQ.mega-ball.MB-outcome-3-one-mega"
+      ],
+      "observation_mode": "normal-demo",
+      "closure": "open",
+      "initial_state": "Exact ordinary target, stake, book and current public round state require capture",
+      "actions": "3completedlines withone-mega",
+      "observed_outcome": null,
+      "evidence": [],
+      "source_sha256": null,
+      "implementation_owner": "src/mega_ball",
+      "verifier": null,
+      "next_evidence": "Ordinary reference receipt/frame witness required",
+      "behavioral_group": "settlement",
+      "behavior": "3completedlines withone-mega",
+      "priority_label": "P0",
+      "priority": 0,
+      "capture_status": "open",
+      "terminal_status": "guarded-unresolved",
+      "terminal_validation_status": "not-independently-verified",
+      "unresolved_question": "Ordinary reference receipt/frame witness required",
+      "terminal_state": "open"
+    },
+    {
+      "case_id": "MB-outcome-3-two-mega",
+      "game_id": "mega-ball",
+      "variant_id": "mega-ball.rngmegabal-f85408b9.demo-usd",
+      "requirement_ids": [
+        "REQ.mega-ball.MB-outcome-3-two-mega"
+      ],
+      "observation_mode": "normal-demo",
+      "closure": "open",
+      "initial_state": "Exact ordinary target, stake, book and current public round state require capture",
+      "actions": "3completedlines withtwo-mega",
+      "observed_outcome": null,
+      "evidence": [],
+      "source_sha256": null,
+      "implementation_owner": "src/mega_ball",
+      "verifier": null,
+      "next_evidence": "Ordinary reference receipt/frame witness required",
+      "behavioral_group": "settlement",
+      "behavior": "3completedlines withtwo-mega",
+      "priority_label": "P0",
+      "priority": 0,
+      "capture_status": "open",
+      "terminal_status": "guarded-unresolved",
+      "terminal_validation_status": "not-independently-verified",
+      "unresolved_question": "Ordinary reference receipt/frame witness required",
+      "terminal_state": "open"
+    },
+    {
+      "case_id": "MB-outcome-4-ordinary",
+      "game_id": "mega-ball",
+      "variant_id": "mega-ball.rngmegabal-f85408b9.demo-usd",
+      "requirement_ids": [
+        "REQ.mega-ball.MB-outcome-4-ordinary"
+      ],
+      "observation_mode": "normal-demo",
+      "closure": "open",
+      "initial_state": "Exact ordinary target, stake, book and current public round state require capture",
+      "actions": "4completedlines withordinary",
+      "observed_outcome": null,
+      "evidence": [],
+      "source_sha256": null,
+      "implementation_owner": "src/mega_ball",
+      "verifier": null,
+      "next_evidence": "Ordinary reference receipt/frame witness required",
+      "behavioral_group": "settlement",
+      "behavior": "4completedlines withordinary",
+      "priority_label": "P0",
+      "priority": 0,
+      "capture_status": "open",
+      "terminal_status": "implemented-policy",
+      "terminal_validation_status": "not-independently-verified",
+      "unresolved_question": "Ordinary reference receipt/frame witness required",
+      "terminal_state": "open"
+    },
+    {
+      "case_id": "MB-outcome-4-one-mega",
+      "game_id": "mega-ball",
+      "variant_id": "mega-ball.rngmegabal-f85408b9.demo-usd",
+      "requirement_ids": [
+        "REQ.mega-ball.MB-outcome-4-one-mega"
+      ],
+      "observation_mode": "normal-demo",
+      "closure": "open",
+      "initial_state": "Exact ordinary target, stake, book and current public round state require capture",
+      "actions": "4completedlines withone-mega",
+      "observed_outcome": null,
+      "evidence": [],
+      "source_sha256": null,
+      "implementation_owner": "src/mega_ball",
+      "verifier": null,
+      "next_evidence": "Ordinary reference receipt/frame witness required",
+      "behavioral_group": "settlement",
+      "behavior": "4completedlines withone-mega",
+      "priority_label": "P0",
+      "priority": 0,
+      "capture_status": "open",
+      "terminal_status": "guarded-unresolved",
+      "terminal_validation_status": "not-independently-verified",
+      "unresolved_question": "Ordinary reference receipt/frame witness required",
+      "terminal_state": "open"
+    },
+    {
+      "case_id": "MB-outcome-4-two-mega",
+      "game_id": "mega-ball",
+      "variant_id": "mega-ball.rngmegabal-f85408b9.demo-usd",
+      "requirement_ids": [
+        "REQ.mega-ball.MB-outcome-4-two-mega"
+      ],
+      "observation_mode": "normal-demo",
+      "closure": "open",
+      "initial_state": "Exact ordinary target, stake, book and current public round state require capture",
+      "actions": "4completedlines withtwo-mega",
+      "observed_outcome": null,
+      "evidence": [],
+      "source_sha256": null,
+      "implementation_owner": "src/mega_ball",
+      "verifier": null,
+      "next_evidence": "Ordinary reference receipt/frame witness required",
+      "behavioral_group": "settlement",
+      "behavior": "4completedlines withtwo-mega",
+      "priority_label": "P0",
+      "priority": 0,
+      "capture_status": "open",
+      "terminal_status": "guarded-unresolved",
+      "terminal_validation_status": "not-independently-verified",
+      "unresolved_question": "Ordinary reference receipt/frame witness required",
+      "terminal_state": "open"
+    },
+    {
+      "case_id": "MB-outcome-5-ordinary",
+      "game_id": "mega-ball",
+      "variant_id": "mega-ball.rngmegabal-f85408b9.demo-usd",
+      "requirement_ids": [
+        "REQ.mega-ball.MB-outcome-5-ordinary"
+      ],
+      "observation_mode": "normal-demo",
+      "closure": "open",
+      "initial_state": "Exact ordinary target, stake, book and current public round state require capture",
+      "actions": "5completedlines withordinary",
+      "observed_outcome": null,
+      "evidence": [],
+      "source_sha256": null,
+      "implementation_owner": "src/mega_ball",
+      "verifier": null,
+      "next_evidence": "Ordinary reference receipt/frame witness required",
+      "behavioral_group": "settlement",
+      "behavior": "5completedlines withordinary",
+      "priority_label": "P0",
+      "priority": 0,
+      "capture_status": "open",
+      "terminal_status": "implemented-policy",
+      "terminal_validation_status": "not-independently-verified",
+      "unresolved_question": "Ordinary reference receipt/frame witness required",
+      "terminal_state": "open"
+    },
+    {
+      "case_id": "MB-outcome-5-one-mega",
+      "game_id": "mega-ball",
+      "variant_id": "mega-ball.rngmegabal-f85408b9.demo-usd",
+      "requirement_ids": [
+        "REQ.mega-ball.MB-outcome-5-one-mega"
+      ],
+      "observation_mode": "normal-demo",
+      "closure": "open",
+      "initial_state": "Exact ordinary target, stake, book and current public round state require capture",
+      "actions": "5completedlines withone-mega",
+      "observed_outcome": null,
+      "evidence": [],
+      "source_sha256": null,
+      "implementation_owner": "src/mega_ball",
+      "verifier": null,
+      "next_evidence": "Ordinary reference receipt/frame witness required",
+      "behavioral_group": "settlement",
+      "behavior": "5completedlines withone-mega",
+      "priority_label": "P0",
+      "priority": 0,
+      "capture_status": "open",
+      "terminal_status": "guarded-unresolved",
+      "terminal_validation_status": "not-independently-verified",
+      "unresolved_question": "Ordinary reference receipt/frame witness required",
+      "terminal_state": "open"
+    },
+    {
+      "case_id": "MB-outcome-5-two-mega",
+      "game_id": "mega-ball",
+      "variant_id": "mega-ball.rngmegabal-f85408b9.demo-usd",
+      "requirement_ids": [
+        "REQ.mega-ball.MB-outcome-5-two-mega"
+      ],
+      "observation_mode": "normal-demo",
+      "closure": "open",
+      "initial_state": "Exact ordinary target, stake, book and current public round state require capture",
+      "actions": "5completedlines withtwo-mega",
+      "observed_outcome": null,
+      "evidence": [],
+      "source_sha256": null,
+      "implementation_owner": "src/mega_ball",
+      "verifier": null,
+      "next_evidence": "Ordinary reference receipt/frame witness required",
+      "behavioral_group": "settlement",
+      "behavior": "5completedlines withtwo-mega",
+      "priority_label": "P0",
+      "priority": 0,
+      "capture_status": "open",
+      "terminal_status": "guarded-unresolved",
+      "terminal_validation_status": "not-independently-verified",
+      "unresolved_question": "Ordinary reference receipt/frame witness required",
+      "terminal_state": "open"
+    },
+    {
+      "case_id": "MB-outcome-6-ordinary",
+      "game_id": "mega-ball",
+      "variant_id": "mega-ball.rngmegabal-f85408b9.demo-usd",
+      "requirement_ids": [
+        "REQ.mega-ball.MB-outcome-6-ordinary"
+      ],
+      "observation_mode": "normal-demo",
+      "closure": "open",
+      "initial_state": "Exact ordinary target, stake, book and current public round state require capture",
+      "actions": "6completedlines withordinary",
+      "observed_outcome": null,
+      "evidence": [],
+      "source_sha256": null,
+      "implementation_owner": "src/mega_ball",
+      "verifier": null,
+      "next_evidence": "Ordinary reference receipt/frame witness required",
+      "behavioral_group": "settlement",
+      "behavior": "6completedlines withordinary",
+      "priority_label": "P0",
+      "priority": 0,
+      "capture_status": "open",
+      "terminal_status": "implemented-policy",
+      "terminal_validation_status": "not-independently-verified",
+      "unresolved_question": "Ordinary reference receipt/frame witness required",
+      "terminal_state": "open"
+    },
+    {
+      "case_id": "MB-outcome-6-one-mega",
+      "game_id": "mega-ball",
+      "variant_id": "mega-ball.rngmegabal-f85408b9.demo-usd",
+      "requirement_ids": [
+        "REQ.mega-ball.MB-outcome-6-one-mega"
+      ],
+      "observation_mode": "normal-demo",
+      "closure": "open",
+      "initial_state": "Exact ordinary target, stake, book and current public round state require capture",
+      "actions": "6completedlines withone-mega",
+      "observed_outcome": null,
+      "evidence": [],
+      "source_sha256": null,
+      "implementation_owner": "src/mega_ball",
+      "verifier": null,
+      "next_evidence": "Ordinary reference receipt/frame witness required",
+      "behavioral_group": "settlement",
+      "behavior": "6completedlines withone-mega",
+      "priority_label": "P0",
+      "priority": 0,
+      "capture_status": "open",
+      "terminal_status": "guarded-unresolved",
+      "terminal_validation_status": "not-independently-verified",
+      "unresolved_question": "Ordinary reference receipt/frame witness required",
+      "terminal_state": "open"
+    },
+    {
+      "case_id": "MB-outcome-6-two-mega",
+      "game_id": "mega-ball",
+      "variant_id": "mega-ball.rngmegabal-f85408b9.demo-usd",
+      "requirement_ids": [
+        "REQ.mega-ball.MB-outcome-6-two-mega"
+      ],
+      "observation_mode": "normal-demo",
+      "closure": "open",
+      "initial_state": "Exact ordinary target, stake, book and current public round state require capture",
+      "actions": "6completedlines withtwo-mega",
+      "observed_outcome": null,
+      "evidence": [],
+      "source_sha256": null,
+      "implementation_owner": "src/mega_ball",
+      "verifier": null,
+      "next_evidence": "Ordinary reference receipt/frame witness required",
+      "behavioral_group": "settlement",
+      "behavior": "6completedlines withtwo-mega",
+      "priority_label": "P0",
+      "priority": 0,
+      "capture_status": "open",
+      "terminal_status": "guarded-unresolved",
+      "terminal_validation_status": "not-independently-verified",
+      "unresolved_question": "Ordinary reference receipt/frame witness required",
+      "terminal_state": "open"
+    },
+    {
+      "case_id": "MB-journey-before-first-number",
+      "game_id": "mega-ball",
+      "variant_id": "mega-ball.rngmegabal-f85408b9.demo-usd",
+      "requirement_ids": [
+        "REQ.mega-ball.MB-journey-before-first-number"
+      ],
+      "observation_mode": "normal-demo",
+      "closure": "open",
+      "initial_state": "Exact ordinary target, stake, book and current public round state require capture",
+      "actions": "before-first-number",
+      "observed_outcome": null,
+      "evidence": [],
+      "source_sha256": null,
+      "implementation_owner": "src/mega_ball",
+      "verifier": null,
+      "next_evidence": "Ordinary reference receipt/frame witness required",
+      "behavioral_group": "public-reveal",
+      "behavior": "before-first-number",
+      "priority_label": "P0",
+      "priority": 0,
+      "capture_status": "open",
+      "terminal_status": "implemented-adaptation",
+      "terminal_validation_status": "not-independently-verified",
+      "unresolved_question": "Ordinary reference receipt/frame witness required",
+      "terminal_state": "open"
+    },
+    {
+      "case_id": "MB-journey-between-number-arrivals",
+      "game_id": "mega-ball",
+      "variant_id": "mega-ball.rngmegabal-f85408b9.demo-usd",
+      "requirement_ids": [
+        "REQ.mega-ball.MB-journey-between-number-arrivals"
+      ],
+      "observation_mode": "normal-demo",
+      "closure": "open",
+      "initial_state": "Exact ordinary target, stake, book and current public round state require capture",
+      "actions": "between-number-arrivals",
+      "observed_outcome": null,
+      "evidence": [],
+      "source_sha256": null,
+      "implementation_owner": "src/mega_ball",
+      "verifier": null,
+      "next_evidence": "Ordinary reference receipt/frame witness required",
+      "behavioral_group": "public-reveal",
+      "behavior": "between-number-arrivals",
+      "priority_label": "P0",
+      "priority": 0,
+      "capture_status": "open",
+      "terminal_status": "implemented-adaptation",
+      "terminal_validation_status": "not-independently-verified",
+      "unresolved_question": "Ordinary reference receipt/frame witness required",
+      "terminal_state": "open"
+    },
+    {
+      "case_id": "MB-journey-freecenter",
+      "game_id": "mega-ball",
+      "variant_id": "mega-ball.rngmegabal-f85408b9.demo-usd",
+      "requirement_ids": [
+        "REQ.mega-ball.MB-journey-freecenter"
+      ],
+      "observation_mode": "normal-demo",
+      "closure": "open",
+      "initial_state": "Exact ordinary target, stake, book and current public round state require capture",
+      "actions": "freecenter",
+      "observed_outcome": null,
+      "evidence": [],
+      "source_sha256": null,
+      "implementation_owner": "src/mega_ball",
+      "verifier": null,
+      "next_evidence": "Ordinary reference receipt/frame witness required",
+      "behavioral_group": "public-reveal",
+      "behavior": "freecenter",
+      "priority_label": "P0",
+      "priority": 0,
+      "capture_status": "open",
+      "terminal_status": "implemented-adaptation",
+      "terminal_validation_status": "not-independently-verified",
+      "unresolved_question": "Ordinary reference receipt/frame witness required",
+      "terminal_state": "open"
+    },
+    {
+      "case_id": "MB-journey-exactcell-mark",
+      "game_id": "mega-ball",
+      "variant_id": "mega-ball.rngmegabal-f85408b9.demo-usd",
+      "requirement_ids": [
+        "REQ.mega-ball.MB-journey-exactcell-mark"
+      ],
+      "observation_mode": "normal-demo",
+      "closure": "open",
+      "initial_state": "Exact ordinary target, stake, book and current public round state require capture",
+      "actions": "exactcell-mark",
+      "observed_outcome": null,
+      "evidence": [],
+      "source_sha256": null,
+      "implementation_owner": "src/mega_ball",
+      "verifier": null,
+      "next_evidence": "Ordinary reference receipt/frame witness required",
+      "behavioral_group": "public-reveal",
+      "behavior": "exactcell-mark",
+      "priority_label": "P0",
+      "priority": 0,
+      "capture_status": "open",
+      "terminal_status": "implemented-adaptation",
+      "terminal_validation_status": "not-independently-verified",
+      "unresolved_question": "Ordinary reference receipt/frame witness required",
+      "terminal_state": "open"
+    },
+    {
+      "case_id": "MB-journey-firstline-arrival",
+      "game_id": "mega-ball",
+      "variant_id": "mega-ball.rngmegabal-f85408b9.demo-usd",
+      "requirement_ids": [
+        "REQ.mega-ball.MB-journey-firstline-arrival"
+      ],
+      "observation_mode": "normal-demo",
+      "closure": "open",
+      "initial_state": "Exact ordinary target, stake, book and current public round state require capture",
+      "actions": "firstline-arrival",
+      "observed_outcome": null,
+      "evidence": [],
+      "source_sha256": null,
+      "implementation_owner": "src/mega_ball",
+      "verifier": null,
+      "next_evidence": "Ordinary reference receipt/frame witness required",
+      "behavioral_group": "public-reveal",
+      "behavior": "firstline-arrival",
+      "priority_label": "P0",
+      "priority": 0,
+      "capture_status": "open",
+      "terminal_status": "implemented-adaptation",
+      "terminal_validation_status": "not-independently-verified",
+      "unresolved_question": "Ordinary reference receipt/frame witness required",
+      "terminal_state": "open"
+    },
+    {
+      "case_id": "MB-journey-late-mega-line",
+      "game_id": "mega-ball",
+      "variant_id": "mega-ball.rngmegabal-f85408b9.demo-usd",
+      "requirement_ids": [
+        "REQ.mega-ball.MB-journey-late-mega-line"
+      ],
+      "observation_mode": "normal-demo",
+      "closure": "open",
+      "initial_state": "Exact ordinary target, stake, book and current public round state require capture",
+      "actions": "late-mega-line",
+      "observed_outcome": null,
+      "evidence": [],
+      "source_sha256": null,
+      "implementation_owner": "src/mega_ball",
+      "verifier": null,
+      "next_evidence": "Ordinary reference receipt/frame witness required",
+      "behavioral_group": "public-reveal",
+      "behavior": "late-mega-line",
+      "priority_label": "P0",
+      "priority": 0,
+      "capture_status": "open",
+      "terminal_status": "implemented-adaptation",
+      "terminal_validation_status": "not-independently-verified",
+      "unresolved_question": "Ordinary reference receipt/frame witness required",
+      "terminal_state": "open"
+    },
+    {
+      "case_id": "MB-journey-offers-before-number",
+      "game_id": "mega-ball",
+      "variant_id": "mega-ball.rngmegabal-f85408b9.demo-usd",
+      "requirement_ids": [
+        "REQ.mega-ball.MB-journey-offers-before-number"
+      ],
+      "observation_mode": "normal-demo",
+      "closure": "open",
+      "initial_state": "Exact ordinary target, stake, book and current public round state require capture",
+      "actions": "offers-before-number",
+      "observed_outcome": null,
+      "evidence": [],
+      "source_sha256": null,
+      "implementation_owner": "src/mega_ball",
+      "verifier": null,
+      "next_evidence": "Ordinary reference receipt/frame witness required",
+      "behavioral_group": "public-reveal",
+      "behavior": "offers-before-number",
+      "priority_label": "P0",
+      "priority": 0,
+      "capture_status": "open",
+      "terminal_status": "open",
+      "terminal_validation_status": "not-independently-verified",
+      "unresolved_question": "Ordinary reference receipt/frame witness required",
+      "terminal_state": "open"
+    },
+    {
+      "case_id": "MB-journey-one-mega",
+      "game_id": "mega-ball",
+      "variant_id": "mega-ball.rngmegabal-f85408b9.demo-usd",
+      "requirement_ids": [
+        "REQ.mega-ball.MB-journey-one-mega"
+      ],
+      "observation_mode": "normal-demo",
+      "closure": "open",
+      "initial_state": "Exact ordinary target, stake, book and current public round state require capture",
+      "actions": "one-mega",
+      "observed_outcome": null,
+      "evidence": [],
+      "source_sha256": null,
+      "implementation_owner": "src/mega_ball",
+      "verifier": null,
+      "next_evidence": "Ordinary reference receipt/frame witness required",
+      "behavioral_group": "public-reveal",
+      "behavior": "one-mega",
+      "priority_label": "P0",
+      "priority": 0,
+      "capture_status": "open",
+      "terminal_status": "implemented-adaptation",
+      "terminal_validation_status": "not-independently-verified",
+      "unresolved_question": "Ordinary reference receipt/frame witness required",
+      "terminal_state": "open"
+    },
+    {
+      "case_id": "MB-journey-two-mega",
+      "game_id": "mega-ball",
+      "variant_id": "mega-ball.rngmegabal-f85408b9.demo-usd",
+      "requirement_ids": [
+        "REQ.mega-ball.MB-journey-two-mega"
+      ],
+      "observation_mode": "normal-demo",
+      "closure": "open",
+      "initial_state": "Exact ordinary target, stake, book and current public round state require capture",
+      "actions": "two-mega",
+      "observed_outcome": null,
+      "evidence": [],
+      "source_sha256": null,
+      "implementation_owner": "src/mega_ball",
+      "verifier": null,
+      "next_evidence": "Ordinary reference receipt/frame witness required",
+      "behavioral_group": "public-reveal",
+      "behavior": "two-mega",
+      "priority_label": "P0",
+      "priority": 0,
+      "capture_status": "open",
+      "terminal_status": "open",
+      "terminal_validation_status": "not-independently-verified",
+      "unresolved_question": "Ordinary reference receipt/frame witness required",
+      "terminal_state": "open"
+    },
+    {
+      "case_id": "MB-journey-settlement-after-lastarrival",
+      "game_id": "mega-ball",
+      "variant_id": "mega-ball.rngmegabal-f85408b9.demo-usd",
+      "requirement_ids": [
+        "REQ.mega-ball.MB-journey-settlement-after-lastarrival"
+      ],
+      "observation_mode": "normal-demo",
+      "closure": "open",
+      "initial_state": "Exact ordinary target, stake, book and current public round state require capture",
+      "actions": "settlement-after-lastarrival",
+      "observed_outcome": null,
+      "evidence": [],
+      "source_sha256": null,
+      "implementation_owner": "src/mega_ball",
+      "verifier": null,
+      "next_evidence": "Ordinary reference receipt/frame witness required",
+      "behavioral_group": "public-reveal",
+      "behavior": "settlement-after-lastarrival",
+      "priority_label": "P0",
+      "priority": 0,
+      "capture_status": "open",
+      "terminal_status": "implemented-adaptation",
+      "terminal_validation_status": "not-independently-verified",
+      "unresolved_question": "Ordinary reference receipt/frame witness required",
+      "terminal_state": "open"
+    },
+    {
+      "case_id": "MB-journey-pause-session",
+      "game_id": "mega-ball",
+      "variant_id": "mega-ball.rngmegabal-f85408b9.demo-usd",
+      "requirement_ids": [
+        "REQ.mega-ball.MB-journey-pause-session"
+      ],
+      "observation_mode": "normal-demo",
+      "closure": "open",
+      "initial_state": "Exact ordinary target, stake, book and current public round state require capture",
+      "actions": "pause-session",
+      "observed_outcome": null,
+      "evidence": [],
+      "source_sha256": null,
+      "implementation_owner": "src/mega_ball",
+      "verifier": null,
+      "next_evidence": "Ordinary reference receipt/frame witness required",
+      "behavioral_group": "public-reveal",
+      "behavior": "pause-session",
+      "priority_label": "P0",
+      "priority": 0,
+      "capture_status": "open",
+      "terminal_status": "implemented-adaptation",
+      "terminal_validation_status": "not-independently-verified",
+      "unresolved_question": "Ordinary reference receipt/frame witness required",
+      "terminal_state": "open"
+    },
+    {
+      "case_id": "MB-journey-reduced-motion-final",
+      "game_id": "mega-ball",
+      "variant_id": "mega-ball.rngmegabal-f85408b9.demo-usd",
+      "requirement_ids": [
+        "REQ.mega-ball.MB-journey-reduced-motion-final"
+      ],
+      "observation_mode": "normal-demo",
+      "closure": "open",
+      "initial_state": "Exact ordinary target, stake, book and current public round state require capture",
+      "actions": "reduced-motion-final",
+      "observed_outcome": null,
+      "evidence": [],
+      "source_sha256": null,
+      "implementation_owner": "src/mega_ball",
+      "verifier": null,
+      "next_evidence": "Ordinary reference receipt/frame witness required",
+      "behavioral_group": "public-reveal",
+      "behavior": "reduced-motion-final",
+      "priority_label": "P0",
+      "priority": 0,
+      "capture_status": "open",
+      "terminal_status": "implemented-adaptation",
+      "terminal_validation_status": "not-independently-verified",
+      "unresolved_question": "Ordinary reference receipt/frame witness required",
+      "terminal_state": "open"
+    },
+    {
+      "case_id": "MB-journey-resized-motion",
+      "game_id": "mega-ball",
+      "variant_id": "mega-ball.rngmegabal-f85408b9.demo-usd",
+      "requirement_ids": [
+        "REQ.mega-ball.MB-journey-resized-motion"
+      ],
+      "observation_mode": "normal-demo",
+      "closure": "open",
+      "initial_state": "Exact ordinary target, stake, book and current public round state require capture",
+      "actions": "resized-motion",
+      "observed_outcome": null,
+      "evidence": [],
+      "source_sha256": null,
+      "implementation_owner": "src/mega_ball",
+      "verifier": null,
+      "next_evidence": "Ordinary reference receipt/frame witness required",
+      "behavioral_group": "public-reveal",
+      "behavior": "resized-motion",
+      "priority_label": "P0",
+      "priority": 0,
+      "capture_status": "open",
+      "terminal_status": "implemented-adaptation",
+      "terminal_validation_status": "not-independently-verified",
+      "unresolved_question": "Ordinary reference receipt/frame witness required",
+      "terminal_state": "open"
+    },
+    {
+      "case_id": "MB-journey-narrow-allcards-accessible",
+      "game_id": "mega-ball",
+      "variant_id": "mega-ball.rngmegabal-f85408b9.demo-usd",
+      "requirement_ids": [
+        "REQ.mega-ball.MB-journey-narrow-allcards-accessible"
+      ],
+      "observation_mode": "normal-demo",
+      "closure": "open",
+      "initial_state": "Exact ordinary target, stake, book and current public round state require capture",
+      "actions": "narrow-allcards-accessible",
+      "observed_outcome": null,
+      "evidence": [],
+      "source_sha256": null,
+      "implementation_owner": "src/mega_ball",
+      "verifier": null,
+      "next_evidence": "Ordinary reference receipt/frame witness required",
+      "behavioral_group": "public-reveal",
+      "behavior": "narrow-allcards-accessible",
+      "priority_label": "P0",
+      "priority": 0,
+      "capture_status": "open",
+      "terminal_status": "implemented-adaptation",
+      "terminal_validation_status": "not-independently-verified",
+      "unresolved_question": "Ordinary reference receipt/frame witness required",
+      "terminal_state": "open"
+    },
+    {
+      "case_id": "MB-journey-lastwin-footer",
+      "game_id": "mega-ball",
+      "variant_id": "mega-ball.rngmegabal-f85408b9.demo-usd",
+      "requirement_ids": [
+        "REQ.mega-ball.MB-journey-lastwin-footer"
+      ],
+      "observation_mode": "normal-demo",
+      "closure": "open",
+      "initial_state": "Exact ordinary target, stake, book and current public round state require capture",
+      "actions": "lastwin-footer",
+      "observed_outcome": null,
+      "evidence": [],
+      "source_sha256": null,
+      "implementation_owner": "src/mega_ball",
+      "verifier": null,
+      "next_evidence": "Ordinary reference receipt/frame witness required",
+      "behavioral_group": "public-reveal",
+      "behavior": "lastwin-footer",
+      "priority_label": "P0",
+      "priority": 0,
+      "capture_status": "open",
+      "terminal_status": "implemented-adaptation",
+      "terminal_validation_status": "not-independently-verified",
+      "unresolved_question": "Ordinary reference receipt/frame witness required",
+      "terminal_state": "open"
+    },
+    {
+      "case_id": "MB-journey-maxpayout500k",
+      "game_id": "mega-ball",
+      "variant_id": "mega-ball.rngmegabal-f85408b9.demo-usd",
+      "requirement_ids": [
+        "REQ.mega-ball.MB-journey-maxpayout500k"
+      ],
+      "observation_mode": "normal-demo",
+      "closure": "open",
+      "initial_state": "Exact ordinary target, stake, book and current public round state require capture",
+      "actions": "maxpayout500k",
+      "observed_outcome": null,
+      "evidence": [],
+      "source_sha256": null,
+      "implementation_owner": "src/mega_ball",
+      "verifier": null,
+      "next_evidence": "Ordinary reference receipt/frame witness required",
+      "behavioral_group": "public-reveal",
+      "behavior": "maxpayout500k",
+      "priority_label": "P0",
+      "priority": 0,
+      "capture_status": "open",
+      "terminal_status": "implemented-adaptation",
+      "terminal_validation_status": "not-independently-verified",
+      "unresolved_question": "Ordinary reference receipt/frame witness required",
+      "terminal_state": "open"
+    },
+    {
+      "case_id": "MB-journey-midhanddisconnect",
+      "game_id": "mega-ball",
+      "variant_id": "mega-ball.rngmegabal-f85408b9.demo-usd",
+      "requirement_ids": [
+        "REQ.mega-ball.MB-journey-midhanddisconnect"
+      ],
+      "observation_mode": "normal-demo",
+      "closure": "open",
+      "initial_state": "Exact ordinary target, stake, book and current public round state require capture",
+      "actions": "midhanddisconnect",
+      "observed_outcome": null,
+      "evidence": [],
+      "source_sha256": null,
+      "implementation_owner": "src/mega_ball",
+      "verifier": null,
+      "next_evidence": "Ordinary reference receipt/frame witness required",
+      "behavioral_group": "public-reveal",
+      "behavior": "midhanddisconnect",
+      "priority_label": "P0",
+      "priority": 0,
+      "capture_status": "open",
+      "terminal_status": "open",
+      "terminal_validation_status": "not-independently-verified",
+      "unresolved_question": "Ordinary reference receipt/frame witness required",
+      "terminal_state": "open"
+    },
+    {
+      "case_id": "MB-journey-resume",
+      "game_id": "mega-ball",
+      "variant_id": "mega-ball.rngmegabal-f85408b9.demo-usd",
+      "requirement_ids": [
+        "REQ.mega-ball.MB-journey-resume"
+      ],
+      "observation_mode": "normal-demo",
+      "closure": "open",
+      "initial_state": "Exact ordinary target, stake, book and current public round state require capture",
+      "actions": "resume",
+      "observed_outcome": null,
+      "evidence": [],
+      "source_sha256": null,
+      "implementation_owner": "src/mega_ball",
+      "verifier": null,
+      "next_evidence": "Ordinary reference receipt/frame witness required",
+      "behavioral_group": "public-reveal",
+      "behavior": "resume",
+      "priority_label": "P0",
+      "priority": 0,
+      "capture_status": "open",
+      "terminal_status": "open",
+      "terminal_validation_status": "not-independently-verified",
+      "unresolved_question": "Ordinary reference receipt/frame witness required",
+      "terminal_state": "open"
+    },
+    {
+      "case_id": "MB-journey-settings",
+      "game_id": "mega-ball",
+      "variant_id": "mega-ball.rngmegabal-f85408b9.demo-usd",
+      "requirement_ids": [
+        "REQ.mega-ball.MB-journey-settings"
+      ],
+      "observation_mode": "normal-demo",
+      "closure": "open",
+      "initial_state": "Exact ordinary target, stake, book and current public round state require capture",
+      "actions": "settings",
+      "observed_outcome": null,
+      "evidence": [],
+      "source_sha256": null,
+      "implementation_owner": "src/mega_ball",
+      "verifier": null,
+      "next_evidence": "Ordinary reference receipt/frame witness required",
+      "behavioral_group": "public-reveal",
+      "behavior": "settings",
+      "priority_label": "P0",
+      "priority": 0,
+      "capture_status": "open",
+      "terminal_status": "open",
+      "terminal_validation_status": "not-independently-verified",
+      "unresolved_question": "Ordinary reference receipt/frame witness required",
+      "terminal_state": "open"
+    },
+    {
+      "case_id": "MB-journey-audio",
+      "game_id": "mega-ball",
+      "variant_id": "mega-ball.rngmegabal-f85408b9.demo-usd",
+      "requirement_ids": [
+        "REQ.mega-ball.MB-journey-audio"
+      ],
+      "observation_mode": "normal-demo",
+      "closure": "open",
+      "initial_state": "Exact ordinary target, stake, book and current public round state require capture",
+      "actions": "audio",
+      "observed_outcome": null,
+      "evidence": [],
+      "source_sha256": null,
+      "implementation_owner": "src/mega_ball",
+      "verifier": null,
+      "next_evidence": "Ordinary reference receipt/frame witness required",
+      "behavioral_group": "public-reveal",
+      "behavior": "audio",
+      "priority_label": "P0",
+      "priority": 0,
+      "capture_status": "open",
+      "terminal_status": "open",
+      "terminal_validation_status": "not-independently-verified",
+      "unresolved_question": "Ordinary reference receipt/frame witness required",
+      "terminal_state": "open"
+    },
+    {
+      "case_id": "MB-journey-help-drawer",
+      "game_id": "mega-ball",
+      "variant_id": "mega-ball.rngmegabal-f85408b9.demo-usd",
+      "requirement_ids": [
+        "REQ.mega-ball.MB-journey-help-drawer"
+      ],
+      "observation_mode": "normal-demo",
+      "closure": "open",
+      "initial_state": "Exact ordinary target, stake, book and current public round state require capture",
+      "actions": "help-drawer",
+      "observed_outcome": null,
+      "evidence": [],
+      "source_sha256": null,
+      "implementation_owner": "src/mega_ball",
+      "verifier": null,
+      "next_evidence": "Ordinary reference receipt/frame witness required",
+      "behavioral_group": "public-reveal",
+      "behavior": "help-drawer",
+      "priority_label": "P0",
+      "priority": 0,
+      "capture_status": "open",
+      "terminal_status": "implemented-adaptation",
+      "terminal_validation_status": "not-independently-verified",
+      "unresolved_question": "Ordinary reference receipt/frame witness required",
+      "terminal_state": "open"
+    },
+    {
+      "case_id": "MB-journey-history",
+      "game_id": "mega-ball",
+      "variant_id": "mega-ball.rngmegabal-f85408b9.demo-usd",
+      "requirement_ids": [
+        "REQ.mega-ball.MB-journey-history"
+      ],
+      "observation_mode": "normal-demo",
+      "closure": "open",
+      "initial_state": "Exact ordinary target, stake, book and current public round state require capture",
+      "actions": "history",
+      "observed_outcome": null,
+      "evidence": [],
+      "source_sha256": null,
+      "implementation_owner": "src/mega_ball",
+      "verifier": null,
+      "next_evidence": "Ordinary reference receipt/frame witness required",
+      "behavioral_group": "public-reveal",
+      "behavior": "history",
+      "priority_label": "P0",
+      "priority": 0,
+      "capture_status": "open",
+      "terminal_status": "open",
+      "terminal_validation_status": "not-independently-verified",
+      "unresolved_question": "Ordinary reference receipt/frame witness required",
+      "terminal_state": "open"
+    },
+    {
+      "case_id": "MB-journey-speedmode",
+      "game_id": "mega-ball",
+      "variant_id": "mega-ball.rngmegabal-f85408b9.demo-usd",
+      "requirement_ids": [
+        "REQ.mega-ball.MB-journey-speedmode"
+      ],
+      "observation_mode": "normal-demo",
+      "closure": "open",
+      "initial_state": "Exact ordinary target, stake, book and current public round state require capture",
+      "actions": "speedmode",
+      "observed_outcome": null,
+      "evidence": [],
+      "source_sha256": null,
+      "implementation_owner": "src/mega_ball",
+      "verifier": null,
+      "next_evidence": "Ordinary reference receipt/frame witness required",
+      "behavioral_group": "public-reveal",
+      "behavior": "speedmode",
+      "priority_label": "P0",
+      "priority": 0,
+      "capture_status": "open",
+      "terminal_status": "open",
+      "terminal_validation_status": "not-independently-verified",
+      "unresolved_question": "Ordinary reference receipt/frame witness required",
+      "terminal_state": "open"
+    }
+  ],
+  "closure": "open",
+  "agenda_only": false,
+  "roster_state": "independently-observed-bundles-and-declared-price-roster; all-action-receipts-incomplete",
+  "coverage_inheritance": "none",
+  "configuration_id": "mega-ball.rngmegabal-f85408b9.demo-usd",
+  "completion": {
+    "capture": "partial",
+    "specification": "partial",
+    "terminal": "11-focused-tests-pass; exact current packaged/PTY admission separately bound in ../validation/index.json; full-reference-parity-open",
+    "engine": "not-started"
+  },
+  "counts": {
+    "required_behavioral_cases": 119,
+    "verified_behavioral_cases": 18,
+    "open_behavioral_cases": 101,
+    "capture_linked_terminal_cases": 16,
+    "broad_discovery_requirements": 36,
+    "open_discovery_requirements": 36,
+    "unique_receipt_linked_journeys": 4,
+    "clean_campaigns": 1,
+    "complete_witness_failed_harness_campaigns": 1
+  },
+  "count_boundary": "119 stable behavioral cases plus36 independently open discovery requirements. Eighteen captured rows share four integrated journeys; source identity rows remain capture-only. New rows close only exact named one-Mega line classes.",
+  "source_sha256": "7548031dd3f6f7ea9c1d24ac265301580e690d869c0affc5d4cc6ba6bf9110e2",
+  "discovery_requirements": [
+    {
+      "case_id": "mega-ball.discovery.age-consent-launch.normal-demo",
+      "game_id": "mega-ball",
+      "variant_id": "mega-ball.rngmegabal-f85408b9.demo-usd",
+      "requirement_ids": [
+        "REQ.mega-ball.age-consent-launch"
+      ],
+      "observation_mode": "normal-demo",
+      "closure": "open",
+      "initial_state": "Independently observed USD demo configuration; this broad branch remains incompletely captured",
+      "actions": "Discover then expand target-specific independent cases",
+      "observed_outcome": null,
+      "evidence": [],
+      "source_sha256": null,
+      "implementation_owner": "src/mega_ball",
+      "verifier": null,
+      "next_evidence": "Expand this broad requirement into target-specific ordinary witnesses; observed narrow cases below do not close it"
+    },
+    {
+      "case_id": "mega-ball.discovery.jurisdiction-and-unavailable-demo.normal-demo",
+      "game_id": "mega-ball",
+      "variant_id": "mega-ball.rngmegabal-f85408b9.demo-usd",
+      "requirement_ids": [
+        "REQ.mega-ball.jurisdiction-and-unavailable-demo"
+      ],
+      "observation_mode": "normal-demo",
+      "closure": "open",
+      "initial_state": "Independently observed USD demo configuration; this broad branch remains incompletely captured",
+      "actions": "Discover then expand target-specific independent cases",
+      "observed_outcome": null,
+      "evidence": [],
+      "source_sha256": null,
+      "implementation_owner": "src/mega_ball",
+      "verifier": null,
+      "next_evidence": "Expand this broad requirement into target-specific ordinary witnesses; observed narrow cases below do not close it"
+    },
+    {
+      "case_id": "mega-ball.discovery.fresh-state-and-return.normal-demo",
+      "game_id": "mega-ball",
+      "variant_id": "mega-ball.rngmegabal-f85408b9.demo-usd",
+      "requirement_ids": [
+        "REQ.mega-ball.fresh-state-and-return"
+      ],
+      "observation_mode": "normal-demo",
+      "closure": "open",
+      "initial_state": "Independently observed USD demo configuration; this broad branch remains incompletely captured",
+      "actions": "Discover then expand target-specific independent cases",
+      "observed_outcome": null,
+      "evidence": [],
+      "source_sha256": null,
+      "implementation_owner": "src/mega_ball",
+      "verifier": null,
+      "next_evidence": "Expand this broad requirement into target-specific ordinary witnesses; observed narrow cases below do not close it"
+    },
+    {
+      "case_id": "mega-ball.discovery.loading-error-retry.normal-demo",
+      "game_id": "mega-ball",
+      "variant_id": "mega-ball.rngmegabal-f85408b9.demo-usd",
+      "requirement_ids": [
+        "REQ.mega-ball.loading-error-retry"
+      ],
+      "observation_mode": "normal-demo",
+      "closure": "open",
+      "initial_state": "Independently observed USD demo configuration; this broad branch remains incompletely captured",
+      "actions": "Discover then expand target-specific independent cases",
+      "observed_outcome": null,
+      "evidence": [],
+      "source_sha256": null,
+      "implementation_owner": "src/mega_ball",
+      "verifier": null,
+      "next_evidence": "Expand this broad requirement into target-specific ordinary witnesses; observed narrow cases below do not close it"
+    },
+    {
+      "case_id": "mega-ball.discovery.tutorial-enter-exit.normal-demo",
+      "game_id": "mega-ball",
+      "variant_id": "mega-ball.rngmegabal-f85408b9.demo-usd",
+      "requirement_ids": [
+        "REQ.mega-ball.tutorial-enter-exit"
+      ],
+      "observation_mode": "normal-demo",
+      "closure": "open",
+      "initial_state": "Independently observed USD demo configuration; this broad branch remains incompletely captured",
+      "actions": "Discover then expand target-specific independent cases",
+      "observed_outcome": null,
+      "evidence": [],
+      "source_sha256": null,
+      "implementation_owner": "src/mega_ball",
+      "verifier": null,
+      "next_evidence": "Expand this broad requirement into target-specific ordinary witnesses; observed narrow cases below do not close it"
+    },
+    {
+      "case_id": "mega-ball.discovery.help-limits-history-settings.normal-demo",
+      "game_id": "mega-ball",
+      "variant_id": "mega-ball.rngmegabal-f85408b9.demo-usd",
+      "requirement_ids": [
+        "REQ.mega-ball.help-limits-history-settings"
+      ],
+      "observation_mode": "normal-demo",
+      "closure": "open",
+      "initial_state": "Independently observed USD demo configuration; this broad branch remains incompletely captured",
+      "actions": "Discover then expand target-specific independent cases",
+      "observed_outcome": null,
+      "evidence": [],
+      "source_sha256": null,
+      "implementation_owner": "src/mega_ball",
+      "verifier": null,
+      "next_evidence": "Expand this broad requirement into target-specific ordinary witnesses; observed narrow cases below do not close it"
+    },
+    {
+      "case_id": "mega-ball.discovery.leave-active-wagers.normal-demo",
+      "game_id": "mega-ball",
+      "variant_id": "mega-ball.rngmegabal-f85408b9.demo-usd",
+      "requirement_ids": [
+        "REQ.mega-ball.leave-active-wagers"
+      ],
+      "observation_mode": "normal-demo",
+      "closure": "open",
+      "initial_state": "Independently observed USD demo configuration; this broad branch remains incompletely captured",
+      "actions": "Discover then expand target-specific independent cases",
+      "observed_outcome": null,
+      "evidence": [],
+      "source_sha256": null,
+      "implementation_owner": "src/mega_ball",
+      "verifier": null,
+      "next_evidence": "Expand this broad requirement into target-specific ordinary witnesses; observed narrow cases below do not close it"
+    },
+    {
+      "case_id": "mega-ball.discovery.full-journey-recording.normal-demo",
+      "game_id": "mega-ball",
+      "variant_id": "mega-ball.rngmegabal-f85408b9.demo-usd",
+      "requirement_ids": [
+        "REQ.mega-ball.full-journey-recording"
+      ],
+      "observation_mode": "normal-demo",
+      "closure": "open",
+      "initial_state": "Independently observed USD demo configuration; this broad branch remains incompletely captured",
+      "actions": "Discover then expand target-specific independent cases",
+      "observed_outcome": null,
+      "evidence": [],
+      "source_sha256": null,
+      "implementation_owner": "src/mega_ball",
+      "verifier": null,
+      "next_evidence": "Expand this broad requirement into target-specific ordinary witnesses; observed narrow cases below do not close it"
+    },
+    {
+      "case_id": "mega-ball.discovery.discover-exact-configuration.normal-demo",
+      "game_id": "mega-ball",
+      "variant_id": "mega-ball.rngmegabal-f85408b9.demo-usd",
+      "requirement_ids": [
+        "REQ.mega-ball.discover-exact-configuration"
+      ],
+      "observation_mode": "normal-demo",
+      "closure": "open",
+      "initial_state": "Independently observed USD demo configuration; this broad branch remains incompletely captured",
+      "actions": "Discover then expand target-specific independent cases",
+      "observed_outcome": null,
+      "evidence": [],
+      "source_sha256": null,
+      "implementation_owner": "src/mega_ball",
+      "verifier": null,
+      "next_evidence": "Expand this broad requirement into target-specific ordinary witnesses; observed narrow cases below do not close it"
+    },
+    {
+      "case_id": "mega-ball.discovery.enumerate-every-enabled-bet-target.normal-demo",
+      "game_id": "mega-ball",
+      "variant_id": "mega-ball.rngmegabal-f85408b9.demo-usd",
+      "requirement_ids": [
+        "REQ.mega-ball.enumerate-every-enabled-bet-target"
+      ],
+      "observation_mode": "normal-demo",
+      "closure": "open",
+      "initial_state": "Independently observed USD demo configuration; this broad branch remains incompletely captured",
+      "actions": "Discover then expand target-specific independent cases",
+      "observed_outcome": null,
+      "evidence": [],
+      "source_sha256": null,
+      "implementation_owner": "src/mega_ball",
+      "verifier": null,
+      "next_evidence": "Expand this broad requirement into target-specific ordinary witnesses; observed narrow cases below do not close it"
+    },
+    {
+      "case_id": "mega-ball.discovery.expand-all-win-loss-push-refund-branches.normal-demo",
+      "game_id": "mega-ball",
+      "variant_id": "mega-ball.rngmegabal-f85408b9.demo-usd",
+      "requirement_ids": [
+        "REQ.mega-ball.expand-all-win-loss-push-refund-branches"
+      ],
+      "observation_mode": "normal-demo",
+      "closure": "open",
+      "initial_state": "Independently observed USD demo configuration; this broad branch remains incompletely captured",
+      "actions": "Discover then expand target-specific independent cases",
+      "observed_outcome": null,
+      "evidence": [],
+      "source_sha256": null,
+      "implementation_owner": "src/mega_ball",
+      "verifier": null,
+      "next_evidence": "Expand this broad requirement into target-specific ordinary witnesses; observed narrow cases below do not close it"
+    },
+    {
+      "case_id": "mega-ball.discovery.placement-stack-remove-undo.normal-demo",
+      "game_id": "mega-ball",
+      "variant_id": "mega-ball.rngmegabal-f85408b9.demo-usd",
+      "requirement_ids": [
+        "REQ.mega-ball.placement-stack-remove-undo"
+      ],
+      "observation_mode": "normal-demo",
+      "closure": "open",
+      "initial_state": "Independently observed USD demo configuration; this broad branch remains incompletely captured",
+      "actions": "Discover then expand target-specific independent cases",
+      "observed_outcome": null,
+      "evidence": [],
+      "source_sha256": null,
+      "implementation_owner": "src/mega_ball",
+      "verifier": null,
+      "next_evidence": "Expand this broad requirement into target-specific ordinary witnesses; observed narrow cases below do not close it"
+    },
+    {
+      "case_id": "mega-ball.discovery.minimum-maximum-aggregate-caps.normal-demo",
+      "game_id": "mega-ball",
+      "variant_id": "mega-ball.rngmegabal-f85408b9.demo-usd",
+      "requirement_ids": [
+        "REQ.mega-ball.minimum-maximum-aggregate-caps"
+      ],
+      "observation_mode": "normal-demo",
+      "closure": "open",
+      "initial_state": "Independently observed USD demo configuration; this broad branch remains incompletely captured",
+      "actions": "Discover then expand target-specific independent cases",
+      "observed_outcome": null,
+      "evidence": [],
+      "source_sha256": null,
+      "implementation_owner": "src/mega_ball",
+      "verifier": null,
+      "next_evidence": "Expand this broad requirement into target-specific ordinary witnesses; observed narrow cases below do not close it"
+    },
+    {
+      "case_id": "mega-ball.discovery.failed-action-and-insufficient-funds.normal-demo",
+      "game_id": "mega-ball",
+      "variant_id": "mega-ball.rngmegabal-f85408b9.demo-usd",
+      "requirement_ids": [
+        "REQ.mega-ball.failed-action-and-insufficient-funds"
+      ],
+      "observation_mode": "normal-demo",
+      "closure": "open",
+      "initial_state": "Independently observed USD demo configuration; this broad branch remains incompletely captured",
+      "actions": "Discover then expand target-specific independent cases",
+      "observed_outcome": null,
+      "evidence": [],
+      "source_sha256": null,
+      "implementation_owner": "src/mega_ball",
+      "verifier": null,
+      "next_evidence": "Expand this broad requirement into target-specific ordinary witnesses; observed narrow cases below do not close it"
+    },
+    {
+      "case_id": "mega-ball.discovery.repeat-double-clear-availability.normal-demo",
+      "game_id": "mega-ball",
+      "variant_id": "mega-ball.rngmegabal-f85408b9.demo-usd",
+      "requirement_ids": [
+        "REQ.mega-ball.repeat-double-clear-availability"
+      ],
+      "observation_mode": "normal-demo",
+      "closure": "open",
+      "initial_state": "Independently observed USD demo configuration; this broad branch remains incompletely captured",
+      "actions": "Discover then expand target-specific independent cases",
+      "observed_outcome": null,
+      "evidence": [],
+      "source_sha256": null,
+      "implementation_owner": "src/mega_ball",
+      "verifier": null,
+      "next_evidence": "Expand this broad requirement into target-specific ordinary witnesses; observed narrow cases below do not close it"
+    },
+    {
+      "case_id": "mega-ball.discovery.mixed-winner-loser-accounting.normal-demo",
+      "game_id": "mega-ball",
+      "variant_id": "mega-ball.rngmegabal-f85408b9.demo-usd",
+      "requirement_ids": [
+        "REQ.mega-ball.mixed-winner-loser-accounting"
+      ],
+      "observation_mode": "normal-demo",
+      "closure": "open",
+      "initial_state": "Independently observed USD demo configuration; this broad branch remains incompletely captured",
+      "actions": "Discover then expand target-specific independent cases",
+      "observed_outcome": null,
+      "evidence": [],
+      "source_sha256": null,
+      "implementation_owner": "src/mega_ball",
+      "verifier": null,
+      "next_evidence": "Expand this broad requirement into target-specific ordinary witnesses; observed narrow cases below do not close it"
+    },
+    {
+      "case_id": "mega-ball.discovery.exact-profit-gross-stake-balance-rounding.normal-demo",
+      "game_id": "mega-ball",
+      "variant_id": "mega-ball.rngmegabal-f85408b9.demo-usd",
+      "requirement_ids": [
+        "REQ.mega-ball.exact-profit-gross-stake-balance-rounding"
+      ],
+      "observation_mode": "normal-demo",
+      "closure": "open",
+      "initial_state": "Independently observed USD demo configuration; this broad branch remains incompletely captured",
+      "actions": "Discover then expand target-specific independent cases",
+      "observed_outcome": null,
+      "evidence": [],
+      "source_sha256": null,
+      "implementation_owner": "src/mega_ball",
+      "verifier": null,
+      "next_evidence": "Expand this broad requirement into target-specific ordinary witnesses; observed narrow cases below do not close it"
+    },
+    {
+      "case_id": "mega-ball.discovery.normal-motion-timestamped-recording.normal-demo",
+      "game_id": "mega-ball",
+      "variant_id": "mega-ball.rngmegabal-f85408b9.demo-usd",
+      "requirement_ids": [
+        "REQ.mega-ball.normal-motion-timestamped-recording"
+      ],
+      "observation_mode": "normal-demo",
+      "closure": "open",
+      "initial_state": "Independently observed USD demo configuration; this broad branch remains incompletely captured",
+      "actions": "Discover then expand target-specific independent cases",
+      "observed_outcome": null,
+      "evidence": [],
+      "source_sha256": null,
+      "implementation_owner": "src/mega_ball",
+      "verifier": null,
+      "next_evidence": "Expand this broad requirement into target-specific ordinary witnesses; observed narrow cases below do not close it"
+    },
+    {
+      "case_id": "mega-ball.discovery.input-lock-and-restoration.normal-demo",
+      "game_id": "mega-ball",
+      "variant_id": "mega-ball.rngmegabal-f85408b9.demo-usd",
+      "requirement_ids": [
+        "REQ.mega-ball.input-lock-and-restoration"
+      ],
+      "observation_mode": "normal-demo",
+      "closure": "open",
+      "initial_state": "Independently observed USD demo configuration; this broad branch remains incompletely captured",
+      "actions": "Discover then expand target-specific independent cases",
+      "observed_outcome": null,
+      "evidence": [],
+      "source_sha256": null,
+      "implementation_owner": "src/mega_ball",
+      "verifier": null,
+      "next_evidence": "Expand this broad requirement into target-specific ordinary witnesses; observed narrow cases below do not close it"
+    },
+    {
+      "case_id": "mega-ball.discovery.speed-skip-reduced-motion-availability.normal-demo",
+      "game_id": "mega-ball",
+      "variant_id": "mega-ball.rngmegabal-f85408b9.demo-usd",
+      "requirement_ids": [
+        "REQ.mega-ball.speed-skip-reduced-motion-availability"
+      ],
+      "observation_mode": "normal-demo",
+      "closure": "open",
+      "initial_state": "Independently observed USD demo configuration; this broad branch remains incompletely captured",
+      "actions": "Discover then expand target-specific independent cases",
+      "observed_outcome": null,
+      "evidence": [],
+      "source_sha256": null,
+      "implementation_owner": "src/mega_ball",
+      "verifier": null,
+      "next_evidence": "Expand this broad requirement into target-specific ordinary witnesses; observed narrow cases below do not close it"
+    },
+    {
+      "case_id": "mega-ball.discovery.actual-iframe-cdn-artifact-hashes.normal-demo",
+      "game_id": "mega-ball",
+      "variant_id": "mega-ball.rngmegabal-f85408b9.demo-usd",
+      "requirement_ids": [
+        "REQ.mega-ball.actual-iframe-cdn-artifact-hashes"
+      ],
+      "observation_mode": "normal-demo",
+      "closure": "open",
+      "initial_state": "Independently observed USD demo configuration; this broad branch remains incompletely captured",
+      "actions": "Discover then expand target-specific independent cases",
+      "observed_outcome": null,
+      "evidence": [],
+      "source_sha256": null,
+      "implementation_owner": "src/mega_ball",
+      "verifier": null,
+      "next_evidence": "Expand this broad requirement into target-specific ordinary witnesses; observed narrow cases below do not close it"
+    },
+    {
+      "case_id": "mega-ball.discovery.static-runtime-unknowns.normal-demo",
+      "game_id": "mega-ball",
+      "variant_id": "mega-ball.rngmegabal-f85408b9.demo-usd",
+      "requirement_ids": [
+        "REQ.mega-ball.static-runtime-unknowns"
+      ],
+      "observation_mode": "normal-demo",
+      "closure": "open",
+      "initial_state": "Independently observed USD demo configuration; this broad branch remains incompletely captured",
+      "actions": "Discover then expand target-specific independent cases",
+      "observed_outcome": null,
+      "evidence": [],
+      "source_sha256": null,
+      "implementation_owner": "src/mega_ball",
+      "verifier": null,
+      "next_evidence": "Expand this broad requirement into target-specific ordinary witnesses; observed narrow cases below do not close it"
+    },
+    {
+      "case_id": "mega-ball.discovery.terminal-layout-focus-mouse-resize.normal-demo",
+      "game_id": "mega-ball",
+      "variant_id": "mega-ball.rngmegabal-f85408b9.demo-usd",
+      "requirement_ids": [
+        "REQ.mega-ball.terminal-layout-focus-mouse-resize"
+      ],
+      "observation_mode": "normal-demo",
+      "closure": "open",
+      "initial_state": "Independently observed USD demo configuration; this broad branch remains incompletely captured",
+      "actions": "Discover then expand target-specific independent cases",
+      "observed_outcome": null,
+      "evidence": [],
+      "source_sha256": null,
+      "implementation_owner": "src/mega_ball",
+      "verifier": null,
+      "next_evidence": "Expand this broad requirement into target-specific ordinary witnesses; observed narrow cases below do not close it"
+    },
+    {
+      "case_id": "mega-ball.discovery.terminal-effects-and-authority-boundary.normal-demo",
+      "game_id": "mega-ball",
+      "variant_id": "mega-ball.rngmegabal-f85408b9.demo-usd",
+      "requirement_ids": [
+        "REQ.mega-ball.terminal-effects-and-authority-boundary"
+      ],
+      "observation_mode": "normal-demo",
+      "closure": "open",
+      "initial_state": "Independently observed USD demo configuration; this broad branch remains incompletely captured",
+      "actions": "Discover then expand target-specific independent cases",
+      "observed_outcome": null,
+      "evidence": [],
+      "source_sha256": null,
+      "implementation_owner": "src/mega_ball",
+      "verifier": null,
+      "next_evidence": "Expand this broad requirement into target-specific ordinary witnesses; observed narrow cases below do not close it"
+    },
+    {
+      "case_id": "mega-ball.discovery.terminal-pty-cleanup.normal-demo",
+      "game_id": "mega-ball",
+      "variant_id": "mega-ball.rngmegabal-f85408b9.demo-usd",
+      "requirement_ids": [
+        "REQ.mega-ball.terminal-pty-cleanup"
+      ],
+      "observation_mode": "normal-demo",
+      "closure": "open",
+      "initial_state": "Independently observed USD demo configuration; this broad branch remains incompletely captured",
+      "actions": "Discover then expand target-specific independent cases",
+      "observed_outcome": null,
+      "evidence": [],
+      "source_sha256": null,
+      "implementation_owner": "src/mega_ball",
+      "verifier": null,
+      "next_evidence": "Expand this broad requirement into target-specific ordinary witnesses; observed narrow cases below do not close it"
+    },
+    {
+      "case_id": "mega-ball.discovery.engine-wager-control-mapping.normal-demo",
+      "game_id": "mega-ball",
+      "variant_id": "mega-ball.rngmegabal-f85408b9.demo-usd",
+      "requirement_ids": [
+        "REQ.mega-ball.engine-wager-control-mapping"
+      ],
+      "observation_mode": "normal-demo",
+      "closure": "open",
+      "initial_state": "Independently observed USD demo configuration; this broad branch remains incompletely captured",
+      "actions": "Discover then expand target-specific independent cases",
+      "observed_outcome": null,
+      "evidence": [],
+      "source_sha256": null,
+      "implementation_owner": "src/mega_ball",
+      "verifier": null,
+      "next_evidence": "Expand this broad requirement into target-specific ordinary witnesses; observed narrow cases below do not close it"
+    },
+    {
+      "case_id": "mega-ball.discovery.each-card-price.normal-demo",
+      "game_id": "mega-ball",
+      "variant_id": "mega-ball.rngmegabal-f85408b9.demo-usd",
+      "requirement_ids": [
+        "REQ.mega-ball.each-card-price"
+      ],
+      "observation_mode": "normal-demo",
+      "closure": "open",
+      "initial_state": "Independently observed USD demo configuration; this broad branch remains incompletely captured",
+      "actions": "Discover then expand target-specific independent cases",
+      "observed_outcome": null,
+      "evidence": [],
+      "source_sha256": null,
+      "implementation_owner": "src/mega_ball",
+      "verifier": null,
+      "next_evidence": "Expand this broad requirement into target-specific ordinary witnesses; observed narrow cases below do not close it"
+    },
+    {
+      "case_id": "mega-ball.discovery.purchase-count-boundaries.normal-demo",
+      "game_id": "mega-ball",
+      "variant_id": "mega-ball.rngmegabal-f85408b9.demo-usd",
+      "requirement_ids": [
+        "REQ.mega-ball.purchase-count-boundaries"
+      ],
+      "observation_mode": "normal-demo",
+      "closure": "open",
+      "initial_state": "Independently observed USD demo configuration; this broad branch remains incompletely captured",
+      "actions": "Discover then expand target-specific independent cases",
+      "observed_outcome": null,
+      "evidence": [],
+      "source_sha256": null,
+      "implementation_owner": "src/mega_ball",
+      "verifier": null,
+      "next_evidence": "Expand this broad requirement into target-specific ordinary witnesses; observed narrow cases below do not close it"
+    },
+    {
+      "case_id": "mega-ball.discovery.insufficient-funds.normal-demo",
+      "game_id": "mega-ball",
+      "variant_id": "mega-ball.rngmegabal-f85408b9.demo-usd",
+      "requirement_ids": [
+        "REQ.mega-ball.insufficient-funds"
+      ],
+      "observation_mode": "normal-demo",
+      "closure": "open",
+      "initial_state": "Independently observed USD demo configuration; this broad branch remains incompletely captured",
+      "actions": "Discover then expand target-specific independent cases",
+      "observed_outcome": null,
+      "evidence": [],
+      "source_sha256": null,
+      "implementation_owner": "src/mega_ball",
+      "verifier": null,
+      "next_evidence": "Expand this broad requirement into target-specific ordinary witnesses; observed narrow cases below do not close it"
+    },
+    {
+      "case_id": "mega-ball.discovery.regenerate-select-rebuy.normal-demo",
+      "game_id": "mega-ball",
+      "variant_id": "mega-ball.rngmegabal-f85408b9.demo-usd",
+      "requirement_ids": [
+        "REQ.mega-ball.regenerate-select-rebuy"
+      ],
+      "observation_mode": "normal-demo",
+      "closure": "open",
+      "initial_state": "Independently observed USD demo configuration; this broad branch remains incompletely captured",
+      "actions": "Discover then expand target-specific independent cases",
+      "observed_outcome": null,
+      "evidence": [],
+      "source_sha256": null,
+      "implementation_owner": "src/mega_ball",
+      "verifier": null,
+      "next_evidence": "Expand this broad requirement into target-specific ordinary witnesses; observed narrow cases below do not close it"
+    },
+    {
+      "case_id": "mega-ball.discovery.ball-sequence-and-marking.normal-demo",
+      "game_id": "mega-ball",
+      "variant_id": "mega-ball.rngmegabal-f85408b9.demo-usd",
+      "requirement_ids": [
+        "REQ.mega-ball.ball-sequence-and-marking"
+      ],
+      "observation_mode": "normal-demo",
+      "closure": "open",
+      "initial_state": "Independently observed USD demo configuration; this broad branch remains incompletely captured",
+      "actions": "Discover then expand target-specific independent cases",
+      "observed_outcome": null,
+      "evidence": [],
+      "source_sha256": null,
+      "implementation_owner": "src/mega_ball",
+      "verifier": null,
+      "next_evidence": "Expand this broad requirement into target-specific ordinary witnesses; observed narrow cases below do not close it"
+    },
+    {
+      "case_id": "mega-ball.discovery.zero-one-multiple-lines.normal-demo",
+      "game_id": "mega-ball",
+      "variant_id": "mega-ball.rngmegabal-f85408b9.demo-usd",
+      "requirement_ids": [
+        "REQ.mega-ball.zero-one-multiple-lines"
+      ],
+      "observation_mode": "normal-demo",
+      "closure": "open",
+      "initial_state": "Independently observed USD demo configuration; this broad branch remains incompletely captured",
+      "actions": "Discover then expand target-specific independent cases",
+      "observed_outcome": null,
+      "evidence": [],
+      "source_sha256": null,
+      "implementation_owner": "src/mega_ball",
+      "verifier": null,
+      "next_evidence": "Expand this broad requirement into target-specific ordinary witnesses; observed narrow cases below do not close it"
+    },
+    {
+      "case_id": "mega-ball.discovery.one-two-mega-ball-availability.normal-demo",
+      "game_id": "mega-ball",
+      "variant_id": "mega-ball.rngmegabal-f85408b9.demo-usd",
+      "requirement_ids": [
+        "REQ.mega-ball.one-two-mega-ball-availability"
+      ],
+      "observation_mode": "normal-demo",
+      "closure": "open",
+      "initial_state": "Independently observed USD demo configuration; this broad branch remains incompletely captured",
+      "actions": "Discover then expand target-specific independent cases",
+      "observed_outcome": null,
+      "evidence": [],
+      "source_sha256": null,
+      "implementation_owner": "src/mega_ball",
+      "verifier": null,
+      "next_evidence": "Expand this broad requirement into target-specific ordinary witnesses; observed narrow cases below do not close it"
+    },
+    {
+      "case_id": "mega-ball.discovery.multiplied-lines.normal-demo",
+      "game_id": "mega-ball",
+      "variant_id": "mega-ball.rngmegabal-f85408b9.demo-usd",
+      "requirement_ids": [
+        "REQ.mega-ball.multiplied-lines"
+      ],
+      "observation_mode": "normal-demo",
+      "closure": "open",
+      "initial_state": "Independently observed USD demo configuration; this broad branch remains incompletely captured",
+      "actions": "Discover then expand target-specific independent cases",
+      "observed_outcome": null,
+      "evidence": [],
+      "source_sha256": null,
+      "implementation_owner": "src/mega_ball",
+      "verifier": null,
+      "next_evidence": "Expand this broad requirement into target-specific ordinary witnesses; observed narrow cases below do not close it"
+    },
+    {
+      "case_id": "mega-ball.discovery.multiple-card-payout-aggregation.normal-demo",
+      "game_id": "mega-ball",
+      "variant_id": "mega-ball.rngmegabal-f85408b9.demo-usd",
+      "requirement_ids": [
+        "REQ.mega-ball.multiple-card-payout-aggregation"
+      ],
+      "observation_mode": "normal-demo",
+      "closure": "open",
+      "initial_state": "Independently observed USD demo configuration; this broad branch remains incompletely captured",
+      "actions": "Discover then expand target-specific independent cases",
+      "observed_outcome": null,
+      "evidence": [],
+      "source_sha256": null,
+      "implementation_owner": "src/mega_ball",
+      "verifier": null,
+      "next_evidence": "Expand this broad requirement into target-specific ordinary witnesses; observed narrow cases below do not close it"
+    },
+    {
+      "case_id": "mega-ball.discovery.card-detail-sort-filter-and-large-portfolios.normal-demo",
+      "game_id": "mega-ball",
+      "variant_id": "mega-ball.rngmegabal-f85408b9.demo-usd",
+      "requirement_ids": [
+        "REQ.mega-ball.card-detail-sort-filter-and-large-portfolios"
+      ],
+      "observation_mode": "normal-demo",
+      "closure": "open",
+      "initial_state": "Independently observed USD demo configuration; this broad branch remains incompletely captured",
+      "actions": "Discover then expand target-specific independent cases",
+      "observed_outcome": null,
+      "evidence": [],
+      "source_sha256": null,
+      "implementation_owner": "src/mega_ball",
+      "verifier": null,
+      "next_evidence": "Expand this broad requirement into target-specific ordinary witnesses; observed narrow cases below do not close it"
+    }
+  ]
+}

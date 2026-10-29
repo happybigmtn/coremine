@@ -1,0 +1,83 @@
+{
+  "schema_version": 1,
+  "updated_utc": "2026-10-15T08:55:52.544243+00:00",
+  "game_id": "craps",
+  "variant_id": "craps.usd.rngcraps-6bbff499",
+  "state": "SCOPED_TERMINAL_WALLET_AND_ORDINARY_MIXED_JOURNEY_PASS",
+  "candidate": 46,
+  "binary_sha256": "ef7ece418623bf943e2d3555feca86b4d3a1bbd08a7a4fa2ab9a3d9a0c8216d8",
+  "fixture_id": "ordinary-working-mixed-6bbff499",
+  "case_ids": [
+    "craps.pass.point-9-travel.normal-demo",
+    "craps.pass.point-9-seven.normal-demo",
+    "craps.pass.point-9-neutral.normal-demo",
+    "craps.win.4.seven.normal-demo",
+    "craps.win.6.matching-total.normal-demo",
+    "craps.win.6.fractional-rounding.normal-demo",
+    "craps.lose.5.seven.normal-demo",
+    "craps.lose.5.fractional-rounding.normal-demo",
+    "craps.hardway.8.seven.normal-demo"
+  ],
+  "new_browser_coverage": 0,
+  "implementation_owner": [
+    "src/craps/ui.rs",
+    "src/craps/app.rs",
+    "src/craps/capture.rs",
+    "src/craps/demo.rs"
+  ],
+  "evidence": [
+    {
+      "path": "research/evidence/orchestration/catalog-visual-candidate-v20/attempt-46/root-craps-repair-captures-result.json",
+      "sha256": "9e017b54245a81cea641186b3b9006b5954116226345a599ca8c5749837396b0"
+    },
+    {
+      "path": "research/evidence/orchestration/catalog-visual-candidate-v20/attempt-46/craps-wallet-all-draws.json",
+      "sha256": "ab42277679b9e55de38c6161c9a0a4175fa3a700a39c781478b51483e383fed7"
+    },
+    {
+      "path": "research/evidence/orchestration/catalog-visual-candidate-v20/attempt-46/craps-wallet-root-review.json",
+      "sha256": "c9ab0a70efb85c2cefc7ee71ef8daef65a48f41a01daa876952e7ad1a56c3287"
+    },
+    {
+      "path": "research/evidence/orchestration/catalog-visual-candidate-v20/attempt-46/craps-normal-typed.json",
+      "sha256": "878670485369b5f222e67a503568959c741024edb93c067c7f355264c66f4f9d"
+    },
+    {
+      "path": "research/evidence/orchestration/catalog-visual-candidate-v20/attempt-46/craps-resize-typed.json",
+      "sha256": "34b39f94501ba6d31aff2178e88821df96865ddef738cfb6820b7b04e1a97903"
+    }
+  ],
+  "scope": {
+    "normal132": {
+      "steps": 36,
+      "keys": 27,
+      "all_original_draws": 476
+    },
+    "critical_resize": {
+      "steps": 39,
+      "keys": 27,
+      "all_original_draws": 508,
+      "real_ioctls": 3
+    },
+    "all_original_wallets_readable": 984,
+    "once_only_gross_cents": [
+      108,
+      81
+    ],
+    "final_balance_cents": 99939,
+    "rebet_balance_cents": 99789,
+    "undo_balance_cents": 99939
+  },
+  "limitations": [
+    "This adds terminal evidence to nine existing ordinary witness cases; capture closure counts are unchanged",
+    "Control toggle operation/persistence not replayed by these profiles",
+    "Reduced motion and compact-only46 profiles remain pending",
+    "Parent/attached odds and other wager/outcome configurations require separate journeys",
+    "Stale wide drawing can still be clipped after narrow resize; named wallet correction only",
+    "Full scene and physical motion fidelity OPEN"
+  ],
+  "retained_failures": [
+    "First46 normal132 and resize132 stop beforeinput on obsolete padded money copy",
+    "Candidate26 original transient wallet crop retained"
+  ]
+}

@@ -1,0 +1,9 @@
+   Compiling edge-table-server v0.1.0 (/home/edgedev/Projects/edge-worktrees/codex-craps/crates/edge-table-server)
+    Finished `test` profile [unoptimized] target(s) in 7.84s
+     Running tests/craps_admission.rs (/home/edgedev/.cache/edge-targets/codex-craps/debug/deps/craps_admission-30dabf0f620bf82d)
+
+running 2 tests
+test mcp_refuses_a_three_book_roll_before_any_admission_when_one_budget_slot_remains ... ok
+test mcp_exhausted_book_budget_still_allows_a_locked_contract_to_resolve ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 5 filtered out; finished in 0.53s

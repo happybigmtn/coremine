@@ -1,0 +1,24 @@
+{
+  "schema_version": 1,
+  "implementation_commit": "08f438629e532bf5d49c62e329a3dcc57c4c423f",
+  "implementation_tree": "ddeb171375edfd846f5584b0c623160aa0a26357",
+  "guarded_input_count": 339,
+  "source_and_tests_digest": "f4d380853ef4ab5378812d1f8b591080acdeecb4e1ff2a4cfc4f456c2ba86605",
+  "guarded_blob_verifier": {
+    "path": "research/evidence/terminal/baccarat-chip-collection-v1/committed-guard-blobs.json",
+    "sha256": "33b298ce17bd0f6015af3bd2cd9daccfa30e256334f270e4e25b58276a05b42f",
+    "method": "Each git show COMMIT:path and working file SHA256 equals frozen candidate map"
+  },
+  "binary_sha256": "b8e64c0a26ea84567c9f0d8f94e11c7b26ab8ab968fc7811ab06401e376be6a5",
+  "stable_path": "target/evolution-terminal-verified",
+  "independent_inode": true,
+  "native_admission": {
+    "path": "games/validation/catalog-comparison/baccarat-chip-collection-admission.json",
+    "sha256": "d81b89281247fedd58e49afaecf3fa1352c1907c31120eae65bd54c7606994f3"
+  },
+  "root_index": {
+    "path": "games/validation/index.json",
+    "sha256": "6c267cf4457130f50d3e2f9d9fa907bc5f643ede5abdf3cba0b36993a1dadbc6"
+  },
+  "completion": "Finite chip-collection slice; all11fullparity and later stages remain open"
+}

@@ -1,0 +1,30 @@
+[
+  {
+    "mutation": "split_ignores_payable",
+    "test": "a_carry_holds_its_payable_back_from_x",
+    "exit_code": 101,
+    "killed": true,
+    "original_sha256": "9644930104d61d7c3454d1dbca7fc01fa0ba7f3241f93ee620997d888a397da6"
+  },
+  {
+    "mutation": "life_six_closes",
+    "test": "a_carry_holds_its_payable_back_from_x",
+    "exit_code": 101,
+    "killed": true,
+    "original_sha256": "59658640e6b2ea16a5062154422c40efe6fd2b270270f8ec2d7016ac3db56216"
+  },
+  {
+    "mutation": "redemption_loses_preadmission",
+    "test": "a_carry_redeemed_in_its_last_epoch",
+    "exit_code": 101,
+    "killed": true,
+    "original_sha256": "c654cb413ae6c0da81f27a5f524b6261baf0ceb4933d031bfa0179c86d169f6b"
+  },
+  {
+    "mutation": "certificate_ignores_next_potential",
+    "test": "a6_prices_each_round_on_its_potential_adjusted_gain",
+    "exit_code": 101,
+    "killed": true,
+    "original_sha256": "6500bbab6ebd38a0cafc05bb2ac2fb21bd73f5699386bd7a92ffaa09f8a430af"
+  }
+]

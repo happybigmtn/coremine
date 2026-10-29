@@ -1,0 +1,224 @@
+{
+  "schema_version": 1,
+  "game": "First Person Baccarat",
+  "campaign": "baccarat-submission-v2",
+  "evidence_class": "ordinary demo startup/configuration and pause/resume; failed wagering capture",
+  "result": "unresolved capture; no ordinary wager or settlement witness",
+  "completion": {
+    "capture": "partial: iframe/CDN/configuration; requested settlement absent",
+    "specification": "static policy corroborated; ordinary cap acceptance/settlement unresolved",
+    "terminal_validation": "not performed in this campaign; prior validation not re-admitted",
+    "engine_integration": "deferred"
+  },
+  "bound": {
+    "started_utc": "2026-10-13T14:09:34.491000+00:00",
+    "hard_deadline_utc": "2026-10-13T14:17:34.491000+00:00",
+    "last_recorded_native_action_utc": "2026-10-13T14:15:41.661000+00:00",
+    "recording_finalized_utc": "2026-10-13T14:17:34.502000+00:00",
+    "finalization_after_deadline_ms": 11,
+    "profile_count": 1,
+    "paid_round_limit": 3,
+    "paid_rounds": 0,
+    "queued_action_discarded": true,
+    "owned_port_closed": true
+  },
+  "witness_counts": {
+    "passive_ws_events": 195,
+    "dropped_ws_events": 0,
+    "game_setup_received": 3,
+    "play_game_submitted": 0,
+    "game_result_received": 0,
+    "accepted_bet_targets": 0,
+    "confirmed_wager_debits": 0,
+    "fixtures_produced": 0,
+    "ledger_rows_closed": 0
+  },
+  "configuration": {
+    "setup_event_indices": [
+      12,
+      141,
+      143
+    ],
+    "version": "14.20260907.160426-98c165e0",
+    "selected_variant": "Commission A",
+    "shoe_state": "Burned",
+    "cards_left": 212,
+    "historical_statistics": {
+      "gameCount": 42,
+      "playerWins": 19,
+      "bankerWins": 20,
+      "ties": 3,
+      "playerPairs": 2,
+      "bankerPairs": 3
+    },
+    "enabled_configured_targets": {
+      "EitherPair": {
+        "min": 1,
+        "max": 2500
+      },
+      "Player": {
+        "min": 1,
+        "max": 10000
+      },
+      "PerfectPair": {
+        "min": 0.5,
+        "max": 100
+      },
+      "BankerBonus": {
+        "min": 0.5,
+        "max": 500
+      },
+      "PlayerPair": {
+        "min": 1,
+        "max": 2500
+      },
+      "BankerPair": {
+        "min": 1,
+        "max": 2500
+      },
+      "PlayerBonus": {
+        "min": 0.5,
+        "max": 500
+      },
+      "Banker": {
+        "min": 1,
+        "max": 10000
+      },
+      "Tie": {
+        "min": 1,
+        "max": 2500
+      }
+    },
+    "coefficient_reductions": {
+      "PerfectPair": 0.5,
+      "BankerBonus": 0.5,
+      "SuperSix": 0.5,
+      "PlayerBonus": 0.5
+    },
+    "table_bet_limits": {
+      "min": null,
+      "max": null
+    },
+    "initial_and_last_visible_balance_cents": 100000,
+    "last_visible_total_bet_cents": 0,
+    "qualification": "Configuration/history are not newly played outcomes; SuperSix coefficient key alone does not enable that Commission target."
+  },
+  "source": {
+    "actual_iframe_origin": "https://showcase.evo-games.com",
+    "actual_iframe_path": "/frontend/evo/r2/",
+    "main_cdn_path": "/frontend/evo/r2/js/rngbaccara.regular.52e67a61.js",
+    "main_sha256": "b186f40e14e24c30312ebe43bbdf1acea58c9e93a6370a00952bb36afde95dd1",
+    "main_bytes": 849355,
+    "main_network_source_index": 7,
+    "http_status": 200,
+    "source_records": 21,
+    "unique_source_files": 18,
+    "missing_body_records": 0,
+    "source_hash_mismatches": 0,
+    "policy_class": "matched static function semantics, not byte identity or ordinary accepted-book evidence",
+    "reviewed_new_byte_offsets": {
+      "coefficient_validator": 52527,
+      "game_setup": 186945,
+      "selected_coefficient_getter": 194312,
+      "selected_limits_class": 195150,
+      "validator_order": 411354,
+      "process_bets_to_send": 411801,
+      "current_valid_bets": 413915,
+      "play_game_constant": 471391
+    }
+  },
+  "schemas": {
+    "installed_version": "6.2.0",
+    "source_documentation_version": "6.4.x; not used as installed schema authority",
+    "actual_installed_files": [
+      {
+        "path": "/home/r/.npm/_npx/af752b90495482d7/node_modules/rea-agents/dist/domain/browserScenario.js",
+        "sha256": "3a9058807797950ed3d5a7d95387690edf5d1fee01ed9f9722b1c2d31122179d",
+        "matches_prior": true
+      },
+      {
+        "path": "/home/r/.npm/_npx/af752b90495482d7/node_modules/rea-agents/dist/domain/browserScenarioValues.js",
+        "sha256": "8b76f72390bb37a93d604d1a444da7dc739d1a62838918d9c1e90327606f2ea9",
+        "matches_prior": true
+      },
+      {
+        "path": "/home/r/.npm/_npx/af752b90495482d7/node_modules/rea-agents/dist/domain/browserObservation.js",
+        "sha256": "805d672627ee558be27752fd4bd1c404ccc07d81aa05324c38683613ef31b6ea",
+        "matches_prior": true
+      }
+    ],
+    "rea_scenario_executed": false,
+    "capture_driver": "companion browser CDP plus ordinary Playwright pointer; actual iframe acquisition separate from REA scenario schema inspection"
+  },
+  "motion": {
+    "reduced_motion": "no-preference",
+    "mode": "passive timestamped screencast; no timing or RNG patch",
+    "frames": 1895,
+    "all_frame_sha256_verified": true,
+    "popup_frames": 1885,
+    "marketing_frames": 10,
+    "popup_max_gap_seconds": 65.68476390838623,
+    "uninterrupted_motion_claim": false,
+    "actual_wager_or_card_animation_witness": false
+  },
+  "findings": [
+    {
+      "id": "BAC-V2-01",
+      "priority": "P1",
+      "class": "unresolved capture",
+      "description": "Selected-table DOM reported A and nine configured targets, while the visible camera scene remained a hall/table-selection view; no reliable scene-specific betting anchor or chip selector was qualified. Context/page mismatch is a hypothesis, not a proven root cause."
+    },
+    {
+      "id": "BAC-V2-02",
+      "priority": "P2",
+      "class": "capture-driver defect",
+      "description": "Join readiness searched case-sensitive Perfect Pair while actual DOM used PERFECT PAIR. Timeout did not prove native join failed; later A title/limits confirm selected-table state."
+    },
+    {
+      "id": "BAC-V2-03",
+      "priority": "P1",
+      "class": "capture-driver defect",
+      "description": "Paid-round counter tested top-level message type rather than nested payload.type. Offline normalized network confirms zero PlayGame here; future counter must normalize wrapper before a submission bound can be trusted."
+    },
+    {
+      "id": "BAC-V2-04",
+      "priority": "P2",
+      "class": "ordinary startup observation",
+      "description": "Inactivity pause appeared; scene-specific native center press cleared its message without a wager, debit, or fresh round."
+    },
+    {
+      "id": "BAC-V2-05",
+      "priority": "P2",
+      "class": "static/help inference",
+      "description": "Fresh b186 source retains main-before-coefficient, incremental remaining-cap clipping, max then min/funds validation, selected shoe limits, currentValidBets cleanup and serialized submitted-book reservation. Full build and minified/module identifiers differ from retained61bd; reviewed semantics alone do not close cap acceptance."
+    }
+  ],
+  "unresolved_requirements": [
+    "minimum-compliant clipped PerfectPair accepted wager",
+    "serialized PlayGame book and fresh round identity",
+    "fresh GameResult including accepted/rejected wager details",
+    "stake debit, return/refund, final visible balance and receipt consistency",
+    "restored betting controls after actual settlement",
+    "ordinary chip anchors, deal/reveal/settlement animation sequence"
+  ],
+  "next_decisive_capture": [
+    "Bind observed game Runtime context to the specific popup iframe and canvas ancestry, not first matching DOM plus first iframe offset.",
+    "Use visible qualified table/camera state and nonzero chip selector/betting region as readiness; normalize text casing.",
+    "Verify one minimum base wager changes target stake and balance, then immediately DEAL; require PlayGame receipt before counting a paid round.",
+    "For current Commission A configuration, main $1 supports a $0.50 PerfectPair cap (also its minimum); only claim clipping after observed attempted increment, accepted book and fresh settlement.",
+    "Normalize nested payload messages; enforce hard deadline and paid-round count before every queued gesture/DEAL."
+  ],
+  "artifacts": {
+    "private_root": "research/evidence/catalog-comparison/baccarat-submission-v2",
+    "network": "network.json",
+    "recording": "recording.json",
+    "motion_integrity": "integrity-and-motion-summary.json",
+    "configuration": "configuration-projection.json",
+    "source_offsets": "source-policy-offsets.json",
+    "source_comparison": "source-policy-comparison.json",
+    "native_input_log": "recording.json steps",
+    "failure": "failure-1791900687614.json",
+    "cleanup": "cleanup.json"
+  },
+  "privacy": "Public projection excludes private nextGame IDs, full launcher/query URLs, auth/profile/session material and raw traffic payloads."
+}

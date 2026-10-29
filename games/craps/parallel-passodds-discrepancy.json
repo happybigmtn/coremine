@@ -1,0 +1,127 @@
+{
+  "game_id": "craps",
+  "observation_mode": "normal-demo",
+  "scope": "separate from clean Come11 projection",
+  "pass_odds_attachment": {
+    "parent": "PassLine",
+    "parent_point": 8,
+    "parent_stake_cents": 50,
+    "odds_stake_cents": 50,
+    "scene_marker": "adjacent grey 6:5 odds disk, then orange chip; same Pass Line lane",
+    "relative": {
+      "x": 0.495,
+      "y": 0.757
+    },
+    "network_index": 91,
+    "chips": {
+      "PassLine": 0.5,
+      "PassLineOdds": 0.5
+    },
+    "before_balance_cents": 99950,
+    "after_balance_cents": 99900,
+    "before_active_cents": 50,
+    "after_active_cents": 100,
+    "evidence": {
+      "id": "pass-odds-place",
+      "at_ms": 116821.348832,
+      "state": {
+        "path": "../../research/evidence/craps/parallel-travel-v2/pass-odds-place-state.json",
+        "sha256": "5947c6f2611a9a9d225bd2b51eeb10de8ddfa1104796642f5e9ea0f5fa47113e"
+      },
+      "screenshot": {
+        "path": "../../research/evidence/craps/parallel-travel-v2/pass-odds-place.png",
+        "sha256": "daeee089d7e6bcfcac46cb005ffd9e5bf5a6ccae0e5232b7a353b2f88a919cbe"
+      },
+      "nearest_frame": {
+        "path": "../../research/evidence/craps/parallel-travel-v2/frames/03256.jpg",
+        "received_ms": 116826.605345,
+        "cdp_timestamp": 1791848391.035687,
+        "sha256": "e1cd9520b4fcfcaee1ef1911f9f09d8a55a51a96616a25102742e3603079068b"
+      }
+    }
+  },
+  "round3": {
+    "dice": [
+      1,
+      6
+    ],
+    "total": 7,
+    "initial_main_point": 8,
+    "final_main_point": null,
+    "submitted_chips": {
+      "PassLine": 0.5,
+      "PassLineOdds": 0.5,
+      "Come": 0.5,
+      "DontCome": 0.5
+    },
+    "winning_chips": {
+      "Come": 1
+    },
+    "losing_bet_spots": [
+      "DontCome",
+      "PassLineOdds",
+      "PassLine"
+    ],
+    "native_result_at_ms": 130179.0,
+    "expected_settled_demo_balance_cents": 99900,
+    "last_native_demo_balance_cents": 99900,
+    "late_credit": {
+      "network_index": 126,
+      "received_at": "2026-10-12T23:40:21.987Z",
+      "at_ms": 147753.0,
+      "version": 13,
+      "demo_balance_cents": 99900
+    },
+    "credit_delay_after_state_ms": 17574.0,
+    "final_dom": {
+      "balance_cents": 99800,
+      "last_win_cents": 100,
+      "active_stake_cents": 0,
+      "note": "total-bet-label-value is reused for LAST WIN. It is not a $1 active stake."
+    },
+    "final_controls": [
+      {
+        "role": "repeat-button",
+        "disabled": false,
+        "visible": true,
+        "data_state": "Default"
+      },
+      {
+        "role": "button",
+        "disabled": false,
+        "visible": true,
+        "data_state": "Disabled"
+      }
+    ],
+    "final_evidence": {
+      "id": "final-controls-visible",
+      "at_ms": 156029.24352000002,
+      "state": {
+        "path": "../../research/evidence/craps/parallel-travel-v2/final-controls-visible-state.json",
+        "sha256": "7c16edb09eb845ef3bedbf30657d6a4ceceb6b05d569321a120b961da1cbae66"
+      },
+      "screenshot": {
+        "path": "../../research/evidence/craps/parallel-travel-v2/final-controls-visible.png",
+        "sha256": "3ec689ffb69029edc3051a2bd7a5a8760cd52244993da7267fc48b289f3e3179"
+      },
+      "nearest_frame": {
+        "path": "../../research/evidence/craps/parallel-travel-v2/frames/04367.jpg",
+        "received_ms": 156037.720314,
+        "cdp_timestamp": 1791848430.20613,
+        "sha256": "0fc931d9a9b0d2438f6f7b39c7d1139e5a203f78759e89ea30ee223dc0abc6ac"
+      }
+    },
+    "closure": "settlement identity known; UI/native balance parity unresolved"
+  },
+  "bound": {
+    "fresh_sessions": 2,
+    "session1_rolls": 0,
+    "session2_rolls": 3,
+    "manual_shoot_attempts": 0,
+    "ownpoint_travel_closed": false
+  },
+  "warnings": [
+    "Session1 immediate native click no-op preserved; no debit or receipt. Corrected native user click duration 150ms in session2.",
+    "Final DOM remains $998 even after native demo balance version13 reports $999; do not turn this into a false clean parity fixture."
+  ]
+}

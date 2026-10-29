@@ -1,0 +1,14 @@
+Diff in /home/edgedev/Projects/edge-worktrees/codex-craps/tests/economy_craps_cm80_review.rs:32:
+     Ok(CasinoApp::with_economy(
+         seed,
+         true,
+-        Economy::open_under(
+-            path,
+-            version,
+-            AtomicPerChip::CENTS,
+-            ScriptedClock::at(NOW),
+-        )?,
++        Economy::open_under(path, version, AtomicPerChip::CENTS, ScriptedClock::at(NOW))?,
+     ))
+ }
+ fn place_pass(app: &mut CasinoApp) {

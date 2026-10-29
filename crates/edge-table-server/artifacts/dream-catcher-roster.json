@@ -1,0 +1,134 @@
+{
+  "schema": 1,
+  "game": "dream-catcher",
+  "source": "craps_terminal::dream_catcher::rules::Bet::ALL and wheel::SECTORS",
+  "table": {
+    "stake_quantum": 10,
+    "table_limit": 1650000,
+    "chips": [
+      10,
+      50,
+      100,
+      500,
+      2500,
+      10000,
+      50000
+    ]
+  },
+  "targets": [
+    {
+      "id": "one",
+      "family": "One",
+      "label": "1",
+      "payout": 1,
+      "limit": 500000,
+      "panes": 23
+    },
+    {
+      "id": "two",
+      "family": "Two",
+      "label": "2",
+      "payout": 2,
+      "limit": 500000,
+      "panes": 15
+    },
+    {
+      "id": "five",
+      "family": "Five",
+      "label": "5",
+      "payout": 5,
+      "limit": 300000,
+      "panes": 7
+    },
+    {
+      "id": "ten",
+      "family": "Ten",
+      "label": "10",
+      "payout": 10,
+      "limit": 200000,
+      "panes": 4
+    },
+    {
+      "id": "twenty",
+      "family": "Twenty",
+      "label": "20",
+      "payout": 20,
+      "limit": 100000,
+      "panes": 2
+    },
+    {
+      "id": "forty",
+      "family": "Forty",
+      "label": "40",
+      "payout": 40,
+      "limit": 50000,
+      "panes": 1
+    }
+  ],
+  "bundles": {
+    "all": [
+      "one",
+      "two",
+      "five",
+      "ten",
+      "twenty",
+      "forty"
+    ]
+  },
+  "wheel": [
+    "x2",
+    "two",
+    "one",
+    "five",
+    "one",
+    "ten",
+    "two",
+    "one",
+    "five",
+    "one",
+    "two",
+    "one",
+    "two",
+    "one",
+    "twenty",
+    "one",
+    "two",
+    "one",
+    "ten",
+    "two",
+    "one",
+    "five",
+    "two",
+    "one",
+    "five",
+    "one",
+    "two",
+    "x7",
+    "one",
+    "two",
+    "one",
+    "ten",
+    "one",
+    "two",
+    "one",
+    "twenty",
+    "one",
+    "two",
+    "five",
+    "one",
+    "two",
+    "one",
+    "five",
+    "one",
+    "two",
+    "ten",
+    "one",
+    "two",
+    "one",
+    "two",
+    "forty",
+    "one",
+    "five",
+    "one"
+  ]
+}

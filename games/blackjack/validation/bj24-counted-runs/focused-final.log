@@ -1,0 +1,57 @@
+   Compiling edge-table-server v0.1.0 (/home/edgedev/Projects/edge-worktrees/codex-blackjack/crates/edge-table-server)
+    Finished `test` profile [unoptimized] target(s) in 7.68s
+     Running unittests src/lib.rs (/home/edgedev/.cache/edge-targets/codex-blackjack/debug/deps/edge_table_server-f8ba60ca71853431)
+
+running 9 tests
+test run::tests::a_stopped_run_says_where_it_stopped_and_why_first ... ok
+test websocket::tests::a_message_above_the_limit_is_refused_before_it_is_read ... ok
+test websocket::tests::the_accept_key_is_rfc_6455s_worked_example ... ok
+test websocket::tests::a_masked_fragmented_text_reassembles_around_a_ping ... ok
+test run::tests::an_expected_net_is_minus_c_for_the_rounds_played_exactly ... ok
+test websocket::tests::an_unmasked_client_frame_is_a_protocol_violation ... ok
+test run::tests::the_summary_sentence_reads_the_same_for_a_gain_or_a_loss ... ok
+test websocket::tests::frames_round_trip_at_every_length_class ... ok
+test games::blackjack::module::tests::maximum_book_and_undo_storage_scale_with_runs_instead_of_chip_count ... ok
+
+test result: ok. 9 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.03s
+
+     Running tests/blackjack_book_edits.rs (/home/edgedev/.cache/edge-targets/codex-blackjack/debug/deps/blackjack_book_edits-9d964b164a9630d4)
+
+running 9 tests
+test a_multichip_placement_removes_one_original_chip_and_undoes_as_one_edit ... ok
+test undo_is_refused_whole_if_a_withdrawal_makes_the_old_book_unaffordable ... ok
+test remove_takes_the_targets_last_chip_regardless_of_the_selected_chip ... ok
+test removing_the_last_main_chip_under_sides_is_atomic_and_preserves_undo ... ok
+test remove_after_a_mixed_chip_double_takes_the_last_repeated_chip_and_undo_keeps_edit_boundaries ... ok
+test remove_after_a_capped_double_takes_the_last_chip_of_its_largest_first_decomposition ... ok
+test remove_after_a_favourite_takes_one_chip_and_undo_restores_the_whole_favourite ... ok
+test a_favourite_preserves_target_limit_precedence_over_balance_and_refuses_the_whole_edit ... ok
+test remove_after_a_rebet_takes_one_chip_and_undo_restores_the_whole_rebet ... ok
+
+test result: ok. 9 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.98s
+
+     Running tests/blackjack_compose.rs (/home/edgedev/.cache/edge-targets/codex-blackjack/debug/deps/blackjack_compose-4fa35180bdc0b5f0)
+
+running 19 tests
+test every_main_pays_a_natural_in_whole_cents ... ok
+test an_all_natural_opening_settles_at_the_deal_and_pays_three_to_two ... ok
+test insurance_on_a_natural_is_explained_taken_and_settled ... ok
+test an_all_bust_round_turns_the_hole_card_and_draws_nothing_then_rebets ... ok
+test a_refused_commit_then_an_accepted_one_stakes_the_book_once ... ok
+test a_split_21_is_not_a_natural_and_pays_even_money ... ok
+test a_split_hand_doubles ... ok
+test project_is_refused_with_the_shared_shoe_reason ... ok
+test a_favourite_is_placed_onto_the_book_as_one_edit_or_refused_whole ... ok
+test a_spot_splits_to_four_hands_with_their_creation_numbers ... ok
+test split_aces_take_one_card_each_and_never_split_again ... ok
+test the_game_state_lists_each_unavailable_decision_with_its_reason ... ok
+test the_listing_quote_projection_and_ultra_say_the_shoe_is_shared ... ok
+test rebet_revalidates_spendable_and_a_refused_commit_preserves_the_last_accepted_book ... ok
+test remove_undo_clear_double_and_a_favourite_are_each_one_edit_refused_whole ... ok
+test a_side_bets_tooltip_quotes_beside_its_main_on_every_spot ... ok
+test pending_side_wins_cannot_fund_a_decision_before_settlement ... ok
+test every_target_takes_a_chip_and_is_refused_past_its_limit_and_past_the_balance ... ok
+test a_book_on_all_fifteen_targets_settles_and_the_balance_is_the_journals ... ok
+
+test result: ok. 19 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 12.78s
+

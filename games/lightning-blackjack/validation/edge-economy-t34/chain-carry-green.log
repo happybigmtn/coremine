@@ -1,0 +1,53 @@
+   Compiling craps-terminal v0.1.0 (/home/r/Coding/Evolution-wt/t34)
+    Finished `test` profile [unoptimized] target(s) in 1m 05s
+     Running tests/lightning_blackjack_economics.rs (target-local/debug/deps/lightning_blackjack_economics-cf37fb209c48ae83)
+
+running 15 tests
+test carry::quotes_and_policy_disclose_the_seven_epoch_carry_life ... ok
+test carry::only_an_offered_carry_of_a_lightning_round_is_booked ... ok
+test carry::a_void_gives_back_the_carry_its_main_redeemed ... ok
+
+thread 'carry::separate_accounts_share_the_aggregate_potential_adjusted_draw_bound' (73075) panicked at tests/lightning_blackjack_economics.rs:1310:9:
+assertion `left == right` failed: the aggregate bound has variance 198,252,940 cents², above allowance 129,328,037
+  left: Accepted(BookId(2))
+ right: Refused(A5)
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+test carry::separate_accounts_share_the_aggregate_potential_adjusted_draw_bound ... FAILED
+
+thread 'carry::journal_refuses_an_understated_or_unknown_carry_liability' (73071) panicked at tests/lightning_blackjack_economics.rs:1522:13:
+Lightning Blackjack carry of BookId(1): the exposure is 2·m·L of a held carry
+test carry::journal_refuses_an_understated_or_unknown_carry_liability ... FAILED
+test carry::a_quote_must_name_the_accounts_open_carry ... ok
+test carry::voiding_after_the_carrys_life_cannot_reopen_an_expired_liability ... ok
+test carry::the_ledger_books_a_carry_once_and_forfeits_it_only_at_its_last_close ... ok
+test carry::a_carry_holds_its_payable_back_from_x_and_is_forfeited_once_at_the_7th_close ... ok
+
+thread 'carry::a_main_above_the_carry_limit_goes_through_admission' (73067) panicked at tests/lightning_blackjack_economics.rs:956:44:
+refused: A5
+test carry::a_main_above_the_carry_limit_goes_through_admission ... FAILED
+test carry::a_carry_redeemed_in_its_last_epoch_is_pre_admitted_after_k_shrinks ... ok
+
+thread 'carry::many_identities_cannot_grow_reserved_exposure_through_paid_successors_after_shrink' (73072) panicked at tests/lightning_blackjack_economics.rs:1273:9:
+assertion `left == right` failed
+  left: Cents(2770602)
+ right: Cents(2750000)
+test carry::many_identities_cannot_grow_reserved_exposure_through_paid_successors_after_shrink ... FAILED
+test carry::fee_round_certifies_every_reachable_successor_before_selling_the_chain ... ok
+
+thread 'carry::a6_prices_each_round_on_its_potential_adjusted_gain' (73064) panicked at tests/lightning_blackjack_economics.rs:956:44:
+refused: InvalidBook
+test carry::a6_prices_each_round_on_its_potential_adjusted_gain ... FAILED
+test carry::stop_and_hold_carries_count_in_a3_and_a4_until_a3_refuses ... ok
+
+failures:
+
+failures:
+    carry::a6_prices_each_round_on_its_potential_adjusted_gain
+    carry::a_main_above_the_carry_limit_goes_through_admission
+    carry::journal_refuses_an_understated_or_unknown_carry_liability
+    carry::many_identities_cannot_grow_reserved_exposure_through_paid_successors_after_shrink
+    carry::separate_accounts_share_the_aggregate_potential_adjusted_draw_bound
+
+test result: FAILED. 10 passed; 5 failed; 0 ignored; 0 measured; 22 filtered out; finished in 63.73s
+
+error: test failed, to rerun pass `--test lightning_blackjack_economics`

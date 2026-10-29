@@ -1,0 +1,61 @@
+{
+  "schema": 1,
+  "game": "lightning-blackjack",
+  "source": "edge-table-server src/games/lightning_blackjack/roster.rs: the payouts settled by craps_terminal::blackjack::rules::Table, the fee rate from the economy row lightning-blackjack.main.reshuffle_v2, the chips and limits from the rule crate",
+  "model_id": "lightning-blackjack-carry-v2-reshuffle",
+  "table": {
+    "stake_quantum": 100,
+    "minimum": 100,
+    "table_limit": 500000,
+    "chips": [
+      100,
+      200,
+      500,
+      2500,
+      10000,
+      50000
+    ]
+  },
+  "targets": [
+    {
+      "id": "hand-1.main",
+      "family": "Main",
+      "label": "Main",
+      "mnemonic": "b",
+      "limit": 500000,
+      "payouts": [
+        {
+          "result": "win",
+          "ratio": "1:1",
+          "label": "Win"
+        },
+        {
+          "result": "natural",
+          "ratio": "3:2",
+          "label": "Natural"
+        },
+        {
+          "result": "covered_win",
+          "ratio": "m:1",
+          "label": "Covered part of a win, at the kept charge"
+        },
+        {
+          "result": "insurance",
+          "ratio": "2:1",
+          "label": "Insurance, when the dealer has a natural"
+        }
+      ],
+      "fee_rate": "1",
+      "anchor": "spot"
+    }
+  ],
+  "costs": [
+    {
+      "id": "fee",
+      "label": "Fee",
+      "of": "hand-1.main",
+      "rate": "1",
+      "note": "Charged with every Main and equal to it at rate 1; no fee on a double, a split or insurance. A cost of the Main, not a target."
+    }
+  ]
+}

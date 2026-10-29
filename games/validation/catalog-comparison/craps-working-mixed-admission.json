@@ -1,0 +1,727 @@
+{
+  "schema_version": 1,
+  "game_id": "craps",
+  "git_state": "Qualified candidate; committed binding follows separately",
+  "binary_sha256": "c0870e71f3f8d0979d56930783a0ab9f3d63a6e5c22510900991eadc6190cfe9",
+  "source_and_tests_digest": "24349ba2714529ecd5f977fca176681eede78f7bfe07ed82a85766e7afdee16e",
+  "guarded_input_count": 320,
+  "all_guarded_inputs_match": true,
+  "source_build": "rngcraps.6bbff499",
+  "source_index": "craps-working-mixed-evidence.json",
+  "source_index_sha256": "7eaf32db9c727856fcd5e8a6a2bd62286a915f73e41bbd850b8f498b722abfff",
+  "source_frames": 4516,
+  "actual_ordinary_rounds": 3,
+  "attempts": 6,
+  "failed_attempts_retained": 5,
+  "new_source_verified_cases": [
+    "craps.win.6.matching-total.normal-demo",
+    "craps.win.6.fractional-rounding.normal-demo",
+    "craps.lose.5.seven.normal-demo",
+    "craps.lose.5.fractional-rounding.normal-demo",
+    "craps.win.4.seven.normal-demo",
+    "craps.hardway.8.seven.normal-demo",
+    "craps.pass.point-9-travel.normal-demo",
+    "craps.pass.point-9-neutral.normal-demo",
+    "craps.pass.point-9-seven.normal-demo",
+    "craps.control.off-come-out.operate.normal-demo",
+    "craps.control.off-come-out.availability.normal-demo"
+  ],
+  "tests": {
+    "named_passes": 279,
+    "strict_all_target_clippy": "pass",
+    "locked_offline_build": "pass"
+  },
+  "native": {
+    "actual_REA_processes": 40,
+    "new_working_processes": 4,
+    "rerun_predecessors": 36,
+    "semantic_checks": 417,
+    "rendered_frames": 11293,
+    "actual_color_frame_readbacks": 43,
+    "kernel_TTY_cases": 48,
+    "transient_snapshots": 804
+  },
+  "completion_states": {
+    "capture": "Independent6bbff49963/1325verified,1262open; complete five-wager three-round ticket; six attempts retained",
+    "specification": "Working toggle, exact placement, point9, two fractional credits, losses/removal and restored controls mapped; full pack partial",
+    "terminal_validation": "279tests/40currentREAprocesses/417checks/43SGR/48TTYpass; full eleven-game parity open",
+    "engine_integration": "Deferred; no PaperRNG/EDGE/onchain changes"
+  },
+  "adaptations": [
+    "Existing schema5 replay and product policies used without production-rule changes",
+    "Wide board shows five placed chips; compact paginates wager families",
+    "Native1s reveal/1.4s settle/2.4s restore differs from source camera/collection; reduced immediate restoration separate",
+    "Settings require keyboard operation in native tests/scenarios; fixture final false alone does not enforce intermediate toggles",
+    "Finite replay refuses unrecorded fourth result; ordinary source controls restore without active stakes"
+  ],
+  "primary_review": {
+    "path": "craps-working-mixed-review.json",
+    "sha256": "c70a323c2c844132a15c0d0e26f2ed2885218fa36b055e025f41cb76ddd00c0e"
+  },
+  "artifacts": [
+    {
+      "path": "research/evidence/terminal/craps-working-v1/board-admission.json",
+      "sha256": "702efb38d3f5c773e20508db05ceb0c74486f68dfb4d26846a350a04dabce190"
+    },
+    {
+      "path": "research/evidence/terminal/craps-working-v1/board-verifier.log",
+      "sha256": "96cad906050456d900b74f005973d01b6fe777b4ea2369b3c3eefb23c3fd21c1"
+    },
+    {
+      "path": "research/evidence/terminal/craps-working-v1/candidate-before.json",
+      "sha256": "63bed8ff107357d11db085676a5608883b2f1029bf4d640873a0d7c91098671c"
+    },
+    {
+      "path": "research/evidence/terminal/craps-working-v1/capture-campaign.py",
+      "sha256": "b899cb459c24c0434c9395f6e1fe9687bdcbaaf8f45fa35f51dc1a4f798baf2b"
+    },
+    {
+      "path": "research/evidence/terminal/craps-working-v1/capture-regressions.py",
+      "sha256": "49c305c30727822caa470df8d348634b225d474fea51dfbad8b709752b2a83c9"
+    },
+    {
+      "path": "research/evidence/terminal/craps-working-v1/cargo-build.log",
+      "sha256": "a11a1de8037a032bda7e33f88e31dc898d0129cfe94956add639cd289d2ce985"
+    },
+    {
+      "path": "research/evidence/terminal/craps-working-v1/cargo-clippy.log",
+      "sha256": "b920d904e48f47e4c6a4153a79045080111e188f9352674243e7b54cccb2176b"
+    },
+    {
+      "path": "research/evidence/terminal/craps-working-v1/cargo-test.log",
+      "sha256": "071b007534ef82e85b4304d85c7d8795d6686e3e55dd10d927f8b39cbcc7de4b"
+    },
+    {
+      "path": "research/evidence/terminal/craps-working-v1/color-verifier.log",
+      "sha256": "6f5b0d4e9bf84050b46a6793743b1afde1133fb03f1f6bcd065ca45e5095b3ae"
+    },
+    {
+      "path": "research/evidence/terminal/craps-working-v1/core-color-131-normal.command.log",
+      "sha256": "0636a3bacc91773525b63fd5e0b2813827a827761c3742888536ddcd8863b3bb"
+    },
+    {
+      "path": "research/evidence/terminal/craps-working-v1/core-color-131-normal.json",
+      "sha256": "6ffe0106f5c890aa6533176469249192445bc4f409612761a382419795aeb625"
+    },
+    {
+      "path": "research/evidence/terminal/craps-working-v1/core-color-132-normal.command.log",
+      "sha256": "08721ece62659260f9cb17622faa4da65c01d264490f82c843f260a5e2524df4"
+    },
+    {
+      "path": "research/evidence/terminal/craps-working-v1/core-color-132-normal.json",
+      "sha256": "c8775f7a0b954dc471c0803b3b7b875af2a1d01b64c791e669886c57a7d2c751"
+    },
+    {
+      "path": "research/evidence/terminal/craps-working-v1/core-color-132-reduced.command.log",
+      "sha256": "d44c6d87a7e03637fad510a41a2e1213ef3d66ed715f4d91f905a9392a98b44d"
+    },
+    {
+      "path": "research/evidence/terminal/craps-working-v1/core-color-132-reduced.json",
+      "sha256": "8f3a52791ccdc9e5617bdee4979e4b9e9d441547ef96306d790b29d4b407176a"
+    },
+    {
+      "path": "research/evidence/terminal/craps-working-v1/core-color-133-normal.command.log",
+      "sha256": "a10c9cec8147632014230b856a1faabeb29d4c6620c8528799614bd8bb7aca7c"
+    },
+    {
+      "path": "research/evidence/terminal/craps-working-v1/core-color-133-normal.json",
+      "sha256": "0349c9f3f3b355cfc222d666a835216ae2e0fc3ab3ee7d81e50b8aede7e6b3a3"
+    },
+    {
+      "path": "research/evidence/terminal/craps-working-v1/core-color-64-normal.command.log",
+      "sha256": "a91fef55d6da15387e1818a1306b15faed41d02faa787f643d305a9b090ff7be"
+    },
+    {
+      "path": "research/evidence/terminal/craps-working-v1/core-color-64-normal.json",
+      "sha256": "08e7267660d5a4948af6f13a1d37805270b7696a06f42bb019353905f981df86"
+    },
+    {
+      "path": "research/evidence/terminal/craps-working-v1/core-color-64-reduced.command.log",
+      "sha256": "f89697413386544b264fd97ee6a98b3e12db59e6cef22210b13874fca887b287"
+    },
+    {
+      "path": "research/evidence/terminal/craps-working-v1/core-color-64-reduced.json",
+      "sha256": "e0cce778e99660a51fbbd1b632deee648b97c1baf3b8c9a0797503382812b549"
+    },
+    {
+      "path": "research/evidence/terminal/craps-working-v1/core-unselected-132-normal.command.log",
+      "sha256": "14983cc392041172cdb37eef98843dcbb635663f8a17a1ca86949c26b7f92747"
+    },
+    {
+      "path": "research/evidence/terminal/craps-working-v1/core-unselected-132-normal.json",
+      "sha256": "478505100a454d2fbb6b25537333330c6b15bb2f93d5a2614723dcfbae535acd"
+    },
+    {
+      "path": "research/evidence/terminal/craps-working-v1/dark-admission.json",
+      "sha256": "df3a60fb6fa8a0e49150d36024fe4d52471b06b48bdf3428ee08364367fa0bf4"
+    },
+    {
+      "path": "research/evidence/terminal/craps-working-v1/dark-color-readback.json",
+      "sha256": "b80958a486ab33fcb76700905fc20d73bb7c302a52507a271d0e38a1c25fce1c"
+    },
+    {
+      "path": "research/evidence/terminal/craps-working-v1/dark-color-verifier.log",
+      "sha256": "4ceb34a0848d956264e150b5b5a085aee258d5f0d7e73a4e376ec1d7d13334b9"
+    },
+    {
+      "path": "research/evidence/terminal/craps-working-v1/dark-verifier.log",
+      "sha256": "1d94ac7e4ec21a3ad1979646183d7f980d1f5050444c50bc620eec5a494be605"
+    },
+    {
+      "path": "research/evidence/terminal/craps-working-v1/draw_boundaries.py",
+      "sha256": "a46276ba4c7a7ee61de0b16f0c769a4aaaac9cff15ea24ddddc8641821527246"
+    },
+    {
+      "path": "research/evidence/terminal/craps-working-v1/focused-admission.json",
+      "sha256": "f9189e4c3139308f08a38741079dd0782834ab7369023adfac694c1634fa53e1"
+    },
+    {
+      "path": "research/evidence/terminal/craps-working-v1/focused-verifier.log",
+      "sha256": "a9996f2bc560396375c0f0774c934ba66f97deb7ba27fa73421b232f3fdce55f"
+    },
+    {
+      "path": "research/evidence/terminal/craps-working-v1/historical-current-index.json",
+      "sha256": "11ece46bffeb554cd7496789cdb0d97ad588afc3ed26600f26872041e5defbb2"
+    },
+    {
+      "path": "research/evidence/terminal/craps-working-v1/historical-full-index.json",
+      "sha256": "4a7dffaa54fa300ee68308ba35da174171086281d91bdfb10b3d3a6631981fd4"
+    },
+    {
+      "path": "research/evidence/terminal/craps-working-v1/independent-american-roulette-ctrl-c.ansi",
+      "sha256": "f060b56ae48692f3f71e471c86534dbba7d3ce8935fa4331baab079d64802b66"
+    },
+    {
+      "path": "research/evidence/terminal/craps-working-v1/independent-american-roulette-quit.ansi",
+      "sha256": "f060b56ae48692f3f71e471c86534dbba7d3ce8935fa4331baab079d64802b66"
+    },
+    {
+      "path": "research/evidence/terminal/craps-working-v1/independent-american-roulette-sigint.ansi",
+      "sha256": "eb7465da2fc515fc18fc601b768360b2b79a5b60271f88f12cca412f2373bf38"
+    },
+    {
+      "path": "research/evidence/terminal/craps-working-v1/independent-american-roulette-sigterm.ansi",
+      "sha256": "3276b281cf471795d4266e18f784b2f3bbe709609edb5f92f0ce6d048736cf83"
+    },
+    {
+      "path": "research/evidence/terminal/craps-working-v1/independent-baccarat-ctrl-c.ansi",
+      "sha256": "c5ec95e67a4426cc35737a7cd71112faf383af14b98a18e724abe9393dabab74"
+    },
+    {
+      "path": "research/evidence/terminal/craps-working-v1/independent-baccarat-quit.ansi",
+      "sha256": "0571a146f409e171a054df21f1eb52cc0447f5a99343186e1a246386dfb76cd5"
+    },
+    {
+      "path": "research/evidence/terminal/craps-working-v1/independent-baccarat-sigint.ansi",
+      "sha256": "c5ec95e67a4426cc35737a7cd71112faf383af14b98a18e724abe9393dabab74"
+    },
+    {
+      "path": "research/evidence/terminal/craps-working-v1/independent-baccarat-sigterm.ansi",
+      "sha256": "e380720b5c8210f039045f94b700e7a11b62c95b69762193ce9ba9200bc48ced"
+    },
+    {
+      "path": "research/evidence/terminal/craps-working-v1/independent-blackjack-ctrl-c.ansi",
+      "sha256": "fc177813669afafcd0cb0af26931af95b920fa68f86fb6fc7c8171e30d3192c2"
+    },
+    {
+      "path": "research/evidence/terminal/craps-working-v1/independent-blackjack-quit.ansi",
+      "sha256": "00fc5ccfae54024dfafef0c7e88072da6df6b3ff20e2a2a605fc30fa0c438d19"
+    },
+    {
+      "path": "research/evidence/terminal/craps-working-v1/independent-blackjack-sigint.ansi",
+      "sha256": "fc177813669afafcd0cb0af26931af95b920fa68f86fb6fc7c8171e30d3192c2"
+    },
+    {
+      "path": "research/evidence/terminal/craps-working-v1/independent-blackjack-sigterm.ansi",
+      "sha256": "fc177813669afafcd0cb0af26931af95b920fa68f86fb6fc7c8171e30d3192c2"
+    },
+    {
+      "path": "research/evidence/terminal/craps-working-v1/independent-craps-ctrl-c.ansi",
+      "sha256": "148c0fe5850766feb9abe72fe3132191a9257f677c98a57e4083cd0da09f0121"
+    },
+    {
+      "path": "research/evidence/terminal/craps-working-v1/independent-craps-quit.ansi",
+      "sha256": "8d5953de8c58bc9374d7786dd88dc7642ae54b34a056c148b2d5215a88a1e4e9"
+    },
+    {
+      "path": "research/evidence/terminal/craps-working-v1/independent-craps-sigint.ansi",
+      "sha256": "f0a4493f97d686b194c7397da27d162c6eeacaccbe5aef591cf7d7242a84bf87"
+    },
+    {
+      "path": "research/evidence/terminal/craps-working-v1/independent-craps-sigterm.ansi",
+      "sha256": "f0a4493f97d686b194c7397da27d162c6eeacaccbe5aef591cf7d7242a84bf87"
+    },
+    {
+      "path": "research/evidence/terminal/craps-working-v1/independent-dragon-tiger-ctrl-c.ansi",
+      "sha256": "b5e62580b50095796809f172325fcb882f0ec67a99bbd075d1f9e33e9f0712d7"
+    },
+    {
+      "path": "research/evidence/terminal/craps-working-v1/independent-dragon-tiger-quit.ansi",
+      "sha256": "b5e62580b50095796809f172325fcb882f0ec67a99bbd075d1f9e33e9f0712d7"
+    },
+    {
+      "path": "research/evidence/terminal/craps-working-v1/independent-dragon-tiger-sigint.ansi",
+      "sha256": "b5e62580b50095796809f172325fcb882f0ec67a99bbd075d1f9e33e9f0712d7"
+    },
+    {
+      "path": "research/evidence/terminal/craps-working-v1/independent-dragon-tiger-sigterm.ansi",
+      "sha256": "b5e62580b50095796809f172325fcb882f0ec67a99bbd075d1f9e33e9f0712d7"
+    },
+    {
+      "path": "research/evidence/terminal/craps-working-v1/independent-dream-catcher-ctrl-c.ansi",
+      "sha256": "d151d5bcc719bcab96ee51cc1816f468b07e69752f94513cd021a707fc7115d0"
+    },
+    {
+      "path": "research/evidence/terminal/craps-working-v1/independent-dream-catcher-quit.ansi",
+      "sha256": "8e65b7e590d1f265796c1e556914c24d90d6385429de746b349252ffa4963bd9"
+    },
+    {
+      "path": "research/evidence/terminal/craps-working-v1/independent-dream-catcher-sigint.ansi",
+      "sha256": "8e65b7e590d1f265796c1e556914c24d90d6385429de746b349252ffa4963bd9"
+    },
+    {
+      "path": "research/evidence/terminal/craps-working-v1/independent-dream-catcher-sigterm.ansi",
+      "sha256": "8e65b7e590d1f265796c1e556914c24d90d6385429de746b349252ffa4963bd9"
+    },
+    {
+      "path": "research/evidence/terminal/craps-working-v1/independent-golden-wealth-baccarat-ctrl-c.ansi",
+      "sha256": "62493a235a92a6a1324668bbf336b338c195e6d9676517bf52e1c05c1fe94171"
+    },
+    {
+      "path": "research/evidence/terminal/craps-working-v1/independent-golden-wealth-baccarat-quit.ansi",
+      "sha256": "7a26a4801beade45a0a8b0f2b0df2a86fd35bf68b94e621cf904a603495ef838"
+    },
+    {
+      "path": "research/evidence/terminal/craps-working-v1/independent-golden-wealth-baccarat-sigint.ansi",
+      "sha256": "207f0e9b1e6ea933bea9de70e123555b17e23a3c5731f80beb393824542b50ec"
+    },
+    {
+      "path": "research/evidence/terminal/craps-working-v1/independent-golden-wealth-baccarat-sigterm.ansi",
+      "sha256": "4d283d69f7206bf1a2af8ac34df11b4b50ad2a9abd6c43a023de49c92adc2612"
+    },
+    {
+      "path": "research/evidence/terminal/craps-working-v1/independent-lightning-baccarat-ctrl-c.ansi",
+      "sha256": "62c6319393d9ac71d69efe6c231035f43cbbfe0f2aa2fd67fc61f0ee2e74a87c"
+    },
+    {
+      "path": "research/evidence/terminal/craps-working-v1/independent-lightning-baccarat-quit.ansi",
+      "sha256": "f1a7c84de79c51cc96fac1021d972bac2ec467497c75620d0a9989b06c65e1bf"
+    },
+    {
+      "path": "research/evidence/terminal/craps-working-v1/independent-lightning-baccarat-sigint.ansi",
+      "sha256": "835ee4f8059be0bf68961c36741ea0dc5454456fba095cd5a0702f9cad252e8e"
+    },
+    {
+      "path": "research/evidence/terminal/craps-working-v1/independent-lightning-baccarat-sigterm.ansi",
+      "sha256": "2fa43f42f81ef5ecc6db13ff1fae2e20d7481ab1d59111a582e48372e78cde6b"
+    },
+    {
+      "path": "research/evidence/terminal/craps-working-v1/independent-lightning-blackjack-ctrl-c.ansi",
+      "sha256": "4ac3b96a3f8bf4056070ad0c95b1690f552660bc65d9a1d33a584819cdde9a89"
+    },
+    {
+      "path": "research/evidence/terminal/craps-working-v1/independent-lightning-blackjack-quit.ansi",
+      "sha256": "df72b82df24b988b0fecad2a6652e8ea98442120e56b30b46d2e2b1451e6959a"
+    },
+    {
+      "path": "research/evidence/terminal/craps-working-v1/independent-lightning-blackjack-sigint.ansi",
+      "sha256": "b3a0265726783d8fa10f587c3197ec08cbba6e056bc11844e5722f3c505d90d4"
+    },
+    {
+      "path": "research/evidence/terminal/craps-working-v1/independent-lightning-blackjack-sigterm.ansi",
+      "sha256": "14a7aae578e75cc479b453a9ac18fd2f6fad5a8f4e26c467dad86b21eaedf88d"
+    },
+    {
+      "path": "research/evidence/terminal/craps-working-v1/independent-mega-ball-ctrl-c.ansi",
+      "sha256": "5700d587759fd88c46f175d232a10341ca59628d91f7082e94a8009ac6b8ac63"
+    },
+    {
+      "path": "research/evidence/terminal/craps-working-v1/independent-mega-ball-quit.ansi",
+      "sha256": "5700d587759fd88c46f175d232a10341ca59628d91f7082e94a8009ac6b8ac63"
+    },
+    {
+      "path": "research/evidence/terminal/craps-working-v1/independent-mega-ball-sigint.ansi",
+      "sha256": "5700d587759fd88c46f175d232a10341ca59628d91f7082e94a8009ac6b8ac63"
+    },
+    {
+      "path": "research/evidence/terminal/craps-working-v1/independent-mega-ball-sigterm.ansi",
+      "sha256": "5700d587759fd88c46f175d232a10341ca59628d91f7082e94a8009ac6b8ac63"
+    },
+    {
+      "path": "research/evidence/terminal/craps-working-v1/independent-selector-ctrl-c.ansi",
+      "sha256": "f0b0701da99b1db5d5616ab31e39696da119c52eccd4e7d8f89775b57060e4f2"
+    },
+    {
+      "path": "research/evidence/terminal/craps-working-v1/independent-selector-quit.ansi",
+      "sha256": "f0b0701da99b1db5d5616ab31e39696da119c52eccd4e7d8f89775b57060e4f2"
+    },
+    {
+      "path": "research/evidence/terminal/craps-working-v1/independent-selector-sigint.ansi",
+      "sha256": "f0b0701da99b1db5d5616ab31e39696da119c52eccd4e7d8f89775b57060e4f2"
+    },
+    {
+      "path": "research/evidence/terminal/craps-working-v1/independent-selector-sigterm.ansi",
+      "sha256": "f0b0701da99b1db5d5616ab31e39696da119c52eccd4e7d8f89775b57060e4f2"
+    },
+    {
+      "path": "research/evidence/terminal/craps-working-v1/independent-xxxtreme-lightning-roulette-ctrl-c.ansi",
+      "sha256": "fe4403b2e5000c5ef91067e225ebd2316bcd521e17b5b847fb29e67499edb916"
+    },
+    {
+      "path": "research/evidence/terminal/craps-working-v1/independent-xxxtreme-lightning-roulette-quit.ansi",
+      "sha256": "fe4403b2e5000c5ef91067e225ebd2316bcd521e17b5b847fb29e67499edb916"
+    },
+    {
+      "path": "research/evidence/terminal/craps-working-v1/independent-xxxtreme-lightning-roulette-sigint.ansi",
+      "sha256": "fe4403b2e5000c5ef91067e225ebd2316bcd521e17b5b847fb29e67499edb916"
+    },
+    {
+      "path": "research/evidence/terminal/craps-working-v1/independent-xxxtreme-lightning-roulette-sigterm.ansi",
+      "sha256": "9a7dae18321c54d21d88c6f3a39a4c43cb23a02efbb6b0dfc7dbce899514f3aa"
+    },
+    {
+      "path": "research/evidence/terminal/craps-working-v1/mixed-seven-preview.png",
+      "sha256": "3fe22a64fc46c16fee3923534dc347cfb7f6c5815f61fad7207ada329c4f0ec8"
+    },
+    {
+      "path": "research/evidence/terminal/craps-working-v1/motion-resize.command.log",
+      "sha256": "1f414f3b1da6f300330965167149a3b0e8ab69d41c9cbedd048735509353e629"
+    },
+    {
+      "path": "research/evidence/terminal/craps-working-v1/motion-resize.json",
+      "sha256": "149bd196df64d2cf1f8d085af4c1edb47c192d33bb7946388728263be6e8914f"
+    },
+    {
+      "path": "research/evidence/terminal/craps-working-v1/motion-skip.command.log",
+      "sha256": "9334c056369886d2ef9be330a4ddf6e48be1f8d31b6964dfaf6012df8bab8489"
+    },
+    {
+      "path": "research/evidence/terminal/craps-working-v1/motion-skip.json",
+      "sha256": "d3d1eb5d17d0406d84221adc64bd405ec4df551c4740514de16ca2cc3d7599fe"
+    },
+    {
+      "path": "research/evidence/terminal/craps-working-v1/native-color-readback.json",
+      "sha256": "256ecdd1cc911592befa6d01893e02fd49fb45b014884ff28ee49b34f1ea041b"
+    },
+    {
+      "path": "research/evidence/terminal/craps-working-v1/native-craps-board-wait-132-normal.command.log",
+      "sha256": "95bf955663311aebb1f4cf6a9cca94ec75d8272a215249ec598cbced7f3ec5d7"
+    },
+    {
+      "path": "research/evidence/terminal/craps-working-v1/native-craps-board-wait-132-normal.json",
+      "sha256": "8874d6f2541567c6ac3477cf285130049a8f07ecade6ed7d8f4212e2568cb0f3"
+    },
+    {
+      "path": "research/evidence/terminal/craps-working-v1/native-craps-board-wait-132-reduced.command.log",
+      "sha256": "5425e041a2e1c814c032bc9e1a1973c28a7e36b2749f0f5cab44f611d18403bf"
+    },
+    {
+      "path": "research/evidence/terminal/craps-working-v1/native-craps-board-wait-132-reduced.json",
+      "sha256": "197b2c5098423125a1339e2b99c656d580997b411b0889d48dc65f090251dd63"
+    },
+    {
+      "path": "research/evidence/terminal/craps-working-v1/native-craps-board-wait-64-normal.command.log",
+      "sha256": "7bae7620dc8c587579c691a91afdc5abe80f59c650f6ea1af2f3336aa2b3c30e"
+    },
+    {
+      "path": "research/evidence/terminal/craps-working-v1/native-craps-board-wait-64-normal.json",
+      "sha256": "0c04a76fdb536fd308ff71c9a766b19d0f5d0730e219bf619d92cfaf459b98e7"
+    },
+    {
+      "path": "research/evidence/terminal/craps-working-v1/native-craps-board-wait-64-reduced.command.log",
+      "sha256": "257961790227a594e2f0bc6bebfa048fa3b7deaba6f360f20ff876e2f807efa0"
+    },
+    {
+      "path": "research/evidence/terminal/craps-working-v1/native-craps-board-wait-64-reduced.json",
+      "sha256": "d1f9e7f9b06731482f0ed4e203d7540e17833ba1e516a2c33ef56adf4cdf8e4f"
+    },
+    {
+      "path": "research/evidence/terminal/craps-working-v1/native-craps-dark-odds-loss-132-normal.command.log",
+      "sha256": "a8186781b73df2bd1297013145a0a218010e021f2e702f5f5bfb1e6bd32a1d0d"
+    },
+    {
+      "path": "research/evidence/terminal/craps-working-v1/native-craps-dark-odds-loss-132-normal.json",
+      "sha256": "3126ec8fa6c31eeb9f41b66426df855d79f99283f8d32e3ef83617275681398d"
+    },
+    {
+      "path": "research/evidence/terminal/craps-working-v1/native-craps-dark-odds-loss-132-reduced.command.log",
+      "sha256": "03c15a71b5c0d4a0e5969cc4112cb37fcb5a0a5829a7d1328338d921efe3b3c0"
+    },
+    {
+      "path": "research/evidence/terminal/craps-working-v1/native-craps-dark-odds-loss-132-reduced.json",
+      "sha256": "e8194b9a64a43af6fac69ed55a71ea0cf905b9410259dd599683037a18ba9971"
+    },
+    {
+      "path": "research/evidence/terminal/craps-working-v1/native-craps-dark-odds-loss-64-normal.command.log",
+      "sha256": "b45e3263698a4e2aa10c0a3c4b98c709839c7f4df5240581571ced83b1b6f31e"
+    },
+    {
+      "path": "research/evidence/terminal/craps-working-v1/native-craps-dark-odds-loss-64-normal.json",
+      "sha256": "05b8054879f8187a14321eef48bae107b2f1bd014dacfe65801f32e98dcb31ec"
+    },
+    {
+      "path": "research/evidence/terminal/craps-working-v1/native-craps-dark-odds-loss-64-reduced.command.log",
+      "sha256": "7b9c4929c233266b2576111a2551fe753745a0102d9e960aae034018ce47f09a"
+    },
+    {
+      "path": "research/evidence/terminal/craps-working-v1/native-craps-dark-odds-loss-64-reduced.json",
+      "sha256": "2ff34255f9e1c61cb1035c4b971878daf91c21e7522413e74ffcd1515645aa6b"
+    },
+    {
+      "path": "research/evidence/terminal/craps-working-v1/native-craps-dark-odds-win-132-normal.command.log",
+      "sha256": "836092785d8ab4aaefc41a5c84ba71568fae9ee5250a76d0bdda071bf15d859a"
+    },
+    {
+      "path": "research/evidence/terminal/craps-working-v1/native-craps-dark-odds-win-132-normal.json",
+      "sha256": "e4abe4b526c9ee2d994e1aa448c36bac7d41987cf463bf9fe67ff32c63be012a"
+    },
+    {
+      "path": "research/evidence/terminal/craps-working-v1/native-craps-dark-odds-win-132-reduced.command.log",
+      "sha256": "bf05fa63490a7b15115a0aa724b63571ccbfbbd216e6009e968050a444c75dea"
+    },
+    {
+      "path": "research/evidence/terminal/craps-working-v1/native-craps-dark-odds-win-132-reduced.json",
+      "sha256": "150616ed66948f6baf1b0f9badb3e8195b29897fc2d6a5ab684b22bc142dcb40"
+    },
+    {
+      "path": "research/evidence/terminal/craps-working-v1/native-craps-dark-odds-win-64-normal.command.log",
+      "sha256": "7e72e28c34568c1d16f6e124e461340359ab3ec20b09aa56224e5457ca9028ce"
+    },
+    {
+      "path": "research/evidence/terminal/craps-working-v1/native-craps-dark-odds-win-64-normal.json",
+      "sha256": "983405825f66d67c9aa33b5081d905e46a8ea28368ad1ebdbdedb6eb24d6e294"
+    },
+    {
+      "path": "research/evidence/terminal/craps-working-v1/native-craps-dark-odds-win-64-reduced.command.log",
+      "sha256": "6220a0a53e150a9f273ff5b8c3746429900366d9865a8f8c1451885b2051686f"
+    },
+    {
+      "path": "research/evidence/terminal/craps-working-v1/native-craps-dark-odds-win-64-reduced.json",
+      "sha256": "f2880f454f48f9610091adbd6d7d238609d2dc5ba3e67e2a8205888f3ae7a9e1"
+    },
+    {
+      "path": "research/evidence/terminal/craps-working-v1/native-craps-dual-odds5-132-normal.command.log",
+      "sha256": "4eb516e57dcebea296449de1f91ea28050ff1db0680946ec918afb3e67c89a7f"
+    },
+    {
+      "path": "research/evidence/terminal/craps-working-v1/native-craps-dual-odds5-132-normal.json",
+      "sha256": "25efdf7857b91b463bb6bcbd880459f1dd04c1a2c03eed039e29bff31f47126e"
+    },
+    {
+      "path": "research/evidence/terminal/craps-working-v1/native-craps-dual-odds5-132-reduced.command.log",
+      "sha256": "ae6f1287ea62631d5e0580075686ec48346aa91ac38864653b38832b598415bf"
+    },
+    {
+      "path": "research/evidence/terminal/craps-working-v1/native-craps-dual-odds5-132-reduced.json",
+      "sha256": "f3941af850cea3b376ab603ce09d36ad2935f371d79f39ef1aed83a6037af8b2"
+    },
+    {
+      "path": "research/evidence/terminal/craps-working-v1/native-craps-dual-odds5-64-normal.command.log",
+      "sha256": "f01daf4507fcbefb24eaec193987397aa8e9dbf4f834c10bd02a135dda404c54"
+    },
+    {
+      "path": "research/evidence/terminal/craps-working-v1/native-craps-dual-odds5-64-normal.json",
+      "sha256": "aa6add358a19f770678b42797d56b299ec2bf156b65bea22f7f1f7dc4f3f4fc7"
+    },
+    {
+      "path": "research/evidence/terminal/craps-working-v1/native-craps-dual-odds5-64-reduced.command.log",
+      "sha256": "349b948ac0f36c1040056e016c0b0ef3bb58b0cc924b0c7727f0b0bce6321121"
+    },
+    {
+      "path": "research/evidence/terminal/craps-working-v1/native-craps-dual-odds5-64-reduced.json",
+      "sha256": "b056129e01900a03d38b60cb96e7f7af22703d944ca2dddc4fac8ddb2cf4c1ff"
+    },
+    {
+      "path": "research/evidence/terminal/craps-working-v1/native-craps-working-132-normal.command.log",
+      "sha256": "4a54a79635361fcc8f085f55d7a9c22e37c11476b46eda1a60104cb7cedacdc7"
+    },
+    {
+      "path": "research/evidence/terminal/craps-working-v1/native-craps-working-132-normal.json",
+      "sha256": "e6d26c16642e7489cbaa94a0564d8a36c7be20d6d8927058be3cafe1ca5adf2f"
+    },
+    {
+      "path": "research/evidence/terminal/craps-working-v1/native-craps-working-132-reduced.command.log",
+      "sha256": "9acf940d5a7f7f7011df081daf336203d6ccf42a67866fda64f4d5f69c8743a0"
+    },
+    {
+      "path": "research/evidence/terminal/craps-working-v1/native-craps-working-132-reduced.json",
+      "sha256": "0429f1b62979785e444d4203fa764e406682a4dd74ffa7878e3a5d8d3b3aeb4d"
+    },
+    {
+      "path": "research/evidence/terminal/craps-working-v1/native-craps-working-64-normal.command.log",
+      "sha256": "2eee729acc32ddcf83435588285096f3cea7a9b13bfd5a643e40b52fbe897847"
+    },
+    {
+      "path": "research/evidence/terminal/craps-working-v1/native-craps-working-64-normal.json",
+      "sha256": "72aa1d62d35758acfdf57729acbb51a63e908c4314db6fb35a022f96be6db48c"
+    },
+    {
+      "path": "research/evidence/terminal/craps-working-v1/native-craps-working-64-reduced.command.log",
+      "sha256": "29f11be03c96589dc3477b9ec6a8e87d683e7e6dd62c03936e13d8babf2d3154"
+    },
+    {
+      "path": "research/evidence/terminal/craps-working-v1/native-craps-working-64-reduced.json",
+      "sha256": "069ffea2b2d423ce693412eb1bdd6e502479b9215286b8e676b43f9f83821e7e"
+    },
+    {
+      "path": "research/evidence/terminal/craps-working-v1/native-vim-american-roulette.command.log",
+      "sha256": "558ae32e0ae3d990f16807b5a1432ef67d892bc340545e24fea55110337056e6"
+    },
+    {
+      "path": "research/evidence/terminal/craps-working-v1/native-vim-american-roulette.json",
+      "sha256": "4f3ca2274b67150be7bd2d5d9019e2e00738493e5f560748dad2fe45cd4f6490"
+    },
+    {
+      "path": "research/evidence/terminal/craps-working-v1/native-vim-baccarat.command.log",
+      "sha256": "f689288286a7ecb4bc6e05fed9250215144c6c2d4a7afec803d54ec326e9a991"
+    },
+    {
+      "path": "research/evidence/terminal/craps-working-v1/native-vim-baccarat.json",
+      "sha256": "408165b7612218dddf532e3a9a1d2268eca5f5d3305eb2d8f0d675bba1bcdc93"
+    },
+    {
+      "path": "research/evidence/terminal/craps-working-v1/native-vim-blackjack.command.log",
+      "sha256": "006e75dca5460962e3263bd67617cc4a8d4439ce8438c7098ab95c2ac7a39c60"
+    },
+    {
+      "path": "research/evidence/terminal/craps-working-v1/native-vim-blackjack.json",
+      "sha256": "58ce5316251c7e2d4e9ee2dc4fbd1c46726b3fd5a25f5bf6046ec7b807c9b441"
+    },
+    {
+      "path": "research/evidence/terminal/craps-working-v1/native-vim-craps.command.log",
+      "sha256": "27c21c00b1c5fe02725c6b6ba7928ca0c86a7e7543a3d08b58e19bd2f7393c8d"
+    },
+    {
+      "path": "research/evidence/terminal/craps-working-v1/native-vim-craps.json",
+      "sha256": "3669869cfe243666757c01df96c4954e205ebc0938ace553928e7e1aca142828"
+    },
+    {
+      "path": "research/evidence/terminal/craps-working-v1/native-vim-dragon-tiger.command.log",
+      "sha256": "556ec8477abd1d06d3f75a7b8bc16627eb4d7c175b4e4843abf8c95ba2a19176"
+    },
+    {
+      "path": "research/evidence/terminal/craps-working-v1/native-vim-dragon-tiger.json",
+      "sha256": "b9b0bcc2f501dc309b09bd5a8bc24aceccf053d93947e63cbe14505ecab48d7f"
+    },
+    {
+      "path": "research/evidence/terminal/craps-working-v1/native-vim-dream-catcher.command.log",
+      "sha256": "35d75629d06c3452d1c0f236099a534c1153a9c8a0b6cab636561c90e20062e7"
+    },
+    {
+      "path": "research/evidence/terminal/craps-working-v1/native-vim-dream-catcher.json",
+      "sha256": "03bba335cee1619d74802930fff964fa50a19d44c3e7d18b3d65ee1d2145ed76"
+    },
+    {
+      "path": "research/evidence/terminal/craps-working-v1/native-vim-golden-wealth-baccarat.command.log",
+      "sha256": "6b04fd3e6d663c956824bf9fa365b81e3474c2cafabed146fcf15dff38d6d47a"
+    },
+    {
+      "path": "research/evidence/terminal/craps-working-v1/native-vim-golden-wealth-baccarat.json",
+      "sha256": "905d62047abf01abf7fc523ced20b10ac9acbdf0b7ec2236ffce377fc7170a2d"
+    },
+    {
+      "path": "research/evidence/terminal/craps-working-v1/native-vim-lightning-baccarat.command.log",
+      "sha256": "62ea309c3ba8be764687cffe4cbd0e64d2be3c1674059cb26cd36de64338a609"
+    },
+    {
+      "path": "research/evidence/terminal/craps-working-v1/native-vim-lightning-baccarat.json",
+      "sha256": "4800b98de46eeef4bfd4786b63354c3110fac54c3775f7de6210983e707340d5"
+    },
+    {
+      "path": "research/evidence/terminal/craps-working-v1/native-vim-lightning-blackjack.command.log",
+      "sha256": "9b42d282c2839be2776b406ba9538c848520009137bfb6fbaf6b961f49e40760"
+    },
+    {
+      "path": "research/evidence/terminal/craps-working-v1/native-vim-lightning-blackjack.json",
+      "sha256": "aea63d0189909375a99007f6e619f44abb3744d05985d8c79d14f87e1a4b98a3"
+    },
+    {
+      "path": "research/evidence/terminal/craps-working-v1/native-vim-mega-ball.command.log",
+      "sha256": "92730e3015bfe82c00213d04c323630cdf3c300bbbc66ca49e5d2adc4c11296d"
+    },
+    {
+      "path": "research/evidence/terminal/craps-working-v1/native-vim-mega-ball.json",
+      "sha256": "fb4210f1143af92966f497be58264927f832eaa246bd0917dfa9a81e24ee2ef9"
+    },
+    {
+      "path": "research/evidence/terminal/craps-working-v1/native-vim-xxxtreme-lightning-roulette.command.log",
+      "sha256": "c13d0ab5bd03798773187f5fb81a28404008edc577cdd3a1b73e338f11db0524"
+    },
+    {
+      "path": "research/evidence/terminal/craps-working-v1/native-vim-xxxtreme-lightning-roulette.json",
+      "sha256": "23e2f5e5d13459c5f90d59f865fada56c735596053764c25a88d272dc38fd9f2"
+    },
+    {
+      "path": "research/evidence/terminal/craps-working-v1/process-commands.json",
+      "sha256": "8e64e43bb71dd0a97bc63fc544a520bfca138a44a61a1563d87991e28a0b4394"
+    },
+    {
+      "path": "research/evidence/terminal/craps-working-v1/publish.py",
+      "sha256": "3a53965b63b9ab8da405f223898f617ce7ca229fa1102c8431892e5ad30011ac"
+    },
+    {
+      "path": "research/evidence/terminal/craps-working-v1/read-colors.mjs",
+      "sha256": "dd6f120014591da87ef03122bfe18e2a3d90e49ec4476b9ca01f609bb18ddc07"
+    },
+    {
+      "path": "research/evidence/terminal/craps-working-v1/read-dark-colors.mjs",
+      "sha256": "4b31fcfaf83f34cd101e7c242e39f2b0c85616cb151e1202c10a54de60c1911f"
+    },
+    {
+      "path": "research/evidence/terminal/craps-working-v1/regression-admission.json",
+      "sha256": "038ece5cb2b943b80018fc20ff96e477f7860720e32ac81dc8c21570582820cf"
+    },
+    {
+      "path": "research/evidence/terminal/craps-working-v1/regression-process-commands.json",
+      "sha256": "feabecf85f4ba057eac65c62677104381d73536665b11e07ebca7569a14c368a"
+    },
+    {
+      "path": "research/evidence/terminal/craps-working-v1/regression-verifier.log",
+      "sha256": "5c4fdb70af51908532725e35dfa03e685140676efa1e36241f0b12cb0b52951d"
+    },
+    {
+      "path": "research/evidence/terminal/craps-working-v1/selected-regressions.json",
+      "sha256": "a64fcca112c078e576f443765955060c5de92a0e73434b29d72df980bced0599"
+    },
+    {
+      "path": "research/evidence/terminal/craps-working-v1/tty-verifier.log",
+      "sha256": "408ccd5720805d163c62cd9b32cf4a4b27febdafd55326bb6b8e55248b087539"
+    },
+    {
+      "path": "research/evidence/terminal/craps-working-v1/verify-board.py",
+      "sha256": "a3ec8f9aef09c8a3633cd30500404c43c8ea8dbc2268298ad6157eb5c11a6433"
+    },
+    {
+      "path": "research/evidence/terminal/craps-working-v1/verify-dark.py",
+      "sha256": "e4a6880b805ed544737abaeab6e05fc31e42d54dc450a91fbfd64519b9f57214"
+    },
+    {
+      "path": "research/evidence/terminal/craps-working-v1/verify-focused.py",
+      "sha256": "94ceddab7dc43e92ad6b5b898260367b844ea90852ce8474c5cbdb735887ea32"
+    },
+    {
+      "path": "research/evidence/terminal/craps-working-v1/verify-regressions.py",
+      "sha256": "114c48637a46eb9e3858681b7371f3fceb5a5cb979a72ad0e1bbae178429b031"
+    },
+    {
+      "path": "research/evidence/terminal/craps-working-v1/verify-working.py",
+      "sha256": "08302932e4e2b36a8f64ca995caefbfc16bc3a5b31556e176be7e6ead634a702"
+    },
+    {
+      "path": "research/evidence/terminal/craps-working-v1/win6-preview.png",
+      "sha256": "e21a8d6579e097f7a76e63cb1a65363f9d1b1abe779710d0ccbcbc56bb2dee65"
+    },
+    {
+      "path": "research/evidence/terminal/craps-working-v1/working-admission.json",
+      "sha256": "1529b41d528ee85a87bbd3fd7d41178135e32329d54332009573dee69f84da3d"
+    },
+    {
+      "path": "research/evidence/terminal/craps-working-v1/working-verifier-v2.log",
+      "sha256": "051fe1f75049c1ebb43c97cd534b740f4fded022a61cee1174f4f60aa75d34f7"
+    },
+    {
+      "path": "research/evidence/terminal/craps-working-v1/working-verifier.log",
+      "sha256": "c710a90ac343029313df4e4132064c3496a58ea1c48788c99db88f9c9718da20"
+    }
+  ]
+}

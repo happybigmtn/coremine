@@ -1,0 +1,2056 @@
+{
+ "schema": 1,
+ "root": "research/evidence/games-lightning-baccarat-rea (gitignored)",
+ "private_files_counted_not_listed": 1,
+ "sessions": [
+  {
+   "session": "aborted-portrait-c2-camera-stuck",
+   "device": "portrait",
+   "rounds": 3,
+   "errors": 3,
+   "raf_ms": {
+    "p50": 16.8,
+    "p90": 32.1,
+    "p99": 81.0
+   }
+  },
+  {
+   "session": "desktop-c1",
+   "device": "desktop",
+   "rounds": 18,
+   "errors": 0,
+   "raf_ms": {
+    "p50": 37.8,
+    "p90": 122.9,
+    "p99": 267.8
+   }
+  },
+  {
+   "session": "desktop-c2",
+   "device": "desktop",
+   "rounds": 18,
+   "errors": 0,
+   "raf_ms": {
+    "p50": 46.3,
+    "p90": 157.8,
+    "p99": 360.4
+   }
+  },
+  {
+   "session": "desktop-nomusic-c1",
+   "device": "desktop",
+   "rounds": 14,
+   "errors": 0,
+   "raf_ms": {
+    "p50": 43.5,
+    "p90": 136.8,
+    "p99": 311.2
+   }
+  },
+  {
+   "session": "explore-round1",
+   "device": null,
+   "rounds": 0,
+   "errors": 0,
+   "raf_ms": {
+    "p50": 17.0,
+    "p90": 30.6,
+    "p99": 85.3
+   }
+  },
+  {
+   "session": "explore-round2",
+   "device": null,
+   "rounds": 0,
+   "errors": 0,
+   "raf_ms": {
+    "p50": 16.9,
+    "p90": 32.9,
+    "p99": 85.3
+   }
+  },
+  {
+   "session": "explore-round3",
+   "device": null,
+   "rounds": 0,
+   "errors": 0,
+   "raf_ms": {
+    "p50": 16.8,
+    "p90": 25.0,
+    "p99": 51.3
+   }
+  },
+  {
+   "session": "explore-round4",
+   "device": null,
+   "rounds": 0,
+   "errors": 0,
+   "raf_ms": {
+    "p50": 16.7,
+    "p90": 25.3,
+    "p99": 57.3
+   }
+  },
+  {
+   "session": "explore-round5",
+   "device": null,
+   "rounds": 0,
+   "errors": 0,
+   "raf_ms": {
+    "p50": 18.9,
+    "p90": 47.7,
+    "p99": 144.1
+   }
+  },
+  {
+   "session": "portrait-c1",
+   "device": "portrait",
+   "rounds": 14,
+   "errors": 0,
+   "raf_ms": {
+    "p50": 32.6,
+    "p90": 101.6,
+    "p99": 258.0
+   }
+  },
+  {
+   "session": "portrait3-c1",
+   "device": "portrait",
+   "rounds": 12,
+   "errors": 0,
+   "raf_ms": {
+    "p50": 32.4,
+    "p90": 101.8,
+    "p99": 237.6
+   }
+  },
+  {
+   "session": "small-1024",
+   "device": "small",
+   "rounds": 6,
+   "errors": 0,
+   "raf_ms": {
+    "p50": 32.3,
+    "p90": 120.5,
+    "p99": 304.6
+   }
+  }
+ ],
+ "files": [
+  {
+   "path": "MANIFEST.sha256",
+   "bytes": 42338,
+   "sha256": "a515dbb95c1ebadf238a3f7ee9ceb9e83e6fb0e793c36694a38add968cb650a1"
+  },
+  {
+   "path": "analysis/audio-desktop-c1.jsonl",
+   "bytes": 29609,
+   "sha256": "0b88814d2931073a698ab85a50f3174421d9a319475c3f427f144bd1e886f2ab"
+  },
+  {
+   "path": "analysis/audio-desktop-nomusic-c1.jsonl",
+   "bytes": 15015,
+   "sha256": "30103e480345ab8cdfe597c8b5079a6decbd0285c89a7d69c1b882f61fe61750"
+  },
+  {
+   "path": "analysis/desktop-c1.jsonl",
+   "bytes": 50037,
+   "sha256": "4313065c924f08ae547599726bdb2524be349d9f41089743b82dd70813ce9d6e"
+  },
+  {
+   "path": "analysis/desktop-c2.jsonl",
+   "bytes": 49613,
+   "sha256": "e07d8880ace35e0e4b42cfa88ad6697c615b60605252083b251b0504c3f657ed"
+  },
+  {
+   "path": "analysis/desktop-nomusic-c1.jsonl",
+   "bytes": 37843,
+   "sha256": "cc5e6af0286b59336a180ea094e44aa52cf3eb073eb2c802125c33ee1271fee3"
+  },
+  {
+   "path": "analysis/portrait-c1.jsonl",
+   "bytes": 38963,
+   "sha256": "201dbfe8aae143024ec1144dcfd2e599f69486f8381066838f61e230448658c6"
+  },
+  {
+   "path": "analysis/portrait3-c1.jsonl",
+   "bytes": 32081,
+   "sha256": "1a4dd357f4ac9fcf776755d7a7911d55b10e0a1dda63100712912e630f6ebce6"
+  },
+  {
+   "path": "analysis/small-1024.jsonl",
+   "bytes": 16341,
+   "sha256": "2e71af7f002b3a2f2f9b2fda85202f6dde529437d87c3da1851b299b597fe053"
+  },
+  {
+   "path": "raw/aborted-portrait-c2-camera-stuck/audio.mka",
+   "bytes": 582739,
+   "sha256": "0c7f1a30983084d1369a17f04d237f754888bb4fca4ea5721f175d76c4900f33"
+  },
+  {
+   "path": "raw/aborted-portrait-c2-camera-stuck/end.png",
+   "bytes": 513608,
+   "sha256": "f1a5a9e45d61321f78181db24df16e817ca1f480272eeb9f3e96f9b89853e3db"
+  },
+  {
+   "path": "raw/aborted-portrait-c2-camera-stuck/error-r1.png",
+   "bytes": 513608,
+   "sha256": "f1a5a9e45d61321f78181db24df16e817ca1f480272eeb9f3e96f9b89853e3db"
+  },
+  {
+   "path": "raw/aborted-portrait-c2-camera-stuck/error-r2.png",
+   "bytes": 513608,
+   "sha256": "f1a5a9e45d61321f78181db24df16e817ca1f480272eeb9f3e96f9b89853e3db"
+  },
+  {
+   "path": "raw/aborted-portrait-c2-camera-stuck/error-r3.png",
+   "bytes": 513608,
+   "sha256": "f1a5a9e45d61321f78181db24df16e817ca1f480272eeb9f3e96f9b89853e3db"
+  },
+  {
+   "path": "raw/aborted-portrait-c2-camera-stuck/frames.json",
+   "bytes": 6432,
+   "sha256": "aa072a1b25f9fb3cea91438467ebd6e2399867b8d7541fd3585ce21fbdf90cd6"
+  },
+  {
+   "path": "raw/aborted-portrait-c2-camera-stuck/launch-portrait.json",
+   "bytes": 1022,
+   "sha256": "d59452b20ec0ce571aaba4eb82b8bad7884c6ad36000360c3fccd233be228851"
+  },
+  {
+   "path": "raw/aborted-portrait-c2-camera-stuck/launch.log",
+   "bytes": 393,
+   "sha256": "51503b144696c75f9e7eea7d3e99c3e3e696d1bb3136a30e65a9f6e9f0327e55"
+  },
+  {
+   "path": "raw/aborted-portrait-c2-camera-stuck/ready-portrait.png",
+   "bytes": 683739,
+   "sha256": "620fc93a8c9dee55de5d3bec711ccd61875e5ec4b4f8e147d2e6d210413928d8"
+  },
+  {
+   "path": "raw/aborted-portrait-c2-camera-stuck/rounds.log",
+   "bytes": 271,
+   "sha256": "fb28a05128e8d846dcd15249f0302bf355bbbb9c0dafd048e57fcb0018252ab8"
+  },
+  {
+   "path": "raw/aborted-portrait-c2-camera-stuck/screencast.mkv",
+   "bytes": 291669,
+   "sha256": "e1fcf5711f19263aca20194c25eaaaf2af58d214ce10b4aa41ed45735fae64c1"
+  },
+  {
+   "path": "raw/aborted-portrait-c2-camera-stuck/session.json",
+   "bytes": 26936,
+   "sha256": "cce3fe8c5b4243644025c780de117ca65efefd1a4058a9ad1977758785a0957d"
+  },
+  {
+   "path": "raw/aborted-portrait-c2-camera-stuck/start.png",
+   "bytes": 475536,
+   "sha256": "cb024060dd914aaaf32e88feaa8fb538267a3d51c8e53650e51ce2e2912e6b92"
+  },
+  {
+   "path": "raw/bundle-app/commons.rng.c32885cc.js",
+   "bytes": 2320126,
+   "sha256": "b249e4d171862dab8a117db22da50c49ff9bae17098ff6ecda78ec60735e370c"
+  },
+  {
+   "path": "raw/bundle-app/rngbaccara.lightning.1a55c8c0.js",
+   "bytes": 866502,
+   "sha256": "1e00e4ac0c3489d360e5a74cf270ef933aca848afaae96f32921239e72f51860"
+  },
+  {
+   "path": "raw/desktop-c1/audio.mka",
+   "bytes": 18931700,
+   "sha256": "c5692e4b1c8073767df99cc6f81fa70e8a221fbe7afb6385cebe73322d03b1cd"
+  },
+  {
+   "path": "raw/desktop-c1/end.png",
+   "bytes": 1276230,
+   "sha256": "dd985836fd19a620d402a02c458fc4ad73cbc3e8d6f1834de47002cf2d546502"
+  },
+  {
+   "path": "raw/desktop-c1/frames.json",
+   "bytes": 226760,
+   "sha256": "c09cf4f0203138161623f03fc229dd4601f7175504f40335ed8c7037de91fec4"
+  },
+  {
+   "path": "raw/desktop-c1/launch-desktop.json",
+   "bytes": 1227,
+   "sha256": "c5562bf7b65d36acc96a4e40761711eb59b1daafc5c40a04c1ca5e7d0e74fb5b"
+  },
+  {
+   "path": "raw/desktop-c1/launch.log",
+   "bytes": 467,
+   "sha256": "5ac4beef6b2c881a955a00abea72258ddca15276d2e7aee51a190277ead79ec5"
+  },
+  {
+   "path": "raw/desktop-c1/ready-desktop.png",
+   "bytes": 1210537,
+   "sha256": "e70110b2c9142d4103a9efc78be392a74863767967f6eddafd0a6abc6797b264"
+  },
+  {
+   "path": "raw/desktop-c1/rounds.log",
+   "bytes": 1110,
+   "sha256": "5963fab74e80b683c6634b4b8c04bf2fbca47fa09e91f5feb81255d9c1bb85b8"
+  },
+  {
+   "path": "raw/desktop-c1/screencast.mkv",
+   "bytes": 89646800,
+   "sha256": "72f770144fc9cf9d6f968237e62f3124d4cfb067491f4b59e7cb839cb4020bf3"
+  },
+  {
+   "path": "raw/desktop-c1/session.json",
+   "bytes": 1085209,
+   "sha256": "f2a1a365ace18f6577ac252c502ba55950b33ea7afc800ac32229e277c5c7567"
+  },
+  {
+   "path": "raw/desktop-c1/start.png",
+   "bytes": 1269108,
+   "sha256": "4dcedea61735a10202cc95446c7849eb04c03f64decd04e7c877149d15735030"
+  },
+  {
+   "path": "raw/desktop-c2/audio.mka",
+   "bytes": 19055981,
+   "sha256": "2629d9d1086c6aa8438da20be1d176c24de106b8a87384e1eb34fd2d33794a8e"
+  },
+  {
+   "path": "raw/desktop-c2/end.png",
+   "bytes": 1277973,
+   "sha256": "1de32a885e352e8e293ee5c3a093a044df4ce71f4155f21e86e1669fe71b2c63"
+  },
+  {
+   "path": "raw/desktop-c2/frames.json",
+   "bytes": 215267,
+   "sha256": "c899b867853cb1fd68c7f8bba96a820a20bea989825d7709bff501c954c3d02b"
+  },
+  {
+   "path": "raw/desktop-c2/launch-desktop.json",
+   "bytes": 1228,
+   "sha256": "dd4afa19e7e361949f9ae9466f36545ae22271e594044009785ce0e4c41404ee"
+  },
+  {
+   "path": "raw/desktop-c2/launch.log",
+   "bytes": 468,
+   "sha256": "ca5787986a6bb9c88a935212f7ef00e833db1aa412a85bedbdf3fe5eb5bdc7d8"
+  },
+  {
+   "path": "raw/desktop-c2/ready-desktop.png",
+   "bytes": 1289514,
+   "sha256": "9855c7f47ebba9d6aea4ad879c01d548234bb3e8961a0f3cac5fed1a4321fb81"
+  },
+  {
+   "path": "raw/desktop-c2/rounds.log",
+   "bytes": 1102,
+   "sha256": "ad97cbc3c38f9365f4e4b09e8abc07be16399bb6f334aa7bdb18a9c862387ece"
+  },
+  {
+   "path": "raw/desktop-c2/screencast.mkv",
+   "bytes": 83757785,
+   "sha256": "1dd1307606849922324f73d278f87c697334dda1a76bc8ce52d3d5bb9743006e"
+  },
+  {
+   "path": "raw/desktop-c2/session.json",
+   "bytes": 962469,
+   "sha256": "7d48742f9c777f816517fc8d683f06fa1de3a2221f8c66a4bd88a77515a9dea1"
+  },
+  {
+   "path": "raw/desktop-c2/start.png",
+   "bytes": 1271513,
+   "sha256": "91f8e5a9185fae5bdb643b8351369825a6235b8b8a2a2c40af3b0adf50b4c605"
+  },
+  {
+   "path": "raw/desktop-nomusic-c1/audio.mka",
+   "bytes": 13141902,
+   "sha256": "e14692ecd2c8259eaa3cb26956cdaa306f57f8870d94f98cc18f4c9cb8e426b6"
+  },
+  {
+   "path": "raw/desktop-nomusic-c1/end.png",
+   "bytes": 1267942,
+   "sha256": "0cf533693c1c19ec00e0221c6a4c2fe8cb3fbc0da73eba207eeb4200476b88da"
+  },
+  {
+   "path": "raw/desktop-nomusic-c1/frames.json",
+   "bytes": 167946,
+   "sha256": "391be6dd3a500fd23bc987de8084562ce8ad6190ef0047ecbc4afe7abfc884e9"
+  },
+  {
+   "path": "raw/desktop-nomusic-c1/launch-desktop.json",
+   "bytes": 1227,
+   "sha256": "49c8ef26ba2a922bf832f0422a1abac9b43fe05f309ac022ad11417662c381b4"
+  },
+  {
+   "path": "raw/desktop-nomusic-c1/launch.log",
+   "bytes": 468,
+   "sha256": "6b2c3bbc20797f71ac2aa5674529ed7ee468f6ded86f6a8562cc39118dd82738"
+  },
+  {
+   "path": "raw/desktop-nomusic-c1/ready-desktop.png",
+   "bytes": 301341,
+   "sha256": "e00bdcef76c3fdf5838d75ea40763be26c908ca6ba1df78112e9a6047c55b6b6"
+  },
+  {
+   "path": "raw/desktop-nomusic-c1/rounds.log",
+   "bytes": 856,
+   "sha256": "ed71318fe71a8045546e21946ecb66acaa1af901873ffb876b82726261e7e1e2"
+  },
+  {
+   "path": "raw/desktop-nomusic-c1/screencast.mkv",
+   "bytes": 68494922,
+   "sha256": "d9fafdaffaada328b2545e3952bf1c3fcadcbb794a3f1d3f29fa9c1d564b9af1"
+  },
+  {
+   "path": "raw/desktop-nomusic-c1/session.json",
+   "bytes": 869795,
+   "sha256": "162c6b0b3114e0b2b1be853ff6256f3ae409db465afcaf1a00ab49f9ead54460"
+  },
+  {
+   "path": "raw/desktop-nomusic-c1/settings-music.png",
+   "bytes": 1147993,
+   "sha256": "cdf3ebf61af6feb4e37fa8b5be345d0c493dddde55fee64c50c6ced119cdb65f"
+  },
+  {
+   "path": "raw/desktop-nomusic-c1/start.png",
+   "bytes": 1252631,
+   "sha256": "f965279ffdb3490fbdc6bc7a91a5255c150aaa7650cb021f69a142abbd0121c7"
+  },
+  {
+   "path": "raw/explore-round1/audio.mka",
+   "bytes": 2334222,
+   "sha256": "04c98bbf6bca37c8871a4253e53134196d5f24db6cd6ca8b454d2ee9578efe7a"
+  },
+  {
+   "path": "raw/explore-round1/booked.png",
+   "bytes": 1293702,
+   "sha256": "0a579ae683b3d2284651e4321b688e0e088311ef28405d2e560da4f7375ce623"
+  },
+  {
+   "path": "raw/explore-round1/frames.json",
+   "bytes": 55662,
+   "sha256": "f0208ef7d7addb9d9ff21f44fbee42e4c35ebab3be42ff4f74b5262b79a2cd58"
+  },
+  {
+   "path": "raw/explore-round1/screencast.mkv",
+   "bytes": 23961725,
+   "sha256": "33ba93e7328fd7c923ea69d15d8bd74d382ce6576cb7246c49478711db9535a7"
+  },
+  {
+   "path": "raw/explore-round1/session.json",
+   "bytes": 85021,
+   "sha256": "c480b37a0e264b2ccab0307b6fd45fdf389f7c88c22f6e8b5d0775906c906c29"
+  },
+  {
+   "path": "raw/explore-round1/sheet-0-13s.png",
+   "bytes": 3855332,
+   "sha256": "4d7bd01053fdc21bb7011d11fd270f2520188539150854ae256982cc1c488404"
+  },
+  {
+   "path": "raw/explore-round2/audio.mka",
+   "bytes": 971667,
+   "sha256": "ce8d0ee637035daefdb814b38c475392ac615153b36884e4b2ed372fb11c5eed"
+  },
+  {
+   "path": "raw/explore-round2/frames.json",
+   "bytes": 24927,
+   "sha256": "c7fc279f41c33044fe5c9ee3e7eb786cb9b1414631a5a75b3d34a8ecf8503393"
+  },
+  {
+   "path": "raw/explore-round2/rebet.png",
+   "bytes": 1248130,
+   "sha256": "8067b174dfab2e31275f4028419234f3dbc2300cd11af0ee4401f53af0363076"
+  },
+  {
+   "path": "raw/explore-round2/screencast.mkv",
+   "bytes": 7395574,
+   "sha256": "dd434b7eb44cec3f7af98c8e2b912d8351e282fa6a34b1350bea32b39f0ce632"
+  },
+  {
+   "path": "raw/explore-round2/session.json",
+   "bytes": 156505,
+   "sha256": "b19753f096aaff4a700110cc48f20e40fee42e2277093fb906e066425bbbaef4"
+  },
+  {
+   "path": "raw/explore-round3/audio.mka",
+   "bytes": 1049483,
+   "sha256": "6d0e473e4e1f51d9f290aed7d9582f50e350e9f42cbdf34f16064cc80a140012"
+  },
+  {
+   "path": "raw/explore-round3/frames.json",
+   "bytes": 33800,
+   "sha256": "bbc8a671158a8618f584a4e51db35612f379028329f69309b8ebd70333808098"
+  },
+  {
+   "path": "raw/explore-round3/rebet.png",
+   "bytes": 1275842,
+   "sha256": "297c4994176e6b90f8a170e1670e7e9bd704a537fe8b74896dbdc1fd412db35f"
+  },
+  {
+   "path": "raw/explore-round3/screencast.mkv",
+   "bytes": 10695087,
+   "sha256": "34bd6cacdcd8530cbc81ac4b28a780285b5d4f0af0c3d413da1b9b2192367a00"
+  },
+  {
+   "path": "raw/explore-round3/session.json",
+   "bytes": 179848,
+   "sha256": "18e0a979590a0a877f17ca0984f478b88cf050b2dc30a38d60805f7c39ff24e3"
+  },
+  {
+   "path": "raw/explore-round3/timeline.txt",
+   "bytes": 123136,
+   "sha256": "b4ba20d8946592fbca9f3ac5e31e41cbdc4ff76b1df6f3f01155c59e780132ba"
+  },
+  {
+   "path": "raw/explore-round4/audio.mka",
+   "bytes": 932681,
+   "sha256": "ce62593bd707034908f3b61d28702de87fe3fb2932ea9ba345ec3724da49d146"
+  },
+  {
+   "path": "raw/explore-round4/frames.json",
+   "bytes": 27326,
+   "sha256": "ad886a170423ec888357544d195640f31305be2a1d8f596c5531f34c6d584f4a"
+  },
+  {
+   "path": "raw/explore-round4/rebet.png",
+   "bytes": 1277295,
+   "sha256": "9e622b94a8539769a4d28873915346bdb52d2d967989b94920d9af9edcb5e816"
+  },
+  {
+   "path": "raw/explore-round4/screencast.mkv",
+   "bytes": 5920322,
+   "sha256": "900dcb4f4ee0d263b51292d8a0e8a144314a381d386d642c7162fe405b13b3fa"
+  },
+  {
+   "path": "raw/explore-round4/session.json",
+   "bytes": 53050,
+   "sha256": "0dea0feaead9d2641e8cde28fecc3e3872bf6d7a89c1cfa1a840ce8ba95dbe89"
+  },
+  {
+   "path": "raw/explore-round4/timeline.txt",
+   "bytes": 2427,
+   "sha256": "17145ca954d1ad54b6cf819c9fe5d6df65fc6d1b7cc7600c8d02ceff364dafd1"
+  },
+  {
+   "path": "raw/explore-round5/audio.mka",
+   "bytes": 1535792,
+   "sha256": "fa416a8c16124191e9cd51d063f07c558c5f1c402de02cde99370665b225c8d8"
+  },
+  {
+   "path": "raw/explore-round5/frames.json",
+   "bytes": 25631,
+   "sha256": "880738a44f8dcd45bb38cccffae5940114b2dc8478bd8573809e582933a5ccad"
+  },
+  {
+   "path": "raw/explore-round5/rebet.png",
+   "bytes": 1295811,
+   "sha256": "dd0df1c518d7a2c6eaf6661ef9adca5255b9ce56a25fea96c7649ce47dd08ba8"
+  },
+  {
+   "path": "raw/explore-round5/screencast.mkv",
+   "bytes": 8072788,
+   "sha256": "bfe6efdce27d97dbe39df49e0016c69d163cd3f7088c6dcb75bfecb8e73e5c33"
+  },
+  {
+   "path": "raw/explore-round5/session.json",
+   "bytes": 117901,
+   "sha256": "fd99e142439f295d295e45d49f28a709407bbba885b0a1f840681c41f6b5a782"
+  },
+  {
+   "path": "raw/explore-round5/timeline.txt",
+   "bytes": 50560,
+   "sha256": "7abc790717d6522f4950b5014967f7e9be692d35a51d2a03f99c12b914b30111"
+  },
+  {
+   "path": "raw/explore/betting-1440.png",
+   "bytes": 1269750,
+   "sha256": "43c1b44aa286a120b9ecf5df9f4634f18f59e92f9ea5bb9e64af2f9c181a4278"
+  },
+  {
+   "path": "raw/explore/betting-1440.roles.json",
+   "bytes": 18153,
+   "sha256": "ef15bd8e7ccfb47667f5f38d9d116cdbd6eb2ab029fb006a8d7b001beac849a3"
+  },
+  {
+   "path": "raw/explore/camera-targets.json",
+   "bytes": 1465,
+   "sha256": "a1aa56df62bd8e8a53f76b2597f1eb1a8a223141a6ffea6de42a455739d20455"
+  },
+  {
+   "path": "raw/explore/scene-1440.json",
+   "bytes": 157240,
+   "sha256": "a3b3e1a1bbe6e71e308dbfafe7c8eb6b18b7dd48a7e37be182ef0f286bfe62cb"
+  },
+  {
+   "path": "raw/explore/settings-1440.png",
+   "bytes": 1163730,
+   "sha256": "fc16d5d715f7a09579cde89ea03b8ffedd7d8edb59c0d9707be81ab06f4a4bcf"
+  },
+  {
+   "path": "raw/explore/settings-1440.roles.json",
+   "bytes": 24356,
+   "sha256": "4463777ce14dc7973a548a18068eff9456edd9b4f3f6c4488b795351e38e537a"
+  },
+  {
+   "path": "raw/launch-desktop/bodies/001e7becc8d4-gtm.js",
+   "bytes": 356597,
+   "sha256": "001e7becc8d48736c104aaae344c053c786ab3423291d2d224cf81d590ca7cb4"
+  },
+  {
+   "path": "raw/launch-desktop/bodies/0453493ea792-main-9003c965b4.css",
+   "bytes": 57498,
+   "sha256": "0453493ea792519001cea855ad9c418814146ed76be98d01383f206d4ac87b10"
+  },
+  {
+   "path": "raw/launch-desktop/bodies/076e4d26f7ba-red_tiger.svg",
+   "bytes": 23011,
+   "sha256": "076e4d26f7ba107b11d0d5eca5b616c21dc33e3e01779e3402921e7b9462373e"
+  },
+  {
+   "path": "raw/launch-desktop/bodies/0a6694cb112a-search.svg",
+   "bytes": 1099,
+   "sha256": "0a6694cb112a3e704b77d7786c0cd0a3d58b222fb78e7a5857e69f07aa2af9a7"
+  },
+  {
+   "path": "raw/launch-desktop/bodies/0bb0558d3f3b-linkedin-1.svg",
+   "bytes": 516,
+   "sha256": "0bb0558d3f3bcaa6f539872f5ad0999a7abc2b84f4905f68a7103e40e5dea16c"
+  },
+  {
+   "path": "raw/launch-desktop/bodies/0d5f949fcf84-cookieblocker.min.css",
+   "bytes": 2782,
+   "sha256": "0d5f949fcf84560d013b596b51856d6bc487bedc510bc712e82458f00b2506e5"
+  },
+  {
+   "path": "raw/launch-desktop/bodies/0f66e8341bf3-menu-9eff662947.js",
+   "bytes": 1769,
+   "sha256": "0f66e8341bf3b3227f191534959ecf0266878d375bbcc4abd91da38c3e9adc24"
+  },
+  {
+   "path": "raw/launch-desktop/bodies/1250b71b79f1-slots.svg",
+   "bytes": 14352,
+   "sha256": "1250b71b79f141a3f2411cf597378de3166f994dbfb133e10c89bc511e7f51cd"
+  },
+  {
+   "path": "raw/launch-desktop/bodies/141b5cc6a741-right_arrow.svg",
+   "bytes": 1005,
+   "sha256": "141b5cc6a74102bc17cadbf93c7b4865601adb3905da8f44a248fd09c06e3b5e"
+  },
+  {
+   "path": "raw/launch-desktop/bodies/15441a3703da-evolution_gaming.svg",
+   "bytes": 3954,
+   "sha256": "15441a3703da510957bf2625c8ae5417fed6ecbd1128625a75c990011d12d403"
+  },
+  {
+   "path": "raw/launch-desktop/bodies/1bb66b336062-live-casino.svg",
+   "bytes": 16144,
+   "sha256": "1bb66b336062cea186f4788fc514fca79148cdcd1ac80bc75b278b7f06a6ac93"
+  },
+  {
+   "path": "raw/launch-desktop/bodies/1f8b471c7002-swiper-baf5bf9e15.js",
+   "bytes": 3864,
+   "sha256": "1f8b471c7002f3f178f2cb8c0763a6d9217b974ce140ca41a2a76fa64dfafe3e"
+  },
+  {
+   "path": "raw/launch-desktop/bodies/20be9b3c63a0-language-cookie.js",
+   "bytes": 271,
+   "sha256": "20be9b3c63a01d921697a0ef1c1596f647678498eefe6dc508e2363be25277f8"
+  },
+  {
+   "path": "raw/launch-desktop/bodies/23f7f161ee2b-game-6e95df9903.js",
+   "bytes": 1734,
+   "sha256": "23f7f161ee2bb4b20984a3aa2d0583d8888f084f7c5afd96c9283172587ad3d5"
+  },
+  {
+   "path": "raw/launch-desktop/bodies/28512fd8e364-evolution_icon.svg",
+   "bytes": 1383,
+   "sha256": "28512fd8e36454a83b0ee0b30d79e9f1ae21c6e3320b217367cd8eb45ad62e44"
+  },
+  {
+   "path": "raw/launch-desktop/bodies/28cb50c48a7a-to_top.svg",
+   "bytes": 460,
+   "sha256": "28cb50c48a7a71370ba296d6333892863007fe2d278930c294eee8266b9550a0"
+  },
+  {
+   "path": "raw/launch-desktop/bodies/293df7e25482-svg%3E",
+   "bytes": 1247,
+   "sha256": "293df7e25482856f6c2d31a097d4ddf337184a12711e45d38bf2cf6b3b89f6a1"
+  },
+  {
+   "path": "raw/launch-desktop/bodies/34642785562f-bootstrap-5.3.1.min.css",
+   "bytes": 163872,
+   "sha256": "34642785562ffe09f193a2ec34ff70e1af0abf170d601208368108fe526292ef"
+  },
+  {
+   "path": "raw/launch-desktop/bodies/34dd7982fe0e-iframe.js",
+   "bytes": 10500,
+   "sha256": "34dd7982fe0e803ee1f1f2f2e6aa2833f69d5f4b6c5141261485acd8a7455f91"
+  },
+  {
+   "path": "raw/launch-desktop/bodies/3db5b39821a3-owl-carousel-2.3.4.min.css",
+   "bytes": 3352,
+   "sha256": "3db5b39821a3fd830934435e760762a2a4bde1a46bb5a47faae1c4a45202b2d7"
+  },
+  {
+   "path": "raw/launch-desktop/bodies/414878d5f95d-pt-br.svg",
+   "bytes": 3095,
+   "sha256": "414878d5f95d09d4b5e65cdcdda185c7be3c775ba366add3b36d31479707b926"
+  },
+  {
+   "path": "raw/launch-desktop/bodies/41ce2509fa99-tooltipster-4.2.8.bundle.min.css",
+   "bytes": 6495,
+   "sha256": "41ce2509fa9959868717986010e16b6334885fd46bc64d0d3c745a73ed3c41e4"
+  },
+  {
+   "path": "raw/launch-desktop/bodies/447e132a729c-luxon.min.js",
+   "bytes": 71690,
+   "sha256": "447e132a729c2b275ed2cda3739056de95d997fe5a9e76377dc648f55ad5e564"
+  },
+  {
+   "path": "raw/launch-desktop/bodies/4bf13cab6eef-games-carousel-d5bc385071.js",
+   "bytes": 1188,
+   "sha256": "4bf13cab6eef0b4c40fb0cc26721dcc3f63d7f952e04a60619dea89c971ffeff"
+  },
+  {
+   "path": "raw/launch-desktop/bodies/52e988aaac07-down.svg",
+   "bytes": 246,
+   "sha256": "52e988aaac077d79b617cbd19ce28653a6fb404d2355e178e2278873a1478f22"
+  },
+  {
+   "path": "raw/launch-desktop/bodies/557f43a0e5ef-twitter.svg",
+   "bytes": 1576,
+   "sha256": "557f43a0e5efc9abef325706d2982474a62c588263f484362b29f9ae9a5661e6"
+  },
+  {
+   "path": "raw/launch-desktop/bodies/58c855e7eb9b-styles.css",
+   "bytes": 59240,
+   "sha256": "58c855e7eb9b917e71e6b733e73c542c25bacb986f3ba7df2be1570200312135"
+  },
+  {
+   "path": "raw/launch-desktop/bodies/59a698816f61-owl-carousel-theme-2.3.4.min.css",
+   "bytes": 1014,
+   "sha256": "59a698816f6106b367d2edff4db957fc516418b47ef4baf0c44b1f6e114f92e5"
+  },
+  {
+   "path": "raw/launch-desktop/bodies/602740252832-external_link.svg",
+   "bytes": 1627,
+   "sha256": "60274025283296637b0603b553d02d813b93928918c7ebf44caef06268959885"
+  },
+  {
+   "path": "raw/launch-desktop/bodies/6237ae661863-detect-mobile-6ea4a8d551.js",
+   "bytes": 197,
+   "sha256": "6237ae6618631e3960f9018adb0c405e7f03b053006a94a142147ceea137e52a"
+  },
+  {
+   "path": "raw/launch-desktop/bodies/72ca2e4dc107-italy.svg",
+   "bytes": 1051,
+   "sha256": "72ca2e4dc107064313811e0e050d1136af1fa5962777460a0d9e7f34c7e566f7"
+  },
+  {
+   "path": "raw/launch-desktop/bodies/745e3b9893a6-banner",
+   "bytes": 103,
+   "sha256": "745e3b9893a664b0dd06f959b460697d78c8d8273d981e81c52088e9134c24bd"
+  },
+  {
+   "path": "raw/launch-desktop/bodies/80f04717f32e-jquery-3.6.0.min.js",
+   "bytes": 89500,
+   "sha256": "80f04717f32ea0320c5e8618fbacedd1fee3a8775ad8292140a6113551d4b5b0"
+  },
+  {
+   "path": "raw/launch-desktop/bodies/89726b4226e7-digiwheel_logo_white.svg",
+   "bytes": 7093,
+   "sha256": "89726b4226e73054614785194496340541af12230f91968dcdd65f8c42611a73"
+  },
+  {
+   "path": "raw/launch-desktop/bodies/8a7526635b09-youtube.svg",
+   "bytes": 983,
+   "sha256": "8a7526635b09f9194074d2edd3850d8323c63af4879d3c270c66ccf515ac2b27"
+  },
+  {
+   "path": "raw/launch-desktop/bodies/8aa617145670-instagram.svg",
+   "bytes": 3446,
+   "sha256": "8aa61714567099f552429e3886cbab75f2520536303ba804d0914c57aee28633"
+  },
+  {
+   "path": "raw/launch-desktop/bodies/8ecf28688164-promotions.3ff5e687.css",
+   "bytes": 406,
+   "sha256": "8ecf286881649934eb2a7105b078ed1fd218980b7a9d8518b1042e5a3a3e58a6"
+  },
+  {
+   "path": "raw/launch-desktop/bodies/a12e7ee1cd64-hls.js@1",
+   "bytes": 619692,
+   "sha256": "a12e7ee1cd64a69dcdb314157e45dafcba705bfb0b1440b7935cb265d374423e"
+  },
+  {
+   "path": "raw/launch-desktop/bodies/a819e6ffc949-upcoming-games.svg",
+   "bytes": 1751,
+   "sha256": "a819e6ffc949503bce0e4bb1907f484f7fd4ef7ebe08bbf65a60571aa339f597"
+  },
+  {
+   "path": "raw/launch-desktop/bodies/ae91fc86c6c9-united-kingdom.svg",
+   "bytes": 1896,
+   "sha256": "ae91fc86c6c9e9cbbbfd938df6b4333692057975943524277e32f6c90e613c0c"
+  },
+  {
+   "path": "raw/launch-desktop/bodies/b246b994eb15-svg%3e",
+   "bytes": 1853,
+   "sha256": "b246b994eb1500a9521cb366d7ef1cc4a77239fae3c34ae9db64ef341add32f6"
+  },
+  {
+   "path": "raw/launch-desktop/bodies/b9766d8281ad-ezugi_logo_evolution.svg",
+   "bytes": 1254,
+   "sha256": "b9766d8281add24ace4d0f79a79a692ed71253fcd64a8bd7698f5eae7674af8c"
+  },
+  {
+   "path": "raw/launch-desktop/bodies/be5ac5defbd3-common.json",
+   "bytes": 91896,
+   "sha256": "be5ac5defbd38fd12332df246d411269be04435a0e835d1b04c3c4cd6e4c77f3"
+  },
+  {
+   "path": "raw/launch-desktop/bodies/bf161fd041f0-nolimit_city_logo-1.svg",
+   "bytes": 8804,
+   "sha256": "bf161fd041f037a0f2bb8923ad15c0849e29c5c60fa1127c1840e0e99e52d384"
+  },
+  {
+   "path": "raw/launch-desktop/bodies/bfc6a422ff12-tooltipster-4.2.8.bundle.min.js",
+   "bytes": 39900,
+   "sha256": "bfc6a422ff120aa9f97f799b541eef116a6b222cf13e1ea8574ca16a8fdd6c1e"
+  },
+  {
+   "path": "raw/launch-desktop/bodies/c1d5727dfe0f-evolution_games_logo_main_white.svg",
+   "bytes": 3561,
+   "sha256": "c1d5727dfe0f30b9d682bf9df87e5d04a0c2c44c1a29bf06363652b23c1cc480"
+  },
+  {
+   "path": "raw/launch-desktop/bodies/c2a9c8d89572-banner-1-optout.css",
+   "bytes": 15736,
+   "sha256": "c2a9c8d895727a82917f173105207037f615169290889b1137265281ef5cf423"
+  },
+  {
+   "path": "raw/launch-desktop/bodies/c8ba143a357b-promotions.99db2dc5.js",
+   "bytes": 7793,
+   "sha256": "c8ba143a357be6f24e5ab69a194defbd9af0068a3601c052bf4d9ec101979b13"
+  },
+  {
+   "path": "raw/launch-desktop/bodies/c955e57777ec-track",
+   "bytes": 16,
+   "sha256": "c955e57777ec0d73639dca6748560d00aa5eb8e12f13ebb2ed9656add3908f97"
+  },
+  {
+   "path": "raw/launch-desktop/bodies/c9c98d17ebda-main-e522cbc651.js",
+   "bytes": 852,
+   "sha256": "c9c98d17ebdaf62fe822ced1b89d518dbd0625c3d2e01787e3760b046f8b80fa"
+  },
+  {
+   "path": "raw/launch-desktop/bodies/ca1fc9c19c23-West_Virginia_NCPG_logo.svg",
+   "bytes": 34523,
+   "sha256": "ca1fc9c19c2347b7ca2e292ab6cd703106baa15417b95ddc0748af4ddb38a034"
+  },
+  {
+   "path": "raw/launch-desktop/bodies/d07dcdbb3dda-cookie-3.0.1.min.js",
+   "bytes": 1681,
+   "sha256": "d07dcdbb3ddaba0dda7d56d496cbb5d8fbb1bdadc23f812126d3c4c6ab39e158"
+  },
+  {
+   "path": "raw/launch-desktop/bodies/d1f1ed9c7348-search-60f99db7b4.js",
+   "bytes": 1649,
+   "sha256": "d1f1ed9c734806a2de8ad2391ab5e3b8ec055e8019579490935da8e35f8eef1b"
+  },
+  {
+   "path": "raw/launch-desktop/bodies/d6c12ef462ba-nav_arrow.svg",
+   "bytes": 258,
+   "sha256": "d6c12ef462ba411e1d0e1687537d6240fcf38f188a002dedac5b7b8a5e708463"
+  },
+  {
+   "path": "raw/launch-desktop/bodies/da323b8935d7-svg%3E",
+   "bytes": 178,
+   "sha256": "da323b8935d7b456ed0c285813701d7a39b09ebab003a097dc7e46119bd4ed5b"
+  },
+  {
+   "path": "raw/launch-desktop/bodies/dd1f9acf13b1-aos.js",
+   "bytes": 13800,
+   "sha256": "dd1f9acf13b12f189da475e0f23c7c505767859ab620aac636964974093c281d"
+  },
+  {
+   "path": "raw/launch-desktop/bodies/ddde16030955-playin-white.svg",
+   "bytes": 3216,
+   "sha256": "ddde16030955b2b2c85d3ec62a41b3968d837d1f718392907236d33400eaea4f"
+  },
+  {
+   "path": "raw/launch-desktop/bodies/de5591e013e8-owl-carousel-2.3.4.min.js",
+   "bytes": 44344,
+   "sha256": "de5591e013e80c7cadad861c3b40ae2331fd2a66fd8ac9a88983d02a0aa7194b"
+  },
+  {
+   "path": "raw/launch-desktop/bodies/e0675896a807-flatpickr-0.11.0.min.js",
+   "bytes": 50640,
+   "sha256": "e0675896a807026e155c51a6aaaf221bf4ca239b5935fcd00671b93230165de4"
+  },
+  {
+   "path": "raw/launch-desktop/bodies/e1e16b8fd4ca-swiper-element-bundle.min.js",
+   "bytes": 183614,
+   "sha256": "e1e16b8fd4ca45c3552646fc31ba33d1462335592481b083fc3c715de8b853f3"
+  },
+  {
+   "path": "raw/launch-desktop/bodies/e25416223c13-first-person.svg",
+   "bytes": 11796,
+   "sha256": "e25416223c1321ca537fb9d4470b1b819a71654ab8fad007dd8395ed3eb1d82b"
+  },
+  {
+   "path": "raw/launch-desktop/bodies/e48afa0ca2fd-complianz.min.js",
+   "bytes": 40430,
+   "sha256": "e48afa0ca2fdaed77ef3d14202f805ab16829b42e321b71635d538f9e9efa4e2"
+  },
+  {
+   "path": "raw/launch-desktop/bodies/e6198ba321d2-right-arrow.svg",
+   "bytes": 388,
+   "sha256": "e6198ba321d290039a7c19a0393b923e41b577599bb2f8f104fe42031503381c"
+  },
+  {
+   "path": "raw/launch-desktop/bodies/eed0712cf0d3-NETENT_logo_secondary_RGB_white.svg",
+   "bytes": 3114,
+   "sha256": "eed0712cf0d38a23df96c5984e48b34190ea510d2fa681dcaf2eed1a0f4a72ca"
+  },
+  {
+   "path": "raw/launch-desktop/bodies/f25075a20355-star-releases.svg",
+   "bytes": 2188,
+   "sha256": "f25075a20355e9108c760dd11172b7dd8af599d21197ffd046728d44d8e99429"
+  },
+  {
+   "path": "raw/launch-desktop/bodies/f2eb4a98f6cf-javascript,export const x = await Promise.resolve(1);",
+   "bytes": 42,
+   "sha256": "f2eb4a98f6cf11defea7d9d09c48234dd1a9817015511124856aa2414f3162b2"
+  },
+  {
+   "path": "raw/launch-desktop/bodies/f5210fa3e7f0-bootstrap-5.3.1.bundle.min.js",
+   "bytes": 78129,
+   "sha256": "f5210fa3e7f0245a4c51eb7f280092c0ef99fdd28c45e17dab8cc5854fdf4fd3"
+  },
+  {
+   "path": "raw/launch-desktop/bodies/f5d76796736c-evolution_games_horizontal_logo.svg",
+   "bytes": 4229,
+   "sha256": "f5d76796736caad7deefb5be15ca6172ce45270820e0e65b60b4cddfcb9ba6c9"
+  },
+  {
+   "path": "raw/launch-desktop/bodies/faf8237a86c6-big_time_gaming.svg",
+   "bytes": 14451,
+   "sha256": "faf8237a86c6e1668a90cf12da377ea1819db89ec134bd3a68e375381594ac71"
+  },
+  {
+   "path": "raw/launch-desktop/bodies/fc9feb57170c-notice.svg",
+   "bytes": 1259,
+   "sha256": "fc9feb57170ccb75039e71a72c6be6f277671481a96703f59dc5947db4d5e437"
+  },
+  {
+   "path": "raw/launch-desktop/bodies/fcd30d2fef57-gtm.js",
+   "bytes": 374980,
+   "sha256": "fcd30d2fef574db921b123ec0e95db29c83671e0d8303f31d07318a4a6019d21"
+  },
+  {
+   "path": "raw/launch-desktop/launch-desktop.json",
+   "bytes": 43599,
+   "sha256": "dd44941655ac837214f964eba3be3444b01ed2412e733ffe06ce6166f00a666e"
+  },
+  {
+   "path": "raw/launch-desktop/peek1.png",
+   "bytes": 15991,
+   "sha256": "08de65d6ec63041a42daccfb159122df652dd5786527f0476140d5fad1920fae"
+  },
+  {
+   "path": "raw/launch-desktop/peek2.png",
+   "bytes": 11073,
+   "sha256": "ac59f6380558cbe57e02a1d2ea0969b892642446284b81d6940eed88f5e6ee47"
+  },
+  {
+   "path": "raw/launch-desktop/peek3.png",
+   "bytes": 293939,
+   "sha256": "df3a59cbaeb6b7a4b80458585b3cf31307e0b88c0ba0f4ba8b4aef7a4b66539e"
+  },
+  {
+   "path": "raw/launch-desktop/peek4.png",
+   "bytes": 248833,
+   "sha256": "86239540391a7a28c603c9be201c5b2d172cf0504cf856cb4053e7a6a3704b4d"
+  },
+  {
+   "path": "raw/launch-desktop/ready-desktop.png",
+   "bytes": 15987,
+   "sha256": "e73bd1771e905aea210d54b62cfb8969b0aedad2ef7a3fba2ac277a360d60664"
+  },
+  {
+   "path": "raw/launch-desktop2/bodies/001e7becc8d4-gtm.js",
+   "bytes": 356597,
+   "sha256": "001e7becc8d48736c104aaae344c053c786ab3423291d2d224cf81d590ca7cb4"
+  },
+  {
+   "path": "raw/launch-desktop2/bodies/0453493ea792-main-9003c965b4.css",
+   "bytes": 57498,
+   "sha256": "0453493ea792519001cea855ad9c418814146ed76be98d01383f206d4ac87b10"
+  },
+  {
+   "path": "raw/launch-desktop2/bodies/06c076fc063d-commons.5a787b9b.css",
+   "bytes": 497551,
+   "sha256": "06c076fc063dee69e4e367b216f400b133404e1fe9c3bc3433d9140d3b77cca2"
+  },
+  {
+   "path": "raw/launch-desktop2/bodies/075d59c15b6a-provider.075d59c1.js",
+   "bytes": 257901,
+   "sha256": "075d59c15b6aaf96d25340877d0904d07b5dd0876aecefbc6ae6adebd6ed5270"
+  },
+  {
+   "path": "raw/launch-desktop2/bodies/076e4d26f7ba-red_tiger.svg",
+   "bytes": 23011,
+   "sha256": "076e4d26f7ba107b11d0d5eca5b616c21dc33e3e01779e3402921e7b9462373e"
+  },
+  {
+   "path": "raw/launch-desktop2/bodies/084f384c020b-1040.a003ccdc.js",
+   "bytes": 581,
+   "sha256": "084f384c020bff0559dabceb0e384de74918077abf5f30e328104959880fb0c1"
+  },
+  {
+   "path": "raw/launch-desktop2/bodies/0a6694cb112a-search.svg",
+   "bytes": 1099,
+   "sha256": "0a6694cb112a3e704b77d7786c0cd0a3d58b222fb78e7a5857e69f07aa2af9a7"
+  },
+  {
+   "path": "raw/launch-desktop2/bodies/0bb0558d3f3b-linkedin-1.svg",
+   "bytes": 516,
+   "sha256": "0bb0558d3f3bcaa6f539872f5ad0999a7abc2b84f4905f68a7103e40e5dea16c"
+  },
+  {
+   "path": "raw/launch-desktop2/bodies/0d5f949fcf84-cookieblocker.min.css",
+   "bytes": 2782,
+   "sha256": "0d5f949fcf84560d013b596b51856d6bc487bedc510bc712e82458f00b2506e5"
+  },
+  {
+   "path": "raw/launch-desktop2/bodies/0f66e8341bf3-menu-9eff662947.js",
+   "bytes": 1769,
+   "sha256": "0f66e8341bf3b3227f191534959ecf0266878d375bbcc4abd91da38c3e9adc24"
+  },
+  {
+   "path": "raw/launch-desktop2/bodies/1250b71b79f1-slots.svg",
+   "bytes": 14352,
+   "sha256": "1250b71b79f141a3f2411cf597378de3166f994dbfb133e10c89bc511e7f51cd"
+  },
+  {
+   "path": "raw/launch-desktop2/bodies/141b5cc6a741-right_arrow.svg",
+   "bytes": 1005,
+   "sha256": "141b5cc6a74102bc17cadbf93c7b4865601adb3905da8f44a248fd09c06e3b5e"
+  },
+  {
+   "path": "raw/launch-desktop2/bodies/15441a3703da-evolution_gaming.svg",
+   "bytes": 3954,
+   "sha256": "15441a3703da510957bf2625c8ae5417fed6ecbd1128625a75c990011d12d403"
+  },
+  {
+   "path": "raw/launch-desktop2/bodies/17a411bb8520-js",
+   "bytes": 516893,
+   "sha256": "17a411bb85200496bd558320ca47692f50328bf8babd5287dee600f9baff0699"
+  },
+  {
+   "path": "raw/launch-desktop2/bodies/1939fd295b82-commons.821ce432.js",
+   "bytes": 2726362,
+   "sha256": "1939fd295b82f602f3e56c8961c438fb6ee5a279564553668c9a12c8f80bc632"
+  },
+  {
+   "path": "raw/launch-desktop2/bodies/19fc62d799fc-842.3cd38e8a.js",
+   "bytes": 241016,
+   "sha256": "19fc62d799fc24e3ceaba27a19cd8e13a59cec21f326f491be3b25764f4ac952"
+  },
+  {
+   "path": "raw/launch-desktop2/bodies/1bb66b336062-live-casino.svg",
+   "bytes": 16144,
+   "sha256": "1bb66b336062cea186f4788fc514fca79148cdcd1ac80bc75b278b7f06a6ac93"
+  },
+  {
+   "path": "raw/launch-desktop2/bodies/1bfaf3538b05-741.108a8089.js",
+   "bytes": 25612,
+   "sha256": "1bfaf3538b056bda953b73caf3e483b9abca2a04fdd77de69f398e2390e907c5"
+  },
+  {
+   "path": "raw/launch-desktop2/bodies/1e00e4ac0c34-rngbaccara.lightning.1a55c8c0.js",
+   "bytes": 866502,
+   "sha256": "1e00e4ac0c3489d360e5a74cf270ef933aca848afaae96f32921239e72f51860"
+  },
+  {
+   "path": "raw/launch-desktop2/bodies/1f8b471c7002-swiper-baf5bf9e15.js",
+   "bytes": 3864,
+   "sha256": "1f8b471c7002f3f178f2cb8c0763a6d9217b974ce140ca41a2a76fa64dfafe3e"
+  },
+  {
+   "path": "raw/launch-desktop2/bodies/20be9b3c63a0-language-cookie.js",
+   "bytes": 271,
+   "sha256": "20be9b3c63a01d921697a0ef1c1596f647678498eefe6dc508e2363be25277f8"
+  },
+  {
+   "path": "raw/launch-desktop2/bodies/23f7f161ee2b-game-6e95df9903.js",
+   "bytes": 1734,
+   "sha256": "23f7f161ee2bb4b20984a3aa2d0583d8888f084f7c5afd96c9283172587ad3d5"
+  },
+  {
+   "path": "raw/launch-desktop2/bodies/28512fd8e364-evolution_icon.svg",
+   "bytes": 1383,
+   "sha256": "28512fd8e36454a83b0ee0b30d79e9f1ae21c6e3320b217367cd8eb45ad62e44"
+  },
+  {
+   "path": "raw/launch-desktop2/bodies/28cb50c48a7a-to_top.svg",
+   "bytes": 460,
+   "sha256": "28cb50c48a7a71370ba296d6333892863007fe2d278930c294eee8266b9550a0"
+  },
+  {
+   "path": "raw/launch-desktop2/bodies/293df7e25482-svg%3E",
+   "bytes": 1247,
+   "sha256": "293df7e25482856f6c2d31a097d4ddf337184a12711e45d38bf2cf6b3b89f6a1"
+  },
+  {
+   "path": "raw/launch-desktop2/bodies/2fe08b84b729-vendor.1687f8a7.js",
+   "bytes": 407522,
+   "sha256": "2fe08b84b729634e2da089113403682652e2b776b681f713521143313d08b116"
+  },
+  {
+   "path": "raw/launch-desktop2/bodies/34642785562f-bootstrap-5.3.1.min.css",
+   "bytes": 163872,
+   "sha256": "34642785562ffe09f193a2ec34ff70e1af0abf170d601208368108fe526292ef"
+  },
+  {
+   "path": "raw/launch-desktop2/bodies/34dd7982fe0e-iframe.js",
+   "bytes": 10500,
+   "sha256": "34dd7982fe0e803ee1f1f2f2e6aa2833f69d5f4b6c5141261485acd8a7455f91"
+  },
+  {
+   "path": "raw/launch-desktop2/bodies/3db5b39821a3-owl-carousel-2.3.4.min.css",
+   "bytes": 3352,
+   "sha256": "3db5b39821a3fd830934435e760762a2a4bde1a46bb5a47faae1c4a45202b2d7"
+  },
+  {
+   "path": "raw/launch-desktop2/bodies/3e652f376372-hashes.json",
+   "bytes": 941,
+   "sha256": "3e652f3763722e6d39d0c3cd1c0818ad3491f0577d8a253b86ab4fc8bc5899e8"
+  },
+  {
+   "path": "raw/launch-desktop2/bodies/414878d5f95d-pt-br.svg",
+   "bytes": 3095,
+   "sha256": "414878d5f95d09d4b5e65cdcdda185c7be3c775ba366add3b36d31479707b926"
+  },
+  {
+   "path": "raw/launch-desktop2/bodies/41ce2509fa99-tooltipster-4.2.8.bundle.min.css",
+   "bytes": 6495,
+   "sha256": "41ce2509fa9959868717986010e16b6334885fd46bc64d0d3c745a73ed3c41e4"
+  },
+  {
+   "path": "raw/launch-desktop2/bodies/43f603ac0fd1-rngbaccara.lightning.01388f44.css",
+   "bytes": 47308,
+   "sha256": "43f603ac0fd129c038dbe0a96e4fcdf11f44e7c48efe9ac5bd0db00699b34ab4"
+  },
+  {
+   "path": "raw/launch-desktop2/bodies/447e132a729c-luxon.min.js",
+   "bytes": 71690,
+   "sha256": "447e132a729c2b275ed2cda3739056de95d997fe5a9e76377dc648f55ad5e564"
+  },
+  {
+   "path": "raw/launch-desktop2/bodies/45258bb1e4c3-111.47cc887d.js",
+   "bytes": 9896,
+   "sha256": "45258bb1e4c3d11a7a69444e7a09e23955bf019f7d745f834e6bdd77ac9c6be5"
+  },
+  {
+   "path": "raw/launch-desktop2/bodies/4a2b405c80c6-commons.rng.b0a36254.css",
+   "bytes": 10626,
+   "sha256": "4a2b405c80c6372a605ef183399d66ae0892e4e96812cd2ce1ab13f94c572712"
+  },
+  {
+   "path": "raw/launch-desktop2/bodies/4bf13cab6eef-games-carousel-d5bc385071.js",
+   "bytes": 1188,
+   "sha256": "4bf13cab6eef0b4c40fb0cc26721dcc3f63d7f952e04a60619dea89c971ffeff"
+  },
+  {
+   "path": "raw/launch-desktop2/bodies/52e988aaac07-down.svg",
+   "bytes": 246,
+   "sha256": "52e988aaac077d79b617cbd19ce28653a6fb404d2355e178e2278873a1478f22"
+  },
+  {
+   "path": "raw/launch-desktop2/bodies/557f43a0e5ef-twitter.svg",
+   "bytes": 1576,
+   "sha256": "557f43a0e5efc9abef325706d2982474a62c588263f484362b29f9ae9a5661e6"
+  },
+  {
+   "path": "raw/launch-desktop2/bodies/5707e0e072e4-1041.461b5205.js",
+   "bytes": 3450,
+   "sha256": "5707e0e072e490c6f1a50a11760b2d58101b20a3936cd61c77d077cc1d6c7043"
+  },
+  {
+   "path": "raw/launch-desktop2/bodies/58c855e7eb9b-styles.css",
+   "bytes": 59240,
+   "sha256": "58c855e7eb9b917e71e6b733e73c542c25bacb986f3ba7df2be1570200312135"
+  },
+  {
+   "path": "raw/launch-desktop2/bodies/59a698816f61-owl-carousel-theme-2.3.4.min.css",
+   "bytes": 1014,
+   "sha256": "59a698816f6106b367d2edff4db957fc516418b47ef4baf0c44b1f6e114f92e5"
+  },
+  {
+   "path": "raw/launch-desktop2/bodies/602740252832-external_link.svg",
+   "bytes": 1627,
+   "sha256": "60274025283296637b0603b553d02d813b93928918c7ebf44caef06268959885"
+  },
+  {
+   "path": "raw/launch-desktop2/bodies/6237ae661863-detect-mobile-6ea4a8d551.js",
+   "bytes": 197,
+   "sha256": "6237ae6618631e3960f9018adb0c405e7f03b053006a94a142147ceea137e52a"
+  },
+  {
+   "path": "raw/launch-desktop2/bodies/62ccaabb4bf9-rng-baccarat.json",
+   "bytes": 32818,
+   "sha256": "62ccaabb4bf99ab147a690e040cbd6585926624f321b7c7db3975dbf622cb0c9"
+  },
+  {
+   "path": "raw/launch-desktop2/bodies/65b8aa3dade6-js",
+   "bytes": 539781,
+   "sha256": "65b8aa3dade65196cf2a4d1532077dc5032e3acbc77ad36d8c793a88d4e790e6"
+  },
+  {
+   "path": "raw/launch-desktop2/bodies/69c0a504de79-870.120c95dc.js",
+   "bytes": 77111,
+   "sha256": "69c0a504de79644815af8efdae3b02bd7a81ba6adeb8d1e27b19eb7a9fdd6734"
+  },
+  {
+   "path": "raw/launch-desktop2/bodies/719f36a76ce0-223.9de3f068.js",
+   "bytes": 48410,
+   "sha256": "719f36a76ce0a272743a5ae0d61802adb6494f485c87ec6fd94ca6991aa26ffd"
+  },
+  {
+   "path": "raw/launch-desktop2/bodies/7255869269db-commons.5a787b9b.css",
+   "bytes": 497547,
+   "sha256": "7255869269dbe21b2269dbc53337a83c9173769e6a7ed90f55c9a15d8939434b"
+  },
+  {
+   "path": "raw/launch-desktop2/bodies/72ca2e4dc107-italy.svg",
+   "bytes": 1051,
+   "sha256": "72ca2e4dc107064313811e0e050d1136af1fa5962777460a0d9e7f34c7e566f7"
+  },
+  {
+   "path": "raw/launch-desktop2/bodies/73eb1349aa93-rngtotalbe.a0ae156a.svg",
+   "bytes": 3846,
+   "sha256": "73eb1349aa93c1074f387566ec2e424a3591bbd993736625f1a59c39caed7a70"
+  },
+  {
+   "path": "raw/launch-desktop2/bodies/745e3b9893a6-banner",
+   "bytes": 103,
+   "sha256": "745e3b9893a664b0dd06f959b460697d78c8d8273d981e81c52088e9134c24bd"
+  },
+  {
+   "path": "raw/launch-desktop2/bodies/7a4a2209fa3f-147.20814dcb.js",
+   "bytes": 25444,
+   "sha256": "7a4a2209fa3f328bf1370c8ffec711d79f17ca2d2e8630749e452ed596f47997"
+  },
+  {
+   "path": "raw/launch-desktop2/bodies/80f04717f32e-jquery-3.6.0.min.js",
+   "bytes": 89500,
+   "sha256": "80f04717f32ea0320c5e8618fbacedd1fee3a8775ad8292140a6113551d4b5b0"
+  },
+  {
+   "path": "raw/launch-desktop2/bodies/89726b4226e7-digiwheel_logo_white.svg",
+   "bytes": 7093,
+   "sha256": "89726b4226e73054614785194496340541af12230f91968dcdd65f8c42611a73"
+  },
+  {
+   "path": "raw/launch-desktop2/bodies/8a7526635b09-youtube.svg",
+   "bytes": 983,
+   "sha256": "8a7526635b09f9194074d2edd3850d8323c63af4879d3c270c66ccf515ac2b27"
+  },
+  {
+   "path": "raw/launch-desktop2/bodies/8aa617145670-instagram.svg",
+   "bytes": 3446,
+   "sha256": "8aa61714567099f552429e3886cbab75f2520536303ba804d0914c57aee28633"
+  },
+  {
+   "path": "raw/launch-desktop2/bodies/8cdfad00abe1-199.e78943e5.js",
+   "bytes": 113587,
+   "sha256": "8cdfad00abe14bf7164d6c408108bc81d562b777cd95fe62bf135e2839914b15"
+  },
+  {
+   "path": "raw/launch-desktop2/bodies/8ecf28688164-promotions.3ff5e687.css",
+   "bytes": 406,
+   "sha256": "8ecf286881649934eb2a7105b078ed1fd218980b7a9d8518b1042e5a3a3e58a6"
+  },
+  {
+   "path": "raw/launch-desktop2/bodies/91e014c2a89b-ecasOptions.json",
+   "bytes": 1858319,
+   "sha256": "91e014c2a89b5e0500b92ddc7dfe4d07a934f52e88a3f2f57795edd106d72c78"
+  },
+  {
+   "path": "raw/launch-desktop2/bodies/9c7038ca9250-854.70cb4783.js",
+   "bytes": 745,
+   "sha256": "9c7038ca9250641d4f1e86f69554b1074cacf62e4b2076bbda04057af12b5197"
+  },
+  {
+   "path": "raw/launch-desktop2/bodies/a12e7ee1cd64-hls.js@1",
+   "bytes": 619692,
+   "sha256": "a12e7ee1cd64a69dcdb314157e45dafcba705bfb0b1440b7935cb265d374423e"
+  },
+  {
+   "path": "raw/launch-desktop2/bodies/a819e6ffc949-upcoming-games.svg",
+   "bytes": 1751,
+   "sha256": "a819e6ffc949503bce0e4bb1907f484f7fd4ef7ebe08bbf65a60571aa339f597"
+  },
+  {
+   "path": "raw/launch-desktop2/bodies/ae91fc86c6c9-united-kingdom.svg",
+   "bytes": 1896,
+   "sha256": "ae91fc86c6c9e9cbbbfd938df6b4333692057975943524277e32f6c90e613c0c"
+  },
+  {
+   "path": "raw/launch-desktop2/bodies/b246b994eb15-svg%3e",
+   "bytes": 1853,
+   "sha256": "b246b994eb1500a9521cb366d7ef1cc4a77239fae3c34ae9db64ef341add32f6"
+  },
+  {
+   "path": "raw/launch-desktop2/bodies/b249e4d17186-commons.rng.c32885cc.js",
+   "bytes": 2320126,
+   "sha256": "b249e4d171862dab8a117db22da50c49ff9bae17098ff6ecda78ec60735e370c"
+  },
+  {
+   "path": "raw/launch-desktop2/bodies/b9766d8281ad-ezugi_logo_evolution.svg",
+   "bytes": 1254,
+   "sha256": "b9766d8281add24ace4d0f79a79a692ed71253fcd64a8bd7698f5eae7674af8c"
+  },
+  {
+   "path": "raw/launch-desktop2/bodies/be5ac5defbd3-common.json",
+   "bytes": 91896,
+   "sha256": "be5ac5defbd38fd12332df246d411269be04435a0e835d1b04c3c4cd6e4c77f3"
+  },
+  {
+   "path": "raw/launch-desktop2/bodies/bf161fd041f0-nolimit_city_logo-1.svg",
+   "bytes": 8804,
+   "sha256": "bf161fd041f037a0f2bb8923ad15c0849e29c5c60fa1127c1840e0e99e52d384"
+  },
+  {
+   "path": "raw/launch-desktop2/bodies/bfc6a422ff12-tooltipster-4.2.8.bundle.min.js",
+   "bytes": 39900,
+   "sha256": "bfc6a422ff120aa9f97f799b541eef116a6b222cf13e1ea8574ca16a8fdd6c1e"
+  },
+  {
+   "path": "raw/launch-desktop2/bodies/c1d5727dfe0f-evolution_games_logo_main_white.svg",
+   "bytes": 3561,
+   "sha256": "c1d5727dfe0f30b9d682bf9df87e5d04a0c2c44c1a29bf06363652b23c1cc480"
+  },
+  {
+   "path": "raw/launch-desktop2/bodies/c2a9c8d89572-banner-1-optout.css",
+   "bytes": 15736,
+   "sha256": "c2a9c8d895727a82917f173105207037f615169290889b1137265281ef5cf423"
+  },
+  {
+   "path": "raw/launch-desktop2/bodies/c8ba143a357b-promotions.99db2dc5.js",
+   "bytes": 7793,
+   "sha256": "c8ba143a357be6f24e5ab69a194defbd9af0068a3601c052bf4d9ec101979b13"
+  },
+  {
+   "path": "raw/launch-desktop2/bodies/c955e57777ec-track",
+   "bytes": 16,
+   "sha256": "c955e57777ec0d73639dca6748560d00aa5eb8e12f13ebb2ed9656add3908f97"
+  },
+  {
+   "path": "raw/launch-desktop2/bodies/c9c98d17ebda-main-e522cbc651.js",
+   "bytes": 852,
+   "sha256": "c9c98d17ebdaf62fe822ced1b89d518dbd0625c3d2e01787e3760b046f8b80fa"
+  },
+  {
+   "path": "raw/launch-desktop2/bodies/ca1fc9c19c23-West_Virginia_NCPG_logo.svg",
+   "bytes": 34523,
+   "sha256": "ca1fc9c19c2347b7ca2e292ab6cd703106baa15417b95ddc0748af4ddb38a034"
+  },
+  {
+   "path": "raw/launch-desktop2/bodies/d07dcdbb3dda-cookie-3.0.1.min.js",
+   "bytes": 1681,
+   "sha256": "d07dcdbb3ddaba0dda7d56d496cbb5d8fbb1bdadc23f812126d3c4c6ab39e158"
+  },
+  {
+   "path": "raw/launch-desktop2/bodies/d1f1ed9c7348-search-60f99db7b4.js",
+   "bytes": 1649,
+   "sha256": "d1f1ed9c734806a2de8ad2391ab5e3b8ec055e8019579490935da8e35f8eef1b"
+  },
+  {
+   "path": "raw/launch-desktop2/bodies/d407f3191dc1-502.2f9a6e1c.js",
+   "bytes": 5540,
+   "sha256": "d407f3191dc17ad30842fae1374e4ba898e5ae8f65ffbaaa0502394f15ababde"
+  },
+  {
+   "path": "raw/launch-desktop2/bodies/d6c12ef462ba-nav_arrow.svg",
+   "bytes": 258,
+   "sha256": "d6c12ef462ba411e1d0e1687537d6240fcf38f188a002dedac5b7b8a5e708463"
+  },
+  {
+   "path": "raw/launch-desktop2/bodies/d76499cf4fcd-1115.90e8f2a5.js",
+   "bytes": 2163,
+   "sha256": "d76499cf4fcd899cdeffb60b1f376ac9927a494d6a0128f15cc44e1701dcc20e"
+  },
+  {
+   "path": "raw/launch-desktop2/bodies/d76bbdcd9bd6-529.c2268d96.js",
+   "bytes": 12513,
+   "sha256": "d76bbdcd9bd67d0d9b0f3170e167914ea6291c30b047aaa89acb070728672df7"
+  },
+  {
+   "path": "raw/launch-desktop2/bodies/d9e12c7b6ba0-260.08fd7866.js",
+   "bytes": 7523,
+   "sha256": "d9e12c7b6ba04d242be3ca402e94b508d5e7c32573d45b2fc0e572666bab6810"
+  },
+  {
+   "path": "raw/launch-desktop2/bodies/da323b8935d7-svg%3E",
+   "bytes": 178,
+   "sha256": "da323b8935d7b456ed0c285813701d7a39b09ebab003a097dc7e46119bd4ed5b"
+  },
+  {
+   "path": "raw/launch-desktop2/bodies/dc8de9955e95-chat.json",
+   "bytes": 33812,
+   "sha256": "dc8de9955e951e8ccc39984c12136cf59f44937e4b276a4868917a822bb59011"
+  },
+  {
+   "path": "raw/launch-desktop2/bodies/dd1f9acf13b1-aos.js",
+   "bytes": 13800,
+   "sha256": "dd1f9acf13b12f189da475e0f23c7c505767859ab620aac636964974093c281d"
+  },
+  {
+   "path": "raw/launch-desktop2/bodies/ddde16030955-playin-white.svg",
+   "bytes": 3216,
+   "sha256": "ddde16030955b2b2c85d3ec62a41b3968d837d1f718392907236d33400eaea4f"
+  },
+  {
+   "path": "raw/launch-desktop2/bodies/de5591e013e8-owl-carousel-2.3.4.min.js",
+   "bytes": 44344,
+   "sha256": "de5591e013e80c7cadad861c3b40ae2331fd2a66fd8ac9a88983d02a0aa7194b"
+  },
+  {
+   "path": "raw/launch-desktop2/bodies/e0675896a807-flatpickr-0.11.0.min.js",
+   "bytes": 50640,
+   "sha256": "e0675896a807026e155c51a6aaaf221bf4ca239b5935fcd00671b93230165de4"
+  },
+  {
+   "path": "raw/launch-desktop2/bodies/e1e16b8fd4ca-swiper-element-bundle.min.js",
+   "bytes": 183614,
+   "sha256": "e1e16b8fd4ca45c3552646fc31ba33d1462335592481b083fc3c715de8b853f3"
+  },
+  {
+   "path": "raw/launch-desktop2/bodies/e25416223c13-first-person.svg",
+   "bytes": 11796,
+   "sha256": "e25416223c1321ca537fb9d4470b1b819a71654ab8fad007dd8395ed3eb1d82b"
+  },
+  {
+   "path": "raw/launch-desktop2/bodies/e3b0c44298fc-chat.json",
+   "bytes": 0,
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+   "path": "raw/launch-desktop2/bodies/e3b0c44298fc-common.json",
+   "bytes": 0,
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+   "path": "raw/launch-desktop2/bodies/e3b0c44298fc-ecasOptions.json",
+   "bytes": 0,
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+   "path": "raw/launch-desktop2/bodies/e3b0c44298fc-hashes.json",
+   "bytes": 0,
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+   "path": "raw/launch-desktop2/bodies/e3b0c44298fc-rng-baccarat.json",
+   "bytes": 0,
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+   "path": "raw/launch-desktop2/bodies/e3b0c44298fc-rngtotalbe.a0ae156a.svg",
+   "bytes": 0,
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+   "path": "raw/launch-desktop2/bodies/e48afa0ca2fd-complianz.min.js",
+   "bytes": 40430,
+   "sha256": "e48afa0ca2fdaed77ef3d14202f805ab16829b42e321b71635d538f9e9efa4e2"
+  },
+  {
+   "path": "raw/launch-desktop2/bodies/e6198ba321d2-right-arrow.svg",
+   "bytes": 388,
+   "sha256": "e6198ba321d290039a7c19a0393b923e41b577599bb2f8f104fe42031503381c"
+  },
+  {
+   "path": "raw/launch-desktop2/bodies/edc0261bd8ef-93.3e231125.js",
+   "bytes": 3113,
+   "sha256": "edc0261bd8ef2db2a15557ebdb06a230c363c740cb38b11bc21d9e49df9350b2"
+  },
+  {
+   "path": "raw/launch-desktop2/bodies/eed0712cf0d3-NETENT_logo_secondary_RGB_white.svg",
+   "bytes": 3114,
+   "sha256": "eed0712cf0d38a23df96c5984e48b34190ea510d2fa681dcaf2eed1a0f4a72ca"
+  },
+  {
+   "path": "raw/launch-desktop2/bodies/f25075a20355-star-releases.svg",
+   "bytes": 2188,
+   "sha256": "f25075a20355e9108c760dd11172b7dd8af599d21197ffd046728d44d8e99429"
+  },
+  {
+   "path": "raw/launch-desktop2/bodies/f2eb4a98f6cf-javascript,export const x = await Promise.resolve(1);",
+   "bytes": 42,
+   "sha256": "f2eb4a98f6cf11defea7d9d09c48234dd1a9817015511124856aa2414f3162b2"
+  },
+  {
+   "path": "raw/launch-desktop2/bodies/f5210fa3e7f0-bootstrap-5.3.1.bundle.min.js",
+   "bytes": 78129,
+   "sha256": "f5210fa3e7f0245a4c51eb7f280092c0ef99fdd28c45e17dab8cc5854fdf4fd3"
+  },
+  {
+   "path": "raw/launch-desktop2/bodies/f5d76796736c-evolution_games_horizontal_logo.svg",
+   "bytes": 4229,
+   "sha256": "f5d76796736caad7deefb5be15ca6172ce45270820e0e65b60b4cddfcb9ba6c9"
+  },
+  {
+   "path": "raw/launch-desktop2/bodies/f72e91fdf995-269.6f74e3f6.js",
+   "bytes": 16214,
+   "sha256": "f72e91fdf995bfa402fb7c2e1d4653b4fb551da4f6add1ccec817cbd4c616711"
+  },
+  {
+   "path": "raw/launch-desktop2/bodies/faf8237a86c6-big_time_gaming.svg",
+   "bytes": 14451,
+   "sha256": "faf8237a86c6e1668a90cf12da377ea1819db89ec134bd3a68e375381594ac71"
+  },
+  {
+   "path": "raw/launch-desktop2/bodies/fc9feb57170c-notice.svg",
+   "bytes": 1259,
+   "sha256": "fc9feb57170ccb75039e71a72c6be6f277671481a96703f59dc5947db4d5e437"
+  },
+  {
+   "path": "raw/launch-desktop2/bodies/fcd30d2fef57-gtm.js",
+   "bytes": 374980,
+   "sha256": "fcd30d2fef574db921b123ec0e95db29c83671e0d8303f31d07318a4a6019d21"
+  },
+  {
+   "path": "raw/launch-desktop2/launch-desktop.json",
+   "bytes": 257524,
+   "sha256": "fd058e3cd2216b9637825797264d9e2cbf4bde524042bc0f222ad3b1ba3e89e6"
+  },
+  {
+   "path": "raw/launch-desktop2/ready-desktop.png",
+   "bytes": 1126959,
+   "sha256": "879fa62c3a1a9e0110132c53586ff7df125af2a9f0c1f354aa79a2d9026bf128"
+  },
+  {
+   "path": "raw/portrait-c1/audio.mka",
+   "bytes": 17489520,
+   "sha256": "8751a273f92faf8e5ae1cdaf803ef1156eedad75df46e6f7ecf7e7453b02c003"
+  },
+  {
+   "path": "raw/portrait-c1/end.png",
+   "bytes": 862201,
+   "sha256": "f0fe9ebf522c5484c3d213002d6d975f916dfa6778bc0d0d881c19b74953714e"
+  },
+  {
+   "path": "raw/portrait-c1/frames.json",
+   "bytes": 239030,
+   "sha256": "a060c7980ed15090dd01b4cf0f022adada69a04edfdf7f6078e09b0f28f9c9bc"
+  },
+  {
+   "path": "raw/portrait-c1/launch-portrait.json",
+   "bytes": 1021,
+   "sha256": "e0dca123d69a7f96be3608c084c7b3b679df18a7b881251388b03ad30b0213e7"
+  },
+  {
+   "path": "raw/portrait-c1/launch.log",
+   "bytes": 391,
+   "sha256": "9fdfc3e1b7611e7166da160b6f67342bce2b1872954c5e9d7b60b88196778437"
+  },
+  {
+   "path": "raw/portrait-c1/ready-portrait.png",
+   "bytes": 684122,
+   "sha256": "ef84740be27e96344ff363b3da7f5ba64809126021460e23b7e7fd4d1646eb65"
+  },
+  {
+   "path": "raw/portrait-c1/rounds.log",
+   "bytes": 872,
+   "sha256": "f0596db9d2e164bc57b9e774c6086d3324add739645fd8b04cf1d304f9a98eb7"
+  },
+  {
+   "path": "raw/portrait-c1/screencast.mkv",
+   "bytes": 49394343,
+   "sha256": "3db59077ddba086d7b9af09c08f5414c5c0f77379d2d19bf861cdcefc314b252"
+  },
+  {
+   "path": "raw/portrait-c1/session.json",
+   "bytes": 1075894,
+   "sha256": "1625e17821adfa379063fd54311c1beea0b755df2597662f00610649a3b86a6d"
+  },
+  {
+   "path": "raw/portrait-c1/start.png",
+   "bytes": 917146,
+   "sha256": "b9509fd306c385ef381d8c8d9b573322044a9d3fcf225196696ffa6d34d1fd76"
+  },
+  {
+   "path": "raw/portrait-launch/betting-390.png",
+   "bytes": 829854,
+   "sha256": "d91ad6bef73f0ce3fbc5da7e54f64264671c1805b9164a77ae8e114331f35489"
+  },
+  {
+   "path": "raw/portrait-launch/betting-390.roles.json",
+   "bytes": 15818,
+   "sha256": "a818850a71f6636c72af28bba9fe45a10eff48648eb7c85ceef96942cfec1ec8"
+  },
+  {
+   "path": "raw/portrait-launch/launch-portrait.json",
+   "bytes": 1040,
+   "sha256": "2aa24ca4bb1d89061186a86dcf524dcdb4e03edb33bb7531d89b762b0b88237c"
+  },
+  {
+   "path": "raw/portrait-launch/launch.log",
+   "bytes": 409,
+   "sha256": "42adba249282ca880f5ad9eb4f0aaed54098bcdf19e07630a23ae3366592bfd9"
+  },
+  {
+   "path": "raw/portrait-launch/ready-portrait.png",
+   "bytes": 683722,
+   "sha256": "7611725b460a131a5569818d1f44a34cac6eecb733420b7f4d03fe71324cbf55"
+  },
+  {
+   "path": "raw/portrait-launch/scene-390.json",
+   "bytes": 139815,
+   "sha256": "b87471ca3a63471cc5c5dc0b63edd04aa5194c7b1ed3069173def6d37c4701e5"
+  },
+  {
+   "path": "raw/portrait-launch/tap-test.png",
+   "bytes": 133305,
+   "sha256": "7e89c98f65ae0347d7e492d13eb58a8488cf1b5c930d99b05b9a8da24403115f"
+  },
+  {
+   "path": "raw/portrait-launch/tap-test2.png",
+   "bytes": 995486,
+   "sha256": "da42702dc42af2a9d853a8135831d6c4629ccb2175e03da0593e76eb75b42449"
+  },
+  {
+   "path": "raw/portrait3-c1/audio.mka",
+   "bytes": 12954688,
+   "sha256": "bd3e12d27ec2a28e4f09eaaf53ae2d5b065d59f13a0f26558405fe71d68aff3e"
+  },
+  {
+   "path": "raw/portrait3-c1/end.png",
+   "bytes": 926732,
+   "sha256": "2f17d579ce33730cf97cd4e4a3c2bcac24c2935ecce93d70101a3c7a6e8b7b4b"
+  },
+  {
+   "path": "raw/portrait3-c1/frames.json",
+   "bytes": 156976,
+   "sha256": "a776abab233ba7c0abde7fff211b62e605f05e4dc03867ed87a5ffac4d433543"
+  },
+  {
+   "path": "raw/portrait3-c1/launch-portrait.json",
+   "bytes": 1022,
+   "sha256": "bc1a49d24a1c9e4e8e9b0aacbe34e34eaff530d0892f60c64975ee74f929a7ec"
+  },
+  {
+   "path": "raw/portrait3-c1/launch.log",
+   "bytes": 393,
+   "sha256": "341e7dee87700a5dacc9c5be4a0d9e99724f147e2469f50d84d9cfceef6a03c0"
+  },
+  {
+   "path": "raw/portrait3-c1/ready-portrait.png",
+   "bytes": 684033,
+   "sha256": "b473dd1408fecfeafdb219693e5dcb2be801ac678761a9704fb148cf25e73c82"
+  },
+  {
+   "path": "raw/portrait3-c1/rounds.log",
+   "bytes": 735,
+   "sha256": "bd61919911ecf3fd1e65c412f8e770144277870660ed19447572affd862e7d9d"
+  },
+  {
+   "path": "raw/portrait3-c1/screencast.mkv",
+   "bytes": 35593336,
+   "sha256": "58c16820e0cb3882c5d12537776d9f0679f6cc0373e6f68ec13a7a0367d2c28c"
+  },
+  {
+   "path": "raw/portrait3-c1/session.json",
+   "bytes": 694756,
+   "sha256": "197b933f1bfadbecb5603ef065ece8acc8b3053a9b4aed442a15f83bf94f14a4"
+  },
+  {
+   "path": "raw/portrait3-c1/start.png",
+   "bytes": 913343,
+   "sha256": "49756aea27c1a8dca40c83444ef9961c7f31de846af33dd95df37162568ccc2d"
+  },
+  {
+   "path": "raw/small-1024/audio.mka",
+   "bytes": 6645303,
+   "sha256": "5e86d631af485371bac864eceea127e03cd2801e719499e9b0a5d44809f1c9b2"
+  },
+  {
+   "path": "raw/small-1024/betting-1024.png",
+   "bytes": 680998,
+   "sha256": "df5299e5a7b389f0e01c6a5d06a51d973a1cf8c68f531a9f794e8ef4f01b21bb"
+  },
+  {
+   "path": "raw/small-1024/betting-1024.roles.json",
+   "bytes": 17985,
+   "sha256": "a2312b5e2fe066e9b97c62a451ea184eee288c561f8cd9e3f5d729feaebc5406"
+  },
+  {
+   "path": "raw/small-1024/end.png",
+   "bytes": 688056,
+   "sha256": "6c6bd4c5a47f9cd265d8e51839b3e68cfe87a3c372047fe0a488c1c8142802d8"
+  },
+  {
+   "path": "raw/small-1024/frames.json",
+   "bytes": 88813,
+   "sha256": "35d87d8fcdec0660e04d84f5116425f0667ea240890681a56df01db34f92fac5"
+  },
+  {
+   "path": "raw/small-1024/launch-small.json",
+   "bytes": 1224,
+   "sha256": "a3765bd47cb4ccb88ed679cf115947abc661e0e44b4bc4c73da1daf8b4f64999"
+  },
+  {
+   "path": "raw/small-1024/launch.log",
+   "bytes": 467,
+   "sha256": "91b47e0b0bd8a26e1326dd0a82151cb48c0016f171a862aff8be00d1730c8ee0"
+  },
+  {
+   "path": "raw/small-1024/ready-small.png",
+   "bytes": 588475,
+   "sha256": "1e62d5e78760bb803d62c2b9c6e71ed6c1cf5df19a8ce7332516dc47cb4a66df"
+  },
+  {
+   "path": "raw/small-1024/screencast.mkv",
+   "bytes": 19020474,
+   "sha256": "16ef6b19441f50a5032ee3fb46e7a4acaf30dd6db179763148d95bcbabfb3146"
+  },
+  {
+   "path": "raw/small-1024/session.json",
+   "bytes": 309765,
+   "sha256": "5d1e86c3c1b9e0ca15935bd7a0ef50b75e26849b7c3fdf597f1a4938c622faeb"
+  },
+  {
+   "path": "raw/small-1024/start.png",
+   "bytes": 681824,
+   "sha256": "c311862424adc048c7e0fd8f419402e410b298e765a0616ea161820e8f6ef8d6"
+  },
+  {
+   "path": "raw/surfaces-desktop/s1-hover.log",
+   "bytes": 24,
+   "sha256": "130eba61e853512543cc25c79729f6986dc92b568ad2bc72c27fd8e32b90cedb"
+  },
+  {
+   "path": "raw/surfaces-desktop/s1-hover/deal-empty.png",
+   "bytes": 1267942,
+   "sha256": "0cf533693c1c19ec00e0221c6a4c2fe8cb3fbc0da73eba207eeb4200476b88da"
+  },
+  {
+   "path": "raw/surfaces-desktop/s1-hover/frames.json",
+   "bytes": 9194,
+   "sha256": "f1ac06d0678a5ed216047341e7966b86dc585e2f617cb028a312cfc5c5dc5a91"
+  },
+  {
+   "path": "raw/surfaces-desktop/s1-hover/hover-banker.png",
+   "bytes": 1271115,
+   "sha256": "358b29fb8940a117f354ab75fcb39684d457baa5cba4dc1b1f55e32a7644f3b3"
+  },
+  {
+   "path": "raw/surfaces-desktop/s1-hover/hover-chip25.png",
+   "bytes": 1269930,
+   "sha256": "4d6f954545efb55ac6f35f3d3c1338cd56dfaefe8cdfb8eb3957df28b0883db9"
+  },
+  {
+   "path": "raw/surfaces-desktop/s1-hover/hover-clear.png",
+   "bytes": 1270221,
+   "sha256": "aad33cc7340475ef8cae2456751ea15019baba65fc23ee1cdffb2f88b8fb18b2"
+  },
+  {
+   "path": "raw/surfaces-desktop/s1-hover/hover-freehand.png",
+   "bytes": 1271929,
+   "sha256": "212e3528db85cb2b62b03d295ab735b8d627e19aacd6b84c738669ea4a49da24"
+  },
+  {
+   "path": "raw/surfaces-desktop/s1-hover/hover-player.png",
+   "bytes": 1269555,
+   "sha256": "611ea76cb528c7cab8ab521930f23dfa717055e7e4badefc3b7068ee3bb88a45"
+  },
+  {
+   "path": "raw/surfaces-desktop/s1-hover/hover-ppredict.png",
+   "bytes": 1271949,
+   "sha256": "9fcfb7f01cc57cf1dd03b65a7b7f28530ab244550c0300b00a3f0d9b482f9441"
+  },
+  {
+   "path": "raw/surfaces-desktop/s1-hover/screencast.mkv",
+   "bytes": 561060,
+   "sha256": "21c8d61bc630da38ae16062a617b6c4ab3c495172b99e5da266948ec0966c1ff"
+  },
+  {
+   "path": "raw/surfaces-desktop/s1-hover/session.json",
+   "bytes": 23924,
+   "sha256": "2c51848b089e33722e70447ba1ca7626b1224a26ec3f4f4368178d1ba79e781c"
+  },
+  {
+   "path": "raw/surfaces-desktop/s2-place.log",
+   "bytes": 24,
+   "sha256": "ea39f53f199978b6e0e52712e2e3e4ae183d3fb20c02c229c7c0dc9106d8ca7b"
+  },
+  {
+   "path": "raw/surfaces-desktop/s2-place/after-hold-undo.png",
+   "bytes": 1269505,
+   "sha256": "c1ba62976c60848d2e27fea8ecca99b4038bc5e093946207be39eaace4d7b6c0"
+  },
+  {
+   "path": "raw/surfaces-desktop/s2-place/doubled.png",
+   "bytes": 1283057,
+   "sha256": "a3c6b805eb24e3078f6401d082e30173669ba9ff2515611b0a3d5baec9210f13"
+  },
+  {
+   "path": "raw/surfaces-desktop/s2-place/frames.json",
+   "bytes": 14760,
+   "sha256": "681bf0d55c6e217223a0d9964525928988a17eb378fe6178c505b2319dcb1b8d"
+  },
+  {
+   "path": "raw/surfaces-desktop/s2-place/placed-1.png",
+   "bytes": 1282049,
+   "sha256": "5a7a84336e16e440bfee58e4805f92d64c8c03f8bb9979a543216e6c6d2d7d0e"
+  },
+  {
+   "path": "raw/surfaces-desktop/s2-place/placed-2.png",
+   "bytes": 1281553,
+   "sha256": "a8626ce08f5533796989f5f1f6d64f78e8fa742eb650a0cb47283ace2c45d664"
+  },
+  {
+   "path": "raw/surfaces-desktop/s2-place/screencast.mkv",
+   "bytes": 1141770,
+   "sha256": "cd36609cbb2144d0b21d4e3839d30ecb89287892fa99d224119c6d2bab0132ed"
+  },
+  {
+   "path": "raw/surfaces-desktop/s2-place/session.json",
+   "bytes": 34289,
+   "sha256": "f41c4f009f8acdd745ea4e3351e98350abdc0369f113a30778cb8c3af0e65614"
+  },
+  {
+   "path": "raw/surfaces-desktop/s2-place/three-spots.png",
+   "bytes": 1288895,
+   "sha256": "8c7efecd12b1bd64f12cab85faca5d0a8ff547d1111f6d95cae3de48de354922"
+  },
+  {
+   "path": "raw/surfaces-desktop/s2-place/undo-1.png",
+   "bytes": 1282671,
+   "sha256": "dd0e33f89392ed523d74fa8eb65a9de45d6b04a4996add47600b2652db82866c"
+  },
+  {
+   "path": "raw/surfaces-desktop/s2-place/undo-2.png",
+   "bytes": 1282658,
+   "sha256": "2d25db685c01006ea05f4dcc0e126b2fdb0adad95c9bf70a2aa505641e263f57"
+  },
+  {
+   "path": "raw/surfaces-desktop/s3-limits.log",
+   "bytes": 24,
+   "sha256": "2ceaa666688a61887cf5c421190e87b744c246f7e7c9503ac87c180701bf4688"
+  },
+  {
+   "path": "raw/surfaces-desktop/s3-limits/chip500-click.png",
+   "bytes": 1279630,
+   "sha256": "4fb3d126ca188ae6af6c8ae588669d04e509dd272c69f8fd9fdfde0f840fb132"
+  },
+  {
+   "path": "raw/surfaces-desktop/s3-limits/cleared.png",
+   "bytes": 1267532,
+   "sha256": "d4853816828374d971855b2e3f23b2f34a8a0ab0622104ce39ef5110fe0ca05b"
+  },
+  {
+   "path": "raw/surfaces-desktop/s3-limits/frames.json",
+   "bytes": 10263,
+   "sha256": "7909590a1b75638ce6b50c7382a05d1866f92d5925bedb658b0699adc3393036"
+  },
+  {
+   "path": "raw/surfaces-desktop/s3-limits/screencast.mkv",
+   "bytes": 721382,
+   "sha256": "b373827a1e05ce1a303b8429b81cb005d8e4182b02bc214cb940b9e14f876e9f"
+  },
+  {
+   "path": "raw/surfaces-desktop/s3-limits/session.json",
+   "bytes": 30678,
+   "sha256": "82f63244b046a4aed44b6729823d8673eb52931664c38c81bf8c528910065ac4"
+  },
+  {
+   "path": "raw/surfaces-desktop/s3-limits/tie-300-attempt.png",
+   "bytes": 1283396,
+   "sha256": "ad7c4bae7c8f8e95b627f4cc9fc31df847723b0f04154be8853a3e7c9cb2a968"
+  },
+  {
+   "path": "raw/surfaces-desktop/s3-limits/tie-hover.png",
+   "bytes": 1280227,
+   "sha256": "8d398db23eb3c69e7aec55d4aec864b594f67f3cf56853f5ffa071a6de3606a1"
+  },
+  {
+   "path": "raw/surfaces-desktop/s4-keys.log",
+   "bytes": 24,
+   "sha256": "a5a73cce355e53606f02172f912a815619c130fa6151bbe578fe8e89d597585e"
+  },
+  {
+   "path": "raw/surfaces-desktop/s4-keys/frames.json",
+   "bytes": 11637,
+   "sha256": "72d85f2bdd070e5d0e6b65747368682cf85b5f47301a0af0633bb07bf8ac7a1f"
+  },
+  {
+   "path": "raw/surfaces-desktop/s4-keys/key-2.png",
+   "bytes": 1268202,
+   "sha256": "ca93a1c189f87bb24fdf622d599582825351f41d563a81ed28cec1f4b355f94b"
+  },
+  {
+   "path": "raw/surfaces-desktop/s4-keys/key-backspace.png",
+   "bytes": 1268245,
+   "sha256": "fd2a1e070be627bf9f7f71269b2d1056e0fdd79dc71ffe6afd3916b3da104b16"
+  },
+  {
+   "path": "raw/surfaces-desktop/s4-keys/key-z.png",
+   "bytes": 1287549,
+   "sha256": "93a7c36ee7168a773b280600184b05e6ff36418957afd9cd3cbcd9d65e45027f"
+  },
+  {
+   "path": "raw/surfaces-desktop/s4-keys/screencast.mkv",
+   "bytes": 616214,
+   "sha256": "4b18104804da5a37c29d3f21d68a1a2c6f70e329e3b796d5e7ef53fea541e075"
+  },
+  {
+   "path": "raw/surfaces-desktop/s4-keys/session.json",
+   "bytes": 31326,
+   "sha256": "8fab6d2d64bdb9a2cd87fd2fcadd7c1309c160971a33c04ac43fb3685c60f9f0"
+  },
+  {
+   "path": "raw/surfaces-desktop/s4-keys/space-1.png",
+   "bytes": 1287322,
+   "sha256": "431593f64add1939ca09a448af9b32ae4d8988a6a134a237108aeab4ae27588f"
+  },
+  {
+   "path": "raw/surfaces-desktop/s5-freehand.log",
+   "bytes": 24,
+   "sha256": "1f17a5471bcfd33d1814dd228948246ace5f339870d93898a97fada1c05e9be7"
+  },
+  {
+   "path": "raw/surfaces-desktop/s5-freehand/frames.json",
+   "bytes": 10651,
+   "sha256": "624a668693653366046d3e6d6e251c102c588c652534ecda51cb2e20a419dfb8"
+  },
+  {
+   "path": "raw/surfaces-desktop/s5-freehand/freehand-3s.png",
+   "bytes": 1295880,
+   "sha256": "29a74b2535f15e59da47e91ac31d2ec223644c17833e71f268e006e131e17225"
+  },
+  {
+   "path": "raw/surfaces-desktop/s5-freehand/freehand-8s.png",
+   "bytes": 1272151,
+   "sha256": "70e8dfa4b36b76760aaf6469144b749aebdff4a13b208e5e6204e4bc92ea5d42"
+  },
+  {
+   "path": "raw/surfaces-desktop/s5-freehand/screencast.mkv",
+   "bytes": 755576,
+   "sha256": "554c3dc657f5f7c03140fab49a20919470c2e7c295b661ddbb325c6824ec9a20"
+  },
+  {
+   "path": "raw/surfaces-desktop/s5-freehand/session.json",
+   "bytes": 44047,
+   "sha256": "3f77cbded6efce29d29a84fa1c30bb7a71e98ee6e7313b8cf8a08a94290fb623"
+  },
+  {
+   "path": "raw/surfaces-desktop/s6-help.log",
+   "bytes": 24,
+   "sha256": "0fcc02e52b48b67e22b0c41ce53b8e8f1b027058239b295c66e8fafaa70a604b"
+  },
+  {
+   "path": "raw/surfaces-desktop/s6-help/frames.json",
+   "bytes": 5819,
+   "sha256": "6d26df8976cf16f013686180ef5ea6eb67372ae6ea097d9bbd7d9b082da42bbb"
+  },
+  {
+   "path": "raw/surfaces-desktop/s6-help/help-1.png",
+   "bytes": 1166252,
+   "sha256": "cf5ea30752d7320f44f467029ed590b243603ebea1ac3298437c9ca1eb8a284d"
+  },
+  {
+   "path": "raw/surfaces-desktop/s6-help/screencast.mkv",
+   "bytes": 611916,
+   "sha256": "43604925001949e232ac4ba149b4ed5e588929e8dc6b8eeaeac74f4cfdd5e87a"
+  },
+  {
+   "path": "raw/surfaces-desktop/s6-help/session.json",
+   "bytes": 16996,
+   "sha256": "3293b4e49225a5eb3813dfe6b6207819c6d0020090ee3f39ec08569fd7edad64"
+  },
+  {
+   "path": "raw/surfaces-desktop/sheet-hover-place.png",
+   "bytes": 1650323,
+   "sha256": "b08d96618f7e760d9c3a9a941f6af9c60b35b9c7352a7f257bf7e6e200fd235a"
+  },
+  {
+   "path": "raw/surfaces-desktop/sheet-limits-freehand.png",
+   "bytes": 1657552,
+   "sha256": "177588cbceba866f1fd73ef40cd330ff49390aeb2eac731e9384d52a23249299"
+  },
+  {
+   "path": "sheets/desktop-round6-beats.png",
+   "bytes": 3690418,
+   "sha256": "203ec8e3824054211c8b2ef266319b5f2400d759e5862312d2ccc103ff160a07"
+  },
+  {
+   "path": "sheets/portrait-round2-beats.png",
+   "bytes": 1733355,
+   "sha256": "7690542598f2aaa8e3e15d896c92b29cebe342672b9a71d63a066f6e2fe4f008"
+  }
+ ],
+ "rejected_rounds": {
+  "file": "games/lightning-baccarat/validation/rea-baseline/rejected-rounds.jsonl",
+  "added": "2026-10-22 (LB-CX, Codex d2511838)",
+  "rounds": [
+   {
+    "device": "desktop",
+    "session": "desktop-c2",
+    "round": 16,
+    "reasons": [
+     "opening sides not P,B,P,B",
+     "a hand holds fewer than 2 or more than 3 cards",
+     "winner inconsistent with totals"
+    ],
+    "excluded": "hand beats and hand branches"
+   },
+   {
+    "device": "desktop",
+    "session": "desktop-c2",
+    "round": 18,
+    "reasons": [
+     "opening sides not P,B,P,B",
+     "a hand holds fewer than 2 or more than 3 cards",
+     "table card count != 4 + third cards",
+     "winner inconsistent with totals"
+    ],
+    "excluded": "hand beats and hand branches"
+   },
+   {
+    "device": "desktop",
+    "session": "desktop-nomusic-c1",
+    "round": 12,
+    "reasons": [
+     "opening sides not P,B,P,B",
+     "a hand holds fewer than 2 or more than 3 cards",
+     "table card count != 4 + third cards",
+     "winner inconsistent with totals"
+    ],
+    "excluded": "hand beats and hand branches"
+   },
+   {
+    "device": "portrait",
+    "session": "portrait-c1",
+    "round": 11,
+    "reasons": [
+     "opening sides not P,B,P,B",
+     "a hand holds fewer than 2 or more than 3 cards",
+     "winner inconsistent with totals",
+     "Lightning list not clean (count mismatch, or the table absorbed Lightning cards)"
+    ],
+    "excluded": "entirely"
+   },
+   {
+    "device": "portrait",
+    "session": "portrait-c1",
+    "round": 13,
+    "reasons": [
+     "Player stood on 0-5 without a natural",
+     "Banker stood where its table draws"
+    ],
+    "excluded": "hand beats and hand branches"
+   }
+  ],
+  "recovery": "not attempted on this host: the private captures (research/evidence/games-lightning-baccarat-rea/) are on the REA host only; a re-analysis there may recover these hands from the screencasts",
+  "updated": "2026-10-22 (LB-CX3, Codex c447b6ae): portrait-c1 r13 added, a hand the Rust dealer cannot deal (Player stood on 3); not recoverable on this host (the private captures are on the REA host only)"
+ }
+}

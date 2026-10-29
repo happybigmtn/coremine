@@ -1,0 +1,138 @@
+{
+  "schema_version": 1,
+  "schema_authority": "Project mapping; not installed REA input",
+  "source_reference": {
+    "path": "games/validation/catalog-comparison/baccarat-g-ten-targets-evidence.json",
+    "sha256": "184cdbc267270a3a179553df8ba7cdfac78bfce264d0ed9486ae1f5b0b5e44bb"
+  },
+  "source_coverage_delta": 0,
+  "implementation_owner": "src/baccarat/board.rs;src/baccarat/ui.rs;src/baccarat/chips.rs",
+  "implementation_digest": "a17940e70aced6797b0ff384952fea11966400d3d3b535039dac5301bdca1157",
+  "binary_sha256": "fee70b0e959b6d50672ddbd970feb03e84a65de241f3f51663020bd46d3b1d42",
+  "admission": {
+    "path": "games/validation/catalog-comparison/baccarat-bet-grid-admission.json",
+    "sha256": "eea9e315e23f2338f0ba6d5e1477dda5fc0c6a515966b44fedc7614c10da1c03"
+  },
+  "requirements": [
+    {
+      "requirement_id": "BAC-GRID-logical-topology",
+      "description": "All ten chip cells follow captured upper4/middle3/lower3 order",
+      "observation_mode": "normal-demo",
+      "closure": "verified",
+      "implementation_owner": "src/baccarat/board.rs",
+      "verifier": "tests/baccarat_source_grid.rs; actual SGR/complete-draw comparators",
+      "verification_scope": "finite observed topology, original terminal adaptation",
+      "source_frames": [
+        3107,
+        3156,
+        3191
+      ]
+    },
+    {
+      "requirement_id": "BAC-GRID-winner-clusters",
+      "description": "Public Player Bonus upper and Player lower clusters remain independent",
+      "observation_mode": "normal-demo",
+      "closure": "verified",
+      "implementation_owner": "src/baccarat/board.rs",
+      "verifier": "tests/baccarat_source_grid.rs; actual SGR/complete-draw comparators",
+      "verification_scope": "finite observed topology, original terminal adaptation",
+      "source_frames": [
+        3107,
+        3156,
+        3191
+      ]
+    },
+    {
+      "requirement_id": "BAC-GRID-clear-before-controls",
+      "description": "Settled chips clear; exact receipts and repeat/undo remain available",
+      "observation_mode": "normal-demo",
+      "closure": "verified",
+      "implementation_owner": "src/baccarat/board.rs",
+      "verifier": "tests/baccarat_source_grid.rs; actual SGR/complete-draw comparators",
+      "verification_scope": "finite observed topology, original terminal adaptation",
+      "source_frames": [
+        3107,
+        3156,
+        3191
+      ]
+    },
+    {
+      "requirement_id": "BAC-GRID-resize",
+      "description": "Resize reprojects public effects while preserving reserved book/one credit",
+      "observation_mode": "terminal-design",
+      "closure": "verified",
+      "implementation_owner": "src/baccarat/board.rs",
+      "verifier": "tests/baccarat_source_grid.rs; actual SGR/complete-draw comparators",
+      "verification_scope": "finite observed topology, original terminal adaptation",
+      "source_frames": [
+        3107,
+        3156,
+        3191
+      ]
+    },
+    {
+      "requirement_id": "BAC-GRID-compact-controls",
+      "description": "Exact stake/submission/refund and keyboard hints remain readable",
+      "observation_mode": "terminal-design",
+      "closure": "verified",
+      "implementation_owner": "src/baccarat/board.rs",
+      "verifier": "tests/baccarat_source_grid.rs; actual SGR/complete-draw comparators",
+      "verification_scope": "finite observed topology, original terminal adaptation",
+      "source_frames": [
+        3107,
+        3156,
+        3191
+      ]
+    },
+    {
+      "requirement_id": "BAC-GRID-camera-perspective",
+      "description": "Source camera and exact 3D region geometry",
+      "observation_mode": "normal-demo",
+      "closure": "open",
+      "implementation_owner": "src/baccarat/board.rs",
+      "verifier": "tests/baccarat_source_grid.rs; actual SGR/complete-draw comparators",
+      "verification_scope": "finite observed topology, original terminal adaptation",
+      "source_frames": [
+        3107,
+        3156,
+        3191
+      ],
+      "next_evidence": "Ordinary source evidence and explicit native mapping required; listed source frames do not close this branch"
+    },
+    {
+      "requirement_id": "BAC-GRID-source-cadence",
+      "description": "Source-measured reveal and collection cadence",
+      "observation_mode": "normal-demo",
+      "closure": "open",
+      "implementation_owner": "src/baccarat/board.rs",
+      "verifier": "tests/baccarat_source_grid.rs; actual SGR/complete-draw comparators",
+      "verification_scope": "finite observed topology, original terminal adaptation",
+      "source_frames": [
+        3107,
+        3156,
+        3191
+      ],
+      "next_evidence": "Ordinary source evidence and explicit native mapping required; listed source frames do not close this branch"
+    },
+    {
+      "requirement_id": "BAC-GRID-unseen-payouts",
+      "description": "Pair wins/Banker6/Super6/tie/non-natural Bonus and other shoes",
+      "observation_mode": "normal-demo",
+      "closure": "open",
+      "implementation_owner": "src/baccarat/board.rs",
+      "verifier": "tests/baccarat_source_grid.rs; actual SGR/complete-draw comparators",
+      "verification_scope": "finite observed topology, original terminal adaptation",
+      "source_frames": [
+        3107,
+        3156,
+        3191
+      ],
+      "next_evidence": "Ordinary source evidence and explicit native mapping required; listed source frames do not close this branch"
+    }
+  ],
+  "verifier": {
+    "independent_certification": false,
+    "REA_reconstruction_closure": "unknown"
+  },
+  "implementation_commit": "0a5b2a86a1569b54e3ebb850179f4361f501f129"
+}

@@ -1,0 +1,125 @@
+{
+  "executable": "/home/r/Coding/Evolution/target/debug/evolution-terminal",
+  "arguments": [
+    "--game",
+    "american-roulette",
+    "--replay",
+    "games/american-roulette/fixtures/ordinary-neighbours17-canvas-rebet-23-7-a08ff2c9.json",
+    "--theme",
+    "casino"
+  ],
+  "working_directory": "/home/r/Coding/Evolution",
+  "environment": {
+    "TERM": "xterm-256color",
+    "COLORTERM": "truecolor",
+    "NO_COLOR": "",
+    "XDG_CONFIG_HOME": "/home/r/Coding/Evolution/research/evidence/terminal/american-canvas-rebet-v1/config-132-normal"
+  },
+  "terminal": {
+    "columns": 132,
+    "rows": 40,
+    "scrollback": 100
+  },
+  "events": [
+    {
+      "at_ms": 250,
+      "type": "input",
+      "data": "bn17\r"
+    },
+    {
+      "at_ms": 800,
+      "type": "input",
+      "data": " "
+    },
+    {
+      "at_ms": 4700,
+      "type": "input",
+      "data": "v"
+    },
+    {
+      "at_ms": 5100,
+      "type": "input",
+      "data": "rdb\r "
+    },
+    {
+      "at_ms": 5500,
+      "type": "input",
+      "data": "\u001b"
+    },
+    {
+      "at_ms": 5800,
+      "type": "input",
+      "data": "r"
+    },
+    {
+      "at_ms": 6300,
+      "type": "input",
+      "data": "V"
+    },
+    {
+      "at_ms": 6700,
+      "type": "input",
+      "data": "d\r"
+    },
+    {
+      "at_ms": 7100,
+      "type": "input",
+      "data": "\u001b"
+    },
+    {
+      "at_ms": 7500,
+      "type": "input",
+      "data": " "
+    },
+    {
+      "at_ms": 7900,
+      "type": "input",
+      "data": "x"
+    },
+    {
+      "at_ms": 11300,
+      "type": "input",
+      "data": "v"
+    },
+    {
+      "at_ms": 11700,
+      "type": "input",
+      "data": "rdx "
+    },
+    {
+      "at_ms": 12200,
+      "type": "input",
+      "data": "\u001b"
+    },
+    {
+      "at_ms": 12500,
+      "type": "input",
+      "data": "r"
+    },
+    {
+      "at_ms": 13000,
+      "type": "input",
+      "data": " "
+    },
+    {
+      "at_ms": 13500,
+      "type": "input",
+      "data": "u"
+    },
+    {
+      "at_ms": 14000,
+      "type": "input",
+      "data": "q"
+    }
+  ],
+  "timeout_ms": 20000,
+  "idle_timeout_ms": 20000,
+  "settle_ms": 150,
+  "limits": {
+    "output_bytes": 30000000,
+    "files": 100,
+    "file_bytes": 1000000,
+    "processes": 100,
+    "filesystem_depth": 2
+  }
+}

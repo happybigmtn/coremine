@@ -1,0 +1,16 @@
+{
+ "source": "the reference's table config response (showcase /config?table_id=rng-dreamcatcher), read 2026-10-21 during launch-desktop; only these non-session keys were transcribed before the body was deleted with the other session responses (they sit beside the demo session identifiers)",
+ "chipAmounts": [0.1, 0.5, 1, 5, 25, 100, 500],
+ "default-chip": 2,
+ "table_bet_min_limit": 0.1,
+ "bet_limits": {"1": [0.1, 5000], "2": [0.1, 5000], "5": [0.1, 3000], "10": [0.1, 2000], "20": [0.1, 1000], "40": [0.1, 500]},
+ "max_multiplier_limit": 20000,
+ "payout_limit": 500000,
+ "bets_open_delay": 1200,
+ "screenSaverTimeout": 8000,
+ "immersive_game_result": true,
+ "isDraggableChipSupported": true,
+ "bet_on_all_mobile": true,
+ "autoplay_api": true,
+ "auto_spin_delay": "absent from the config; the bundle reads Number(auto_spin_delay)||0 and the help text states 5 seconds; the observed countdown is 4.24-4.97 s (cadence-bands.json, mult_countdown)"
+}

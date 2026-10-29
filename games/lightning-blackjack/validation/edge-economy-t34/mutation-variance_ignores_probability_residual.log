@@ -1,0 +1,22 @@
+   Compiling craps-terminal v0.1.0 (/home/r/Coding/Evolution-wt/t34)
+    Finished `test` profile [unoptimized] target(s) in 4.21s
+     Running tests/lightning_blackjack_economics.rs (target-local/debug/deps/lightning_blackjack_economics-cf37fb209c48ae83)
+
+running 1 test
+test carry::a5_variance_reserves_probability_residual_at_the_largest_squared_endpoint ... FAILED
+
+failures:
+
+---- carry::a5_variance_reserves_probability_residual_at_the_largest_squared_endpoint stdout ----
+
+thread 'carry::a5_variance_reserves_probability_residual_at_the_largest_squared_endpoint' (112415) panicked at tests/lightning_blackjack_economics.rs:1299:9:
+A5 lost residual variance: 22222222222222222211794647 < 22222222222222222222222223
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+
+failures:
+    carry::a5_variance_reserves_probability_residual_at_the_largest_squared_endpoint
+
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 42 filtered out; finished in 0.11s
+
+error: test failed, to rerun pass `--test lightning_blackjack_economics`

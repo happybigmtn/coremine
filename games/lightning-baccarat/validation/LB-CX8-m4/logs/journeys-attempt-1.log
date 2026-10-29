@@ -1,0 +1,41 @@
+npm notice run edge-web@0.1.0 npx
+npm notice run 'vitest' run --project journeys journeys/lightning-baccarat/notes-help.journey.ts journeys/lightning-baccarat/notes.journey.ts journeys/lightning-baccarat/guide.journey.ts
+(!) Your Vite config uses features that are unsupported by `configLoader: 'native'`, which is planned to become the default in a future major version of Vite:
+  - import "./journeys/wait" without a file extension (vite.config.ts:2:25). Add the file extension
+Set `VITE_CONFIG_NATIVE_IGNORE_WARNING=true` to suppress this warning.
+
+ RUN  v5.0.5 /home/r/fleet-m4/lightning-baccarat/wt/web
+
+ ❯ |journeys| journeys/lightning-baccarat/guide.journey.ts (9 tests | 1 failed) 29851ms
+   ❯ the guide at the table (fixture page) (6)
+     × never lets Enter in help activate the chip or DEAL focused behind it; Enter opens the guide 481ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |journeys| journeys/lightning-baccarat/guide.journey.ts > the guide at the table (fixture page) > never lets Enter in help activate the chip or DEAL focused behind it; Enter opens the guide
+AssertionError: chip-500: expected [ 'state', 'account', 'quote' ] to deeply equal [ 'state', 'account' ]
+
+- Expected
++ Received
+
+  [
+    "state",
+    "account",
++   "quote",
+  ]
+
+ ❯ journeys/lightning-baccarat/guide.journey.ts:236:30
+    234|       const after = await calls();
+    235|       expect(after.filter((tool) => tool === 'select_chip' || tool ===…
+    236|       expect(after, control).toEqual(before.calls);
+       |                              ^
+    237|       expect(await table(), control).toEqual(before.table);
+    238|       await page.waitForFunction((id) => document.activeElement?.getAt…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed | 2 passed (3)
+      Tests  1 failed | 17 passed (18)
+   Start at  00:08:47
+   Duration  75.40s (tests 99%, import 1%)

@@ -1,0 +1,47 @@
+   Compiling craps-terminal v0.1.0 (/home/edgedev/Projects/edge-worktrees/codex-craps)
+   Compiling edge-table-server v0.1.0 (/home/edgedev/Projects/edge-worktrees/codex-craps/crates/edge-table-server)
+    Finished `test` profile [unoptimized] target(s) in 27.14s
+     Running tests/craps_admission.rs (/home/edgedev/.cache/edge-targets/codex-craps/debug/deps/craps_admission-30dabf0f620bf82d)
+
+running 7 tests
+test mcp_exhausted_book_budget_still_allows_a_locked_contract_to_resolve ... ok
+test mcp_adding_a_second_book_invalidates_the_field_quote_without_charge ... ok
+test mcp_editing_only_the_second_book_invalidates_the_roll_quote_without_charge ... ok
+test mcp_editing_a_later_odds_book_invalidates_the_roll_quote_without_charge ... ok
+test mcp_refuses_a_three_book_roll_before_any_admission_when_one_budget_slot_remains ... ok
+test quote_preflights_every_book_in_order_on_the_pending_contract_draw ... ok
+test mcp_quote_totals_include_both_field_and_pass_books ... ok
+
+test result: ok. 7 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.79s
+
+     Running tests/craps_skeleton.rs (/home/edgedev/.cache/edge-targets/codex-craps/debug/deps/craps_skeleton-ce7302143a4278d1)
+
+running 5 tests
+test the_probe_rejects_a_precommit_leak_even_when_the_faces_repeat - should panic ... ok
+test every_book_refused_returns_riding_principal_but_keeps_fresh_reservations ... ok
+test dark_contracts_are_locked_and_every_obligation_is_named_over_mcp ... ok
+test all_28_base_targets_settle_like_the_terminal_economy_over_mcp ... ok
+test two_seeded_mcp_servers_and_transcript_replay_have_identical_canonical_journals ... ok
+
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 29.40s
+
+     Running tests/craps_table.rs (/home/edgedev/.cache/edge-targets/codex-craps/debug/deps/craps_table-41cb9f679cd247ea)
+
+running 7 tests
+test a_roll_admitting_three_books_emits_three_accepted_and_names_each_settlement ... ok
+test a_deposit_with_a_point_on_keeps_the_locked_stake_out_of_the_balance ... ok
+test a_roll_whose_every_book_is_refused_draws_nothing_and_reopens_bets ... ok
+test craps_is_listed_open_and_opens_with_its_chips_and_roster ... ok
+test stopped_riding_hard_eight_refreshes_game_state_without_drawing ... ok
+test double_and_clear_skip_the_locked_contract ... ok
+test a_pass_line_rides_through_its_point_locked_with_its_odds ... ok
+
+test result: ok. 7 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.75s
+
+     Running tests/craps_undo_funds.rs (/home/edgedev/.cache/edge-targets/codex-craps/debug/deps/craps_undo_funds-e6bf5433d0e9dafa)
+
+running 2 tests
+test undo_after_withdrawing_all_funds_is_refused_atomically_and_can_be_retried ... ok
+test undo_cannot_spend_a_locked_contracts_principal_after_withdrawal ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.58s

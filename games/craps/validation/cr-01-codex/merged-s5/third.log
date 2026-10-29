@@ -1,0 +1,27 @@
+   Compiling edge-table-server v0.1.0 (/home/edgedev/Projects/edge-worktrees/codex-craps/crates/edge-table-server)
+    Finished `test` profile [unoptimized] target(s) in 2.31s
+     Running tests/craps_skeleton.rs (/home/edgedev/.cache/edge-targets/codex-craps/debug/deps/craps_skeleton-ce7302143a4278d1)
+
+running 4 tests
+test all_28_base_targets_settle_like_the_terminal_economy_over_mcp ... FAILED
+test dark_contracts_are_locked_and_every_obligation_is_named_over_mcp ... ok
+test every_book_refused_returns_riding_principal_but_keeps_fresh_reservations ... ok
+test two_seeded_mcp_servers_and_transcript_replay_have_identical_canonical_journals ... ok
+
+failures:
+
+---- all_28_base_targets_settle_like_the_terminal_economy_over_mcp stdout ----
+
+thread 'all_28_base_targets_settle_like_the_terminal_economy_over_mcp' (1434445) panicked at crates/edge-table-server/tests/craps_skeleton.rs:323:9:
+assertion `left == right` failed: every book's terminal settlement
+  left: [(0, 716, -84, 716, 0)]
+ right: [(13, 716, -84, 716, 0)]
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+
+failures:
+    all_28_base_targets_settle_like_the_terminal_economy_over_mcp
+
+test result: FAILED. 3 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 11.14s
+
+error: test failed, to rerun pass `-p edge-table-server --test craps_skeleton`

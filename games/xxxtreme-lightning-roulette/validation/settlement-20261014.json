@@ -1,0 +1,126 @@
+{
+  "schema_version": 1,
+  "observation_mode": "native-replay-of-retained-normal-demo",
+  "rea_version": "6.5.0",
+  "executable_sha256": "e78ac8a184fdb22e2ad47a42aadc83786cafcc43d1b00a01095987fa7cd07531",
+  "scope": "XXXtreme ordinary full37 recorded winning book; native ordered disclosure, receipt, readonly edits, rebet/undo, resize and exit",
+  "cases": [
+    {
+      "id": "normal64",
+      "evidence_id": "ev_9a6dfc984f95820140e5cca26d769f8701aa8d978d9d10d5650435597fd5c576",
+      "evidence_sha256": "43a48b9b2c50b2bdf453b5803d2bcbca97ef67bb739375cc038ab16dbcf13ecb",
+      "rendered_frames": 302,
+      "checks": {
+        "pinned_rea65": true,
+        "pinned_executable": true,
+        "untruncated": true,
+        "exit_zero": true,
+        "owned_process_group_cleaned": true,
+        "temporary_root_removed": true,
+        "all37_debited": true,
+        "settled_exactly": true,
+        "all37_receipt_totals": true,
+        "winning_row_identity": true,
+        "receipt_read_only_controls": true,
+        "rebet_exact_debit": true,
+        "previous_receipt_balance_preserved": true,
+        "resize_keeps_receipt": true,
+        "undo_restores_settled_balance": true,
+        "normal_buffer_restored": true,
+        "first_multiplier_only": true,
+        "double_not_early": true,
+        "compact_double_public_components": true,
+        "number_hidden_during_double": true,
+        "number_revealed_before_credit": true
+      },
+      "passed": true
+    },
+    {
+      "id": "reduced132",
+      "evidence_id": "ev_24a4c3a5d5b21ec5bd8ee8d4f8183ecaa781127b0d27b816bc79469e5c1fd319",
+      "evidence_sha256": "d8dd3932bbae84121f6fd8558bace2a3f84af4b94647399d45171891890c4d25",
+      "rendered_frames": 298,
+      "checks": {
+        "pinned_rea65": true,
+        "pinned_executable": true,
+        "untruncated": true,
+        "exit_zero": true,
+        "owned_process_group_cleaned": true,
+        "temporary_root_removed": true,
+        "all37_debited": true,
+        "settled_exactly": true,
+        "all37_receipt_totals": true,
+        "winning_row_identity": true,
+        "receipt_read_only_controls": true,
+        "rebet_exact_debit": true,
+        "previous_receipt_balance_preserved": true,
+        "resize_keeps_receipt": true,
+        "undo_restores_settled_balance": true,
+        "normal_buffer_restored": true
+      },
+      "passed": true
+    }
+  ],
+  "passed": true,
+  "open": [
+    "compact footer clipped by shared shell",
+    "no new ordinary source cases",
+    "exact source animation timing and full visual parity",
+    "kernel termios independent measurement belongs to root admission",
+    "REA provider executable binding is prelaunch sample; ambient environment unrecorded",
+    "mixed inside/outside ordinary settlement, chain-winning receipt, caps, complete controls",
+    "PaperRNG integration deferred"
+  ],
+  "baseline_sha": "7492be88ba5854ceecb2bb4eebcd4cfad7656e59",
+  "files": {
+    "src/xxxtreme_lightning_roulette/app.rs": "d616426764aba7b21097f91322b9b04d541e5a241cdddc9ab5b639c81ab850d8",
+    "src/xxxtreme_lightning_roulette/ui.rs": "a88ac32342350d71431e8f657f53cbfb6991a9be6e1d2262a63b0875b4a194af",
+    "tests/xxxtreme_lightning_roulette.rs": "d611fef8aa9e0ca1a0da04376662517aeacb4202cf6f6aeb69c89cf4e83b8e54",
+    "games/xxxtreme-lightning-roulette/fixtures/ordinary-full-straights-600x-win-001.json": "ae8c2b98815f954c3e96dd2d6d712e3e309267594caf2e220bc910957141c92c",
+    "Cargo.lock": "8ec640d3698f1e550e0d4f090644a97fdb60f7361d24ae4d943bf833f3aa64bf"
+  },
+  "candidate_status": "Final coordinator-frozen executable; scoped terminal verification passed; root shared tests/admission owned separately.",
+  "source_evidence": {
+    "mode": "retained-normal-demo",
+    "fixture": "../fixtures/ordinary-full-straights-600x-win-001.json",
+    "motion": "research/evidence/catalog-comparison/xxxtreme-win/session-1/round-1-motion-contact-sheet.jpg",
+    "new_source_cases": 0
+  },
+  "focused_tests": {
+    "command": "cargo test --test xxxtreme_lightning_roulette --test roulette_grid",
+    "passed": 21,
+    "scope": "14 game checks + 7 spatial-grid checks; before subsequent lint-only is_some/unwrap to match rewrite; root owns final candidate suite"
+  },
+  "private_campaign": "research/evidence/roulette/parallel-20261014-settlement",
+  "retained_pre_lint_capture": {
+    "file": "pre-lint-normal64-rea65.json",
+    "executable_sha256": "76caccae889a60408557c1db7f09651912b41958bf01842a8fa305cd7b436110",
+    "status": "superseded candidate; not used for current verification"
+  },
+  "visual_review": {
+    "native_companion_images": [
+      "final-normal64-double.png",
+      "final-normal64-receipt.png",
+      "final-reduced132-settled.png"
+    ],
+    "producer": "scripts/render-preview.py actual REA rendered lines; color omitted, no pixel parity claim",
+    "reviewed": "compact receipt includes winner600x, full37 totals and own balance; visible footer clips shortcuts under shell; retained source sequence too sparse for exact double-strike cadence"
+  },
+  "completion": {
+    "source_capture": "partial, unchanged",
+    "specification": "partial, terminal adaptations documented",
+    "terminal": "this finite receipt/disclosure journey verified on exact executable; complete parity open",
+    "engine_integration": "deferred"
+  },
+  "retained_predecessor_captures": {
+    "status": "superseded candidate retained; excluded from final pass",
+    "executable_sha256": "cd4138f74a2c235c23efc88174f931d0b4700b664e00e8f14be3e854897d817c",
+    "files": [
+      "candidate-cd4138-normal64-rea65.json",
+      "candidate-cd4138-reduced132-rea65.json",
+      "candidate-cd4138-verification.json",
+      "candidate-cd4138-evolution-terminal"
+    ]
+  },
+  "candidate_change": "Final root candidate changes only Blackjack footer/help after previous roulette capture; roulette source hashes unchanged."
+}

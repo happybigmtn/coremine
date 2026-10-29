@@ -1,0 +1,224 @@
+{
+  "schema": 1,
+  "game": "baccarat",
+  "targets": [
+    {
+      "id": "player",
+      "name": "Player",
+      "family": "Player",
+      "payout_line": "1:1",
+      "min": 100,
+      "max": 1000000,
+      "constrained": false
+    },
+    {
+      "id": "banker",
+      "name": "Banker",
+      "family": "Banker",
+      "payout_line": "0.95:1",
+      "min": 100,
+      "max": 1000000,
+      "constrained": false
+    },
+    {
+      "id": "tie",
+      "name": "Tie",
+      "family": "Tie",
+      "payout_line": "8:1",
+      "min": 100,
+      "max": 250000,
+      "constrained": false
+    },
+    {
+      "id": "player_pair",
+      "name": "Player Pair",
+      "family": "PlayerPair",
+      "payout_line": "11:1",
+      "min": 100,
+      "max": 250000,
+      "constrained": false
+    },
+    {
+      "id": "banker_pair",
+      "name": "Banker Pair",
+      "family": "BankerPair",
+      "payout_line": "11:1",
+      "min": 100,
+      "max": 250000,
+      "constrained": false
+    },
+    {
+      "id": "perfect_pair",
+      "name": "Perfect Pair",
+      "family": "PerfectPair",
+      "payout_line": "25:1 / 200:1",
+      "min": 50,
+      "max": 10000,
+      "constrained": true,
+      "allowance": {
+        "numerator": 1,
+        "denominator": 2,
+        "of": [
+          "player",
+          "banker",
+          "tie"
+        ]
+      }
+    },
+    {
+      "id": "either_pair",
+      "name": "Either Pair",
+      "family": "EitherPair",
+      "payout_line": "5:1",
+      "min": 100,
+      "max": 250000,
+      "constrained": false
+    },
+    {
+      "id": "player_bonus",
+      "name": "Player Bonus",
+      "family": "PlayerBonus",
+      "payout_line": "1:1 – 30:1",
+      "min": 50,
+      "max": 50000,
+      "constrained": true,
+      "allowance": {
+        "numerator": 1,
+        "denominator": 2,
+        "of": [
+          "player",
+          "banker",
+          "tie"
+        ]
+      }
+    },
+    {
+      "id": "banker_bonus",
+      "name": "Banker Bonus",
+      "family": "BankerBonus",
+      "payout_line": "1:1 – 30:1",
+      "min": 50,
+      "max": 50000,
+      "constrained": true,
+      "allowance": {
+        "numerator": 1,
+        "denominator": 2,
+        "of": [
+          "player",
+          "banker",
+          "tie"
+        ]
+      }
+    },
+    {
+      "id": "super_six",
+      "name": "Banker Six",
+      "family": "SuperSix",
+      "payout_line": "15:1",
+      "min": 50,
+      "max": 25000,
+      "constrained": true,
+      "allowance": {
+        "numerator": 1,
+        "denominator": 2,
+        "of": [
+          "player",
+          "banker",
+          "tie"
+        ]
+      }
+    }
+  ],
+  "modes": [
+    {
+      "id": "commission",
+      "title": "Commission",
+      "targets": [
+        {
+          "id": "player",
+          "printed": "1:1"
+        },
+        {
+          "id": "banker",
+          "printed": "0.95:1",
+          "note": "COMMISSION 5%"
+        },
+        {
+          "id": "tie",
+          "printed": "8:1"
+        },
+        {
+          "id": "player_pair",
+          "printed": "11:1"
+        },
+        {
+          "id": "banker_pair",
+          "printed": "11:1"
+        },
+        {
+          "id": "perfect_pair",
+          "printed": "25:1 / 200:1"
+        },
+        {
+          "id": "either_pair",
+          "printed": "5:1"
+        },
+        {
+          "id": "player_bonus",
+          "printed": "1:1 – 30:1"
+        },
+        {
+          "id": "banker_bonus",
+          "printed": "1:1 – 30:1"
+        }
+      ]
+    },
+    {
+      "id": "no_commission",
+      "title": "No Commission",
+      "targets": [
+        {
+          "id": "player",
+          "printed": "1:1"
+        },
+        {
+          "id": "banker",
+          "printed": "1:1",
+          "note": "SIX PAYS 1:2"
+        },
+        {
+          "id": "tie",
+          "printed": "8:1"
+        },
+        {
+          "id": "player_pair",
+          "printed": "11:1"
+        },
+        {
+          "id": "banker_pair",
+          "printed": "11:1"
+        },
+        {
+          "id": "perfect_pair",
+          "printed": "25:1 / 200:1"
+        },
+        {
+          "id": "either_pair",
+          "printed": "5:1"
+        },
+        {
+          "id": "player_bonus",
+          "printed": "1:1 – 30:1"
+        },
+        {
+          "id": "banker_bonus",
+          "printed": "1:1 – 30:1"
+        },
+        {
+          "id": "super_six",
+          "printed": "15:1"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,168 @@
+{
+  "executable": "/home/r/Coding/Evolution/target/debug/evolution-terminal",
+  "arguments": [
+    "--replay",
+    "games/baccarat/fixtures/ordinary-no-commission-ten-targets-player-bonus-2a68c59a.json",
+    "--theme",
+    "casino"
+  ],
+  "working_directory": "/home/r/Coding/Evolution",
+  "environment": {
+    "TERM": "xterm-256color",
+    "COLORTERM": "truecolor",
+    "NO_COLOR": "",
+    "XDG_CONFIG_HOME": "/home/r/Coding/Evolution/research/evidence/terminal/baccarat-ten-targets-v1/config"
+  },
+  "terminal": {
+    "columns": 132,
+    "rows": 40,
+    "scrollback": 100
+  },
+  "events": [
+    {
+      "at_ms": 150,
+      "type": "input",
+      "data": "bb\r"
+    },
+    {
+      "at_ms": 400,
+      "type": "input",
+      "data": "i2\r"
+    },
+    {
+      "at_ms": 650,
+      "type": "input",
+      "data": "bp\r"
+    },
+    {
+      "at_ms": 850,
+      "type": "input",
+      "data": "bpp\r"
+    },
+    {
+      "at_ms": 1050,
+      "type": "input",
+      "data": "bbp\r"
+    },
+    {
+      "at_ms": 1250,
+      "type": "input",
+      "data": "bpf\r"
+    },
+    {
+      "at_ms": 1450,
+      "type": "input",
+      "data": "bep\r"
+    },
+    {
+      "at_ms": 1650,
+      "type": "input",
+      "data": "bpb\r"
+    },
+    {
+      "at_ms": 1850,
+      "type": "input",
+      "data": "bbb\r"
+    },
+    {
+      "at_ms": 2050,
+      "type": "input",
+      "data": "bs6\r"
+    },
+    {
+      "at_ms": 2250,
+      "type": "input",
+      "data": "bt\r"
+    },
+    {
+      "at_ms": 2600,
+      "type": "input",
+      "data": " "
+    },
+    {
+      "at_ms": 17600,
+      "type": "input",
+      "data": "v"
+    },
+    {
+      "at_ms": 18000,
+      "type": "input",
+      "data": "j"
+    },
+    {
+      "at_ms": 18300,
+      "type": "input",
+      "data": "j"
+    },
+    {
+      "at_ms": 18600,
+      "type": "input",
+      "data": "j"
+    },
+    {
+      "at_ms": 18900,
+      "type": "input",
+      "data": "j"
+    },
+    {
+      "at_ms": 19200,
+      "type": "input",
+      "data": "j"
+    },
+    {
+      "at_ms": 19500,
+      "type": "input",
+      "data": "j"
+    },
+    {
+      "at_ms": 19800,
+      "type": "input",
+      "data": "j"
+    },
+    {
+      "at_ms": 20100,
+      "type": "input",
+      "data": "j"
+    },
+    {
+      "at_ms": 20400,
+      "type": "input",
+      "data": "j"
+    },
+    {
+      "at_ms": 20900,
+      "type": "input",
+      "data": "\u001b"
+    },
+    {
+      "at_ms": 21200,
+      "type": "input",
+      "data": "r"
+    },
+    {
+      "at_ms": 21700,
+      "type": "input",
+      "data": " "
+    },
+    {
+      "at_ms": 22100,
+      "type": "input",
+      "data": "u"
+    },
+    {
+      "at_ms": 22600,
+      "type": "input",
+      "data": "q"
+    }
+  ],
+  "timeout_ms": 45000,
+  "idle_timeout_ms": 45000,
+  "settle_ms": 150,
+  "limits": {
+    "output_bytes": 15000000,
+    "files": 100,
+    "file_bytes": 1000000,
+    "processes": 100,
+    "filesystem_depth": 2
+  }
+}

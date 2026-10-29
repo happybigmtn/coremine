@@ -1,0 +1,48 @@
+{
+ "source": {
+  "file": "rngblackja.horizon.24fe2bb4.js",
+  "sha256": "e3dbcbc63c110b6f003e9ff01c1f1586b55fe6a5fbb0e9d4449c7b4fe34a3819",
+  "origin": "https://static.egcdn.com/frontend/evo/r2/js/",
+  "matches_capture": "BJ-NORMAL-001 (2026-10-12) loaded this exact client",
+  "commons": {
+   "commons.rng.bafa111f.js": "6a7c0e2a7d50...",
+   "commons.10c9b41f.js": "6de9ab8cb708..."
+  }
+ },
+ "controls": {
+  "chips": "six presets in the 2026-10-12 config ($0.50 $1 $2 $5 $25 $100), default $1; 3D chip selector attached to the camera; digit-key shortcut (CLIENT_SHORTCUT_CHIP, key match)",
+  "bet_spots": "per seat Main, Perfect Pairs (player-left of Main) and 21+3 (player-right); triggers pulse (alpha 0.7*sin) while bettable; states Hidden / VisibleAnimated / VisibleStatic / VisibleUnbettable",
+  "deal": "DEAL 3D button; Space starts the round (CLIENT_SHORTCUT_SPACEBAR_START_ROUND)",
+  "rebet": "REBET then REBET+DEAL; Space repeats (SPACEBAR_REPEAT / SPACEBAR_REBET)",
+  "double_bet": "DOUBLE (doublebet) doubles the whole book before the deal; refused with ClickingFail and a \"not enough money\" tooltip",
+  "undo": "UNDO button; Delete/Backspace or Ctrl/Cmd+Z undo one; holding (200 ms) undo or Delete clears all (CLIENT_PRESSED_UNDO_ALL / SHORTCUT_DELETE_CLEARALL)",
+  "decisions": "HIT, STAND, DOUBLE, SPLIT (and SURRENDER, EARLY CASH OUT when enabled) as 3D buttons at the game-button anchors around the centre; insurance YES/NO; even money EVENMONEY/NOEVENMONEY",
+  "shortcut_timing": "keydown debounced 100 ms (leading), action fires on keyup, hold threshold 200 ms; key repeat ignored",
+  "tooltips": "bet-spot tooltips (limits) auto-hide after 1800 ms",
+  "side_bets_toggle": "settings: side bets on/off (blackjack.common.sideBetsEnabled), early cash out shown (blackjack.common.showEarlyCashOut)",
+  "refusals": "ClickingFail cue plus tooltip/status; bet errors while bets open play betsRejectedVoice"
+ },
+ "status_messages": [
+  "MakeYourBets",
+  "Decision",
+  "Insurance",
+  "DealerHasBlackjack",
+  "DealerDoesNotHaveBlackjack",
+  "DealerWins"
+ ],
+ "hand_markers": [
+  "pending",
+  "stand",
+  "bust",
+  "bj",
+  "noMoreCards",
+  "surrender",
+  "evenMoney",
+  "earlyCashOut",
+  "win",
+  "lose",
+  "push",
+  "insuranceWon"
+ ],
+ "result_message": "win / push / insurance / earlyCashOut / surrender classes; the win amount is shown at the payout pose before chips move"
+}

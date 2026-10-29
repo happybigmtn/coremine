@@ -1,0 +1,89 @@
+
+running 4 tests
+....
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.65s
+
+
+running 5 tests
+.....
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 31.93s
+
+
+running 4 tests
+....
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+
+
+running 12 tests
+............
+test result: ok. 12 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.21s
+
+
+running 7 tests
+.......
+test result: ok. 7 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+
+
+running 7 tests
+......test an_automatic_reshuffle_clears_the_roads_before_the_new_shoes_first_coup has been running for over 60 seconds
+.
+test result: ok. 7 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 105.87s
+
+
+running 15 tests
+...............
+test result: ok. 15 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.07s
+
+
+running 3 tests
+.. 2/3
+no_file_outside_a_games_slot_names_that_game --- FAILED
+
+failures:
+
+---- no_file_outside_a_games_slot_names_that_game stdout ----
+
+thread 'no_file_outside_a_games_slot_names_that_game' (2274716) panicked at crates/edge-table-server/tests/slot_boundary.rs:270:5:
+files outside a game's slot name it:
+web/journeys/baccarat-3d.journey.ts:1: names baccarat ("Baccarat")
+web/journeys/baccarat-3d.journey.ts:15: names baccarat ("baccarat")
+web/journeys/baccarat-3d.journey.ts:28: names baccarat ("baccarat")
+web/journeys/baccarat-3d.journey.ts:94: names baccarat ("Baccarat")
+web/journeys/baccarat-3d.journey.ts:196: names baccarat ("baccarat")
+web/journeys/baccarat-3d.journey.ts:216: names baccarat ("Baccarat")
+web/src/kits/cards3d/harness/baccarat.tsx:11: names baccarat ("baccarat")
+web/src/kits/cards3d/harness/baccarat.tsx:11: names baccarat ("baccarat")
+web/src/kits/cards3d/harness/baccarat.tsx:12: names baccarat ("baccarat")
+web/src/kits/cards3d/harness/baccarat.tsx:13: names baccarat ("baccarat")
+web/src/kits/cards3d/harness/baccarat.tsx:13: names baccarat ("baccarat")
+web/src/kits/cards3d/harness/baccarat.tsx:60: names baccarat ("baccarat")
+web/src/kits/cards3d/harness/baccarat.tsx:99: names baccarat ("baccarat")
+web/src/kits/cards3d/harness/baccarat.html:6: names baccarat ("Baccarat")
+web/src/kits/cards3d/harness/baccarat.html:15: names baccarat ("baccarat")
+web/src/kits/cards3d/harness/shoot.ts:32: names baccarat ("baccarat")
+web/src/kits/cards3d/harness/shoot.ts:32: names baccarat ("baccarat")
+web/src/kits/cards3d/harness/shoot.ts:33: names baccarat ("baccarat")
+web/src/kits/cards3d/harness/shoot.ts:33: names baccarat ("baccarat")
+web/src/kits/cards3d/harness/shoot.ts:34: names baccarat ("baccarat")
+web/src/kits/cards3d/harness/shoot.ts:34: names baccarat ("baccarat")
+web/src/kits/cards3d/harness/shoot.ts:35: names baccarat ("baccarat")
+web/src/kits/cards3d/harness/shoot.ts:35: names baccarat ("baccarat")
+web/src/kits/cards3d/harness/shoot.ts:36: names baccarat ("baccarat")
+web/src/kits/cards3d/harness/shoot.ts:36: names baccarat ("baccarat")
+web/src/kits/cards3d/harness/shoot.ts:37: names baccarat ("baccarat")
+web/src/kits/cards3d/harness/shoot.ts:37: names baccarat ("baccarat")
+web/src/kits/cards3d/harness/shoot.ts:38: names baccarat ("baccarat")
+web/src/kits/cards3d/harness/shoot.ts:38: names baccarat ("baccarat")
+web/src/kits/cards3d/harness/shoot.ts:39: names baccarat ("baccarat")
+web/src/kits/cards3d/harness/shoot.ts:39: names baccarat ("baccarat")
+web/src/kits/cards3d/harness/shoot.ts:57: names baccarat ("baccarat")
+web/src/kits/cards3d/harness/shoot.ts:57: names baccarat ("baccarat")
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+
+failures:
+    no_file_outside_a_games_slot_names_that_game
+
+test result: FAILED. 2 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.10s
+
+error: test failed, to rerun pass `-p edge-table-server --test slot_boundary`

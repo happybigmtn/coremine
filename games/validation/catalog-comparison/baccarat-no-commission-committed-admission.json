@@ -1,0 +1,28 @@
+{
+  "schema_version": 1,
+  "implementation_commit": "7d11f3839df4a62c196a1b00b4f1ed47416c2237",
+  "binary_sha256": "7535625493a641442088c8f2d346c7ed6bc33466fb6e91fd0771b456090f8584",
+  "source_and_tests_digest": "43803d1fcf3d7650abab6900dc88f1311fa89b978fd20f58d719a472761ebfd5",
+  "digest_algorithm": "SHA256 of json.dumps(files, sort_keys=True).encode(); files map paths to SHA256 bytes",
+  "guarded_input_count": 327,
+  "all_guarded_git_blobs_match": true,
+  "all_guarded_working_bytes_match": true,
+  "source_index": {
+    "path": "games/validation/catalog-comparison/baccarat-no-commission-evidence.json",
+    "sha256": "bc98db2c7964434d7b5499359a5a4f2cb0b2865a083a85bbeb33be260f851a1b"
+  },
+  "admission": {
+    "path": "games/validation/catalog-comparison/baccarat-no-commission-admission.json",
+    "sha256": "e630550dc20e6be1128aadebe678ab696d69548d2bdc49fbbe189ced58baabd0"
+  },
+  "stable_executable": "target/evolution-terminal-verified",
+  "previous_executable": "target/evolution-terminal-before-no-commission-80480182",
+  "independent_copy_verified": true,
+  "validation": "287tests/strictClippy/build,24freshactualREAprocesses,141semanticchecks,14SGRreadbacks,48kernelTTYcases",
+  "completion_states": {
+    "capture": "Independent2a68c59a G:21/214 source cases verified,193open; one ordinary hand and Repeat/Undo; eight incomplete attempts retained",
+    "specification": "Named source/native mapping, omissions and unresolved questions recorded; full pack partial",
+    "terminal_validation": "287tests/24freshREAprocesses/141checks/14SGR/48TTY pass; finite G slice only, full eleven-game fidelity open",
+    "engine_integration": "Deferred; no PaperRNG/EDGE/onchain changes"
+  }
+}

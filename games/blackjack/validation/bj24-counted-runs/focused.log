@@ -1,0 +1,46 @@
+   Compiling edge-table-server v0.1.0 (/home/edgedev/Projects/edge-worktrees/codex-blackjack/crates/edge-table-server)
+error[E0308]: mismatched types
+   --> crates/edge-table-server/src/games/blackjack/module.rs:529:57
+    |
+529 |         let alone_table = book::scratch(Money::MAX / 4, &alone_list)?;
+    |                           -------------                 ^^^^^^^^^^^ expected `&[(usize, Bet, i64, i64)]`, found `&Vec<(usize, Bet, i64)>`
+    |                           |
+    |                           arguments to this function are incorrect
+    |
+    = note: expected reference `&[(usize, craps_terminal::blackjack::rules::Bet, i64, i64)]`
+               found reference `&Vec<(usize, craps_terminal::blackjack::rules::Bet, i64)>`
+note: function defined here
+   --> crates/edge-table-server/src/games/blackjack/book.rs:98:8
+    |
+ 98 | pub fn scratch(spendable: Money, list: &[Placement]) -> Result<Table, Refusal> {
+    |        ^^^^^^^                   ------------------
+
+error[E0308]: mismatched types
+   --> crates/edge-table-server/src/games/blackjack/module.rs:531:25
+    |
+531 |         added_list.push((seat, bet, self.chip));
+    |                    ---- ^^^^^^^^^^^^^^^^^^^^^^ expected a tuple with 4 elements, found one with 3 elements
+    |                    |
+    |                    arguments to this method are incorrect
+    |
+    = note: expected tuple `(usize, craps_terminal::blackjack::rules::Bet, i64, i64)`
+               found tuple `(usize, craps_terminal::blackjack::rules::Bet, i64)`
+note: method defined here
+   --> /rustc/e408947bfd200af42db322daf0fadfe7e26d3bd1/library/alloc/src/vec/mod.rs:993:11
+
+error[E0308]: mismatched types
+   --> crates/edge-table-server/src/games/blackjack/module.rs:623:52
+    |
+623 |                 let sides = self.list.iter().any(|&(_, bet, _)| bet != Bet::Main);
+    |                                                   -^^^^^^^^^^^
+    |                                                   ||
+    |                                                   |expected a tuple with 4 elements, found one with 3 elements
+    |                                                   expected due to this
+    |
+    = note: expected tuple `(usize, craps_terminal::blackjack::rules::Bet, i64, i64)`
+               found tuple `(_, _, _)`
+
+For more information about this error, try `rustc --explain E0308`.
+error: could not compile `edge-table-server` (lib test) due to 3 previous errors
+warning: build failed, waiting for other jobs to finish...
+error: could not compile `edge-table-server` (lib) due to 3 previous errors

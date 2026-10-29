@@ -1,0 +1,471 @@
+   Compiling edge-table-server v0.1.0 (/home/edgedev/Projects/edge-worktrees/codex-blackjack/crates/edge-table-server)
+    Finished `test` profile [unoptimized] target(s) in 29.97s
+     Running unittests src/lib.rs (/home/edgedev/.cache/edge-targets/codex-blackjack/debug/deps/edge_table_server-f8ba60ca71853431)
+
+running 9 tests
+test run::tests::a_stopped_run_says_where_it_stopped_and_why_first ... ok
+test websocket::tests::a_message_above_the_limit_is_refused_before_it_is_read ... ok
+test websocket::tests::an_unmasked_client_frame_is_a_protocol_violation ... ok
+test websocket::tests::a_masked_fragmented_text_reassembles_around_a_ping ... ok
+test run::tests::the_summary_sentence_reads_the_same_for_a_gain_or_a_loss ... ok
+test run::tests::an_expected_net_is_minus_c_for_the_rounds_played_exactly ... ok
+test websocket::tests::the_accept_key_is_rfc_6455s_worked_example ... ok
+test websocket::tests::frames_round_trip_at_every_length_class ... ok
+test games::blackjack::module::tests::maximum_book_and_undo_storage_scale_with_runs_instead_of_chip_count ... ok
+
+test result: ok. 9 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.03s
+
+     Running unittests src/main.rs (/home/edgedev/.cache/edge-targets/codex-blackjack/debug/deps/edge_table_server-05c9d87cf877230f)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/account.rs (/home/edgedev/.cache/edge-targets/codex-blackjack/debug/deps/account-f6c27b42b34c51de)
+
+running 6 tests
+test a_deposit_moves_coremine_from_the_wallet_into_custody_as_an_external_inflow ... ok
+test a_deposit_above_the_wallet_or_not_positive_is_refused_and_moves_nothing ... ok
+test a_withdrawal_pays_the_identitys_own_wallet_and_nothing_above_what_is_free ... ok
+test the_ledgers_read_handles_give_only_what_is_new_since_a_count ... ok
+test the_account_view_shows_the_wallet_custody_and_edge_in_the_ledgers_own_currency ... ok
+test deposit_play_claim_after_a_close_and_withdraw_conserves_coremine_after_every_event ... ok
+
+test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.42s
+
+     Running tests/account_journey.rs (/home/edgedev/.cache/edge-targets/codex-blackjack/debug/deps/account_journey-c6e4a7d769174305)
+
+running 3 tests
+test miner_status_reads_the_stub_worker_status_and_offers_no_control ... ok
+test withdraw_cannot_name_another_account_and_there_is_no_transfer_tool ... ok
+test an_agent_deposits_plays_claims_after_a_close_and_withdraws_with_coremine_conserved ... ok
+
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.97s
+
+     Running tests/admission_live_limit.rs (/home/edgedev/.cache/edge-targets/codex-blackjack/debug/deps/admission_live_limit-b3f419475e4ca4c0)
+
+running 1 test
+test a_numeric_admission_refusal_carries_the_journals_live_limit_in_quote_reply_and_event ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.16s
+
+     Running tests/audit.rs (/home/edgedev/.cache/edge-targets/codex-blackjack/debug/deps/audit-77393694b813ff94)
+
+running 1 test
+test the_audit_reports_the_journals_balance_typed_events_settlements_and_canonical_journal ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.33s
+
+     Running tests/baccarat_book.rs (/home/edgedev/.cache/edge-targets/codex-blackjack/debug/deps/baccarat_book-1af31e70d868588b)
+
+running 5 tests
+test n_chips_at_once_are_n_placements ... ok
+test a_targets_room_is_the_crates_own_quote ... ok
+test every_crate_refusal_maps_to_one_code ... ok
+test edits_undo_clear_double_and_rebet_through_the_server ... ok
+test the_tooltip_prints_the_crates_payout_where_n_to_one_cannot ... ok
+
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 3.03s
+
+     Running tests/baccarat_cards.rs (/home/edgedev/.cache/edge-targets/codex-blackjack/debug/deps/baccarat_cards-d7ceb19f321684b5)
+
+running 3 tests
+test a_public_card_serializes_as_printed_rank_and_suit_letter ... ok
+test every_card_prints_as_the_rule_crates_label ... ok
+test the_unseen_composition_goes_to_letters_and_back ... ok
+
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/baccarat_coup.rs (/home/edgedev/.cache/edge-targets/codex-blackjack/debug/deps/baccarat_coup-91a398951142f969)
+
+running 3 tests
+test the_shoe_view_follows_the_shoe_through_its_reshuffle ... ok
+test every_card_lands_face_down_in_deal_order_and_is_turned_once_player_first ... ok
+test the_outcome_shows_the_hand_the_crates_natural_and_returns ... ok
+
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.06s
+
+     Running tests/baccarat_mcp.rs (/home/edgedev/.cache/edge-targets/codex-blackjack/debug/deps/baccarat_mcp-8154c62b71e39ccd)
+
+running 4 tests
+test a_preview_below_the_minimum_is_released_at_commit_and_the_submitted_book_is_played ... ok
+test an_agent_places_player_and_tie_quotes_deals_and_reads_the_coup ... ok
+test the_transcript_replays_to_the_same_snapshot_and_journal ... ok
+test two_servers_on_one_seed_deal_one_shoe ... ok
+
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.67s
+
+     Running tests/baccarat_probe.rs (/home/edgedev/.cache/edge-targets/codex-blackjack/debug/deps/baccarat_probe-2e5b32cb96be7ddc)
+
+running 1 test
+test two_hundred_coups_show_only_dealt_cards_in_shoe_order has been running for over 60 seconds
+test two_hundred_coups_show_only_dealt_cards_in_shoe_order ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 117.27s
+
+     Running tests/baccarat_roster.rs (/home/edgedev/.cache/edge-targets/codex-blackjack/debug/deps/baccarat_roster-1636ee1b0bfc3da1)
+
+running 3 tests
+test the_roster_has_the_ten_targets_under_their_ids ... ok
+test the_checked_in_artifact_is_the_generated_one ... ok
+test ids_round_trip_and_families_are_the_economys ... ok
+
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/blackjack_book_edits.rs (/home/edgedev/.cache/edge-targets/codex-blackjack/debug/deps/blackjack_book_edits-9d964b164a9630d4)
+
+running 9 tests
+test a_multichip_placement_removes_one_original_chip_and_undoes_as_one_edit ... ok
+test remove_takes_the_targets_last_chip_regardless_of_the_selected_chip ... ok
+test undo_is_refused_whole_if_a_withdrawal_makes_the_old_book_unaffordable ... ok
+test removing_the_last_main_chip_under_sides_is_atomic_and_preserves_undo ... ok
+test remove_after_a_mixed_chip_double_takes_the_last_repeated_chip_and_undo_keeps_edit_boundaries ... ok
+test remove_after_a_favourite_takes_one_chip_and_undo_restores_the_whole_favourite ... ok
+test a_favourite_preserves_target_limit_precedence_over_balance_and_refuses_the_whole_edit ... ok
+test remove_after_a_capped_double_takes_the_last_chip_of_its_largest_first_decomposition ... ok
+test remove_after_a_rebet_takes_one_chip_and_undo_restores_the_whole_rebet ... ok
+
+test result: ok. 9 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.47s
+
+     Running tests/blackjack_browser_seed.rs (/home/edgedev/.cache/edge-targets/codex-blackjack/debug/deps/blackjack_browser_seed-f03e7682436b61a4)
+
+running 4 tests
+test scan ... ignored, a search: run it to find a seed when the twin's derivation changes
+test scan_hole_comparison ... ignored, a search: run it to replace the second hole-card comparison seed
+test the_journey_seed_deals_the_scripted_hands ... ok
+test the_hole_comparison_seeds_share_the_up_card_but_hide_different_ranks ... ok
+
+test result: ok. 2 passed; 0 failed; 2 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/blackjack_cadence.rs (/home/edgedev/.cache/edge-targets/codex-blackjack/debug/deps/blackjack_cadence-5cba921c79667812)
+
+running 11 tests
+test the_deal_starts_at_its_anchor_and_a_hit_draws_at_once ... ok
+test the_reveal_pauses_moves_the_camera_turns_the_hole_card_and_flies_to_the_payout ... ok
+test the_table_carries_the_normal_beats_with_their_bands_and_turbo_pending ... ok
+test turbo_and_ultra_are_refused_until_turbo_is_timed ... ok
+test no_command_waits_for_the_reveal ... ok
+test a_split_lifts_places_and_slides_before_its_two_draws ... ok
+test insurance_holds_the_check_line_after_the_answer ... ok
+test the_canonical_journal_drops_the_stamps_and_replays_unchanged ... ok
+test every_stage_kind_keeps_its_order_and_its_beats_inside_their_bands ... ok
+test the_shared_fixture_is_the_served_stages ... ok
+test the_five_spot_opening_lies_in_its_derived_band_and_the_chains_are_reported ... ok
+
+test result: ok. 11 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 4.44s
+
+     Running tests/blackjack_cards.rs (/home/edgedev/.cache/edge-targets/codex-blackjack/debug/deps/blackjack_cards-4c79d12815b11085)
+
+running 2 tests
+test every_card_prints_as_the_rule_crates_label_and_parses_back ... ok
+test the_unseen_composition_is_keyed_by_letter_not_by_the_crates_integer ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/blackjack_compose.rs (/home/edgedev/.cache/edge-targets/codex-blackjack/debug/deps/blackjack_compose-4fa35180bdc0b5f0)
+
+running 19 tests
+test every_main_pays_a_natural_in_whole_cents ... ok
+test insurance_on_a_natural_is_explained_taken_and_settled ... ok
+test an_all_natural_opening_settles_at_the_deal_and_pays_three_to_two ... ok
+test an_all_bust_round_turns_the_hole_card_and_draws_nothing_then_rebets ... ok
+test a_split_21_is_not_a_natural_and_pays_even_money ... ok
+test a_refused_commit_then_an_accepted_one_stakes_the_book_once ... ok
+test project_is_refused_with_the_shared_shoe_reason ... ok
+test a_split_hand_doubles ... ok
+test a_favourite_is_placed_onto_the_book_as_one_edit_or_refused_whole ... ok
+test a_spot_splits_to_four_hands_with_their_creation_numbers ... ok
+test split_aces_take_one_card_each_and_never_split_again ... ok
+test the_game_state_lists_each_unavailable_decision_with_its_reason ... ok
+test the_listing_quote_projection_and_ultra_say_the_shoe_is_shared ... ok
+test rebet_revalidates_spendable_and_a_refused_commit_preserves_the_last_accepted_book ... ok
+test remove_undo_clear_double_and_a_favourite_are_each_one_edit_refused_whole ... ok
+test a_side_bets_tooltip_quotes_beside_its_main_on_every_spot ... ok
+test pending_side_wins_cannot_fund_a_decision_before_settlement ... ok
+test every_target_takes_a_chip_and_is_refused_past_its_limit_and_past_the_balance ... ok
+test a_book_on_all_fifteen_targets_settles_and_the_balance_is_the_journals ... ok
+
+test result: ok. 19 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 11.97s
+
+     Running tests/blackjack_decisions.rs (/home/edgedev/.cache/edge-targets/codex-blackjack/debug/deps/blackjack_decisions-35686b024ecf371d)
+
+running 22 tests
+test a_hand_in_flight_survives_a_restart_and_resumes_at_its_offers ... ignored, S4: needs restore_blackjack public on the owner (E1) to reopen a hand in flight
+test refused_decisions_and_moves_while_deciding_change_nothing ... ok
+test the_fixture_is_well_formed_and_names_the_vocabulary ... ok
+test a_round_the_opening_decides_settles_in_the_deal_stage ... ok
+test no_insurance_is_journaled_and_adds_nothing ... ok
+test a_lost_reply_is_recovered_by_resending_the_request_and_the_owner_is_called_once ... ok
+test split_adds_one_stake_and_makes_hand_two_without_renaming_hand_one ... ok
+test the_twin_finds_every_situation_the_journeys_need ... ok
+test a_double_the_balance_cannot_fund_is_refused_as_a_value_and_changes_nothing ... ok
+test double_adds_one_stake_of_its_kind_and_settles_in_the_same_call ... ok
+test main_on_spot_one_deals_four_with_the_hole_down_and_waits_for_hit_stand_or_double ... ok
+test insurance_is_offered_on_an_ace_up_and_taken_adds_half_the_main ... ok
+test without_an_ace_up_insurance_is_never_offered ... ok
+test request_spellings_do_not_change_the_canonical_journal ... ok
+test the_table_lists_its_actions_and_the_economys_reason_for_no_projection ... ok
+test undo_refuses_a_book_the_balance_no_longer_covers_and_keeps_its_history ... ok
+test game_state_never_says_dealer_or_counts_the_hole_card_before_it_is_turned ... ok
+test the_identitys_table_carries_across_reopening_it_and_the_next_deal_is_accepted ... ok
+test no_quote_answers_while_the_hole_card_is_down ... ok
+test undo_keeps_at_most_the_native_128_books_and_the_most_recent_first ... ok
+test the_hole_card_appears_nowhere_before_it_is_turned ... ok
+test two_sessions_on_one_seed_with_the_same_decisions_journal_the_same_and_replay ... ok
+
+test result: ok. 21 passed; 0 failed; 1 ignored; 0 measured; 0 filtered out; finished in 0.98s
+
+     Running tests/blackjack_mcp.rs (/home/edgedev/.cache/edge-targets/codex-blackjack/debug/deps/blackjack_mcp-7cbd89c5e605e56e)
+
+running 1 test
+test an_agent_plays_three_hands_deciding_over_mcp_and_the_balance_is_the_journals ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.87s
+
+     Running tests/blackjack_native_authority.rs (/home/edgedev/.cache/edge-targets/codex-blackjack/debug/deps/blackjack_native_authority-c9d9bad02d5e985b)
+
+running 9 tests
+test every_stake_adding_offer_fits_the_books_priced_room ... ok
+test a_decision_on_a_finished_hand_or_a_finished_round_is_refused_and_admission_stays_live ... ok
+test a_deal_after_a_settled_hand_and_an_undone_placement_is_accepted_and_settles ... ok
+test a_request_refused_no_round_before_the_deal_never_becomes_a_paid_decision_after_it ... ok
+test a_stale_or_replayed_request_is_refused_without_reaching_the_owner_and_admission_stays_live ... ok
+test a_double_funded_only_after_the_deal_is_refused_before_the_owner_and_admission_stays_live ... ok
+test the_lawful_maximum_exposure_fills_the_priced_room_exactly_and_nothing_goes_past_it ... ok
+test a_double_split_or_insurance_beyond_the_balance_is_refused_before_the_owner_and_play_goes_on ... ok
+test a_double_or_split_never_spends_cash_a_run_on_another_table_reserved ... ok
+
+test result: ok. 9 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.83s
+
+     Running tests/blackjack_offers.rs (/home/edgedev/.cache/edge-targets/codex-blackjack/debug/deps/blackjack_offers-599c3c9dd147bd8e)
+
+running 18 tests
+test a_decision_the_balance_cannot_fund_is_shown_unavailable_and_the_table_is_untouched ... ok
+test a_two_card_hand_without_a_pair_offers_hit_stand_and_double_on_its_target ... ok
+test a_pair_also_offers_split_for_the_hand_stake ... ok
+test a_round_with_no_player_turn_offers_nothing ... ok
+test cash_out_and_unknown_words_are_not_in_the_vocabulary ... ok
+test reasons::insurance_names_its_shortfall ... ok
+test an_ace_upcard_offers_insurance_and_no_insurance_with_no_target ... ok
+test reasons::the_reasons_are_worded_in_q103s_order ... ok
+test reasons::a_shortfall_a_pending_side_win_covers_says_side_wins_pay_at_settlement ... ok
+test the_vocabulary_maps_one_to_one_onto_the_native_decisions ... ok
+test split_hands_keep_their_creation_numbers_in_play_order ... ok
+test reasons::pending_side_wins_explain_insurance_and_double_only_when_they_cover_the_shortfall ... ok
+test reasons::insurance_reasons_match_the_crate_for_every_spot_subset_and_funding_boundary ... ok
+test the_table_publishes_its_actions_with_keys_labels_and_phases ... ok
+test the_offer_targets_the_hand_on_its_turn ... ok
+test reasons::published_funding_reasons_and_stakes_match_the_native_decision ... ok
+test no_upcard_but_an_ace_ever_offers_insurance ... ok
+test reasons::the_reason_is_absent_exactly_when_the_crate_allows_the_decision ... ok
+
+test result: ok. 18 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.17s
+
+     Running tests/blackjack_roster.rs (/home/edgedev/.cache/edge-targets/codex-blackjack/debug/deps/blackjack_roster-9e9eda88a47343e7)
+
+running 5 tests
+test reads_only_its_own_spelling_of_a_target ... ok
+test lists_fifteen_targets_spot_by_spot_main_first ... ok
+test the_side_bets_pay_what_the_crate_pays ... ok
+test the_artifact_is_the_shape_the_browser_reads ... ok
+test the_checked_in_artifact_is_the_generated_one ... ok
+
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+
+     Running tests/blackjack_shoe.rs (/home/edgedev/.cache/edge-targets/codex-blackjack/debug/deps/blackjack_shoe-85ed2e8f0f1c9c56)
+
+running 9 tests
+test a_long_sessions_cost_per_round_grows_with_the_rounds_before_it ... ignored, measurement: one long session; run with BJ04_COST=<path> [BJ04_COST_ROUNDS=<n>]
+test reshuffle_frequency_over_two_thousand_rounds_at_five_spots_and_at_one ... ignored, the F23 report: 2,000 rounds at each book; run with BJ04_REPORT=<path> to write it
+test the_economy_quotes_the_fresh_shoe_at_an_exactly_empty_commit ... ignored, pending CR-BJ6: the economy's Blackjack request quotes an exactly empty shoe as empty
+test the_table_opens_on_shoe_one_full_and_each_round_publishes_what_is_left ... ok
+test swapping_the_hole_card_for_another_rank_changes_nothing_published ... ok
+test an_exactly_empty_shoe_at_the_commit_passes_and_shows_the_fresh_shoe_dealt_next ... ok
+test at_every_quote_the_view_is_the_crates_unseen_and_the_commit_carries_it ... ok
+test the_published_unseen_never_counts_the_hole_card_across_reshuffles ... ok
+test a_reshuffle_at_each_draw_of_a_round_falls_at_that_exact_draw ... ok
+
+test result: ok. 6 passed; 0 failed; 3 ignored; 0 measured; 0 filtered out; finished in 29.26s
+
+     Running tests/blackjack_skeleton.rs (/home/edgedev/.cache/edge-targets/codex-blackjack/debug/deps/blackjack_skeleton-d0b056182204e3b7)
+
+running 7 tests
+test a_round_the_opening_fixes_settles_in_the_deal_stage ... ok
+test the_served_table_names_adr_0001s_actions_keys_and_targets_and_no_cash_out ... ok
+test a_deal_after_settlement_place_undo_place_is_accepted_over_mcp ... ok
+test two_spots_deal_in_two_passes_then_play_in_spot_order_and_the_last_stand_settles ... ok
+test insurance_is_one_offer_summed_over_the_spots_and_is_taken_declined_or_refused ... ok
+test the_hole_card_and_the_dealers_stage_stay_hidden_until_it_is_turned ... ok
+test two_served_sessions_on_one_seed_journal_the_same_and_the_transcript_replays ... ok
+
+test result: ok. 7 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 12.98s
+
+     Running tests/blackjack_statistics.rs (/home/edgedev/.cache/edge-targets/codex-blackjack/debug/deps/blackjack_statistics-32e147e92f43542c)
+
+running 15 tests
+test a_settled_round_reads_with_extra_fields_ignored ... ok
+test an_unturned_hole_card_does_not_read ... ok
+test favourite::a_single_main_is_the_fewest_chips_largest_first ... ok
+test favourite::an_empty_book_has_no_chips_and_covers_nothing ... ok
+test favourite::a_remainder_under_the_smallest_chip_counts_one_more ... ok
+test a_single_dealer_card_does_not_read ... ok
+test favourite::every_target_is_named_in_roster_order ... ok
+test favourite::an_unknown_target_is_refused_by_name ... ok
+test the_worked_round_counts_by_hand ... ok
+test the_reducer_imports_only_card_from_the_rules_crate ... ok
+test edge_histories_count_their_one_round ... ok
+test the_terminal_fixtures_cross_check_their_gross_and_net ... ok
+test figures_over_a_shared_prefix_do_not_depend_on_the_shoe_after_it ... ok
+test the_golden_artifact_is_byte_equal ... ok
+test seeded_sessions_equal_the_independent_fold_at_every_window ... ok
+
+test result: ok. 15 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.36s
+
+     Running tests/book_model.rs (/home/edgedev/.cache/edge-targets/codex-blackjack/debug/deps/book_model-9404b9f81d069b4d)
+
+running 16 tests
+test a_chip_above_the_balance_or_off_the_rail_cannot_be_selected ... ok
+test a_chip_is_clamped_to_the_room_left_under_the_target_limit_then_refused ... ok
+test a_committed_book_is_closed_to_edits_until_it_settles ... ok
+test a_multi_chip_placement_is_all_or_nothing_and_one_undo ... ok
+test a_fresh_model_has_an_open_empty_book_and_the_smallest_chip ... ok
+test a_refusal_names_its_rule_without_writing_its_amount ... ok
+test a_placement_beyond_the_balance_is_refused_and_changes_nothing ... ok
+test double_doubles_every_target_within_its_limit ... ok
+test double_beyond_the_balance_is_refused ... ok
+test a_refused_commit_returns_the_book_to_the_table ... ok
+test placing_puts_the_selected_chip_on_the_target_and_reserves_it_from_the_balance ... ok
+test neighbours_place_one_chip_on_each_wheel_neighbour_as_one_undo ... ok
+test clear_returns_every_stake_and_undo_restores_it ... ok
+test the_balance_follows_the_spendable_amount_the_backend_reports ... ok
+test rebet_restores_the_last_settled_book_only_onto_an_empty_book ... ok
+test remove_takes_one_selected_chip_off_a_target_or_what_is_left ... ok
+
+test result: ok. 16 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/book_parity.rs (/home/edgedev/.cache/edge-targets/codex-blackjack/debug/deps/book_parity-8fd5cc72eb590ff7)
+
+running 2 tests
+test a_chip_above_the_balance_is_not_selected_by_either ... ok
+test the_client_keys_and_the_book_commands_build_equal_books ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.06s
+
+     Running tests/books_outlive.rs (/home/edgedev/.cache/edge-targets/codex-blackjack/debug/deps/books_outlive-2d66dce9a1ffe2b0)
+
+running 4 tests
+test a_carried_layout_comes_back_after_credited_with_its_locked_targets ... ok
+test last_net_sums_the_intents_settlements_and_resets_at_committed ... ok
+test a_deposit_with_a_contract_on_keeps_the_locked_stake_out_of_the_balance ... ok
+test the_new_fields_are_omitted_when_empty ... ok
+
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/browser_socket.rs (/home/edgedev/.cache/edge-targets/codex-blackjack/debug/deps/browser_socket-f7ae070cdb72c9d5)
+
+running 7 tests
+test a_seed_file_that_is_not_32_bytes_of_hex_is_refused ... ok
+test a_ping_message_keeps_the_socket_alive_without_reaching_the_core ... ok
+test a_foreign_host_or_origin_is_refused_before_the_upgrade ... ok
+test a_refusal_over_the_socket_is_a_value_and_a_malformed_call_is_an_error ... ok
+test a_browser_session_places_on_17_commits_and_reads_its_settlement_over_the_socket ... ok
+test one_script_over_the_socket_and_over_mcp_gives_equal_canonical_journals ... ok
+test a_socket_must_authenticate_first_and_within_five_seconds ... ok
+
+test result: ok. 7 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 5.73s
+
+     Running tests/cadence.rs (/home/edgedev/.cache/edge-targets/codex-blackjack/debug/deps/cadence-51488826bc135c64)
+
+running 8 tests
+test the_browsers_test_fixture_is_the_served_table ... ok
+test the_cadence_is_labelled_with_its_capture ... ok
+test the_portrait_camera_to_the_wheel_is_cm36s_phone_reference_at_each_rate ... ok
+test the_reveal_to_the_result_is_cm36s_measured_reference_at_each_rate ... ok
+test the_result_collection_and_rebet_window_are_cm36s_measured_reference_at_each_rate ... ok
+test the_return_and_bets_open_are_cm36s_measured_reference_at_each_rate ... ok
+test the_balls_beats_are_cm36s_measured_reference_at_each_rate ... ok
+test every_round_is_stamped_with_its_reveal_inside_the_measured_result_range ... ok
+
+test result: ok. 8 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 8.14s
+
+     Running tests/card_protocol.rs (/home/edgedev/.cache/edge-targets/codex-blackjack/debug/deps/card_protocol-78abdf1218e81ede)
+
+running 3 tests
+test a_table_without_cards_has_neither_key_in_its_snapshot ... ok
+test the_card_events_serialize_as_the_spec_writes_them ... ok
+test dealt_and_turned_cards_fold_by_spot_and_the_next_commit_clears_them ... ok
+
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/card_seam.rs (/home/edgedev/.cache/edge-targets/codex-blackjack/debug/deps/card_seam-862b21e6618ab10e)
+
+running 2 tests
+test the_opening_shoe_follows_table_opened ... ok
+test a_book_changed_at_commit_is_announced_then_the_cards_are_stamped_from_the_commit ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.13s
+
+     Running tests/compose.rs (/home/edgedev/.cache/edge-targets/codex-blackjack/debug/deps/compose-697333cbc007ee77)
+
+running 14 tests
+test every_book_tool_is_listed ... ok
+test a_neighbour_count_outside_0_to_9_or_an_unknown_centre_is_refused_as_a_value ... ok
+test a_neighbour_bundle_is_one_edit_and_one_undo ... ok
+test quote_of_a_target_gives_the_tooltip_name_payout_maximum_and_cost ... ok
+test neighbours_wrap_the_wheel_and_keep_0_and_00_apart ... ok
+test a_placement_past_a_maximum_is_refused_with_the_rule_and_the_limit ... ok
+test rebet_reserves_the_previous_book_without_committing ... ok
+test quote_of_a_full_target_says_why_one_more_chip_would_be_refused ... ok
+test a_refusal_reason_writes_no_atomic_amount ... ok
+test remove_takes_one_chip_of_the_selected_value_off_the_target ... ok
+test the_book_quote_names_the_minimum_stake ... ok
+test double_doubles_every_target ... ok
+test double_names_each_target_held_at_its_maximum_and_refuses_when_none_can_grow ... ok
+test clear_empties_the_book_and_undo_restores_it ... ok
+
+test result: ok. 14 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.27s
+
+     Running tests/craps_book.rs (/home/edgedev/.cache/edge-targets/codex-blackjack/debug/deps/craps_book-0a1b5137d91c83a0)
+
+running 4 tests
+test locked_refusal_texts_are_the_terminal_ones ... ok
+test table_rules_refuse_as_values ... ok
+test placing_pressing_and_taking_down_move_the_balance_view ... ok
+test undo_double_clear_and_rebet_follow_the_rule_crate ... ok
+
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.13s
+
+     Running tests/craps_contracts.rs (/home/edgedev/.cache/edge-targets/codex-blackjack/debug/deps/craps_contracts-2fbf177d37ddee35)
+
+running 4 tests
+test a_come_bet_is_renamed_by_the_number_it_travels_to ... ok
+test a_fresh_pass_before_the_point_is_the_same_target_as_after ... ok
+test every_wager_on_the_layout_has_a_target_id ... ok
+test targets_resolve_to_wagers_odds_or_fresh_bets ... ok
+
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/craps_journey.rs (/home/edgedev/.cache/edge-targets/codex-blackjack/debug/deps/craps_journey-824a01c6cac81064)
+
+running 3 tests
+test the_transcript_replays_to_the_same_snapshot_and_journal_with_books_renumbered ... ok
+test an_agent_plays_a_pass_line_through_its_point_over_mcp ... FAILED
+test two_servers_on_one_seed_roll_the_same_dice_from_table_chance ... ok
+
+failures:
+
+---- an_agent_plays_a_pass_line_through_its_point_over_mcp stdout ----
+
+thread 'an_agent_plays_a_pass_line_through_its_point_over_mcp' (4015526) panicked at crates/edge-table-server/tests/craps_journey.rs:36:5:
+assertion `left == right` failed: fold of 0 events differs from the served snapshot after commit
+  left: Object {"balance": Number(0), "book": Object {}, "chip": Null, "history": Array [], "intent": Null, "last_net": Null, "last_run": Null, "phase": String("closed"), "rate": String("normal"), "run": Null, "schema": Number(2), "seq": Number(0), "table": Null, "total_bet": Number(0)}
+ right: Object {"balance": Number(99300), "book": Object {"craps.pass": Number(500), "craps.pass.odds": Number(500)}, "chip": Number(100), "game": Object {"contracts": Array [Object {"bet": String("craps.pass"), "locked": Bool(true), "odds": Object {"locked": Bool(true), "max": Number(500), "placed": Number(500), "ratio": String("2:1"), "target": String("craps.pass.odds")}, "point": Number(10), "stake": Number(500), "target": String("craps.pass"), "working": Bool(true)}], "history": Array [Array [Number(6), Number(1)], Array [Number(4), Number(6)], Array [Number(1), Number(2)], Array [Number(3), Number(2)], Array [Number(6), Number(2)], Array [Number(6), Number(3)], Array [Number(1), Number(5)], Array [Number(3), Number(3)]], "last_roll": Object {"dice": Array [Number(3), Number(3)], "kind": String("neutral"), "total": Number(6)}, "numbers": Object {"10": Number(1500), "11": Number(0), "12": Number(0), "2": Number(0), "3": Number(0), "4": Number(0), "5": Number(0), "6": Number(0), "7": Number(-1000), "8": Number(0), "9": Number(0)}, "point": Number(10), "rolls": Number(8), "toggles": Object {"keep_winners": Bool(false), "off_come_out": Bool(false), "off_next_roll": Bool(false)}, "unavailable": Object {"craps.dont-pass": String("Wait for the come-out roll"), "craps.pass": String("Wait for the come-out roll")}}, "history": Array [Object {"dice": Array [Number(3), Number(3)], "kind": String("neutral"), "point": Number(10), "returns": Array [Object {"gross_return": Number(0), "kind": String("unresolved"), "net": Number(0), "odds": Number(500), "stake": Number(500), "target": String("craps.pass")}, Object {"gross_return": Number(0), "kind": String("loss"), "net": Number(-100), "odds": Number(0), "stake": Number(100), "target": String("craps.field")}], "total": Number(6)}, Object {"dice": Array [Number(1), Number(5)], "kind": String("neutral"), "point": Number(10), "returns": Array [Object {"gross_return": Number(0), "kind": String("unresolved"), "net": Number(0), "odds": Number(500), "stake": Number(500), "target": String("craps.pass")}, Object {"gross_return": Number(0), "kind": String("loss"), "net": Number(-100), "odds": Number(0), "stake": Number(100), "target": String("craps.field")}], "total": Number(6)}, Object {"dice": Array [Number(6), Number(3)], "kind": String("neutral"), "point": Number(10), "returns": Array [Object {"gross_return": Number(0), "kind": String("unresolved"), "net": Number(0), "odds": Number(500), "stake": Number(500), "target": String("craps.pass")}, Object {"gross_return": Number(200), "kind": String("win"), "net": Number(100), "odds": Number(0), "stake": Number(100), "target": String("craps.field")}], "total": Number(9)}, Object {"dice": Array [Number(6), Number(2)], "kind": String("neutral"), "point": Number(10), "returns": Array [Object {"gross_return": Number(0), "kind": String("unresolved"), "net": Number(0), "odds": Number(500), "stake": Number(500), "target": String("craps.pass")}, Object {"gross_return": Number(0), "kind": String("loss"), "net": Number(-100), "odds": Number(0), "stake": Number(100), "target": String("craps.field")}], "total": Number(8)}, Object {"dice": Array [Number(3), Number(2)], "kind": String("neutral"), "point": Number(10), "returns": Array [Object {"gross_return": Number(0), "kind": String("unresolved"), "net": Number(0), "odds": Number(500), "stake": Number(500), "target": String("craps.pass")}, Object {"gross_return": Number(0), "kind": String("loss"), "net": Number(-100), "odds": Number(0), "stake": Number(100), "target": String("craps.field")}], "total": Number(5)}, Object {"dice": Array [Number(1), Number(2)], "kind": String("neutral"), "point": Number(10), "returns": Array [Object {"gross_return": Number(0), "kind": String("unresolved"), "net": Number(0), "odds": Number(500), "stake": Number(500), "target": String("craps.pass")}, Object {"gross_return": Number(200), "kind": String("win"), "net": Number(100), "odds": Number(0), "stake": Number(100), "target": String("craps.field")}], "total": Number(3)}, Object {"dice": Array [Number(4), Number(6)], "kind": String("point_set"), "point": Number(10), "returns": Array [Object {"gross_return": Number(0), "kind": String("travel"), "net": Number(0), "odds": Number(0), "stake": Number(500), "target": String("craps.pass"), "travelled_to": String("craps.pass")}], "total": Number(10)}, Object {"dice": Array [Number(6), Number(1)], "kind": String("natural"), "point": Null, "returns": Array [Object {"gross_return": Number(1000), "kind": String("win"), "net": Number(500), "odds": Number(0), "stake": Number(500), "target": String("craps.pass")}], "total": Number(7)}], "intent": Null, "last_net": Number(-100), "last_run": Null, "locked": Array [String("craps.pass"), String("craps.pass.odds")], "phase": String("open"), "rate": String("normal"), "run": Null, "schema": Number(2), "seq": Number(84), "table": Object {"backend": String("local"), "cadence": Object {}, "chips": Array [Number(50), Number(100), Number(200), Number(500), Number(2500), Number(10000), Number(50000)], "game": String("craps"), "limits": Object {"stake_quantum": Number(50), "table_limit": Number(10150000)}, "name": String("Craps"), "roster": Object {"artifact": String("craps-roster.json"), "schema": Number(1), "targets": Number(28)}, "runs": Null, "unit": Object {"atomic_per_unit": Number(100), "symbol": String("CMLOC")}}, "total_bet": Number(1000)}
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+
+failures:
+    an_agent_plays_a_pass_line_through_its_point_over_mcp
+
+test result: FAILED. 2 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.76s
+
+error: test failed, to rerun pass `-p edge-table-server --test craps_journey`

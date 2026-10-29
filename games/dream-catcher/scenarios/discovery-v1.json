@@ -1,0 +1,24 @@
+{
+  "id": "discovery-v1",
+  "actions": [
+    {
+      "kind": "wait_for",
+      "selector": "[data-role=loading-screen]",
+      "state": "hidden",
+      "timeout": 60000,
+      "id": "ready",
+      "rea": true
+    },
+    {
+      "kind": "click",
+      "selector": "[data-role=help-button]",
+      "id": "help"
+    },
+    {
+      "kind": "text",
+      "pattern": "Game Rules[\\s\\S]*Payout",
+      "id": "loaded-help",
+      "rea": true
+    }
+  ]
+}

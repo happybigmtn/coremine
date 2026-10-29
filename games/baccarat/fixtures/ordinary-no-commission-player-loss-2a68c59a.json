@@ -1,0 +1,160 @@
+{
+  "schema_version": 2,
+  "game_id": "baccarat",
+  "fixture_id": "baccarat.no-commission.G.player.third-card.loss.normal-demo",
+  "observation_mode": "normal-demo",
+  "configuration": "no-commission",
+  "source_build": "rngbaccara.regular.2a68c59a",
+  "source_sha256": "ac5702bb091187b9281c1e4d01a9d32f3d32e35a98a559483b25c29d5acf7b18",
+  "initial_balance_cents": 100000,
+  "initial_round_number": 0,
+  "fresh_round": {
+    "initial": 0,
+    "final": 1
+  },
+  "shoe_name": "G",
+  "shoe_cards_before": 408,
+  "shoe_cards_after": 403,
+  "shoe_count_provenance": "Before408 derived from416-card configuration minus shown7D and7 burns; after403 is actual GameResult",
+  "betting_policy": {
+    "limits": {
+      "EitherPair": [
+        100,
+        250000
+      ],
+      "Player": [
+        100,
+        1000000
+      ],
+      "PerfectPair": [
+        50,
+        10000
+      ],
+      "BankerBonus": [
+        50,
+        50000
+      ],
+      "PlayerPair": [
+        100,
+        250000
+      ],
+      "BankerPair": [
+        100,
+        250000
+      ],
+      "SuperSix": [
+        50,
+        25000
+      ],
+      "PlayerBonus": [
+        50,
+        50000
+      ],
+      "Banker": [
+        100,
+        1000000
+      ],
+      "Tie": [
+        100,
+        250000
+      ]
+    },
+    "coefficients": {
+      "PerfectPair": [
+        1,
+        2
+      ],
+      "BankerBonus": [
+        1,
+        2
+      ],
+      "SuperSix": [
+        1,
+        2
+      ],
+      "PlayerBonus": [
+        1,
+        2
+      ]
+    }
+  },
+  "placements": [
+    {
+      "target_id": "player",
+      "requested_cents": 2500,
+      "effective_cents": 2500,
+      "balance_cents": 97500,
+      "active_cents": 2500
+    }
+  ],
+  "after_place": {
+    "balance_cents": 97500,
+    "active_cents": 2500
+  },
+  "after_submit": {
+    "balance_cents": 97500,
+    "active_cents": 2500
+  },
+  "submitted_bets": [
+    {
+      "target_id": "player",
+      "stake_cents": 2500
+    }
+  ],
+  "hand": {
+    "player": [
+      {
+        "rank": 13,
+        "suit": 1
+      },
+      {
+        "rank": 13,
+        "suit": 2
+      },
+      {
+        "rank": 13,
+        "suit": 0
+      }
+    ],
+    "banker": [
+      {
+        "rank": 5,
+        "suit": 2
+      },
+      {
+        "rank": 2,
+        "suit": 0
+      }
+    ],
+    "winner": "Banker",
+    "natural": false
+  },
+  "wager_settlements": [
+    {
+      "target_id": "player",
+      "stake_cents": 2500,
+      "gross_cents": 0,
+      "net_cents": -2500
+    }
+  ],
+  "settlement": {
+    "gross_cents": 0,
+    "net_cents": -2500,
+    "balance_cents": 97500,
+    "active_cents": 0
+  },
+  "restored_controls": [
+    "REBET",
+    "UNDO"
+  ],
+  "ordinary_continuation": {
+    "repeat": {
+      "balance_cents": 95000,
+      "active_cents": 2500
+    },
+    "undo": {
+      "balance_cents": 97500,
+      "active_cents": 0
+    }
+  }
+}

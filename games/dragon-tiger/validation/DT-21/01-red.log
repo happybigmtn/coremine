@@ -1,0 +1,37 @@
+    Finished `test` profile [unoptimized] target(s) in 0.22s
+     Running tests/dragon_tiger_checkpoint_recovery.rs (/home/edgedev/.cache/edge-targets/dragon-tiger-DT-21/debug/deps/dragon_tiger_checkpoint_recovery-1434803f83078872)
+
+running 9 tests
+test an_opaque_unresolved_right_refuses_commit_without_touching_its_stake ... ok
+test a_refused_recovery_retry_keeps_every_placement_undoable ... FAILED
+test recovery_never_accepts_a_quote_bound_to_the_stale_shoe ... FAILED
+test a_stale_staged_deal_reports_economy_error_then_restores_the_accepted_chain ... ok
+test admission_warning_allows_placement_but_refuses_before_dealing_and_writes_nothing ... ok
+test reopening_twice_continues_the_identity_shoe_and_restores_rebet ... ok
+test an_unsettled_hand_does_not_claim_financial_completion ... ok
+test an_incompatible_unit_never_resumes_or_settles_a_recovery_right_on_open ... ok
+test pending_payment_refuses_the_next_commit_until_resume_succeeds ... ok
+
+failures:
+
+---- a_refused_recovery_retry_keeps_every_placement_undoable stdout ----
+
+thread 'a_refused_recovery_retry_keeps_every_placement_undoable' (2784410) panicked at crates/edge-table-server/tests/dragon_tiger_checkpoint_recovery.rs:582:5:
+the second placement undoes: {"events":[{"command":"undo","intent":null,"kind":"refused","live_limit":null,"reason":"Nothing to undo","rule":"nothing_to_undo","seq":9,"v":2}],"math":{"edges":{"dragon":"3.73%"},"quote_line":[],"session":{"expected_cost":"0","expected_cost_text":"0.00 CMLOC","mining":{"reason":"this node publishes no miner status","status":"unknown"},"net":0,"net_text":"0.00 CMLOC","rounds":0}},"refused":{"live_limit":null,"reason":"Nothing to undo","rule":"nothing_to_undo"},"seq":9,"state":{"balance":99800,"book":{"dragon":200},"chip":50,"game":{"compose":{"admission":null,"legs":{},"notes":[],"refused":{}}},"history":[],"intent":null,"last_net":null,"last_run":null,"phase":"open","rate":"normal","run":null,"schema":2,"seq":9,"shoe":{"burn_card":null,"burned":0,"cut_reached":false,"dealt":0,"decks":8,"remaining":416,"shoe":1,"unseen":{"10":{"C":8,"D":8,"H":8,"S":8},"2":{"C":8,"D":8,"H":8,"S":8},"3":{"C":8,"D":8,"H":8,"S":8},"4":{"C":8,"D":8,"H":8,"S":8},"5":{"C":8,"D":8,"H":8,"S":8},"6":{"C":8,"D":8,"H":8,"S":8},"7":{"C":8,"D":8,"H":8,"S":8},"8":{"C":8,"D":8,"H":8,"S":8},"9":{"C":8,"D":8,"H":8,"S":8},"A":{"C":8,"D":8,"H":8,"S":8},"J":{"C":8,"D":8,"H":8,"S":8},"K":{"C":8,"D":8,"H":8,"S":8},"Q":{"C":8,"D":8,"H":8,"S":8}}},"table":{"backend":"local","cadence":{"offsets_ms":{"dealt_dragon":400,"dealt_tiger":1275,"new_shoe":4705,"outcome_determined":2170,"shoe":4170,"turned_dragon":865,"turned_tiger":1580},"order":["accepted","dealt dragon","turned dragon","dealt tiger","turned tiger","outcome_determined","settled","credited","shoe"],"source":"placeholder: order only; DT-07 replaces it with the measured cadence"},"chips":[50,100,200,500,2500,10000,50000],"game":"dragon-tiger","limits":{"stake_quantum":50,"table_limit":1150000},"name":"Meridian Dragon Tiger","roster":{"artifact":"dragon-tiger-roster.json","schema":2,"targets":4},"runs":null,"unit":{"atomic_per_unit":100,"symbol":"CMLOC"}},"total_bet":200}}
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+---- recovery_never_accepts_a_quote_bound_to_the_stale_shoe stdout ----
+
+thread 'recovery_never_accepts_a_quote_bound_to_the_stale_shoe' (2784417) panicked at crates/edge-table-server/tests/dragon_tiger_checkpoint_recovery.rs:535:5:
+assertion `left == right` failed: the competing hand's two cards are out of the public shoe: {"events":[{"command":"commit","intent":null,"kind":"refused","live_limit":null,"reason":"The shoe was recovered; quote the book again before dealing","rule":"quote_changed","seq":7,"v":2}],"math":{"edges":{"dragon":"3.73%"},"quote_line":[],"session":{"expected_cost":"0","expected_cost_text":"0.00 CMLOC","mining":{"reason":"this node publishes no miner status","status":"unknown"},"net":0,"net_text":"0.00 CMLOC","rounds":0}},"refused":{"live_limit":null,"reason":"The shoe was recovered; quote the book again before dealing","rule":"quote_changed"},"seq":7,"state":{"balance":99900,"book":{"dragon":100},"chip":50,"game":{"compose":{"admission":null,"legs":{},"notes":[],"refused":{}}},"history":[],"intent":null,"last_net":null,"last_run":null,"phase":"open","rate":"normal","run":null,"schema":2,"seq":7,"shoe":{"burn_card":null,"burned":0,"cut_reached":false,"dealt":0,"decks":8,"remaining":416,"shoe":1,"unseen":{"10":{"C":8,"D":8,"H":8,"S":8},"2":{"C":8,"D":8,"H":8,"S":8},"3":{"C":8,"D":8,"H":8,"S":8},"4":{"C":8,"D":8,"H":8,"S":8},"5":{"C":8,"D":8,"H":8,"S":8},"6":{"C":8,"D":8,"H":8,"S":8},"7":{"C":8,"D":8,"H":8,"S":8},"8":{"C":8,"D":8,"H":8,"S":8},"9":{"C":8,"D":8,"H":8,"S":8},"A":{"C":8,"D":8,"H":8,"S":8},"J":{"C":8,"D":8,"H":8,"S":8},"K":{"C":8,"D":8,"H":8,"S":8},"Q":{"C":8,"D":8,"H":8,"S":8}}},"table":{"backend":"local","cadence":{"offsets_ms":{"dealt_dragon":400,"dealt_tiger":1275,"new_shoe":4705,"outcome_determined":2170,"shoe":4170,"turned_dragon":865,"turned_tiger":1580},"order":["accepted","dealt dragon","turned dragon","dealt tiger","turned tiger","outcome_determined","settled","credited","shoe"],"source":"placeholder: order only; DT-07 replaces it with the measured cadence"},"chips":[50,100,200,500,2500,10000,50000],"game":"dragon-tiger","limits":{"stake_quantum":50,"table_limit":1150000},"name":"Meridian Dragon Tiger","roster":{"artifact":"dragon-tiger-roster.json","schema":2,"targets":4},"runs":null,"unit":{"atomic_per_unit":100,"symbol":"CMLOC"}},"total_bet":100}}
+  left: (Number(416), Number(0), Number(1))
+ right: (Number(414), Number(2), Number(1))
+
+
+failures:
+    a_refused_recovery_retry_keeps_every_placement_undoable
+    recovery_never_accepts_a_quote_bound_to_the_stale_shoe
+
+test result: FAILED. 7 passed; 2 failed; 0 ignored; 0 measured; 0 filtered out; finished in 2.00s
+
+error: test failed, to rerun pass `-p edge-table-server --test dragon_tiger_checkpoint_recovery`

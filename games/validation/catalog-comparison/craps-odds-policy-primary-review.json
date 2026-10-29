@@ -1,0 +1,34 @@
+{
+  "reviewer": "adversarial",
+  "review_authority": "Primary-agent self-review; no independent qualification claim",
+  "finding_id": "AUD-010",
+  "findings": [],
+  "change": "Held replay and interactive odds use Wager.odds_limit(),1x principal; increment rejection compares against remaining cap before mutation or undo recording",
+  "attacks_verified": [
+    "All24 parent/point combinations accept0/50/99/100c attached odds on100c base and reject negative,101,300,600 and maximum-i64 odds",
+    "All24 loaded parent contracts accept two50c keyboard increments, reject the next without debit or undo, display an addressable parent chip at its own point, remove odds and undo each prior edit",
+    "Literal local take/lay gross returns500/450/420 and350/366/383 with100c base+100c odds reconcile receipts and balances across all24 families",
+    "An externally mutated over-cap fixture is rejected before replay; maximum-i64 interactive increment is rejected without overflow or edit",
+    "Original ordinary fixtures are byte-identical to predecessor input hashes;64 packaged process scenarios and374 rendered checks retain their exact scope"
+  ],
+  "candidate": {
+    "binary_sha256": "e0f183b91674120bd552e4a04b09479c195235627cdcaa91265c6a0aec5c277e",
+    "source_and_tests_digest": "756e8dbc0440ef3a1541584389c22d666437b4b59df7cbc092e8cf284390af8a",
+    "guarded_inputs": 187,
+    "named_tests": 173,
+    "process_scenarios": 64,
+    "semantic_frame_checks": 374,
+    "kernel_pty_cases": 48,
+    "index": "games/validation/index.json"
+  },
+  "residual_risks": [
+    "No new ordinary odds settlement or1x boundary server witness was acquired; declared local policy does not prove every provider configuration",
+    "Fractional cent take/lay rounding remains local; AUD-006 contradictory late balance remains unresolved",
+    "Newer rngcraps.6bbff499 touch placement is separately identified and lacks a submitted roll or settlement",
+    "Production authority, economics and onchain integration are gated; this increment does not establish full fidelity"
+  ],
+  "testing_gaps": [
+    "No newly admitted ordinary initial-odds fixture; initial-odds regression cases are synthetic",
+    "No independent source or presentation reviewer ran against this successor; historical reports remain tied to older candidates"
+  ]
+}

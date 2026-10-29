@@ -1,0 +1,153 @@
+   Compiling edge-table-server v0.1.0 (/home/edgedev/Projects/edge-worktrees/lb-LB-11/crates/edge-table-server)
+    Finished `test` profile [unoptimized] target(s) in 4.48s
+     Running tests/game_seam.rs (/home/edgedev/.cache/edge-targets/lb-LB-11/debug/deps/game_seam-080eee1e461192f3)
+
+running 4 tests
+test a_game_without_statistics_refuses_them_and_a_favourite_stays_with_its_game ... ok
+test ultra_at_a_table_without_runs_names_the_economys_runs_reason ... ok
+test statistics_and_favourite_edits_need_an_open_table_and_the_list_does_not ... ok
+test a_stub_game_registers_through_the_seam_and_plays_on_the_local_ledger ... ok
+
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.27s
+
+     Running tests/lightning_baccarat_book.rs (/home/edgedev/.cache/edge-targets/lb-LB-11/debug/deps/lightning_baccarat_book-5dd7eca369f8a432)
+
+running 21 tests
+test a_committed_book_closes_bets_until_released ... ok
+test a_favourite_onto_a_non_empty_book_adds_to_it_as_one_undo_step ... ok
+test a_favourite_onto_an_empty_book_is_one_undo_step ... ok
+test a_favourite_that_would_pass_a_limit_changes_nothing ... ok
+test a_one_chip_moves_the_total_bet_by_its_stake_and_the_balance_by_stake_and_fee ... ok
+test a_placement_the_balance_cannot_cover_with_its_fee_is_refused ... ok
+test clear_refunds_stakes_and_fees ... ok
+test a_placement_over_a_spots_limit_is_refused_not_clipped ... ok
+test double_doubles_every_stake_as_one_edit ... ok
+test early_in_the_shoe_a_pair_needs_no_main_bet ... ok
+test double_past_a_limit_or_the_balance_is_refused_whole ... ok
+test every_one_of_the_seven_chips_selects_and_nothing_else_does ... ok
+test the_second_placement_after_a_deposit_and_an_undo_uses_the_new_spendable ... ok
+test place_puts_n_chips_on_a_spot_as_one_edit_and_names_every_target ... ok
+test rebet_places_the_last_book_on_an_empty_felt_as_one_edit ... ok
+test neighbours_are_not_at_this_table ... ok
+test late_in_the_shoe_a_pair_holds_at_most_a_fifth_of_the_main_bets ... ok
+test rebet_needs_an_empty_book_and_a_previous_one ... ok
+test late_shoe_flips_on_the_coup_the_crate_first_refuses_an_over_fifth_pair ... ok
+test remove_takes_one_chip_or_what_is_left_and_refunds_its_fee ... ok
+test undo_steps_back_one_edit_at_a_time_then_refuses ... ok
+
+test result: ok. 21 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+
+     Running tests/lightning_baccarat_cadence.rs (/home/edgedev/.cache/edge-targets/lb-LB-11/debug/deps/lightning_baccarat_cadence-9e744c095d34c490)
+
+running 6 tests
+test the_table_has_normal_and_refuses_turbo_and_ultra ... ok
+test the_cadence_names_the_measured_bands_and_labels_edges_own_values ... ok
+test the_web_fixture_is_the_served_cadence ... ok
+test every_served_normal_number_lies_inside_its_measured_row ... ok
+test every_composed_coup_lies_inside_the_rows_of_its_branch ... ok
+test every_dealt_coup_is_stamped_at_the_beats_of_its_shape ... ok
+
+test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 39.55s
+
+     Running tests/lightning_baccarat_commit.rs (/home/edgedev/.cache/edge-targets/lb-LB-11/debug/deps/lightning_baccarat_commit-d3fc3a097ca9cceb)
+
+running 3 tests
+test after_a_commit_the_snapshot_clears_the_charges_and_the_history_holds_the_whole_coup ... ok
+test an_unsettled_coup_reveals_its_cards_but_claims_no_settlement_and_the_owed_return_is_paid_first ... ok
+test the_opening_cards_land_player_banker_player_banker_and_turn_player_first ... ok
+
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 40.42s
+
+     Running tests/lightning_baccarat_coup.rs (/home/edgedev/.cache/edge-targets/lb-LB-11/debug/deps/lightning_baccarat_coup-9accc6ace2924eb9)
+
+running 5 tests
+test the_table_is_listed_open_with_the_shared_shoe_runs_line_and_opens_with_its_chips ... ok
+test a_tie_book_is_refused_as_a_value_and_the_book_stays ... ok
+test an_agent_places_quotes_and_deals_a_coup_and_reads_every_public_fact ... ok
+test one_seed_gives_two_servers_the_same_shoe_and_charges_and_the_rebuilt_table_deals_them ... ok
+test the_transcript_replays_to_the_same_snapshot_and_journal ... ok
+
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 18.31s
+
+     Running tests/lightning_baccarat_coups.rs (/home/edgedev/.cache/edge-targets/lb-LB-11/debug/deps/lightning_baccarat_coups-dcebb8e3bccd1306)
+
+running 1 test
+test a_thousand_coups_pay_the_crates_pay_on_the_published_round_and_match_the_rebuilt_table has been running for over 60 seconds
+test a_thousand_coups_pay_the_crates_pay_on_the_published_round_and_match_the_rebuilt_table ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1299.47s
+
+     Running tests/lightning_baccarat_favourites.rs (/home/edgedev/.cache/edge-targets/lb-LB-11/debug/deps/lightning_baccarat_favourites-1308cd3ddf7f2f0e)
+
+running 4 tests
+test a_saved_current_book_lists_game_metadata_without_changing_the_felt ... ok
+test a_saved_book_that_exceeds_a_target_limit_or_fee_inclusive_balance_is_refused_whole ... ok
+test a_listed_saved_book_places_on_empty_or_occupied_felt_as_one_edit_and_preserves_rebet ... ok
+test an_early_saved_pair_book_is_rechecked_against_the_current_late_shoe ... ok
+
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+
+     Running tests/lightning_baccarat_probe.rs (/home/edgedev/.cache/edge-targets/lb-LB-11/debug/deps/lightning_baccarat_probe-1b4ec88e3ccb5275)
+
+running 1 test
+test five_hundred_coups_show_no_card_before_its_time_and_every_card_is_the_twins has been running for over 60 seconds
+test five_hundred_coups_show_no_card_before_its_time_and_every_card_is_the_twins ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 2054.62s
+
+     Running tests/lightning_baccarat_refusals.rs (/home/edgedev/.cache/edge-targets/lb-LB-11/debug/deps/lightning_baccarat_refusals-9fcebe1f3e982c58)
+
+running 2 tests
+test every_module_refusal_is_a_known_code_with_edge_text ... ok
+test every_crate_refusal_has_exactly_one_code_and_no_accepted_edit_has_one ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.54s
+
+     Running tests/lightning_baccarat_roads.rs (/home/edgedev/.cache/edge-targets/lb-LB-11/debug/deps/lightning_baccarat_roads-c0e308831f333681)
+
+running 12 tests
+test a_tail_on_the_top_row_moves_the_next_streak_past_occupied_columns ... ok
+test a_tie_only_shoe_keeps_a_first_cell_mark_until_a_side_wins ... ok
+test bead_road_keeps_every_coup_in_chronological_six_row_columns ... ok
+test big_road_starts_a_column_per_streak_without_counting_ties_as_a_streak ... ok
+test colliding_with_a_previous_tail_turns_right_without_overwriting_it ... ok
+test empty_history_has_empty_roads ... ok
+test leading_ties_mark_the_first_winner_and_mid_streak_ties_mark_the_last_entry ... ok
+test dragon_tail_turns_right_at_row_six_and_the_next_streak_starts_at_the_top ... ok
+test once_a_tail_turns_it_stays_horizontal_even_when_the_row_below_is_free ... ok
+test roads_match_the_public_winner_fixtures ... ok
+test serialized_cells_keep_the_public_winner_words_and_tie_count ... ok
+test roads_retain_every_coup_for_all_short_public_winner_sequences ... ok
+
+test result: ok. 12 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.06s
+
+     Running tests/lightning_baccarat_roster.rs (/home/edgedev/.cache/edge-targets/lb-LB-11/debug/deps/lightning_baccarat_roster-820c5818798a1938)
+
+running 7 tests
+test the_table_rules_are_the_published_ones ... ok
+test no_refusal_text_or_displayed_string_carries_a_mark ... ok
+test a_target_quote_names_the_spot_its_payout_and_limits ... ok
+test ids_round_trip_through_the_rules_roster ... ok
+test the_checked_in_artifact_is_the_generated_one ... ok
+test lists_the_five_targets_with_names_payout_lines_and_limits ... ok
+test a_favourite_counts_the_fewest_chips_and_covers_no_numbers ... FAILED
+
+failures:
+
+---- a_favourite_counts_the_fewest_chips_and_covers_no_numbers stdout ----
+
+thread 'a_favourite_counts_the_fewest_chips_and_covers_no_numbers' (2046027) panicked at crates/edge-table-server/tests/lightning_baccarat_roster.rs:139:5:
+assertion failed: facts.numbers.is_empty()
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+
+failures:
+    a_favourite_counts_the_fewest_chips_and_covers_no_numbers
+
+test result: FAILED. 6 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+
+error: test failed, to rerun pass `-p edge-table-server --test lightning_baccarat_roster`
+
+real	57m37.983s
+user	54m26.459s
+sys	0m17.218s

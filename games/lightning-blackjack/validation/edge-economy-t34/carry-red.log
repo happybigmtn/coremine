@@ -1,0 +1,34 @@
+warning: corrupt incremental compilation artifact found at `/home/r/Coding/Evolution-wt/t34/target-local/debug/incremental/evolution_terminal-06kjkzeajhdsq/s-hnb0umzhcs-1h83c4p-working/dep-graph.bin`. This file will automatically be ignored and deleted. If you see this message repeatedly or can provoke it without manually manipulating the compiler's artifacts, please file an issue. The incremental compilation system relies on hardlinks and filesystem locks behaving correctly, and may not deal well with OS crashes, so whatever information you can provide about your filesystem or other state may be very relevant.
+
+warning: `craps-terminal` (bin "evolution-terminal") generated 1 warning
+warning: corrupt incremental compilation artifact found at `/home/r/Coding/Evolution-wt/t34/target-local/debug/incremental/lightning_blackjack_economics-3q6jlj2x8e9kp/s-hnb0un58rr-1p2vgj1-working/dep-graph.bin`. This file will automatically be ignored and deleted. If you see this message repeatedly or can provoke it without manually manipulating the compiler's artifacts, please file an issue. The incremental compilation system relies on hardlinks and filesystem locks behaving correctly, and may not deal well with OS crashes, so whatever information you can provide about your filesystem or other state may be very relevant.
+
+warning: `craps-terminal` (test "lightning_blackjack_economics") generated 1 warning
+    Finished `test` profile [unoptimized] target(s) in 0.11s
+     Running tests/lightning_blackjack_economics.rs (target-local/debug/deps/lightning_blackjack_economics-cf37fb209c48ae83)
+
+running 9 tests
+test carry::a_main_above_the_carry_limit_goes_through_admission ... ok
+
+thread 'carry::stop_and_hold_carries_count_in_a3_and_a4_until_a3_refuses' (34523) panicked at tests/lightning_blackjack_economics.rs:1091:21:
+assertion `left == right` failed: A3 counts 1 open carries of 2·25·L
+  left: Cents(Cents(4951000))
+ right: Cents(Cents(4901000))
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+test carry::stop_and_hold_carries_count_in_a3_and_a4_until_a3_refuses ... FAILED
+test carry::a_void_gives_back_the_carry_its_main_redeemed ... ok
+test carry::a_carry_holds_its_payable_back_from_x_and_is_forfeited_once_at_the_7th_close ... ok
+test carry::a_quote_must_name_the_accounts_open_carry ... ok
+test carry::only_an_offered_carry_of_a_lightning_round_is_booked ... ok
+test carry::the_ledger_books_a_carry_once_and_forfeits_it_only_at_its_last_close ... ok
+test carry::a_carry_redeemed_in_its_last_epoch_is_pre_admitted_after_k_shrinks ... ok
+test carry::a6_prices_each_round_on_its_potential_adjusted_gain ... ok
+
+failures:
+
+failures:
+    carry::stop_and_hold_carries_count_in_a3_and_a4_until_a3_refuses
+
+test result: FAILED. 8 passed; 1 failed; 0 ignored; 0 measured; 21 filtered out; finished in 0.87s
+
+error: test failed, to rerun pass `--test lightning_blackjack_economics`

@@ -1,0 +1,33 @@
+   Compiling craps-terminal v0.1.0 (/home/r/Coding/Evolution-wt/t34)
+warning: unused variable: `chain`
+   --> src/economy/journal/exposure.rs:171:17
+    |
+171 |             let chain =
+    |                 ^^^^^ help: if this is intentional, prefix it with an underscore: `_chain`
+    |
+    = note: `#[warn(unused_variables)]` (part of `#[warn(unused)]`) on by default
+
+warning: `craps-terminal` (lib) generated 1 warning (run `cargo fix --lib -p craps-terminal` to apply 1 suggestion)
+    Finished `test` profile [unoptimized] target(s) in 15.19s
+     Running tests/lightning_blackjack_economics.rs (target-local/debug/deps/lightning_blackjack_economics-cf37fb209c48ae83)
+
+running 1 test
+test carry::many_identities_cannot_grow_reserved_exposure_through_paid_successors_after_shrink ... FAILED
+
+failures:
+
+---- carry::many_identities_cannot_grow_reserved_exposure_through_paid_successors_after_shrink stdout ----
+
+thread 'carry::many_identities_cannot_grow_reserved_exposure_through_paid_successors_after_shrink' (82064) panicked at tests/lightning_blackjack_economics.rs:1237:9:
+assertion `left == right` failed
+  left: Cents(12800)
+ right: Cents(160000)
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+
+failures:
+    carry::many_identities_cannot_grow_reserved_exposure_through_paid_successors_after_shrink
+
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 37 filtered out; finished in 0.64s
+
+error: test failed, to rerun pass `--test lightning_blackjack_economics`

@@ -1,0 +1,98 @@
+{
+  "game": "lightning-baccarat",
+  "scope": "inert first-play coach, public portrait/match ceremony and source-mapped five-target chip board",
+  "updated_utc": "2026-10-14T15:16:01.689418+00:00",
+  "baseline_commit": "539a85961c370dcbdb1c764ba03539e80ba78107",
+  "rea_md_sha256": "6bb53cbc125b8d80bb33a2b34b3678e5c674e64eff00f384bc24efa4ac66effc",
+  "candidate": {
+    "sha256": null,
+    "status": "awaiting root common immutable build"
+  },
+  "specification": {
+    "path": "games/lightning-baccarat/specs/terminal.md",
+    "sha256": "30271569fe4f7902f7b61ea7b89d6e436d89ab4961c0985e094d0659d7699892",
+    "status": "bounded source/storyboard/motion contract, full game remains partial"
+  },
+  "focused_checks": {
+    "command": "cargo test --locked --offline --no-fail-fast (16 targets including --test lightning_baccarat)",
+    "owner": "root shared Cargo queue",
+    "result": "coordinator reports16-test full-suite snapshot PASS for67c1 preview; new18-test contrast/board source checkpoint awaits root queue",
+    "log": "research/evidence/orchestration/craps-relocation-remaining.log",
+    "sha256": "f80868c977276efa57eac80b47eff85d07eb3c7d93416d7bc1e2d71d3524f825",
+    "limit": "prior15-test named log retained; latest full-suite PASS is coordinator reported, no worker Cargo; new board checkpoint uncompiled",
+    "clippy": "OPEN coordinator queue"
+  },
+  "reference": {
+    "script_sha256": "b59d235ba964139672159e2435fa9c20feed54156b999283870fba37f74b1cbb",
+    "configuration": "lightning-baccarat.usd-commission-A",
+    "observation_mode": "normal-demo retained REA6.2",
+    "winning_fixture": "mixed-banker-boost-eight",
+    "contrast_fixture": "mixed-banker-losing-lightning",
+    "storyboard": "research/evidence/lightning-baccarat/parallel-20261014-ceremony/storyboard.json",
+    "source_match_gap_ms": 498.64888191223145,
+    "authority": "exact observed receipts; source path/smoothness and hidden RNG unknown"
+  },
+  "implementation": {
+    "guide": "first local entry;4 independent recorded examples;Esc skip/? replay/e notes;inert example ledger and frozen game clock",
+    "ceremony": "public selected identities back-edge-face320ms;public rank+suit new match symbolic hand-linked strike420ms;tick-only cues;resize/skip/reduced cancels without spending or rearm",
+    "adaptation": "custom original terminal graphics and compressed shared6200ms schedule; no source timing or distribution equivalence",
+    "portrait_correction": "actual67c1 normal132 preview resolves joined banner; sampled turn max50ms/strike max60ms; strict strike cadence and other matrix rows OPEN",
+    "spatial_board": "independent shared BoardState; five spatial targets with configured Lightning ratios/fees/results, finite protected carriers and tick/skip/cancel lifecycle; compilation/runtime OPEN",
+    "red_suit_contrast": {
+      "formula": "sRGB relative luminance (max+.05)/(min+.05)",
+      "old_red_rgb": [
+        220,
+        105,
+        92
+      ],
+      "new_red_rgb": [
+        118,
+        24,
+        36
+      ],
+      "selected_gold_rgb": [
+        218,
+        184,
+        113
+      ],
+      "matched_white_rgb": [
+        235,
+        230,
+        214
+      ],
+      "gold_before": 1.781151,
+      "gold_after": 5.749329,
+      "white_before": 2.705268,
+      "white_after": 8.732261,
+      "status": "source palette calculation only; next candidate actual ANSI RGB/visual verification pending"
+    }
+  },
+  "runtime_acceptance": {
+    "normal64x22": "OPEN",
+    "normal132x40": "OPEN",
+    "reduced64x22": "OPEN",
+    "reduced132x40": "OPEN",
+    "critical_resize": "OPEN",
+    "first_entry_replay_coach": "OPEN",
+    "losing_match": "OPEN",
+    "actual_color_profile": "OPEN",
+    "critical_cadence": "OPEN",
+    "independent_visual_review": "OPEN"
+  },
+  "source_coverage": "ledger unchanged; ordinary Player/Tie/Pair wins,multiwinning strikes,cap allocation,late-shoe clipping and probabilities OPEN",
+  "engine_integration": "DEFERRED",
+  "previews": [
+    {
+      "sha256": "997a6e8113a7385126abc3389a6fae599a17782ec1eb265652f5f5825cefeedc",
+      "capture": "research/evidence/lightning-baccarat/parallel-20261014-ceremony/preview-132.capture.json",
+      "review": "research/evidence/lightning-baccarat/parallel-20261014-ceremony/preview-review.json",
+      "disposition": "REJECTED26col joined-card geometry; critical1980ms/4360ms gaps invalidate motion/cadence; no matrix closure"
+    },
+    {
+      "sha256": "67c1d240aa6462aca07b4fc91609f6cdd5b02181851fe2a147dd120aee3a1e5c",
+      "capture": "research/evidence/lightning-baccarat/parallel-20261014-ceremony/portrait-preview-132.capture.json",
+      "review": "research/evidence/lightning-baccarat/parallel-20261014-ceremony/portrait-preview-review.json",
+      "disposition": "portrait geometry resolved;19/20 automated checks, complete5row9820ms receipt manually confirmed; strict strike cadence and other matrix cells OPEN; weak red contrast/flat board prompted new source checkpoint"
+    }
+  ]
+}

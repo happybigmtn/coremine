@@ -1,0 +1,1305 @@
+   Compiling craps-terminal v0.1.0 (/home/r/Coding/Evolution-wt/t34)
+    Finished `test` profile [unoptimized] target(s) in 27.75s
+     Running unittests src/lib.rs (target-local/debug/deps/craps_terminal-8aa2de21d134f6e3)
+
+running 1 test
+test economy::owner::close_tests::close_b_tick_repays_the_standby_before_the_worked_split_and_claim ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.07s
+
+     Running unittests src/main.rs (target-local/debug/deps/evolution_terminal-2722f5ab82f79ae8)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/american_roulette.rs (target-local/debug/deps/american_roulette-d7ccd5ef7c775d09)
+
+running 20 tests
+test book_edits_are_atomic_and_clear_undo_preserve_debit ... ok
+test changed_wallet_or_book_does_not_consume_the_next_captured_american_round ... ok
+test neighbour_bundle_rejection_and_undo_preserve_the_entire_existing_book ... ok
+test newly_captured_red_black_win_credits_after_precredit_game_result_balance ... ok
+test five_covers_exact_five_returns7_and_has_different_house_edge ... ok
+test reveal_timing_locks_book_no_future_pocket_and_settles_once ... ok
+test continuous_american_capture_rejects_wallet_config_nested_and_equal_cash_rebet_changes ... ok
+test single_and_double_zero_are_distinct_and_excluded_from_all_outside_bets ... ok
+test both_independent_ordinary_fixtures_reconcile_exact_book_and_balance ... ok
+test overlap_literal_returns_reject_aggregate_neutral_wrong_target_and_outcome ... ok
+test zero_mnemonics_require_enter_and_repeat_does_not_place ... ok
+test supported_sizes_have_separate_zero_hits_visible_selected_money_and_safe_menu ... ok
+test american_topology_has159_distinct_targets_and38_distinct_pockets ... ok
+test large_outside_stakes_and_returns_never_clip_into_smaller_money ... ok
+test american_neighbour_windows_preserve_zero_identity_and_wrap_at_every_count ... ok
+test neighbour_menu_previews_total_cost_keeps_query_and_rejects_unaffordable_confirmation ... ok
+test ordinary_canvas_rebet_replays_two_fresh_rounds_without_resetting_wallet_or_book ... ok
+test ordinary_neighbours17_keyboard_bundle_preserves_each_straight_receipt ... ok
+test accepted_and_restored_american_chips_have_visible_bounded_target_local_cues ... ok
+test outside_overlap_keyboard_journey_preserves_six_targets_and_historical_receipt ... ok
+
+test result: ok. 20 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.16s
+
+     Running tests/american_roulette_grid.rs (target-local/debug/deps/american_roulette_grid-3cac72904ef1ec32)
+
+running 9 tests
+test wide_boundary_amounts_fit_in_full_or_keep_only_the_marker ... ok
+test boundary_mouse_bets_only_its_own_target_and_resize_preserves_accounting ... ok
+test wide_table_uses_continuous_grid_and_spare_rows_for_complete_boundary_amounts ... ok
+test physical_number_sweep_crosses_the_actual_splits_and_corners_without_debit ... ok
+test neighbour_context_previews_complete_members_cost_and_rejection_without_debit ... ok
+test board_column_commands_match_menu_without_aliasing_corner_commands ... ok
+test host_vim_matches_spatial_arrows_and_guide_footer_preserve_live_book ... ok
+test american_zero_junctions_and_every_enabled_target_are_reachable_and_distinct ... ok
+test every_target_has_a_unique_visible_anchor_and_exact_members_at_both_sizes ... ok
+
+test result: ok. 9 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.96s
+
+     Running tests/baccarat.rs (target-local/debug/deps/baccarat-cc672d791701fd77)
+
+running 24 tests
+test all_enabled_side_bet_economics_follow_help_matrix ... ok
+test empty_submission_keeps_preview_receipt_rng_and_controls_without_a_round ... ok
+test banker_third_card_matrix_matches_captured_help ... ok
+test configuration_switch_uses_separate_shoes_and_commission_focus_is_visible ... ok
+test held_enter_does_not_duplicate_menu_confirmation_and_current_focus_restores ... ok
+test bankroll_edit_controls_and_table_sessions_restore ... ok
+test free_hand_preserves_paid_prefilter_repeat_book_and_zero_wager_receipt ... ok
+test natural_stops_both_hands_and_deal_order_is_player_banker ... ok
+test main_commission_no_commission_and_tie_accounting ... ok
+test keyboard_menu_highlights_then_places_once_and_motion_locks_bets ... ok
+test held_financial_shortcuts_cannot_mutate_preview_or_skip_multiple_hands ... ok
+test quote_truncation_wallet_gates_and_supplied_policy_do_not_infer_card_threshold ... ok
+test partial_double_is_main_first_one_undo_and_repeat_keeps_original_preview_authority ... ok
+test reducing_main_wager_cannot_leave_an_illegal_side_book ... ok
+test supplied_limits_clamp_previews_and_unaffordable_double_is_atomic ... ok
+test reduced_motion_and_normal_skip_use_same_seeded_outcome_once ... ok
+test mixed_capture_rejects_tampered_stage_target_policy_submission_and_payout ... ok
+test compact_menu_exposes_effective_increment_before_confirming_and_keeps_book_controls ... ok
+test captured_flip_order_reveals_player_pair_before_banker_faces ... ok
+test ordinary_player_loss_capture_matches_native_keyboard_journey ... ok
+test impact_reveal_has_backs_public_faces_result_hold_and_one_settlement ... ok
+test capped_preview_keyboard_undo_submission_refund_and_receipt_are_separate ... ok
+test all_ten_targets_keyboard_reachable_and_layouts_render ... ok
+test ordinary_clipped_perfect_pair_book_replays_third_card_loss_and_per_wager_receipt ... ok
+
+test result: ok. 24 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.09s
+
+     Running tests/baccarat_board_anchors.rs (target-local/debug/deps/baccarat_board_anchors-be43cbe2ce3e8549)
+
+running 4 tests
+test no_commission_super_six_has_its_own_middle_chip ... ok
+test mixed_main_and_every_standard_side_target_keep_independent_board_chips ... ok
+test board_cue_belongs_to_accepted_target_and_survives_book_cursor_changes ... ok
+test public_winner_collects_losses_while_holding_money_until_captured_credit ... ok
+
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.09s
+
+     Running tests/baccarat_chip_collection.rs (target-local/debug/deps/baccarat_chip_collection-7da45e509a68209f)
+
+running 3 tests
+test synthetic_large_side_profit_falls_back_to_tokens_without_overwriting_neighbors ... ok
+test synthetic_main_tie_refunds_show_principal_without_profit ... ok
+test captured_four_target_chips_collect_before_credit_and_profit_stays_on_player ... ok
+
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.05s
+
+     Running tests/baccarat_economy.rs (target-local/debug/deps/baccarat_economy-b02447a6743bafa4)
+
+running 14 tests
+test a_free_hand_emits_nothing ... ok
+test an_economy_failure_at_space_deals_nothing_and_keeps_the_chips ... ok
+test the_book_rules_refuse_what_the_table_would_not_submit ... ok
+test a_capture_replay_emits_nothing ... ok
+test journey_reconciles_after_every_key ... ok
+test previews_need_a_wallet_and_a_book ... ok
+test a_trimmed_submission_quotes_and_accepts_exactly_the_submitted_book ... ok
+test space_settles_inside_the_deal_and_the_reveal_moves_no_money ... ok
+test an_economy_failure_after_acceptance_keeps_the_dealt_book_as_a_payable ... ok
+test side_bets_earn_nothing_locally ... ok
+test a_late_shoe_coup_quotes_the_shoe_it_is_dealt_from ... ok
+test side_bets_are_refused_a8_on_a_mainnet_economy ... ok
+test the_book_rules_agree_with_the_submission_pass ... ok
+test commission_cents_truncate_in_the_quote_and_the_settlement ... ok
+
+test result: ok. 14 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 4.21s
+
+     Running tests/baccarat_effect_preservation.rs (target-local/debug/deps/baccarat_effect_preservation-e11c0f188288b6bf)
+
+running 2 tests
+test settlement_fade_preserves_last_banner_contrast_and_new_target_cue ... ok
+test generic_deal_effect_preserves_reserved_chip_identity_and_color ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.03s
+
+     Running tests/baccarat_four_target.rs (target-local/debug/deps/baccarat_four_target-5c8bd8ade8ea4662)
+
+running 2 tests
+test aggregate_neutral_return_reassignment_cannot_forge_the_captured_wagers ... ok
+test ordinary_four_target_hand_preserves_each_return_and_the_whole_repeat_book ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.02s
+
+     Running tests/baccarat_mixed_banker.rs (target-local/debug/deps/baccarat_mixed_banker-a297ba295e0e7d89)
+
+running 5 tests
+test banker_capture_refuses_incomplete_book_and_neutral_receipt_reallocation ... ok
+test returning_to_a_completed_table_does_not_replay_the_winner_arrival ... ok
+test captured_mixed_commission_banker_win_keeps_public_credit_and_receipt_boundaries ... ok
+test accepted_wager_cues_follow_target_amounts_and_cancel_without_rearming ... ok
+test real_casino_host_keeps_baccarat_deal_and_shared_controls_visible ... ok
+
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.28s
+
+     Running tests/baccarat_no_commission.rs (target-local/debug/deps/baccarat_no_commission-f55d57bb0750f39b)
+
+running 4 tests
+test synthetic_banker_six_and_super_six_accounting_stays_separate_from_observed_loss ... ok
+test captured_g_configuration_cannot_be_replayed_on_commission_or_another_shoe ... ok
+test face_down_slots_do_not_reveal_whether_player_will_draw_a_third_card ... ok
+test ordinary_g_player_loss_replays_the_correct_shoe_and_restored_controls ... ok
+
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.03s
+
+     Running tests/baccarat_reset.rs (target-local/debug/deps/baccarat_reset-1dad71c69d761f43)
+
+running 4 tests
+test displayed_credit_is_once_only_and_does_not_restore_controls ... ok
+test skip_and_reduced_motion_conserve_credit_before_and_after_collection ... ok
+test third_card_presence_total_and_bonus_wait_for_public_boundaries ... ok
+test collection_redraw_resize_and_catch_up_preserve_public_receipt ... ok
+
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.03s
+
+     Running tests/baccarat_source_grid.rs (target-local/debug/deps/baccarat_source_grid-7d0e93abf9d98dff)
+
+running 2 tests
+test resize_reprojects_grid_without_changing_wager_identity_or_public_credit ... ok
+test all_ten_chips_follow_observed_four_three_three_topology_and_public_winners ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.05s
+
+     Running tests/baccarat_table_preservation.rs (target-local/debug/deps/baccarat_table_preservation-401f22912ef1b0f5)
+
+running 2 tests
+test minimum_width_chip_rack_keeps_all_seven_keyboard_choices_visible ... ok
+test animated_deal_keeps_named_targets_and_borders_while_totals_remain_public_only ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.04s
+
+     Running tests/baccarat_ten_targets.rs (target-local/debug/deps/baccarat_ten_targets-b5efbfa78f52881f)
+
+running 2 tests
+test fresh_shoe_cannot_forge_burn_counts_or_bypass_recorded_book_validation ... ok
+test ordinary_ten_target_book_keeps_two_winner_clusters_and_all_ten_receipts ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.04s
+
+     Running tests/baccarat_timing.rs (target-local/debug/deps/baccarat_timing-137f260290e8d4ae)
+
+running 2 tests
+test ordinary_pacing_preserves_every_disclosure_and_a_readable_result_hold ... ok
+test skip_any_presentation_phase_keeps_one_receipt_and_the_same_money ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+
+     Running tests/blackjack.rs (target-local/debug/deps/blackjack-00025196453beffa)
+
+running 40 tests
+test cash_out_fixture_and_stale_public_offers_reject_before_credit ... ok
+test double_fixture_rejects_missing_misordered_unused_cards_and_wrong_additional_money ... ok
+test economy::a_split_then_double_hand_journals_one_book_and_reconciles_after_every_key ... ok
+test economy::a_settlement_failure_keeps_the_book_as_a_payable_until_space_settles_it ... ok
+test economy::previews_quote_the_book_without_committing_it ... ok
+test economy::a_split_above_the_priced_ceiling_is_disabled_with_its_reason ... ok
+test hit_bust_projection_rejects_missing_literal_rows_draws_and_extra_decisions ... ok
+test malformed_capture_decisions_or_payouts_are_rejected ... ok
+test multiseat_projection_rejects_actor_reallocation_draws_rows_and_wrong_books ... ok
+test native_motion_and_reduced_motion_have_same_ordinary_settlement ... ok
+test natural_exact_fraction_and_actor_receipts_reject_rounded_or_neutral_corruption ... ok
+test economy::a_refused_book_keeps_its_chips_on_the_table ... ok
+test economy::a_round_the_opening_cards_decide_settles_at_the_deal ... ok
+test economy::cash_out_writes_one_settled_with_the_cash_out_gross ... ok
+test economy::insurance_is_a_stake_added_to_the_book ... ok
+test opening_focus_follows_each_seat_and_compact_overview_preserves_every_position ... ok
+test economy::a_capture_replay_draws_no_chance_and_emits_nothing ... ok
+test ordinary_receipt_bound_loss_reconciles_and_cannot_fall_back_to_rng ... ok
+test hidden_hole_rank_suit_color_and_total_do_not_change_public_render ... ok
+test economy::a_double_above_the_available_chips_is_disabled_with_its_reason ... ok
+test ordinary_double_keyboard_debit_draw_privacy_and_transport_settlement ... ok
+test shared_keyboard_mnemonics_highlight_then_enter_places_once ... ok
+test synthetic_cash_out_mixed_hands_sides_and_ordinary_decisions_remain_independent ... ok
+test synthetic_double_arrival_finishes_dealer_and_preserves_exact_cents ... ok
+test public_cash_out_offer_does_not_depend_on_hidden_hole_and_lightning_opts_out ... ok
+test synthetic_pair_and_triple_categories_use_profit_ratios ... ok
+test synthetic_split_arrivals_do_not_reveal_either_new_card_early ... ok
+test synthetic_successful_decisions_invalidate_supplied_cash_out_quotes ... ok
+test synthetic_two_hands_share_dealer_and_settle_independently ... ok
+test ordinary_hit_bust_keyboard_public_order_and_exact_zero_return ... ok
+test economy::blackjack_earns_no_edge_locally_and_is_refused_a8_on_mainnet ... ok
+test persistent_finances_are_visible_before_during_and_after_captured_hand ... ok
+test ordinary_cash_out_keyboard_offer_acceptance_and_later_reveal_match_receipt ... ok
+test synthetic_mixed_main_sides_split_double_and_hit_keep_exact_shared_dealer_book ... ok
+test economy::the_stand_settles_before_the_first_frame_and_the_reveal_only_projects ... ok
+test ordinary_five_seat_split_safe_hit_keyboard_actor_cards_and_receipts ... ok
+test hit_bust_marker_and_card_cue_depend_only_on_public_cards_and_expire_on_resize ... ok
+test public_natural_badge_cue_expires_and_never_rearms_after_resize_or_redraw ... ok
+test ordinary_five_seat_natural_push_public_reveal_exact_return_and_inspection ... ok
+test economy::the_quote_prices_every_split_double_and_insurance_the_seats_can_add ... ok
+
+test result: ok. 40 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.40s
+
+     Running tests/blackjack_split_disclosure.rs (target-local/debug/deps/blackjack_split_disclosure-8a737514fe230ac8)
+
+running 6 tests
+test split_normal_reduced_and_skip_keep_literal_receipts_and_wallet_dispute ... ok
+test split_public_soft_total_and_exact_stake_fit_narrow_wide_column ... ok
+test synthetic_split_mixed_book_is_unchanged_by_public_projection ... ok
+test split_redraw_resize_and_locked_keys_preserve_stakes_and_next_actor ... ok
+test hidden_split_rank_color_and_future_count_cannot_change_public_buffer ... ok
+test split_known_faces_precede_each_replacement_and_ready_actor ... ok
+
+test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.04s
+
+     Running tests/boosted_economy.rs (target-local/debug/deps/boosted_economy-8cf87e45b73c76bc)
+
+running 13 tests
+test free_hands_and_capture_replays_emit_no_event ... ok
+test validate_book_accepts_exactly_what_settle_book_settles ... ok
+test the_tie_is_unavailable_at_current_house_capacity ... ok
+test an_economy_failure_at_space_draws_nothing_and_keeps_the_chips ... ok
+test the_tables_share_the_one_wallet ... ok
+test a_short_shoe_is_reshuffled_before_the_quote ... ok
+test a_banker_at_97_700_cents_is_unpriced_because_the_round_cap_may_bind ... ok
+test journeys_reconcile_after_every_key_and_settle_inside_the_deal ... ok
+test the_quote_conditions_on_the_shoe_the_coup_is_dealt_from ... ok
+test an_economy_failure_after_acceptance_keeps_the_drawn_book_as_a_payable ... ok
+test a_book_that_would_fail_settlement_is_refused_before_accept ... ok
+test a_refusal_keeps_the_chips_reserved_and_shows_in_red ... ok
+test every_accepted_keyboard_book_settles ... ok
+
+test result: ok. 13 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 48.94s
+
+     Running tests/boosted_model_economics.rs (target-local/debug/deps/boosted_model_economics-2b1d1f81b7ff238a)
+
+running 7 tests
+test round_cap_divides_pro_rata_with_largest_remainder_cent ... ok
+test single_wager_over_the_cap_pays_exactly_the_cap ... ok
+test pair_uses_only_its_own_selected_cards_with_every_copy_counting ... ok
+test models_only_accept_weighted_counts_and_values ... ok
+test every_exact_edge_is_positive_and_non_pair_edges_are_at_most_five_percent ... ok
+test lightning_generator_reproduces_exact_model_economics ... ok
+test golden_generator_reproduces_exact_model_economics ... ok
+
+test result: ok. 7 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 6.72s
+
+     Running tests/boosted_presentation.rs (target-local/debug/deps/boosted_presentation-37330e84ea54c4df)
+
+running 4 tests
+test resize_and_undo_cancel_cues_without_creating_financial_changes ... ok
+test rejected_placements_never_animate_or_debit_after_layout_is_initialized ... ok
+test chips_after_settlement_only_animate_live_amount_in_the_wide_split_board ... ok
+test accepted_chips_emphasize_only_their_amounts_and_expire_in_both_variants ... ok
+
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.11s
+
+     Running tests/card_arrivals.rs (target-local/debug/deps/card_arrivals-3bbc3f175a993ba6)
+
+running 3 tests
+test wrapped_compact_card_slots_keep_tens_and_concealed_identity_private ... ok
+test lightning_compact_new_card_uses_same_isolated_regions_and_public_colors ... ok
+test captured_double_new_card_pulses_alone_preserving_red_suits_then_expires ... ok
+
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.02s
+
+     Running tests/casino.rs (target-local/debug/deps/casino-5357dc3af86d20f7)
+
+running 12 tests
+test elapsed_before_resume_stays_with_paused_menu_and_theme_commit_is_explicit ... ok
+test lightning_first_entry_guide_survives_host_menus_without_spending_or_advancing ... ok
+test game_selector_preserves_sessions_and_pauses_inactive_presentation ... ok
+test catalog_availability_matches_implemented_clients ... ok
+test baccarat_selector_request_is_consumed_before_resuming ... ok
+test baccarat_mixed_keyboard_book_survives_switching_and_settles_once ... ok
+test long_bet_menu_keeps_wallet_and_exposure_visible_without_spending ... ok
+test chip_popup_has_identical_cells_in_both_game_contexts ... ok
+test global_theme_chooser_preserves_book_clock_and_input_meaning ... ok
+test host_footer_preserves_compact_game_control_words ... ok
+test every_enabled_catalog_session_uses_shared_input_and_keeps_its_book ... ok
+test compact_host_keeps_local_controls_and_global_controls_readable ... ok
+
+test result: ok. 12 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.80s
+
+     Running tests/compact_labels.rs (target-local/debug/deps/compact_labels-01d970b3602de1a8)
+
+running 3 tests
+test numbered_arrival_effect_does_not_flash_the_compact_paytable ... ok
+test dragon_complete_denominations_agree_with_chip_confirmation_and_actual_debit ... ok
+test mega_full_paytable_survives_purchase_public_reveal_and_each_winning_card_receipt ... ok
+
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.08s
+
+     Running tests/craps_board_capture.rs (target-local/debug/deps/craps_board_capture-4dbc5856b6df7e22)
+
+running 3 tests
+test synthetic_wrong_persistent_book_cannot_consume_the_next_captured_roll ... ok
+test synthetic_malformed_persistent_identity_amount_and_schema_are_rejected ... ok
+test ordinary_off_board_bets_and_pass_persist_through_three_keyboard_rolls ... ok
+
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.07s
+
+     Running tests/craps_contract_capture.rs (target-local/debug/deps/craps_contract_capture-489707778640d0fc)
+
+running 10 tests
+test continuous_capture_rejects_stale_initial_books_and_nested_or_old_sequences ... ok
+test captured_component_returns_cannot_be_reallocated_between_base_odds_or_own_points ... ok
+test capture_rejects_wrong_odds_parent_missing_edits_and_forged_own_points ... ok
+test mixed_capture_rejects_stale_visible_wallet_and_wrong_own_point_returns ... ok
+test ordinary_four_round_pass_odds_win_preserves_the_whole_keyboard_journey ... ok
+test captured_empty_odds_badges_attach_only_to_their_parent_in_both_layouts ... ok
+test ordinary_pass_opening_exposes_eight_then_retains_principal_once ... ok
+test ordinary_opposing_own_point_odds_follow_five_rounds_and_settle_each_contract_once ... ok
+test ordinary_odds_edit_and_two_own_point_flights_preserve_pass_eight_and_money ... ok
+test simultaneous_compact_flights_keep_labels_odds_and_two_chips_distinct ... ok
+
+test result: ok. 10 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.13s
+
+     Running tests/craps_dark_odds_capture.rs (target-local/debug/deps/craps_dark_odds_capture-ab293fac8dc3d88b)
+
+running 5 tests
+test odds_input_is_required_and_skip_resize_preserve_the_captured_receipt ... ok
+test projection_rejects_wrong_wallet_point_odds_and_component_returns ... ok
+test raw_source_precision_requires_the_same_targets_and_witnessed_cent_credit ... ok
+test ordinary_seven_out_credits_the_source_fractional_odds_as_witnessed_cents ... ok
+test ordinary_dark_line_and_odds_stay_visible_until_the_source_point_hit_loss ... ok
+
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.09s
+
+     Running tests/craps_dice_motion.rs (target-local/debug/deps/craps_dice_motion-9c38b9dd2409ba84)
+
+running 5 tests
+test concealed_cosmetic_faces_are_identical_across_different_selected_results ... ok
+test cosmetic_faces_use_elapsed_time_instead_of_tick_count_or_future_outcome ... ok
+test normal_public_impact_expires_and_reduced_resize_skip_preserve_once_only_credit ... ok
+test expanded_dice_stage_preserves_both_same_point_odds_targets_at_small_wide_sizes ... ok
+test moving_dice_never_overwrite_the_stage_border_or_result_label ... ok
+
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.15s
+
+     Running tests/craps_mixed_field_capture.rs (target-local/debug/deps/craps_mixed_field_capture-54bbf364375e512c)
+
+running 4 tests
+test incomplete_ticket_and_aggregate_equal_wrong_winner_do_not_consume_captured_result ... ok
+test win_reveal_does_not_reappear_during_next_roll_or_for_only_pushes ... ok
+test ordinary_field_eleven_and_two_losses_preserve_local_chips_and_literal_cash ... ok
+test mixed_winner_reveal_waits_for_credit_and_preserves_negative_ticket_net ... ok
+
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.15s
+
+     Running tests/craps_odds_menu.rs (target-local/debug/deps/craps_odds_menu-2a5e977bed9666ef)
+
+running 6 tests
+test pending_base_has_no_odds_and_popup_blocks_canvas_mouse_and_roll ... ok
+test contract_overlay_odds_confirmation_returns_to_board_and_preserves_accepted_chip_cue ... ok
+test captured_pass_base_and_odds_are_adjacent_and_keep_their_own_hit_regions ... ok
+test ordinary_pass_and_opposing_ownpoint_odds_replay_through_contextual_mnemonics ... ok
+test accepted_chip_cue_is_amount_only_target_bound_finite_and_cancellable ... ok
+test native_mixed_parent_menu_isolated_by_family_point_and_parent_with_cap_revalidation ... ok
+
+test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.06s
+
+     Running tests/craps_odds_policy.rs (target-local/debug/deps/craps_odds_policy-a081b7239257af7b)
+
+running 4 tests
+test loaded_capped_odds_settle_to_literal_take_and_lay_returns_for_each_own_point ... ok
+test held_loading_accepts_one_times_odds_and_rejects_every_broader_family_cap ... ok
+test over_cap_fixture_and_extreme_increment_fail_before_replay_or_mutation ... ok
+test loaded_contract_keyboard_edits_keep_parent_chip_and_money_at_the_same_cap ... ok
+
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.10s
+
+     Running tests/craps_settlement_motion.rs (target-local/debug/deps/craps_settlement_motion-51dd81c19d5dc547)
+
+running 7 tests
+test mixed_collection_keeps_receipts_in_their_spots_then_moves_only_returned_money ... ok
+test retained_chip_stays_visible_while_its_gross_receipt_moves ... ok
+test reduced_skip_resize_and_large_ticks_cancel_motion_without_changing_receipts ... ok
+test synthetic_push_returns_stake_without_a_win_and_loss_fades_on_the_batch_clock ... ok
+test collection_stays_on_the_table_and_keeps_details_and_shell_footer_readable ... ok
+test every_odds_parent_collects_owned_principal_and_odds_from_separate_origins ... ok
+test every_base_wager_projects_paid_and_lost_receipt_amounts_without_animating_survivors ... ok
+
+test result: ok. 7 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 9.10s
+
+     Running tests/craps_spatial.rs (target-local/debug/deps/craps_spatial-76f1412cc5d7fb3f)
+
+running 3 tests
+test compact_table_shows_traveled_contracts_and_their_odds_without_opening_a_book ... ok
+test clicking_pass_or_dontpass_odds_badge_mutates_only_that_parent_odds ... ok
+test traveled_come_odds_are_not_borrowed_into_a_new_pending_come_cell ... ok
+
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.03s
+
+     Running tests/craps_working_capture.rs (target-local/debug/deps/craps_working_capture-7cd117760f15dff8)
+
+running 3 tests
+test synthetic_wrong_working_policy_cannot_consume_an_ordinary_outcome ... ok
+test synthetic_nearest_cent_credit_and_stale_winning_board_are_rejected ... ok
+test ordinary_working_toggle_fractional_wins_and_final_seven_follow_keyboard_journey ... ok
+
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.07s
+
+     Running tests/dragon_tiger.rs (target-local/debug/deps/dragon_tiger-c7fdbd8349f827a8)
+
+running 30 tests
+test busy_router_locks_edits_and_skip_settles_once ... ok
+test menu_prefix_confirmation_repeat_and_context_focus ... ok
+test continuation_rejects_wallet_book_and_counter_mismatches_without_consuming_next_outcome ... ok
+test ordinary_rank_tie_returns_half_each_main_and_tie_twelve ... ok
+test literal_tiger_receipts_reject_neutral_redistribution_duplicates_and_missing_authority ... ok
+test independent_four_target_keyboard_books_replay_dragon_and_rank_tie ... ok
+test accepted_chip_cues_follow_each_target_through_layout_changes_and_rejections ... ok
+test compact_felt_keeps_four_target_chip_objects_and_literal_tie_returns ... ok
+test reduced_motion_matches_normal_and_fixture_tampering_is_rejected ... ok
+test repeated_space_cannot_deal_reserved_rebet_or_skip_animation ... ok
+test schema_three_rejects_disconnected_nested_and_reallocated_rounds ... ok
+test readable_deal_holds_first_face_before_comparison_and_credit ... ok
+test card_edge_precedes_each_public_face_without_disclosing_or_crediting ... ok
+test spatial_arrow_and_vim_focus_compose_every_target_without_navigation_debits ... ok
+test stake_quantum_affordability_limits_double_and_undo_are_atomic ... ok
+test public_projection_hides_tiger_and_outcome_until_second_face ... ok
+test synthetic_rank_order_and_suited_overlap_are_help_derived ... ok
+test synthetic_shoe_contains_exactly_eight_copies_of_each_identity ... ok
+test spacious_book_preserves_dragon_center_ties_tiger_and_each_mixed_stake ... ok
+test synthetic_compact_maximum_half_return_keeps_its_chip_rim_during_collection ... ok
+test skip_and_reduced_collection_land_on_public_components_without_an_extra_credit ... ok
+test continuous_felt_keeps_targets_and_portraits_stable_through_credit_and_receipt_access ... ok
+test ordinary_two_round_space_rebet_undo_double_journey_preserves_every_target_and_receipt ... ok
+test ordinary_tiger_nine_literal_receipts_keyboard_journey_and_finite_replay ... ok
+test wide_scene_bounds_cards_and_keeps_a_closed_oval_with_small_exact_label_chips ... ok
+test public_collection_reprojects_without_changing_reserved_book_or_credit_deadline ... ok
+test concealed_identity_cannot_influence_any_cell_or_color_in_recomposed_scene ... ok
+test public_suit_arrival_and_winner_cues_expire_without_resize_rearm ... ok
+test critical_resize_keeps_public_gates_literal_half_returns_and_one_credit ... ok
+test each_target_return_components_conserve_literal_gross_including_half_returns_and_limits ... ok
+
+test result: ok. 30 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.23s
+
+     Running tests/dragon_tiger_economy.rs (target-local/debug/deps/dragon_tiger_economy-35f41011fb7a9b62)
+
+running 11 tests
+test previews_need_a_wallet ... ok
+test side_bets_earn_nothing_locally ... ok
+test one_wallet_across_baccarat_and_dragon_tiger ... ok
+test free_hands_and_capture_replays_emit_nothing ... ok
+test space_settles_inside_the_deal_and_the_reveal_moves_no_money ... ok
+test a_late_shoe_round_quotes_the_shoe_it_is_dealt_from ... ok
+test an_economy_failure_at_space_deals_nothing_and_keeps_the_chips ... ok
+test a_mixed_main_and_tie_book_shares_one_draw ... ok
+test journey_reconciles_after_every_key ... ok
+test ties_are_refused_a8_on_a_mainnet_economy ... ok
+test an_economy_failure_after_acceptance_keeps_the_dealt_book_as_a_payable ... ok
+
+test result: ok. 11 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.27s
+
+     Running tests/dream_catcher.rs (target-local/debug/deps/dream_catcher-502a50dde29f3a29)
+
+running 17 tests
+test all_target_edit_is_atomic_and_undo_reverses_one_edit ... ok
+test economy::validate_book_refuses_what_the_table_would_not_settle ... ok
+test first_auto_continuation_is5_seconds_then_subsequent_multiplier_autospins ... ok
+test manual_continue_and_quick_spin_never_debit_again_or_leak_next_spin ... ok
+test multipliers_multiply_profit_and_return_only_the_original_winning_stake ... ok
+test provisional_cap_policy_is_bounded_without_product_overflow ... ok
+test ordinary_six_target_fixture_binds_precredit_balance_and_final_credit ... ok
+test reduced_motion_complete_chain_settles_once_and_rejects_wrong_game_fixture ... ok
+test retained_book_rejects_all_edit_paths_until_number_settlement ... ok
+test menu_confirmation_and_both_terminal_sizes_preserve_visible_stakes ... ok
+test economy::an_economy_failure_after_acceptance_keeps_the_drawn_book_as_a_payable ... ok
+test economy::previews_quote_without_committing ... ok
+test economy::a_two_x_continuation_is_one_book_with_no_second_debit ... ok
+test economy::an_economy_failure_at_space_draws_nothing_and_keeps_the_chips ... ok
+test economy::journey_reconciles_after_every_key_and_space_journals_the_book ... ok
+test economy::a_refusal_keeps_the_chips_reserved_and_shows_in_red ... ok
+test ordinary_three_numbered_receipts_follow_keyboard_public_gates_and_spatial_payouts ... ok
+
+test result: ok. 17 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.49s
+
+     Running tests/dream_replay_boundary.rs (target-local/debug/deps/dream_replay_boundary-1508312057805b43)
+
+running 6 tests
+test rejected_commit_does_not_consume_the_finite_recorded_outcome ... ok
+test recorded_outcome_requires_the_captured_post_debit_wallet_and_stays_available_after_refusal ... ok
+test irregular_and_catch_up_ticks_conserve_the_same_paid_continuation_receipt ... ok
+test bonus_odds_and_retained_chip_cues_follow_public_stops_without_early_credit_or_rearming ... ok
+test ordinary_two_x_to_one_replays_keyboard_book_retention_automatic_continuation_and_reset ... ok
+test a_capture_replay_at_the_casino_draws_no_chance_and_emits_nothing ... ok
+
+test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.15s
+
+     Running tests/dream_stage.rs (target-local/debug/deps/dream_stage-2a25fa4db1fa776b)
+
+running 10 tests
+test source_order_and_public_only_landing_cover_every_category_before_credit ... ok
+test public_multiplier_is_prominent_without_desaturating_owned_chips_or_quotes ... ok
+test compact_command_rejections_remain_visible_without_changing_money ... ok
+test compact_public_hub_is_protected_from_annular_labels ... ok
+test reduced_motion_retains_the_settled_focal_result_without_running_effects ... ok
+test accumulator_motion_survives_redraw_and_resize_without_revealing_or_charging_next_stop ... ok
+test annulus_physically_rotates_but_pointer_money_and_hub_stay_protected ... ok
+test prominent_win_and_target_payout_wait_for_credit_then_yield_to_a_fresh_book ... ok
+test concealed_next_stop_cannot_change_rendered_stage_or_quote_colors ... ok
+test continuation_ceremony_names_held_book_and_distinguishes_manual_from_automatic ... ok
+
+test result: ok. 10 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.07s
+
+     Running tests/economy_admission.rs (target-local/debug/deps/economy_admission-9471bc2732310f5e)
+
+running 19 tests
+test a1_refuses_a_book_whose_max_profit_is_over_2_percent_of_k ... ok
+test a4_refuses_once_all_open_max_profit_would_exceed_k ... ok
+test a_halt_refuses_admission_and_a_short_balance_refuses_with_the_balance ... ok
+test a_quote_for_another_book_is_refused_as_stale_and_an_overflowing_book_as_quote_overflow ... ok
+test a6_refuses_a_multi_card_mega_ball_book_whose_shared_cap_can_bind ... ok
+test a_malformed_request_is_an_error_and_writes_nothing ... ok
+test a_forced_commit_is_refused_on_the_mainnet_profile ... ok
+test a7_enforces_the_game_maxima_through_its_hook_and_the_mega_ball_round_stake ... ok
+test an_accepted_book_records_the_margins_of_a1_to_a6 ... ok
+test an_uncapped_multi_card_book_is_admitted_under_the_two_point_bound_once_a1_allows_it ... ok
+test fixture_sl1_a_crowd_gets_no_more_room_than_one_player ... ok
+test fixture_f6_craps_contracts_stacked_on_one_roll_are_refused_at_a6 ... ok
+test fixture_sl1_admits_a_119_chip_straight_and_refuses_120_at_a6 ... ok
+test fixture_f7_the_kelly_draw_rule_refuses_a_draw_and_passes_a_covered_wheel ... ok
+test fixture_w1_pending_craps_contracts_are_refused_by_a2_then_a3 ... ok
+test a8_refuses_a_shoe_side_bet_on_mainnet_and_the_local_profile_admits_it_for_no_edge ... ok
+test a_refused_book_changes_no_balance_and_no_accepted_book ... ok
+test published_limits_at_k_500k_equal_the_par_sheets_and_the_lightning_tie_is_unavailable ... ok
+test replaying_a_10000_request_log_reproduces_every_verdict_and_margin ... ok
+
+test result: ok. 19 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 42.70s
+
+     Running tests/economy_backstops.rs (target-local/debug/deps/economy_backstops-056f2abeb6003884)
+
+running 20 tests
+test exhausted_note_ids_refuse_without_panicking ... ok
+test notes_repay_by_deposit_hour_then_provider_instead_of_note_id ... ok
+test replay_refuses_a_coupon_paid_to_someone_other_than_its_provider ... ok
+test replay_refuses_a_note_above_the_lifetime_facility_even_after_repayment ... ok
+test replay_refuses_coupons_over_the_original_principal_cap ... ok
+test replay_refuses_early_excess_and_repeated_coupons_within_the_lifetime_cap ... ok
+test f4_w3_a_note_provider_behind_an_older_creditor_cannot_repay_itself_first ... ok
+test partial_repayment_lowers_future_coupons_without_changing_the_original_cap ... ok
+test repayment_never_overtakes_a_senior_class ... ok
+test nonpositive_donations_write_nothing ... ok
+test f1_an_operator_cost_subsidy_never_touches_house_cash_or_equity ... ok
+test s1_the_standby_clears_fifteen_thousand_and_is_repaid_before_a_later_split ... ok
+test each_queue_payment_names_the_layer_that_funded_it ... ok
+test coupons_sample_from_the_deposit_hour_and_activate_at_the_next_close ... ok
+test a_donation_while_above_the_floor_is_retained_whole_and_never_repays_advances ... ok
+test donations_pay_the_queue_then_fill_the_floor_and_permanently_retain_only_the_excess ... ok
+test s2_no_sweep_is_made_while_the_standby_is_owed ... ok
+test w4_a_queued_claim_cannot_be_converted_to_spendable_chips_or_a_new_note ... ok
+test close_a_lends_each_layer_in_order_then_clears_the_residual_at_the_close ... ok
+test n1_a_twenty_thousand_note_earns_exactly_two_thousand_edge_over_five_years ... ok
+
+test result: ok. 20 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.66s
+
+     Running tests/economy_boost.rs (target-local/debug/deps/economy_boost-e6341ef6217fa24d)
+
+running 16 tests
+test close_a_posts_one_because_the_farmer_cap_binds ... ok
+test the_episode_quota_is_the_peak_deficit_and_it_resets_with_the_episode ... ok
+test the_stall_example_is_four_thousand_hours ... ok
+test the_rolling_budget_spans_thirty_closes_and_never_resets ... ok
+test without_income_the_stall_is_unbounded_and_m_stays_at_one_ten ... ok
+test t3_the_posted_path_grows_one_percent_a_day_after_the_stall ... ok
+test the_first_calm_close_posts_one_and_the_second_resets_the_episode ... ok
+test a_healthy_close_posts_one_and_values_the_unit ... ok
+test an_underwater_close_posts_the_boost_that_the_next_epoch_freezes ... ok
+test a_book_voided_in_its_epoch_leaves_sigma ... ok
+test tr1_a_contract_resolved_three_epochs_later_receives_its_acceptance_fraction ... ok
+test tr1_replay_reads_the_same_boost ... ok
+test a_boost_resolved_lazily_joins_supply_with_its_bucket ... ok
+test w2_a_tiny_queue_opens_no_more_than_five_percent_of_supply ... ok
+test invariant_9_the_cap_both_budgets_and_one_fraction_per_epoch ... ok
+test t2_one_allocation_over_all_120_acceptance_orders ... ok
+
+test result: ok. 16 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 10.79s
+
+     Running tests/economy_boosted_shoe.rs (target-local/debug/deps/economy_boosted_shoe-11028b2d03cd47dc)
+
+running 9 tests
+test bad_cards_are_not_a_shoe ... ok
+test release_build_quote_timing ... ignored, timing measurement; run in a release build
+test a_shoe_too_small_for_a_coup_leaves_the_mains_unpriced ... ok
+test late_shoe_mains_stay_unpriced_while_the_round_cap_can_bind ... ok
+test on_a_fresh_shoe_the_identity_law_reproduces_the_authored_v3_rows ... ok
+test late_shoe_costs_equal_an_independent_enumeration_over_card_identities ... ok
+test an_oversized_shoe_refuses_the_quote_instead_of_overflowing ... ok
+test late_shoe_mains_earn_on_mainnet_and_price_jointly ... ok
+test a_seen_card_changes_c_through_the_identity_law_and_a_face_down_burn_does_not ... ok
+
+test result: ok. 8 passed; 0 failed; 1 ignored; 0 measured; 0 filtered out; finished in 6.20s
+
+     Running tests/economy_buffer.rs (target-local/debug/deps/economy_buffer-60000584e2e4b708)
+
+running 20 tests
+test a_voided_book_never_reaches_chance_and_adds_nothing ... ok
+test a_book_drawn_in_a_later_hour_adds_its_risk_to_that_hour ... ok
+test an_outstanding_advance_is_rebuilding ... ok
+test a_tampered_buffer_or_average_is_quarantined_on_replay ... ok
+test a_draw_settled_across_hours_adds_its_joint_risk_once ... ok
+test an_unpriced_book_enters_as_the_mean_zero_two_point_bound ... ok
+test the_spec_smoothing_example_holds_seven_days_then_halves_every_thirty ... ok
+test a_book_without_an_exact_joint_law_enters_as_the_two_point_bound ... ok
+test draws_without_positive_drift_have_no_tail_term_and_mu_zero_no_variance_term ... ok
+test one_straight_moves_the_averages_and_lifts_b_in_its_hour ... ok
+test hours_without_draws_leave_every_term_at_its_degenerate_value ... ok
+test a_book_whose_cost_lies_outside_its_range_is_quarantined ... ok
+test books_on_one_draw_enter_as_one_joint_draw ... ok
+test skipped_hours_close_as_empty_hours ... ok
+test a_falling_b_star_is_announced_and_held_for_168_hours_then_decays ... ok
+test every_band_below_stalled_is_reached ... ok
+test with_mu_zero_the_tail_term_still_sets_b_star ... ok
+test stalled_needs_a_month_old_head_and_activity_below_half_its_level ... ok
+test wash_play_cannot_move_the_buffer ... ok
+test model_inputs_match_the_simulator_on_a_sixty_day_series ... ok
+
+test result: ok. 20 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 7.93s
+
+     Running tests/economy_close.rs (target-local/debug/deps/economy_close-a4440b0f1450e9c4)
+
+running 26 tests
+test a_queue_moves_nothing_at_the_close ... ok
+test close_b_split_matches_its_worked_figures ... ok
+test a_close_with_an_advance_outstanding_is_not_healthy ... ok
+test fixture_h1_a_rising_target_takes_half_the_surplus_and_the_other_half_is_split ... ok
+test close_b_through_the_projection_repays_the_standby_first_and_pays_the_account ... ok
+test fixture_d1_holdings_1_and_3_share_10_as_2_and_7_with_1_left ... ok
+test fixture_t4_the_split_across_the_sunset ... ok
+test fixture_h2_a_target_below_the_achieved_buffer_is_adopted_at_once ... ok
+test liabilities_above_assets_split_and_repay_nothing ... ok
+test an_index_step_that_would_overflow_keeps_the_cash_in_the_house ... ok
+test near_floor_cash_of_one_unit_goes_to_the_treasury ... ok
+test the_funded_floor_follows_equity_up_to_the_floor ... ok
+test the_half_rule_never_lowers_a_below_its_target_when_spare_cash_is_negative ... ok
+test the_owner_repays_notes_then_fund_treasury_standby_and_operator_before_any_split ... ok
+test with_no_supply_after_the_sunset_the_whole_holder_half_is_retained ... ok
+test fixture_f2_the_treasury_takes_the_odd_unit ... ok
+test no_supply_retains_the_holder_half ... ok
+test later_minting_changes_no_earlier_credit ... ok
+test a_replayed_log_reproduces_every_split_and_claim ... ok
+test the_first_holder_takes_the_whole_step_from_its_activation_close ... ok
+test failed_claim_rollback_leaves_the_state_byte_identical ... ok
+test partial_claims_pay_in_parts_until_nothing_is_left ... ok
+test simultaneous_earners_share_pro_rata ... ok
+test duplicate_close_or_claim_batches_pay_nothing_twice ... ok
+test g1_two_ticket_settlement_order_gives_identical_allocations ... ok
+test g2_finalization_order_permutations_give_identical_allocations ... ok
+
+test result: ok. 26 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 4.58s
+
+     Running tests/economy_craps.rs (target-local/debug/deps/economy_craps-1b78c3e5235a4094)
+
+running 17 tests
+test a_capture_replay_holds_no_wallet ... ok
+test gate_locked_tails_keep_accepted_contracts_and_odds ... ok
+test a_contract_resolved_three_epochs_later_keeps_its_acceptance_epoch ... ok
+test an_off_roll_prices_nothing_for_the_bets_that_are_off ... ok
+test gate_reference_policy_closure_prices_every_offered_target ... ok
+test the_table_rules_refuse_what_the_table_would_not_settle ... ok
+test a_settlement_failure_after_acceptance_is_a_payable_settled_by_the_next_space ... ok
+test a_refused_re_admission_brings_the_bet_down_and_returns_its_principal ... ok
+test a_place_bet_left_up_is_one_book_per_roll ... ok
+test a_journey_reconciles_the_view_with_the_journal_after_every_key ... ok
+test odds_after_the_point_are_their_own_book_and_ride_with_the_contract ... ok
+test a_pass_line_held_twelve_rolls_is_accepted_once_and_credited_once ... ok
+test an_economy_error_before_acceptance_keeps_the_chips_on_the_table ... ok
+test refused_odds_come_down_and_leave_the_contract_unchanged ... ok
+test space_journals_every_book_before_the_first_frame_and_the_reveal_only_projects ... ok
+test fixture_w1_stacked_round_limits_refuse_the_right_book ... ok
+test gate_cent_rounding_floors_each_profit ... ok
+
+test result: ok. 17 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.38s
+
+     Running tests/economy_custody.rs (target-local/debug/deps/economy_custody-2e0c11549a10682e)
+
+running 22 tests
+test a_separate_cashed_out_event_does_not_exist ... ok
+test a_daily_close_must_be_the_one_the_ledger_derives ... ok
+test coupons_issue_only_on_known_notes_and_refusals_count ... ok
+test finalization_before_acceptance_is_refused ... ok
+test capital_events_move_cash_between_the_counterparty_and_their_bucket ... ok
+test hour_ends_follow_in_order_and_state_the_ledgers_queue ... ok
+test acceptance_checks_the_table_funds_and_the_quote_seal ... ok
+test a_tranche_claim_draws_only_on_the_claimants_own_entry_in_that_tranche ... ok
+test a_claim_cannot_pull_more_than_the_account_was_queued ... ok
+test the_treasury_pays_chips_costs_and_sweeps_from_its_own_balance ... ok
+test withdrawals_and_deposits_move_cash_across_the_custody_boundary ... ok
+test queue_payments_are_bounded_by_house_cash_and_the_unpaid_tranche ... ok
+test a_void_refunds_the_whole_locked_principal_including_added_stake ... ok
+test halts_block_acceptance_until_the_matching_resume ... ok
+test a_contract_advances_only_while_open_and_only_through_valid_craps_states ... ok
+test added_stake_stays_within_the_priced_contingent_stake_and_the_available_balance ... ok
+test the_open_epoch_and_posted_multiplier_bind_acceptance_and_finalization ... ok
+test queued_principal_is_refused_with_the_state_byte_identical ... ok
+test a_queued_win_walks_through_settlement_queue_payment_and_a_tranche_claim ... ok
+test the_generator_reaches_every_event_kind ... ok
+test conservation_holds_after_every_event ... ok
+test an_invalid_field_is_quarantined_without_effect ... ok
+
+test result: ok. 22 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 2.77s
+
+     Running tests/economy_edge_ledger.rs (target-local/debug/deps/economy_edge_ledger-4fec4dae0401b8c4)
+
+running 9 tests
+test an_unknown_account_has_no_projection ... ok
+test a_unit_finalized_in_epoch_7_is_pending_through_close_7_and_eligible_from_close_8 ... ok
+test each_close_appends_one_record_with_its_index_and_the_supply_after_activation ... ok
+test a_coupon_issued_at_the_close_of_e_joins_bucket_e ... ok
+test a_bucket_collects_exactly_the_steps_from_the_close_that_activates_it ... ok
+test a_craps_contract_accepted_in_e_and_finalized_in_e_plus_3_joins_bucket_e_plus_3 ... ok
+test replay_reads_the_same_projection_at_the_same_sequence_and_a_read_never_writes ... ok
+test lazy_equals_eager_on_a_schedule_that_steps_the_index ... ok
+test lazy_settlement_equals_an_eager_checkpoint_at_every_close ... ok
+
+test result: ok. 9 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 16.24s
+
+     Running tests/economy_journal.rs (target-local/debug/deps/economy_journal-943e9dca60fe3d40)
+
+running 21 tests
+test ca04_a_reused_event_id_is_never_applied_twice_through_the_buffer ... ok
+test a_torn_header_and_an_empty_file_get_the_header_line ... ok
+test a_book_not_offered_for_value_cannot_be_accepted_on_mainnet ... ok
+test a_log_that_a_stricter_rule_rejects_fails_to_open_naming_its_seq ... ok
+test accept_refuses_a_quote_inconsistent_with_kappa_the_profile_or_the_active_policy ... ok
+test every_fixture_accepted_reverifies_through_the_quote_service ... ok
+test finalization_must_issue_exactly_the_frozen_credit_and_settlement_stays_in_bounds ... ok
+test hash_mismatch_fork_and_rule_breaks_are_quarantined_without_effect ... ok
+test a_version_1_log_is_refused_naming_both_versions ... ok
+test a_testnet_ledger_accepts_a_testnet_only_book_for_no_credit ... ok
+test the_log_format_round_trips_and_checks_its_header ... ok
+test a_corrupt_checkpoint_is_refused ... ok
+test gaps_buffer_until_the_missing_event_arrives ... ok
+test duplicates_are_no_ops_and_conflicting_payloads_are_quarantined ... ok
+test a_torn_trailing_line_is_reported_and_cut_back_to_the_last_newline ... ok
+test the_durable_index_survives_a_restart ... ok
+test win_loss_and_push_of_the_same_book_earn_identical_credit_and_void_earns_nothing ... ok
+test a_ten_chip_straight_on_a_half_cent_remainder_issues_53_cents ... ok
+test replay_is_identical_twice_and_from_every_checkpoint ... ok
+test reordered_and_duplicated_logs_converge ... ok
+test a_thousand_mixed_game_books_finalize_on_one_account_without_overflow ... ok
+
+test result: ok. 21 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 3.09s
+
+     Running tests/economy_note_replay.rs (target-local/debug/deps/economy_note_replay-74996062954e2f37)
+
+running 6 tests
+test overflowing_an_existing_sample_sum_preserves_the_prior_hour ... ok
+test overflowing_hour_counts_or_sampled_principal_are_rejected_atomically ... ok
+test replay_cannot_close_away_an_earned_coupon_after_principal_repayment ... ok
+test replay_rejects_note_repayment_to_a_different_provider_atomically ... ok
+test compressed_hour_closures_preserve_every_covered_note_sample ... ok
+test a_close_is_not_blocked_by_a_spent_cap_or_a_subquantum_cap_remainder ... ok
+
+test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/economy_owner.rs (target-local/debug/deps/economy_owner-8d7fd16bf06de3ea)
+
+running 22 tests
+test a_clock_before_the_genesis_origin_is_refused_without_an_event ... ok
+test a_clock_behind_a_closed_boundary_is_refused_without_an_event ... ok
+test a_withdrawal_pays_out_available_chips_and_a_non_positive_one_is_refused ... ok
+test a_jump_of_three_days_and_five_hours_closes_77_hours_and_3_epochs_before_the_command ... ok
+test genesis_during_its_day_makes_epoch_zero_short_and_a_boundary_instant_opens_the_new_period ... ok
+test genesis_writes_the_policy_three_capital_events_and_the_faucet_deposit ... ok
+test a_tampered_hour_closed_field_is_quarantined ... ok
+test insufficient_balance_and_stale_quote_write_refused_and_change_no_balance ... ok
+test the_log_path_follows_the_variable_then_xdg_then_home ... ok
+test many_accounts_share_one_economy_each_with_one_faucet_grant ... ok
+test a_log_without_genesis_or_under_another_policy_is_not_opened ... ok
+test only_a_craps_contract_advances_and_contingent_stake_stays_within_the_quote ... ok
+test one_full_day_follows_the_d12_order ... ok
+test a_tampered_epoch_closed_field_is_quarantined ... ok
+test an_added_stake_moves_available_to_locked_and_consumes_chance ... ok
+test the_genesis_instant_is_set_once_and_only_at_epoch_zero ... ok
+test unpaid_profit_queues_in_the_settlement_hours_tranche_after_the_principal ... ok
+test win_loss_and_push_of_one_quoted_book_finalize_identical_units ... ok
+test replay_from_genesis_and_from_a_checkpoint_reproduces_the_state_digest ... ok
+test the_durable_log_replays_on_open_and_continues_at_the_head ... ok
+test a_log_cut_off_partway_through_genesis_is_not_opened ... ok
+test a_pre_chance_void_refunds_principal_and_fees_and_a_void_after_chance_is_refused ... ok
+
+test result: ok. 22 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.37s
+
+     Running tests/economy_queue.rs (target-local/debug/deps/economy_queue-29ea5b19d83dcf38)
+
+running 12 tests
+test f3_a_queued_wins_stake_is_returned_at_once_and_only_profit_waits ... ok
+test a_pull_needs_a_known_account_and_its_own_entry ... ok
+test the_seal_keeps_a_later_win_in_the_same_hour_from_overpaying_anyone ... ok
+test replay_rejects_paying_past_the_head_and_queuing_into_a_sealed_tranche ... ok
+test harvest_writes_queue_paid_from_income_after_the_losing_settlement ... ok
+test f5_a_queued_claim_cannot_fund_a_bet ... ok
+test a_claimant_at_the_head_that_keeps_losing_retires_its_own_claim ... ok
+test the_queue_view_shows_window_rank_amount_ahead_head_debt_age_and_inflow ... ok
+test replay_rejects_a_claim_before_the_seal_or_above_the_pro_rata_share ... ok
+test a_whale_queue_shock_is_paid_in_full_before_any_later_small_win ... ok
+test the_section_3_5_example_pays_alice_1500_and_bob_500_in_either_settlement_order ... ok
+test the_queue_stays_ordered_and_pulls_stay_bounded ... ok
+
+test result: ok. 12 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 39.75s
+
+     Running tests/economy_quote_settle_parity.rs (target-local/debug/deps/economy_quote_settle_parity-b805e97f2b9a3ce4)
+
+running 11 tests
+test craps_line_contracts_with_forced_dice ... ok
+test dragon_tiger_settle_book ... ok
+test mega_ball_card_lines ... ok
+test dream_catcher_segments ... ok
+test craps_odds_with_forced_dice ... ok
+test golden_wealth_baccarat_settle_book ... ok
+test lightning_baccarat_settle_book ... ok
+test baccarat_payout ... ok
+test craps_one_roll_legs_with_forced_dice ... ok
+test american_roulette_pockets ... ok
+test xxxtreme_pockets_and_multipliers ... ok
+
+test result: ok. 11 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 17.07s
+
+     Running tests/economy_quotes.rs (target-local/debug/deps/economy_quotes-adbb5ee55eee7bb7)
+
+running 28 tests
+test arithmetic_overflow_refuses_the_quote ... ok
+test books_failing_the_game_rules_are_refused_as_invalid_books ... ok
+test a_multi_card_book_the_shared_cap_can_bind_has_no_certified_bound ... ok
+test baccarat_mains_are_priced_on_the_remaining_shoe ... ok
+test craps_odds_earn_only_where_cent_truncation_makes_c_positive ... ok
+test a_single_one_cent_mega_ball_card_has_a_tight_variance_bound_that_passes_a5 ... ok
+test an_uncapped_multi_card_book_has_the_exact_card_sum_and_the_two_point_bound ... ok
+test dragon_tiger_mains_are_priced_on_the_remaining_shoe ... ok
+test a_book_holds_one_horizon ... ok
+test mega_ball_cap_and_round_limits ... ok
+test craps_contracts_are_priced_once_over_their_lifecycle ... ok
+test native_rosters_match_the_ledger_in_both_directions ... ok
+test one_roll_craps_books_have_an_exact_joint_law ... ok
+test removable_craps_bets_cost_one_roll_and_never_flip_sign ... ok
+test the_uncapped_book_c_matches_a_monte_carlo_of_the_real_generator ... ignored, release-only (about 40 s): cargo test --release --test economy_quotes -- --ignored
+test stale_quotes_are_refused_when_the_shoe_or_a_model_weight_changes ... ok
+test verify_refuses_a_resealed_quote_whose_terms_were_changed ... ok
+test xxxtreme_books_have_an_exact_joint_law ... ok
+test every_row_a_quote_uses_is_in_its_law_hash ... ok
+test par_sheet_witnesses ... ok
+test american_coverage_equals_native_settlement ... ok
+test shoe_side_bets_and_lightning_blackjack_are_testnet_only ... ok
+test every_enabled_wager_maps_to_a_quote_or_an_explicit_no_edge_reason ... ok
+test every_active_law_row_is_reached_by_some_enabled_wager ... ok
+test quotes_equal_the_exact_law_rows_and_floor_only_in_the_house_favour ... ok
+test boosted_round_cap_binds_on_the_capped_profit_not_the_net ... ok
+test every_quote_reverifies_from_its_own_terms ... ok
+test american_books_are_additive_and_jointly_exact ... ok
+
+test result: ok. 27 passed; 0 failed; 1 ignored; 0 measured; 0 filtered out; finished in 20.00s
+
+     Running tests/economy_tracer.rs (target-local/debug/deps/economy_tracer-dce392385b34f18f)
+
+running 2 tests
+test win_loss_and_refusal_flow_from_the_keyboard_into_the_journal ... ok
+test the_tracer_log_is_durable_and_matches_the_shared_fixture ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.08s
+
+     Running tests/economy_treasury.rs (target-local/debug/deps/economy_treasury-5755594df7e0e85d)
+
+running 19 tests
+test costs_are_reported_by_component_and_payer ... ok
+test a_sweep_at_a_healthy_hour_moves_the_treasury_above_runway_and_half_the_buffer ... ok
+test no_sweep_while_equity_is_below_the_floor ... ok
+test an_injected_zero_stream_charges_nothing ... ok
+test no_sweep_while_the_fund_is_below_60000 ... ok
+test a_negative_cost_is_an_error_and_journals_no_cost ... ok
+test no_sweep_while_a_standby_advance_is_owed ... ok
+test an_outstanding_standby_advance_uses_up_room ... ok
+test a_zero_income_treasury_draws_its_runway_then_subsidies_shrink_the_standby_room ... ok
+test a_replayed_log_reproduces_the_treasury ... ok
+test when_the_treasury_runs_dry_the_operator_pays_the_shortfall_as_a_subsidy ... ok
+test the_refill_happens_before_the_sweep_in_the_same_hour ... ok
+test the_sweep_keeps_half_an_odd_buffer_rounded_up ... ok
+test the_local_profile_pays_one_and_a_half_chip_an_hour_from_the_treasury ... ok
+test no_sweep_while_the_treasury_is_at_or_below_runway_or_within_half_the_buffer ... ok
+test the_runway_is_540_days_of_the_larger_of_trailing_cost_and_forecast ... ok
+test the_treasury_discloses_operator_funding_below_one_and_a_half ... ok
+test income_from_closes_is_swept_at_a_healthy_hour_and_costs_still_never_touch_house_cash ... ok
+test house_cash_never_pays_a_cost ... ok
+
+test result: ok. 19 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 4.94s
+
+     Running tests/golden_wealth_baccarat.rs (target-local/debug/deps/golden_wealth_baccarat-7f4c123173e24614)
+
+running 21 tests
+test golden_policy_rejects_lightning_identity_count_and_value ... ok
+test mixed_book_edit_limits_and_late_pair_dependency_are_atomic ... ok
+test independent_golden_mixed_keyboard_journey_matches_capture ... ok
+test reduced_motion_and_skip_settle_exactly_once ... ok
+test long_catch_up_expires_result_carriers_without_changing_credit ... ok
+test public_golden_terminal_views_hide_future_faces_and_preserve_all_bet_targets ... ok
+test spatial_board_attaches_five_chips_beneath_their_own_targets ... ok
+test golden_guide_is_skippable_replayable_and_never_mutates_or_advances_live_state ... ok
+test synthetic_tie_push_retains_fee_and_pair_scope_uses_first_two ... ok
+test unmatched_actual_three_target_round_is_separate_from_intended_pair_coverage ... ok
+test synthetic_local_generation_uses_fixed_five_unique_golden_cards ... ok
+test public_golden_matches_explain_losing_player_and_winning_banker_independently ... ok
+test five_slot_golden_rack_stages_identity_without_future_matches ... ok
+test golden_rack_background_cues_expire_and_resize_does_not_rearm_public_cards ... ok
+test spatial_completed_results_stay_on_each_target_while_next_book_is_edited ... ok
+test synthetic_each_pair_loss_has_visible_collection_without_covering_its_receipt ... ok
+test golden_selected_paper_stays_on_five_separate_objects_at_normal_and_compact_sizes ... ok
+test hidden_fifth_golden_identity_and_multiplier_cannot_change_any_earlier_buffer ... ok
+test spatial_carriers_expire_by_elapsed_time_and_do_not_rearm_after_resize_or_skip ... ok
+test golden_rack_critical_resize_keeps_public_matches_potential_and_fees_independent ... ok
+test resized_felt_preserves_all_target_names_and_literal_receipts_at_intermediate_heights ... ok
+
+test result: ok. 21 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.13s
+
+     Running tests/journeys.rs (target-local/debug/deps/journeys-6c74a94d68e5be70)
+
+running 18 tests
+test editing_batches_are_atomic_and_locked_base_survives_clear ... ok
+test field_and_combined_ce_use_profit_not_gross ... ok
+test all_line_and_dark_contracts_cover_each_point_hit_seven_and_neutral ... ok
+test mixed_wagers_reconcile_win_loss_travel_and_wait ... ok
+test pass_and_come_have_distinct_points_and_survive_table_point_made ... ok
+test off_settings_retention_repeat_and_fractional_floor_are_explicit_local_policies ... ok
+test context_bet_and_shared_chip_menus_confirm_once_and_preserve_legality ... ok
+test mouse_mutation_is_blocked_during_roll_and_learning_preserves_balance ... ok
+test opening_rules_and_dark_twelve_push_return_stake ... ok
+test every_enabled_one_roll_bet_on_all_36_dice_pairs ... ok
+test place_and_hardway_persistence_hard_easy_and_seven ... ok
+test skip_reduced_motion_and_resize_ticks_preserve_one_settlement ... ok
+test ordinary_come11_capture_preserves_held_pass_book_and_actual_balance ... ok
+test come_chip_travels_once_without_duplicate_stakes_or_motion_accounting ... ok
+test captured_ordinary_seven_loss_maps_through_native_input_and_animation ... ok
+test positioned_come_chips_and_parent_odds_are_visible_at_their_own_numbers ... ok
+test captured_mixed_roster_maps_every_debit_and_restored_book ... ok
+test all_bets_remain_keyboard_reachable_and_rendered_across_sizes ... ok
+
+test result: ok. 18 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.55s
+
+     Running tests/lightning_baccarat.rs (target-local/debug/deps/lightning_baccarat-d6d592871c03b5b8)
+
+running 18 tests
+test boosted_banker_returns_ninety_five_percent_of_principal_not_profit ... ok
+test late_shoe_pair_constraint_and_removal_dependency_synthetic ... ok
+test guide_arithmetic_uses_independent_full_mixed_receipts ... ok
+test invalid_balance_limits_and_double_are_atomic_with_fees ... ok
+test pair_multipliers_only_use_first_two_cards_synthetic ... ok
+test menu_consumes_confirmation_repeats_and_skip_settles_once ... ok
+test ordinary_mixed_capture_replays_each_debit_and_exact_settlement ... ok
+test replay_guide_and_notes_pause_public_selection_and_card_clock ... ok
+test tie_pushes_return_principal_without_refunding_fee_synthetic ... ok
+test reduced_motion_and_normal_motion_settle_the_same_capture ... ok
+test first_play_guide_is_inert_skippable_replayable_and_keeps_the_full_book ... ok
+test public_projection_and_terminal_render_do_not_leak_future_hands ... ok
+test red_selected_suits_remain_readable_on_gold_and_matched_white_paper ... ok
+test selected_cards_keep_full_public_copy_and_separate_portraits_at_both_sizes ... ok
+test ceremony_ticks_resize_skip_and_redraw_cannot_replay_or_change_accounting ... ok
+test spatial_five_target_book_preserves_lightning_fees_results_and_paused_clock ... ok
+test public_selection_matches_distinguish_potential_winners_and_losers ... ok
+test guide_four_examples_fit_both_sizes_and_reduced_motion_has_the_same_endpoint ... ok
+
+test result: ok. 18 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.07s
+
+     Running tests/lightning_blackjack.rs (target-local/debug/deps/lightning_blackjack-4c8a9a16a2a9afc5)
+
+running 14 tests
+test keyboard_one_seat_menu_confirms_both_costs_once_and_chips_are_variant_specific ... ok
+test guide_worked_amounts_are_bound_to_independent_ordinary_receipts ... ok
+test ordinary_fee_win_receipt_reconciles_and_awards_future_six_times ... ok
+test captured_journey_rejects_broken_money_and_carry_handoffs ... ok
+test ordinary_normal_motion_and_reduced_motion_have_same_fee_and_carry_result ... ok
+test ordinary_earned_carry_flows_into_next_hand_in_one_keyboard_session ... ok
+test malformed_fixture_cannot_claim_fee_or_next_round_award ... ok
+test ordinary_carried_loss_and_win_match_each_spend_receipt ... ok
+test synthetic_uncommitted_undo_clear_and_clear_undo_preserve_fee_inclusive_balance ... ok
+test first_play_guide_completes_skips_reopens_and_never_places_a_live_bet ... ok
+test replay_guide_and_evidence_notes_pause_actual_cards_and_keep_hidden_identity_private ... ok
+test hidden_dealer_identity_and_color_never_change_variant_render ... ok
+test four_illustrated_examples_fit_compact_and_normal_motion_converges_to_reduced_endpoints ... ok
+test ordinary_two_round_keyboard_journey_earns_carry_then_separates_each_chip_and_loss ... ok
+
+test result: ok. 14 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.12s
+
+     Running tests/lightning_blackjack_ceremony.rs (target-local/debug/deps/lightning_blackjack_ceremony-4244d9c03e1e6ba1)
+
+running 9 tests
+test deal_hint_and_action_require_the_complete_next_recorded_book ... ok
+test earned_award_is_absent_before_public_result_and_distinct_from_consumed_carry ... ok
+test normal_and_reduced_endpoints_keep_spatial_mixed_book_fee_and_loss_reset ... ok
+test keyboard_double_and_split_project_actual_main_plus_frozen_fee_and_consumed_carry ... ok
+test redraw_guide_catchup_skip_and_resize_cannot_rearm_or_credit_an_award ... ok
+test hanging_offers_preserve_full_buffer_disclosure_money_and_resize_ownership ... ok
+test decision_footer_uses_actual_hand_funds_and_insurance_availability ... ok
+test footer_tracks_locked_playback_recorded_decisions_and_restored_betting ... ok
+test persistent_terminal_replaces_carrier_with_clean_single_cell_impact ... ok
+
+test result: ok. 9 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.30s
+
+     Running tests/lightning_blackjack_economics.rs (target-local/debug/deps/lightning_blackjack_economics-cf37fb209c48ae83)
+
+running 47 tests
+test carry::a5_variance_bounds_rational_gain_rounding_with_partial_eligibility ... ok
+test carry::a5_variance_reserves_probability_residual_at_the_largest_squared_endpoint ... ok
+test carry::a_quote_must_name_the_accounts_open_carry ... ok
+test carry::a_void_gives_back_the_carry_its_main_redeemed ... ok
+test carry::journal_refuses_an_understated_or_unknown_carry_liability ... ok
+test carry::duplicate_draw_cannot_consume_a_fresh_fee_or_a_paid_carry ... ok
+test carry::a_main_above_the_carry_limit_goes_through_admission ... ok
+test carry::lightning_draw_identity_cannot_be_shared_with_another_game_in_either_order ... ok
+test carry::a_carry_redeemed_in_its_last_epoch_is_pre_admitted_after_k_shrinks ... ok
+test carry::only_an_offered_carry_of_a_lightning_round_is_booked ... ok
+test carry::a_carry_holds_its_payable_back_from_x_and_is_forfeited_once_at_the_7th_close ... ok
+test carry::quotes_and_policy_disclose_the_seven_epoch_carry_life ... ok
+test carry::optional_carry_life_preserves_legacy_quote_identity_and_binds_lightning_life ... ok
+test carry::void_projection_cannot_overwrite_a_different_newer_carry ... ok
+test classic_blackjack_keeps_resplits_and_double_after_split ... ok
+test earned_carry_is_retained_and_disclosed_until_the_next_main ... ok
+test carry::fee_round_certifies_every_reachable_successor_before_selling_the_chain ... ok
+test carry::replay_rejects_overlapping_main_before_it_can_create_an_overwriting_carry ... ok
+test carry::the_ledger_books_a_carry_once_and_forfeits_it_only_at_its_last_close ... ok
+test economy::a_carry_left_seven_closes_is_forfeited_and_leaves_the_table ... ok
+test carry::one_account_cannot_overlap_fresh_or_paid_lightning_rounds ... ok
+test carry::voiding_after_the_carrys_life_cannot_reopen_an_expired_liability ... ok
+test economy::a_clock_behind_a_closed_boundary_shows_between_rounds ... ok
+test every_round_is_dealt_from_a_fresh_eight_deck_shoe ... ok
+test economy::a_payable_books_its_earned_carry_when_space_settles_it ... ok
+test economy::main_and_fee_are_one_book_and_a_split_adds_its_stake ... ok
+test hint_boost_ignores_the_eligible_fraction ... ok
+test hint_continuation_values_match_the_model ... ok
+test hint_doubles_more_under_a_large_boost ... ok
+test economy::reattaching_the_wallet_restores_its_paid_for_boost ... ok
+test lightning_splits_once_and_split_hands_cannot_double ... ok
+test local_deal_draws_one_offer_set_after_bets_lock ... ok
+test offer_tickets_walk_cumulative_integer_weights ... ok
+test pending_carry_is_shown_and_reserved_until_the_next_round ... ok
+test economy::a_won_round_books_its_carry_and_the_next_main_redeems_it ... ok
+test retained_model_output_matches_rust_constants ... ok
+test strategy_hint_is_off_by_default_and_toggles_with_t ... ok
+test economy::lightning_blackjack_earns_no_edge_locally_and_is_refused_a8_on_mainnet ... ok
+test hint_reproduces_the_model_basic_strategy_chart ... ok
+test carry::pending_redemption_holds_payable_through_healthy_close_and_void ... ok
+test carry::many_identities_cannot_grow_reserved_exposure_through_paid_successors_after_shrink ... ok
+test carry::pending_redemption_past_expiry_releases_exactly_once_on_settle_or_void ... ok
+test carry::hourly_buffer_uses_the_drawn_carrys_potential_adjusted_law ... ok
+test carry::a6_prices_each_round_on_its_potential_adjusted_gain ... ok
+test carry::stop_and_hold_carries_count_in_a3_and_a4_until_a3_refuses ... ok
+test fixed_seed_basic_strategy_session_matches_exact_steady_state_rtp ... ok
+test fixed_seed_hinted_session_matches_the_reference_gain ... ok
+
+test result: ok. 47 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 39.45s
+
+     Running tests/mega_ball.rs (target-local/debug/deps/mega_ball-4effa9a38b968cef)
+
+running 29 tests
+test book_edge_at_round_stake_limit_stays_within_five_percent ... ignored, release-mode Monte Carlo, about 15 minutes
+test boosted_multi_line_multiplies_the_whole_card_once ... ok
+test contextual_mnemonic_highlights_then_commits ... ok
+test delayed_tick_catches_up_and_skip_settles_once ... ok
+test economy::validate_book_checks_prices_cards_and_the_round_stake ... ok
+test independent_normal_and_boosted_card_returns_are_not_merged ... ok
+test malformed_capture_cannot_claim_replay ... ok
+test grid_patterns_free_center_and_columns ... ok
+test maximum_book_each_card_accessible_refund_conserved ... ok
+test normal_and_reduced_final_parity_and_public_prefix ... ok
+test ordinary_capture_reconciles_cards_and_loss ... ok
+test every_generated_round_at_the_stake_limit_settles ... ok
+test render_keeps_future_bonus_and_return_private_at_supported_sizes ... ok
+test round_stake_limit_rejects_further_cards_and_repricing ... ok
+test shared_cap_divides_pro_rata_with_deterministic_leftover ... ok
+test the_cap_cannot_bind_exactly_while_the_largest_grosses_fit_under_it ... ok
+test economy::an_economy_failure_at_play_draws_nothing_and_keeps_the_cards ... ok
+test two_megas_pay_only_the_highest_qualifying_multiplier ... ok
+test economy::a_one_cent_card_is_admitted_at_k_500k_and_the_journey_reconciles ... ok
+test economy::an_economy_failure_after_acceptance_keeps_the_drawn_book_as_a_payable ... ok
+test economy::previews_quote_without_committing ... ok
+test economy::a_book_the_shared_cap_can_bind_is_refused_at_a6_with_its_reason_shown ... ok
+test economy::a_capture_replay_and_an_empty_book_emit_nothing ... ok
+test economy::a_two_card_book_is_refused_with_its_reason_shown ... ok
+test ordinary_two_line_and_qualified_line_keyboard_replays_preserve_each_card_receipt ... ok
+test monte_carlo_matches_exact_authored_model ... ok
+test the_shared_cap_never_changes_a_card_of_an_uncapped_book ... ok
+test economy::every_accepted_valid_purchase_settles ... ok
+test economy::an_invalid_purchase_is_refused_before_accept ... ok
+
+test result: ok. 28 passed; 0 failed; 1 ignored; 0 measured; 0 filtered out; finished in 13.63s
+
+     Running tests/mega_ball_ceremony.rs (target-local/debug/deps/mega_ball_ceremony-8e9e661e84edeef5)
+
+running 7 tests
+test portfolio_focus_preserves_grids_and_uses_only_completed_public_lines ... ok
+test multiplier_offer_is_public_before_number_without_qualification_or_credit ... ok
+test redraw_resize_catchup_and_skip_do_not_reveal_or_credit_twice ... ok
+test machine_layout_preserves_literal_money_paytable_and_selected_card_in_both_policies ... ok
+test machine_geometry_cannot_read_future_mega_identity_and_irregular_ticks_match ... ok
+test machine_faces_follow_public_gates_and_reproject_without_a_second_credit ... ok
+test public_ball_moves_with_stage_time_and_redraws_cannot_advance_or_rearm_it ... ok
+
+test result: ok. 7 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.16s
+
+     Running tests/navigation.rs (target-local/debug/deps/navigation-d316c68542c9f001)
+
+running 7 tests
+test chip_context_uses_amount_shortcuts_without_bet_rules ... ok
+test empty_menu_and_unrelated_control_keys_are_safe ... ok
+test opening_preserves_current_chip_and_clamps_invalid_context_selection ... ok
+test shared_chip_presets_have_identical_labels_and_numeric_confirmation ... ok
+test shortcuts_highlight_then_enter_confirms_without_placing_on_typing ... ok
+test exact_shortcut_wins_over_longer_prefix_and_disabled_options_remain_inspectable ... ok
+test navigation_reaches_every_entry_and_scrolls_at_minimum_terminal_size ... ok
+
+test result: ok. 7 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.03s
+
+     Running tests/rendering_motion.rs (target-local/debug/deps/rendering_motion-473133491bde2830)
+
+running 30 tests
+test anchor_reprojection_preserves_age_and_exact_endpoints ... ok
+test cancellation_leaves_only_the_new_persistent_endpoint_on_a_fresh_scene ... ok
+test annular_rotation_is_top_clockwise_aspect_correct_and_periodic ... ok
+test card_aperture_is_monotonic_clipped_and_has_no_disclosure_or_clock_state ... ok
+test annular_compose_respects_nonzero_origin_hub_and_protected_labels ... ok
+test clipping_never_splits_a_wide_glyph_or_overwrites_half_of_existing_text ... ok
+test compact_card_preserves_full_column_for_readable_public_identity ... ok
+test clipping_uses_actual_nonzero_buffer_bounds_and_handles_extreme_origins ... ok
+test chip_wide_glyph_measurement_and_styles_preserve_public_text ... ok
+test compact_chip_prefers_complete_copy_over_silhouette_and_never_truncates ... ok
+test chip_safe_placement_cannot_clip_copy_or_cover_protected_or_wide_text ... ok
+test emit_checkpoint_and_measure_testbackend_draw ... ignored, Coordinator grants this measured TestBackend checkpoint; no process/FPS claim
+test decorative_seams_do_not_hide_carriers_and_protected_receipts_remain_legible ... ok
+test half_cell_coverage_preserves_the_other_half_of_the_underlying_shape ... ok
+test irregular_and_backwards_samples_never_rewind_or_complete_twice ... ok
+test overlapping_layer_order_is_independent_of_submission_order ... ok
+test public_payload_and_color_attributes_are_unchanged_and_redraw_is_inert ... ok
+test scene_and_per_object_clips_are_both_enforced ... ok
+test selected_card_keeps_a_portrait_footprint_and_exact_public_copy_space ... ok
+test skip_and_zero_duration_retire_transients_at_the_persistent_endpoint ... ok
+test public_curve_pixels_are_independent_of_cue_progress_and_cancellation ... ok
+test curved_shapes_use_existing_protection_and_preserve_wide_neighbors ... ok
+test half_cell_ellipse_has_rounded_coverage_and_material_depth ... ok
+test wide_chip_has_exact_public_copy_a_rim_and_bounded_stack_depth ... ok
+test curve_bounds_invalid_geometry_and_signed_composition_are_safe ... ok
+test annular_hub_outside_and_uncovered_underlying_halves_survive ... ok
+test thick_quadratic_curve_is_connected_and_not_an_orthogonal_track ... ok
+test annular_wheel_retains_all_54_sectors_and_recovered_category_palette_order ... ok
+test annular_work_and_storage_stay_bounded_with_huge_and_empty_inputs ... ok
+test annular_invalid_geometry_and_palette_never_mutate_existing_coverage ... ok
+
+test result: ok. 29 passed; 0 failed; 1 ignored; 0 measured; 0 filtered out; finished in 0.01s
+
+     Running tests/roulette_economy.rs (target-local/debug/deps/roulette_economy-22282371ec8b022e)
+
+running 13 tests
+test validate_book_refuses_what_the_table_would_not_settle ... ok
+test xxxtreme_journey_reconciles_after_every_key ... ok
+test previews_quote_without_committing ... ok
+test a_refusal_leaves_the_chips_reserved_and_shows_in_red ... ok
+test an_economy_failure_at_space_draws_nothing_and_keeps_the_chips ... ok
+test american_journey_reconciles_after_every_key ... ok
+test submit_writes_refused_invalid_book_for_a_book_the_table_would_not_settle ... ok
+test american_roster_gate ... ok
+test the_two_games_share_one_wallet ... ok
+test space_settles_before_the_first_frame_and_the_reveal_only_projects ... ok
+test capture_replays_and_an_empty_book_emit_no_event ... ok
+test an_economy_failure_after_acceptance_keeps_the_drawn_book_as_a_payable ... ok
+test win_loss_and_push_of_the_same_book_earn_identical_edge ... ok
+
+test result: ok. 13 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.49s
+
+     Running tests/roulette_grid.rs (target-local/debug/deps/roulette_grid-121477f957b20648)
+
+running 7 tests
+test zero_streets_lines_and_outside_anchors_keep_the_european_legal_roster ... ok
+test rendered_number_centres_match_the_keyboard_topology_at_both_supported_sizes ... ok
+test popup_and_spatial_focus_share_selection_but_only_confirmation_places_a_chip ... ok
+test chips_keep_their_own_number_spaces_when_public_lightning_quotes_arrive ... ok
+test keyboard_sweep_reaches_every_number_through_displayed_neighbours_without_betting ... ok
+test intersections_select_exact_four_number_bets_and_enter_reserves_only_that_target ... ok
+test arrow_graph_reaches_every_legal_board_wager_without_inventing_targets_or_debiting ... ok
+
+test result: ok. 7 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.10s
+
+     Running tests/settled_results.rs (target-local/debug/deps/settled_results-713c9b9f69723ab4)
+
+running 8 tests
+test payout_cues_expire_and_do_not_replay_when_revisiting_an_old_table ... ok
+test ordinary_dragon_tie_receipt_distinguishes_half_returns_from_losses ... ok
+test resize_guidance_remains_visible_with_an_open_receipt ... ok
+test returned_principal_keeps_fee_loss_and_over_cap_round_pays_exactly_the_cap ... ok
+test standard_receipt_keeps_table_round_balance_across_shared_wallet_and_shuffle ... ok
+test largest_standard_roster_and_wide_money_keep_details_and_close_hint_visible ... ok
+test ordinary_boosted_receipts_show_each_paid_and_losing_leg_with_exact_fees ... ok
+test receipt_preserves_host_menus_and_quit_without_forwarding_transaction_keys ... ok
+
+test result: ok. 8 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.10s
+
+     Running tests/vim_navigation.rs (target-local/debug/deps/vim_navigation-8e7c619ac9944864)
+
+running 8 tests
+test shared_alias_normalization_preserves_event_kind_and_does_not_capture_modified_commands ... ok
+test global_selector_and_theme_menus_support_vim_focus_and_numeric_confirmation ... ok
+test shared_result_navigation_is_read_only_and_cannot_place_a_live_wager ... ok
+test mnemonic_prefixes_and_direct_command_dialogs_keep_their_literal_meanings ... ok
+test craps_custom_contract_and_result_lists_share_all_four_vim_directions_without_edits ... ok
+test blackjack_hit_mnemonics_keep_decision_authority_and_do_not_execute_on_highlight_or_repeat ... ok
+test every_chip_popup_accepts_vim_repeats_but_never_release_or_unconfirmed_value_changes ... ok
+test all_eleven_game_boards_share_arrow_equivalent_vim_focus_without_reserving_money ... ok
+
+test result: ok. 8 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 32.32s
+
+     Running tests/xxxtreme_lightning_model.rs (target-local/debug/deps/xxxtreme_lightning_model-c9c752dd9b013ffa)
+
+running 5 tests
+test model_weights_are_positive_and_respect_known_rules ... ok
+test exact_edge_constant_matches_rust_weights_and_model_script ... ok
+test every_non_straight_family_keeps_one_thirty_seventh_edge ... ok
+test seeded_generator_matches_exact_model_within_confidence_bounds ... ok
+test generator_fits_the_model_json_over_a_million_rounds ... ok
+
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 8.56s
+
+     Running tests/xxxtreme_lightning_roulette.rs (target-local/debug/deps/xxxtreme_lightning_roulette-7ab840b6707d232a)
+
+running 19 tests
+test corrupt_and_clamped_capture_fixtures_are_rejected ... ok
+test insufficient_double_is_atomic_and_undo_restores_full_book ... ok
+test captured_replay_rejects_changed_wallet_before_revealing_round ... ok
+test lightning_boosts_only_straight_and_double_components_add ... ok
+test captured_loss_reconciles_exact_debit_and_settlement ... ok
+test long_lightning_sequence_finishes_before_number_and_settlement ... ok
+test reduced_and_skipped_rounds_settle_once_and_menu_request_consumes ... ok
+test mnemonic_highlight_is_not_a_debit_and_enter_places_once ... ok
+test timed_reveals_hide_final_multiplier_result_and_lock_wagers ... ok
+test compact_table_discloses_chain_and_additive_double_without_future_number ... ok
+test supported_terminal_sizes_render_all_number_hits_and_exact_selected_stake ... ok
+test settled_lightning_is_labeled_previous_and_next_round_never_inherits_a_quote ... ok
+test each_topology_has_exact_members_and_european_zero_is_not_outside ... ok
+test next_cost_is_capped_and_rejected_actions_explain_the_reason ... ok
+test completed_receipt_preserves_lightning_eligibility_and_is_read_only ... ok
+test compact_receipt_and_help_keys_remain_visible_beside_shared_controls ... ok
+test contextual_guidance_tracks_geometry_members_and_cost_without_a_tutorial_debit ... ok
+test ordinary_full_straights_win_keyboard_reveal_and_receipts_match_capture ... ok
+test every_target_explains_its_exact_members_in_the_compact_context ... ok
+
+test result: ok. 19 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.44s
+
+     Running tests/xxxtreme_lightning_roulette_spatial.rs (target-local/debug/deps/xxxtreme_lightning_roulette_spatial-a57488fa21f563eb)
+
+running 2 tests
+test ordinary_double_components_and_towers_never_expose_future_return ... ok
+test ordinary_chain_targets_gain_spatial_emphasis_only_at_public_boundary ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.05s
+
+   Doc-tests craps_terminal
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+

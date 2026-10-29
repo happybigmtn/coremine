@@ -1,0 +1,62 @@
+{
+  "reviewer": "adversarial",
+  "authority": "Primary-agent self-review with adversarial-reviewer skill, not independent qualification",
+  "depth": "deep: continuous financial state, input/effect/replay composition",
+  "findings": [],
+  "attacks": [
+    {
+      "scenario": "A later fixture carries a separately valid wallet that disagrees with the preceding settlement",
+      "evidence": "Adding10c to every later-round wallet preserves its internal debit/settlement, but schema3 rejects the discontinuity. Configuration changes, nested rounds, absent literal returns/input and over100rounds also reject.",
+      "test": "continuous_american_capture_rejects_wallet_config_nested_and_equal_cash_rebet_changes"
+    },
+    {
+      "scenario": "An equal-cash Rebet forgery substitutes another losing straight",
+      "evidence": "Replacing32 with31 and its zero-return row preserves50c debit,7loss and99900c final wallet; exact prior-book comparison rejects.",
+      "test": "continuous_american_capture_rejects_wallet_config_nested_and_equal_cash_rebet_changes"
+    },
+    {
+      "scenario": "Rejected book or wallet consumes the next recorded outcome",
+      "evidence": "Wrong first wallet and doubled second book reject without history/cursor advancement; correcting or undoing restores23then7 in order with final99900c.",
+      "test": "changed_wallet_or_book_does_not_consume_the_next_captured_american_round"
+    },
+    {
+      "scenario": "Rebet auto-spins, leaks7, overwritesR1 metadata or generates a third outcome",
+      "evidence": "Source canvas Rebet restores50c with no PlayGame before a separate greenSpin. Native r preserves ready state and R1receipt while reserving99900; public7 remains hidden until reveal; third spin refuses and synthetic undo refunds the unsubmitted book.",
+      "test": "ordinary_canvas_rebet_replays_two_fresh_rounds_without_resetting_wallet_or_book"
+    },
+    {
+      "scenario": "The accepted cue is invisible, global, rearmed on rejection or applied at stale geometry after resize",
+      "evidence": "Five chip cells start white and end gold within300ms; unrelated1 remains unchanged. Accepted Rebet cues the same five regions, nonempty-book rejection does not rearm, active-cue resize cancels and keeps five50c total at newly rendered geometry; reduced motion keeps identical funds without effects.",
+      "test": "accepted_and_restored_american_chips_have_visible_bounded_target_local_cues"
+    },
+    {
+      "scenario": "Source click reuses the pre-result Spin location for post-result Rebet",
+      "evidence": "Blue Rebet/green Spin use current screenshot pixel components and fresh canvas boxes, refuse changed geometry, validate exact reservation/submitted book and correlate both fresh results.269frames/20sources/62artifacts rehash; owned9374 is closed."
+    }
+  ],
+  "residual_risks": [
+    "Only one ordinary two-round loss Rebet journey/configuration; winning or changed-chip Rebet, Double/Undo/Clear and other advanced controls remain open.",
+    "Only17/default2 is an ordinary neighbour witness; remaining centres/count operations and native atomic capacity policy still require source evidence.",
+    "White target pulses and compressed wheel timing are terminal translations; sampled source frames do not certify cadence or chip physics.",
+    "Root subsequent-rounds/input fields are project fixtures, not an installed REA schema or cryptographic server attestation.",
+    "Executing-image hash observation is not atomic; production randomness/accounting authority and all later stages remain unqualified."
+  ],
+  "testing_gaps": [
+    "No independent successor review; historical independent scopes do not qualify this increment."
+  ],
+  "validation": {
+    "tests": 194,
+    "processes": 92,
+    "rendered": 682,
+    "pty": 48,
+    "guarded_inputs": 223,
+    "binary_sha256": "0fb1b3a02c2a40bc7b5230526a37c3103b8aadb16648e9d53581d3f06e392656",
+    "input_digest": "78be9b4cd59060081ad4747d085299438e61b7c72bf6a6409b7627854fd10a7c",
+    "actual_native_color_readback": {
+      "private_path": "research/evidence/terminal/american-canvas-rebet-v1/native-cue-readback.json",
+      "sha256": "3d677b73e618dc7a78c15a844f67f7bb04cb1cc87f1a6b338f6500e566173ead",
+      "witnesses": 4,
+      "scope": "Actual five restored-chip SGR colors differ early/late in normal; reduced early/late equals normal resting color; separate from682 semantic check count"
+    }
+  }
+}

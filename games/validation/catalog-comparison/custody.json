@@ -1,0 +1,160 @@
+{
+  "audit_source_commit": "b5f8756bb065e2fc5ee2a6c9e044d36fc102e867",
+  "audit_git_status": [
+    "?? games/validation/catalog-comparison/"
+  ],
+  "candidate_verification_source_commit": "8a7b1abdc74a0829251eb0b296f9cb8c4665cc53",
+  "binary_path": "target/debug/evolution-terminal",
+  "binary_sha256": "32cda6a4508dc4665038c07e67d25f352760ca3b8308bb258f0bdd4fd5982825",
+  "source_and_tests_digest": "00fbaca55d8e5a45efb01b5dc479008c13bf14e2cd6347ee666a62b7014ec6dd",
+  "candidate_input_count": 99,
+  "candidate_input_mismatches": [],
+  "fixture_inputs": [
+    {
+      "path": "games/american-roulette/fixtures/double-zero-loss.json",
+      "sha256": "cce38934c7ace8b44c1e5ea729ffd7a768e7c64cd764d053c8e77a13a071d65f",
+      "candidate_indexed": true
+    },
+    {
+      "path": "games/american-roulette/fixtures/mixed-loss.json",
+      "sha256": "cd44ba9f8cc2fbbe9203ed0aaa0f2ef65e6c39d4d67f3a29ffbec12c239d8736",
+      "candidate_indexed": true
+    },
+    {
+      "path": "games/american-roulette/fixtures/red-black-win.json",
+      "sha256": "d3c00872b5069096d0ce6a55374061be4d1eb0023c251a80ea601edd7406f339",
+      "candidate_indexed": true
+    },
+    {
+      "path": "games/baccarat/fixtures/configuration.json",
+      "sha256": "7d86bf472b138e3043cdc67429bc636559243fc7ba4a6f06fbcaa787dedd095d",
+      "candidate_indexed": true
+    },
+    {
+      "path": "games/baccarat/fixtures/player-loss-natural-nine.json",
+      "sha256": "ea68e42f7534fb423b399e7b85391251f1c7f6e01d5282620b04b44464e97c18",
+      "candidate_indexed": true
+    },
+    {
+      "path": "games/blackjack/fixtures/ordinary-stand-loss-001.json",
+      "sha256": "769b8db564badc2042e4a7da98fbf04d7fdae7c21e1995cf865b465952efd127",
+      "candidate_indexed": true
+    },
+    {
+      "path": "games/craps/fixtures/ordinary-come11-dontcome-loss-pass8-held.json",
+      "sha256": "7f3fe68cc31f15f3b18efc21d343396e5c4b8c7475355633e77b61b416a19a44",
+      "candidate_indexed": false
+    },
+    {
+      "path": "games/craps/fixtures/ordinary-mixed-off-26-total-5.json",
+      "sha256": "7e7ea51fa8bdf73d914ae8eaea2d2aa8f7ddf59e9f42ecf68ac6253b1df107a2",
+      "candidate_indexed": false
+    },
+    {
+      "path": "games/craps/fixtures/ordinary-seven-loss-5.json",
+      "sha256": "1cb3e19eb6b5f13f03378ef54bdf616e6eab28e199600b6621fd165e0ca489d3",
+      "candidate_indexed": false
+    },
+    {
+      "path": "games/dragon-tiger/fixtures/mixed-dragon-eight.json",
+      "sha256": "ab0ea2d48f775b482bbeb35393d5ddb434328fb55496065579c7600b112b40e9",
+      "candidate_indexed": true
+    },
+    {
+      "path": "games/dragon-tiger/fixtures/mixed-rank-tie-three.json",
+      "sha256": "2fcca07c59809d76620107da4e6a891fc9db97847c08193e46ce5a2f9120d477",
+      "candidate_indexed": true
+    },
+    {
+      "path": "games/dream-catcher/fixtures/all-six-number2.json",
+      "sha256": "3820bc1c58f8e508a6ea3760b13d47db3a9e246af3db46843c07af02486f256a",
+      "candidate_indexed": true
+    },
+    {
+      "path": "games/golden-wealth-baccarat/fixtures/mixed-banker-golden-three.json",
+      "sha256": "8a900bd14f797f97e0c3a5ac52242bfe699a4512a478b9d9451c57e879f5b3ce",
+      "candidate_indexed": true
+    },
+    {
+      "path": "games/golden-wealth-baccarat/fixtures/ordinary-three-target-unmatched.json",
+      "sha256": "70a388fe257cc1674e36fad5d3d154de3620f87c2b1e120a9e5a86aebf465eea",
+      "candidate_indexed": true
+    },
+    {
+      "path": "games/lightning-baccarat/fixtures/mixed-banker-boost-eight.json",
+      "sha256": "ec982b8de3ce6fa2668626c58824386e9e07e4d479993e8c145c97bc1e8f480e",
+      "candidate_indexed": true
+    },
+    {
+      "path": "games/lightning-baccarat/fixtures/mixed-banker-losing-lightning.json",
+      "sha256": "770c8147d2cbd0b9a7e5252a945f68f9f65fd7c05c7e1e68dfda0c714c527ecc",
+      "candidate_indexed": true
+    },
+    {
+      "path": "games/lightning-baccarat/fixtures/mixed-banker-natural-eight.json",
+      "sha256": "ca883eff0908b684a9b5e582b37964db8ecd57150baac1b1cbde6170a0f86619",
+      "candidate_indexed": true
+    },
+    {
+      "path": "games/lightning-blackjack/fixtures/ordinary-main-win-carry6-001.json",
+      "sha256": "bfaf0b44f9c27e752d83da702b4f7344607421dcc2a3cb84e627a616f8b18f63",
+      "candidate_indexed": true
+    },
+    {
+      "path": "games/mega-ball/fixtures/ordinary-one-card-loss-001.json",
+      "sha256": "2bd1afe2675929ffdc05e22a9cf1d0728900d22a690517c30a218601ed0c7f66",
+      "candidate_indexed": true
+    },
+    {
+      "path": "games/mega-ball/fixtures/ordinary-ten-card-win-001.json",
+      "sha256": "95835b114d759de09522c1d24c199456651e72bc8e08fbb163abadef12673019",
+      "candidate_indexed": true
+    },
+    {
+      "path": "games/xxxtreme-lightning-roulette/fixtures/straight-17-loss.json",
+      "sha256": "9a90941a530b8cdd7fcab6907946d584522d10d51a4ddd9fecc28e343e7c1665",
+      "candidate_indexed": true
+    }
+  ],
+  "retained_commands": [
+    {
+      "command": "cargo test --locked --offline",
+      "exit_code": 0,
+      "retained_log": "research/evidence/terminal/suite-catalog-v6/cargo-test.log",
+      "log_sha256": "7dfec03a08e8a90f05ef3a5b8dcbd7f58e2ea2da116e9714380ed00fe10c3fe0",
+      "actual_sha256": "7dfec03a08e8a90f05ef3a5b8dcbd7f58e2ea2da116e9714380ed00fe10c3fe0",
+      "hash_match": true
+    },
+    {
+      "command": "cargo clippy --locked --offline --all-targets -- -D warnings",
+      "exit_code": 0,
+      "retained_log": "research/evidence/terminal/suite-catalog-v6/cargo-clippy.log",
+      "log_sha256": "8903a4105e1959f05938cf67f8f612dff776e73dd03088c0ce3a3762fd768e2c",
+      "actual_sha256": "8903a4105e1959f05938cf67f8f612dff776e73dd03088c0ce3a3762fd768e2c",
+      "hash_match": true
+    },
+    {
+      "command": "cargo build --locked --offline --bin evolution-terminal",
+      "exit_code": 0,
+      "retained_log": "research/evidence/terminal/suite-catalog-v6/cargo-build.log",
+      "log_sha256": "d7dae192715495fa89ccbe279af3efb9792c1dae1768228e369035e68a1df673",
+      "actual_sha256": "d7dae192715495fa89ccbe279af3efb9792c1dae1768228e369035e68a1df673",
+      "hash_match": true
+    }
+  ],
+  "actual_named_tests_in_retained_log": 129,
+  "implemented_game_ids": [
+    "craps",
+    "baccarat",
+    "lightning-baccarat",
+    "blackjack",
+    "xxxtreme-lightning-roulette",
+    "american-roulette",
+    "golden-wealth-baccarat",
+    "lightning-blackjack",
+    "dream-catcher",
+    "dragon-tiger",
+    "mega-ball"
+  ],
+  "scope": "Current source and existing admitted logs were verified; no Cargo campaign was rerun. All mutations are new auditor-owned artifacts."
+}

@@ -1,0 +1,46 @@
+{
+  "reviewer": "adversarial",
+  "review_role": "primary-agent self-review; not independent qualification",
+  "depth": "deep",
+  "findings": [],
+  "resolved_before_final_candidate": [
+    {
+      "scenario": "usize::MAX initial round validated, then Table::settle overflows",
+      "resolution": "checked_add(1) plus exact optional/required fresh-round validation rejects before App construction",
+      "verification": "mixed_capture_rejects_tampered_stage_target_policy_submission_and_payout"
+    },
+    {
+      "scenario": "Change supplied coefficient after fixture validation, then reuse captured hand with another submitted book",
+      "resolution": "Replay start binds current policy, preview, Commission table A and wallet to validated fixture before submission",
+      "verification": "same tamper test changes PerfectPair policy and observes no deal/history"
+    },
+    {
+      "scenario": "Visible-controls assertion uses REBET DOM while footer still below viewport",
+      "resolution": "Coverage binds final-observed-state DOM and actual final frame278; early restoration snapshot labeled insufficient",
+      "verification": "final-observed-state enabled REBET rectangle y752.75\u2013824.75 inside canvas y29\u2013839; actual frame278 visual inspection"
+    }
+  ],
+  "techniques": {
+    "assumption_violation": "Invalid schema/config/target, missing and duplicate stages, negative/overflow amounts, zero denominator, invalid card sequence, shoe count and fresh round mismatches reviewed",
+    "composition_failures": "Quote\u2192reservation\u2192submission\u2192captured hand\u2192receipt/book identity and frozen policy checked; historical schema1 file unchanged",
+    "cascade_construction": "Reject incomplete book/policy before recorded hand consumption; finish twice and repeat second hand cannot advance round/card count or credit again",
+    "abuse_cases": "Repeated finish, read-only receipt financial input, native Repeat/Undo and replay exhaustion exercised; wrong-table/config guards reviewed"
+  },
+  "residual_risks": [
+    "This primary review is not independent source or terminal qualification",
+    "Captured schema2 supports Commission A only; dynamic source updates and No Commission need new evidence",
+    "Normal local generator and caller-mutated public Table fields are separate from validated labeled replay",
+    "Sampled browser frames do not qualify full source timing parity or rare third-card/side-payout branches"
+  ],
+  "testing_gaps": [
+    "No ordinary aged submission filtering/refund settlement",
+    "No ordinary Repeat/Undo executed in this new campaign",
+    "No standalone exact server payout witness for unplaced winning targets"
+  ],
+  "candidate": {
+    "binary_sha256": "8b41e741f59b21a1ba299b1f852f9d1b2744835b1045c8e99a5b8aba25a92618",
+    "source_and_tests_digest": "379fb9a325c273f5737afc68594028805eef25d99f9a5b6f7d8ef6fd72f8a62e",
+    "guarded_inputs": 186,
+    "named_tests": 169
+  }
+}

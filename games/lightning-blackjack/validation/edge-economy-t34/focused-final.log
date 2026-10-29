@@ -1,0 +1,107 @@
+   Compiling craps-terminal v0.1.0 (/home/r/Coding/Evolution-wt/t34)
+    Finished `test` profile [unoptimized] target(s) in 19.11s
+     Running tests/blackjack.rs (target-local/debug/deps/blackjack-00025196453beffa)
+
+running 40 tests
+test double_fixture_rejects_missing_misordered_unused_cards_and_wrong_additional_money ... ok
+test cash_out_fixture_and_stale_public_offers_reject_before_credit ... ok
+test economy::a_round_the_opening_cards_decide_settles_at_the_deal ... ok
+test economy::a_capture_replay_draws_no_chance_and_emits_nothing ... ok
+test economy::previews_quote_the_book_without_committing_it ... ok
+test economy::cash_out_writes_one_settled_with_the_cash_out_gross ... ok
+test hit_bust_projection_rejects_missing_literal_rows_draws_and_extra_decisions ... ok
+test malformed_capture_decisions_or_payouts_are_rejected ... ok
+test economy::a_split_above_the_priced_ceiling_is_disabled_with_its_reason ... ok
+test native_motion_and_reduced_motion_have_same_ordinary_settlement ... ok
+test natural_exact_fraction_and_actor_receipts_reject_rounded_or_neutral_corruption ... ok
+test multiseat_projection_rejects_actor_reallocation_draws_rows_and_wrong_books ... ok
+test hidden_hole_rank_suit_color_and_total_do_not_change_public_render ... ok
+test opening_focus_follows_each_seat_and_compact_overview_preserves_every_position ... ok
+test economy::insurance_is_a_stake_added_to_the_book ... ok
+test economy::a_double_above_the_available_chips_is_disabled_with_its_reason ... ok
+test economy::the_stand_settles_before_the_first_frame_and_the_reveal_only_projects ... ok
+test ordinary_receipt_bound_loss_reconciles_and_cannot_fall_back_to_rng ... ok
+test economy::a_refused_book_keeps_its_chips_on_the_table ... ok
+test economy::a_settlement_failure_keeps_the_book_as_a_payable_until_space_settles_it ... ok
+test economy::a_split_then_double_hand_journals_one_book_and_reconciles_after_every_key ... ok
+test shared_keyboard_mnemonics_highlight_then_enter_places_once ... ok
+test synthetic_cash_out_mixed_hands_sides_and_ordinary_decisions_remain_independent ... ok
+test synthetic_double_arrival_finishes_dealer_and_preserves_exact_cents ... ok
+test ordinary_double_keyboard_debit_draw_privacy_and_transport_settlement ... ok
+test synthetic_pair_and_triple_categories_use_profit_ratios ... ok
+test synthetic_split_arrivals_do_not_reveal_either_new_card_early ... ok
+test synthetic_successful_decisions_invalidate_supplied_cash_out_quotes ... ok
+test synthetic_two_hands_share_dealer_and_settle_independently ... ok
+test hit_bust_marker_and_card_cue_depend_only_on_public_cards_and_expire_on_resize ... ok
+test public_cash_out_offer_does_not_depend_on_hidden_hole_and_lightning_opts_out ... ok
+test synthetic_mixed_main_sides_split_double_and_hit_keep_exact_shared_dealer_book ... ok
+test persistent_finances_are_visible_before_during_and_after_captured_hand ... ok
+test economy::blackjack_earns_no_edge_locally_and_is_refused_a8_on_mainnet ... ok
+test ordinary_cash_out_keyboard_offer_acceptance_and_later_reveal_match_receipt ... ok
+test public_natural_badge_cue_expires_and_never_rearms_after_resize_or_redraw ... ok
+test ordinary_five_seat_split_safe_hit_keyboard_actor_cards_and_receipts ... ok
+test ordinary_hit_bust_keyboard_public_order_and_exact_zero_return ... ok
+test ordinary_five_seat_natural_push_public_reveal_exact_return_and_inspection ... ok
+test economy::the_quote_prices_every_split_double_and_insurance_the_seats_can_add ... ok
+
+test result: ok. 40 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.85s
+
+     Running tests/economy_custody.rs (target-local/debug/deps/economy_custody-2e0c11549a10682e)
+
+running 22 tests
+test a_separate_cashed_out_event_does_not_exist ... ok
+test coupons_issue_only_on_known_notes_and_refusals_count ... ok
+test finalization_before_acceptance_is_refused ... ok
+test a_daily_close_must_be_the_one_the_ledger_derives ... ok
+test capital_events_move_cash_between_the_counterparty_and_their_bucket ... ok
+test acceptance_checks_the_table_funds_and_the_quote_seal ... ok
+test halts_block_acceptance_until_the_matching_resume ... ok
+test a_tranche_claim_draws_only_on_the_claimants_own_entry_in_that_tranche ... ok
+test a_claim_cannot_pull_more_than_the_account_was_queued ... ok
+test the_treasury_pays_chips_costs_and_sweeps_from_its_own_balance ... ok
+test withdrawals_and_deposits_move_cash_across_the_custody_boundary ... ok
+test a_void_refunds_the_whole_locked_principal_including_added_stake ... ok
+test a_contract_advances_only_while_open_and_only_through_valid_craps_states ... ok
+test queued_principal_is_refused_with_the_state_byte_identical ... ok
+test queue_payments_are_bounded_by_house_cash_and_the_unpaid_tranche ... ok
+test hour_ends_follow_in_order_and_state_the_ledgers_queue ... ok
+test added_stake_stays_within_the_priced_contingent_stake_and_the_available_balance ... ok
+test a_queued_win_walks_through_settlement_queue_payment_and_a_tranche_claim ... ok
+test the_open_epoch_and_posted_multiplier_bind_acceptance_and_finalization ... ok
+test the_generator_reaches_every_event_kind ... ok
+test conservation_holds_after_every_event ... ok
+test an_invalid_field_is_quarantined_without_effect ... ok
+
+test result: ok. 22 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 6.51s
+
+     Running tests/economy_quotes.rs (target-local/debug/deps/economy_quotes-adbb5ee55eee7bb7)
+
+running 26 tests
+test arithmetic_overflow_refuses_the_quote ... ok
+test baccarat_mains_are_priced_on_the_remaining_shoe ... ok
+test a_single_one_cent_mega_ball_card_has_a_tight_variance_bound_that_passes_a5 ... ok
+test a_book_holds_one_horizon ... ok
+test dragon_tiger_mains_are_priced_on_the_remaining_shoe ... ok
+test books_failing_the_game_rules_are_refused_as_invalid_books ... ok
+test craps_odds_earn_only_where_cent_truncation_makes_c_positive ... ok
+test craps_contracts_are_priced_once_over_their_lifecycle ... ok
+test mega_ball_cap_and_round_limits ... ok
+test native_rosters_match_the_ledger_in_both_directions ... ok
+test one_roll_craps_books_have_an_exact_joint_law ... ok
+test multi_card_mega_ball_books_have_no_exact_joint_law ... ok
+test removable_craps_bets_cost_one_roll_and_never_flip_sign ... ok
+test stale_quotes_are_refused_when_the_shoe_or_a_model_weight_changes ... ok
+test verify_refuses_a_resealed_quote_whose_terms_were_changed ... ok
+test xxxtreme_books_have_an_exact_joint_law ... ok
+test par_sheet_witnesses ... ok
+test every_row_a_quote_uses_is_in_its_law_hash ... ok
+test american_coverage_equals_native_settlement ... ok
+test shoe_side_bets_and_lightning_blackjack_are_testnet_only ... ok
+test every_enabled_wager_maps_to_a_quote_or_an_explicit_no_edge_reason ... ok
+test every_active_law_row_is_reached_by_some_enabled_wager ... ok
+test quotes_equal_the_exact_law_rows_and_floor_only_in_the_house_favour ... ok
+test boosted_round_cap_binds_on_the_capped_profit_not_the_net ... ok
+test every_quote_reverifies_from_its_own_terms ... ok
+test american_books_are_additive_and_jointly_exact has been running for over 60 seconds
+
+Recovery note: interrupted while unchanged american_books_are_additive_and_jointly_exact property was running, to implement the newly identified rolling-buffer carry-law gap. This command is INCOMPLETE; no aggregate pass claimed. Post-integration broad checks belong to coordinator.

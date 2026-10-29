@@ -1,0 +1,68 @@
+    Finished `test` profile [unoptimized] target(s) in 14.22s
+     Running tests/dragon_tiger_checkpoint_recovery.rs (/home/edgedev/.cache/edge-targets/dragon-tiger-DT-21/debug/deps/dragon_tiger_checkpoint_recovery-1434803f83078872)
+
+running 9 tests
+test an_opaque_unresolved_right_refuses_commit_without_touching_its_stake ... ok
+test admission_warning_allows_placement_but_refuses_before_dealing_and_writes_nothing ... ok
+test a_refused_recovery_retry_keeps_every_placement_undoable ... ok
+test a_stale_staged_deal_reports_economy_error_then_restores_the_accepted_chain ... ok
+test recovery_never_accepts_a_quote_bound_to_the_stale_shoe ... ok
+test reopening_twice_continues_the_identity_shoe_and_restores_rebet ... ok
+test an_unsettled_hand_does_not_claim_financial_completion ... ok
+test an_incompatible_unit_never_resumes_or_settles_a_recovery_right_on_open ... ok
+test pending_payment_refuses_the_next_commit_until_resume_succeeds ... ok
+
+test result: ok. 9 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.40s
+
+     Running tests/dragon_tiger_recovered_balance.rs (/home/edgedev/.cache/edge-targets/dragon-tiger-DT-21/debug/deps/dragon_tiger_recovered_balance-59ac8b65face54af)
+
+running 1 test
+test a_refused_wager_after_another_tables_owed_book_pays_serves_the_recovered_balance ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.27s
+
+     Running tests/dragon_tiger_recovery.rs (/home/edgedev/.cache/edge-targets/dragon-tiger-DT-21/debug/deps/dragon_tiger_recovery-20fc18d3007dbf08)
+
+running 12 tests
+test opening_after_an_unsettled_hand_emits_only_its_missing_financial_tail ... ignored, waits on DT-02 seam request R1 (S3 owner): TableServer::open publishes the slot's opening_steps() financial tail (settled naming the recovered book, with its charge; credited) and the recovered balance
+test an_opaque_unresolved_dragon_book_requires_recovery_and_cannot_write_again ... ok
+test an_economy_refusal_preserves_book_shoe_and_the_entire_journal ... ok
+test a_withdrawal_and_a_deposit_republish_the_refusals_they_change ... ok
+test an_economy_error_before_first_acceptance_preserves_the_original_shoe_for_retry ... ok
+test opening_recovers_an_unsettled_hand_and_its_shoe_without_replaying_the_outcome ... ok
+test settling_an_owed_hand_republishes_the_compose_disclosures_of_the_balance_it_pays ... ok
+test an_unsettled_hand_settles_on_the_sessions_next_read_and_reopens_without_replaying_the_outcome ... ok
+test an_unsettled_hand_does_not_claim_payment_or_reopen_betting ... ok
+test placement_beyond_the_economys_room_is_warned_and_only_refused_at_commit ... ok
+test a_stale_staged_deal_reports_economy_error_then_restores_before_the_next_commit ... ok
+test two_reopens_continue_the_shoe_and_rebet_the_last_receipts_book ... ok
+
+test result: ok. 11 passed; 0 failed; 1 ignored; 0 measured; 0 filtered out; finished in 0.74s
+
+     Running tests/dragon_tiger_standby_recovery.rs (/home/edgedev/.cache/edge-targets/dragon-tiger-DT-21/debug/deps/dragon_tiger_standby_recovery-ef62df0d76d0f11c)
+
+running 21 tests
+test a_recovered_open_publishes_only_the_financial_tail_and_the_recovered_balance ... ignored, waits on DT-02 seam request R1 (S3 owner): TableServer::open publishes the slot's opening_steps() financial tail (settled naming the recovered book, with its charge; credited) and the recovered balance
+test a_unit_other_than_one_hundred_atomic_units_per_chip_cannot_play_or_write ... ok
+test hand_numbers_outside_one_to_two_hundred_and_eight_are_invalid_outcomes ... ok
+test a_hand_committed_while_one_is_owed_is_refused_without_paying_the_owed_one ... ok
+test admission_refusal_keeps_the_book_and_shoe_and_writes_nothing ... ok
+test an_opaque_accepted_book_blocks_commit_without_another_deal_or_write ... ok
+test another_tables_owed_book_is_settled_before_a_hand_else_payable_owed ... ok
+test a_recovered_open_carries_the_book_gross_rows_and_balance_of_its_tail ... ok
+test the_server_reports_the_rule_models_one_unit_default_chip_on_open ... ignored, waits on DT-02 seam request R3 (S3 owner): TableInfo names the game's default chip; TableOpened selects the first rail chip today
+test a_recovered_open_serves_the_paid_balance_and_the_continued_shoe_without_replaying_the_hand ... ok
+test an_owed_hand_keeps_bets_closed_while_commit_and_deal_refuse_and_nothing_is_journaled ... ok
+test an_accepted_hand_left_by_an_economy_error_is_never_paid_by_a_commit_that_cannot_publish_it ... ok
+test forced_unsettled_restores_the_accepted_after_state_and_never_reveals_twice ... ok
+test an_owed_hand_caught_up_returns_its_financial_tail_and_disclosures ... ok
+test no_recovery_opens_a_fresh_shoe_without_writing_the_economy ... ok
+test a_durable_settled_prefix_finishes_only_finalization_and_restores_the_shoe ... ok
+test tooltip_after_undo_uses_the_current_wallet_balance_instead_of_the_saved_table_balance ... ok
+test public_quotes_warn_before_admission_refusal_keeps_the_book_and_shoe ... ok
+test running_suited_tie_quotes_stay_unpriced_with_zero_edge_and_live_admission ... ok
+test stale_prepared_deal_errors_then_restores_the_latest_economy_continuation ... ok
+test open_table_twice_restores_the_identity_shoe_and_the_last_book_for_rebet ... ok
+
+test result: ok. 19 passed; 0 failed; 2 ignored; 0 measured; 0 filtered out; finished in 1.10s
+

@@ -1,0 +1,22 @@
+   Compiling craps-terminal v0.1.0 (/home/r/Coding/Evolution-wt/t34)
+    Finished `test` profile [unoptimized] target(s) in 4.85s
+     Running tests/lightning_blackjack_economics.rs (target-local/debug/deps/lightning_blackjack_economics-cf37fb209c48ae83)
+
+running 1 test
+test carry::a5_variance_bounds_rational_gain_rounding_with_partial_eligibility ... FAILED
+
+failures:
+
+---- carry::a5_variance_bounds_rational_gain_rounding_with_partial_eligibility stdout ----
+
+thread 'carry::a5_variance_bounds_rational_gain_rounding_with_partial_eligibility' (112149) panicked at tests/lightning_blackjack_economics.rs:1263:13:
+A5 undercounts rational variance at Main=100, L=0: 1111111111111111108891 < 1111111111111111111112
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+
+failures:
+    carry::a5_variance_bounds_rational_gain_rounding_with_partial_eligibility
+
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 42 filtered out; finished in 0.13s
+
+error: test failed, to rerun pass `--test lightning_blackjack_economics`

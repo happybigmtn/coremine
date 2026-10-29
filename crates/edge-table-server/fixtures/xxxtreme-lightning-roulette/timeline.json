@@ -1,0 +1,5831 @@
+{
+  "schema": 1,
+  "source": {
+    "campaign": "games-local REA deconstruction 2026-10-21",
+    "generator": "cadence::timeline_fixture",
+    "table": "games/xxxtreme-lightning-roulette/validation/rea-baseline/cadence-bands.json"
+  },
+  "spins": [
+    {
+      "board_ms": 5181,
+      "branch": "strikes",
+      "events": [
+        {
+          "end_ms": 1780,
+          "event": "camera_focus",
+          "start_ms": 1780
+        },
+        {
+          "end_ms": 3280,
+          "event": "gathering",
+          "start_ms": 1780
+        },
+        {
+          "end_ms": 3530,
+          "event": "strike",
+          "start_ms": 3030
+        },
+        {
+          "end_ms": 3130,
+          "event": "highlight",
+          "start_ms": 3130
+        },
+        {
+          "end_ms": 3181,
+          "event": "multiplier",
+          "start_ms": 3180
+        }
+      ],
+      "forks": 0,
+      "restrikes": 0,
+      "result_model_ms": {
+        "normal": 16002,
+        "turbo": 11852
+      },
+      "total_ms": 3402,
+      "within_law": true
+    },
+    {
+      "board_ms": 8600,
+      "branch": "forks",
+      "events": [
+        {
+          "end_ms": 1780,
+          "event": "camera_focus",
+          "start_ms": 1780
+        },
+        {
+          "end_ms": 3280,
+          "event": "gathering",
+          "start_ms": 1780
+        },
+        {
+          "end_ms": 3530,
+          "event": "strike",
+          "start_ms": 3030
+        },
+        {
+          "end_ms": 3130,
+          "event": "highlight",
+          "start_ms": 3130
+        },
+        {
+          "end_ms": 3181,
+          "event": "multiplier",
+          "start_ms": 3180
+        },
+        {
+          "end_ms": 4681,
+          "event": "before_forks",
+          "start_ms": 3181
+        },
+        {
+          "end_ms": 4181,
+          "event": "fork_warning",
+          "start_ms": 4181
+        },
+        {
+          "end_ms": 4581,
+          "event": "fork_strike",
+          "start_ms": 4181
+        },
+        {
+          "end_ms": 4531,
+          "event": "fork_multiplier",
+          "start_ms": 4531
+        },
+        {
+          "end_ms": 4631,
+          "event": "fork_highlight",
+          "start_ms": 4231
+        }
+      ],
+      "forks": 1,
+      "restrikes": 0,
+      "result_model_ms": {
+        "normal": 18352,
+        "turbo": 14202
+      },
+      "total_ms": 4852,
+      "within_law": true
+    },
+    {
+      "board_ms": 8601,
+      "branch": "forks",
+      "events": [
+        {
+          "end_ms": 1780,
+          "event": "camera_focus",
+          "start_ms": 1780
+        },
+        {
+          "end_ms": 3280,
+          "event": "gathering",
+          "start_ms": 1780
+        },
+        {
+          "end_ms": 3530,
+          "event": "strike",
+          "start_ms": 3030
+        },
+        {
+          "end_ms": 3130,
+          "event": "highlight",
+          "start_ms": 3130
+        },
+        {
+          "end_ms": 3181,
+          "event": "multiplier",
+          "start_ms": 3180
+        },
+        {
+          "end_ms": 4681,
+          "event": "before_forks",
+          "start_ms": 3181
+        },
+        {
+          "end_ms": 4181,
+          "event": "fork_warning",
+          "start_ms": 4181
+        },
+        {
+          "end_ms": 4581,
+          "event": "fork_strike",
+          "start_ms": 4181
+        },
+        {
+          "end_ms": 4531,
+          "event": "fork_multiplier",
+          "start_ms": 4531
+        },
+        {
+          "end_ms": 4631,
+          "event": "fork_highlight",
+          "start_ms": 4231
+        },
+        {
+          "end_ms": 4931,
+          "event": "fork_strike",
+          "start_ms": 4531
+        },
+        {
+          "end_ms": 4881,
+          "event": "fork_multiplier",
+          "start_ms": 4881
+        },
+        {
+          "end_ms": 4981,
+          "event": "fork_highlight",
+          "start_ms": 4581
+        }
+      ],
+      "forks": 2,
+      "restrikes": 0,
+      "result_model_ms": {
+        "normal": 18702,
+        "turbo": 14552
+      },
+      "total_ms": 5202,
+      "within_law": true
+    },
+    {
+      "board_ms": 8951,
+      "branch": "forks",
+      "events": [
+        {
+          "end_ms": 1780,
+          "event": "camera_focus",
+          "start_ms": 1780
+        },
+        {
+          "end_ms": 3280,
+          "event": "gathering",
+          "start_ms": 1780
+        },
+        {
+          "end_ms": 3530,
+          "event": "strike",
+          "start_ms": 3030
+        },
+        {
+          "end_ms": 3130,
+          "event": "highlight",
+          "start_ms": 3130
+        },
+        {
+          "end_ms": 3181,
+          "event": "multiplier",
+          "start_ms": 3180
+        },
+        {
+          "end_ms": 4681,
+          "event": "before_forks",
+          "start_ms": 3181
+        },
+        {
+          "end_ms": 4181,
+          "event": "fork_warning",
+          "start_ms": 4181
+        },
+        {
+          "end_ms": 4581,
+          "event": "fork_strike",
+          "start_ms": 4181
+        },
+        {
+          "end_ms": 4531,
+          "event": "fork_multiplier",
+          "start_ms": 4531
+        },
+        {
+          "end_ms": 4631,
+          "event": "fork_highlight",
+          "start_ms": 4231
+        },
+        {
+          "end_ms": 4931,
+          "event": "fork_strike",
+          "start_ms": 4531
+        },
+        {
+          "end_ms": 4881,
+          "event": "fork_multiplier",
+          "start_ms": 4881
+        },
+        {
+          "end_ms": 4981,
+          "event": "fork_highlight",
+          "start_ms": 4581
+        },
+        {
+          "end_ms": 5281,
+          "event": "fork_strike",
+          "start_ms": 4881
+        },
+        {
+          "end_ms": 5231,
+          "event": "fork_multiplier",
+          "start_ms": 5231
+        },
+        {
+          "end_ms": 5331,
+          "event": "fork_highlight",
+          "start_ms": 4931
+        }
+      ],
+      "forks": 3,
+      "restrikes": 0,
+      "result_model_ms": {
+        "normal": 19052,
+        "turbo": 14902
+      },
+      "total_ms": 5552,
+      "within_law": true
+    },
+    {
+      "board_ms": 9301,
+      "branch": "forks",
+      "events": [
+        {
+          "end_ms": 1780,
+          "event": "camera_focus",
+          "start_ms": 1780
+        },
+        {
+          "end_ms": 3280,
+          "event": "gathering",
+          "start_ms": 1780
+        },
+        {
+          "end_ms": 3530,
+          "event": "strike",
+          "start_ms": 3030
+        },
+        {
+          "end_ms": 3130,
+          "event": "highlight",
+          "start_ms": 3130
+        },
+        {
+          "end_ms": 3181,
+          "event": "multiplier",
+          "start_ms": 3180
+        },
+        {
+          "end_ms": 4681,
+          "event": "before_forks",
+          "start_ms": 3181
+        },
+        {
+          "end_ms": 4181,
+          "event": "fork_warning",
+          "start_ms": 4181
+        },
+        {
+          "end_ms": 4581,
+          "event": "fork_strike",
+          "start_ms": 4181
+        },
+        {
+          "end_ms": 4531,
+          "event": "fork_multiplier",
+          "start_ms": 4531
+        },
+        {
+          "end_ms": 4631,
+          "event": "fork_highlight",
+          "start_ms": 4231
+        },
+        {
+          "end_ms": 4931,
+          "event": "fork_strike",
+          "start_ms": 4531
+        },
+        {
+          "end_ms": 4881,
+          "event": "fork_multiplier",
+          "start_ms": 4881
+        },
+        {
+          "end_ms": 4981,
+          "event": "fork_highlight",
+          "start_ms": 4581
+        },
+        {
+          "end_ms": 5281,
+          "event": "fork_strike",
+          "start_ms": 4881
+        },
+        {
+          "end_ms": 5231,
+          "event": "fork_multiplier",
+          "start_ms": 5231
+        },
+        {
+          "end_ms": 5331,
+          "event": "fork_highlight",
+          "start_ms": 4931
+        },
+        {
+          "end_ms": 5631,
+          "event": "fork_strike",
+          "start_ms": 5231
+        },
+        {
+          "end_ms": 5581,
+          "event": "fork_multiplier",
+          "start_ms": 5581
+        },
+        {
+          "end_ms": 5681,
+          "event": "fork_highlight",
+          "start_ms": 5281
+        }
+      ],
+      "forks": 4,
+      "restrikes": 0,
+      "result_model_ms": {
+        "normal": 19402,
+        "turbo": 15252
+      },
+      "total_ms": 5902,
+      "within_law": true
+    },
+    {
+      "board_ms": 9651,
+      "branch": "forks",
+      "events": [
+        {
+          "end_ms": 1780,
+          "event": "camera_focus",
+          "start_ms": 1780
+        },
+        {
+          "end_ms": 3280,
+          "event": "gathering",
+          "start_ms": 1780
+        },
+        {
+          "end_ms": 3530,
+          "event": "strike",
+          "start_ms": 3030
+        },
+        {
+          "end_ms": 3130,
+          "event": "highlight",
+          "start_ms": 3130
+        },
+        {
+          "end_ms": 3181,
+          "event": "multiplier",
+          "start_ms": 3180
+        },
+        {
+          "end_ms": 4681,
+          "event": "before_forks",
+          "start_ms": 3181
+        },
+        {
+          "end_ms": 4181,
+          "event": "fork_warning",
+          "start_ms": 4181
+        },
+        {
+          "end_ms": 4581,
+          "event": "fork_strike",
+          "start_ms": 4181
+        },
+        {
+          "end_ms": 4531,
+          "event": "fork_multiplier",
+          "start_ms": 4531
+        },
+        {
+          "end_ms": 4631,
+          "event": "fork_highlight",
+          "start_ms": 4231
+        },
+        {
+          "end_ms": 4931,
+          "event": "fork_strike",
+          "start_ms": 4531
+        },
+        {
+          "end_ms": 4881,
+          "event": "fork_multiplier",
+          "start_ms": 4881
+        },
+        {
+          "end_ms": 4981,
+          "event": "fork_highlight",
+          "start_ms": 4581
+        },
+        {
+          "end_ms": 5281,
+          "event": "fork_strike",
+          "start_ms": 4881
+        },
+        {
+          "end_ms": 5231,
+          "event": "fork_multiplier",
+          "start_ms": 5231
+        },
+        {
+          "end_ms": 5331,
+          "event": "fork_highlight",
+          "start_ms": 4931
+        },
+        {
+          "end_ms": 5631,
+          "event": "fork_strike",
+          "start_ms": 5231
+        },
+        {
+          "end_ms": 5581,
+          "event": "fork_multiplier",
+          "start_ms": 5581
+        },
+        {
+          "end_ms": 5681,
+          "event": "fork_highlight",
+          "start_ms": 5281
+        },
+        {
+          "end_ms": 5981,
+          "event": "fork_strike",
+          "start_ms": 5581
+        },
+        {
+          "end_ms": 5931,
+          "event": "fork_multiplier",
+          "start_ms": 5931
+        },
+        {
+          "end_ms": 6031,
+          "event": "fork_highlight",
+          "start_ms": 5631
+        }
+      ],
+      "forks": 5,
+      "restrikes": 0,
+      "result_model_ms": {
+        "normal": 19752,
+        "turbo": 15602
+      },
+      "total_ms": 6252,
+      "within_law": true
+    },
+    {
+      "board_ms": 10001,
+      "branch": "forks",
+      "events": [
+        {
+          "end_ms": 1780,
+          "event": "camera_focus",
+          "start_ms": 1780
+        },
+        {
+          "end_ms": 3280,
+          "event": "gathering",
+          "start_ms": 1780
+        },
+        {
+          "end_ms": 3530,
+          "event": "strike",
+          "start_ms": 3030
+        },
+        {
+          "end_ms": 3130,
+          "event": "highlight",
+          "start_ms": 3130
+        },
+        {
+          "end_ms": 3181,
+          "event": "multiplier",
+          "start_ms": 3180
+        },
+        {
+          "end_ms": 4681,
+          "event": "before_forks",
+          "start_ms": 3181
+        },
+        {
+          "end_ms": 4181,
+          "event": "fork_warning",
+          "start_ms": 4181
+        },
+        {
+          "end_ms": 4581,
+          "event": "fork_strike",
+          "start_ms": 4181
+        },
+        {
+          "end_ms": 4531,
+          "event": "fork_multiplier",
+          "start_ms": 4531
+        },
+        {
+          "end_ms": 4631,
+          "event": "fork_highlight",
+          "start_ms": 4231
+        },
+        {
+          "end_ms": 4931,
+          "event": "fork_strike",
+          "start_ms": 4531
+        },
+        {
+          "end_ms": 4881,
+          "event": "fork_multiplier",
+          "start_ms": 4881
+        },
+        {
+          "end_ms": 4981,
+          "event": "fork_highlight",
+          "start_ms": 4581
+        },
+        {
+          "end_ms": 5281,
+          "event": "fork_strike",
+          "start_ms": 4881
+        },
+        {
+          "end_ms": 5231,
+          "event": "fork_multiplier",
+          "start_ms": 5231
+        },
+        {
+          "end_ms": 5331,
+          "event": "fork_highlight",
+          "start_ms": 4931
+        },
+        {
+          "end_ms": 5631,
+          "event": "fork_strike",
+          "start_ms": 5231
+        },
+        {
+          "end_ms": 5581,
+          "event": "fork_multiplier",
+          "start_ms": 5581
+        },
+        {
+          "end_ms": 5681,
+          "event": "fork_highlight",
+          "start_ms": 5281
+        },
+        {
+          "end_ms": 5981,
+          "event": "fork_strike",
+          "start_ms": 5581
+        },
+        {
+          "end_ms": 5931,
+          "event": "fork_multiplier",
+          "start_ms": 5931
+        },
+        {
+          "end_ms": 6031,
+          "event": "fork_highlight",
+          "start_ms": 5631
+        },
+        {
+          "end_ms": 6331,
+          "event": "fork_strike",
+          "start_ms": 5931
+        },
+        {
+          "end_ms": 6281,
+          "event": "fork_multiplier",
+          "start_ms": 6281
+        },
+        {
+          "end_ms": 6381,
+          "event": "fork_highlight",
+          "start_ms": 5981
+        }
+      ],
+      "forks": 6,
+      "restrikes": 0,
+      "result_model_ms": {
+        "normal": 20102,
+        "turbo": 15952
+      },
+      "total_ms": 6602,
+      "within_law": false
+    },
+    {
+      "board_ms": 10351,
+      "branch": "forks",
+      "events": [
+        {
+          "end_ms": 1780,
+          "event": "camera_focus",
+          "start_ms": 1780
+        },
+        {
+          "end_ms": 3280,
+          "event": "gathering",
+          "start_ms": 1780
+        },
+        {
+          "end_ms": 3530,
+          "event": "strike",
+          "start_ms": 3030
+        },
+        {
+          "end_ms": 3130,
+          "event": "highlight",
+          "start_ms": 3130
+        },
+        {
+          "end_ms": 3181,
+          "event": "multiplier",
+          "start_ms": 3180
+        },
+        {
+          "end_ms": 4681,
+          "event": "before_forks",
+          "start_ms": 3181
+        },
+        {
+          "end_ms": 4181,
+          "event": "fork_warning",
+          "start_ms": 4181
+        },
+        {
+          "end_ms": 4581,
+          "event": "fork_strike",
+          "start_ms": 4181
+        },
+        {
+          "end_ms": 4531,
+          "event": "fork_multiplier",
+          "start_ms": 4531
+        },
+        {
+          "end_ms": 4631,
+          "event": "fork_highlight",
+          "start_ms": 4231
+        },
+        {
+          "end_ms": 4931,
+          "event": "fork_strike",
+          "start_ms": 4531
+        },
+        {
+          "end_ms": 4881,
+          "event": "fork_multiplier",
+          "start_ms": 4881
+        },
+        {
+          "end_ms": 4981,
+          "event": "fork_highlight",
+          "start_ms": 4581
+        },
+        {
+          "end_ms": 5281,
+          "event": "fork_strike",
+          "start_ms": 4881
+        },
+        {
+          "end_ms": 5231,
+          "event": "fork_multiplier",
+          "start_ms": 5231
+        },
+        {
+          "end_ms": 5331,
+          "event": "fork_highlight",
+          "start_ms": 4931
+        },
+        {
+          "end_ms": 5631,
+          "event": "fork_strike",
+          "start_ms": 5231
+        },
+        {
+          "end_ms": 5581,
+          "event": "fork_multiplier",
+          "start_ms": 5581
+        },
+        {
+          "end_ms": 5681,
+          "event": "fork_highlight",
+          "start_ms": 5281
+        },
+        {
+          "end_ms": 5981,
+          "event": "fork_strike",
+          "start_ms": 5581
+        },
+        {
+          "end_ms": 5931,
+          "event": "fork_multiplier",
+          "start_ms": 5931
+        },
+        {
+          "end_ms": 6031,
+          "event": "fork_highlight",
+          "start_ms": 5631
+        },
+        {
+          "end_ms": 6331,
+          "event": "fork_strike",
+          "start_ms": 5931
+        },
+        {
+          "end_ms": 6281,
+          "event": "fork_multiplier",
+          "start_ms": 6281
+        },
+        {
+          "end_ms": 6381,
+          "event": "fork_highlight",
+          "start_ms": 5981
+        },
+        {
+          "end_ms": 6681,
+          "event": "fork_strike",
+          "start_ms": 6281
+        },
+        {
+          "end_ms": 6631,
+          "event": "fork_multiplier",
+          "start_ms": 6631
+        },
+        {
+          "end_ms": 6731,
+          "event": "fork_highlight",
+          "start_ms": 6331
+        }
+      ],
+      "forks": 7,
+      "restrikes": 0,
+      "result_model_ms": {
+        "normal": 20452,
+        "turbo": 16302
+      },
+      "total_ms": 6952,
+      "within_law": false
+    },
+    {
+      "board_ms": 10701,
+      "branch": "forks",
+      "events": [
+        {
+          "end_ms": 1780,
+          "event": "camera_focus",
+          "start_ms": 1780
+        },
+        {
+          "end_ms": 3280,
+          "event": "gathering",
+          "start_ms": 1780
+        },
+        {
+          "end_ms": 3530,
+          "event": "strike",
+          "start_ms": 3030
+        },
+        {
+          "end_ms": 3130,
+          "event": "highlight",
+          "start_ms": 3130
+        },
+        {
+          "end_ms": 3181,
+          "event": "multiplier",
+          "start_ms": 3180
+        },
+        {
+          "end_ms": 4681,
+          "event": "before_forks",
+          "start_ms": 3181
+        },
+        {
+          "end_ms": 4181,
+          "event": "fork_warning",
+          "start_ms": 4181
+        },
+        {
+          "end_ms": 4581,
+          "event": "fork_strike",
+          "start_ms": 4181
+        },
+        {
+          "end_ms": 4531,
+          "event": "fork_multiplier",
+          "start_ms": 4531
+        },
+        {
+          "end_ms": 4631,
+          "event": "fork_highlight",
+          "start_ms": 4231
+        },
+        {
+          "end_ms": 4931,
+          "event": "fork_strike",
+          "start_ms": 4531
+        },
+        {
+          "end_ms": 4881,
+          "event": "fork_multiplier",
+          "start_ms": 4881
+        },
+        {
+          "end_ms": 4981,
+          "event": "fork_highlight",
+          "start_ms": 4581
+        },
+        {
+          "end_ms": 5281,
+          "event": "fork_strike",
+          "start_ms": 4881
+        },
+        {
+          "end_ms": 5231,
+          "event": "fork_multiplier",
+          "start_ms": 5231
+        },
+        {
+          "end_ms": 5331,
+          "event": "fork_highlight",
+          "start_ms": 4931
+        },
+        {
+          "end_ms": 5631,
+          "event": "fork_strike",
+          "start_ms": 5231
+        },
+        {
+          "end_ms": 5581,
+          "event": "fork_multiplier",
+          "start_ms": 5581
+        },
+        {
+          "end_ms": 5681,
+          "event": "fork_highlight",
+          "start_ms": 5281
+        },
+        {
+          "end_ms": 5981,
+          "event": "fork_strike",
+          "start_ms": 5581
+        },
+        {
+          "end_ms": 5931,
+          "event": "fork_multiplier",
+          "start_ms": 5931
+        },
+        {
+          "end_ms": 6031,
+          "event": "fork_highlight",
+          "start_ms": 5631
+        },
+        {
+          "end_ms": 6331,
+          "event": "fork_strike",
+          "start_ms": 5931
+        },
+        {
+          "end_ms": 6281,
+          "event": "fork_multiplier",
+          "start_ms": 6281
+        },
+        {
+          "end_ms": 6381,
+          "event": "fork_highlight",
+          "start_ms": 5981
+        },
+        {
+          "end_ms": 6681,
+          "event": "fork_strike",
+          "start_ms": 6281
+        },
+        {
+          "end_ms": 6631,
+          "event": "fork_multiplier",
+          "start_ms": 6631
+        },
+        {
+          "end_ms": 6731,
+          "event": "fork_highlight",
+          "start_ms": 6331
+        },
+        {
+          "end_ms": 7031,
+          "event": "fork_strike",
+          "start_ms": 6631
+        },
+        {
+          "end_ms": 6981,
+          "event": "fork_multiplier",
+          "start_ms": 6981
+        },
+        {
+          "end_ms": 7081,
+          "event": "fork_highlight",
+          "start_ms": 6681
+        }
+      ],
+      "forks": 8,
+      "restrikes": 0,
+      "result_model_ms": {
+        "normal": 20802,
+        "turbo": 16652
+      },
+      "total_ms": 7302,
+      "within_law": false
+    },
+    {
+      "board_ms": 11051,
+      "branch": "forks",
+      "events": [
+        {
+          "end_ms": 1780,
+          "event": "camera_focus",
+          "start_ms": 1780
+        },
+        {
+          "end_ms": 3280,
+          "event": "gathering",
+          "start_ms": 1780
+        },
+        {
+          "end_ms": 3530,
+          "event": "strike",
+          "start_ms": 3030
+        },
+        {
+          "end_ms": 3130,
+          "event": "highlight",
+          "start_ms": 3130
+        },
+        {
+          "end_ms": 3181,
+          "event": "multiplier",
+          "start_ms": 3180
+        },
+        {
+          "end_ms": 4681,
+          "event": "before_forks",
+          "start_ms": 3181
+        },
+        {
+          "end_ms": 4181,
+          "event": "fork_warning",
+          "start_ms": 4181
+        },
+        {
+          "end_ms": 4581,
+          "event": "fork_strike",
+          "start_ms": 4181
+        },
+        {
+          "end_ms": 4531,
+          "event": "fork_multiplier",
+          "start_ms": 4531
+        },
+        {
+          "end_ms": 4631,
+          "event": "fork_highlight",
+          "start_ms": 4231
+        },
+        {
+          "end_ms": 4931,
+          "event": "fork_strike",
+          "start_ms": 4531
+        },
+        {
+          "end_ms": 4881,
+          "event": "fork_multiplier",
+          "start_ms": 4881
+        },
+        {
+          "end_ms": 4981,
+          "event": "fork_highlight",
+          "start_ms": 4581
+        },
+        {
+          "end_ms": 5281,
+          "event": "fork_strike",
+          "start_ms": 4881
+        },
+        {
+          "end_ms": 5231,
+          "event": "fork_multiplier",
+          "start_ms": 5231
+        },
+        {
+          "end_ms": 5331,
+          "event": "fork_highlight",
+          "start_ms": 4931
+        },
+        {
+          "end_ms": 5631,
+          "event": "fork_strike",
+          "start_ms": 5231
+        },
+        {
+          "end_ms": 5581,
+          "event": "fork_multiplier",
+          "start_ms": 5581
+        },
+        {
+          "end_ms": 5681,
+          "event": "fork_highlight",
+          "start_ms": 5281
+        },
+        {
+          "end_ms": 5981,
+          "event": "fork_strike",
+          "start_ms": 5581
+        },
+        {
+          "end_ms": 5931,
+          "event": "fork_multiplier",
+          "start_ms": 5931
+        },
+        {
+          "end_ms": 6031,
+          "event": "fork_highlight",
+          "start_ms": 5631
+        },
+        {
+          "end_ms": 6331,
+          "event": "fork_strike",
+          "start_ms": 5931
+        },
+        {
+          "end_ms": 6281,
+          "event": "fork_multiplier",
+          "start_ms": 6281
+        },
+        {
+          "end_ms": 6381,
+          "event": "fork_highlight",
+          "start_ms": 5981
+        },
+        {
+          "end_ms": 6681,
+          "event": "fork_strike",
+          "start_ms": 6281
+        },
+        {
+          "end_ms": 6631,
+          "event": "fork_multiplier",
+          "start_ms": 6631
+        },
+        {
+          "end_ms": 6731,
+          "event": "fork_highlight",
+          "start_ms": 6331
+        },
+        {
+          "end_ms": 7031,
+          "event": "fork_strike",
+          "start_ms": 6631
+        },
+        {
+          "end_ms": 6981,
+          "event": "fork_multiplier",
+          "start_ms": 6981
+        },
+        {
+          "end_ms": 7081,
+          "event": "fork_highlight",
+          "start_ms": 6681
+        },
+        {
+          "end_ms": 7381,
+          "event": "fork_strike",
+          "start_ms": 6981
+        },
+        {
+          "end_ms": 7331,
+          "event": "fork_multiplier",
+          "start_ms": 7331
+        },
+        {
+          "end_ms": 7431,
+          "event": "fork_highlight",
+          "start_ms": 7031
+        }
+      ],
+      "forks": 9,
+      "restrikes": 0,
+      "result_model_ms": {
+        "normal": 21152,
+        "turbo": 17002
+      },
+      "total_ms": 7652,
+      "within_law": false
+    },
+    {
+      "board_ms": 8082,
+      "branch": "restrike",
+      "events": [
+        {
+          "end_ms": 1780,
+          "event": "camera_focus",
+          "start_ms": 1780
+        },
+        {
+          "end_ms": 3280,
+          "event": "gathering",
+          "start_ms": 1780
+        },
+        {
+          "end_ms": 3530,
+          "event": "strike",
+          "start_ms": 3030
+        },
+        {
+          "end_ms": 3130,
+          "event": "highlight",
+          "start_ms": 3130
+        },
+        {
+          "end_ms": 3181,
+          "event": "multiplier",
+          "start_ms": 3180
+        },
+        {
+          "end_ms": 6181,
+          "event": "restrike_gathering",
+          "start_ms": 4681
+        },
+        {
+          "end_ms": 6931,
+          "event": "restrike_strike",
+          "start_ms": 6431
+        },
+        {
+          "end_ms": 6631,
+          "event": "restrike_highlight",
+          "start_ms": 6631
+        },
+        {
+          "end_ms": 6682,
+          "event": "restrike_multiplier",
+          "start_ms": 6681
+        }
+      ],
+      "forks": 0,
+      "restrikes": 1,
+      "result_model_ms": {
+        "normal": 18603,
+        "turbo": 14453
+      },
+      "total_ms": 5103,
+      "within_law": true
+    },
+    {
+      "board_ms": 11152,
+      "branch": "restrike",
+      "events": [
+        {
+          "end_ms": 1780,
+          "event": "camera_focus",
+          "start_ms": 1780
+        },
+        {
+          "end_ms": 3280,
+          "event": "gathering",
+          "start_ms": 1780
+        },
+        {
+          "end_ms": 3530,
+          "event": "strike",
+          "start_ms": 3030
+        },
+        {
+          "end_ms": 3130,
+          "event": "highlight",
+          "start_ms": 3130
+        },
+        {
+          "end_ms": 3181,
+          "event": "multiplier",
+          "start_ms": 3180
+        },
+        {
+          "end_ms": 4681,
+          "event": "before_forks",
+          "start_ms": 3181
+        },
+        {
+          "end_ms": 4181,
+          "event": "fork_warning",
+          "start_ms": 4181
+        },
+        {
+          "end_ms": 4581,
+          "event": "fork_strike",
+          "start_ms": 4181
+        },
+        {
+          "end_ms": 4531,
+          "event": "fork_multiplier",
+          "start_ms": 4531
+        },
+        {
+          "end_ms": 4631,
+          "event": "fork_highlight",
+          "start_ms": 4231
+        },
+        {
+          "end_ms": 7631,
+          "event": "restrike_gathering",
+          "start_ms": 6131
+        },
+        {
+          "end_ms": 8381,
+          "event": "restrike_strike",
+          "start_ms": 7881
+        },
+        {
+          "end_ms": 8081,
+          "event": "restrike_highlight",
+          "start_ms": 8081
+        },
+        {
+          "end_ms": 8132,
+          "event": "restrike_multiplier",
+          "start_ms": 8131
+        }
+      ],
+      "forks": 1,
+      "restrikes": 1,
+      "result_model_ms": {
+        "normal": 20053,
+        "turbo": 15903
+      },
+      "total_ms": 6553,
+      "within_law": true
+    },
+    {
+      "board_ms": 11502,
+      "branch": "restrike",
+      "events": [
+        {
+          "end_ms": 1780,
+          "event": "camera_focus",
+          "start_ms": 1780
+        },
+        {
+          "end_ms": 3280,
+          "event": "gathering",
+          "start_ms": 1780
+        },
+        {
+          "end_ms": 3530,
+          "event": "strike",
+          "start_ms": 3030
+        },
+        {
+          "end_ms": 3130,
+          "event": "highlight",
+          "start_ms": 3130
+        },
+        {
+          "end_ms": 3181,
+          "event": "multiplier",
+          "start_ms": 3180
+        },
+        {
+          "end_ms": 4681,
+          "event": "before_forks",
+          "start_ms": 3181
+        },
+        {
+          "end_ms": 4181,
+          "event": "fork_warning",
+          "start_ms": 4181
+        },
+        {
+          "end_ms": 4581,
+          "event": "fork_strike",
+          "start_ms": 4181
+        },
+        {
+          "end_ms": 4531,
+          "event": "fork_multiplier",
+          "start_ms": 4531
+        },
+        {
+          "end_ms": 4631,
+          "event": "fork_highlight",
+          "start_ms": 4231
+        },
+        {
+          "end_ms": 4931,
+          "event": "fork_strike",
+          "start_ms": 4531
+        },
+        {
+          "end_ms": 4881,
+          "event": "fork_multiplier",
+          "start_ms": 4881
+        },
+        {
+          "end_ms": 4981,
+          "event": "fork_highlight",
+          "start_ms": 4581
+        },
+        {
+          "end_ms": 7981,
+          "event": "restrike_gathering",
+          "start_ms": 6481
+        },
+        {
+          "end_ms": 8731,
+          "event": "restrike_strike",
+          "start_ms": 8231
+        },
+        {
+          "end_ms": 8431,
+          "event": "restrike_highlight",
+          "start_ms": 8431
+        },
+        {
+          "end_ms": 8482,
+          "event": "restrike_multiplier",
+          "start_ms": 8481
+        }
+      ],
+      "forks": 2,
+      "restrikes": 1,
+      "result_model_ms": {
+        "normal": 20403,
+        "turbo": 16253
+      },
+      "total_ms": 6903,
+      "within_law": true
+    },
+    {
+      "board_ms": 11852,
+      "branch": "restrike",
+      "events": [
+        {
+          "end_ms": 1780,
+          "event": "camera_focus",
+          "start_ms": 1780
+        },
+        {
+          "end_ms": 3280,
+          "event": "gathering",
+          "start_ms": 1780
+        },
+        {
+          "end_ms": 3530,
+          "event": "strike",
+          "start_ms": 3030
+        },
+        {
+          "end_ms": 3130,
+          "event": "highlight",
+          "start_ms": 3130
+        },
+        {
+          "end_ms": 3181,
+          "event": "multiplier",
+          "start_ms": 3180
+        },
+        {
+          "end_ms": 4681,
+          "event": "before_forks",
+          "start_ms": 3181
+        },
+        {
+          "end_ms": 4181,
+          "event": "fork_warning",
+          "start_ms": 4181
+        },
+        {
+          "end_ms": 4581,
+          "event": "fork_strike",
+          "start_ms": 4181
+        },
+        {
+          "end_ms": 4531,
+          "event": "fork_multiplier",
+          "start_ms": 4531
+        },
+        {
+          "end_ms": 4631,
+          "event": "fork_highlight",
+          "start_ms": 4231
+        },
+        {
+          "end_ms": 4931,
+          "event": "fork_strike",
+          "start_ms": 4531
+        },
+        {
+          "end_ms": 4881,
+          "event": "fork_multiplier",
+          "start_ms": 4881
+        },
+        {
+          "end_ms": 4981,
+          "event": "fork_highlight",
+          "start_ms": 4581
+        },
+        {
+          "end_ms": 5281,
+          "event": "fork_strike",
+          "start_ms": 4881
+        },
+        {
+          "end_ms": 5231,
+          "event": "fork_multiplier",
+          "start_ms": 5231
+        },
+        {
+          "end_ms": 5331,
+          "event": "fork_highlight",
+          "start_ms": 4931
+        },
+        {
+          "end_ms": 8331,
+          "event": "restrike_gathering",
+          "start_ms": 6831
+        },
+        {
+          "end_ms": 9081,
+          "event": "restrike_strike",
+          "start_ms": 8581
+        },
+        {
+          "end_ms": 8781,
+          "event": "restrike_highlight",
+          "start_ms": 8781
+        },
+        {
+          "end_ms": 8832,
+          "event": "restrike_multiplier",
+          "start_ms": 8831
+        }
+      ],
+      "forks": 3,
+      "restrikes": 1,
+      "result_model_ms": {
+        "normal": 20753,
+        "turbo": 16603
+      },
+      "total_ms": 7253,
+      "within_law": true
+    },
+    {
+      "board_ms": 12202,
+      "branch": "restrike",
+      "events": [
+        {
+          "end_ms": 1780,
+          "event": "camera_focus",
+          "start_ms": 1780
+        },
+        {
+          "end_ms": 3280,
+          "event": "gathering",
+          "start_ms": 1780
+        },
+        {
+          "end_ms": 3530,
+          "event": "strike",
+          "start_ms": 3030
+        },
+        {
+          "end_ms": 3130,
+          "event": "highlight",
+          "start_ms": 3130
+        },
+        {
+          "end_ms": 3181,
+          "event": "multiplier",
+          "start_ms": 3180
+        },
+        {
+          "end_ms": 4681,
+          "event": "before_forks",
+          "start_ms": 3181
+        },
+        {
+          "end_ms": 4181,
+          "event": "fork_warning",
+          "start_ms": 4181
+        },
+        {
+          "end_ms": 4581,
+          "event": "fork_strike",
+          "start_ms": 4181
+        },
+        {
+          "end_ms": 4531,
+          "event": "fork_multiplier",
+          "start_ms": 4531
+        },
+        {
+          "end_ms": 4631,
+          "event": "fork_highlight",
+          "start_ms": 4231
+        },
+        {
+          "end_ms": 4931,
+          "event": "fork_strike",
+          "start_ms": 4531
+        },
+        {
+          "end_ms": 4881,
+          "event": "fork_multiplier",
+          "start_ms": 4881
+        },
+        {
+          "end_ms": 4981,
+          "event": "fork_highlight",
+          "start_ms": 4581
+        },
+        {
+          "end_ms": 5281,
+          "event": "fork_strike",
+          "start_ms": 4881
+        },
+        {
+          "end_ms": 5231,
+          "event": "fork_multiplier",
+          "start_ms": 5231
+        },
+        {
+          "end_ms": 5331,
+          "event": "fork_highlight",
+          "start_ms": 4931
+        },
+        {
+          "end_ms": 5631,
+          "event": "fork_strike",
+          "start_ms": 5231
+        },
+        {
+          "end_ms": 5581,
+          "event": "fork_multiplier",
+          "start_ms": 5581
+        },
+        {
+          "end_ms": 5681,
+          "event": "fork_highlight",
+          "start_ms": 5281
+        },
+        {
+          "end_ms": 8681,
+          "event": "restrike_gathering",
+          "start_ms": 7181
+        },
+        {
+          "end_ms": 9431,
+          "event": "restrike_strike",
+          "start_ms": 8931
+        },
+        {
+          "end_ms": 9131,
+          "event": "restrike_highlight",
+          "start_ms": 9131
+        },
+        {
+          "end_ms": 9182,
+          "event": "restrike_multiplier",
+          "start_ms": 9181
+        }
+      ],
+      "forks": 4,
+      "restrikes": 1,
+      "result_model_ms": {
+        "normal": 21103,
+        "turbo": 16953
+      },
+      "total_ms": 7603,
+      "within_law": true
+    },
+    {
+      "board_ms": 12552,
+      "branch": "restrike",
+      "events": [
+        {
+          "end_ms": 1780,
+          "event": "camera_focus",
+          "start_ms": 1780
+        },
+        {
+          "end_ms": 3280,
+          "event": "gathering",
+          "start_ms": 1780
+        },
+        {
+          "end_ms": 3530,
+          "event": "strike",
+          "start_ms": 3030
+        },
+        {
+          "end_ms": 3130,
+          "event": "highlight",
+          "start_ms": 3130
+        },
+        {
+          "end_ms": 3181,
+          "event": "multiplier",
+          "start_ms": 3180
+        },
+        {
+          "end_ms": 4681,
+          "event": "before_forks",
+          "start_ms": 3181
+        },
+        {
+          "end_ms": 4181,
+          "event": "fork_warning",
+          "start_ms": 4181
+        },
+        {
+          "end_ms": 4581,
+          "event": "fork_strike",
+          "start_ms": 4181
+        },
+        {
+          "end_ms": 4531,
+          "event": "fork_multiplier",
+          "start_ms": 4531
+        },
+        {
+          "end_ms": 4631,
+          "event": "fork_highlight",
+          "start_ms": 4231
+        },
+        {
+          "end_ms": 4931,
+          "event": "fork_strike",
+          "start_ms": 4531
+        },
+        {
+          "end_ms": 4881,
+          "event": "fork_multiplier",
+          "start_ms": 4881
+        },
+        {
+          "end_ms": 4981,
+          "event": "fork_highlight",
+          "start_ms": 4581
+        },
+        {
+          "end_ms": 5281,
+          "event": "fork_strike",
+          "start_ms": 4881
+        },
+        {
+          "end_ms": 5231,
+          "event": "fork_multiplier",
+          "start_ms": 5231
+        },
+        {
+          "end_ms": 5331,
+          "event": "fork_highlight",
+          "start_ms": 4931
+        },
+        {
+          "end_ms": 5631,
+          "event": "fork_strike",
+          "start_ms": 5231
+        },
+        {
+          "end_ms": 5581,
+          "event": "fork_multiplier",
+          "start_ms": 5581
+        },
+        {
+          "end_ms": 5681,
+          "event": "fork_highlight",
+          "start_ms": 5281
+        },
+        {
+          "end_ms": 5981,
+          "event": "fork_strike",
+          "start_ms": 5581
+        },
+        {
+          "end_ms": 5931,
+          "event": "fork_multiplier",
+          "start_ms": 5931
+        },
+        {
+          "end_ms": 6031,
+          "event": "fork_highlight",
+          "start_ms": 5631
+        },
+        {
+          "end_ms": 9031,
+          "event": "restrike_gathering",
+          "start_ms": 7531
+        },
+        {
+          "end_ms": 9781,
+          "event": "restrike_strike",
+          "start_ms": 9281
+        },
+        {
+          "end_ms": 9481,
+          "event": "restrike_highlight",
+          "start_ms": 9481
+        },
+        {
+          "end_ms": 9532,
+          "event": "restrike_multiplier",
+          "start_ms": 9531
+        }
+      ],
+      "forks": 5,
+      "restrikes": 1,
+      "result_model_ms": {
+        "normal": 21453,
+        "turbo": 17303
+      },
+      "total_ms": 7953,
+      "within_law": true
+    },
+    {
+      "board_ms": 12902,
+      "branch": "restrike",
+      "events": [
+        {
+          "end_ms": 1780,
+          "event": "camera_focus",
+          "start_ms": 1780
+        },
+        {
+          "end_ms": 3280,
+          "event": "gathering",
+          "start_ms": 1780
+        },
+        {
+          "end_ms": 3530,
+          "event": "strike",
+          "start_ms": 3030
+        },
+        {
+          "end_ms": 3130,
+          "event": "highlight",
+          "start_ms": 3130
+        },
+        {
+          "end_ms": 3181,
+          "event": "multiplier",
+          "start_ms": 3180
+        },
+        {
+          "end_ms": 4681,
+          "event": "before_forks",
+          "start_ms": 3181
+        },
+        {
+          "end_ms": 4181,
+          "event": "fork_warning",
+          "start_ms": 4181
+        },
+        {
+          "end_ms": 4581,
+          "event": "fork_strike",
+          "start_ms": 4181
+        },
+        {
+          "end_ms": 4531,
+          "event": "fork_multiplier",
+          "start_ms": 4531
+        },
+        {
+          "end_ms": 4631,
+          "event": "fork_highlight",
+          "start_ms": 4231
+        },
+        {
+          "end_ms": 4931,
+          "event": "fork_strike",
+          "start_ms": 4531
+        },
+        {
+          "end_ms": 4881,
+          "event": "fork_multiplier",
+          "start_ms": 4881
+        },
+        {
+          "end_ms": 4981,
+          "event": "fork_highlight",
+          "start_ms": 4581
+        },
+        {
+          "end_ms": 5281,
+          "event": "fork_strike",
+          "start_ms": 4881
+        },
+        {
+          "end_ms": 5231,
+          "event": "fork_multiplier",
+          "start_ms": 5231
+        },
+        {
+          "end_ms": 5331,
+          "event": "fork_highlight",
+          "start_ms": 4931
+        },
+        {
+          "end_ms": 5631,
+          "event": "fork_strike",
+          "start_ms": 5231
+        },
+        {
+          "end_ms": 5581,
+          "event": "fork_multiplier",
+          "start_ms": 5581
+        },
+        {
+          "end_ms": 5681,
+          "event": "fork_highlight",
+          "start_ms": 5281
+        },
+        {
+          "end_ms": 5981,
+          "event": "fork_strike",
+          "start_ms": 5581
+        },
+        {
+          "end_ms": 5931,
+          "event": "fork_multiplier",
+          "start_ms": 5931
+        },
+        {
+          "end_ms": 6031,
+          "event": "fork_highlight",
+          "start_ms": 5631
+        },
+        {
+          "end_ms": 6331,
+          "event": "fork_strike",
+          "start_ms": 5931
+        },
+        {
+          "end_ms": 6281,
+          "event": "fork_multiplier",
+          "start_ms": 6281
+        },
+        {
+          "end_ms": 6381,
+          "event": "fork_highlight",
+          "start_ms": 5981
+        },
+        {
+          "end_ms": 9381,
+          "event": "restrike_gathering",
+          "start_ms": 7881
+        },
+        {
+          "end_ms": 10131,
+          "event": "restrike_strike",
+          "start_ms": 9631
+        },
+        {
+          "end_ms": 9831,
+          "event": "restrike_highlight",
+          "start_ms": 9831
+        },
+        {
+          "end_ms": 9882,
+          "event": "restrike_multiplier",
+          "start_ms": 9881
+        }
+      ],
+      "forks": 6,
+      "restrikes": 1,
+      "result_model_ms": {
+        "normal": 21803,
+        "turbo": 17653
+      },
+      "total_ms": 8303,
+      "within_law": false
+    },
+    {
+      "board_ms": 13252,
+      "branch": "restrike",
+      "events": [
+        {
+          "end_ms": 1780,
+          "event": "camera_focus",
+          "start_ms": 1780
+        },
+        {
+          "end_ms": 3280,
+          "event": "gathering",
+          "start_ms": 1780
+        },
+        {
+          "end_ms": 3530,
+          "event": "strike",
+          "start_ms": 3030
+        },
+        {
+          "end_ms": 3130,
+          "event": "highlight",
+          "start_ms": 3130
+        },
+        {
+          "end_ms": 3181,
+          "event": "multiplier",
+          "start_ms": 3180
+        },
+        {
+          "end_ms": 4681,
+          "event": "before_forks",
+          "start_ms": 3181
+        },
+        {
+          "end_ms": 4181,
+          "event": "fork_warning",
+          "start_ms": 4181
+        },
+        {
+          "end_ms": 4581,
+          "event": "fork_strike",
+          "start_ms": 4181
+        },
+        {
+          "end_ms": 4531,
+          "event": "fork_multiplier",
+          "start_ms": 4531
+        },
+        {
+          "end_ms": 4631,
+          "event": "fork_highlight",
+          "start_ms": 4231
+        },
+        {
+          "end_ms": 4931,
+          "event": "fork_strike",
+          "start_ms": 4531
+        },
+        {
+          "end_ms": 4881,
+          "event": "fork_multiplier",
+          "start_ms": 4881
+        },
+        {
+          "end_ms": 4981,
+          "event": "fork_highlight",
+          "start_ms": 4581
+        },
+        {
+          "end_ms": 5281,
+          "event": "fork_strike",
+          "start_ms": 4881
+        },
+        {
+          "end_ms": 5231,
+          "event": "fork_multiplier",
+          "start_ms": 5231
+        },
+        {
+          "end_ms": 5331,
+          "event": "fork_highlight",
+          "start_ms": 4931
+        },
+        {
+          "end_ms": 5631,
+          "event": "fork_strike",
+          "start_ms": 5231
+        },
+        {
+          "end_ms": 5581,
+          "event": "fork_multiplier",
+          "start_ms": 5581
+        },
+        {
+          "end_ms": 5681,
+          "event": "fork_highlight",
+          "start_ms": 5281
+        },
+        {
+          "end_ms": 5981,
+          "event": "fork_strike",
+          "start_ms": 5581
+        },
+        {
+          "end_ms": 5931,
+          "event": "fork_multiplier",
+          "start_ms": 5931
+        },
+        {
+          "end_ms": 6031,
+          "event": "fork_highlight",
+          "start_ms": 5631
+        },
+        {
+          "end_ms": 6331,
+          "event": "fork_strike",
+          "start_ms": 5931
+        },
+        {
+          "end_ms": 6281,
+          "event": "fork_multiplier",
+          "start_ms": 6281
+        },
+        {
+          "end_ms": 6381,
+          "event": "fork_highlight",
+          "start_ms": 5981
+        },
+        {
+          "end_ms": 6681,
+          "event": "fork_strike",
+          "start_ms": 6281
+        },
+        {
+          "end_ms": 6631,
+          "event": "fork_multiplier",
+          "start_ms": 6631
+        },
+        {
+          "end_ms": 6731,
+          "event": "fork_highlight",
+          "start_ms": 6331
+        },
+        {
+          "end_ms": 9731,
+          "event": "restrike_gathering",
+          "start_ms": 8231
+        },
+        {
+          "end_ms": 10481,
+          "event": "restrike_strike",
+          "start_ms": 9981
+        },
+        {
+          "end_ms": 10181,
+          "event": "restrike_highlight",
+          "start_ms": 10181
+        },
+        {
+          "end_ms": 10232,
+          "event": "restrike_multiplier",
+          "start_ms": 10231
+        }
+      ],
+      "forks": 7,
+      "restrikes": 1,
+      "result_model_ms": {
+        "normal": 22153,
+        "turbo": 18003
+      },
+      "total_ms": 8653,
+      "within_law": false
+    },
+    {
+      "board_ms": 13602,
+      "branch": "restrike",
+      "events": [
+        {
+          "end_ms": 1780,
+          "event": "camera_focus",
+          "start_ms": 1780
+        },
+        {
+          "end_ms": 3280,
+          "event": "gathering",
+          "start_ms": 1780
+        },
+        {
+          "end_ms": 3530,
+          "event": "strike",
+          "start_ms": 3030
+        },
+        {
+          "end_ms": 3130,
+          "event": "highlight",
+          "start_ms": 3130
+        },
+        {
+          "end_ms": 3181,
+          "event": "multiplier",
+          "start_ms": 3180
+        },
+        {
+          "end_ms": 4681,
+          "event": "before_forks",
+          "start_ms": 3181
+        },
+        {
+          "end_ms": 4181,
+          "event": "fork_warning",
+          "start_ms": 4181
+        },
+        {
+          "end_ms": 4581,
+          "event": "fork_strike",
+          "start_ms": 4181
+        },
+        {
+          "end_ms": 4531,
+          "event": "fork_multiplier",
+          "start_ms": 4531
+        },
+        {
+          "end_ms": 4631,
+          "event": "fork_highlight",
+          "start_ms": 4231
+        },
+        {
+          "end_ms": 4931,
+          "event": "fork_strike",
+          "start_ms": 4531
+        },
+        {
+          "end_ms": 4881,
+          "event": "fork_multiplier",
+          "start_ms": 4881
+        },
+        {
+          "end_ms": 4981,
+          "event": "fork_highlight",
+          "start_ms": 4581
+        },
+        {
+          "end_ms": 5281,
+          "event": "fork_strike",
+          "start_ms": 4881
+        },
+        {
+          "end_ms": 5231,
+          "event": "fork_multiplier",
+          "start_ms": 5231
+        },
+        {
+          "end_ms": 5331,
+          "event": "fork_highlight",
+          "start_ms": 4931
+        },
+        {
+          "end_ms": 5631,
+          "event": "fork_strike",
+          "start_ms": 5231
+        },
+        {
+          "end_ms": 5581,
+          "event": "fork_multiplier",
+          "start_ms": 5581
+        },
+        {
+          "end_ms": 5681,
+          "event": "fork_highlight",
+          "start_ms": 5281
+        },
+        {
+          "end_ms": 5981,
+          "event": "fork_strike",
+          "start_ms": 5581
+        },
+        {
+          "end_ms": 5931,
+          "event": "fork_multiplier",
+          "start_ms": 5931
+        },
+        {
+          "end_ms": 6031,
+          "event": "fork_highlight",
+          "start_ms": 5631
+        },
+        {
+          "end_ms": 6331,
+          "event": "fork_strike",
+          "start_ms": 5931
+        },
+        {
+          "end_ms": 6281,
+          "event": "fork_multiplier",
+          "start_ms": 6281
+        },
+        {
+          "end_ms": 6381,
+          "event": "fork_highlight",
+          "start_ms": 5981
+        },
+        {
+          "end_ms": 6681,
+          "event": "fork_strike",
+          "start_ms": 6281
+        },
+        {
+          "end_ms": 6631,
+          "event": "fork_multiplier",
+          "start_ms": 6631
+        },
+        {
+          "end_ms": 6731,
+          "event": "fork_highlight",
+          "start_ms": 6331
+        },
+        {
+          "end_ms": 7031,
+          "event": "fork_strike",
+          "start_ms": 6631
+        },
+        {
+          "end_ms": 6981,
+          "event": "fork_multiplier",
+          "start_ms": 6981
+        },
+        {
+          "end_ms": 7081,
+          "event": "fork_highlight",
+          "start_ms": 6681
+        },
+        {
+          "end_ms": 10081,
+          "event": "restrike_gathering",
+          "start_ms": 8581
+        },
+        {
+          "end_ms": 10831,
+          "event": "restrike_strike",
+          "start_ms": 10331
+        },
+        {
+          "end_ms": 10531,
+          "event": "restrike_highlight",
+          "start_ms": 10531
+        },
+        {
+          "end_ms": 10582,
+          "event": "restrike_multiplier",
+          "start_ms": 10581
+        }
+      ],
+      "forks": 8,
+      "restrikes": 1,
+      "result_model_ms": {
+        "normal": 22503,
+        "turbo": 18353
+      },
+      "total_ms": 9003,
+      "within_law": false
+    },
+    {
+      "board_ms": 13952,
+      "branch": "restrike",
+      "events": [
+        {
+          "end_ms": 1780,
+          "event": "camera_focus",
+          "start_ms": 1780
+        },
+        {
+          "end_ms": 3280,
+          "event": "gathering",
+          "start_ms": 1780
+        },
+        {
+          "end_ms": 3530,
+          "event": "strike",
+          "start_ms": 3030
+        },
+        {
+          "end_ms": 3130,
+          "event": "highlight",
+          "start_ms": 3130
+        },
+        {
+          "end_ms": 3181,
+          "event": "multiplier",
+          "start_ms": 3180
+        },
+        {
+          "end_ms": 4681,
+          "event": "before_forks",
+          "start_ms": 3181
+        },
+        {
+          "end_ms": 4181,
+          "event": "fork_warning",
+          "start_ms": 4181
+        },
+        {
+          "end_ms": 4581,
+          "event": "fork_strike",
+          "start_ms": 4181
+        },
+        {
+          "end_ms": 4531,
+          "event": "fork_multiplier",
+          "start_ms": 4531
+        },
+        {
+          "end_ms": 4631,
+          "event": "fork_highlight",
+          "start_ms": 4231
+        },
+        {
+          "end_ms": 4931,
+          "event": "fork_strike",
+          "start_ms": 4531
+        },
+        {
+          "end_ms": 4881,
+          "event": "fork_multiplier",
+          "start_ms": 4881
+        },
+        {
+          "end_ms": 4981,
+          "event": "fork_highlight",
+          "start_ms": 4581
+        },
+        {
+          "end_ms": 5281,
+          "event": "fork_strike",
+          "start_ms": 4881
+        },
+        {
+          "end_ms": 5231,
+          "event": "fork_multiplier",
+          "start_ms": 5231
+        },
+        {
+          "end_ms": 5331,
+          "event": "fork_highlight",
+          "start_ms": 4931
+        },
+        {
+          "end_ms": 5631,
+          "event": "fork_strike",
+          "start_ms": 5231
+        },
+        {
+          "end_ms": 5581,
+          "event": "fork_multiplier",
+          "start_ms": 5581
+        },
+        {
+          "end_ms": 5681,
+          "event": "fork_highlight",
+          "start_ms": 5281
+        },
+        {
+          "end_ms": 5981,
+          "event": "fork_strike",
+          "start_ms": 5581
+        },
+        {
+          "end_ms": 5931,
+          "event": "fork_multiplier",
+          "start_ms": 5931
+        },
+        {
+          "end_ms": 6031,
+          "event": "fork_highlight",
+          "start_ms": 5631
+        },
+        {
+          "end_ms": 6331,
+          "event": "fork_strike",
+          "start_ms": 5931
+        },
+        {
+          "end_ms": 6281,
+          "event": "fork_multiplier",
+          "start_ms": 6281
+        },
+        {
+          "end_ms": 6381,
+          "event": "fork_highlight",
+          "start_ms": 5981
+        },
+        {
+          "end_ms": 6681,
+          "event": "fork_strike",
+          "start_ms": 6281
+        },
+        {
+          "end_ms": 6631,
+          "event": "fork_multiplier",
+          "start_ms": 6631
+        },
+        {
+          "end_ms": 6731,
+          "event": "fork_highlight",
+          "start_ms": 6331
+        },
+        {
+          "end_ms": 7031,
+          "event": "fork_strike",
+          "start_ms": 6631
+        },
+        {
+          "end_ms": 6981,
+          "event": "fork_multiplier",
+          "start_ms": 6981
+        },
+        {
+          "end_ms": 7081,
+          "event": "fork_highlight",
+          "start_ms": 6681
+        },
+        {
+          "end_ms": 7381,
+          "event": "fork_strike",
+          "start_ms": 6981
+        },
+        {
+          "end_ms": 7331,
+          "event": "fork_multiplier",
+          "start_ms": 7331
+        },
+        {
+          "end_ms": 7431,
+          "event": "fork_highlight",
+          "start_ms": 7031
+        },
+        {
+          "end_ms": 10431,
+          "event": "restrike_gathering",
+          "start_ms": 8931
+        },
+        {
+          "end_ms": 11181,
+          "event": "restrike_strike",
+          "start_ms": 10681
+        },
+        {
+          "end_ms": 10881,
+          "event": "restrike_highlight",
+          "start_ms": 10881
+        },
+        {
+          "end_ms": 10932,
+          "event": "restrike_multiplier",
+          "start_ms": 10931
+        }
+      ],
+      "forks": 9,
+      "restrikes": 1,
+      "result_model_ms": {
+        "normal": 22853,
+        "turbo": 18703
+      },
+      "total_ms": 9353,
+      "within_law": false
+    },
+    {
+      "board_ms": 11583,
+      "branch": "restrike",
+      "events": [
+        {
+          "end_ms": 1780,
+          "event": "camera_focus",
+          "start_ms": 1780
+        },
+        {
+          "end_ms": 3280,
+          "event": "gathering",
+          "start_ms": 1780
+        },
+        {
+          "end_ms": 3530,
+          "event": "strike",
+          "start_ms": 3030
+        },
+        {
+          "end_ms": 3130,
+          "event": "highlight",
+          "start_ms": 3130
+        },
+        {
+          "end_ms": 3181,
+          "event": "multiplier",
+          "start_ms": 3180
+        },
+        {
+          "end_ms": 6181,
+          "event": "restrike_gathering",
+          "start_ms": 4681
+        },
+        {
+          "end_ms": 6931,
+          "event": "restrike_strike",
+          "start_ms": 6431
+        },
+        {
+          "end_ms": 6631,
+          "event": "restrike_highlight",
+          "start_ms": 6631
+        },
+        {
+          "end_ms": 6682,
+          "event": "restrike_multiplier",
+          "start_ms": 6681
+        },
+        {
+          "end_ms": 9682,
+          "event": "restrike_gathering",
+          "start_ms": 8182
+        },
+        {
+          "end_ms": 10432,
+          "event": "restrike_strike",
+          "start_ms": 9932
+        },
+        {
+          "end_ms": 10132,
+          "event": "restrike_highlight",
+          "start_ms": 10132
+        },
+        {
+          "end_ms": 10183,
+          "event": "restrike_multiplier",
+          "start_ms": 10182
+        }
+      ],
+      "forks": 0,
+      "restrikes": 2,
+      "result_model_ms": {
+        "normal": 22104,
+        "turbo": 17954
+      },
+      "total_ms": 8604,
+      "within_law": false
+    },
+    {
+      "board_ms": 14653,
+      "branch": "restrike",
+      "events": [
+        {
+          "end_ms": 1780,
+          "event": "camera_focus",
+          "start_ms": 1780
+        },
+        {
+          "end_ms": 3280,
+          "event": "gathering",
+          "start_ms": 1780
+        },
+        {
+          "end_ms": 3530,
+          "event": "strike",
+          "start_ms": 3030
+        },
+        {
+          "end_ms": 3130,
+          "event": "highlight",
+          "start_ms": 3130
+        },
+        {
+          "end_ms": 3181,
+          "event": "multiplier",
+          "start_ms": 3180
+        },
+        {
+          "end_ms": 4681,
+          "event": "before_forks",
+          "start_ms": 3181
+        },
+        {
+          "end_ms": 4181,
+          "event": "fork_warning",
+          "start_ms": 4181
+        },
+        {
+          "end_ms": 4581,
+          "event": "fork_strike",
+          "start_ms": 4181
+        },
+        {
+          "end_ms": 4531,
+          "event": "fork_multiplier",
+          "start_ms": 4531
+        },
+        {
+          "end_ms": 4631,
+          "event": "fork_highlight",
+          "start_ms": 4231
+        },
+        {
+          "end_ms": 7631,
+          "event": "restrike_gathering",
+          "start_ms": 6131
+        },
+        {
+          "end_ms": 8381,
+          "event": "restrike_strike",
+          "start_ms": 7881
+        },
+        {
+          "end_ms": 8081,
+          "event": "restrike_highlight",
+          "start_ms": 8081
+        },
+        {
+          "end_ms": 8132,
+          "event": "restrike_multiplier",
+          "start_ms": 8131
+        },
+        {
+          "end_ms": 11132,
+          "event": "restrike_gathering",
+          "start_ms": 9632
+        },
+        {
+          "end_ms": 11882,
+          "event": "restrike_strike",
+          "start_ms": 11382
+        },
+        {
+          "end_ms": 11582,
+          "event": "restrike_highlight",
+          "start_ms": 11582
+        },
+        {
+          "end_ms": 11633,
+          "event": "restrike_multiplier",
+          "start_ms": 11632
+        }
+      ],
+      "forks": 1,
+      "restrikes": 2,
+      "result_model_ms": {
+        "normal": 23554,
+        "turbo": 19404
+      },
+      "total_ms": 10054,
+      "within_law": false
+    },
+    {
+      "board_ms": 15003,
+      "branch": "restrike",
+      "events": [
+        {
+          "end_ms": 1780,
+          "event": "camera_focus",
+          "start_ms": 1780
+        },
+        {
+          "end_ms": 3280,
+          "event": "gathering",
+          "start_ms": 1780
+        },
+        {
+          "end_ms": 3530,
+          "event": "strike",
+          "start_ms": 3030
+        },
+        {
+          "end_ms": 3130,
+          "event": "highlight",
+          "start_ms": 3130
+        },
+        {
+          "end_ms": 3181,
+          "event": "multiplier",
+          "start_ms": 3180
+        },
+        {
+          "end_ms": 4681,
+          "event": "before_forks",
+          "start_ms": 3181
+        },
+        {
+          "end_ms": 4181,
+          "event": "fork_warning",
+          "start_ms": 4181
+        },
+        {
+          "end_ms": 4581,
+          "event": "fork_strike",
+          "start_ms": 4181
+        },
+        {
+          "end_ms": 4531,
+          "event": "fork_multiplier",
+          "start_ms": 4531
+        },
+        {
+          "end_ms": 4631,
+          "event": "fork_highlight",
+          "start_ms": 4231
+        },
+        {
+          "end_ms": 4931,
+          "event": "fork_strike",
+          "start_ms": 4531
+        },
+        {
+          "end_ms": 4881,
+          "event": "fork_multiplier",
+          "start_ms": 4881
+        },
+        {
+          "end_ms": 4981,
+          "event": "fork_highlight",
+          "start_ms": 4581
+        },
+        {
+          "end_ms": 7981,
+          "event": "restrike_gathering",
+          "start_ms": 6481
+        },
+        {
+          "end_ms": 8731,
+          "event": "restrike_strike",
+          "start_ms": 8231
+        },
+        {
+          "end_ms": 8431,
+          "event": "restrike_highlight",
+          "start_ms": 8431
+        },
+        {
+          "end_ms": 8482,
+          "event": "restrike_multiplier",
+          "start_ms": 8481
+        },
+        {
+          "end_ms": 11482,
+          "event": "restrike_gathering",
+          "start_ms": 9982
+        },
+        {
+          "end_ms": 12232,
+          "event": "restrike_strike",
+          "start_ms": 11732
+        },
+        {
+          "end_ms": 11932,
+          "event": "restrike_highlight",
+          "start_ms": 11932
+        },
+        {
+          "end_ms": 11983,
+          "event": "restrike_multiplier",
+          "start_ms": 11982
+        }
+      ],
+      "forks": 2,
+      "restrikes": 2,
+      "result_model_ms": {
+        "normal": 23904,
+        "turbo": 19754
+      },
+      "total_ms": 10404,
+      "within_law": false
+    },
+    {
+      "board_ms": 15353,
+      "branch": "restrike",
+      "events": [
+        {
+          "end_ms": 1780,
+          "event": "camera_focus",
+          "start_ms": 1780
+        },
+        {
+          "end_ms": 3280,
+          "event": "gathering",
+          "start_ms": 1780
+        },
+        {
+          "end_ms": 3530,
+          "event": "strike",
+          "start_ms": 3030
+        },
+        {
+          "end_ms": 3130,
+          "event": "highlight",
+          "start_ms": 3130
+        },
+        {
+          "end_ms": 3181,
+          "event": "multiplier",
+          "start_ms": 3180
+        },
+        {
+          "end_ms": 4681,
+          "event": "before_forks",
+          "start_ms": 3181
+        },
+        {
+          "end_ms": 4181,
+          "event": "fork_warning",
+          "start_ms": 4181
+        },
+        {
+          "end_ms": 4581,
+          "event": "fork_strike",
+          "start_ms": 4181
+        },
+        {
+          "end_ms": 4531,
+          "event": "fork_multiplier",
+          "start_ms": 4531
+        },
+        {
+          "end_ms": 4631,
+          "event": "fork_highlight",
+          "start_ms": 4231
+        },
+        {
+          "end_ms": 4931,
+          "event": "fork_strike",
+          "start_ms": 4531
+        },
+        {
+          "end_ms": 4881,
+          "event": "fork_multiplier",
+          "start_ms": 4881
+        },
+        {
+          "end_ms": 4981,
+          "event": "fork_highlight",
+          "start_ms": 4581
+        },
+        {
+          "end_ms": 5281,
+          "event": "fork_strike",
+          "start_ms": 4881
+        },
+        {
+          "end_ms": 5231,
+          "event": "fork_multiplier",
+          "start_ms": 5231
+        },
+        {
+          "end_ms": 5331,
+          "event": "fork_highlight",
+          "start_ms": 4931
+        },
+        {
+          "end_ms": 8331,
+          "event": "restrike_gathering",
+          "start_ms": 6831
+        },
+        {
+          "end_ms": 9081,
+          "event": "restrike_strike",
+          "start_ms": 8581
+        },
+        {
+          "end_ms": 8781,
+          "event": "restrike_highlight",
+          "start_ms": 8781
+        },
+        {
+          "end_ms": 8832,
+          "event": "restrike_multiplier",
+          "start_ms": 8831
+        },
+        {
+          "end_ms": 11832,
+          "event": "restrike_gathering",
+          "start_ms": 10332
+        },
+        {
+          "end_ms": 12582,
+          "event": "restrike_strike",
+          "start_ms": 12082
+        },
+        {
+          "end_ms": 12282,
+          "event": "restrike_highlight",
+          "start_ms": 12282
+        },
+        {
+          "end_ms": 12333,
+          "event": "restrike_multiplier",
+          "start_ms": 12332
+        }
+      ],
+      "forks": 3,
+      "restrikes": 2,
+      "result_model_ms": {
+        "normal": 24254,
+        "turbo": 20104
+      },
+      "total_ms": 10754,
+      "within_law": false
+    },
+    {
+      "board_ms": 15703,
+      "branch": "restrike",
+      "events": [
+        {
+          "end_ms": 1780,
+          "event": "camera_focus",
+          "start_ms": 1780
+        },
+        {
+          "end_ms": 3280,
+          "event": "gathering",
+          "start_ms": 1780
+        },
+        {
+          "end_ms": 3530,
+          "event": "strike",
+          "start_ms": 3030
+        },
+        {
+          "end_ms": 3130,
+          "event": "highlight",
+          "start_ms": 3130
+        },
+        {
+          "end_ms": 3181,
+          "event": "multiplier",
+          "start_ms": 3180
+        },
+        {
+          "end_ms": 4681,
+          "event": "before_forks",
+          "start_ms": 3181
+        },
+        {
+          "end_ms": 4181,
+          "event": "fork_warning",
+          "start_ms": 4181
+        },
+        {
+          "end_ms": 4581,
+          "event": "fork_strike",
+          "start_ms": 4181
+        },
+        {
+          "end_ms": 4531,
+          "event": "fork_multiplier",
+          "start_ms": 4531
+        },
+        {
+          "end_ms": 4631,
+          "event": "fork_highlight",
+          "start_ms": 4231
+        },
+        {
+          "end_ms": 4931,
+          "event": "fork_strike",
+          "start_ms": 4531
+        },
+        {
+          "end_ms": 4881,
+          "event": "fork_multiplier",
+          "start_ms": 4881
+        },
+        {
+          "end_ms": 4981,
+          "event": "fork_highlight",
+          "start_ms": 4581
+        },
+        {
+          "end_ms": 5281,
+          "event": "fork_strike",
+          "start_ms": 4881
+        },
+        {
+          "end_ms": 5231,
+          "event": "fork_multiplier",
+          "start_ms": 5231
+        },
+        {
+          "end_ms": 5331,
+          "event": "fork_highlight",
+          "start_ms": 4931
+        },
+        {
+          "end_ms": 5631,
+          "event": "fork_strike",
+          "start_ms": 5231
+        },
+        {
+          "end_ms": 5581,
+          "event": "fork_multiplier",
+          "start_ms": 5581
+        },
+        {
+          "end_ms": 5681,
+          "event": "fork_highlight",
+          "start_ms": 5281
+        },
+        {
+          "end_ms": 8681,
+          "event": "restrike_gathering",
+          "start_ms": 7181
+        },
+        {
+          "end_ms": 9431,
+          "event": "restrike_strike",
+          "start_ms": 8931
+        },
+        {
+          "end_ms": 9131,
+          "event": "restrike_highlight",
+          "start_ms": 9131
+        },
+        {
+          "end_ms": 9182,
+          "event": "restrike_multiplier",
+          "start_ms": 9181
+        },
+        {
+          "end_ms": 12182,
+          "event": "restrike_gathering",
+          "start_ms": 10682
+        },
+        {
+          "end_ms": 12932,
+          "event": "restrike_strike",
+          "start_ms": 12432
+        },
+        {
+          "end_ms": 12632,
+          "event": "restrike_highlight",
+          "start_ms": 12632
+        },
+        {
+          "end_ms": 12683,
+          "event": "restrike_multiplier",
+          "start_ms": 12682
+        }
+      ],
+      "forks": 4,
+      "restrikes": 2,
+      "result_model_ms": {
+        "normal": 24604,
+        "turbo": 20454
+      },
+      "total_ms": 11104,
+      "within_law": false
+    },
+    {
+      "board_ms": 16053,
+      "branch": "restrike",
+      "events": [
+        {
+          "end_ms": 1780,
+          "event": "camera_focus",
+          "start_ms": 1780
+        },
+        {
+          "end_ms": 3280,
+          "event": "gathering",
+          "start_ms": 1780
+        },
+        {
+          "end_ms": 3530,
+          "event": "strike",
+          "start_ms": 3030
+        },
+        {
+          "end_ms": 3130,
+          "event": "highlight",
+          "start_ms": 3130
+        },
+        {
+          "end_ms": 3181,
+          "event": "multiplier",
+          "start_ms": 3180
+        },
+        {
+          "end_ms": 4681,
+          "event": "before_forks",
+          "start_ms": 3181
+        },
+        {
+          "end_ms": 4181,
+          "event": "fork_warning",
+          "start_ms": 4181
+        },
+        {
+          "end_ms": 4581,
+          "event": "fork_strike",
+          "start_ms": 4181
+        },
+        {
+          "end_ms": 4531,
+          "event": "fork_multiplier",
+          "start_ms": 4531
+        },
+        {
+          "end_ms": 4631,
+          "event": "fork_highlight",
+          "start_ms": 4231
+        },
+        {
+          "end_ms": 4931,
+          "event": "fork_strike",
+          "start_ms": 4531
+        },
+        {
+          "end_ms": 4881,
+          "event": "fork_multiplier",
+          "start_ms": 4881
+        },
+        {
+          "end_ms": 4981,
+          "event": "fork_highlight",
+          "start_ms": 4581
+        },
+        {
+          "end_ms": 5281,
+          "event": "fork_strike",
+          "start_ms": 4881
+        },
+        {
+          "end_ms": 5231,
+          "event": "fork_multiplier",
+          "start_ms": 5231
+        },
+        {
+          "end_ms": 5331,
+          "event": "fork_highlight",
+          "start_ms": 4931
+        },
+        {
+          "end_ms": 5631,
+          "event": "fork_strike",
+          "start_ms": 5231
+        },
+        {
+          "end_ms": 5581,
+          "event": "fork_multiplier",
+          "start_ms": 5581
+        },
+        {
+          "end_ms": 5681,
+          "event": "fork_highlight",
+          "start_ms": 5281
+        },
+        {
+          "end_ms": 5981,
+          "event": "fork_strike",
+          "start_ms": 5581
+        },
+        {
+          "end_ms": 5931,
+          "event": "fork_multiplier",
+          "start_ms": 5931
+        },
+        {
+          "end_ms": 6031,
+          "event": "fork_highlight",
+          "start_ms": 5631
+        },
+        {
+          "end_ms": 9031,
+          "event": "restrike_gathering",
+          "start_ms": 7531
+        },
+        {
+          "end_ms": 9781,
+          "event": "restrike_strike",
+          "start_ms": 9281
+        },
+        {
+          "end_ms": 9481,
+          "event": "restrike_highlight",
+          "start_ms": 9481
+        },
+        {
+          "end_ms": 9532,
+          "event": "restrike_multiplier",
+          "start_ms": 9531
+        },
+        {
+          "end_ms": 12532,
+          "event": "restrike_gathering",
+          "start_ms": 11032
+        },
+        {
+          "end_ms": 13282,
+          "event": "restrike_strike",
+          "start_ms": 12782
+        },
+        {
+          "end_ms": 12982,
+          "event": "restrike_highlight",
+          "start_ms": 12982
+        },
+        {
+          "end_ms": 13033,
+          "event": "restrike_multiplier",
+          "start_ms": 13032
+        }
+      ],
+      "forks": 5,
+      "restrikes": 2,
+      "result_model_ms": {
+        "normal": 24954,
+        "turbo": 20804
+      },
+      "total_ms": 11454,
+      "within_law": false
+    },
+    {
+      "board_ms": 16403,
+      "branch": "restrike",
+      "events": [
+        {
+          "end_ms": 1780,
+          "event": "camera_focus",
+          "start_ms": 1780
+        },
+        {
+          "end_ms": 3280,
+          "event": "gathering",
+          "start_ms": 1780
+        },
+        {
+          "end_ms": 3530,
+          "event": "strike",
+          "start_ms": 3030
+        },
+        {
+          "end_ms": 3130,
+          "event": "highlight",
+          "start_ms": 3130
+        },
+        {
+          "end_ms": 3181,
+          "event": "multiplier",
+          "start_ms": 3180
+        },
+        {
+          "end_ms": 4681,
+          "event": "before_forks",
+          "start_ms": 3181
+        },
+        {
+          "end_ms": 4181,
+          "event": "fork_warning",
+          "start_ms": 4181
+        },
+        {
+          "end_ms": 4581,
+          "event": "fork_strike",
+          "start_ms": 4181
+        },
+        {
+          "end_ms": 4531,
+          "event": "fork_multiplier",
+          "start_ms": 4531
+        },
+        {
+          "end_ms": 4631,
+          "event": "fork_highlight",
+          "start_ms": 4231
+        },
+        {
+          "end_ms": 4931,
+          "event": "fork_strike",
+          "start_ms": 4531
+        },
+        {
+          "end_ms": 4881,
+          "event": "fork_multiplier",
+          "start_ms": 4881
+        },
+        {
+          "end_ms": 4981,
+          "event": "fork_highlight",
+          "start_ms": 4581
+        },
+        {
+          "end_ms": 5281,
+          "event": "fork_strike",
+          "start_ms": 4881
+        },
+        {
+          "end_ms": 5231,
+          "event": "fork_multiplier",
+          "start_ms": 5231
+        },
+        {
+          "end_ms": 5331,
+          "event": "fork_highlight",
+          "start_ms": 4931
+        },
+        {
+          "end_ms": 5631,
+          "event": "fork_strike",
+          "start_ms": 5231
+        },
+        {
+          "end_ms": 5581,
+          "event": "fork_multiplier",
+          "start_ms": 5581
+        },
+        {
+          "end_ms": 5681,
+          "event": "fork_highlight",
+          "start_ms": 5281
+        },
+        {
+          "end_ms": 5981,
+          "event": "fork_strike",
+          "start_ms": 5581
+        },
+        {
+          "end_ms": 5931,
+          "event": "fork_multiplier",
+          "start_ms": 5931
+        },
+        {
+          "end_ms": 6031,
+          "event": "fork_highlight",
+          "start_ms": 5631
+        },
+        {
+          "end_ms": 6331,
+          "event": "fork_strike",
+          "start_ms": 5931
+        },
+        {
+          "end_ms": 6281,
+          "event": "fork_multiplier",
+          "start_ms": 6281
+        },
+        {
+          "end_ms": 6381,
+          "event": "fork_highlight",
+          "start_ms": 5981
+        },
+        {
+          "end_ms": 9381,
+          "event": "restrike_gathering",
+          "start_ms": 7881
+        },
+        {
+          "end_ms": 10131,
+          "event": "restrike_strike",
+          "start_ms": 9631
+        },
+        {
+          "end_ms": 9831,
+          "event": "restrike_highlight",
+          "start_ms": 9831
+        },
+        {
+          "end_ms": 9882,
+          "event": "restrike_multiplier",
+          "start_ms": 9881
+        },
+        {
+          "end_ms": 12882,
+          "event": "restrike_gathering",
+          "start_ms": 11382
+        },
+        {
+          "end_ms": 13632,
+          "event": "restrike_strike",
+          "start_ms": 13132
+        },
+        {
+          "end_ms": 13332,
+          "event": "restrike_highlight",
+          "start_ms": 13332
+        },
+        {
+          "end_ms": 13383,
+          "event": "restrike_multiplier",
+          "start_ms": 13382
+        }
+      ],
+      "forks": 6,
+      "restrikes": 2,
+      "result_model_ms": {
+        "normal": 25304,
+        "turbo": 21154
+      },
+      "total_ms": 11804,
+      "within_law": false
+    },
+    {
+      "board_ms": 16753,
+      "branch": "restrike",
+      "events": [
+        {
+          "end_ms": 1780,
+          "event": "camera_focus",
+          "start_ms": 1780
+        },
+        {
+          "end_ms": 3280,
+          "event": "gathering",
+          "start_ms": 1780
+        },
+        {
+          "end_ms": 3530,
+          "event": "strike",
+          "start_ms": 3030
+        },
+        {
+          "end_ms": 3130,
+          "event": "highlight",
+          "start_ms": 3130
+        },
+        {
+          "end_ms": 3181,
+          "event": "multiplier",
+          "start_ms": 3180
+        },
+        {
+          "end_ms": 4681,
+          "event": "before_forks",
+          "start_ms": 3181
+        },
+        {
+          "end_ms": 4181,
+          "event": "fork_warning",
+          "start_ms": 4181
+        },
+        {
+          "end_ms": 4581,
+          "event": "fork_strike",
+          "start_ms": 4181
+        },
+        {
+          "end_ms": 4531,
+          "event": "fork_multiplier",
+          "start_ms": 4531
+        },
+        {
+          "end_ms": 4631,
+          "event": "fork_highlight",
+          "start_ms": 4231
+        },
+        {
+          "end_ms": 4931,
+          "event": "fork_strike",
+          "start_ms": 4531
+        },
+        {
+          "end_ms": 4881,
+          "event": "fork_multiplier",
+          "start_ms": 4881
+        },
+        {
+          "end_ms": 4981,
+          "event": "fork_highlight",
+          "start_ms": 4581
+        },
+        {
+          "end_ms": 5281,
+          "event": "fork_strike",
+          "start_ms": 4881
+        },
+        {
+          "end_ms": 5231,
+          "event": "fork_multiplier",
+          "start_ms": 5231
+        },
+        {
+          "end_ms": 5331,
+          "event": "fork_highlight",
+          "start_ms": 4931
+        },
+        {
+          "end_ms": 5631,
+          "event": "fork_strike",
+          "start_ms": 5231
+        },
+        {
+          "end_ms": 5581,
+          "event": "fork_multiplier",
+          "start_ms": 5581
+        },
+        {
+          "end_ms": 5681,
+          "event": "fork_highlight",
+          "start_ms": 5281
+        },
+        {
+          "end_ms": 5981,
+          "event": "fork_strike",
+          "start_ms": 5581
+        },
+        {
+          "end_ms": 5931,
+          "event": "fork_multiplier",
+          "start_ms": 5931
+        },
+        {
+          "end_ms": 6031,
+          "event": "fork_highlight",
+          "start_ms": 5631
+        },
+        {
+          "end_ms": 6331,
+          "event": "fork_strike",
+          "start_ms": 5931
+        },
+        {
+          "end_ms": 6281,
+          "event": "fork_multiplier",
+          "start_ms": 6281
+        },
+        {
+          "end_ms": 6381,
+          "event": "fork_highlight",
+          "start_ms": 5981
+        },
+        {
+          "end_ms": 6681,
+          "event": "fork_strike",
+          "start_ms": 6281
+        },
+        {
+          "end_ms": 6631,
+          "event": "fork_multiplier",
+          "start_ms": 6631
+        },
+        {
+          "end_ms": 6731,
+          "event": "fork_highlight",
+          "start_ms": 6331
+        },
+        {
+          "end_ms": 9731,
+          "event": "restrike_gathering",
+          "start_ms": 8231
+        },
+        {
+          "end_ms": 10481,
+          "event": "restrike_strike",
+          "start_ms": 9981
+        },
+        {
+          "end_ms": 10181,
+          "event": "restrike_highlight",
+          "start_ms": 10181
+        },
+        {
+          "end_ms": 10232,
+          "event": "restrike_multiplier",
+          "start_ms": 10231
+        },
+        {
+          "end_ms": 13232,
+          "event": "restrike_gathering",
+          "start_ms": 11732
+        },
+        {
+          "end_ms": 13982,
+          "event": "restrike_strike",
+          "start_ms": 13482
+        },
+        {
+          "end_ms": 13682,
+          "event": "restrike_highlight",
+          "start_ms": 13682
+        },
+        {
+          "end_ms": 13733,
+          "event": "restrike_multiplier",
+          "start_ms": 13732
+        }
+      ],
+      "forks": 7,
+      "restrikes": 2,
+      "result_model_ms": {
+        "normal": 25654,
+        "turbo": 21504
+      },
+      "total_ms": 12154,
+      "within_law": false
+    },
+    {
+      "board_ms": 17103,
+      "branch": "restrike",
+      "events": [
+        {
+          "end_ms": 1780,
+          "event": "camera_focus",
+          "start_ms": 1780
+        },
+        {
+          "end_ms": 3280,
+          "event": "gathering",
+          "start_ms": 1780
+        },
+        {
+          "end_ms": 3530,
+          "event": "strike",
+          "start_ms": 3030
+        },
+        {
+          "end_ms": 3130,
+          "event": "highlight",
+          "start_ms": 3130
+        },
+        {
+          "end_ms": 3181,
+          "event": "multiplier",
+          "start_ms": 3180
+        },
+        {
+          "end_ms": 4681,
+          "event": "before_forks",
+          "start_ms": 3181
+        },
+        {
+          "end_ms": 4181,
+          "event": "fork_warning",
+          "start_ms": 4181
+        },
+        {
+          "end_ms": 4581,
+          "event": "fork_strike",
+          "start_ms": 4181
+        },
+        {
+          "end_ms": 4531,
+          "event": "fork_multiplier",
+          "start_ms": 4531
+        },
+        {
+          "end_ms": 4631,
+          "event": "fork_highlight",
+          "start_ms": 4231
+        },
+        {
+          "end_ms": 4931,
+          "event": "fork_strike",
+          "start_ms": 4531
+        },
+        {
+          "end_ms": 4881,
+          "event": "fork_multiplier",
+          "start_ms": 4881
+        },
+        {
+          "end_ms": 4981,
+          "event": "fork_highlight",
+          "start_ms": 4581
+        },
+        {
+          "end_ms": 5281,
+          "event": "fork_strike",
+          "start_ms": 4881
+        },
+        {
+          "end_ms": 5231,
+          "event": "fork_multiplier",
+          "start_ms": 5231
+        },
+        {
+          "end_ms": 5331,
+          "event": "fork_highlight",
+          "start_ms": 4931
+        },
+        {
+          "end_ms": 5631,
+          "event": "fork_strike",
+          "start_ms": 5231
+        },
+        {
+          "end_ms": 5581,
+          "event": "fork_multiplier",
+          "start_ms": 5581
+        },
+        {
+          "end_ms": 5681,
+          "event": "fork_highlight",
+          "start_ms": 5281
+        },
+        {
+          "end_ms": 5981,
+          "event": "fork_strike",
+          "start_ms": 5581
+        },
+        {
+          "end_ms": 5931,
+          "event": "fork_multiplier",
+          "start_ms": 5931
+        },
+        {
+          "end_ms": 6031,
+          "event": "fork_highlight",
+          "start_ms": 5631
+        },
+        {
+          "end_ms": 6331,
+          "event": "fork_strike",
+          "start_ms": 5931
+        },
+        {
+          "end_ms": 6281,
+          "event": "fork_multiplier",
+          "start_ms": 6281
+        },
+        {
+          "end_ms": 6381,
+          "event": "fork_highlight",
+          "start_ms": 5981
+        },
+        {
+          "end_ms": 6681,
+          "event": "fork_strike",
+          "start_ms": 6281
+        },
+        {
+          "end_ms": 6631,
+          "event": "fork_multiplier",
+          "start_ms": 6631
+        },
+        {
+          "end_ms": 6731,
+          "event": "fork_highlight",
+          "start_ms": 6331
+        },
+        {
+          "end_ms": 7031,
+          "event": "fork_strike",
+          "start_ms": 6631
+        },
+        {
+          "end_ms": 6981,
+          "event": "fork_multiplier",
+          "start_ms": 6981
+        },
+        {
+          "end_ms": 7081,
+          "event": "fork_highlight",
+          "start_ms": 6681
+        },
+        {
+          "end_ms": 10081,
+          "event": "restrike_gathering",
+          "start_ms": 8581
+        },
+        {
+          "end_ms": 10831,
+          "event": "restrike_strike",
+          "start_ms": 10331
+        },
+        {
+          "end_ms": 10531,
+          "event": "restrike_highlight",
+          "start_ms": 10531
+        },
+        {
+          "end_ms": 10582,
+          "event": "restrike_multiplier",
+          "start_ms": 10581
+        },
+        {
+          "end_ms": 13582,
+          "event": "restrike_gathering",
+          "start_ms": 12082
+        },
+        {
+          "end_ms": 14332,
+          "event": "restrike_strike",
+          "start_ms": 13832
+        },
+        {
+          "end_ms": 14032,
+          "event": "restrike_highlight",
+          "start_ms": 14032
+        },
+        {
+          "end_ms": 14083,
+          "event": "restrike_multiplier",
+          "start_ms": 14082
+        }
+      ],
+      "forks": 8,
+      "restrikes": 2,
+      "result_model_ms": {
+        "normal": 26004,
+        "turbo": 21854
+      },
+      "total_ms": 12504,
+      "within_law": false
+    },
+    {
+      "board_ms": 17453,
+      "branch": "restrike",
+      "events": [
+        {
+          "end_ms": 1780,
+          "event": "camera_focus",
+          "start_ms": 1780
+        },
+        {
+          "end_ms": 3280,
+          "event": "gathering",
+          "start_ms": 1780
+        },
+        {
+          "end_ms": 3530,
+          "event": "strike",
+          "start_ms": 3030
+        },
+        {
+          "end_ms": 3130,
+          "event": "highlight",
+          "start_ms": 3130
+        },
+        {
+          "end_ms": 3181,
+          "event": "multiplier",
+          "start_ms": 3180
+        },
+        {
+          "end_ms": 4681,
+          "event": "before_forks",
+          "start_ms": 3181
+        },
+        {
+          "end_ms": 4181,
+          "event": "fork_warning",
+          "start_ms": 4181
+        },
+        {
+          "end_ms": 4581,
+          "event": "fork_strike",
+          "start_ms": 4181
+        },
+        {
+          "end_ms": 4531,
+          "event": "fork_multiplier",
+          "start_ms": 4531
+        },
+        {
+          "end_ms": 4631,
+          "event": "fork_highlight",
+          "start_ms": 4231
+        },
+        {
+          "end_ms": 4931,
+          "event": "fork_strike",
+          "start_ms": 4531
+        },
+        {
+          "end_ms": 4881,
+          "event": "fork_multiplier",
+          "start_ms": 4881
+        },
+        {
+          "end_ms": 4981,
+          "event": "fork_highlight",
+          "start_ms": 4581
+        },
+        {
+          "end_ms": 5281,
+          "event": "fork_strike",
+          "start_ms": 4881
+        },
+        {
+          "end_ms": 5231,
+          "event": "fork_multiplier",
+          "start_ms": 5231
+        },
+        {
+          "end_ms": 5331,
+          "event": "fork_highlight",
+          "start_ms": 4931
+        },
+        {
+          "end_ms": 5631,
+          "event": "fork_strike",
+          "start_ms": 5231
+        },
+        {
+          "end_ms": 5581,
+          "event": "fork_multiplier",
+          "start_ms": 5581
+        },
+        {
+          "end_ms": 5681,
+          "event": "fork_highlight",
+          "start_ms": 5281
+        },
+        {
+          "end_ms": 5981,
+          "event": "fork_strike",
+          "start_ms": 5581
+        },
+        {
+          "end_ms": 5931,
+          "event": "fork_multiplier",
+          "start_ms": 5931
+        },
+        {
+          "end_ms": 6031,
+          "event": "fork_highlight",
+          "start_ms": 5631
+        },
+        {
+          "end_ms": 6331,
+          "event": "fork_strike",
+          "start_ms": 5931
+        },
+        {
+          "end_ms": 6281,
+          "event": "fork_multiplier",
+          "start_ms": 6281
+        },
+        {
+          "end_ms": 6381,
+          "event": "fork_highlight",
+          "start_ms": 5981
+        },
+        {
+          "end_ms": 6681,
+          "event": "fork_strike",
+          "start_ms": 6281
+        },
+        {
+          "end_ms": 6631,
+          "event": "fork_multiplier",
+          "start_ms": 6631
+        },
+        {
+          "end_ms": 6731,
+          "event": "fork_highlight",
+          "start_ms": 6331
+        },
+        {
+          "end_ms": 7031,
+          "event": "fork_strike",
+          "start_ms": 6631
+        },
+        {
+          "end_ms": 6981,
+          "event": "fork_multiplier",
+          "start_ms": 6981
+        },
+        {
+          "end_ms": 7081,
+          "event": "fork_highlight",
+          "start_ms": 6681
+        },
+        {
+          "end_ms": 7381,
+          "event": "fork_strike",
+          "start_ms": 6981
+        },
+        {
+          "end_ms": 7331,
+          "event": "fork_multiplier",
+          "start_ms": 7331
+        },
+        {
+          "end_ms": 7431,
+          "event": "fork_highlight",
+          "start_ms": 7031
+        },
+        {
+          "end_ms": 10431,
+          "event": "restrike_gathering",
+          "start_ms": 8931
+        },
+        {
+          "end_ms": 11181,
+          "event": "restrike_strike",
+          "start_ms": 10681
+        },
+        {
+          "end_ms": 10881,
+          "event": "restrike_highlight",
+          "start_ms": 10881
+        },
+        {
+          "end_ms": 10932,
+          "event": "restrike_multiplier",
+          "start_ms": 10931
+        },
+        {
+          "end_ms": 13932,
+          "event": "restrike_gathering",
+          "start_ms": 12432
+        },
+        {
+          "end_ms": 14682,
+          "event": "restrike_strike",
+          "start_ms": 14182
+        },
+        {
+          "end_ms": 14382,
+          "event": "restrike_highlight",
+          "start_ms": 14382
+        },
+        {
+          "end_ms": 14433,
+          "event": "restrike_multiplier",
+          "start_ms": 14432
+        }
+      ],
+      "forks": 9,
+      "restrikes": 2,
+      "result_model_ms": {
+        "normal": 26354,
+        "turbo": 22204
+      },
+      "total_ms": 12854,
+      "within_law": false
+    },
+    {
+      "board_ms": 15084,
+      "branch": "restrike",
+      "events": [
+        {
+          "end_ms": 1780,
+          "event": "camera_focus",
+          "start_ms": 1780
+        },
+        {
+          "end_ms": 3280,
+          "event": "gathering",
+          "start_ms": 1780
+        },
+        {
+          "end_ms": 3530,
+          "event": "strike",
+          "start_ms": 3030
+        },
+        {
+          "end_ms": 3130,
+          "event": "highlight",
+          "start_ms": 3130
+        },
+        {
+          "end_ms": 3181,
+          "event": "multiplier",
+          "start_ms": 3180
+        },
+        {
+          "end_ms": 6181,
+          "event": "restrike_gathering",
+          "start_ms": 4681
+        },
+        {
+          "end_ms": 6931,
+          "event": "restrike_strike",
+          "start_ms": 6431
+        },
+        {
+          "end_ms": 6631,
+          "event": "restrike_highlight",
+          "start_ms": 6631
+        },
+        {
+          "end_ms": 6682,
+          "event": "restrike_multiplier",
+          "start_ms": 6681
+        },
+        {
+          "end_ms": 9682,
+          "event": "restrike_gathering",
+          "start_ms": 8182
+        },
+        {
+          "end_ms": 10432,
+          "event": "restrike_strike",
+          "start_ms": 9932
+        },
+        {
+          "end_ms": 10132,
+          "event": "restrike_highlight",
+          "start_ms": 10132
+        },
+        {
+          "end_ms": 10183,
+          "event": "restrike_multiplier",
+          "start_ms": 10182
+        },
+        {
+          "end_ms": 13183,
+          "event": "restrike_gathering",
+          "start_ms": 11683
+        },
+        {
+          "end_ms": 13933,
+          "event": "restrike_strike",
+          "start_ms": 13433
+        },
+        {
+          "end_ms": 13633,
+          "event": "restrike_highlight",
+          "start_ms": 13633
+        },
+        {
+          "end_ms": 13684,
+          "event": "restrike_multiplier",
+          "start_ms": 13683
+        }
+      ],
+      "forks": 0,
+      "restrikes": 3,
+      "result_model_ms": {
+        "normal": 25605,
+        "turbo": 21455
+      },
+      "total_ms": 12105,
+      "within_law": false
+    },
+    {
+      "board_ms": 18154,
+      "branch": "restrike",
+      "events": [
+        {
+          "end_ms": 1780,
+          "event": "camera_focus",
+          "start_ms": 1780
+        },
+        {
+          "end_ms": 3280,
+          "event": "gathering",
+          "start_ms": 1780
+        },
+        {
+          "end_ms": 3530,
+          "event": "strike",
+          "start_ms": 3030
+        },
+        {
+          "end_ms": 3130,
+          "event": "highlight",
+          "start_ms": 3130
+        },
+        {
+          "end_ms": 3181,
+          "event": "multiplier",
+          "start_ms": 3180
+        },
+        {
+          "end_ms": 4681,
+          "event": "before_forks",
+          "start_ms": 3181
+        },
+        {
+          "end_ms": 4181,
+          "event": "fork_warning",
+          "start_ms": 4181
+        },
+        {
+          "end_ms": 4581,
+          "event": "fork_strike",
+          "start_ms": 4181
+        },
+        {
+          "end_ms": 4531,
+          "event": "fork_multiplier",
+          "start_ms": 4531
+        },
+        {
+          "end_ms": 4631,
+          "event": "fork_highlight",
+          "start_ms": 4231
+        },
+        {
+          "end_ms": 7631,
+          "event": "restrike_gathering",
+          "start_ms": 6131
+        },
+        {
+          "end_ms": 8381,
+          "event": "restrike_strike",
+          "start_ms": 7881
+        },
+        {
+          "end_ms": 8081,
+          "event": "restrike_highlight",
+          "start_ms": 8081
+        },
+        {
+          "end_ms": 8132,
+          "event": "restrike_multiplier",
+          "start_ms": 8131
+        },
+        {
+          "end_ms": 11132,
+          "event": "restrike_gathering",
+          "start_ms": 9632
+        },
+        {
+          "end_ms": 11882,
+          "event": "restrike_strike",
+          "start_ms": 11382
+        },
+        {
+          "end_ms": 11582,
+          "event": "restrike_highlight",
+          "start_ms": 11582
+        },
+        {
+          "end_ms": 11633,
+          "event": "restrike_multiplier",
+          "start_ms": 11632
+        },
+        {
+          "end_ms": 14633,
+          "event": "restrike_gathering",
+          "start_ms": 13133
+        },
+        {
+          "end_ms": 15383,
+          "event": "restrike_strike",
+          "start_ms": 14883
+        },
+        {
+          "end_ms": 15083,
+          "event": "restrike_highlight",
+          "start_ms": 15083
+        },
+        {
+          "end_ms": 15134,
+          "event": "restrike_multiplier",
+          "start_ms": 15133
+        }
+      ],
+      "forks": 1,
+      "restrikes": 3,
+      "result_model_ms": {
+        "normal": 27055,
+        "turbo": 22905
+      },
+      "total_ms": 13555,
+      "within_law": false
+    },
+    {
+      "board_ms": 18504,
+      "branch": "restrike",
+      "events": [
+        {
+          "end_ms": 1780,
+          "event": "camera_focus",
+          "start_ms": 1780
+        },
+        {
+          "end_ms": 3280,
+          "event": "gathering",
+          "start_ms": 1780
+        },
+        {
+          "end_ms": 3530,
+          "event": "strike",
+          "start_ms": 3030
+        },
+        {
+          "end_ms": 3130,
+          "event": "highlight",
+          "start_ms": 3130
+        },
+        {
+          "end_ms": 3181,
+          "event": "multiplier",
+          "start_ms": 3180
+        },
+        {
+          "end_ms": 4681,
+          "event": "before_forks",
+          "start_ms": 3181
+        },
+        {
+          "end_ms": 4181,
+          "event": "fork_warning",
+          "start_ms": 4181
+        },
+        {
+          "end_ms": 4581,
+          "event": "fork_strike",
+          "start_ms": 4181
+        },
+        {
+          "end_ms": 4531,
+          "event": "fork_multiplier",
+          "start_ms": 4531
+        },
+        {
+          "end_ms": 4631,
+          "event": "fork_highlight",
+          "start_ms": 4231
+        },
+        {
+          "end_ms": 4931,
+          "event": "fork_strike",
+          "start_ms": 4531
+        },
+        {
+          "end_ms": 4881,
+          "event": "fork_multiplier",
+          "start_ms": 4881
+        },
+        {
+          "end_ms": 4981,
+          "event": "fork_highlight",
+          "start_ms": 4581
+        },
+        {
+          "end_ms": 7981,
+          "event": "restrike_gathering",
+          "start_ms": 6481
+        },
+        {
+          "end_ms": 8731,
+          "event": "restrike_strike",
+          "start_ms": 8231
+        },
+        {
+          "end_ms": 8431,
+          "event": "restrike_highlight",
+          "start_ms": 8431
+        },
+        {
+          "end_ms": 8482,
+          "event": "restrike_multiplier",
+          "start_ms": 8481
+        },
+        {
+          "end_ms": 11482,
+          "event": "restrike_gathering",
+          "start_ms": 9982
+        },
+        {
+          "end_ms": 12232,
+          "event": "restrike_strike",
+          "start_ms": 11732
+        },
+        {
+          "end_ms": 11932,
+          "event": "restrike_highlight",
+          "start_ms": 11932
+        },
+        {
+          "end_ms": 11983,
+          "event": "restrike_multiplier",
+          "start_ms": 11982
+        },
+        {
+          "end_ms": 14983,
+          "event": "restrike_gathering",
+          "start_ms": 13483
+        },
+        {
+          "end_ms": 15733,
+          "event": "restrike_strike",
+          "start_ms": 15233
+        },
+        {
+          "end_ms": 15433,
+          "event": "restrike_highlight",
+          "start_ms": 15433
+        },
+        {
+          "end_ms": 15484,
+          "event": "restrike_multiplier",
+          "start_ms": 15483
+        }
+      ],
+      "forks": 2,
+      "restrikes": 3,
+      "result_model_ms": {
+        "normal": 27405,
+        "turbo": 23255
+      },
+      "total_ms": 13905,
+      "within_law": false
+    },
+    {
+      "board_ms": 18854,
+      "branch": "restrike",
+      "events": [
+        {
+          "end_ms": 1780,
+          "event": "camera_focus",
+          "start_ms": 1780
+        },
+        {
+          "end_ms": 3280,
+          "event": "gathering",
+          "start_ms": 1780
+        },
+        {
+          "end_ms": 3530,
+          "event": "strike",
+          "start_ms": 3030
+        },
+        {
+          "end_ms": 3130,
+          "event": "highlight",
+          "start_ms": 3130
+        },
+        {
+          "end_ms": 3181,
+          "event": "multiplier",
+          "start_ms": 3180
+        },
+        {
+          "end_ms": 4681,
+          "event": "before_forks",
+          "start_ms": 3181
+        },
+        {
+          "end_ms": 4181,
+          "event": "fork_warning",
+          "start_ms": 4181
+        },
+        {
+          "end_ms": 4581,
+          "event": "fork_strike",
+          "start_ms": 4181
+        },
+        {
+          "end_ms": 4531,
+          "event": "fork_multiplier",
+          "start_ms": 4531
+        },
+        {
+          "end_ms": 4631,
+          "event": "fork_highlight",
+          "start_ms": 4231
+        },
+        {
+          "end_ms": 4931,
+          "event": "fork_strike",
+          "start_ms": 4531
+        },
+        {
+          "end_ms": 4881,
+          "event": "fork_multiplier",
+          "start_ms": 4881
+        },
+        {
+          "end_ms": 4981,
+          "event": "fork_highlight",
+          "start_ms": 4581
+        },
+        {
+          "end_ms": 5281,
+          "event": "fork_strike",
+          "start_ms": 4881
+        },
+        {
+          "end_ms": 5231,
+          "event": "fork_multiplier",
+          "start_ms": 5231
+        },
+        {
+          "end_ms": 5331,
+          "event": "fork_highlight",
+          "start_ms": 4931
+        },
+        {
+          "end_ms": 8331,
+          "event": "restrike_gathering",
+          "start_ms": 6831
+        },
+        {
+          "end_ms": 9081,
+          "event": "restrike_strike",
+          "start_ms": 8581
+        },
+        {
+          "end_ms": 8781,
+          "event": "restrike_highlight",
+          "start_ms": 8781
+        },
+        {
+          "end_ms": 8832,
+          "event": "restrike_multiplier",
+          "start_ms": 8831
+        },
+        {
+          "end_ms": 11832,
+          "event": "restrike_gathering",
+          "start_ms": 10332
+        },
+        {
+          "end_ms": 12582,
+          "event": "restrike_strike",
+          "start_ms": 12082
+        },
+        {
+          "end_ms": 12282,
+          "event": "restrike_highlight",
+          "start_ms": 12282
+        },
+        {
+          "end_ms": 12333,
+          "event": "restrike_multiplier",
+          "start_ms": 12332
+        },
+        {
+          "end_ms": 15333,
+          "event": "restrike_gathering",
+          "start_ms": 13833
+        },
+        {
+          "end_ms": 16083,
+          "event": "restrike_strike",
+          "start_ms": 15583
+        },
+        {
+          "end_ms": 15783,
+          "event": "restrike_highlight",
+          "start_ms": 15783
+        },
+        {
+          "end_ms": 15834,
+          "event": "restrike_multiplier",
+          "start_ms": 15833
+        }
+      ],
+      "forks": 3,
+      "restrikes": 3,
+      "result_model_ms": {
+        "normal": 27755,
+        "turbo": 23605
+      },
+      "total_ms": 14255,
+      "within_law": false
+    },
+    {
+      "board_ms": 19204,
+      "branch": "restrike",
+      "events": [
+        {
+          "end_ms": 1780,
+          "event": "camera_focus",
+          "start_ms": 1780
+        },
+        {
+          "end_ms": 3280,
+          "event": "gathering",
+          "start_ms": 1780
+        },
+        {
+          "end_ms": 3530,
+          "event": "strike",
+          "start_ms": 3030
+        },
+        {
+          "end_ms": 3130,
+          "event": "highlight",
+          "start_ms": 3130
+        },
+        {
+          "end_ms": 3181,
+          "event": "multiplier",
+          "start_ms": 3180
+        },
+        {
+          "end_ms": 4681,
+          "event": "before_forks",
+          "start_ms": 3181
+        },
+        {
+          "end_ms": 4181,
+          "event": "fork_warning",
+          "start_ms": 4181
+        },
+        {
+          "end_ms": 4581,
+          "event": "fork_strike",
+          "start_ms": 4181
+        },
+        {
+          "end_ms": 4531,
+          "event": "fork_multiplier",
+          "start_ms": 4531
+        },
+        {
+          "end_ms": 4631,
+          "event": "fork_highlight",
+          "start_ms": 4231
+        },
+        {
+          "end_ms": 4931,
+          "event": "fork_strike",
+          "start_ms": 4531
+        },
+        {
+          "end_ms": 4881,
+          "event": "fork_multiplier",
+          "start_ms": 4881
+        },
+        {
+          "end_ms": 4981,
+          "event": "fork_highlight",
+          "start_ms": 4581
+        },
+        {
+          "end_ms": 5281,
+          "event": "fork_strike",
+          "start_ms": 4881
+        },
+        {
+          "end_ms": 5231,
+          "event": "fork_multiplier",
+          "start_ms": 5231
+        },
+        {
+          "end_ms": 5331,
+          "event": "fork_highlight",
+          "start_ms": 4931
+        },
+        {
+          "end_ms": 5631,
+          "event": "fork_strike",
+          "start_ms": 5231
+        },
+        {
+          "end_ms": 5581,
+          "event": "fork_multiplier",
+          "start_ms": 5581
+        },
+        {
+          "end_ms": 5681,
+          "event": "fork_highlight",
+          "start_ms": 5281
+        },
+        {
+          "end_ms": 8681,
+          "event": "restrike_gathering",
+          "start_ms": 7181
+        },
+        {
+          "end_ms": 9431,
+          "event": "restrike_strike",
+          "start_ms": 8931
+        },
+        {
+          "end_ms": 9131,
+          "event": "restrike_highlight",
+          "start_ms": 9131
+        },
+        {
+          "end_ms": 9182,
+          "event": "restrike_multiplier",
+          "start_ms": 9181
+        },
+        {
+          "end_ms": 12182,
+          "event": "restrike_gathering",
+          "start_ms": 10682
+        },
+        {
+          "end_ms": 12932,
+          "event": "restrike_strike",
+          "start_ms": 12432
+        },
+        {
+          "end_ms": 12632,
+          "event": "restrike_highlight",
+          "start_ms": 12632
+        },
+        {
+          "end_ms": 12683,
+          "event": "restrike_multiplier",
+          "start_ms": 12682
+        },
+        {
+          "end_ms": 15683,
+          "event": "restrike_gathering",
+          "start_ms": 14183
+        },
+        {
+          "end_ms": 16433,
+          "event": "restrike_strike",
+          "start_ms": 15933
+        },
+        {
+          "end_ms": 16133,
+          "event": "restrike_highlight",
+          "start_ms": 16133
+        },
+        {
+          "end_ms": 16184,
+          "event": "restrike_multiplier",
+          "start_ms": 16183
+        }
+      ],
+      "forks": 4,
+      "restrikes": 3,
+      "result_model_ms": {
+        "normal": 28105,
+        "turbo": 23955
+      },
+      "total_ms": 14605,
+      "within_law": false
+    },
+    {
+      "board_ms": 19554,
+      "branch": "restrike",
+      "events": [
+        {
+          "end_ms": 1780,
+          "event": "camera_focus",
+          "start_ms": 1780
+        },
+        {
+          "end_ms": 3280,
+          "event": "gathering",
+          "start_ms": 1780
+        },
+        {
+          "end_ms": 3530,
+          "event": "strike",
+          "start_ms": 3030
+        },
+        {
+          "end_ms": 3130,
+          "event": "highlight",
+          "start_ms": 3130
+        },
+        {
+          "end_ms": 3181,
+          "event": "multiplier",
+          "start_ms": 3180
+        },
+        {
+          "end_ms": 4681,
+          "event": "before_forks",
+          "start_ms": 3181
+        },
+        {
+          "end_ms": 4181,
+          "event": "fork_warning",
+          "start_ms": 4181
+        },
+        {
+          "end_ms": 4581,
+          "event": "fork_strike",
+          "start_ms": 4181
+        },
+        {
+          "end_ms": 4531,
+          "event": "fork_multiplier",
+          "start_ms": 4531
+        },
+        {
+          "end_ms": 4631,
+          "event": "fork_highlight",
+          "start_ms": 4231
+        },
+        {
+          "end_ms": 4931,
+          "event": "fork_strike",
+          "start_ms": 4531
+        },
+        {
+          "end_ms": 4881,
+          "event": "fork_multiplier",
+          "start_ms": 4881
+        },
+        {
+          "end_ms": 4981,
+          "event": "fork_highlight",
+          "start_ms": 4581
+        },
+        {
+          "end_ms": 5281,
+          "event": "fork_strike",
+          "start_ms": 4881
+        },
+        {
+          "end_ms": 5231,
+          "event": "fork_multiplier",
+          "start_ms": 5231
+        },
+        {
+          "end_ms": 5331,
+          "event": "fork_highlight",
+          "start_ms": 4931
+        },
+        {
+          "end_ms": 5631,
+          "event": "fork_strike",
+          "start_ms": 5231
+        },
+        {
+          "end_ms": 5581,
+          "event": "fork_multiplier",
+          "start_ms": 5581
+        },
+        {
+          "end_ms": 5681,
+          "event": "fork_highlight",
+          "start_ms": 5281
+        },
+        {
+          "end_ms": 5981,
+          "event": "fork_strike",
+          "start_ms": 5581
+        },
+        {
+          "end_ms": 5931,
+          "event": "fork_multiplier",
+          "start_ms": 5931
+        },
+        {
+          "end_ms": 6031,
+          "event": "fork_highlight",
+          "start_ms": 5631
+        },
+        {
+          "end_ms": 9031,
+          "event": "restrike_gathering",
+          "start_ms": 7531
+        },
+        {
+          "end_ms": 9781,
+          "event": "restrike_strike",
+          "start_ms": 9281
+        },
+        {
+          "end_ms": 9481,
+          "event": "restrike_highlight",
+          "start_ms": 9481
+        },
+        {
+          "end_ms": 9532,
+          "event": "restrike_multiplier",
+          "start_ms": 9531
+        },
+        {
+          "end_ms": 12532,
+          "event": "restrike_gathering",
+          "start_ms": 11032
+        },
+        {
+          "end_ms": 13282,
+          "event": "restrike_strike",
+          "start_ms": 12782
+        },
+        {
+          "end_ms": 12982,
+          "event": "restrike_highlight",
+          "start_ms": 12982
+        },
+        {
+          "end_ms": 13033,
+          "event": "restrike_multiplier",
+          "start_ms": 13032
+        },
+        {
+          "end_ms": 16033,
+          "event": "restrike_gathering",
+          "start_ms": 14533
+        },
+        {
+          "end_ms": 16783,
+          "event": "restrike_strike",
+          "start_ms": 16283
+        },
+        {
+          "end_ms": 16483,
+          "event": "restrike_highlight",
+          "start_ms": 16483
+        },
+        {
+          "end_ms": 16534,
+          "event": "restrike_multiplier",
+          "start_ms": 16533
+        }
+      ],
+      "forks": 5,
+      "restrikes": 3,
+      "result_model_ms": {
+        "normal": 28455,
+        "turbo": 24305
+      },
+      "total_ms": 14955,
+      "within_law": false
+    },
+    {
+      "board_ms": 19904,
+      "branch": "restrike",
+      "events": [
+        {
+          "end_ms": 1780,
+          "event": "camera_focus",
+          "start_ms": 1780
+        },
+        {
+          "end_ms": 3280,
+          "event": "gathering",
+          "start_ms": 1780
+        },
+        {
+          "end_ms": 3530,
+          "event": "strike",
+          "start_ms": 3030
+        },
+        {
+          "end_ms": 3130,
+          "event": "highlight",
+          "start_ms": 3130
+        },
+        {
+          "end_ms": 3181,
+          "event": "multiplier",
+          "start_ms": 3180
+        },
+        {
+          "end_ms": 4681,
+          "event": "before_forks",
+          "start_ms": 3181
+        },
+        {
+          "end_ms": 4181,
+          "event": "fork_warning",
+          "start_ms": 4181
+        },
+        {
+          "end_ms": 4581,
+          "event": "fork_strike",
+          "start_ms": 4181
+        },
+        {
+          "end_ms": 4531,
+          "event": "fork_multiplier",
+          "start_ms": 4531
+        },
+        {
+          "end_ms": 4631,
+          "event": "fork_highlight",
+          "start_ms": 4231
+        },
+        {
+          "end_ms": 4931,
+          "event": "fork_strike",
+          "start_ms": 4531
+        },
+        {
+          "end_ms": 4881,
+          "event": "fork_multiplier",
+          "start_ms": 4881
+        },
+        {
+          "end_ms": 4981,
+          "event": "fork_highlight",
+          "start_ms": 4581
+        },
+        {
+          "end_ms": 5281,
+          "event": "fork_strike",
+          "start_ms": 4881
+        },
+        {
+          "end_ms": 5231,
+          "event": "fork_multiplier",
+          "start_ms": 5231
+        },
+        {
+          "end_ms": 5331,
+          "event": "fork_highlight",
+          "start_ms": 4931
+        },
+        {
+          "end_ms": 5631,
+          "event": "fork_strike",
+          "start_ms": 5231
+        },
+        {
+          "end_ms": 5581,
+          "event": "fork_multiplier",
+          "start_ms": 5581
+        },
+        {
+          "end_ms": 5681,
+          "event": "fork_highlight",
+          "start_ms": 5281
+        },
+        {
+          "end_ms": 5981,
+          "event": "fork_strike",
+          "start_ms": 5581
+        },
+        {
+          "end_ms": 5931,
+          "event": "fork_multiplier",
+          "start_ms": 5931
+        },
+        {
+          "end_ms": 6031,
+          "event": "fork_highlight",
+          "start_ms": 5631
+        },
+        {
+          "end_ms": 6331,
+          "event": "fork_strike",
+          "start_ms": 5931
+        },
+        {
+          "end_ms": 6281,
+          "event": "fork_multiplier",
+          "start_ms": 6281
+        },
+        {
+          "end_ms": 6381,
+          "event": "fork_highlight",
+          "start_ms": 5981
+        },
+        {
+          "end_ms": 9381,
+          "event": "restrike_gathering",
+          "start_ms": 7881
+        },
+        {
+          "end_ms": 10131,
+          "event": "restrike_strike",
+          "start_ms": 9631
+        },
+        {
+          "end_ms": 9831,
+          "event": "restrike_highlight",
+          "start_ms": 9831
+        },
+        {
+          "end_ms": 9882,
+          "event": "restrike_multiplier",
+          "start_ms": 9881
+        },
+        {
+          "end_ms": 12882,
+          "event": "restrike_gathering",
+          "start_ms": 11382
+        },
+        {
+          "end_ms": 13632,
+          "event": "restrike_strike",
+          "start_ms": 13132
+        },
+        {
+          "end_ms": 13332,
+          "event": "restrike_highlight",
+          "start_ms": 13332
+        },
+        {
+          "end_ms": 13383,
+          "event": "restrike_multiplier",
+          "start_ms": 13382
+        },
+        {
+          "end_ms": 16383,
+          "event": "restrike_gathering",
+          "start_ms": 14883
+        },
+        {
+          "end_ms": 17133,
+          "event": "restrike_strike",
+          "start_ms": 16633
+        },
+        {
+          "end_ms": 16833,
+          "event": "restrike_highlight",
+          "start_ms": 16833
+        },
+        {
+          "end_ms": 16884,
+          "event": "restrike_multiplier",
+          "start_ms": 16883
+        }
+      ],
+      "forks": 6,
+      "restrikes": 3,
+      "result_model_ms": {
+        "normal": 28805,
+        "turbo": 24655
+      },
+      "total_ms": 15305,
+      "within_law": false
+    },
+    {
+      "board_ms": 20254,
+      "branch": "restrike",
+      "events": [
+        {
+          "end_ms": 1780,
+          "event": "camera_focus",
+          "start_ms": 1780
+        },
+        {
+          "end_ms": 3280,
+          "event": "gathering",
+          "start_ms": 1780
+        },
+        {
+          "end_ms": 3530,
+          "event": "strike",
+          "start_ms": 3030
+        },
+        {
+          "end_ms": 3130,
+          "event": "highlight",
+          "start_ms": 3130
+        },
+        {
+          "end_ms": 3181,
+          "event": "multiplier",
+          "start_ms": 3180
+        },
+        {
+          "end_ms": 4681,
+          "event": "before_forks",
+          "start_ms": 3181
+        },
+        {
+          "end_ms": 4181,
+          "event": "fork_warning",
+          "start_ms": 4181
+        },
+        {
+          "end_ms": 4581,
+          "event": "fork_strike",
+          "start_ms": 4181
+        },
+        {
+          "end_ms": 4531,
+          "event": "fork_multiplier",
+          "start_ms": 4531
+        },
+        {
+          "end_ms": 4631,
+          "event": "fork_highlight",
+          "start_ms": 4231
+        },
+        {
+          "end_ms": 4931,
+          "event": "fork_strike",
+          "start_ms": 4531
+        },
+        {
+          "end_ms": 4881,
+          "event": "fork_multiplier",
+          "start_ms": 4881
+        },
+        {
+          "end_ms": 4981,
+          "event": "fork_highlight",
+          "start_ms": 4581
+        },
+        {
+          "end_ms": 5281,
+          "event": "fork_strike",
+          "start_ms": 4881
+        },
+        {
+          "end_ms": 5231,
+          "event": "fork_multiplier",
+          "start_ms": 5231
+        },
+        {
+          "end_ms": 5331,
+          "event": "fork_highlight",
+          "start_ms": 4931
+        },
+        {
+          "end_ms": 5631,
+          "event": "fork_strike",
+          "start_ms": 5231
+        },
+        {
+          "end_ms": 5581,
+          "event": "fork_multiplier",
+          "start_ms": 5581
+        },
+        {
+          "end_ms": 5681,
+          "event": "fork_highlight",
+          "start_ms": 5281
+        },
+        {
+          "end_ms": 5981,
+          "event": "fork_strike",
+          "start_ms": 5581
+        },
+        {
+          "end_ms": 5931,
+          "event": "fork_multiplier",
+          "start_ms": 5931
+        },
+        {
+          "end_ms": 6031,
+          "event": "fork_highlight",
+          "start_ms": 5631
+        },
+        {
+          "end_ms": 6331,
+          "event": "fork_strike",
+          "start_ms": 5931
+        },
+        {
+          "end_ms": 6281,
+          "event": "fork_multiplier",
+          "start_ms": 6281
+        },
+        {
+          "end_ms": 6381,
+          "event": "fork_highlight",
+          "start_ms": 5981
+        },
+        {
+          "end_ms": 6681,
+          "event": "fork_strike",
+          "start_ms": 6281
+        },
+        {
+          "end_ms": 6631,
+          "event": "fork_multiplier",
+          "start_ms": 6631
+        },
+        {
+          "end_ms": 6731,
+          "event": "fork_highlight",
+          "start_ms": 6331
+        },
+        {
+          "end_ms": 9731,
+          "event": "restrike_gathering",
+          "start_ms": 8231
+        },
+        {
+          "end_ms": 10481,
+          "event": "restrike_strike",
+          "start_ms": 9981
+        },
+        {
+          "end_ms": 10181,
+          "event": "restrike_highlight",
+          "start_ms": 10181
+        },
+        {
+          "end_ms": 10232,
+          "event": "restrike_multiplier",
+          "start_ms": 10231
+        },
+        {
+          "end_ms": 13232,
+          "event": "restrike_gathering",
+          "start_ms": 11732
+        },
+        {
+          "end_ms": 13982,
+          "event": "restrike_strike",
+          "start_ms": 13482
+        },
+        {
+          "end_ms": 13682,
+          "event": "restrike_highlight",
+          "start_ms": 13682
+        },
+        {
+          "end_ms": 13733,
+          "event": "restrike_multiplier",
+          "start_ms": 13732
+        },
+        {
+          "end_ms": 16733,
+          "event": "restrike_gathering",
+          "start_ms": 15233
+        },
+        {
+          "end_ms": 17483,
+          "event": "restrike_strike",
+          "start_ms": 16983
+        },
+        {
+          "end_ms": 17183,
+          "event": "restrike_highlight",
+          "start_ms": 17183
+        },
+        {
+          "end_ms": 17234,
+          "event": "restrike_multiplier",
+          "start_ms": 17233
+        }
+      ],
+      "forks": 7,
+      "restrikes": 3,
+      "result_model_ms": {
+        "normal": 29155,
+        "turbo": 25005
+      },
+      "total_ms": 15655,
+      "within_law": false
+    },
+    {
+      "board_ms": 20604,
+      "branch": "restrike",
+      "events": [
+        {
+          "end_ms": 1780,
+          "event": "camera_focus",
+          "start_ms": 1780
+        },
+        {
+          "end_ms": 3280,
+          "event": "gathering",
+          "start_ms": 1780
+        },
+        {
+          "end_ms": 3530,
+          "event": "strike",
+          "start_ms": 3030
+        },
+        {
+          "end_ms": 3130,
+          "event": "highlight",
+          "start_ms": 3130
+        },
+        {
+          "end_ms": 3181,
+          "event": "multiplier",
+          "start_ms": 3180
+        },
+        {
+          "end_ms": 4681,
+          "event": "before_forks",
+          "start_ms": 3181
+        },
+        {
+          "end_ms": 4181,
+          "event": "fork_warning",
+          "start_ms": 4181
+        },
+        {
+          "end_ms": 4581,
+          "event": "fork_strike",
+          "start_ms": 4181
+        },
+        {
+          "end_ms": 4531,
+          "event": "fork_multiplier",
+          "start_ms": 4531
+        },
+        {
+          "end_ms": 4631,
+          "event": "fork_highlight",
+          "start_ms": 4231
+        },
+        {
+          "end_ms": 4931,
+          "event": "fork_strike",
+          "start_ms": 4531
+        },
+        {
+          "end_ms": 4881,
+          "event": "fork_multiplier",
+          "start_ms": 4881
+        },
+        {
+          "end_ms": 4981,
+          "event": "fork_highlight",
+          "start_ms": 4581
+        },
+        {
+          "end_ms": 5281,
+          "event": "fork_strike",
+          "start_ms": 4881
+        },
+        {
+          "end_ms": 5231,
+          "event": "fork_multiplier",
+          "start_ms": 5231
+        },
+        {
+          "end_ms": 5331,
+          "event": "fork_highlight",
+          "start_ms": 4931
+        },
+        {
+          "end_ms": 5631,
+          "event": "fork_strike",
+          "start_ms": 5231
+        },
+        {
+          "end_ms": 5581,
+          "event": "fork_multiplier",
+          "start_ms": 5581
+        },
+        {
+          "end_ms": 5681,
+          "event": "fork_highlight",
+          "start_ms": 5281
+        },
+        {
+          "end_ms": 5981,
+          "event": "fork_strike",
+          "start_ms": 5581
+        },
+        {
+          "end_ms": 5931,
+          "event": "fork_multiplier",
+          "start_ms": 5931
+        },
+        {
+          "end_ms": 6031,
+          "event": "fork_highlight",
+          "start_ms": 5631
+        },
+        {
+          "end_ms": 6331,
+          "event": "fork_strike",
+          "start_ms": 5931
+        },
+        {
+          "end_ms": 6281,
+          "event": "fork_multiplier",
+          "start_ms": 6281
+        },
+        {
+          "end_ms": 6381,
+          "event": "fork_highlight",
+          "start_ms": 5981
+        },
+        {
+          "end_ms": 6681,
+          "event": "fork_strike",
+          "start_ms": 6281
+        },
+        {
+          "end_ms": 6631,
+          "event": "fork_multiplier",
+          "start_ms": 6631
+        },
+        {
+          "end_ms": 6731,
+          "event": "fork_highlight",
+          "start_ms": 6331
+        },
+        {
+          "end_ms": 7031,
+          "event": "fork_strike",
+          "start_ms": 6631
+        },
+        {
+          "end_ms": 6981,
+          "event": "fork_multiplier",
+          "start_ms": 6981
+        },
+        {
+          "end_ms": 7081,
+          "event": "fork_highlight",
+          "start_ms": 6681
+        },
+        {
+          "end_ms": 10081,
+          "event": "restrike_gathering",
+          "start_ms": 8581
+        },
+        {
+          "end_ms": 10831,
+          "event": "restrike_strike",
+          "start_ms": 10331
+        },
+        {
+          "end_ms": 10531,
+          "event": "restrike_highlight",
+          "start_ms": 10531
+        },
+        {
+          "end_ms": 10582,
+          "event": "restrike_multiplier",
+          "start_ms": 10581
+        },
+        {
+          "end_ms": 13582,
+          "event": "restrike_gathering",
+          "start_ms": 12082
+        },
+        {
+          "end_ms": 14332,
+          "event": "restrike_strike",
+          "start_ms": 13832
+        },
+        {
+          "end_ms": 14032,
+          "event": "restrike_highlight",
+          "start_ms": 14032
+        },
+        {
+          "end_ms": 14083,
+          "event": "restrike_multiplier",
+          "start_ms": 14082
+        },
+        {
+          "end_ms": 17083,
+          "event": "restrike_gathering",
+          "start_ms": 15583
+        },
+        {
+          "end_ms": 17833,
+          "event": "restrike_strike",
+          "start_ms": 17333
+        },
+        {
+          "end_ms": 17533,
+          "event": "restrike_highlight",
+          "start_ms": 17533
+        },
+        {
+          "end_ms": 17584,
+          "event": "restrike_multiplier",
+          "start_ms": 17583
+        }
+      ],
+      "forks": 8,
+      "restrikes": 3,
+      "result_model_ms": {
+        "normal": 29505,
+        "turbo": 25355
+      },
+      "total_ms": 16005,
+      "within_law": false
+    },
+    {
+      "board_ms": 20954,
+      "branch": "restrike",
+      "events": [
+        {
+          "end_ms": 1780,
+          "event": "camera_focus",
+          "start_ms": 1780
+        },
+        {
+          "end_ms": 3280,
+          "event": "gathering",
+          "start_ms": 1780
+        },
+        {
+          "end_ms": 3530,
+          "event": "strike",
+          "start_ms": 3030
+        },
+        {
+          "end_ms": 3130,
+          "event": "highlight",
+          "start_ms": 3130
+        },
+        {
+          "end_ms": 3181,
+          "event": "multiplier",
+          "start_ms": 3180
+        },
+        {
+          "end_ms": 4681,
+          "event": "before_forks",
+          "start_ms": 3181
+        },
+        {
+          "end_ms": 4181,
+          "event": "fork_warning",
+          "start_ms": 4181
+        },
+        {
+          "end_ms": 4581,
+          "event": "fork_strike",
+          "start_ms": 4181
+        },
+        {
+          "end_ms": 4531,
+          "event": "fork_multiplier",
+          "start_ms": 4531
+        },
+        {
+          "end_ms": 4631,
+          "event": "fork_highlight",
+          "start_ms": 4231
+        },
+        {
+          "end_ms": 4931,
+          "event": "fork_strike",
+          "start_ms": 4531
+        },
+        {
+          "end_ms": 4881,
+          "event": "fork_multiplier",
+          "start_ms": 4881
+        },
+        {
+          "end_ms": 4981,
+          "event": "fork_highlight",
+          "start_ms": 4581
+        },
+        {
+          "end_ms": 5281,
+          "event": "fork_strike",
+          "start_ms": 4881
+        },
+        {
+          "end_ms": 5231,
+          "event": "fork_multiplier",
+          "start_ms": 5231
+        },
+        {
+          "end_ms": 5331,
+          "event": "fork_highlight",
+          "start_ms": 4931
+        },
+        {
+          "end_ms": 5631,
+          "event": "fork_strike",
+          "start_ms": 5231
+        },
+        {
+          "end_ms": 5581,
+          "event": "fork_multiplier",
+          "start_ms": 5581
+        },
+        {
+          "end_ms": 5681,
+          "event": "fork_highlight",
+          "start_ms": 5281
+        },
+        {
+          "end_ms": 5981,
+          "event": "fork_strike",
+          "start_ms": 5581
+        },
+        {
+          "end_ms": 5931,
+          "event": "fork_multiplier",
+          "start_ms": 5931
+        },
+        {
+          "end_ms": 6031,
+          "event": "fork_highlight",
+          "start_ms": 5631
+        },
+        {
+          "end_ms": 6331,
+          "event": "fork_strike",
+          "start_ms": 5931
+        },
+        {
+          "end_ms": 6281,
+          "event": "fork_multiplier",
+          "start_ms": 6281
+        },
+        {
+          "end_ms": 6381,
+          "event": "fork_highlight",
+          "start_ms": 5981
+        },
+        {
+          "end_ms": 6681,
+          "event": "fork_strike",
+          "start_ms": 6281
+        },
+        {
+          "end_ms": 6631,
+          "event": "fork_multiplier",
+          "start_ms": 6631
+        },
+        {
+          "end_ms": 6731,
+          "event": "fork_highlight",
+          "start_ms": 6331
+        },
+        {
+          "end_ms": 7031,
+          "event": "fork_strike",
+          "start_ms": 6631
+        },
+        {
+          "end_ms": 6981,
+          "event": "fork_multiplier",
+          "start_ms": 6981
+        },
+        {
+          "end_ms": 7081,
+          "event": "fork_highlight",
+          "start_ms": 6681
+        },
+        {
+          "end_ms": 7381,
+          "event": "fork_strike",
+          "start_ms": 6981
+        },
+        {
+          "end_ms": 7331,
+          "event": "fork_multiplier",
+          "start_ms": 7331
+        },
+        {
+          "end_ms": 7431,
+          "event": "fork_highlight",
+          "start_ms": 7031
+        },
+        {
+          "end_ms": 10431,
+          "event": "restrike_gathering",
+          "start_ms": 8931
+        },
+        {
+          "end_ms": 11181,
+          "event": "restrike_strike",
+          "start_ms": 10681
+        },
+        {
+          "end_ms": 10881,
+          "event": "restrike_highlight",
+          "start_ms": 10881
+        },
+        {
+          "end_ms": 10932,
+          "event": "restrike_multiplier",
+          "start_ms": 10931
+        },
+        {
+          "end_ms": 13932,
+          "event": "restrike_gathering",
+          "start_ms": 12432
+        },
+        {
+          "end_ms": 14682,
+          "event": "restrike_strike",
+          "start_ms": 14182
+        },
+        {
+          "end_ms": 14382,
+          "event": "restrike_highlight",
+          "start_ms": 14382
+        },
+        {
+          "end_ms": 14433,
+          "event": "restrike_multiplier",
+          "start_ms": 14432
+        },
+        {
+          "end_ms": 17433,
+          "event": "restrike_gathering",
+          "start_ms": 15933
+        },
+        {
+          "end_ms": 18183,
+          "event": "restrike_strike",
+          "start_ms": 17683
+        },
+        {
+          "end_ms": 17883,
+          "event": "restrike_highlight",
+          "start_ms": 17883
+        },
+        {
+          "end_ms": 17934,
+          "event": "restrike_multiplier",
+          "start_ms": 17933
+        }
+      ],
+      "forks": 9,
+      "restrikes": 3,
+      "result_model_ms": {
+        "normal": 29855,
+        "turbo": 25705
+      },
+      "total_ms": 16355,
+      "within_law": false
+    }
+  ],
+  "units": "ms from the Commit; total_ms from the timeline's start"
+}

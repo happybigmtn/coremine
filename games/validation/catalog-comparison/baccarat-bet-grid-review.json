@@ -1,0 +1,58 @@
+{
+  "schema_version": 1,
+  "reviewer": "primary agent applying adversarial-reviewer",
+  "independent": false,
+  "binary_sha256": "fee70b0e959b6d50672ddbd970feb03e84a65de241f3f51663020bd46d3b1d42",
+  "scope": "Display-only grid, public chip projection, resize and compact control composition",
+  "findings": [],
+  "verified_boundaries": [
+    "All ten identities occupy source upper4/middle3/lower3 logical cells at five test sizes",
+    "Public Player Bonus and Player profits occupy separate upper/lower cells; no earlier profit",
+    "Resize during pending credit preserves all wager identities and credits once",
+    "Compact book retains exact stake, submission/refund status and controls",
+    "No Commission empty Banker cell shows1:1; six half-pay exception remains in book/rules",
+    "Shared presentation colors and input grammar retained; no rules/RNG/receipt mutations",
+    "Actual exits0/cleanup verified even where REA raw exit timeline reports changed"
+  ],
+  "residual_risks": [
+    "Logical source topology only; equal terminal cells and glyphs deliberately adapted",
+    "Camera, exact source timing, denomination, burn choreography, roads and unseen payouts remain open",
+    "Commission configuration has nine targets; no inherited No Commission source coverage"
+  ],
+  "testing_gaps": [
+    "No independent successor review",
+    "No authenticated full REA reconstruction closure"
+  ],
+  "visual_readback": {
+    "source": {
+      "path": "games/validation/catalog-comparison/baccarat-g-ten-targets-evidence.json",
+      "sha256": "184cdbc267270a3a179553df8ba7cdfac78bfce264d0ed9486ae1f5b0b5e44bb"
+    },
+    "source_frames": [
+      3107,
+      3156,
+      3191
+    ],
+    "native_personally_viewed": [
+      "actual-color-cells-64-normal-stake.png",
+      "actual-color-cells-64-normal-public.png",
+      "actual-color-cells-132-normal-stake.png",
+      "actual-color-cells-132-normal-public.png"
+    ],
+    "projection_limit": "Pinned-font companion rasterization; actual SGR cell records authoritative"
+  },
+  "evidence": [
+    {
+      "path": "research/evidence/terminal/baccarat-bet-grid-v2/ten-target-admission.json",
+      "sha256": "77f0b3bf3c47537b80cd9d9ff5651b63ffe75f2b882791b4c03d86c4583a011e"
+    },
+    {
+      "path": "research/evidence/terminal/baccarat-bet-grid-v2/native-color-readback.json",
+      "sha256": "d0c8bc0adc93e81314256688fa90f49a29b3d94a170e618d1942b8a8fd102294"
+    },
+    {
+      "path": "research/evidence/terminal/baccarat-bet-grid-v2/comparison-admission.json",
+      "sha256": "e02b9fbd1a562c01c57757bbac407c4098fc9c6049f148dd1e2e5c363639fb74"
+    }
+  ]
+}

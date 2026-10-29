@@ -1,0 +1,131 @@
+{
+  "schema_version": 1,
+  "installed_rea": "6.2.0 direct installed schemas; separate6.4.0 source pin bb266226707135ad9f181e6c3afd6af0ef62fb22",
+  "actual_game_iframe": {
+    "origin": "https://showcase.evo-games.com",
+    "path": "/frontend/evo/r2/"
+  },
+  "all-six-v2": {
+    "mode": "normal-demo",
+    "closure": "complete-numbered-mixed-core-cycle",
+    "game_id_sha256": "1fcd87cfff263e55f34d3452b098c6e7278e0788d412b9926e1d8b25aaed1393",
+    "native_targets": [
+      "bet-spot-01",
+      "bet-spot-02",
+      "bet-spot-05",
+      "bet-spot-10",
+      "bet-spot-20",
+      "bet-spot-40"
+    ],
+    "stake_cents_each": 10,
+    "sequential_active_cents": [
+      10,
+      20,
+      30,
+      40,
+      50,
+      60
+    ],
+    "initial_balance_cents": 100000,
+    "after_place_balance_cents": 99940,
+    "GameResult_balance_cents_pre_credit": 99940,
+    "totalWinning_cents": 30,
+    "final_ui_balance_cents": 99970,
+    "outcome": [
+      {
+        "kind": "number",
+        "value": "Two"
+      }
+    ],
+    "payout": [
+      {
+        "spot": "40",
+        "amount": 0.1,
+        "payoff": 0,
+        "limited": false
+      },
+      {
+        "spot": "05",
+        "amount": 0.1,
+        "payoff": 0,
+        "limited": false
+      },
+      {
+        "spot": "10",
+        "amount": 0.1,
+        "payoff": 0,
+        "limited": false
+      },
+      {
+        "spot": "20",
+        "amount": 0.1,
+        "payoff": 0,
+        "limited": false
+      },
+      {
+        "spot": "02",
+        "amount": 0.1,
+        "payoff": 0.3,
+        "limited": false
+      },
+      {
+        "spot": "01",
+        "amount": 0.1,
+        "payoff": 0,
+        "limited": false
+      }
+    ],
+    "controls": "betting-grid-container data-is-betting-time true; all6 original targets restored",
+    "recording": "research/evidence/dream-catcher/all-six-v2/recording.json",
+    "frame_count": 777,
+    "duration_ms": 84227.17765099999,
+    "recording_sha256": "239cd16821385821323c6c172d0ecc06bdf56fb3a7ccafb65d3aade4e495f537",
+    "network_sha256": "4cb3c739f3b7d094ab2a88a04e3f30e614332316cd50a9597f0a7d5fae1db0ed",
+    "rea_ids": [
+      "ev_992f38bccba701f4e321a1a78c97fdf4999748f26c7656dce96249832e9271a5",
+      "ev_74918c1c107dfa0fa84d7c4fb8d379b3e3146045c3ed867e8ef3915b4c4d66ba",
+      "ev_0a1d8fa4d4a01a4f48c6844db0542f8132f00af3bc7cb504a665b1a1ed97eb81",
+      "ev_73742515fdf4f273aaae7c9fd24adcf5f0be16030131f122c9a6bff9d95c4448",
+      "ev_273936e8c76cc9d952ee447042d8a552394d3b803cce736c9fafc6ce7e1a491d",
+      "ev_e9d5b81bfb70c144e574f25ad1a132c751ac415d2ea8d1d2c7f902e4f4c93dcd",
+      "ev_b3cfb42f36d9e48d4db7a2092bcda900e914b71d2a8e60f4f8dd2b58e632336a",
+      "ev_dddcf5c0c2c54a0bc31ca5aa39bd340eef641ab2da92c48a1d38a92cb993e531",
+      "ev_02495cda168b7aa15c14dcefe687c3b98dd7d97248568aadb3361dc58a8a17fc",
+      "ev_95d6a3439e6b814a17c4be7421a7533a7a86d61309a4d01ef65bbc19d53754a1",
+      "ev_fbfad96ff0781a16f8d9c13457bd06511466f9db388655a1854d007d8d0a3d38",
+      "ev_133ebe5306982ca718380aae590895dd717ed3de831827aebb7622992a30da88"
+    ],
+    "speed": "Normal icon independently observed; reduced motion false; no timing/debugger instrumentation",
+    "native_replay": {
+      "public_projection": "public-projections.json#all-six-number2",
+      "native_test": {
+        "path": "../../tests/dream_catcher.rs",
+        "test": "ordinary_six_target_fixture_binds_precredit_balance_and_final_credit",
+        "fixture": "fixtures/all-six-number2.json",
+        "scope": "USD 1000.00 -> 999.40 -> 999.70; six10c wagers; fresh2 returns30c, other five lose; aggregate net-30c; repeated finish leaves cash unchanged"
+      },
+      "candidate_validation_index": "../validation/index.json",
+      "scope": "Captured fixture replay; not full renderer, timing or browser-controls certification"
+    }
+  },
+  "official-description": {
+    "mode": "official-description",
+    "path": "research/evidence/dream-catcher/discovery-v1/loaded-help.state.json",
+    "scope": "54 counts, multipliers/auto-continuation, profit+stake, caps, keyboard, bets+controls"
+  },
+  "static-inference": {
+    "mode": "static-inference",
+    "partial_analysis": true,
+    "cdn": "https://static.egcdn.com/frontend/evo/r2/js/rngmoneywh.horizon.fcc78992.js",
+    "sha256": "08834c2480e23efa7ea63d01bbc42fbd679233cf30213b4828d14e5a599092d6",
+    "scope": "actual loaded moneywheel bundle captured; selected event/control rendering only; no full module graph"
+  },
+  "tutorial": "not used",
+  "synthetic": "continuation/cap tests and published-sector local sampler; no ordinary branch closure",
+  "driver-exceptions": [
+    {
+      "id": "all-six-v1",
+      "failure": "optional demo notice auto-dismissed before close; missing selector timed out; no wagers placed"
+    }
+  ]
+}

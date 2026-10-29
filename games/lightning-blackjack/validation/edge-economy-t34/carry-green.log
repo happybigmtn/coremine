@@ -1,0 +1,18 @@
+   Compiling craps-terminal v0.1.0 (/home/r/Coding/Evolution-wt/t34)
+    Finished `test` profile [unoptimized] target(s) in 8.80s
+     Running tests/lightning_blackjack_economics.rs (target-local/debug/deps/lightning_blackjack_economics-cf37fb209c48ae83)
+
+running 10 tests
+test carry::only_an_offered_carry_of_a_lightning_round_is_booked ... ok
+test carry::a_quote_must_name_the_accounts_open_carry ... ok
+test carry::a_void_gives_back_the_carry_its_main_redeemed ... ok
+test carry::a_main_above_the_carry_limit_goes_through_admission ... ok
+test carry::the_ledger_books_a_carry_once_and_forfeits_it_only_at_its_last_close ... ok
+test carry::a_carry_holds_its_payable_back_from_x_and_is_forfeited_once_at_the_7th_close ... ok
+test carry::a_carry_redeemed_in_its_last_epoch_is_pre_admitted_after_k_shrinks ... ok
+test carry::quotes_and_policy_disclose_the_seven_epoch_carry_life ... ok
+test carry::stop_and_hold_carries_count_in_a3_and_a4_until_a3_refuses ... ok
+test carry::a6_prices_each_round_on_its_potential_adjusted_gain ... ok
+
+test result: ok. 10 passed; 0 failed; 0 ignored; 0 measured; 21 filtered out; finished in 0.85s
+

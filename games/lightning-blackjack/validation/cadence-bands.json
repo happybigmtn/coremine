@@ -1,0 +1,554 @@
+{
+ "schema_version": 1,
+ "campaign": "games-local REA Lightning Blackjack 2026-10-21 (resumed 2026-10-22)",
+ "game": "lightning-blackjack",
+ "reference": "https://games.evolution.com/first-person/first-person-lightning-blackjack/",
+ "status": "code-derived only: 0 live rounds measured. The 2026-10-22 machine is refused the demo (jurisdiction notice) and the 2026-10-21 timed captures were lost with the other machine. Every row is a literal from the shipped bundle or a sum of literals; n = 0 throughout.",
+ "identity": {
+  "bundle": "rngblackja.lightning.b4421311.js",
+  "bundle_sha256": "a6ed7ce4de572c3a667b2c80577394b50fa55ec7a9e44703dbbae9c90145207a",
+  "commons_sha256": "b249e4d171862dab8a117db22da50c49ff9bae17098ff6ecda78ec60735e370c",
+  "sound_config_sha256": "443fe055f2e33f953669d73bb1f6d8d22ab47b0f395f2fa4648f18c185a4e3a7",
+  "constants_file": "games/lightning-blackjack/validation/rea-20261021/bundle-constants.json",
+  "generator": "games/lightning-blackjack/validation/rea-20261021/tools/bands_from_bundle.py"
+ },
+ "clock": "ms. Each phase is a duration from its anchor. Code-derived rows have min = median = max = the literal; open-ended rows (flight time depends on an unrecovered scene distance) give the known lower bound and max_ms null; composite rows sum literals and are labelled inferred-sequence.",
+ "tolerance_ms": {
+  "dom": 100,
+  "scene": 100,
+  "camera": 150,
+  "composite": 300
+ },
+ "check": "an EDGE beat passes a row when it falls inside [min_ms - tolerance, max_ms + tolerance] (max_ms null: no upper bound). These rows bound the reference engine's configured motion; they are not observed jitter bands, so tests should treat them as targets with the stated tolerance until a measured campaign replaces them.",
+ "playback_rates": {
+  "offered": [
+   "normal"
+  ],
+  "in_code": [
+   "fast",
+   "normal"
+  ],
+  "note": "served config key speed_mode (absent for table rngbjlightning01, so the settings show no Game speed control and the help has no Speed Mode chapter). The fast profile below is what the client would run if a table enabled it (every duration below halves at Fast, except the waits marked fast_skipped (skipped entirely) and the dealer-peek message (2000 -> 1000)); it is not offered by this table and EDGE has no reference rate to match for its own Turbo."
+ },
+ "profiles": {
+  "normal": {
+   "offered": true,
+   "phases": {
+    "commit_camera_to_dealing": {
+     "min_ms": 0,
+     "median_ms": 0,
+     "max_ms": 0,
+     "n": 0,
+     "source": "bundle rngblackja.lightning.b4421311.js (code-derived literal, not observed)",
+     "kind": "camera",
+     "anchor": "DEAL pressed",
+     "beat": "desktop: dealing pose = betting pose, target set without a move"
+    },
+    "card_flight_player": {
+     "min_ms": 50,
+     "median_ms": null,
+     "max_ms": null,
+     "n": 0,
+     "source": "bundle rngblackja.lightning.b4421311.js (code-derived literal, not observed)",
+     "kind": "scene",
+     "anchor": "previous card landed (CardHasDealt)",
+     "beat": "a player card leaves the shoe and lands (cards are serial: P1, D up, P2, D hole)",
+     "note": "open-ended: shoe nudge 50 ms + distance(shoe, slot) / 2.5 m/s; the scene distance was not recovered, so max is unknown"
+    },
+    "card_flight_dealer": {
+     "min_ms": 50,
+     "median_ms": null,
+     "max_ms": null,
+     "n": 0,
+     "source": "bundle rngblackja.lightning.b4421311.js (code-derived literal, not observed)",
+     "kind": "scene",
+     "anchor": "previous card landed (CardHasDealt)",
+     "beat": "a dealer card leaves the shoe and lands (1.2 x the player's flight time; the face-down hole card moves straight)",
+     "note": "open-ended: shoe nudge 50 ms + 1.2 x distance / 2.5 m/s; distance not recovered"
+    },
+    "camera_betting_to_seat": {
+     "min_ms": 1000,
+     "median_ms": 1000,
+     "max_ms": 1000,
+     "n": 0,
+     "source": "bundle rngblackja.lightning.b4421311.js (code-derived literal, not observed)",
+     "kind": "camera",
+     "anchor": "first decision offered",
+     "beat": "FlyToSeatDesktop, SineEase ease-out; frames the multiplier plaques"
+    },
+    "dealer_peek_message": {
+     "min_ms": 2000,
+     "median_ms": 2000,
+     "max_ms": 2000,
+     "n": 0,
+     "source": "bundle rngblackja.lightning.b4421311.js (code-derived literal, not observed)",
+     "kind": "dom",
+     "anchor": "insurance answered, peek result known",
+     "beat": "DEALER HAS / DOES NOT HAVE BLACKJACK message (up card Ace only)"
+    },
+    "even_money_hold": {
+     "min_ms": 1000,
+     "median_ms": 1000,
+     "max_ms": 1000,
+     "n": 0,
+     "source": "bundle rngblackja.lightning.b4421311.js (code-derived literal, not observed)",
+     "kind": "dom",
+     "anchor": "even money taken",
+     "beat": "even-money hold"
+    },
+    "split_lift_and_place": {
+     "min_ms": 190,
+     "median_ms": 190,
+     "max_ms": 190,
+     "n": 0,
+     "source": "bundle rngblackja.lightning.b4421311.js (code-derived literal, not observed)",
+     "kind": "scene",
+     "anchor": "SPLIT accepted",
+     "beat": "second card lifts (50 ms) and moves to the new hand slot (140 ms); the two deals follow"
+    },
+    "wait_after_last_decision": {
+     "min_ms": 1000,
+     "median_ms": 1000,
+     "max_ms": 1000,
+     "n": 0,
+     "source": "bundle rngblackja.lightning.b4421311.js (code-derived literal, not observed)",
+     "kind": "dom",
+     "anchor": "last decision (or final card) landed",
+     "beat": "hold before the dealer turn"
+    },
+    "camera_seat_to_dealer": {
+     "min_ms": 1000,
+     "median_ms": 1000,
+     "max_ms": 1000,
+     "n": 0,
+     "source": "bundle rngblackja.lightning.b4421311.js (code-derived literal, not observed)",
+     "kind": "camera",
+     "anchor": "wait_after_last_decision ends",
+     "beat": "FlyToDealerDesktop, SineEase ease-out"
+    },
+    "hole_card_reveal": {
+     "min_ms": 350,
+     "median_ms": 350,
+     "max_ms": 350,
+     "n": 0,
+     "source": "bundle rngblackja.lightning.b4421311.js (code-derived literal, not observed)",
+     "kind": "scene",
+     "anchor": "camera at dealer pose (inferred)",
+     "beat": "hole card turns: 150 + 150 + 50 ms steps, cardFlip"
+    },
+    "wait_after_hole_before_draws": {
+     "min_ms": 500,
+     "median_ms": 500,
+     "max_ms": 500,
+     "n": 0,
+     "source": "bundle rngblackja.lightning.b4421311.js (code-derived literal, not observed)",
+     "kind": "dom",
+     "anchor": "hole card revealed",
+     "beat": "hold before the dealer draws"
+    },
+    "camera_dealer_to_payout": {
+     "min_ms": 1250,
+     "median_ms": 1250,
+     "max_ms": 1250,
+     "n": 0,
+     "source": "bundle rngblackja.lightning.b4421311.js (code-derived literal, not observed)",
+     "kind": "camera",
+     "anchor": "dealer's last card landed",
+     "beat": "FlyToPayoutDesktop, SineEase ease-out; payout pose = seat pose"
+    },
+    "hold_after_chip_payouts": {
+     "min_ms": 700,
+     "median_ms": 700,
+     "max_ms": 700,
+     "n": 0,
+     "source": "bundle rngblackja.lightning.b4421311.js (code-derived literal, not observed)",
+     "kind": "dom",
+     "anchor": "chip payouts placed",
+     "beat": "hold after any payout (wins and pushes only)"
+    },
+    "wait_before_collect": {
+     "min_ms": 1000,
+     "median_ms": 1000,
+     "max_ms": 1000,
+     "n": 0,
+     "source": "bundle rngblackja.lightning.b4421311.js (code-derived literal, not observed)",
+     "kind": "dom",
+     "anchor": "payout hold ends (or result, on a loss)",
+     "beat": "hold before the cards are collected"
+    },
+    "collect_cards": {
+     "min_ms": 1850,
+     "median_ms": 2100.0,
+     "max_ms": 2350,
+     "n": 0,
+     "source": "bundle rngblackja.lightning.b4421311.js (code-derived literal, not observed); serial composition inferred",
+     "kind": "scene",
+     "anchor": "wait_before_collect ends",
+     "beat": "cards gathered: per card 350 ms after a random 0-500 ms start, stack flip 400, move to discard 600, dispose after 500",
+     "median_basis": "midpoint: the spread is the collect random start, assumed uniform over its range"
+    },
+    "wait_after_collect": {
+     "min_ms": 500,
+     "median_ms": 500,
+     "max_ms": 500,
+     "n": 0,
+     "source": "bundle rngblackja.lightning.b4421311.js (code-derived literal, not observed)",
+     "kind": "dom",
+     "anchor": "cards collected",
+     "beat": "hold after the collection"
+    },
+    "lightning_strike": {
+     "min_ms": 1500,
+     "median_ms": 1500,
+     "max_ms": 1500,
+     "n": 0,
+     "source": "bundle rngblackja.lightning.b4421311.js (code-derived literal, not observed)",
+     "kind": "scene",
+     "anchor": "after collection (a win while a plaque is lit)",
+     "beat": "strike from the lit plaque to the bet spot, lightningMultiplierSound; the plaque value becomes the carried multiplier"
+    },
+    "camera_payout_to_betting": {
+     "min_ms": 1250,
+     "median_ms": 1250,
+     "max_ms": 1250,
+     "n": 0,
+     "source": "bundle rngblackja.lightning.b4421311.js (code-derived literal, not observed)",
+     "kind": "camera",
+     "anchor": "collection and any strike done",
+     "beat": "FlyToBettingDesktop, SineEase ease-out; bets open"
+    },
+    "last_decision_to_hole_revealed": {
+     "min_ms": 2350,
+     "median_ms": 2350,
+     "max_ms": 2350,
+     "n": 0,
+     "source": "inferred-sequence: sum of bundle literals in the trigger order of bundle-constants.json (not observed)",
+     "kind": "composite",
+     "anchor": "last decision landed",
+     "beat": "wait + camera to dealer + hole reveal"
+    },
+    "last_dealer_card_to_bets_open_loss": {
+     "min_ms": 5850,
+     "median_ms": 6100.0,
+     "max_ms": 6350,
+     "n": 0,
+     "source": "inferred-sequence: sum of bundle literals in the trigger order of bundle-constants.json (not observed)",
+     "kind": "composite",
+     "anchor": "dealer's last card landed",
+     "beat": "losing hand: camera to payout, hold, collect, camera to betting",
+     "median_basis": "midpoint: the spread is the collect random start, assumed uniform over its range"
+    },
+    "last_dealer_card_to_bets_open_win": {
+     "min_ms": 6550,
+     "median_ms": null,
+     "max_ms": null,
+     "n": 0,
+     "source": "inferred-sequence: sum of bundle literals in the trigger order of bundle-constants.json (not observed)",
+     "kind": "composite",
+     "anchor": "dealer's last card landed",
+     "beat": "winning hand, no lit plaque: + payout hold (chip payout flight itself not recovered, so this is a lower bound only)",
+     "median_basis": "none: open-ended, the chip payout flight was not recovered, so no upper bound or median is known"
+    },
+    "last_dealer_card_to_bets_open_win_strike": {
+     "min_ms": 8050,
+     "median_ms": null,
+     "max_ms": null,
+     "n": 0,
+     "source": "inferred-sequence: sum of bundle literals in the trigger order of bundle-constants.json (not observed)",
+     "kind": "composite",
+     "anchor": "dealer's last card landed",
+     "beat": "winning hand on a lit plaque: + strike (lower bound only)",
+     "median_basis": "none: open-ended, the chip payout flight was not recovered, so no upper bound or median is known"
+    },
+    "stand_no_draw_round_tail_loss": {
+     "min_ms": 8200,
+     "median_ms": 8450.0,
+     "max_ms": 8700,
+     "n": 0,
+     "source": "inferred-sequence: sum of bundle literals in the trigger order of bundle-constants.json (not observed)",
+     "kind": "composite",
+     "anchor": "STAND pressed (dealer stands on the hole card)",
+     "beat": "last decision to bets open when the dealer draws nothing and the player loses",
+     "median_basis": "midpoint: the spread is the collect random start, assumed uniform over its range"
+    }
+   }
+  },
+  "fast": {
+   "offered": false,
+   "phases": {
+    "commit_camera_to_dealing": {
+     "min_ms": 0,
+     "median_ms": 0,
+     "max_ms": 0,
+     "n": 0,
+     "source": "bundle rngblackja.lightning.b4421311.js (code-derived literal, not observed)",
+     "kind": "camera",
+     "anchor": "DEAL pressed",
+     "beat": "desktop: dealing pose = betting pose, target set without a move"
+    },
+    "card_flight_player": {
+     "min_ms": 25.0,
+     "median_ms": null,
+     "max_ms": null,
+     "n": 0,
+     "source": "bundle rngblackja.lightning.b4421311.js (code-derived literal, not observed)",
+     "kind": "scene",
+     "anchor": "previous card landed (CardHasDealt)",
+     "beat": "a player card leaves the shoe and lands (cards are serial: P1, D up, P2, D hole)",
+     "note": "open-ended: shoe nudge 25 ms + distance(shoe, slot) / 2.5 m/s (halved at Fast); the scene distance was not recovered, so max is unknown"
+    },
+    "card_flight_dealer": {
+     "min_ms": 25.0,
+     "median_ms": null,
+     "max_ms": null,
+     "n": 0,
+     "source": "bundle rngblackja.lightning.b4421311.js (code-derived literal, not observed)",
+     "kind": "scene",
+     "anchor": "previous card landed (CardHasDealt)",
+     "beat": "a dealer card leaves the shoe and lands (1.2 x the player's flight time; the face-down hole card moves straight)",
+     "note": "open-ended: shoe nudge 25 ms + 1.2 x distance / 2.5 m/s; distance not recovered"
+    },
+    "camera_betting_to_seat": {
+     "min_ms": 500.0,
+     "median_ms": 500.0,
+     "max_ms": 500.0,
+     "n": 0,
+     "source": "bundle rngblackja.lightning.b4421311.js (code-derived literal, not observed)",
+     "kind": "camera",
+     "anchor": "first decision offered",
+     "beat": "FlyToSeatDesktop, SineEase ease-out; frames the multiplier plaques"
+    },
+    "dealer_peek_message": {
+     "min_ms": 1000,
+     "median_ms": 1000,
+     "max_ms": 1000,
+     "n": 0,
+     "source": "bundle rngblackja.lightning.b4421311.js (code-derived literal, not observed)",
+     "kind": "dom",
+     "anchor": "insurance answered, peek result known",
+     "beat": "DEALER HAS / DOES NOT HAVE BLACKJACK message (up card Ace only)"
+    },
+    "even_money_hold": {
+     "min_ms": 500,
+     "median_ms": 500,
+     "max_ms": 500,
+     "n": 0,
+     "source": "bundle rngblackja.lightning.b4421311.js (code-derived literal, not observed)",
+     "kind": "dom",
+     "anchor": "even money taken",
+     "beat": "even-money hold"
+    },
+    "split_lift_and_place": {
+     "min_ms": 95.0,
+     "median_ms": 95.0,
+     "max_ms": 95.0,
+     "n": 0,
+     "source": "bundle rngblackja.lightning.b4421311.js (code-derived literal, not observed)",
+     "kind": "scene",
+     "anchor": "SPLIT accepted",
+     "beat": "second card lifts (50 ms) and moves to the new hand slot (140 ms); the two deals follow"
+    },
+    "wait_after_last_decision": {
+     "min_ms": 0,
+     "median_ms": 0,
+     "max_ms": 0,
+     "n": 0,
+     "source": "bundle rngblackja.lightning.b4421311.js (code-derived literal, not observed)",
+     "kind": "dom",
+     "anchor": "last decision (or final card) landed",
+     "beat": "hold before the dealer turn (skipped at Fast)"
+    },
+    "camera_seat_to_dealer": {
+     "min_ms": 500.0,
+     "median_ms": 500.0,
+     "max_ms": 500.0,
+     "n": 0,
+     "source": "bundle rngblackja.lightning.b4421311.js (code-derived literal, not observed)",
+     "kind": "camera",
+     "anchor": "wait_after_last_decision ends",
+     "beat": "FlyToDealerDesktop, SineEase ease-out"
+    },
+    "hole_card_reveal": {
+     "min_ms": 175.0,
+     "median_ms": 175.0,
+     "max_ms": 175.0,
+     "n": 0,
+     "source": "bundle rngblackja.lightning.b4421311.js (code-derived literal, not observed)",
+     "kind": "scene",
+     "anchor": "camera at dealer pose (inferred)",
+     "beat": "hole card turns: 150 + 150 + 50 ms steps, cardFlip"
+    },
+    "wait_after_hole_before_draws": {
+     "min_ms": 0,
+     "median_ms": 0,
+     "max_ms": 0,
+     "n": 0,
+     "source": "bundle rngblackja.lightning.b4421311.js (code-derived literal, not observed)",
+     "kind": "dom",
+     "anchor": "hole card revealed",
+     "beat": "hold before the dealer draws (skipped at Fast)"
+    },
+    "camera_dealer_to_payout": {
+     "min_ms": 625.0,
+     "median_ms": 625.0,
+     "max_ms": 625.0,
+     "n": 0,
+     "source": "bundle rngblackja.lightning.b4421311.js (code-derived literal, not observed)",
+     "kind": "camera",
+     "anchor": "dealer's last card landed",
+     "beat": "FlyToPayoutDesktop, SineEase ease-out; payout pose = seat pose"
+    },
+    "hold_after_chip_payouts": {
+     "min_ms": 60,
+     "median_ms": 60,
+     "max_ms": 60,
+     "n": 0,
+     "source": "bundle rngblackja.lightning.b4421311.js (code-derived literal, not observed)",
+     "kind": "dom",
+     "anchor": "chip payouts placed",
+     "beat": "hold after any payout (wins and pushes only)"
+    },
+    "wait_before_collect": {
+     "min_ms": 500.0,
+     "median_ms": 500.0,
+     "max_ms": 500.0,
+     "n": 0,
+     "source": "bundle rngblackja.lightning.b4421311.js (code-derived literal, not observed); Fast value assumed halved (no explicit fast literal recorded)",
+     "kind": "dom",
+     "anchor": "payout hold ends (or result, on a loss)",
+     "beat": "hold before the cards are collected"
+    },
+    "collect_cards": {
+     "min_ms": 925.0,
+     "median_ms": 1050.0,
+     "max_ms": 1175.0,
+     "n": 0,
+     "source": "bundle rngblackja.lightning.b4421311.js (code-derived literal, not observed); serial composition inferred",
+     "kind": "scene",
+     "anchor": "wait_before_collect ends",
+     "beat": "cards gathered: per card 350 ms after a random 0-500 ms start, stack flip 400, move to discard 600, dispose after 500",
+     "median_basis": "midpoint: the spread is the collect random start, assumed uniform over its range"
+    },
+    "wait_after_collect": {
+     "min_ms": 250.0,
+     "median_ms": 250.0,
+     "max_ms": 250.0,
+     "n": 0,
+     "source": "bundle rngblackja.lightning.b4421311.js (code-derived literal, not observed)",
+     "kind": "dom",
+     "anchor": "cards collected",
+     "beat": "hold after the collection"
+    },
+    "lightning_strike": {
+     "min_ms": 750,
+     "median_ms": 750,
+     "max_ms": 750,
+     "n": 0,
+     "source": "bundle rngblackja.lightning.b4421311.js (code-derived literal, not observed)",
+     "kind": "scene",
+     "anchor": "after collection (a win while a plaque is lit)",
+     "beat": "strike from the lit plaque to the bet spot, lightningMultiplierSound; the plaque value becomes the carried multiplier"
+    },
+    "camera_payout_to_betting": {
+     "min_ms": 625.0,
+     "median_ms": 625.0,
+     "max_ms": 625.0,
+     "n": 0,
+     "source": "bundle rngblackja.lightning.b4421311.js (code-derived literal, not observed)",
+     "kind": "camera",
+     "anchor": "collection and any strike done",
+     "beat": "FlyToBettingDesktop, SineEase ease-out; bets open"
+    },
+    "last_decision_to_hole_revealed": {
+     "min_ms": 675.0,
+     "median_ms": 675.0,
+     "max_ms": 675.0,
+     "n": 0,
+     "source": "inferred-sequence: sum of bundle literals in the trigger order of bundle-constants.json (not observed)",
+     "kind": "composite",
+     "anchor": "last decision landed",
+     "beat": "wait + camera to dealer + hole reveal"
+    },
+    "last_dealer_card_to_bets_open_loss": {
+     "min_ms": 2925.0,
+     "median_ms": 3050.0,
+     "max_ms": 3175.0,
+     "n": 0,
+     "source": "inferred-sequence: sum of bundle literals in the trigger order of bundle-constants.json (not observed)",
+     "kind": "composite",
+     "anchor": "dealer's last card landed",
+     "beat": "losing hand: camera to payout, hold, collect, camera to betting",
+     "median_basis": "midpoint: the spread is the collect random start, assumed uniform over its range"
+    },
+    "last_dealer_card_to_bets_open_win": {
+     "min_ms": 2985.0,
+     "median_ms": null,
+     "max_ms": null,
+     "n": 0,
+     "source": "inferred-sequence: sum of bundle literals in the trigger order of bundle-constants.json (not observed)",
+     "kind": "composite",
+     "anchor": "dealer's last card landed",
+     "beat": "winning hand, no lit plaque: + payout hold (chip payout flight itself not recovered, so this is a lower bound only)",
+     "median_basis": "none: open-ended, the chip payout flight was not recovered, so no upper bound or median is known"
+    },
+    "last_dealer_card_to_bets_open_win_strike": {
+     "min_ms": 3735.0,
+     "median_ms": null,
+     "max_ms": null,
+     "n": 0,
+     "source": "inferred-sequence: sum of bundle literals in the trigger order of bundle-constants.json (not observed)",
+     "kind": "composite",
+     "anchor": "dealer's last card landed",
+     "beat": "winning hand on a lit plaque: + strike (lower bound only)",
+     "median_basis": "none: open-ended, the chip payout flight was not recovered, so no upper bound or median is known"
+    },
+    "stand_no_draw_round_tail_loss": {
+     "min_ms": 3600.0,
+     "median_ms": 3725.0,
+     "max_ms": 3850.0,
+     "n": 0,
+     "source": "inferred-sequence: sum of bundle literals in the trigger order of bundle-constants.json (not observed)",
+     "kind": "composite",
+     "anchor": "STAND pressed (dealer stands on the hole card)",
+     "beat": "last decision to bets open when the dealer draws nothing and the player loses",
+     "median_basis": "midpoint: the spread is the collect random start, assumed uniform over its range"
+    }
+   }
+  }
+ },
+ "camera_moves_by_device_ms": {
+  "desktop": {
+   "betting_to_seat_decision": 1000,
+   "seat_decision_to_dealer_reveal": 1000,
+   "dealer_reveal_to_payout": 1250,
+   "payout_to_betting": 1250,
+   "betting_to_dealing": 0
+  },
+  "phone_portrait": {
+   "betting_to_dealing": 800,
+   "dealing_insurance_or_seat_to_seat": 1000,
+   "to_dealer": 1250,
+   "dealer_to_payout": 1250,
+   "payout_to_betting": 1250
+  },
+  "phone_landscape": {
+   "dealing_insurance_to": 1250,
+   "seat_moves": 1000
+  }
+ },
+ "other_timers_ms": {
+  "intro_tour_lightning": 4500,
+  "idle_tour_starts_after": 15000,
+  "idle_tour_loop_lightning": 71000,
+  "auto_stand_after_disconnection": 1200000
+ },
+ "observed_witnesses": [
+  {
+   "id": "LBJ-NORMAL-001",
+   "build": "rngblackja.lightning.b946f860.js",
+   "what": "one complete ordinary journey (page ready, $1 Main + fee, Stand on 20, dealer bust, settlement, Rebet restored) spans 40.18 s of recorded frames (407 variable-cadence frames)",
+   "source": "games/lightning-blackjack/validation/capture-index.json recording.first_timestamp/last_timestamp",
+   "use": "sanity ceiling only: includes betting and driver time; no per-phase beats were indexed"
+  }
+ ]
+}

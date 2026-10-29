@@ -1,0 +1,57 @@
+npm notice run edge-web@0.1.0 npx
+npm notice run 'vitest' run --project journeys journeys/lightning-baccarat/notes-help.journey.ts
+(!) Your Vite config uses features that are unsupported by `configLoader: 'native'`, which is planned to become the default in a future major version of Vite:
+  - import "./journeys/wait" without a file extension (vite.config.ts:2:25). Add the file extension
+Set `VITE_CONFIG_NATIVE_IGNORE_WARNING=true` to suppress this warning.
+
+ RUN  v5.0.5 /home/r/fleet-m4/lightning-baccarat/wt/web
+
+ ❯ |journeys| journeys/lightning-baccarat/notes-help.journey.ts (2 tests | 2 failed) 77748ms
+   ❯ help above the table notes (LB-CX8) (2)
+     × yields Esc and Enter to help and the guide, then restores the notes and their focus (1440) 61247ms
+     × yields Esc and Enter to help and the guide, then restores the notes and their focus (1024) 16208ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |journeys| journeys/lightning-baccarat/notes-help.journey.ts > help above the table notes (LB-CX8) > yields Esc and Enter to help and the guide, then restores the notes and their focus (1440)
+TimeoutError: locator.waitFor: Timeout 60000ms exceeded.
+Call log:
+[2m  - waiting for locator('[data-testid="guide"] [role="dialog"]') to be visible[22m
+
+ ❯ journeys/lightning-baccarat/notes-help.journey.ts:69:29
+     67|           expect(await notes(page).count()).toBe(1);
+     68|           await page.keyboard.press('Enter');
+     69|           await guide(page).waitFor();
+       |                             ^
+     70|           expect(await page.getByTestId('help').count()).toBe(0);
+     71|           await expect.poll(() => active(page)).toBe('guide-next');
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  |journeys| journeys/lightning-baccarat/notes-help.journey.ts > help above the table notes (LB-CX8) > yields Esc and Enter to help and the guide, then restores the notes and their focus (1024)
+AssertionError: expected 1 to be +0 // Object.is equality
+
+- Expected
++ Received
+
+- 0
++ 1
+
+ ❯ journeys/lightning-baccarat/notes-help.journey.ts:58:69
+     56|           await page.getByTestId('help').waitFor();
+     57|           await page.keyboard.press('Escape');
+     58|           await expect.poll(() => page.getByTestId('help').count()).to…
+       |                                                                     ^
+     59|           expect(await notes(page).count()).toBe(1);
+     60|           await expect.poll(() => active(page)).toBe(focus);
+
+Caused by: Error: Matcher did not succeed in time.
+ ❯ journeys/lightning-baccarat/notes-help.journey.ts:58:11
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  2 failed (2)
+   Start at  00:05:13
+   Duration  78.10s (tests 100%)

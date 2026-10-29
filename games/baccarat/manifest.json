@@ -1,0 +1,235 @@
+{
+  "schema_version": 2,
+  "game_id": "baccarat",
+  "title": "First Person Baccarat",
+  "entry_url": "https://games.evolution.com/first-person/first-person-baccarat/",
+  "capture_date": "2026-10-12",
+  "currency": "USD",
+  "money_scale": 100,
+  "locale": "en-GB",
+  "jurisdiction": "Not independently verified for this Baccarat capture; authorized public demo only",
+  "versions": {
+    "installed_rea": "6.2.0",
+    "newer_source_rea": "6.4.0",
+    "newer_source_commit": "bb266226707135ad9f181e6c3afd6af0ef62fb22",
+    "chromium": "151",
+    "installed_schema_evidence": [
+      {
+        "path": "research/evidence/rea-6.2-browser-schema.json",
+        "sha256": "6cc50d96c923c39c3101b1a68b932f4e215785334eeec8ceb39235defa8aaab3"
+      },
+      {
+        "path": "research/evidence/rea-6.2-process-service-schema.json",
+        "sha256": "31a7e8334e8f0b144c6444ec3db50d198369e6b7a09f4cf4450c38fead2903c9"
+      }
+    ]
+  },
+  "frame_map": [
+    "officialproductpage",
+    "cross-originshowcaseOOPIF",
+    "same-origininnergamecanvas"
+  ],
+  "main_script": {
+    "url": {
+      "origin": "https://static.egcdn.com",
+      "path": "/frontend/evo/r2/js/rngbaccara.regular.f73e7557.js"
+    },
+    "status": 200,
+    "file": "cdn/61bd704692d9676293532420b9bef9dfd7f826cbade8317ff7614475f8fc9f59.js",
+    "bytes": 848899,
+    "sha256": "61bd704692d9676293532420b9bef9dfd7f826cbade8317ff7614475f8fc9f59",
+    "producer": "passive Network.getResponseBody"
+  },
+  "artifact_capture": {
+    "producer": "companionpassiveCDPNetwork.getResponseBodyarmedbeforeofficiallaunch",
+    "copied_assets_in_runtime": false,
+    "whole_bundle_analysis": "notperformed; capturedbytesdo notproveexecutionofallmodules",
+    "REA_page_scope": "parentinspection/screenshotalreadyexecuted; OOPIFfullsourceauthoritycomesfromcompanionCDNresponsecapture"
+  },
+  "variants": [
+    {
+      "variant_id": "baccarat.commission.rngbaccara-f73e7557",
+      "shoes": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "E",
+        "F"
+      ],
+      "enabled_bets": [
+        "Player",
+        "Banker",
+        "Tie",
+        "PlayerPair",
+        "BankerPair",
+        "PerfectPair",
+        "EitherPair",
+        "PlayerBonus",
+        "BankerBonus"
+      ],
+      "capture": "partial; completePlayerlossjourney",
+      "specification": "partial evidence-bound",
+      "terminal": "playableofflinepack; parityopen",
+      "engine_integration": "deferred"
+    },
+    {
+      "variant_id": "baccarat.no-commission.rngbaccara-f73e7557",
+      "shoes": [
+        "G",
+        "H",
+        "I",
+        "J",
+        "K",
+        "L"
+      ],
+      "enabled_bets": [
+        "Player",
+        "Banker",
+        "Tie",
+        "PlayerPair",
+        "BankerPair",
+        "PerfectPair",
+        "EitherPair",
+        "PlayerBonus",
+        "BankerBonus",
+        "SuperSix"
+      ],
+      "roster_authority": "normalinitialGameSetupandhelp; ordinaryNoCommissionplacementnotwitnessed",
+      "capture": "configuration/help-only; normalgameplayopen",
+      "specification": "partial",
+      "terminal": "localconfiguredmode; parityopen",
+      "engine_integration": "deferred"
+    },
+    {
+      "variant_id": "baccarat.commission.rngbaccara-52e67a61",
+      "shoes": [
+        "A"
+      ],
+      "enabled_bets": [
+        "Player",
+        "Banker",
+        "Tie",
+        "PlayerPair",
+        "BankerPair",
+        "PerfectPair",
+        "EitherPair",
+        "PlayerBonus",
+        "BankerBonus"
+      ],
+      "roster_authority": "Actual GameSetup index12 and next policy in GameResult40; SuperSix coefficient does not enable target",
+      "capture": "partial; ordinary Player/PerfectPair half-cap mixed loss and Player-only third card",
+      "specification": "partial evidence-linked",
+      "terminal": "schema2 captured projection; full parity open",
+      "engine_integration": "deferred",
+      "policy_scope": "Observed A9/357 cards -> A10/352; no transition threshold inferred"
+    },
+    {
+      "variant_id": "baccarat.no-commission.rngbaccara-2a68c59a",
+      "shoes": [
+        "G"
+      ],
+      "other_shoes": "H-L independently open",
+      "enabled_bets": [
+        "EitherPair",
+        "Player",
+        "PerfectPair",
+        "BankerBonus",
+        "PlayerPair",
+        "BankerPair",
+        "SuperSix",
+        "PlayerBonus",
+        "Banker",
+        "Tie"
+      ],
+      "capture": "52/214 independent cases;three ordinary resolved hands incl allten-targetbook;162open",
+      "specification": "Named evidence-bound requirements and deliberate adaptations mapped",
+      "terminal": "297 tests;36 fresh journeys/243 checkpoints/20 SGR/48 TTY;4 additional REA comparisons/18 money checks",
+      "engine_integration": "deferred",
+      "coverage": "coverage-2a68c59a-no-commission.json",
+      "coverage_inheritance": "none"
+    }
+  ],
+  "coverage_inheritance": "none; LightningandGoldenWealthindependent",
+  "scenario_limits": {
+    "automaticrounds": 3,
+    "manualcut": "seenbutnotinvestigated",
+    "mixedcampaign": "oneboundedattempt; retainedcapmismatch; noexpansion"
+  },
+  "source_dependencies": "sharedcommons/rng/Babylon captured; no complete importgraphorserverimplementation",
+  "terminal_dependencies": {
+    "ratatui": "0.30.2",
+    "tachyonfx": "0.25.2",
+    "crossterm": "0.29.0",
+    "lockfile_sha256": "8ec640d3698f1e550e0d4f090644a97fdb60f7361d24ae4d943bf833f3aa64bf"
+  },
+  "additional_main_scripts": [
+    {
+      "url": {
+        "origin": "https://static.egcdn.com",
+        "path": "/frontend/evo/r2/js/rngbaccara.regular.52e67a61.js"
+      },
+      "sha256": "b186f40e14e24c30312ebe43bbdf1acea58c9e93a6370a00952bb36afde95dd1",
+      "capture_root": "research/evidence/catalog-comparison/baccarat-cap-ordinary-v4",
+      "scope": "Separate observed build; Commission A half-cap mixed loss only; no blanket build equivalence"
+    },
+    {
+      "url": {
+        "origin": "https://static.egcdn.com",
+        "path": "/frontend/evo/r3/js/rngbaccara.regular.2a68c59a.js"
+      },
+      "status": 200,
+      "target_id": "D791C1BBD7CA495986DC0A0AA14FD8D1",
+      "file": "cdn/ac5702bb091187b9281c1e4d01a9d32f3d32e35a98a559483b25c29d5acf7b18.js",
+      "bytes": 849203,
+      "sha256": "ac5702bb091187b9281c1e4d01a9d32f3d32e35a98a559483b25c29d5acf7b18",
+      "producer": "passive Network.getResponseBody",
+      "capture_root": "research/evidence/baccarat/rea-no-commission-20261014-v9",
+      "scope": "Separate r3 build; G Player loss and Repeat/Undo only"
+    }
+  ],
+  "latest_capture_date": "2026-10-14",
+  "ordinary_mixed_banker_capture": {
+    "evidence": "games/baccarat/validation/ordinary-mixed-banker.json",
+    "source_build": "rngbaccara.regular.52e67a61",
+    "variant_id": "baccarat.commission.rngbaccara-52e67a61",
+    "scope": "A51/161cards -> A52/156; Player100+Banker100; Player-third-only; Banker195c return; no source control actions",
+    "capture": "literal source wallet and restored-control readbacks verified with retained collector readiness failure",
+    "terminal": "239tests/139actualREA/1079framechecks/48PTY package pass; four mixedBanker journeys and actual source/native visual review; fullvisual parity fails/open",
+    "engine_integration": "deferred",
+    "candidate_binding": {
+      "binary_sha256": "9bc27fbcc045a7fd5a4d2ff812b36994aafc0f4f09c62bf018d1d07124d98d37",
+      "source_and_tests_digest": "d621e1782cbfdf95fd4e61f47eec11f40c385be22e8c29e38945e27a2997c7af",
+      "validation": "../validation/index.json",
+      "scope": "named literal behavioral slices only; visual fidelity failed/open",
+      "visual_review": "../../docs/visual-parity-run.md"
+    }
+  },
+  "ordinary_G_banker_placement": {
+    "evidence": "games/validation/catalog-comparison/baccarat-g-banker-placement-evidence.json",
+    "paid_rounds": 0,
+    "scope": "Accepted Banker25 only; second Player input failed; no mixed settlement"
+  },
+  "ordinary_G_four_target": {
+    "evidence": "games/validation/catalog-comparison/baccarat-g-four-target-evidence.json",
+    "fixture": "games/baccarat/fixtures/ordinary-no-commission-four-target-2a68c59a.json",
+    "new_paid_rounds": 1,
+    "scope": "Playerwin/Banker,Tie,Super6loss; no winningBanker6/Super6"
+  },
+  "ordinary_G_ten_targets": {
+    "evidence": "games/validation/catalog-comparison/baccarat-g-ten-targets-evidence.json",
+    "fixture": "games/baccarat/fixtures/ordinary-no-commission-ten-targets-player-bonus-2a68c59a.json",
+    "new_paid_rounds": 1,
+    "scope": "All10accepted; naturalPlayer/PlayerBonuswin, eightlosses; fullRepeatUndo"
+  },
+  "native_grid_followup": {
+    "mapping": "games/baccarat/validation/bet-grid-obligations.json",
+    "source_coverage_delta": 0,
+    "binary_sha256": "fee70b0e959b6d50672ddbd970feb03e84a65de241f3f51663020bd46d3b1d42"
+  },
+  "native_cadence_followup": {
+    "mapping": "games/baccarat/validation/cadence-obligations.json",
+    "source_coverage_delta": 0,
+    "binary_sha256": "b2b6138833560f6865cb20a8ece2878ef402f6e1dead9cac0868b4ddc305ae94"
+  }
+}

@@ -1,0 +1,34 @@
+{
+  "reviewer": "adversarial",
+  "review_method": "Primary self-review, not independent agent qualification",
+  "depth": "Deep accounting and replay-boundary composition review",
+  "binary_sha256": "bf5c91b2ad622c47bfc1975e5b695331705ea7de5d3700105e9c85636be10f4b",
+  "findings": [],
+  "resolved_findings": [
+    {
+      "scenario": "An all-OFF transient disabled Roll is generalized into a wagering rule",
+      "resolution": "Later actual native button enabled before PassLine contradicts it; proposed guard/UI/tests reverted, failed attempts retained. No Roll eligibility rule changed."
+    },
+    {
+      "scenario": "A carried board amount or target changes between captured rounds",
+      "resolution": "Schema5 compares exact initial and settled standing book alongside separate line contracts; keyboard mismatch refuses to consume next captured roll; undo restores access."
+    },
+    {
+      "scenario": "One-roll, duplicate, old-schema or missing standing-book projection enters the held replay",
+      "resolution": "Typed six-attack validator test rejects malformed projections; original schema1..4 journeys retain their contracts."
+    },
+    {
+      "scenario": "Spatial chip verifier counts both the board and Your Bets rail",
+      "resolution": "Original failed checker retained; predicate restricted to actual board boundary on unchanged candidate/record, finding five separate board chips."
+    }
+  ],
+  "residual_risks": [
+    "Compact board pages hide nonselected wager families; exact book remains accessible through contract inspector",
+    "Finite source prefix leaves all five contracts unresolved; zero returns cannot qualify positive payouts or other outcomes",
+    "Physical camera/impact cadence and full eleven-game fidelity remain open"
+  ],
+  "testing_gaps": [
+    "Independent review not performed; user directs sequential main-thread work",
+    "Unobserved amounts, toggle actions, retention controls and rare contract resolutions remain open"
+  ]
+}

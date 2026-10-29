@@ -1,0 +1,375 @@
+{
+  "schema_version": 1,
+  "evidence_id": "DT-CONTROLS-9A7EF72B-001",
+  "observation_mode": "normal-demo",
+  "source_build": "rngdragont.regular.9a7ef72b.js",
+  "source_script_sha256": "c7aa461bff5e78e097552b16fcb20d33b89944d4ead45ec72fe1f83e24d2611d",
+  "fixture": "games/dragon-tiger/fixtures/ordinary-controls-tiger-dragon-journey-9a7ef72b.json",
+  "fixture_sha256": "508e2163cd177caaa75d8185034a67110565a4b33688fb3421c034b4b17227e3",
+  "normal_motion_frames": 1436,
+  "loaded_CDN_script_records": 18,
+  "completed_paid_rounds": 2,
+  "rounds": [
+    {
+      "initial_balance_cents": 100000,
+      "after_place_balance_cents": 99600,
+      "settled_balance_cents": 99800,
+      "round": {
+        "dragon": {
+          "rank": 3,
+          "suit": 2
+        },
+        "tiger": {
+          "rank": 11,
+          "suit": 0
+        }
+      },
+      "outcome": "Tiger",
+      "receipts": [
+        {
+          "bet": "dragon",
+          "stake_cents": 100,
+          "gross_cents": 0
+        },
+        {
+          "bet": "tiger",
+          "stake_cents": 100,
+          "gross_cents": 200
+        },
+        {
+          "bet": "tie",
+          "stake_cents": 100,
+          "gross_cents": 0
+        },
+        {
+          "bet": "suited_tie",
+          "stake_cents": 100,
+          "gross_cents": 0
+        }
+      ],
+      "source_request_index": 49,
+      "source_result_index": 51
+    },
+    {
+      "initial_balance_cents": 99800,
+      "after_place_balance_cents": 99400,
+      "settled_balance_cents": 99600,
+      "round": {
+        "dragon": {
+          "rank": 9,
+          "suit": 3
+        },
+        "tiger": {
+          "rank": 6,
+          "suit": 0
+        }
+      },
+      "outcome": "Dragon",
+      "receipts": [
+        {
+          "bet": "dragon",
+          "stake_cents": 100,
+          "gross_cents": 200
+        },
+        {
+          "bet": "tiger",
+          "stake_cents": 100,
+          "gross_cents": 0
+        },
+        {
+          "bet": "tie",
+          "stake_cents": 100,
+          "gross_cents": 0
+        },
+        {
+          "bet": "suited_tie",
+          "stake_cents": 100,
+          "gross_cents": 0
+        }
+      ],
+      "source_request_index": 69,
+      "source_result_index": 71
+    }
+  ],
+  "controls": [
+    {
+      "action": "source-centre-REBET",
+      "behavior": "reserve-only",
+      "before_balance_cents": 99800,
+      "expected_reserved_balance_cents": 99400,
+      "network_before": 64,
+      "time_ms": 1791930077297
+    },
+    {
+      "action": "undo-rebet",
+      "before_balance_cents": 99400,
+      "after_balance_cents": 99800,
+      "active_after_cents": 0,
+      "time_ms": 1791930078252
+    },
+    {
+      "action": "double-book",
+      "before_balance_cents": 99200,
+      "after_balance_cents": 98800,
+      "active_before_cents": 400,
+      "active_after_cents": 800,
+      "network_before": 82,
+      "time_ms": 1791930099839
+    },
+    {
+      "action": "undo-double",
+      "before_balance_cents": 98800,
+      "after_balance_cents": 99200,
+      "active_before_cents": 800,
+      "active_after_cents": 400,
+      "time_ms": 1791930102613
+    },
+    {
+      "action": "clear-refund",
+      "before_balance_cents": 99200,
+      "after_balance_cents": 99600,
+      "active_before_cents": 400,
+      "active_after_cents": 0,
+      "time_ms": 1791930104105
+    }
+  ],
+  "wallet_updates": [
+    {
+      "index": 8,
+      "version": 1,
+      "amount_cents": 100000
+    },
+    {
+      "index": 38,
+      "version": 1,
+      "amount_cents": 100000
+    },
+    {
+      "index": 50,
+      "version": 2,
+      "amount_cents": 99600
+    },
+    {
+      "index": 53,
+      "version": 3,
+      "amount_cents": 99800
+    },
+    {
+      "index": 70,
+      "version": 4,
+      "amount_cents": 99400
+    },
+    {
+      "index": 73,
+      "version": 5,
+      "amount_cents": 99600
+    }
+  ],
+  "brush": {
+    "refund_verified": true,
+    "source_shuffle_request_index": 98,
+    "source_shuffle_reply_index": 99,
+    "full_shuffle_ready_journey": "open",
+    "native_x": "refund-only adaptation; no shuffle parity"
+  },
+  "artifacts": [
+    {
+      "private_path": "research/evidence/catalog-comparison/dragon-tiger-controls-ordinary-v1/browser.log",
+      "sha256": "64feeef5f40d0b7d88edba623da4a88b03c13c15a17a44185faf8740188296ad",
+      "bytes": 1929
+    },
+    {
+      "private_path": "research/evidence/catalog-comparison/dragon-tiger-controls-ordinary-v1/cleared-book.json",
+      "sha256": "94a26ae6d17fa67fbc0ed68884a9fce99a10343da93715f1d961c79335799657",
+      "bytes": 63417
+    },
+    {
+      "private_path": "research/evidence/catalog-comparison/dragon-tiger-controls-ordinary-v1/cleared-book.png",
+      "sha256": "b0be80082ff350685d8fd1d06ee6cfcd7f80097a16d7462a3c0e9e5d699c3a95",
+      "bytes": 1035725
+    },
+    {
+      "private_path": "research/evidence/catalog-comparison/dragon-tiger-controls-ordinary-v1/contexts.json",
+      "sha256": "5bfeddddbd6cb6dfbaaf3e73accc924fcb9ea36c551182223ea547642da70224",
+      "bytes": 4015
+    },
+    {
+      "private_path": "research/evidence/catalog-comparison/dragon-tiger-controls-ordinary-v1/controls-ledger.json",
+      "sha256": "6cb57ea5fd203ad87a6d6ad0b53e494e011ee88b56656f28f68a3c2a70f370d0",
+      "bytes": 1002
+    },
+    {
+      "private_path": "research/evidence/catalog-comparison/dragon-tiger-controls-ordinary-v1/controls-restored-rea.json",
+      "sha256": "02d0525272e92ad8f153b5ab1ca8118d63f483e8d8261f7ecfea4034323fd9ca",
+      "bytes": 13947
+    },
+    {
+      "private_path": "research/evidence/catalog-comparison/dragon-tiger-controls-ordinary-v1/controls-restored-targets.json",
+      "sha256": "952515b5cf15f73ec8c8ec775b5a237045a37726991110254794ea37e98803b4",
+      "bytes": 1789
+    },
+    {
+      "private_path": "research/evidence/catalog-comparison/dragon-tiger-controls-ordinary-v1/doubled-book.json",
+      "sha256": "962a1c86b2034822a9e47ecef4c6345acb64cae533a3f2bba0d777492f118286",
+      "bytes": 63025
+    },
+    {
+      "private_path": "research/evidence/catalog-comparison/dragon-tiger-controls-ordinary-v1/doubled-book.png",
+      "sha256": "9905edc7164ad3561808e127ff298889784aaf83551cd86fc4ac15e469d4ef4e",
+      "bytes": 1027210
+    },
+    {
+      "private_path": "research/evidence/catalog-comparison/dragon-tiger-controls-ordinary-v1/driver.log",
+      "sha256": "ea469031806d56b2bc748a5caccfde48cab778bfeb91e25166a4ae7bb96e0938",
+      "bytes": 1224
+    },
+    {
+      "private_path": "research/evidence/catalog-comparison/dragon-tiger-controls-ordinary-v1/driver.mjs",
+      "sha256": "4ae31db8e4a01fbb5740e4db896a2bc0dd49abf852bc15422ef9f9d330b8efff",
+      "bytes": 22235
+    },
+    {
+      "private_path": "research/evidence/catalog-comparison/dragon-tiger-controls-ordinary-v1/edit-book.json",
+      "sha256": "5f3c7b80a9f7285b16be3fc9eccf190f7eb27daa3dc25d9ab7f53a63ec4ece6a",
+      "bytes": 63034
+    },
+    {
+      "private_path": "research/evidence/catalog-comparison/dragon-tiger-controls-ordinary-v1/edit-book.png",
+      "sha256": "4cd18271403bd75db73d57acd8cac10b2c9d6770ff7387e85c2faaf4650b7838",
+      "bytes": 1025026
+    },
+    {
+      "private_path": "research/evidence/catalog-comparison/dragon-tiger-controls-ordinary-v1/entry-rea.json",
+      "sha256": "802fff8dac6ac851f6a983c1897d4672e7858edf1e9be21aa026a9b53346b6d0",
+      "bytes": 17531
+    },
+    {
+      "private_path": "research/evidence/catalog-comparison/dragon-tiger-controls-ordinary-v1/entry-targets.json",
+      "sha256": "952515b5cf15f73ec8c8ec775b5a237045a37726991110254794ea37e98803b4",
+      "bytes": 1789
+    },
+    {
+      "private_path": "research/evidence/catalog-comparison/dragon-tiger-controls-ordinary-v1/entry.json",
+      "sha256": "03667a49bc58bda7d823263204bbc1ffc8a4eb57a091661dc2c87fb026cbb9cf",
+      "bytes": 61932
+    },
+    {
+      "private_path": "research/evidence/catalog-comparison/dragon-tiger-controls-ordinary-v1/entry.png",
+      "sha256": "654c290fd8b7b58dccc621b901f12ab418a6bfa0f90bfa9414dd6f32ea900d97",
+      "bytes": 968049
+    },
+    {
+      "private_path": "research/evidence/catalog-comparison/dragon-tiger-controls-ordinary-v1/installed-schema-check.json",
+      "sha256": "4185a27f7c72b403db323e008e672e9e6e49380f060a7b6b358e2ad738bed85a",
+      "bytes": 1106
+    },
+    {
+      "private_path": "research/evidence/catalog-comparison/dragon-tiger-controls-ordinary-v1/journeys.json",
+      "sha256": "766e8374ca81fe119fceedb47ab15aa9f17cbd20c91af5b43c47d1960c4a4cab",
+      "bytes": 10333
+    },
+    {
+      "private_path": "research/evidence/catalog-comparison/dragon-tiger-controls-ordinary-v1/launch.py",
+      "sha256": "42573c6ba550552877305e6c46001196ea2d43ea7593117c1d86515100a16d0a",
+      "bytes": 1751
+    },
+    {
+      "private_path": "research/evidence/catalog-comparison/dragon-tiger-controls-ordinary-v1/network.json",
+      "sha256": "d01f3b263b00aac0b8d1b9835d101d2763af7ed79a36aaa1f29db3fd9e163b35",
+      "bytes": 128115
+    },
+    {
+      "private_path": "research/evidence/catalog-comparison/dragon-tiger-controls-ordinary-v1/owned-browser-cleanup.json",
+      "sha256": "4c2c7b53dba5a4e09cffca70d8b16cb8038c13fc03134de1fae4e72c5ca446df",
+      "bytes": 75
+    },
+    {
+      "private_path": "research/evidence/catalog-comparison/dragon-tiger-controls-ordinary-v1/ownership.json",
+      "sha256": "13b67725004498ac30d7a367386d872ee5869c3d05c3fddd2bf7e1ef8e5754b0",
+      "bytes": 733
+    },
+    {
+      "private_path": "research/evidence/catalog-comparison/dragon-tiger-controls-ordinary-v1/placed-0.json",
+      "sha256": "70c8f3c4db0707dec67b162538356f53f43ed1521744a0e1c9872167874494f8",
+      "bytes": 59475
+    },
+    {
+      "private_path": "research/evidence/catalog-comparison/dragon-tiger-controls-ordinary-v1/placed-0.png",
+      "sha256": "f4359d6bc93f9e511d5637d71290e1a644e2167685341b33bd1a7f130d3ba85f",
+      "bytes": 1024113
+    },
+    {
+      "private_path": "research/evidence/catalog-comparison/dragon-tiger-controls-ordinary-v1/rebet-reserved.json",
+      "sha256": "6efd707e55909496504ddd0620397ad2a0f4c2d8e3a70516bb89d7a780706663",
+      "bytes": 60531
+    },
+    {
+      "private_path": "research/evidence/catalog-comparison/dragon-tiger-controls-ordinary-v1/rebet-reserved.png",
+      "sha256": "8b301a966378b14881692e2a6ddde20d558ffe924f8de8b1e154ba64fcdff55e",
+      "bytes": 1027010
+    },
+    {
+      "private_path": "research/evidence/catalog-comparison/dragon-tiger-controls-ordinary-v1/recording.json",
+      "sha256": "896ba5b7b2683284ac8ddc034514e30bba2e811f53bef317d1a4fd9bde9972b8",
+      "bytes": 391248
+    },
+    {
+      "private_path": "research/evidence/catalog-comparison/dragon-tiger-controls-ordinary-v1/restored-0.json",
+      "sha256": "18286bafd56cec15537ff5b518d06cceeec885614b810e7eb2e8fec97855c34f",
+      "bytes": 61222
+    },
+    {
+      "private_path": "research/evidence/catalog-comparison/dragon-tiger-controls-ordinary-v1/restored-0.png",
+      "sha256": "bac48681e2cc63f890f98b7ae9800790a6ec3e111a6bd15470c1ca7c7e74c7c1",
+      "bytes": 1021138
+    },
+    {
+      "private_path": "research/evidence/catalog-comparison/dragon-tiger-controls-ordinary-v1/restored-1.json",
+      "sha256": "01f6c2a6f2a6fa89930bc463089b52ce8066577d678484d9730ac121b2c18c48",
+      "bytes": 64178
+    },
+    {
+      "private_path": "research/evidence/catalog-comparison/dragon-tiger-controls-ordinary-v1/restored-1.png",
+      "sha256": "26759103a9b52205348ea16ffd7efc26b82b11173afa5ad378a55d787a3829a6",
+      "bytes": 1002438
+    },
+    {
+      "private_path": "research/evidence/catalog-comparison/dragon-tiger-controls-ordinary-v1/scene-approved.json",
+      "sha256": "4b6f3d28ea178ee5c245cc4ecc7ff2aa8bad9b5f88ce6c10c95ea96952ddbf69",
+      "bytes": 306
+    },
+    {
+      "private_path": "research/evidence/catalog-comparison/dragon-tiger-controls-ordinary-v1/undo-double.json",
+      "sha256": "4ca41557d8a231978439cb7cb78e535d6ec609d5020620b25c47076bfa02fc62",
+      "bytes": 63034
+    },
+    {
+      "private_path": "research/evidence/catalog-comparison/dragon-tiger-controls-ordinary-v1/undo-double.png",
+      "sha256": "2f10f0f942de8c876acc063542cd729b79f3f54fb644ad6dc323d610ea74db16",
+      "bytes": 1026381
+    },
+    {
+      "private_path": "research/evidence/catalog-comparison/dragon-tiger-controls-ordinary-v1/undo-rebet.json",
+      "sha256": "3822a32d0926920676c05004dd0cd5908d0cf4303ce596bd48e1839cd9ecdc62",
+      "bytes": 60469
+    },
+    {
+      "private_path": "research/evidence/catalog-comparison/dragon-tiger-controls-ordinary-v1/undo-rebet.png",
+      "sha256": "d25f148faca6677d5736f025b983d59edecb400c53eb225fbb5d307fea625abf",
+      "bytes": 1000995
+    },
+    {
+      "private_path": "research/evidence/catalog-comparison/dragon-tiger-controls-ordinary-v1/verify-controls.py",
+      "sha256": "0f52c38eb9db048b2247a5bdb4dc1ebc1e8f1642e38702de7a7ce84c03a21b22",
+      "bytes": 9018
+    }
+  ],
+  "motion": "no-preference",
+  "instrumentation": "passive baseline",
+  "installed_REA_version": "6.2.0",
+  "source_documentation_version": "6.4.0",
+  "terminal_validation": "pending",
+  "capture_state": "two ordinary paid rounds and REBET/undo/double verified; shuffle initiation partial",
+  "specification_state": "scoped mapping; full game open",
+  "engine_integration": "deferred"
+}

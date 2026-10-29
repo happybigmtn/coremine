@@ -1,0 +1,171 @@
+{
+  "atomic_per_unit": 100,
+  "examples": [
+    {
+      "forks": [],
+      "name": "strike",
+      "page": 1,
+      "pocket": "17",
+      "restrikes": [],
+      "returned": 1500,
+      "stake": 10,
+      "strikes": [
+        {
+          "pocket": "17",
+          "value": 150
+        },
+        {
+          "pocket": "5",
+          "value": 300
+        }
+      ],
+      "target": "straight-17"
+    },
+    {
+      "forks": [
+        {
+          "from": "7",
+          "to": "22"
+        }
+      ],
+      "name": "fork",
+      "page": 2,
+      "pocket": "22",
+      "restrikes": [],
+      "returned": 1000,
+      "stake": 10,
+      "strikes": [
+        {
+          "pocket": "7",
+          "value": 250
+        },
+        {
+          "pocket": "22",
+          "value": 100
+        }
+      ],
+      "target": "straight-22"
+    },
+    {
+      "forks": [],
+      "name": "restrike",
+      "page": 3,
+      "pocket": "29",
+      "restrikes": [
+        {
+          "first": 100,
+          "pocket": "29",
+          "second": 500
+        }
+      ],
+      "returned": 6000,
+      "stake": 10,
+      "strikes": [
+        {
+          "pocket": "29",
+          "value": 600
+        },
+        {
+          "pocket": "11",
+          "value": 50
+        }
+      ],
+      "target": "straight-29"
+    },
+    {
+      "forks": [],
+      "name": "struck_straight",
+      "page": 4,
+      "pocket": "17",
+      "restrikes": [],
+      "returned": 2000,
+      "stake": 10,
+      "strikes": [
+        {
+          "pocket": "17",
+          "value": 200
+        },
+        {
+          "pocket": "4",
+          "value": 50
+        }
+      ],
+      "target": "straight-17"
+    },
+    {
+      "forks": [],
+      "name": "black",
+      "page": 4,
+      "pocket": "17",
+      "restrikes": [],
+      "returned": 20,
+      "stake": 10,
+      "strikes": [
+        {
+          "pocket": "17",
+          "value": 200
+        },
+        {
+          "pocket": "4",
+          "value": 50
+        }
+      ],
+      "target": "black"
+    },
+    {
+      "forks": [],
+      "name": "split",
+      "page": 4,
+      "pocket": "17",
+      "restrikes": [],
+      "returned": 180,
+      "stake": 10,
+      "strikes": [
+        {
+          "pocket": "17",
+          "value": 200
+        },
+        {
+          "pocket": "4",
+          "value": 50
+        }
+      ],
+      "target": "split-17-20"
+    },
+    {
+      "forks": [],
+      "name": "unstruck_straight",
+      "page": 4,
+      "pocket": "8",
+      "restrikes": [],
+      "returned": 200,
+      "stake": 10,
+      "strikes": [
+        {
+          "pocket": "17",
+          "value": 200
+        }
+      ],
+      "target": "straight-8"
+    },
+    {
+      "forks": [],
+      "name": "next_spin",
+      "page": 5,
+      "pocket": "17",
+      "restrikes": [],
+      "returned": 200,
+      "stake": 10,
+      "strikes": [
+        {
+          "pocket": "9",
+          "value": 100
+        }
+      ],
+      "target": "straight-17"
+    }
+  ],
+  "generator": "tests/xxxtreme_lightning_roulette_guide_examples.rs through Round::return_multiple",
+  "note": "The strike guide's worked examples (XLR-19). Amounts are atomic; returned is the gross, stake included.",
+  "schema": 1
+}

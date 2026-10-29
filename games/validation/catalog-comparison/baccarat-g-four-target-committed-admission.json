@@ -1,0 +1,28 @@
+{
+  "schema_version": 1,
+  "implementation_commit": "55fde171b6e6c9dd89aa80a0b3e52b8169d0098e",
+  "binary_sha256": "7ce25bc9ad88d5254a4b64de647b7fc7e5bec7733f154a8b68bc38b62cd6f628",
+  "source_and_tests_digest": "22c55823753971d59fe473e39e0a4cfcc9e7fc8ccf1c23f3416c0684d0b7bbad",
+  "guarded_input_count": 337,
+  "all_guarded_git_blobs_match": true,
+  "all_guarded_working_bytes_match": true,
+  "predecessor331_inputs_unchanged": true,
+  "stable_executable": "target/evolution-terminal-verified",
+  "stable_executable_replaced": false,
+  "independent_copy_verified": true,
+  "source_index": {
+    "path": "games/validation/catalog-comparison/baccarat-g-four-target-evidence.json",
+    "sha256": "cafae408fec9b8d6f6441efa4ee89fc0d492ec38106a20d19c9a8cce32245a23"
+  },
+  "admission": {
+    "path": "games/validation/catalog-comparison/baccarat-g-four-target-admission.json",
+    "sha256": "d6c2ed43bf28b6a618ec7bb2cedfc7f7cc4030abd09b2f869dab1c004b47e6d2"
+  },
+  "validation": "290tests/strictClippy/build;4newREA/26checks/14SGR;28unchanged-binary prior journeys/149checks and48same-binary kernelTTY cases retained",
+  "completion_states": {
+    "capture": "Independent G34/214 source cases verified,180open; new four-wager fresh hand and actual full Repeat/Undo. Other variants remain independent.",
+    "specification": "Four-wager journey/receipts and observed collection mapped; denomination selection, source timing/camera/collection and other branches open.",
+    "terminal_validation": "290tests,4newREAprocesses/26checks/14SGR plus28retained unchanged-binary journeys/149checks and48same-binary kernelTTY cases; full fidelity open.",
+    "engine_integration": "Deferred; no PaperRNG, EDGE or production/onchain changes."
+  }
+}

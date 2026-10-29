@@ -1,0 +1,10 @@
+> edge-web@0.1.0 journeys
+> vitest run --project journeys journeys/lightning-blackjack/cadence.journey.ts journeys/lightning-blackjack/turbo.journey.ts journeys/lightning-blackjack/reveal-check.journey.ts journeys/lightning-blackjack/decisions.journey.ts journeys/lightning-blackjack/hand.journey.ts journeys/lightning-blackjack/flat.journey.ts
+(!) Your Vite config uses features that are unsupported by `configLoader: 'native'`, which is planned to become the default in a future major version of Vite:
+  - import "./journeys/wait" without a file extension (vite.config.ts:2:25). Add the file extension
+Set `VITE_CONFIG_NATIVE_IGNORE_WARNING=true` to suppress this warning.
+ RUN  v5.0.5 ~/Projects/edge-worktrees/lightning-blackjack-LJ-34/web
+ Test Files  6 passed (6)
+      Tests  40 passed (40)
+   Start at  20:15:39
+   Duration  739.77s (tests 99%, import 1%)

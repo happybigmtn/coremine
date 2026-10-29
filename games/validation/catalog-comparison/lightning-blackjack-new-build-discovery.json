@@ -1,0 +1,539 @@
+{
+  "schema_version": 1,
+  "game_id": "lightning-blackjack",
+  "campaign_id": "LBJ-DISCOVERY-2C-20261014",
+  "observation_mode": "normal-demo",
+  "qualification": "startup discovery and retained failed placement attempts; no accepted wagering or Double witness",
+  "source_build": "rngblackja.lightning.2c10175d.js",
+  "source_sha256": "34339f93ba14d8122eb964180f2586ec51116fa5581f1ff2ef163dffe81e03ec",
+  "source_bytes": 1060217,
+  "prior_fixture_build": "rngblackja.lightning.b946f860.js",
+  "prior_fixture_source_sha256": "a626d25059f3adc0014f4128297db2a04729790d6c104541901df4a28f70f594",
+  "installed_rea_version": "6.2.0",
+  "newer_source_documentation": "6.4.0; not executable authority",
+  "installed_schema_live_recheck": {
+    "path": "research/evidence/lightning-blackjack/rea-double-20261014-v5/installed-schema-live-recheck.json",
+    "sha256": "01a40b141bc95f84f7276303d03578f4efda58a79eed7a1d2c8106ad0ab88cc1"
+  },
+  "live_cli_capabilities": {
+    "path": "research/evidence/lightning-blackjack/rea-double-20261014-v5/capabilities-live.json",
+    "sha256": "c76bfbbf1eda9e6fbaff5f3f6e85b771f57b593928cd2c309722387eb10df853"
+  },
+  "rea_browser_evidence": [
+    {
+      "path": "research/evidence/lightning-blackjack/rea-double-20261014-v1/ordinary-ready-rea.json",
+      "sha256": "abd03186db62478ef32d9cac611b18cc8b06e92cede019e31ebb70b86e5bbddc",
+      "evidence_id": "ev_221e6685337db328f012b5648dce41994703478fb2f879337b04b31ac4fc04cf",
+      "scope": "owned launcher/wrapper/frame inspection; startup discovery only"
+    },
+    {
+      "path": "research/evidence/lightning-blackjack/rea-double-20261014-v2/ordinary-ready-rea.json",
+      "sha256": "c06330e62772be2ff58dd1d75c986bf27260b3e742b69e322fc9bf3b20e11114",
+      "evidence_id": "ev_ce5e3aaa8accf3b2050918f1e9a3f7768f26ad2cde55383aa91682cf4c0e0d70",
+      "scope": "owned launcher/wrapper/frame inspection; startup discovery only"
+    },
+    {
+      "path": "research/evidence/lightning-blackjack/rea-double-20261014-v3/ordinary-ready-rea.json",
+      "sha256": "e4b74985faca23c747d17b0c1e4dd4fd0630c7bb706faf262856c368ff4e7da6",
+      "evidence_id": "ev_c4bf88647afabc052591a41d85024b93c9580bb2fa8adcd4a7b968a182f6e741",
+      "scope": "owned launcher/wrapper/frame inspection; startup discovery only"
+    }
+  ],
+  "capture_totals": {
+    "attempts": 7,
+    "paid_rounds": 0,
+    "timestamped_frames": 2145,
+    "loaded_script_records": 203,
+    "distinct_script_url_hash_pairs": 26,
+    "websocket_drops": 0
+  },
+  "attempts": [
+    {
+      "attempt": 1,
+      "private_path": "research/evidence/lightning-blackjack/rea-double-20261014-v1",
+      "status": "failed-before-accepted-wager",
+      "paid_rounds": 0,
+      "frames": 395,
+      "script_records": 29,
+      "distinct_script_bodies": 26,
+      "wire_types": {
+        "chat.player.state": 1,
+        "chat.player.commands": 1,
+        "chat.settings": 1,
+        "FetchState": 1,
+        "balanceUpdated": 1,
+        "appInfo": 1,
+        "State": 1,
+        "metrics.ping": 15,
+        "metrics.pong": 15
+      },
+      "failure": {
+        "error": "State-based readiness deadline",
+        "time_ms": 1791957432866
+      },
+      "final_balance_cents": 100000,
+      "final_active_cost_cents": 0,
+      "artifact_count": 448,
+      "artifact_manifest": "research/evidence/lightning-blackjack/rea-double-20261014-index/attempt-1-artifacts.json",
+      "artifact_manifest_sha256": "42facdd05c08d8367f09fbb8e630576ab21fff2d2107229ff26cc643bd0580ef"
+    },
+    {
+      "attempt": 2,
+      "private_path": "research/evidence/lightning-blackjack/rea-double-20261014-v2",
+      "status": "failed-before-accepted-wager",
+      "paid_rounds": 0,
+      "frames": 292,
+      "script_records": 29,
+      "distinct_script_bodies": 26,
+      "wire_types": {
+        "chat.player.state": 1,
+        "chat.player.commands": 1,
+        "chat.settings": 1,
+        "FetchState": 1,
+        "appInfo": 1,
+        "balanceUpdated": 2,
+        "State": 1,
+        "metrics.ping": 8,
+        "metrics.pong": 8,
+        "fetchBalance": 1
+      },
+      "failure": {
+        "error": "State-based readiness deadline",
+        "time_ms": 1791957651393
+      },
+      "final_balance_cents": 100000,
+      "final_active_cost_cents": 0,
+      "artifact_count": 346,
+      "artifact_manifest": "research/evidence/lightning-blackjack/rea-double-20261014-index/attempt-2-artifacts.json",
+      "artifact_manifest_sha256": "04290802c84ec097a1d48a12fb1528234f6b12ed3cb446731f8db34b30a43297"
+    },
+    {
+      "attempt": 3,
+      "private_path": "research/evidence/lightning-blackjack/rea-double-20261014-v3",
+      "status": "failed-before-accepted-wager",
+      "paid_rounds": 0,
+      "frames": 406,
+      "script_records": 29,
+      "distinct_script_bodies": 26,
+      "wire_types": {
+        "chat.player.state": 1,
+        "chat.player.commands": 1,
+        "chat.settings": 1,
+        "FetchState": 1,
+        "appInfo": 1,
+        "balanceUpdated": 2,
+        "State": 1,
+        "metrics.ping": 34,
+        "metrics.pong": 34,
+        "fetchBalance": 1
+      },
+      "failure": {
+        "error": "State-based readiness deadline",
+        "time_ms": 1791957904294
+      },
+      "final_balance_cents": 100000,
+      "final_active_cost_cents": 0,
+      "artifact_count": 460,
+      "artifact_manifest": "research/evidence/lightning-blackjack/rea-double-20261014-index/attempt-3-artifacts.json",
+      "artifact_manifest_sha256": "3aa0436ac7fe92b05fb3c93e5db588a109ed3a973606913ec60badfb1bf9e21e"
+    },
+    {
+      "attempt": 4,
+      "private_path": "research/evidence/lightning-blackjack/rea-double-20261014-v4",
+      "status": "failed-before-accepted-wager",
+      "paid_rounds": 0,
+      "frames": 170,
+      "script_records": 29,
+      "distinct_script_bodies": 26,
+      "wire_types": {
+        "chat.player.state": 1,
+        "chat.player.commands": 1,
+        "chat.settings": 1,
+        "FetchState": 1,
+        "balanceUpdated": 2,
+        "appInfo": 1,
+        "State": 1,
+        "metrics.ping": 22,
+        "metrics.pong": 22,
+        "fetchBalance": 1
+      },
+      "failure": {
+        "error": "State-based readiness deadline",
+        "time_ms": 1791958053678
+      },
+      "final_balance_cents": 100000,
+      "final_active_cost_cents": 0,
+      "artifact_count": 225,
+      "artifact_manifest": "research/evidence/lightning-blackjack/rea-double-20261014-index/attempt-4-artifacts.json",
+      "artifact_manifest_sha256": "ffd3d56ae8dbb15fbd1fa9fedf5955a6ac42b384746495026a9fa9c8ced994b1"
+    },
+    {
+      "attempt": 5,
+      "private_path": "research/evidence/lightning-blackjack/rea-double-20261014-v5",
+      "status": "failed-before-accepted-wager",
+      "paid_rounds": 0,
+      "frames": 339,
+      "script_records": 29,
+      "distinct_script_bodies": 26,
+      "wire_types": {
+        "chat.player.commands": 1,
+        "chat.player.state": 1,
+        "chat.settings": 1,
+        "FetchState": 1,
+        "balanceUpdated": 2,
+        "appInfo": 1,
+        "State": 1,
+        "metrics.ping": 11,
+        "metrics.pong": 11,
+        "fetchBalance": 1
+      },
+      "failure": {
+        "error": "State-based readiness deadline",
+        "time_ms": 1791958157082
+      },
+      "final_balance_cents": 100000,
+      "final_active_cost_cents": 0,
+      "artifact_count": 396,
+      "artifact_manifest": "research/evidence/lightning-blackjack/rea-double-20261014-index/attempt-5-artifacts.json",
+      "artifact_manifest_sha256": "1d5249b51e1c9651024813c24a1a8e34423001ac11fd838c0aee3c4d82bf8f8f"
+    },
+    {
+      "attempt": 6,
+      "private_path": "research/evidence/lightning-blackjack/rea-double-20261014-v6",
+      "status": "failed-before-accepted-wager",
+      "paid_rounds": 0,
+      "frames": 266,
+      "script_records": 29,
+      "distinct_script_bodies": 26,
+      "wire_types": {
+        "chat.player.state": 1,
+        "chat.player.commands": 1,
+        "chat.settings": 1,
+        "FetchState": 1,
+        "appInfo": 1,
+        "State": 1,
+        "balanceUpdated": 2,
+        "metrics.ping": 8,
+        "metrics.pong": 8,
+        "fetchBalance": 1
+      },
+      "failure": {
+        "message": "frame.waitForFunction: Timeout 12000ms exceeded.",
+        "at": "2026-10-14T06:13:35.498Z"
+      },
+      "final_balance_cents": 100000,
+      "final_active_cost_cents": 0,
+      "artifact_count": 306,
+      "artifact_manifest": "research/evidence/lightning-blackjack/rea-double-20261014-index/attempt-6-artifacts.json",
+      "artifact_manifest_sha256": "521866385c4bc98ef93c8203e51b8bf9cdf3d6cd6dfabb896a5090d597e2d8d5"
+    },
+    {
+      "attempt": 7,
+      "private_path": "research/evidence/lightning-blackjack/rea-double-20261014-v7",
+      "status": "failed-before-accepted-wager",
+      "paid_rounds": 0,
+      "frames": 277,
+      "script_records": 29,
+      "distinct_script_bodies": 26,
+      "wire_types": {
+        "chat.player.state": 1,
+        "chat.player.commands": 1,
+        "chat.settings": 1,
+        "FetchState": 1,
+        "balanceUpdated": 2,
+        "appInfo": 1,
+        "State": 1,
+        "metrics.ping": 10,
+        "metrics.pong": 10,
+        "fetchBalance": 1
+      },
+      "failure": {
+        "message": "frame.waitForFunction: Timeout 12000ms exceeded.",
+        "at": "2026-10-14T06:16:57.615Z"
+      },
+      "final_balance_cents": 100000,
+      "final_active_cost_cents": 0,
+      "artifact_count": 316,
+      "artifact_manifest": "research/evidence/lightning-blackjack/rea-double-20261014-index/attempt-7-artifacts.json",
+      "artifact_manifest_sha256": "70e3895ec14c3e6ef7f39f578f11174192e967f83ac8c39c114b5cb7f71cba3d"
+    }
+  ],
+  "captured_script_inventory": [
+    {
+      "url": {
+        "origin": "https://static.egcdn.com",
+        "path": "/frontend/evo/r2/js/promotions.e30f678f.js"
+      },
+      "sha256": "59b2406635e793f6af8b485ff4fe9965520ec6b533b5041a114ee459f06efccf",
+      "bytes": 7785,
+      "status": 200
+    },
+    {
+      "url": {
+        "origin": "https://static.egcdn.com",
+        "path": "/frontend/evo/r2/js/vendor.86bf9fe6.js"
+      },
+      "sha256": "a57b74f55a170666160f3b7ae0dabebbed974a4420aeace9d5482b7690b5fd43",
+      "bytes": 407535,
+      "status": 200
+    },
+    {
+      "url": {
+        "origin": "https://static.egcdn.com",
+        "path": "/frontend/evo/r2/js/commons.03ff498a.js"
+      },
+      "sha256": "0542bf2c99ab5fd345c6ac886261f98dcbc5f05e78babbafff9b019ae05cf2a1",
+      "bytes": 2518167,
+      "status": 200
+    },
+    {
+      "url": {
+        "origin": "https://static.egcdn.com",
+        "path": "/frontend/sound-tech/ecas-distribution/provider.3746b8f0.js"
+      },
+      "sha256": "3746b8f0ddd6ee878d1855d2ac34d49d0cd39c52f86fcad89e74bc8b22863284",
+      "bytes": 257415,
+      "status": 200
+    },
+    {
+      "url": {
+        "origin": "https://static.egcdn.com",
+        "path": "/frontend/evo/r2/js/rngblackja.lightning.2c10175d.js"
+      },
+      "sha256": "34339f93ba14d8122eb964180f2586ec51116fa5581f1ff2ef163dffe81e03ec",
+      "bytes": 1060217,
+      "status": 200
+    },
+    {
+      "url": {
+        "origin": "https://static.egcdn.com",
+        "path": "/frontend/evo/r2/js/commons.rng.632c0937.js"
+      },
+      "sha256": "15044f6ee9b2f8d56db11fc868f69f76c5c340d88c4015800bb80a0ef33ac3f8",
+      "bytes": 2320216,
+      "status": 200
+    },
+    {
+      "url": {
+        "origin": "https://static.egcdn.com",
+        "path": "/frontend/evo/r2/js/263.c844390d.js"
+      },
+      "sha256": "c915cd15bcf5b2479ec12de816616f96cc47a98d6fbfaea00f848f49aa3fade2",
+      "bytes": 7520,
+      "status": 200
+    },
+    {
+      "url": {
+        "origin": "https://static.egcdn.com",
+        "path": "/frontend/evo/r2/js/1096.4d4585d1.js"
+      },
+      "sha256": "496ed07d44870b30aff48f7c3e50ff2f294053ab3f8ea71d7be6ff79a5737311",
+      "bytes": 25615,
+      "status": 200
+    },
+    {
+      "url": {
+        "origin": "https://static.egcdn.com",
+        "path": "/frontend/evo/r2/js/901.8fae6cd4.js"
+      },
+      "sha256": "1402e93a8f697e6785b692ee2edbc88c20af1d5184b6dc583f12445c107dbbdb",
+      "bytes": 113588,
+      "status": 200
+    },
+    {
+      "url": {
+        "origin": "https://static.egcdn.com",
+        "path": "/frontend/evo/r2/js/414.495378c5.js"
+      },
+      "sha256": "ecdefa3d4522e816fe17649999e41e027d538f7f13f7d7bdb196a81bbb0577a0",
+      "bytes": 48410,
+      "status": 200
+    },
+    {
+      "url": {
+        "origin": "https://static.egcdn.com",
+        "path": "/frontend/evo/r2/js/671.903a66a4.js"
+      },
+      "sha256": "84246ae57d48f5228f8c62406103dda823ea2134e745478ca541a2d1f4b8a1aa",
+      "bytes": 241017,
+      "status": 200
+    },
+    {
+      "url": {
+        "origin": "https://static.egcdn.com",
+        "path": "/frontend/evo/r2/js/1107.06233d82.js"
+      },
+      "sha256": "ff6feda2e792c6d0c73b6b47d6b955c7a497c26589e55d017582a80ad072fffa",
+      "bytes": 746,
+      "status": 200
+    },
+    {
+      "url": {
+        "origin": "https://static.egcdn.com",
+        "path": "/frontend/evo/r2/js/380.d0ea07a0.js"
+      },
+      "sha256": "dd657dbe227ff57951ae3c627c020890c58f30305468297461f56f3f5cd26302",
+      "bytes": 3447,
+      "status": 200
+    },
+    {
+      "url": {
+        "origin": "https://static.egcdn.com",
+        "path": "/frontend/evo/r2/js/484.ab189c7e.js"
+      },
+      "sha256": "dcf06950f18076a871abbf3208db17be7b0db6260d52d8223f694cb57b2dbdfa",
+      "bytes": 579,
+      "status": 200
+    },
+    {
+      "url": {
+        "origin": "https://static.egcdn.com",
+        "path": "/frontend/evo/r2/js/495.944ca6a6.js"
+      },
+      "sha256": "efd589d111554538af94736a63f1934ca1fb661534ca6cc006eaf7dbca918863",
+      "bytes": 12515,
+      "status": 200
+    },
+    {
+      "url": {
+        "origin": "https://static.egcdn.com",
+        "path": "/frontend/evo/r2/js/174.adf4241d.js"
+      },
+      "sha256": "97fe44f0ac8f8d9c956da29cbce3f0451a9ee6904ab7d6b68d921aff23f3ab12",
+      "bytes": 9903,
+      "status": 200
+    },
+    {
+      "url": {
+        "origin": "https://static.egcdn.com",
+        "path": "/frontend/evo/r2/js/182.10784a39.js"
+      },
+      "sha256": "9d12635d3fb7850589d1b963422536b025d8a4eca141647e7fbf55749b3ba3ad",
+      "bytes": 77110,
+      "status": 200
+    },
+    {
+      "url": {
+        "origin": "https://static.egcdn.com",
+        "path": "/frontend/evo/r2/js/1024.ce0ea1e6.js"
+      },
+      "sha256": "d19266f0488fab5638b101339353fa2195ed338ad60a11fcf40593eb58ffd597",
+      "bytes": 1097,
+      "status": 200
+    },
+    {
+      "url": {
+        "origin": "https://static.egcdn.com",
+        "path": "/frontend/evo/r2/js/629.ee44791b.js"
+      },
+      "sha256": "1f93002d15a094f7c35e9f7de9dde7aab4ef73f8aceddb445678d2e1427bb4b3",
+      "bytes": 2486,
+      "status": 200
+    },
+    {
+      "url": {
+        "origin": "https://static.egcdn.com",
+        "path": "/frontend/evo/r2/js/770.9fc9a445.js"
+      },
+      "sha256": "993ccb3ae6974dca24a689114a949ca4e99e919a0c6835fcd05f1ae29ef315ab",
+      "bytes": 5543,
+      "status": 200
+    },
+    {
+      "url": {
+        "origin": "https://static.egcdn.com",
+        "path": "/frontend/evo/r2/js/1068.d4834f66.js"
+      },
+      "sha256": "b5ca7fbdd17d2a39d89d73a0a2daf4f3f20a82dc987225b7ea5504a9f3f137ac",
+      "bytes": 16220,
+      "status": 200
+    },
+    {
+      "url": {
+        "origin": "https://static.egcdn.com",
+        "path": "/frontend/evo/r2/js/1132.3bf32205.js"
+      },
+      "sha256": "7d14cb47cffc01a8af24144ba09380ac359a778eb6e1b33a965ca699cb10cd65",
+      "bytes": 1333,
+      "status": 200
+    },
+    {
+      "url": {
+        "origin": "https://static.egcdn.com",
+        "path": "/frontend/evo/r2/js/534.ae77a404.js"
+      },
+      "sha256": "30a921f55dbfad3b9e9905ab1573af2596260bc9fb406aa5ad4bf0ed05fd30db",
+      "bytes": 647,
+      "status": 200
+    },
+    {
+      "url": {
+        "origin": "https://static.egcdn.com",
+        "path": "/frontend/evo/r2/js/1151.c4326d9e.js"
+      },
+      "sha256": "43d0a9e033a320ee8edc0e94e91185724836668991c88bce9a0dc4a821047d87",
+      "bytes": 1032,
+      "status": 200
+    },
+    {
+      "url": {
+        "origin": "https://static.egcdn.com",
+        "path": "/frontend/evo/r2/js/473.ea617176.js"
+      },
+      "sha256": "6a1faeb8de99c76c6e9ab6197a7efdc7a203dc8b8ae4ae901ca3226645090e93",
+      "bytes": 2460,
+      "status": 200
+    },
+    {
+      "url": {
+        "origin": "https://static.egcdn.com",
+        "path": "/frontend/evo/r2/js/624.5b2384db.js"
+      },
+      "sha256": "22fbc6e0dc238c3e97900c0de6198599f9580fa4f83e2f48cb621fafa566e9ab",
+      "bytes": 8901,
+      "status": 200
+    }
+  ],
+  "static_analysis_attempts": [
+    {
+      "path": "research/evidence/lightning-blackjack/rea-double-20261014-v5/rea-cdn-analysis.json",
+      "sha256": "6836f5060c24ee2af8acc3d4a077151ff01a51dca2341d4456dda75d86a9d69a",
+      "limit_seconds": 55,
+      "exit_code": 124,
+      "result": "cancelled; embedded data.error despite outer ok:true; no analysis closure"
+    },
+    {
+      "path": "research/evidence/lightning-blackjack/rea-double-20261014-v5/rea-cdn-analysis-v2.json",
+      "sha256": "ef4822189b1ebc4fa9b65035b7b57c06b49ff6f07cced1f5ced1e8b131b9102a",
+      "bytes": 717529606,
+      "limit_seconds": 120,
+      "exit_code": 137,
+      "result": "writer killed after bounded retry; output ends mid-record; not importable complete Evidence"
+    }
+  ],
+  "raw_integrity_verification": {
+    "path": "research/evidence/lightning-blackjack/rea-double-20261014-index/verification.json",
+    "sha256": "1ca1b253b1eeb8b7b6bb8590291d2c119a74e09fb9acf10c2c1f88e03bbb4234",
+    "verifier": "research/evidence/lightning-blackjack/rea-double-20261014-index/verify.py",
+    "verifier_sha256": "935124a20e5636b2afb0efc51160303c49f541dd6bfb2d2d53ed49c247af4d80"
+  },
+  "completion": {
+    "capture": "partial discovery; ordinary betting and Double remain open",
+    "specification": "new-build limitation linked; no payout/decision requirement closed",
+    "terminal_validation": "no product/fixture/scenario change; all308 previously admitted inputs and stable executable verified unchanged; no new native qualification",
+    "engine_integration": "deferred; no economics/PaperRNG/onchain change"
+  },
+  "stable_candidate": {
+    "implementation_commit": "e3749b92cb4c8b271b362a434ea7faf761e44562",
+    "custody_commit": "3dee308a5420769c828320d39b7168686eaa82b4",
+    "binary_sha256": "a6d74f7ef82938ea454802328b1c6279c0458711b8d6f9ce7c082a3f733806f9",
+    "prior_admission": "craps-dark-odds-committed-admission.json",
+    "all308_guarded_inputs_unchanged": true
+  },
+  "unresolved": [
+    "LBJ-INPUT-2C-001: pointer-ready canvas clicks did not reserve funds. No attribution to a provider regression versus browser/driver environment.",
+    "No PlaceBets/Game/Resolved chain: accepted target, fee debit, Double offer/added stake, cards, settlement, next carry and restored controls remain unwitnessed.",
+    "Static CDN analysis is incomplete; available captured scripts do not establish the full application or any server implementation.",
+    "All eleven full-fidelity gates and all economics/social/production stages remain open."
+  ]
+}

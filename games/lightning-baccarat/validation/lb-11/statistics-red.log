@@ -1,0 +1,21 @@
+   Compiling edge-table-server v0.1.0 (/home/edgedev/Projects/edge-worktrees/codex-lightning-baccarat/crates/edge-table-server)
+error[E0583]: file not found for module `roads`
+  --> crates/edge-table-server/src/games/lightning_baccarat/mod.rs:14:1
+   |
+14 | pub mod roads;
+   | ^^^^^^^^^^^^^^
+   |
+   = help: to create the module `roads`, create file "crates/edge-table-server/src/games/lightning_baccarat/roads.rs" or "crates/edge-table-server/src/games/lightning_baccarat/roads/mod.rs"
+   = note: if there is a `mod roads` elsewhere in the crate already, import it with `use crate::...` instead
+
+error[E0583]: file not found for module `statistics`
+  --> crates/edge-table-server/src/games/lightning_baccarat/mod.rs:16:1
+   |
+16 | pub mod statistics;
+   | ^^^^^^^^^^^^^^^^^^^
+   |
+   = help: to create the module `statistics`, create file "crates/edge-table-server/src/games/lightning_baccarat/statistics.rs" or "crates/edge-table-server/src/games/lightning_baccarat/statistics/mod.rs"
+   = note: if there is a `mod statistics` elsewhere in the crate already, import it with `use crate::...` instead
+
+For more information about this error, try `rustc --explain E0583`.
+error: could not compile `edge-table-server` (lib) due to 2 previous errors

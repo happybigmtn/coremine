@@ -1,0 +1,24 @@
+   Compiling craps-terminal v0.1.0 (/home/r/Coding/Evolution-wt/t34)
+    Finished `test` profile [unoptimized] target(s) in 5.20s
+     Running tests/lightning_blackjack_economics.rs (target-local/debug/deps/lightning_blackjack_economics-cf37fb209c48ae83)
+
+running 1 test
+test economy::reattaching_the_wallet_restores_its_paid_for_boost ... FAILED
+
+failures:
+
+---- economy::reattaching_the_wallet_restores_its_paid_for_boost stdout ----
+
+thread 'economy::reattaching_the_wallet_restores_its_paid_for_boost' (54804) panicked at tests/lightning_blackjack_economics.rs:725:9:
+assertion `left == right` failed
+  left: (1, 0)
+ right: (6, 100)
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+
+failures:
+    economy::reattaching_the_wallet_restores_its_paid_for_boost
+
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 33 filtered out; finished in 2.21s
+
+error: test failed, to rerun pass `--test lightning_blackjack_economics`

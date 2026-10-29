@@ -1,0 +1,10 @@
+# CR-17 review round 1: red evidence for mcp_multi_book_quote_carries_the_first_non_earning_books_eligibility
+# 1) Merged tree (g/craps/17-codex + origin/feature/games-local 3315530df), test added, plan_quote unchanged:
+#    nice -n 15 ionice -c3 cargo test -p edge-table-server --test craps_admission
+error[E0063]: missing fields `eligibility` and `unpriced` in initializer of `QuoteView`
+error: could not compile `edge-table-server` (lib) due to 1 previous error
+# 2) Mutation after the fix: plan_quote reporting Eligibility::Earns for the whole plan:
+#    cargo test -p edge-table-server --test craps_admission quote_carries
+thread 'mcp_multi_book_quote_carries_the_first_non_earning_books_eligibility' panicked at crates/edge-table-server/tests/craps_admission.rs:509:5:
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 9 filtered out
+# Green: see server-suite.log (395 passed, 0 failed, 3 ignored).

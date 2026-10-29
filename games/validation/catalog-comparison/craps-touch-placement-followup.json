@@ -1,0 +1,1031 @@
+{
+  "schema_version": 1,
+  "game_id": "craps",
+  "observation_mode": "normal-demo",
+  "date": "2026-10-13",
+  "status": "One intended Pass placement and debit observed; zero roll requests or settlements; no additional ledger closure",
+  "installed_rea": "6.2.0 schema separately retained; companion native CDP for canvas/touch and frame recording",
+  "source_documentation": "Pinned local REA 6.4.0 is not an installed-capability claim",
+  "timing": "Normal motion; default-allowed service workers; passive Network/DOM/screencast only; no RNG, timer, balance, response or debugger modifications",
+  "campaigns": [
+    {
+      "campaign_id": "craps-travel-ordinary-v1",
+      "raw_prefix": "research/evidence/catalog-comparison/craps-travel-ordinary-v1",
+      "frames": 2047,
+      "all_frame_hashes_verified": true,
+      "frame_span_seconds": 598.2155990600586,
+      "frame_target_counts": {
+        "579C391604D0440F26394238EE6E3542": 6,
+        "25C3F58B5D6911293A000442D0C3ABBA": 2041
+      },
+      "frame_recording_limit": "Timestamped everyNthFrame=2 screencast samples with parent-page and popup target attribution; not an encoded uninterrupted video or exact source cadence measurement",
+      "network_events": 279,
+      "dropped_events": 0,
+      "source_records": 26,
+      "unique_source_files": 23,
+      "all_source_hashes_and_sizes_verified": true,
+      "actual_loaded_sources": [
+        {
+          "url": {
+            "origin": "https://static.egcdn.com",
+            "path": "/frontend/evo/r2/js/promotions.e30f678f.js"
+          },
+          "file": "research/evidence/catalog-comparison/craps-travel-ordinary-v1/cdn/59b2406635e793f6af8b485ff4fe9965520ec6b533b5041a114ee459f06efccf.js",
+          "bytes": 7785,
+          "status": 200,
+          "sha256": "59b2406635e793f6af8b485ff4fe9965520ec6b533b5041a114ee459f06efccf",
+          "producer": "passive Network.getResponseBody"
+        },
+        {
+          "url": {
+            "origin": "https://static.egcdn.com",
+            "path": "/frontend/evo/r2/js/promotions.e30f678f.js"
+          },
+          "file": "research/evidence/catalog-comparison/craps-travel-ordinary-v1/cdn/59b2406635e793f6af8b485ff4fe9965520ec6b533b5041a114ee459f06efccf.js",
+          "bytes": 7785,
+          "status": 200,
+          "sha256": "59b2406635e793f6af8b485ff4fe9965520ec6b533b5041a114ee459f06efccf",
+          "producer": "passive Network.getResponseBody"
+        },
+        {
+          "url": {
+            "origin": "https://static.egcdn.com",
+            "path": "/frontend/evo/r2/js/vendor.86bf9fe6.js"
+          },
+          "file": "research/evidence/catalog-comparison/craps-travel-ordinary-v1/cdn/a57b74f55a170666160f3b7ae0dabebbed974a4420aeace9d5482b7690b5fd43.js",
+          "bytes": 407535,
+          "status": 200,
+          "sha256": "a57b74f55a170666160f3b7ae0dabebbed974a4420aeace9d5482b7690b5fd43",
+          "producer": "passive Network.getResponseBody"
+        },
+        {
+          "url": {
+            "origin": "https://static.egcdn.com",
+            "path": "/frontend/evo/r2/js/vendor.86bf9fe6.js"
+          },
+          "file": "research/evidence/catalog-comparison/craps-travel-ordinary-v1/cdn/a57b74f55a170666160f3b7ae0dabebbed974a4420aeace9d5482b7690b5fd43.js",
+          "bytes": 407535,
+          "status": 200,
+          "sha256": "a57b74f55a170666160f3b7ae0dabebbed974a4420aeace9d5482b7690b5fd43",
+          "producer": "passive Network.getResponseBody"
+        },
+        {
+          "url": {
+            "origin": "https://static.egcdn.com",
+            "path": "/frontend/evo/r2/js/commons.03ff498a.js"
+          },
+          "file": "research/evidence/catalog-comparison/craps-travel-ordinary-v1/cdn/0542bf2c99ab5fd345c6ac886261f98dcbc5f05e78babbafff9b019ae05cf2a1.js",
+          "bytes": 2518167,
+          "status": 200,
+          "sha256": "0542bf2c99ab5fd345c6ac886261f98dcbc5f05e78babbafff9b019ae05cf2a1",
+          "producer": "passive Network.getResponseBody"
+        },
+        {
+          "url": {
+            "origin": "https://static.egcdn.com",
+            "path": "/frontend/evo/r2/js/commons.03ff498a.js"
+          },
+          "file": "research/evidence/catalog-comparison/craps-travel-ordinary-v1/cdn/0542bf2c99ab5fd345c6ac886261f98dcbc5f05e78babbafff9b019ae05cf2a1.js",
+          "bytes": 2518167,
+          "status": 200,
+          "sha256": "0542bf2c99ab5fd345c6ac886261f98dcbc5f05e78babbafff9b019ae05cf2a1",
+          "producer": "passive Network.getResponseBody"
+        },
+        {
+          "url": {
+            "origin": "https://static.egcdn.com",
+            "path": "/frontend/sound-tech/ecas-distribution/provider.3746b8f0.js"
+          },
+          "file": "research/evidence/catalog-comparison/craps-travel-ordinary-v1/cdn/3746b8f0ddd6ee878d1855d2ac34d49d0cd39c52f86fcad89e74bc8b22863284.js",
+          "bytes": 257415,
+          "status": 200,
+          "sha256": "3746b8f0ddd6ee878d1855d2ac34d49d0cd39c52f86fcad89e74bc8b22863284",
+          "producer": "passive Network.getResponseBody"
+        },
+        {
+          "url": {
+            "origin": "https://static.egcdn.com",
+            "path": "/frontend/evo/r2/js/rngcraps.6bbff499.js"
+          },
+          "file": "research/evidence/catalog-comparison/craps-travel-ordinary-v1/cdn/7978b174d8bd6140b020819de2e81ed880bd35c11f8fbd8b9d69ae205a28f458.js",
+          "bytes": 1408200,
+          "status": 200,
+          "sha256": "7978b174d8bd6140b020819de2e81ed880bd35c11f8fbd8b9d69ae205a28f458",
+          "producer": "passive Network.getResponseBody"
+        },
+        {
+          "url": {
+            "origin": "https://static.egcdn.com",
+            "path": "/frontend/evo/r2/js/commons.rng.632c0937.js"
+          },
+          "file": "research/evidence/catalog-comparison/craps-travel-ordinary-v1/cdn/15044f6ee9b2f8d56db11fc868f69f76c5c340d88c4015800bb80a0ef33ac3f8.js",
+          "bytes": 2320216,
+          "status": 200,
+          "sha256": "15044f6ee9b2f8d56db11fc868f69f76c5c340d88c4015800bb80a0ef33ac3f8",
+          "producer": "passive Network.getResponseBody"
+        },
+        {
+          "url": {
+            "origin": "https://static.egcdn.com",
+            "path": "/frontend/evo/r2/js/380.d0ea07a0.js"
+          },
+          "file": "research/evidence/catalog-comparison/craps-travel-ordinary-v1/cdn/dd657dbe227ff57951ae3c627c020890c58f30305468297461f56f3f5cd26302.js",
+          "bytes": 3447,
+          "status": 200,
+          "sha256": "dd657dbe227ff57951ae3c627c020890c58f30305468297461f56f3f5cd26302",
+          "producer": "passive Network.getResponseBody"
+        },
+        {
+          "url": {
+            "origin": "https://static.egcdn.com",
+            "path": "/frontend/evo/r2/js/484.ab189c7e.js"
+          },
+          "file": "research/evidence/catalog-comparison/craps-travel-ordinary-v1/cdn/dcf06950f18076a871abbf3208db17be7b0db6260d52d8223f694cb57b2dbdfa.js",
+          "bytes": 579,
+          "status": 200,
+          "sha256": "dcf06950f18076a871abbf3208db17be7b0db6260d52d8223f694cb57b2dbdfa",
+          "producer": "passive Network.getResponseBody"
+        },
+        {
+          "url": {
+            "origin": "https://static.egcdn.com",
+            "path": "/frontend/evo/r2/js/495.944ca6a6.js"
+          },
+          "file": "research/evidence/catalog-comparison/craps-travel-ordinary-v1/cdn/efd589d111554538af94736a63f1934ca1fb661534ca6cc006eaf7dbca918863.js",
+          "bytes": 12515,
+          "status": 200,
+          "sha256": "efd589d111554538af94736a63f1934ca1fb661534ca6cc006eaf7dbca918863",
+          "producer": "passive Network.getResponseBody"
+        },
+        {
+          "url": {
+            "origin": "https://static.egcdn.com",
+            "path": "/frontend/evo/r2/js/1107.06233d82.js"
+          },
+          "file": "research/evidence/catalog-comparison/craps-travel-ordinary-v1/cdn/ff6feda2e792c6d0c73b6b47d6b955c7a497c26589e55d017582a80ad072fffa.js",
+          "bytes": 746,
+          "status": 200,
+          "sha256": "ff6feda2e792c6d0c73b6b47d6b955c7a497c26589e55d017582a80ad072fffa",
+          "producer": "passive Network.getResponseBody"
+        },
+        {
+          "url": {
+            "origin": "https://static.egcdn.com",
+            "path": "/frontend/evo/r2/js/263.c844390d.js"
+          },
+          "file": "research/evidence/catalog-comparison/craps-travel-ordinary-v1/cdn/c915cd15bcf5b2479ec12de816616f96cc47a98d6fbfaea00f848f49aa3fade2.js",
+          "bytes": 7520,
+          "status": 200,
+          "sha256": "c915cd15bcf5b2479ec12de816616f96cc47a98d6fbfaea00f848f49aa3fade2",
+          "producer": "passive Network.getResponseBody"
+        },
+        {
+          "url": {
+            "origin": "https://static.egcdn.com",
+            "path": "/frontend/evo/r2/js/414.495378c5.js"
+          },
+          "file": "research/evidence/catalog-comparison/craps-travel-ordinary-v1/cdn/ecdefa3d4522e816fe17649999e41e027d538f7f13f7d7bdb196a81bbb0577a0.js",
+          "bytes": 48410,
+          "status": 200,
+          "sha256": "ecdefa3d4522e816fe17649999e41e027d538f7f13f7d7bdb196a81bbb0577a0",
+          "producer": "passive Network.getResponseBody"
+        },
+        {
+          "url": {
+            "origin": "https://static.egcdn.com",
+            "path": "/frontend/evo/r2/js/174.adf4241d.js"
+          },
+          "file": "research/evidence/catalog-comparison/craps-travel-ordinary-v1/cdn/97fe44f0ac8f8d9c956da29cbce3f0451a9ee6904ab7d6b68d921aff23f3ab12.js",
+          "bytes": 9903,
+          "status": 200,
+          "sha256": "97fe44f0ac8f8d9c956da29cbce3f0451a9ee6904ab7d6b68d921aff23f3ab12",
+          "producer": "passive Network.getResponseBody"
+        },
+        {
+          "url": {
+            "origin": "https://static.egcdn.com",
+            "path": "/frontend/evo/r2/js/671.903a66a4.js"
+          },
+          "file": "research/evidence/catalog-comparison/craps-travel-ordinary-v1/cdn/84246ae57d48f5228f8c62406103dda823ea2134e745478ca541a2d1f4b8a1aa.js",
+          "bytes": 241017,
+          "status": 200,
+          "sha256": "84246ae57d48f5228f8c62406103dda823ea2134e745478ca541a2d1f4b8a1aa",
+          "producer": "passive Network.getResponseBody"
+        },
+        {
+          "url": {
+            "origin": "https://static.egcdn.com",
+            "path": "/frontend/evo/r2/js/182.10784a39.js"
+          },
+          "file": "research/evidence/catalog-comparison/craps-travel-ordinary-v1/cdn/9d12635d3fb7850589d1b963422536b025d8a4eca141647e7fbf55749b3ba3ad.js",
+          "bytes": 77110,
+          "status": 200,
+          "sha256": "9d12635d3fb7850589d1b963422536b025d8a4eca141647e7fbf55749b3ba3ad",
+          "producer": "passive Network.getResponseBody"
+        },
+        {
+          "url": {
+            "origin": "https://static.egcdn.com",
+            "path": "/frontend/evo/r2/js/1024.ce0ea1e6.js"
+          },
+          "file": "research/evidence/catalog-comparison/craps-travel-ordinary-v1/cdn/d19266f0488fab5638b101339353fa2195ed338ad60a11fcf40593eb58ffd597.js",
+          "bytes": 1097,
+          "status": 200,
+          "sha256": "d19266f0488fab5638b101339353fa2195ed338ad60a11fcf40593eb58ffd597",
+          "producer": "passive Network.getResponseBody"
+        },
+        {
+          "url": {
+            "origin": "https://static.egcdn.com",
+            "path": "/frontend/evo/r2/js/craps.DicePhysicsUtils.3cb0d876.js"
+          },
+          "file": "research/evidence/catalog-comparison/craps-travel-ordinary-v1/cdn/a15176337883304c61a12dea05153d39ccdec18c75bfcd76923ff7d6f595f604.js",
+          "bytes": 135479,
+          "status": 200,
+          "sha256": "a15176337883304c61a12dea05153d39ccdec18c75bfcd76923ff7d6f595f604",
+          "producer": "passive Network.getResponseBody"
+        },
+        {
+          "url": {
+            "origin": "https://static.egcdn.com",
+            "path": "/frontend/evo/r2/js/629.ee44791b.js"
+          },
+          "file": "research/evidence/catalog-comparison/craps-travel-ordinary-v1/cdn/1f93002d15a094f7c35e9f7de9dde7aab4ef73f8aceddb445678d2e1427bb4b3.js",
+          "bytes": 2486,
+          "status": 200,
+          "sha256": "1f93002d15a094f7c35e9f7de9dde7aab4ef73f8aceddb445678d2e1427bb4b3",
+          "producer": "passive Network.getResponseBody"
+        },
+        {
+          "url": {
+            "origin": "https://static.egcdn.com",
+            "path": "/frontend/evo/r2/js/1151.c4326d9e.js"
+          },
+          "file": "research/evidence/catalog-comparison/craps-travel-ordinary-v1/cdn/43d0a9e033a320ee8edc0e94e91185724836668991c88bce9a0dc4a821047d87.js",
+          "bytes": 1032,
+          "status": 200,
+          "sha256": "43d0a9e033a320ee8edc0e94e91185724836668991c88bce9a0dc4a821047d87",
+          "producer": "passive Network.getResponseBody"
+        },
+        {
+          "url": {
+            "origin": "https://static.egcdn.com",
+            "path": "/frontend/evo/r2/js/534.ae77a404.js"
+          },
+          "file": "research/evidence/catalog-comparison/craps-travel-ordinary-v1/cdn/30a921f55dbfad3b9e9905ab1573af2596260bc9fb406aa5ad4bf0ed05fd30db.js",
+          "bytes": 647,
+          "status": 200,
+          "sha256": "30a921f55dbfad3b9e9905ab1573af2596260bc9fb406aa5ad4bf0ed05fd30db",
+          "producer": "passive Network.getResponseBody"
+        },
+        {
+          "url": {
+            "origin": "https://static.egcdn.com",
+            "path": "/frontend/evo/r2/js/1132.3bf32205.js"
+          },
+          "file": "research/evidence/catalog-comparison/craps-travel-ordinary-v1/cdn/7d14cb47cffc01a8af24144ba09380ac359a778eb6e1b33a965ca699cb10cd65.js",
+          "bytes": 1333,
+          "status": 200,
+          "sha256": "7d14cb47cffc01a8af24144ba09380ac359a778eb6e1b33a965ca699cb10cd65",
+          "producer": "passive Network.getResponseBody"
+        },
+        {
+          "url": {
+            "origin": "https://static.egcdn.com",
+            "path": "/frontend/evo/r2/js/624.5b2384db.js"
+          },
+          "file": "research/evidence/catalog-comparison/craps-travel-ordinary-v1/cdn/22fbc6e0dc238c3e97900c0de6198599f9580fa4f83e2f48cb621fafa566e9ab.js",
+          "bytes": 8901,
+          "status": 200,
+          "sha256": "22fbc6e0dc238c3e97900c0de6198599f9580fa4f83e2f48cb621fafa566e9ab",
+          "producer": "passive Network.getResponseBody"
+        },
+        {
+          "url": {
+            "origin": "https://static.egcdn.com",
+            "path": "/frontend/evo/r2/js/473.ea617176.js"
+          },
+          "file": "research/evidence/catalog-comparison/craps-travel-ordinary-v1/cdn/6a1faeb8de99c76c6e9ab6197a7efdc7a203dc8b8ae4ae901ca3226645090e93.js",
+          "bytes": 2460,
+          "status": 200,
+          "sha256": "6a1faeb8de99c76c6e9ab6197a7efdc7a203dc8b8ae4ae901ca3226645090e93",
+          "producer": "passive Network.getResponseBody"
+        }
+      ],
+      "submitted_rolls": 0,
+      "ordinary_inputs": [],
+      "native_inputs": [],
+      "owned_browser_port": 9363,
+      "owned_browser_closed": true,
+      "artifacts": [
+        {
+          "path": "research/evidence/catalog-comparison/craps-travel-ordinary-v1/approach-table-hover.json",
+          "sha256": "ba62b10d0484cf6c76317298d2864518beda4cd2afd9448a008e9bed2cce159d"
+        },
+        {
+          "path": "research/evidence/catalog-comparison/craps-travel-ordinary-v1/approach-table-hover.png",
+          "sha256": "e4eb2402893403942ed3a2bc2560b664154d35679293299bdb21eb4d2d5220a1"
+        },
+        {
+          "path": "research/evidence/catalog-comparison/craps-travel-ordinary-v1/binding-probe-1.json",
+          "sha256": "d9583c1638af4f29cff092719aa2f1122172958598aad15f61e11b0aed2f0a64"
+        },
+        {
+          "path": "research/evidence/catalog-comparison/craps-travel-ordinary-v1/cdp-pass-ready-touch.mjs",
+          "sha256": "ea8ac93dfeec730f107bfd1e26e250bcb352616114e3e59ecf6d8289d878ba37"
+        },
+        {
+          "path": "research/evidence/catalog-comparison/craps-travel-ordinary-v1/cdp-pass-touch-action.json",
+          "sha256": "ebe11a80b685772f30ecde43853f6063ea8dd72525089d0b516c40c57c3e98ae"
+        },
+        {
+          "path": "research/evidence/catalog-comparison/craps-travel-ordinary-v1/cdp-pass-touch.mjs",
+          "sha256": "43b9f39c2ffba238e21e17b4deb1f071b0a16f8e9e622361127225776ee99cd5"
+        },
+        {
+          "path": "research/evidence/catalog-comparison/craps-travel-ordinary-v1/cdp-tab-wake-action.json",
+          "sha256": "fd7ea5b6c6dccd305fc9c7f91aff32a9c6680060143a8a409f81fa2a0c7709f0"
+        },
+        {
+          "path": "research/evidence/catalog-comparison/craps-travel-ordinary-v1/cdp-tab-wake.mjs",
+          "sha256": "b5f7b2fb93d9730b4ffd39aed2d1dae78ef830bdbb12802d966ecab8cf239765"
+        },
+        {
+          "path": "research/evidence/catalog-comparison/craps-travel-ordinary-v1/cdp-touch-wake-action.json",
+          "sha256": "734f5bc956153a52a482c1afe2e1a50a3fe59ba94f4183e1cf7c527906079b34"
+        },
+        {
+          "path": "research/evidence/catalog-comparison/craps-travel-ordinary-v1/cdp-touch-wake.mjs",
+          "sha256": "2e2750aa34bedb8c1d98203ccb6220101aaa639fbcb36736e6f84b2ad0864cc2"
+        },
+        {
+          "path": "research/evidence/catalog-comparison/craps-travel-ordinary-v1/cdp-wake-action.json",
+          "sha256": "4b9d967a43ee627d0e9a50cf5eabe8c5ffb241921ec8a246c45c6da73ad92646"
+        },
+        {
+          "path": "research/evidence/catalog-comparison/craps-travel-ordinary-v1/cdp-wake.mjs",
+          "sha256": "2499b28bed21d81c5132d3ca44b09bbd45d2987000ccd3a11f3209007cd5d810"
+        },
+        {
+          "path": "research/evidence/catalog-comparison/craps-travel-ordinary-v1/chrome.log",
+          "sha256": "53eacbd03c31158917f4704f63ed346d5a2db0c91851cf1cd6a41e070c238b1a"
+        },
+        {
+          "path": "research/evidence/catalog-comparison/craps-travel-ordinary-v1/contexts.json",
+          "sha256": "6113f1b972280c9b916e2431ed3e178b789104cd5a01c768a7bfa4a5c23c0671"
+        },
+        {
+          "path": "research/evidence/catalog-comparison/craps-travel-ordinary-v1/driver.log",
+          "sha256": "d6050f5a9f0aac0952cbfaf22f40e2d74aaa0e92e6a2c04ebca232856623f2ac"
+        },
+        {
+          "path": "research/evidence/catalog-comparison/craps-travel-ordinary-v1/driver.mjs",
+          "sha256": "5cefc6bd313b8819057d8ca77762cd06d1b8c0990ba95f668a5e8ff47833fab7"
+        },
+        {
+          "path": "research/evidence/catalog-comparison/craps-travel-ordinary-v1/felt-center-hover.json",
+          "sha256": "0a2462be1a5b43f00269b4c06c459e9ac6227e2673ca1863ba64196028c7ff3e"
+        },
+        {
+          "path": "research/evidence/catalog-comparison/craps-travel-ordinary-v1/felt-center-hover.png",
+          "sha256": "ebe9066062c0f366834ca2eedbdc4d4ab1688d9a96dab2f8f068ab45ef24778e"
+        },
+        {
+          "path": "research/evidence/catalog-comparison/craps-travel-ordinary-v1/hover-camera-check.json",
+          "sha256": "cd62c0cf94a837880c9f989ee6452011afbb3f62be7ca59dc000a265b65139ec"
+        },
+        {
+          "path": "research/evidence/catalog-comparison/craps-travel-ordinary-v1/hover-camera-check.png",
+          "sha256": "a966018ce9eec7a750a6bc0d339aebbc2f2793be73f95869ca52b0ac3a88c1e5"
+        },
+        {
+          "path": "research/evidence/catalog-comparison/craps-travel-ordinary-v1/installed-browser-schema.json",
+          "sha256": "6cc50d96c923c39c3101b1a68b932f4e215785334eeec8ceb39235defa8aaab3"
+        },
+        {
+          "path": "research/evidence/catalog-comparison/craps-travel-ordinary-v1/keyboard-wake-check.json",
+          "sha256": "3563353712598a580ee7ed26e9a41e6427ec2ae7f1e7f31a83b58da7ebe9096e"
+        },
+        {
+          "path": "research/evidence/catalog-comparison/craps-travel-ordinary-v1/keyboard-wake-check.png",
+          "sha256": "57040b229fb1fd282a1c73db9fe1242d7b2f5cc3c2c2e27b5500ed6d96298b1f"
+        },
+        {
+          "path": "research/evidence/catalog-comparison/craps-travel-ordinary-v1/native-wake-scene.json",
+          "sha256": "0e8e9691fd0c7380c4ee81fb516216693e9bedf44afa2cf3ae130ca81bbd78aa"
+        },
+        {
+          "path": "research/evidence/catalog-comparison/craps-travel-ordinary-v1/native-wake-scene.png",
+          "sha256": "2b21dee1593f30dae0ee9626ddf06ce65699432a101ec61a7a7960e2c1209aa8"
+        },
+        {
+          "path": "research/evidence/catalog-comparison/craps-travel-ordinary-v1/native-wake.mjs",
+          "sha256": "c7f4c3842577158f336e2d516d9f24592f1c3d170d247413715d0083267cd2e5"
+        },
+        {
+          "path": "research/evidence/catalog-comparison/craps-travel-ordinary-v1/network.json",
+          "sha256": "aa5439e4bf55bd6468baeaa610c2c1fc51a530e1546714e0fc6e55d19a403ea9"
+        },
+        {
+          "path": "research/evidence/catalog-comparison/craps-travel-ordinary-v1/ordinary-entry.json",
+          "sha256": "840bdeb2f14ea3277c6bb9001985fcb4c4a9ef7da413bb4a14191fc5f129ca88"
+        },
+        {
+          "path": "research/evidence/catalog-comparison/craps-travel-ordinary-v1/ordinary-entry.png",
+          "sha256": "33fc2c6de666022956fa3c2b8ee7acbf1792cef837b5dd0d915a8f00aef7a70b"
+        },
+        {
+          "path": "research/evidence/catalog-comparison/craps-travel-ordinary-v1/ownership.json",
+          "sha256": "f9d22f4695f0d64797b7bcffa274e032f2f517e99d8cf1f0a37f6ac9db0a3757"
+        },
+        {
+          "path": "research/evidence/catalog-comparison/craps-travel-ordinary-v1/pass-half-accepted-failure.json",
+          "sha256": "b06d9284e10e9be9ac19ba4c8159bb557fb040cc3cb47bd7ad2ab839b75a967b"
+        },
+        {
+          "path": "research/evidence/catalog-comparison/craps-travel-ordinary-v1/pass-half-accepted-failure.png",
+          "sha256": "d86e181f812b8e5e9e033dda6beabc9e9921a15aee7dbac45edb5317d375e9fd"
+        },
+        {
+          "path": "research/evidence/catalog-comparison/craps-travel-ordinary-v1/pass-touch-result.json",
+          "sha256": "015a8847499f46feae2db3309f19eb9b5486eeb747276295ed290659f694233c"
+        },
+        {
+          "path": "research/evidence/catalog-comparison/craps-travel-ordinary-v1/pass-touch-result.png",
+          "sha256": "2eebbcb7763dd30444b277d3760a292c83d638c18dc400417b8b74342f388526"
+        },
+        {
+          "path": "research/evidence/catalog-comparison/craps-travel-ordinary-v1/recording.json",
+          "sha256": "42041a60ac703833586faee5b6a3e5a94087fad888d342bc10607b60b16dc7cc"
+        },
+        {
+          "path": "research/evidence/catalog-comparison/craps-travel-ordinary-v1/scene-ready-check.json",
+          "sha256": "428f1de1b9537a2bf65d928f45b841925e9ffa5f0c7357cbbbc271c1c2f844d0"
+        },
+        {
+          "path": "research/evidence/catalog-comparison/craps-travel-ordinary-v1/scene-ready-check.png",
+          "sha256": "124fc93f2f34c3bc851a4493a32b3ed6f4466d32931ab4ad763e0f5ba05ec8b9"
+        },
+        {
+          "path": "research/evidence/catalog-comparison/craps-travel-ordinary-v1/select-half-chip-failure.json",
+          "sha256": "3bf0ae7f9db6f21bb49c99ee87b9cefccc22ab5441b446e1ff19937ba782fc32"
+        },
+        {
+          "path": "research/evidence/catalog-comparison/craps-travel-ordinary-v1/select-half-chip-failure.png",
+          "sha256": "e344f652065d01dbb1cbd87c4cd9a4fb58aaf861a68a4c8876f4ba2eb6887afe"
+        },
+        {
+          "path": "research/evidence/catalog-comparison/craps-travel-ordinary-v1/touch-wake-check.json",
+          "sha256": "58d0a10f14f21338f529f68ad4a5001d312964cdc7deb3a407d1b0c19d21bcff"
+        },
+        {
+          "path": "research/evidence/catalog-comparison/craps-travel-ordinary-v1/touch-wake-check.png",
+          "sha256": "f647f0faf6e015a05933d281cfbc7c30438772e8fa4166faab94ebc67d8fb601"
+        }
+      ],
+      "accepted_placement": null
+    },
+    {
+      "campaign_id": "craps-travel-ordinary-v2",
+      "raw_prefix": "research/evidence/catalog-comparison/craps-travel-ordinary-v2",
+      "frames": 330,
+      "all_frame_hashes_verified": true,
+      "frame_span_seconds": 76.92784309387207,
+      "frame_target_counts": {
+        "FD57756BBAE2573902B15CEE0ACF6D63": 4,
+        "8FDCE5E896C362C9AA56A17B5F54C9F4": 326
+      },
+      "frame_recording_limit": "Timestamped everyNthFrame=2 screencast samples with parent-page and popup target attribution; not an encoded uninterrupted video or exact source cadence measurement",
+      "network_events": 49,
+      "dropped_events": 0,
+      "source_records": 26,
+      "unique_source_files": 23,
+      "all_source_hashes_and_sizes_verified": true,
+      "actual_loaded_sources": [
+        {
+          "url": {
+            "origin": "https://static.egcdn.com",
+            "path": "/frontend/evo/r2/js/promotions.e30f678f.js"
+          },
+          "file": "research/evidence/catalog-comparison/craps-travel-ordinary-v2/cdn/59b2406635e793f6af8b485ff4fe9965520ec6b533b5041a114ee459f06efccf.js",
+          "bytes": 7785,
+          "status": 200,
+          "sha256": "59b2406635e793f6af8b485ff4fe9965520ec6b533b5041a114ee459f06efccf",
+          "producer": "passive Network.getResponseBody"
+        },
+        {
+          "url": {
+            "origin": "https://static.egcdn.com",
+            "path": "/frontend/evo/r2/js/promotions.e30f678f.js"
+          },
+          "file": "research/evidence/catalog-comparison/craps-travel-ordinary-v2/cdn/59b2406635e793f6af8b485ff4fe9965520ec6b533b5041a114ee459f06efccf.js",
+          "bytes": 7785,
+          "status": 200,
+          "sha256": "59b2406635e793f6af8b485ff4fe9965520ec6b533b5041a114ee459f06efccf",
+          "producer": "passive Network.getResponseBody"
+        },
+        {
+          "url": {
+            "origin": "https://static.egcdn.com",
+            "path": "/frontend/evo/r2/js/vendor.86bf9fe6.js"
+          },
+          "file": "research/evidence/catalog-comparison/craps-travel-ordinary-v2/cdn/a57b74f55a170666160f3b7ae0dabebbed974a4420aeace9d5482b7690b5fd43.js",
+          "bytes": 407535,
+          "status": 200,
+          "sha256": "a57b74f55a170666160f3b7ae0dabebbed974a4420aeace9d5482b7690b5fd43",
+          "producer": "passive Network.getResponseBody"
+        },
+        {
+          "url": {
+            "origin": "https://static.egcdn.com",
+            "path": "/frontend/evo/r2/js/vendor.86bf9fe6.js"
+          },
+          "file": "research/evidence/catalog-comparison/craps-travel-ordinary-v2/cdn/a57b74f55a170666160f3b7ae0dabebbed974a4420aeace9d5482b7690b5fd43.js",
+          "bytes": 407535,
+          "status": 200,
+          "sha256": "a57b74f55a170666160f3b7ae0dabebbed974a4420aeace9d5482b7690b5fd43",
+          "producer": "passive Network.getResponseBody"
+        },
+        {
+          "url": {
+            "origin": "https://static.egcdn.com",
+            "path": "/frontend/evo/r2/js/commons.03ff498a.js"
+          },
+          "file": "research/evidence/catalog-comparison/craps-travel-ordinary-v2/cdn/0542bf2c99ab5fd345c6ac886261f98dcbc5f05e78babbafff9b019ae05cf2a1.js",
+          "bytes": 2518167,
+          "status": 200,
+          "sha256": "0542bf2c99ab5fd345c6ac886261f98dcbc5f05e78babbafff9b019ae05cf2a1",
+          "producer": "passive Network.getResponseBody"
+        },
+        {
+          "url": {
+            "origin": "https://static.egcdn.com",
+            "path": "/frontend/evo/r2/js/commons.03ff498a.js"
+          },
+          "file": "research/evidence/catalog-comparison/craps-travel-ordinary-v2/cdn/0542bf2c99ab5fd345c6ac886261f98dcbc5f05e78babbafff9b019ae05cf2a1.js",
+          "bytes": 2518167,
+          "status": 200,
+          "sha256": "0542bf2c99ab5fd345c6ac886261f98dcbc5f05e78babbafff9b019ae05cf2a1",
+          "producer": "passive Network.getResponseBody"
+        },
+        {
+          "url": {
+            "origin": "https://static.egcdn.com",
+            "path": "/frontend/evo/r2/js/rngcraps.6bbff499.js"
+          },
+          "file": "research/evidence/catalog-comparison/craps-travel-ordinary-v2/cdn/7978b174d8bd6140b020819de2e81ed880bd35c11f8fbd8b9d69ae205a28f458.js",
+          "bytes": 1408200,
+          "status": 200,
+          "sha256": "7978b174d8bd6140b020819de2e81ed880bd35c11f8fbd8b9d69ae205a28f458",
+          "producer": "passive Network.getResponseBody"
+        },
+        {
+          "url": {
+            "origin": "https://static.egcdn.com",
+            "path": "/frontend/sound-tech/ecas-distribution/provider.3746b8f0.js"
+          },
+          "file": "research/evidence/catalog-comparison/craps-travel-ordinary-v2/cdn/3746b8f0ddd6ee878d1855d2ac34d49d0cd39c52f86fcad89e74bc8b22863284.js",
+          "bytes": 257415,
+          "status": 200,
+          "sha256": "3746b8f0ddd6ee878d1855d2ac34d49d0cd39c52f86fcad89e74bc8b22863284",
+          "producer": "passive Network.getResponseBody"
+        },
+        {
+          "url": {
+            "origin": "https://static.egcdn.com",
+            "path": "/frontend/evo/r2/js/commons.rng.632c0937.js"
+          },
+          "file": "research/evidence/catalog-comparison/craps-travel-ordinary-v2/cdn/15044f6ee9b2f8d56db11fc868f69f76c5c340d88c4015800bb80a0ef33ac3f8.js",
+          "bytes": 2320216,
+          "status": 200,
+          "sha256": "15044f6ee9b2f8d56db11fc868f69f76c5c340d88c4015800bb80a0ef33ac3f8",
+          "producer": "passive Network.getResponseBody"
+        },
+        {
+          "url": {
+            "origin": "https://static.egcdn.com",
+            "path": "/frontend/evo/r2/js/484.ab189c7e.js"
+          },
+          "file": "research/evidence/catalog-comparison/craps-travel-ordinary-v2/cdn/dcf06950f18076a871abbf3208db17be7b0db6260d52d8223f694cb57b2dbdfa.js",
+          "bytes": 579,
+          "status": 200,
+          "sha256": "dcf06950f18076a871abbf3208db17be7b0db6260d52d8223f694cb57b2dbdfa",
+          "producer": "passive Network.getResponseBody"
+        },
+        {
+          "url": {
+            "origin": "https://static.egcdn.com",
+            "path": "/frontend/evo/r2/js/1107.06233d82.js"
+          },
+          "file": "research/evidence/catalog-comparison/craps-travel-ordinary-v2/cdn/ff6feda2e792c6d0c73b6b47d6b955c7a497c26589e55d017582a80ad072fffa.js",
+          "bytes": 746,
+          "status": 200,
+          "sha256": "ff6feda2e792c6d0c73b6b47d6b955c7a497c26589e55d017582a80ad072fffa",
+          "producer": "passive Network.getResponseBody"
+        },
+        {
+          "url": {
+            "origin": "https://static.egcdn.com",
+            "path": "/frontend/evo/r2/js/380.d0ea07a0.js"
+          },
+          "file": "research/evidence/catalog-comparison/craps-travel-ordinary-v2/cdn/dd657dbe227ff57951ae3c627c020890c58f30305468297461f56f3f5cd26302.js",
+          "bytes": 3447,
+          "status": 200,
+          "sha256": "dd657dbe227ff57951ae3c627c020890c58f30305468297461f56f3f5cd26302",
+          "producer": "passive Network.getResponseBody"
+        },
+        {
+          "url": {
+            "origin": "https://static.egcdn.com",
+            "path": "/frontend/evo/r2/js/495.944ca6a6.js"
+          },
+          "file": "research/evidence/catalog-comparison/craps-travel-ordinary-v2/cdn/efd589d111554538af94736a63f1934ca1fb661534ca6cc006eaf7dbca918863.js",
+          "bytes": 12515,
+          "status": 200,
+          "sha256": "efd589d111554538af94736a63f1934ca1fb661534ca6cc006eaf7dbca918863",
+          "producer": "passive Network.getResponseBody"
+        },
+        {
+          "url": {
+            "origin": "https://static.egcdn.com",
+            "path": "/frontend/evo/r2/js/263.c844390d.js"
+          },
+          "file": "research/evidence/catalog-comparison/craps-travel-ordinary-v2/cdn/c915cd15bcf5b2479ec12de816616f96cc47a98d6fbfaea00f848f49aa3fade2.js",
+          "bytes": 7520,
+          "status": 200,
+          "sha256": "c915cd15bcf5b2479ec12de816616f96cc47a98d6fbfaea00f848f49aa3fade2",
+          "producer": "passive Network.getResponseBody"
+        },
+        {
+          "url": {
+            "origin": "https://static.egcdn.com",
+            "path": "/frontend/evo/r2/js/414.495378c5.js"
+          },
+          "file": "research/evidence/catalog-comparison/craps-travel-ordinary-v2/cdn/ecdefa3d4522e816fe17649999e41e027d538f7f13f7d7bdb196a81bbb0577a0.js",
+          "bytes": 48410,
+          "status": 200,
+          "sha256": "ecdefa3d4522e816fe17649999e41e027d538f7f13f7d7bdb196a81bbb0577a0",
+          "producer": "passive Network.getResponseBody"
+        },
+        {
+          "url": {
+            "origin": "https://static.egcdn.com",
+            "path": "/frontend/evo/r2/js/671.903a66a4.js"
+          },
+          "file": "research/evidence/catalog-comparison/craps-travel-ordinary-v2/cdn/84246ae57d48f5228f8c62406103dda823ea2134e745478ca541a2d1f4b8a1aa.js",
+          "bytes": 241017,
+          "status": 200,
+          "sha256": "84246ae57d48f5228f8c62406103dda823ea2134e745478ca541a2d1f4b8a1aa",
+          "producer": "passive Network.getResponseBody"
+        },
+        {
+          "url": {
+            "origin": "https://static.egcdn.com",
+            "path": "/frontend/evo/r2/js/174.adf4241d.js"
+          },
+          "file": "research/evidence/catalog-comparison/craps-travel-ordinary-v2/cdn/97fe44f0ac8f8d9c956da29cbce3f0451a9ee6904ab7d6b68d921aff23f3ab12.js",
+          "bytes": 9903,
+          "status": 200,
+          "sha256": "97fe44f0ac8f8d9c956da29cbce3f0451a9ee6904ab7d6b68d921aff23f3ab12",
+          "producer": "passive Network.getResponseBody"
+        },
+        {
+          "url": {
+            "origin": "https://static.egcdn.com",
+            "path": "/frontend/evo/r2/js/182.10784a39.js"
+          },
+          "file": "research/evidence/catalog-comparison/craps-travel-ordinary-v2/cdn/9d12635d3fb7850589d1b963422536b025d8a4eca141647e7fbf55749b3ba3ad.js",
+          "bytes": 77110,
+          "status": 200,
+          "sha256": "9d12635d3fb7850589d1b963422536b025d8a4eca141647e7fbf55749b3ba3ad",
+          "producer": "passive Network.getResponseBody"
+        },
+        {
+          "url": {
+            "origin": "https://static.egcdn.com",
+            "path": "/frontend/evo/r2/js/craps.DicePhysicsUtils.3cb0d876.js"
+          },
+          "file": "research/evidence/catalog-comparison/craps-travel-ordinary-v2/cdn/a15176337883304c61a12dea05153d39ccdec18c75bfcd76923ff7d6f595f604.js",
+          "bytes": 135479,
+          "status": 200,
+          "sha256": "a15176337883304c61a12dea05153d39ccdec18c75bfcd76923ff7d6f595f604",
+          "producer": "passive Network.getResponseBody"
+        },
+        {
+          "url": {
+            "origin": "https://static.egcdn.com",
+            "path": "/frontend/evo/r2/js/1024.ce0ea1e6.js"
+          },
+          "file": "research/evidence/catalog-comparison/craps-travel-ordinary-v2/cdn/d19266f0488fab5638b101339353fa2195ed338ad60a11fcf40593eb58ffd597.js",
+          "bytes": 1097,
+          "status": 200,
+          "sha256": "d19266f0488fab5638b101339353fa2195ed338ad60a11fcf40593eb58ffd597",
+          "producer": "passive Network.getResponseBody"
+        },
+        {
+          "url": {
+            "origin": "https://static.egcdn.com",
+            "path": "/frontend/evo/r2/js/629.ee44791b.js"
+          },
+          "file": "research/evidence/catalog-comparison/craps-travel-ordinary-v2/cdn/1f93002d15a094f7c35e9f7de9dde7aab4ef73f8aceddb445678d2e1427bb4b3.js",
+          "bytes": 2486,
+          "status": 200,
+          "sha256": "1f93002d15a094f7c35e9f7de9dde7aab4ef73f8aceddb445678d2e1427bb4b3",
+          "producer": "passive Network.getResponseBody"
+        },
+        {
+          "url": {
+            "origin": "https://static.egcdn.com",
+            "path": "/frontend/evo/r2/js/1151.c4326d9e.js"
+          },
+          "file": "research/evidence/catalog-comparison/craps-travel-ordinary-v2/cdn/43d0a9e033a320ee8edc0e94e91185724836668991c88bce9a0dc4a821047d87.js",
+          "bytes": 1032,
+          "status": 200,
+          "sha256": "43d0a9e033a320ee8edc0e94e91185724836668991c88bce9a0dc4a821047d87",
+          "producer": "passive Network.getResponseBody"
+        },
+        {
+          "url": {
+            "origin": "https://static.egcdn.com",
+            "path": "/frontend/evo/r2/js/534.ae77a404.js"
+          },
+          "file": "research/evidence/catalog-comparison/craps-travel-ordinary-v2/cdn/30a921f55dbfad3b9e9905ab1573af2596260bc9fb406aa5ad4bf0ed05fd30db.js",
+          "bytes": 647,
+          "status": 200,
+          "sha256": "30a921f55dbfad3b9e9905ab1573af2596260bc9fb406aa5ad4bf0ed05fd30db",
+          "producer": "passive Network.getResponseBody"
+        },
+        {
+          "url": {
+            "origin": "https://static.egcdn.com",
+            "path": "/frontend/evo/r2/js/1132.3bf32205.js"
+          },
+          "file": "research/evidence/catalog-comparison/craps-travel-ordinary-v2/cdn/7d14cb47cffc01a8af24144ba09380ac359a778eb6e1b33a965ca699cb10cd65.js",
+          "bytes": 1333,
+          "status": 200,
+          "sha256": "7d14cb47cffc01a8af24144ba09380ac359a778eb6e1b33a965ca699cb10cd65",
+          "producer": "passive Network.getResponseBody"
+        },
+        {
+          "url": {
+            "origin": "https://static.egcdn.com",
+            "path": "/frontend/evo/r2/js/624.5b2384db.js"
+          },
+          "file": "research/evidence/catalog-comparison/craps-travel-ordinary-v2/cdn/22fbc6e0dc238c3e97900c0de6198599f9580fa4f83e2f48cb621fafa566e9ab.js",
+          "bytes": 8901,
+          "status": 200,
+          "sha256": "22fbc6e0dc238c3e97900c0de6198599f9580fa4f83e2f48cb621fafa566e9ab",
+          "producer": "passive Network.getResponseBody"
+        },
+        {
+          "url": {
+            "origin": "https://static.egcdn.com",
+            "path": "/frontend/evo/r2/js/473.ea617176.js"
+          },
+          "file": "research/evidence/catalog-comparison/craps-travel-ordinary-v2/cdn/6a1faeb8de99c76c6e9ab6197a7efdc7a203dc8b8ae4ae901ca3226645090e93.js",
+          "bytes": 2460,
+          "status": 200,
+          "sha256": "6a1faeb8de99c76c6e9ab6197a7efdc7a203dc8b8ae4ae901ca3226645090e93",
+          "producer": "passive Network.getResponseBody"
+        }
+      ],
+      "submitted_rolls": 0,
+      "ordinary_inputs": [
+        {
+          "network_index": 18,
+          "received_at": "2026-10-13T15:56:48.972Z",
+          "type": "craps.betAction",
+          "action": "SET_CHIPS",
+          "chips": {
+            "PassLine": 0.5
+          }
+        }
+      ],
+      "native_inputs": [
+        {
+          "kind": "native-touch",
+          "intended": "Wake idle scene with ordinary touch, no wager",
+          "scene": "actual close betting table after readiness",
+          "canvas": {
+            "x": 0,
+            "y": 200.84375,
+            "width": 941,
+            "height": 529.3125,
+            "top": 200.84375,
+            "right": 941,
+            "bottom": 730.15625,
+            "left": 0
+          },
+          "parent": {
+            "x": 0,
+            "y": 45,
+            "width": 941,
+            "height": 931
+          },
+          "root_target": "8FDCE5E896C362C9AA56A17B5F54C9F4",
+          "fraction": [
+            0.5,
+            0.4
+          ],
+          "xy": [
+            470.5,
+            457.56875
+          ],
+          "time_ms": 1791907002051
+        },
+        {
+          "kind": "native-touch",
+          "intended": "Place PassLine $0.50",
+          "scene": "actual close betting table after readiness",
+          "canvas": {
+            "x": 0,
+            "y": 200.84375,
+            "width": 941,
+            "height": 529.3125,
+            "top": 200.84375,
+            "right": 941,
+            "bottom": 730.15625,
+            "left": 0
+          },
+          "parent": {
+            "x": 0,
+            "y": 45,
+            "width": 941,
+            "height": 931
+          },
+          "root_target": "8FDCE5E896C362C9AA56A17B5F54C9F4",
+          "fraction": [
+            0.36,
+            0.757
+          ],
+          "xy": [
+            338.76,
+            646.5333125
+          ],
+          "time_ms": 1791907008638
+        },
+        {
+          "kind": "validated-bet",
+          "target": "PassLine",
+          "amount": 0.5,
+          "balance_before": 1000,
+          "balance_after": 999.5,
+          "receipt_index": 18,
+          "time_ms": 1791907008974
+        },
+        {
+          "kind": "native-touch",
+          "intended": "Ordinary ROLL",
+          "scene": "actual close betting table after readiness",
+          "canvas": {
+            "x": 0,
+            "y": 200.84375,
+            "width": 941,
+            "height": 529.3125,
+            "top": 200.84375,
+            "right": 941,
+            "bottom": 730.15625,
+            "left": 0
+          },
+          "parent": {
+            "x": 0,
+            "y": 45,
+            "width": 941,
+            "height": 931
+          },
+          "root_target": "8FDCE5E896C362C9AA56A17B5F54C9F4",
+          "fraction": [
+            0.655062765674814,
+            0.9360461683787933
+          ],
+          "xy": [
+            616.4140625,
+            741.3046875
+          ],
+          "time_ms": 1791907010103
+        }
+      ],
+      "owned_browser_port": 9364,
+      "owned_browser_closed": true,
+      "artifacts": [
+        {
+          "path": "research/evidence/catalog-comparison/craps-travel-ordinary-v2/binding-probe-1.json",
+          "sha256": "b9c500d51248446eb66afa6993b463f55f7d04fc30730fb92baa00254bb8ef99"
+        },
+        {
+          "path": "research/evidence/catalog-comparison/craps-travel-ordinary-v2/chrome.log",
+          "sha256": "853b07c9d412e0b2ee9e9529ab897a5b5af4d8ade8dabee652cc42b83f216fa5"
+        },
+        {
+          "path": "research/evidence/catalog-comparison/craps-travel-ordinary-v2/close-table-ready.json",
+          "sha256": "f2cf52ca72de57a92f36852719e87206cad613874e39517016861b74baa8c7c0"
+        },
+        {
+          "path": "research/evidence/catalog-comparison/craps-travel-ordinary-v2/close-table-ready.png",
+          "sha256": "a7947f3a1a10f17bdc122d3594131fcba87e8be1f4b5b5376743910eff6f366d"
+        },
+        {
+          "path": "research/evidence/catalog-comparison/craps-travel-ordinary-v2/contexts.json",
+          "sha256": "ffc0d7b418cf1f8496a69d6e0d26bb3039269e53c1166103015fb11137402d01"
+        },
+        {
+          "path": "research/evidence/catalog-comparison/craps-travel-ordinary-v2/driver.log",
+          "sha256": "f8e34665d4114851ed970e44e06e746e9535ea92c06cffd29be0ff68990f399a"
+        },
+        {
+          "path": "research/evidence/catalog-comparison/craps-travel-ordinary-v2/driver.mjs",
+          "sha256": "f63b0d1313e565ca3e0a2997e24bd28d2439d1d06c35c92aa1bac15e0d4bb0ea"
+        },
+        {
+          "path": "research/evidence/catalog-comparison/craps-travel-ordinary-v2/final-observed-state.json",
+          "sha256": "2f2fa57c8cea82324bd2ed635e1898e95ccf74a124c495eaadaee0162ec3a2ce"
+        },
+        {
+          "path": "research/evidence/catalog-comparison/craps-travel-ordinary-v2/final-observed-state.png",
+          "sha256": "46ebc577e8d8c6cf0c6d70de5a90fa80f16719bc40db4902a8607e04bf22dca8"
+        },
+        {
+          "path": "research/evidence/catalog-comparison/craps-travel-ordinary-v2/launch-failure.json",
+          "sha256": "d212fe397cb6bc442d362cb3ea61c269f4380b892feee0d6fad606f085c3fe2a"
+        },
+        {
+          "path": "research/evidence/catalog-comparison/craps-travel-ordinary-v2/network.json",
+          "sha256": "236f15d8abc283ef112bc4144e38e11cf24e8ee0de21357a0329a667e0f5d6b5"
+        },
+        {
+          "path": "research/evidence/catalog-comparison/craps-travel-ordinary-v2/ordinary-entry.json",
+          "sha256": "9a74baf282b0afe5a73f8f3930800c345f7fb6067de7628c8804f9b998255688"
+        },
+        {
+          "path": "research/evidence/catalog-comparison/craps-travel-ordinary-v2/ordinary-entry.png",
+          "sha256": "2b2a668595e99821ed45976db64e9e7a91f4ba1705b2cadfe38baa87f9f0a74b"
+        },
+        {
+          "path": "research/evidence/catalog-comparison/craps-travel-ordinary-v2/ownership.json",
+          "sha256": "d617e5e13b57c6d55f8907a6db5ada90439dc0cb2e86d038db9f3a485725ba14"
+        },
+        {
+          "path": "research/evidence/catalog-comparison/craps-travel-ordinary-v2/pass-half-accepted.json",
+          "sha256": "1014153719fd01b9131c883798ff9d193da67f28b8e5021f72fcf2c83181025b"
+        },
+        {
+          "path": "research/evidence/catalog-comparison/craps-travel-ordinary-v2/pass-half-accepted.png",
+          "sha256": "2eb24086d9bc03770543d1f2858b4f7858f4197394c23c6f509ab5bf380d2987"
+        },
+        {
+          "path": "research/evidence/catalog-comparison/craps-travel-ordinary-v2/recording.json",
+          "sha256": "354c8fea9bd19e3c8c84b807529c22c9f06068409d2aa1966727b95ccd01e4c8"
+        }
+      ],
+      "accepted_placement": {
+        "intended_target": "PassLine",
+        "stake_cents": 50,
+        "balance_before_cents": 100000,
+        "balance_after_cents": 99950,
+        "active_after_cents": 50,
+        "puck": "off",
+        "fresh_round": false,
+        "same_round_identity_checked": true,
+        "source_receipt": {
+          "network_index": 18,
+          "received_at": "2026-10-13T15:56:48.972Z",
+          "type": "craps.betAction",
+          "action": "SET_CHIPS",
+          "chips": {
+            "PassLine": 0.5
+          }
+        },
+        "snapshot_ms": 1791907008992,
+        "nearest_recorded_frame": {
+          "file": "research/evidence/catalog-comparison/craps-travel-ordinary-v2/frames/00114.jpg",
+          "timestamp": 1791907009.046199,
+          "received_ms": 1791907009058,
+          "sha256": "799ba6c9d99af1bc3dc03cd7409b46361c78358baeb416e67ffc27da2baa51e1",
+          "target_id": "8FDCE5E896C362C9AA56A17B5F54C9F4"
+        },
+        "visual_review": "Root inspected pass-half-accepted.png: orange 0.50 chip on Pass Line, wallet999.50 and total0.50; footer including ROLL visible",
+        "roll_attempt": "Native root-page touch at current enabled ROLL button center; zero request and state readiness timeout retained"
+      }
+    }
+  ],
+  "unresolved": [
+    "AUD-006 historical late PassOdds balance contradiction",
+    "No fresh round, outcome, settlement or restored post-round controls in either campaign",
+    "Touch-only Roll input emitted no craps.roll request; DOM-control click route is the next distinct boundary",
+    "No Come/DC travel or attached odds reached",
+    "New rngcraps.6bbff499 loaded build is separately identified; no inherited full-version coverage from historical rngcraps.795c3bbe"
+  ],
+  "coverage_binding": {
+    "ledger": "games/craps/coverage.json",
+    "exception_id": "Q-CANVAS",
+    "placement_case": "craps.pass.place.normal-demo",
+    "new_closures": 0,
+    "reason": "Placement already has an older qualified witness; this newer-build partial journey lacks a completed roll and settlement"
+  },
+  "terminal_mapping": {
+    "pass_placement": "b,p,Enter reserves one 50-cent chip; existing Pass board chip and wallet show the debit",
+    "idle_camera_wake": "Terminal has a persistent readable board; no simulated hidden-canvas inactivity state",
+    "roll_control": "Space/ordinary Roll action; browser touch-control qualification remains unresolved",
+    "odds_cap": "AUD-010 local loader/interactive consistency repair is separately admitted; no new browser odds claim"
+  }
+}

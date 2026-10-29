@@ -1,0 +1,240 @@
+{
+  "hands": {
+    "changeover": {
+      "about": "The shoe's 208th hand, Tiger wins; the browser fixture adds the closing shoe step naming shoe 4.",
+      "outcome": {
+        "dragon": {
+          "rank": "2",
+          "suit": "C"
+        },
+        "hand": 208,
+        "settlement": [
+          {
+            "gross": 200,
+            "kind": "win",
+            "stake": 100,
+            "target": "tiger"
+          }
+        ],
+        "shoe": 3,
+        "tiger": {
+          "rank": "J",
+          "suit": "S"
+        },
+        "total": {
+          "gross": 200,
+          "net": 100,
+          "stake": 100
+        },
+        "winner": "tiger"
+      }
+    },
+    "dragonWin": {
+      "about": "Dragon Q♥ over Tiger 7♣; 100 on Dragon, 50 on Tie.",
+      "outcome": {
+        "dragon": {
+          "rank": "Q",
+          "suit": "H"
+        },
+        "hand": 41,
+        "settlement": [
+          {
+            "gross": 200,
+            "kind": "win",
+            "stake": 100,
+            "target": "dragon"
+          },
+          {
+            "gross": 0,
+            "kind": "lost",
+            "stake": 50,
+            "target": "tie"
+          }
+        ],
+        "shoe": 3,
+        "tiger": {
+          "rank": "7",
+          "suit": "C"
+        },
+        "total": {
+          "gross": 200,
+          "net": 50,
+          "stake": 150
+        },
+        "winner": "dragon"
+      }
+    },
+    "suitedTie": {
+      "about": "9♦ and 9♦, a suited tie: Dragon half back, Tie and Suited Tie both paid.",
+      "outcome": {
+        "dragon": {
+          "rank": "9",
+          "suit": "D"
+        },
+        "hand": 44,
+        "settlement": [
+          {
+            "gross": 50,
+            "kind": "half_back",
+            "stake": 100,
+            "target": "dragon"
+          },
+          {
+            "gross": 600,
+            "kind": "win",
+            "stake": 50,
+            "target": "tie"
+          },
+          {
+            "gross": 2550,
+            "kind": "win",
+            "stake": 50,
+            "target": "suited_tie"
+          }
+        ],
+        "shoe": 3,
+        "tiger": {
+          "rank": "9",
+          "suit": "D"
+        },
+        "total": {
+          "gross": 3200,
+          "net": 3000,
+          "stake": 200
+        },
+        "winner": "suited_tie"
+      }
+    },
+    "threeLoss": {
+      "about": "Dragon K♠ over Tiger 3♥ with all four targets staked: Dragon paid, three stakes gathered (Codex 00c180db).",
+      "outcome": {
+        "dragon": {
+          "rank": "K",
+          "suit": "S"
+        },
+        "hand": 45,
+        "settlement": [
+          {
+            "gross": 200,
+            "kind": "win",
+            "stake": 100,
+            "target": "dragon"
+          },
+          {
+            "gross": 0,
+            "kind": "lost",
+            "stake": 50,
+            "target": "tiger"
+          },
+          {
+            "gross": 0,
+            "kind": "lost",
+            "stake": 50,
+            "target": "tie"
+          },
+          {
+            "gross": 0,
+            "kind": "lost",
+            "stake": 50,
+            "target": "suited_tie"
+          }
+        ],
+        "shoe": 3,
+        "tiger": {
+          "rank": "3",
+          "suit": "H"
+        },
+        "total": {
+          "gross": 200,
+          "net": -50,
+          "stake": 250
+        },
+        "winner": "dragon"
+      }
+    },
+    "tieHalfBack": {
+      "about": "9♠ and 9♥, a tie: 100 on Dragon comes back 50, the minimum 50 on Tiger comes back 25, 50 on Tie wins 11:1, 50 on Suited Tie lost.",
+      "outcome": {
+        "dragon": {
+          "rank": "9",
+          "suit": "S"
+        },
+        "hand": 43,
+        "settlement": [
+          {
+            "gross": 50,
+            "kind": "half_back",
+            "stake": 100,
+            "target": "dragon"
+          },
+          {
+            "gross": 25,
+            "kind": "half_back",
+            "stake": 50,
+            "target": "tiger"
+          },
+          {
+            "gross": 600,
+            "kind": "win",
+            "stake": 50,
+            "target": "tie"
+          },
+          {
+            "gross": 0,
+            "kind": "lost",
+            "stake": 50,
+            "target": "suited_tie"
+          }
+        ],
+        "shoe": 3,
+        "tiger": {
+          "rank": "9",
+          "suit": "H"
+        },
+        "total": {
+          "gross": 675,
+          "net": 425,
+          "stake": 250
+        },
+        "winner": "tie"
+      }
+    },
+    "tigerWin": {
+      "about": "Dragon 4♠ under Tiger K♦; 100 on Dragon, 50 on Tiger.",
+      "outcome": {
+        "dragon": {
+          "rank": "4",
+          "suit": "S"
+        },
+        "hand": 42,
+        "settlement": [
+          {
+            "gross": 0,
+            "kind": "lost",
+            "stake": 100,
+            "target": "dragon"
+          },
+          {
+            "gross": 100,
+            "kind": "win",
+            "stake": 50,
+            "target": "tiger"
+          }
+        ],
+        "shoe": 3,
+        "tiger": {
+          "rank": "K",
+          "suit": "D"
+        },
+        "total": {
+          "gross": 100,
+          "net": -50,
+          "stake": 150
+        },
+        "winner": "tiger"
+      }
+    }
+  },
+  "producer": "edge_table_server::games::dragon_tiger::outcome::public",
+  "units": "atomic (stake quantum 50)"
+}

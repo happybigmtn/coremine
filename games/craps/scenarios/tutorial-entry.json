@@ -1,0 +1,26 @@
+{
+  "id": "tutorial-entry-v4",
+  "mode": "tutorial",
+  "actions": [
+    {
+      "id": "resume-inactivity",
+      "kind": "click",
+      "selector": "[data-role='inactivity-message-clickable']"
+    },
+    {
+      "id": "menu-open",
+      "kind": "click",
+      "selector": "[data-role='craps-menu-button']"
+    },
+    {
+      "id": "tutorial-open",
+      "kind": "click",
+      "selector": "[data-role='craps-menu-button-tutorial']"
+    },
+    {
+      "id": "tutorial-ready",
+      "kind": "wait",
+      "ms": 2000
+    }
+  ]
+}

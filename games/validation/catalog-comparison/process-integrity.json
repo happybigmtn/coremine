@@ -1,0 +1,1282 @@
+[
+  {
+    "scenario_id": "baccarat-player-capture",
+    "path": "research/evidence/terminal/suite-catalog-v6/baccarat-player-capture.json",
+    "actual_sha256": "227ce20e7864880731237d96dcdf3775d295478d4362a475feba997dc23987e7",
+    "indexed_sha256": "227ce20e7864880731237d96dcdf3775d295478d4362a475feba997dc23987e7",
+    "file_hash_match": true,
+    "rea_version": "6.2.0",
+    "manifest_executable": {
+      "state": "path_metadata_unchanged",
+      "reason": null
+    },
+    "manifest_keys": [
+      "rea_version",
+      "provider_version",
+      "platform",
+      "architecture",
+      "pty_backend",
+      "started_at",
+      "completed_at",
+      "scenario",
+      "comparison_contract",
+      "full_scenario_sha256",
+      "comparison_contract_sha256",
+      "selected_executable_sha256",
+      "executable_sha256",
+      "executable_identity",
+      "normalization_sha256"
+    ],
+    "exit": {
+      "code": 0,
+      "signal": 0,
+      "reason": "exited"
+    },
+    "truncated": false,
+    "rendered_frame_count": 176,
+    "filesystem_observation_paths": [],
+    "cleanup": {
+      "owned_process_group": "verified",
+      "temporary_root": "removed",
+      "unverified_processes": [
+        {
+          "pid": 1992363,
+          "reason": "EACCES: permission denied, open '/proc/1992363/environ'"
+        }
+      ]
+    },
+    "limitations": [
+      "The executable digest is a prelaunch file sample; matching path metadata immediately after spawn does not prove an atomic operating-system image binding.",
+      "Process trees are sampled and may omit short-lived descendants.",
+      "Filesystem observations are before/after snapshots, not syscall traces.",
+      "Inherited host environment variables are not recorded and may affect results.",
+      "No filesystem observation paths were selected; filesystem effects remain unknown."
+    ],
+    "binary_sha256": "32cda6a4508dc4665038c07e67d25f352760ca3b8308bb258f0bdd4fd5982825",
+    "binary_hash_match": true,
+    "full_scenario_sha256": "e8d96c81d3bee12f0121bef69303e339170385fc49d633c38147646268ac84dc",
+    "comparison_contract_sha256": "9ee88c30be7c607ebec299c6f69f006c0864501e565fcce107566507806df551"
+  },
+  {
+    "scenario_id": "compact-reduced-controls",
+    "path": "research/evidence/terminal/suite-catalog-v6/compact-reduced-controls.json",
+    "actual_sha256": "d2a9c3abdea6072b40dc593704c4feeeaad940eadfbc5f0ff4472bacf2b5c729",
+    "indexed_sha256": "d2a9c3abdea6072b40dc593704c4feeeaad940eadfbc5f0ff4472bacf2b5c729",
+    "file_hash_match": true,
+    "rea_version": "6.2.0",
+    "manifest_executable": {
+      "state": "path_metadata_unchanged",
+      "reason": null
+    },
+    "manifest_keys": [
+      "rea_version",
+      "provider_version",
+      "platform",
+      "architecture",
+      "pty_backend",
+      "started_at",
+      "completed_at",
+      "scenario",
+      "comparison_contract",
+      "full_scenario_sha256",
+      "comparison_contract_sha256",
+      "selected_executable_sha256",
+      "executable_sha256",
+      "executable_identity",
+      "normalization_sha256"
+    ],
+    "exit": {
+      "code": 0,
+      "signal": 0,
+      "reason": "exited"
+    },
+    "truncated": false,
+    "rendered_frame_count": 92,
+    "filesystem_observation_paths": [],
+    "cleanup": {
+      "owned_process_group": "verified",
+      "temporary_root": "removed"
+    },
+    "limitations": [
+      "The executable digest is a prelaunch file sample; matching path metadata immediately after spawn does not prove an atomic operating-system image binding.",
+      "Process trees are sampled and may omit short-lived descendants.",
+      "Filesystem observations are before/after snapshots, not syscall traces.",
+      "Inherited host environment variables are not recorded and may affect results.",
+      "No filesystem observation paths were selected; filesystem effects remain unknown."
+    ],
+    "binary_sha256": "32cda6a4508dc4665038c07e67d25f352760ca3b8308bb258f0bdd4fd5982825",
+    "binary_hash_match": true,
+    "full_scenario_sha256": "79f20ee1a450969dc53d23e7427e986eb4a6b4e0a418e45a3cc503db36291eb4",
+    "comparison_contract_sha256": "014c14e7d047a41a92ffe6a6a705afbef05674414b194979d76c0d4e8c7a2113"
+  },
+  {
+    "scenario_id": "craps-mixed-capture",
+    "path": "research/evidence/terminal/suite-catalog-v6/craps-mixed-capture.json",
+    "actual_sha256": "256389006dc142feb9e9ddf51444bbce7185791d83eb1a3d2a600579adb45e46",
+    "indexed_sha256": "256389006dc142feb9e9ddf51444bbce7185791d83eb1a3d2a600579adb45e46",
+    "file_hash_match": true,
+    "rea_version": "6.2.0",
+    "manifest_executable": {
+      "state": "path_metadata_unchanged",
+      "reason": null
+    },
+    "manifest_keys": [
+      "rea_version",
+      "provider_version",
+      "platform",
+      "architecture",
+      "pty_backend",
+      "started_at",
+      "completed_at",
+      "scenario",
+      "comparison_contract",
+      "full_scenario_sha256",
+      "comparison_contract_sha256",
+      "selected_executable_sha256",
+      "executable_sha256",
+      "executable_identity",
+      "normalization_sha256"
+    ],
+    "exit": {
+      "code": 0,
+      "signal": 0,
+      "reason": "exited"
+    },
+    "truncated": false,
+    "rendered_frame_count": 571,
+    "filesystem_observation_paths": [],
+    "cleanup": {
+      "owned_process_group": "verified",
+      "temporary_root": "removed"
+    },
+    "limitations": [
+      "The executable digest is a prelaunch file sample; matching path metadata immediately after spawn does not prove an atomic operating-system image binding.",
+      "Process trees are sampled and may omit short-lived descendants.",
+      "Filesystem observations are before/after snapshots, not syscall traces.",
+      "Inherited host environment variables are not recorded and may affect results.",
+      "No filesystem observation paths were selected; filesystem effects remain unknown."
+    ],
+    "binary_sha256": "32cda6a4508dc4665038c07e67d25f352760ca3b8308bb258f0bdd4fd5982825",
+    "binary_hash_match": true,
+    "full_scenario_sha256": "a56af3a5244caaa88d4d16d4ccee1671f8230adce173273610849dfa4f705738",
+    "comparison_contract_sha256": "99198c51a31657e7d8d1df01682da7aa2d6a88bbbca2b5b16bd8a364d9514dfd"
+  },
+  {
+    "scenario_id": "native-american-roulette-capture",
+    "path": "research/evidence/terminal/suite-catalog-v6/native-american-roulette-capture.json",
+    "actual_sha256": "e3317eb262149dd568134c6ed04d5aafaa4a66483077ca9ac51af64bc006c088",
+    "indexed_sha256": "e3317eb262149dd568134c6ed04d5aafaa4a66483077ca9ac51af64bc006c088",
+    "file_hash_match": true,
+    "rea_version": "6.2.0",
+    "manifest_executable": {
+      "state": "path_metadata_unchanged",
+      "reason": null
+    },
+    "manifest_keys": [
+      "rea_version",
+      "provider_version",
+      "platform",
+      "architecture",
+      "pty_backend",
+      "started_at",
+      "completed_at",
+      "scenario",
+      "comparison_contract",
+      "full_scenario_sha256",
+      "comparison_contract_sha256",
+      "selected_executable_sha256",
+      "executable_sha256",
+      "executable_identity",
+      "normalization_sha256"
+    ],
+    "exit": {
+      "code": 0,
+      "signal": 0,
+      "reason": "exited"
+    },
+    "truncated": false,
+    "rendered_frame_count": 184,
+    "filesystem_observation_paths": [],
+    "cleanup": {
+      "owned_process_group": "verified",
+      "temporary_root": "removed"
+    },
+    "limitations": [
+      "The executable digest is a prelaunch file sample; matching path metadata immediately after spawn does not prove an atomic operating-system image binding.",
+      "Process trees are sampled and may omit short-lived descendants.",
+      "Filesystem observations are before/after snapshots, not syscall traces.",
+      "Inherited host environment variables are not recorded and may affect results.",
+      "No filesystem observation paths were selected; filesystem effects remain unknown."
+    ],
+    "binary_sha256": "32cda6a4508dc4665038c07e67d25f352760ca3b8308bb258f0bdd4fd5982825",
+    "binary_hash_match": true,
+    "full_scenario_sha256": "439071b7f689dac0d80f0d5ccb0ae0111b2be8ff1ef49e824b9f1fc5b5713e8e",
+    "comparison_contract_sha256": "b4cb45f2a4dd55010beab35e0da979f1ef23f137b6436082f0a25ffb6eb6f9fb"
+  },
+  {
+    "scenario_id": "native-american-roulette-winning-capture",
+    "path": "research/evidence/terminal/suite-catalog-v6/native-american-roulette-winning-capture.json",
+    "actual_sha256": "6d0f0be9359e9bb7f7425d8da7822ee293484410d77bc38cbb9ef10fd52efd15",
+    "indexed_sha256": "6d0f0be9359e9bb7f7425d8da7822ee293484410d77bc38cbb9ef10fd52efd15",
+    "file_hash_match": true,
+    "rea_version": "6.2.0",
+    "manifest_executable": {
+      "state": "path_metadata_unchanged",
+      "reason": null
+    },
+    "manifest_keys": [
+      "rea_version",
+      "provider_version",
+      "platform",
+      "architecture",
+      "pty_backend",
+      "started_at",
+      "completed_at",
+      "scenario",
+      "comparison_contract",
+      "full_scenario_sha256",
+      "comparison_contract_sha256",
+      "selected_executable_sha256",
+      "executable_sha256",
+      "executable_identity",
+      "normalization_sha256"
+    ],
+    "exit": {
+      "code": 0,
+      "signal": 0,
+      "reason": "exited"
+    },
+    "truncated": false,
+    "rendered_frame_count": 177,
+    "filesystem_observation_paths": [],
+    "cleanup": {
+      "owned_process_group": "verified",
+      "temporary_root": "removed"
+    },
+    "limitations": [
+      "The executable digest is a prelaunch file sample; matching path metadata immediately after spawn does not prove an atomic operating-system image binding.",
+      "Process trees are sampled and may omit short-lived descendants.",
+      "Filesystem observations are before/after snapshots, not syscall traces.",
+      "Inherited host environment variables are not recorded and may affect results.",
+      "No filesystem observation paths were selected; filesystem effects remain unknown."
+    ],
+    "binary_sha256": "32cda6a4508dc4665038c07e67d25f352760ca3b8308bb258f0bdd4fd5982825",
+    "binary_hash_match": true,
+    "full_scenario_sha256": "3666398ee8ee34fe15280e1b8571510af99ef8a8d1927c61c92acfe020f8d47e",
+    "comparison_contract_sha256": "dbdb20ecc168bd73e760e49c44050090e0605b76d84d78e816b6260298da3f96"
+  },
+  {
+    "scenario_id": "native-blackjack-capture",
+    "path": "research/evidence/terminal/suite-catalog-v6/native-blackjack-capture.json",
+    "actual_sha256": "e6c9c7a589641e43184759b23d83cc242f53984623590c4359d91988e6e78b6d",
+    "indexed_sha256": "e6c9c7a589641e43184759b23d83cc242f53984623590c4359d91988e6e78b6d",
+    "file_hash_match": true,
+    "rea_version": "6.2.0",
+    "manifest_executable": {
+      "state": "path_metadata_unchanged",
+      "reason": null
+    },
+    "manifest_keys": [
+      "rea_version",
+      "provider_version",
+      "platform",
+      "architecture",
+      "pty_backend",
+      "started_at",
+      "completed_at",
+      "scenario",
+      "comparison_contract",
+      "full_scenario_sha256",
+      "comparison_contract_sha256",
+      "selected_executable_sha256",
+      "executable_sha256",
+      "executable_identity",
+      "normalization_sha256"
+    ],
+    "exit": {
+      "code": 0,
+      "signal": 0,
+      "reason": "exited"
+    },
+    "truncated": false,
+    "rendered_frame_count": 189,
+    "filesystem_observation_paths": [],
+    "cleanup": {
+      "owned_process_group": "verified",
+      "temporary_root": "removed"
+    },
+    "limitations": [
+      "The executable digest is a prelaunch file sample; matching path metadata immediately after spawn does not prove an atomic operating-system image binding.",
+      "Process trees are sampled and may omit short-lived descendants.",
+      "Filesystem observations are before/after snapshots, not syscall traces.",
+      "Inherited host environment variables are not recorded and may affect results.",
+      "No filesystem observation paths were selected; filesystem effects remain unknown."
+    ],
+    "binary_sha256": "32cda6a4508dc4665038c07e67d25f352760ca3b8308bb258f0bdd4fd5982825",
+    "binary_hash_match": true,
+    "full_scenario_sha256": "28e6ad97e503a544b0241bb205f1e183ad8dfd4531775ee1e7bda6770f90f6d3",
+    "comparison_contract_sha256": "1de9c36bc50578c9e3d097c4ea002bffa3f13184840d5626bf7d022f557d5677"
+  },
+  {
+    "scenario_id": "native-craps-held-pass-come11",
+    "path": "research/evidence/terminal/suite-catalog-v6/native-craps-held-pass-come11.json",
+    "actual_sha256": "21d7a03135e1b17d2746b6c7944128e9b36ce9e5a07c246f16d0883801497a35",
+    "indexed_sha256": "21d7a03135e1b17d2746b6c7944128e9b36ce9e5a07c246f16d0883801497a35",
+    "file_hash_match": true,
+    "rea_version": "6.2.0",
+    "manifest_executable": {
+      "state": "path_metadata_unchanged",
+      "reason": null
+    },
+    "manifest_keys": [
+      "rea_version",
+      "provider_version",
+      "platform",
+      "architecture",
+      "pty_backend",
+      "started_at",
+      "completed_at",
+      "scenario",
+      "comparison_contract",
+      "full_scenario_sha256",
+      "comparison_contract_sha256",
+      "selected_executable_sha256",
+      "executable_sha256",
+      "executable_identity",
+      "normalization_sha256"
+    ],
+    "exit": {
+      "code": 0,
+      "signal": 0,
+      "reason": "exited"
+    },
+    "truncated": false,
+    "rendered_frame_count": 156,
+    "filesystem_observation_paths": [],
+    "cleanup": {
+      "owned_process_group": "verified",
+      "temporary_root": "removed",
+      "unverified_processes": [
+        {
+          "pid": 2046954,
+          "reason": "EACCES: permission denied, open '/proc/2046954/environ'"
+        }
+      ]
+    },
+    "limitations": [
+      "The executable digest is a prelaunch file sample; matching path metadata immediately after spawn does not prove an atomic operating-system image binding.",
+      "Process trees are sampled and may omit short-lived descendants.",
+      "Filesystem observations are before/after snapshots, not syscall traces.",
+      "Inherited host environment variables are not recorded and may affect results.",
+      "No filesystem observation paths were selected; filesystem effects remain unknown."
+    ],
+    "binary_sha256": "32cda6a4508dc4665038c07e67d25f352760ca3b8308bb258f0bdd4fd5982825",
+    "binary_hash_match": true,
+    "full_scenario_sha256": "421ce0d60159392697048a543529299d85a5c809345c22ee6e9d8db07f5f9d59",
+    "comparison_contract_sha256": "513254d1318b04ef0a359a3fe4a9ac7cf8310257de1b64aafad6f80775c3c661"
+  },
+  {
+    "scenario_id": "native-dragon-tiger-mixed-dragon-eight",
+    "path": "research/evidence/terminal/suite-catalog-v6/native-dragon-tiger-mixed-dragon-eight.json",
+    "actual_sha256": "9eb3cc55fa72375755c86228bcd3df52d2f75bff701c009854e3bbf8d585c97b",
+    "indexed_sha256": "9eb3cc55fa72375755c86228bcd3df52d2f75bff701c009854e3bbf8d585c97b",
+    "file_hash_match": true,
+    "rea_version": "6.2.0",
+    "manifest_executable": {
+      "state": "path_metadata_unchanged",
+      "reason": null
+    },
+    "manifest_keys": [
+      "rea_version",
+      "provider_version",
+      "platform",
+      "architecture",
+      "pty_backend",
+      "started_at",
+      "completed_at",
+      "scenario",
+      "comparison_contract",
+      "full_scenario_sha256",
+      "comparison_contract_sha256",
+      "selected_executable_sha256",
+      "executable_sha256",
+      "executable_identity",
+      "normalization_sha256"
+    ],
+    "exit": {
+      "code": 0,
+      "signal": 0,
+      "reason": "exited"
+    },
+    "truncated": false,
+    "rendered_frame_count": 158,
+    "filesystem_observation_paths": [],
+    "cleanup": {
+      "owned_process_group": "verified",
+      "temporary_root": "removed"
+    },
+    "limitations": [
+      "The executable digest is a prelaunch file sample; matching path metadata immediately after spawn does not prove an atomic operating-system image binding.",
+      "Process trees are sampled and may omit short-lived descendants.",
+      "Filesystem observations are before/after snapshots, not syscall traces.",
+      "Inherited host environment variables are not recorded and may affect results.",
+      "No filesystem observation paths were selected; filesystem effects remain unknown."
+    ],
+    "binary_sha256": "32cda6a4508dc4665038c07e67d25f352760ca3b8308bb258f0bdd4fd5982825",
+    "binary_hash_match": true,
+    "full_scenario_sha256": "a354c4cd86d4f549db443e4aa9b9eda7e3e179b4fec08df3c5d0afc534ad1a57",
+    "comparison_contract_sha256": "67497193fe5113447c5826a6d793339370828eb1d49c229f40a2276e22f6cdb9"
+  },
+  {
+    "scenario_id": "native-dragon-tiger-mixed-rank-tie-three",
+    "path": "research/evidence/terminal/suite-catalog-v6/native-dragon-tiger-mixed-rank-tie-three.json",
+    "actual_sha256": "48cf2acf1e25940922c25febad1fe12ac61763c3fb5ed50d57b257d67ba40b01",
+    "indexed_sha256": "48cf2acf1e25940922c25febad1fe12ac61763c3fb5ed50d57b257d67ba40b01",
+    "file_hash_match": true,
+    "rea_version": "6.2.0",
+    "manifest_executable": {
+      "state": "path_metadata_unchanged",
+      "reason": null
+    },
+    "manifest_keys": [
+      "rea_version",
+      "provider_version",
+      "platform",
+      "architecture",
+      "pty_backend",
+      "started_at",
+      "completed_at",
+      "scenario",
+      "comparison_contract",
+      "full_scenario_sha256",
+      "comparison_contract_sha256",
+      "selected_executable_sha256",
+      "executable_sha256",
+      "executable_identity",
+      "normalization_sha256"
+    ],
+    "exit": {
+      "code": 0,
+      "signal": 0,
+      "reason": "exited"
+    },
+    "truncated": false,
+    "rendered_frame_count": 157,
+    "filesystem_observation_paths": [],
+    "cleanup": {
+      "owned_process_group": "verified",
+      "temporary_root": "removed",
+      "unverified_processes": [
+        {
+          "pid": 2064028,
+          "reason": "EACCES: permission denied, open '/proc/2064028/environ'"
+        },
+        {
+          "pid": 2064029,
+          "reason": "EACCES: permission denied, open '/proc/2064029/environ'"
+        }
+      ]
+    },
+    "limitations": [
+      "The executable digest is a prelaunch file sample; matching path metadata immediately after spawn does not prove an atomic operating-system image binding.",
+      "Process trees are sampled and may omit short-lived descendants.",
+      "Filesystem observations are before/after snapshots, not syscall traces.",
+      "Inherited host environment variables are not recorded and may affect results.",
+      "No filesystem observation paths were selected; filesystem effects remain unknown."
+    ],
+    "binary_sha256": "32cda6a4508dc4665038c07e67d25f352760ca3b8308bb258f0bdd4fd5982825",
+    "binary_hash_match": true,
+    "full_scenario_sha256": "f379ed5037fc44f20ace11fc7f2c8f41b7eb012c67a0150ade3d687b53a57417",
+    "comparison_contract_sha256": "67497193fe5113447c5826a6d793339370828eb1d49c229f40a2276e22f6cdb9"
+  },
+  {
+    "scenario_id": "native-dream-catcher-capture",
+    "path": "research/evidence/terminal/suite-catalog-v6/native-dream-catcher-capture.json",
+    "actual_sha256": "b82b27649acd166e27b1d83e0ae7388fc297ad82b225e6e9812c2387df18a821",
+    "indexed_sha256": "b82b27649acd166e27b1d83e0ae7388fc297ad82b225e6e9812c2387df18a821",
+    "file_hash_match": true,
+    "rea_version": "6.2.0",
+    "manifest_executable": {
+      "state": "path_metadata_unchanged",
+      "reason": null
+    },
+    "manifest_keys": [
+      "rea_version",
+      "provider_version",
+      "platform",
+      "architecture",
+      "pty_backend",
+      "started_at",
+      "completed_at",
+      "scenario",
+      "comparison_contract",
+      "full_scenario_sha256",
+      "comparison_contract_sha256",
+      "selected_executable_sha256",
+      "executable_sha256",
+      "executable_identity",
+      "normalization_sha256"
+    ],
+    "exit": {
+      "code": 0,
+      "signal": 0,
+      "reason": "exited"
+    },
+    "truncated": false,
+    "rendered_frame_count": 222,
+    "filesystem_observation_paths": [],
+    "cleanup": {
+      "owned_process_group": "verified",
+      "temporary_root": "removed"
+    },
+    "limitations": [
+      "The executable digest is a prelaunch file sample; matching path metadata immediately after spawn does not prove an atomic operating-system image binding.",
+      "Process trees are sampled and may omit short-lived descendants.",
+      "Filesystem observations are before/after snapshots, not syscall traces.",
+      "Inherited host environment variables are not recorded and may affect results.",
+      "No filesystem observation paths were selected; filesystem effects remain unknown."
+    ],
+    "binary_sha256": "32cda6a4508dc4665038c07e67d25f352760ca3b8308bb258f0bdd4fd5982825",
+    "binary_hash_match": true,
+    "full_scenario_sha256": "af9d62604a0e3cc1691235506897e45603e026e91ee81688de08026ff669d59a",
+    "comparison_contract_sha256": "55b9c584301851f9fbadb07ba27b1534f5eb405fe5f74d01b4773c99ef56cba1"
+  },
+  {
+    "scenario_id": "native-golden-wealth-baccarat-capture",
+    "path": "research/evidence/terminal/suite-catalog-v6/native-golden-wealth-baccarat-capture.json",
+    "actual_sha256": "adeda6bade6d2ad11a5b20adde7c389a024087a690c616f046ca9a067b19c057",
+    "indexed_sha256": "adeda6bade6d2ad11a5b20adde7c389a024087a690c616f046ca9a067b19c057",
+    "file_hash_match": true,
+    "rea_version": "6.2.0",
+    "manifest_executable": {
+      "state": "path_metadata_unchanged",
+      "reason": null
+    },
+    "manifest_keys": [
+      "rea_version",
+      "provider_version",
+      "platform",
+      "architecture",
+      "pty_backend",
+      "started_at",
+      "completed_at",
+      "scenario",
+      "comparison_contract",
+      "full_scenario_sha256",
+      "comparison_contract_sha256",
+      "selected_executable_sha256",
+      "executable_sha256",
+      "executable_identity",
+      "normalization_sha256"
+    ],
+    "exit": {
+      "code": 0,
+      "signal": 0,
+      "reason": "exited"
+    },
+    "truncated": false,
+    "rendered_frame_count": 331,
+    "filesystem_observation_paths": [],
+    "cleanup": {
+      "owned_process_group": "verified",
+      "temporary_root": "removed"
+    },
+    "limitations": [
+      "The executable digest is a prelaunch file sample; matching path metadata immediately after spawn does not prove an atomic operating-system image binding.",
+      "Process trees are sampled and may omit short-lived descendants.",
+      "Filesystem observations are before/after snapshots, not syscall traces.",
+      "Inherited host environment variables are not recorded and may affect results.",
+      "No filesystem observation paths were selected; filesystem effects remain unknown."
+    ],
+    "binary_sha256": "32cda6a4508dc4665038c07e67d25f352760ca3b8308bb258f0bdd4fd5982825",
+    "binary_hash_match": true,
+    "full_scenario_sha256": "0d4c8de7d417f89fe56c2ee649158ddaa01aa2f0cf5375a6e947f8b07377d27d",
+    "comparison_contract_sha256": "1fa8679e5168e4e3de014a16e2e009e5184c4039bc6d8ec9ebf99a4f320126f6"
+  },
+  {
+    "scenario_id": "native-lightning-baccarat-capture",
+    "path": "research/evidence/terminal/suite-catalog-v6/native-lightning-baccarat-capture.json",
+    "actual_sha256": "159430f727b53f49cccd8172620e8270a60134cc02598126648bea64f29ae49a",
+    "indexed_sha256": "159430f727b53f49cccd8172620e8270a60134cc02598126648bea64f29ae49a",
+    "file_hash_match": true,
+    "rea_version": "6.2.0",
+    "manifest_executable": {
+      "state": "path_metadata_unchanged",
+      "reason": null
+    },
+    "manifest_keys": [
+      "rea_version",
+      "provider_version",
+      "platform",
+      "architecture",
+      "pty_backend",
+      "started_at",
+      "completed_at",
+      "scenario",
+      "comparison_contract",
+      "full_scenario_sha256",
+      "comparison_contract_sha256",
+      "selected_executable_sha256",
+      "executable_sha256",
+      "executable_identity",
+      "normalization_sha256"
+    ],
+    "exit": {
+      "code": 0,
+      "signal": 0,
+      "reason": "exited"
+    },
+    "truncated": false,
+    "rendered_frame_count": 326,
+    "filesystem_observation_paths": [],
+    "cleanup": {
+      "owned_process_group": "verified",
+      "temporary_root": "removed",
+      "unverified_processes": [
+        {
+          "pid": 2099709,
+          "reason": "EACCES: permission denied, open '/proc/2099709/environ'"
+        },
+        {
+          "pid": 2099754,
+          "reason": "EACCES: permission denied, open '/proc/2099754/environ'"
+        }
+      ]
+    },
+    "limitations": [
+      "The executable digest is a prelaunch file sample; matching path metadata immediately after spawn does not prove an atomic operating-system image binding.",
+      "Process trees are sampled and may omit short-lived descendants.",
+      "Filesystem observations are before/after snapshots, not syscall traces.",
+      "Inherited host environment variables are not recorded and may affect results.",
+      "No filesystem observation paths were selected; filesystem effects remain unknown."
+    ],
+    "binary_sha256": "32cda6a4508dc4665038c07e67d25f352760ca3b8308bb258f0bdd4fd5982825",
+    "binary_hash_match": true,
+    "full_scenario_sha256": "4944fcd96743671dbe8a9a11c5a86ee132324cdfab2a13e8d3f32cbc1ee21b4c",
+    "comparison_contract_sha256": "1fa8679e5168e4e3de014a16e2e009e5184c4039bc6d8ec9ebf99a4f320126f6"
+  },
+  {
+    "scenario_id": "native-lightning-blackjack-capture",
+    "path": "research/evidence/terminal/suite-catalog-v6/native-lightning-blackjack-capture.json",
+    "actual_sha256": "0d4406979093ed8ae181b176db4b0fe5a849c9d8095fef05a6b2d3fc6f45000b",
+    "indexed_sha256": "0d4406979093ed8ae181b176db4b0fe5a849c9d8095fef05a6b2d3fc6f45000b",
+    "file_hash_match": true,
+    "rea_version": "6.2.0",
+    "manifest_executable": {
+      "state": "path_metadata_unchanged",
+      "reason": null
+    },
+    "manifest_keys": [
+      "rea_version",
+      "provider_version",
+      "platform",
+      "architecture",
+      "pty_backend",
+      "started_at",
+      "completed_at",
+      "scenario",
+      "comparison_contract",
+      "full_scenario_sha256",
+      "comparison_contract_sha256",
+      "selected_executable_sha256",
+      "executable_sha256",
+      "executable_identity",
+      "normalization_sha256"
+    ],
+    "exit": {
+      "code": 0,
+      "signal": 0,
+      "reason": "exited"
+    },
+    "truncated": false,
+    "rendered_frame_count": 267,
+    "filesystem_observation_paths": [],
+    "cleanup": {
+      "owned_process_group": "verified",
+      "temporary_root": "removed"
+    },
+    "limitations": [
+      "The executable digest is a prelaunch file sample; matching path metadata immediately after spawn does not prove an atomic operating-system image binding.",
+      "Process trees are sampled and may omit short-lived descendants.",
+      "Filesystem observations are before/after snapshots, not syscall traces.",
+      "Inherited host environment variables are not recorded and may affect results.",
+      "No filesystem observation paths were selected; filesystem effects remain unknown."
+    ],
+    "binary_sha256": "32cda6a4508dc4665038c07e67d25f352760ca3b8308bb258f0bdd4fd5982825",
+    "binary_hash_match": true,
+    "full_scenario_sha256": "42dcffe359be6dcdca6d70e4e68160c5182702df262d33bb973c08c8bc8b981d",
+    "comparison_contract_sha256": "820fac475082e3c61a460fc0222cd5ce11a398ecc7e615b4fa7025bb93f57eee"
+  },
+  {
+    "scenario_id": "native-mega-ball-ordinary-one-card-loss-001",
+    "path": "research/evidence/terminal/suite-catalog-v6/native-mega-ball-ordinary-one-card-loss-001.json",
+    "actual_sha256": "7f7c3ad9feb9137a789c2cf0a268c3a1ddf661395dcb7adb2d1a1f8fb160183d",
+    "indexed_sha256": "7f7c3ad9feb9137a789c2cf0a268c3a1ddf661395dcb7adb2d1a1f8fb160183d",
+    "file_hash_match": true,
+    "rea_version": "6.2.0",
+    "manifest_executable": {
+      "state": "path_metadata_unchanged",
+      "reason": null
+    },
+    "manifest_keys": [
+      "rea_version",
+      "provider_version",
+      "platform",
+      "architecture",
+      "pty_backend",
+      "started_at",
+      "completed_at",
+      "scenario",
+      "comparison_contract",
+      "full_scenario_sha256",
+      "comparison_contract_sha256",
+      "selected_executable_sha256",
+      "executable_sha256",
+      "executable_identity",
+      "normalization_sha256"
+    ],
+    "exit": {
+      "code": 0,
+      "signal": 0,
+      "reason": "exited"
+    },
+    "truncated": false,
+    "rendered_frame_count": 401,
+    "filesystem_observation_paths": [],
+    "cleanup": {
+      "owned_process_group": "verified",
+      "temporary_root": "removed"
+    },
+    "limitations": [
+      "The executable digest is a prelaunch file sample; matching path metadata immediately after spawn does not prove an atomic operating-system image binding.",
+      "Process trees are sampled and may omit short-lived descendants.",
+      "Filesystem observations are before/after snapshots, not syscall traces.",
+      "Inherited host environment variables are not recorded and may affect results.",
+      "No filesystem observation paths were selected; filesystem effects remain unknown."
+    ],
+    "binary_sha256": "32cda6a4508dc4665038c07e67d25f352760ca3b8308bb258f0bdd4fd5982825",
+    "binary_hash_match": true,
+    "full_scenario_sha256": "fda3ea2b65bea3a4aaf3e71365ac563496483066fcd200db73fd609bdaf989ab",
+    "comparison_contract_sha256": "77647206caeb357c228c091523cac9215bf38be50950d3e4308a62765b03fad9"
+  },
+  {
+    "scenario_id": "native-mega-ball-ordinary-ten-card-win-001",
+    "path": "research/evidence/terminal/suite-catalog-v6/native-mega-ball-ordinary-ten-card-win-001.json",
+    "actual_sha256": "65aac00f286dc60523d798f9cf42d5ea12c11d301a44bb89bcdda48a05a2df89",
+    "indexed_sha256": "65aac00f286dc60523d798f9cf42d5ea12c11d301a44bb89bcdda48a05a2df89",
+    "file_hash_match": true,
+    "rea_version": "6.2.0",
+    "manifest_executable": {
+      "state": "path_metadata_unchanged",
+      "reason": null
+    },
+    "manifest_keys": [
+      "rea_version",
+      "provider_version",
+      "platform",
+      "architecture",
+      "pty_backend",
+      "started_at",
+      "completed_at",
+      "scenario",
+      "comparison_contract",
+      "full_scenario_sha256",
+      "comparison_contract_sha256",
+      "selected_executable_sha256",
+      "executable_sha256",
+      "executable_identity",
+      "normalization_sha256"
+    ],
+    "exit": {
+      "code": 0,
+      "signal": 0,
+      "reason": "exited"
+    },
+    "truncated": false,
+    "rendered_frame_count": 398,
+    "filesystem_observation_paths": [],
+    "cleanup": {
+      "owned_process_group": "verified",
+      "temporary_root": "removed"
+    },
+    "limitations": [
+      "The executable digest is a prelaunch file sample; matching path metadata immediately after spawn does not prove an atomic operating-system image binding.",
+      "Process trees are sampled and may omit short-lived descendants.",
+      "Filesystem observations are before/after snapshots, not syscall traces.",
+      "Inherited host environment variables are not recorded and may affect results.",
+      "No filesystem observation paths were selected; filesystem effects remain unknown."
+    ],
+    "binary_sha256": "32cda6a4508dc4665038c07e67d25f352760ca3b8308bb258f0bdd4fd5982825",
+    "binary_hash_match": true,
+    "full_scenario_sha256": "6b24fe196d25193635726b1faaddb60bba77cb4936e91150f0bc1e743cb28e81",
+    "comparison_contract_sha256": "a1f9c6c111b64b8b40c2276babcc1b9d280d0b8c56d8c969d1c6544f953e63c4"
+  },
+  {
+    "scenario_id": "native-xxxtreme-lightning-roulette-capture",
+    "path": "research/evidence/terminal/suite-catalog-v6/native-xxxtreme-lightning-roulette-capture.json",
+    "actual_sha256": "c6bdea19d66819be67b0fa8f81bf60510de2155a3fb98da68a8b871464a0981c",
+    "indexed_sha256": "c6bdea19d66819be67b0fa8f81bf60510de2155a3fb98da68a8b871464a0981c",
+    "file_hash_match": true,
+    "rea_version": "6.2.0",
+    "manifest_executable": {
+      "state": "path_metadata_unchanged",
+      "reason": null
+    },
+    "manifest_keys": [
+      "rea_version",
+      "provider_version",
+      "platform",
+      "architecture",
+      "pty_backend",
+      "started_at",
+      "completed_at",
+      "scenario",
+      "comparison_contract",
+      "full_scenario_sha256",
+      "comparison_contract_sha256",
+      "selected_executable_sha256",
+      "executable_sha256",
+      "executable_identity",
+      "normalization_sha256"
+    ],
+    "exit": {
+      "code": 0,
+      "signal": 0,
+      "reason": "exited"
+    },
+    "truncated": false,
+    "rendered_frame_count": 192,
+    "filesystem_observation_paths": [],
+    "cleanup": {
+      "owned_process_group": "verified",
+      "temporary_root": "removed"
+    },
+    "limitations": [
+      "The executable digest is a prelaunch file sample; matching path metadata immediately after spawn does not prove an atomic operating-system image binding.",
+      "Process trees are sampled and may omit short-lived descendants.",
+      "Filesystem observations are before/after snapshots, not syscall traces.",
+      "Inherited host environment variables are not recorded and may affect results.",
+      "No filesystem observation paths were selected; filesystem effects remain unknown."
+    ],
+    "binary_sha256": "32cda6a4508dc4665038c07e67d25f352760ca3b8308bb258f0bdd4fd5982825",
+    "binary_hash_match": true,
+    "full_scenario_sha256": "5ea1429a48ba7c8e0e2970cc0f94641fd0ea9e5712631b80e2307b3f150777aa",
+    "comparison_contract_sha256": "7903d9153e649073d28e62e9b203bd61224d3ca676f376ed24c20ad003608f79"
+  },
+  {
+    "scenario_id": "ordinary-seven-loss-5",
+    "path": "research/evidence/terminal/suite-catalog-v6/ordinary-seven-loss-5.json",
+    "actual_sha256": "812bebfc2f9c58c4d0cb38312f86226fd5d10d49653203fa30d31594e049dbf8",
+    "indexed_sha256": "812bebfc2f9c58c4d0cb38312f86226fd5d10d49653203fa30d31594e049dbf8",
+    "file_hash_match": true,
+    "rea_version": "6.2.0",
+    "manifest_executable": {
+      "state": "path_metadata_unchanged",
+      "reason": null
+    },
+    "manifest_keys": [
+      "rea_version",
+      "provider_version",
+      "platform",
+      "architecture",
+      "pty_backend",
+      "started_at",
+      "completed_at",
+      "scenario",
+      "comparison_contract",
+      "full_scenario_sha256",
+      "comparison_contract_sha256",
+      "selected_executable_sha256",
+      "executable_sha256",
+      "executable_identity",
+      "normalization_sha256"
+    ],
+    "exit": {
+      "code": 0,
+      "signal": 0,
+      "reason": "exited"
+    },
+    "truncated": false,
+    "rendered_frame_count": 106,
+    "filesystem_observation_paths": [],
+    "cleanup": {
+      "owned_process_group": "verified",
+      "temporary_root": "removed"
+    },
+    "limitations": [
+      "The executable digest is a prelaunch file sample; matching path metadata immediately after spawn does not prove an atomic operating-system image binding.",
+      "Process trees are sampled and may omit short-lived descendants.",
+      "Filesystem observations are before/after snapshots, not syscall traces.",
+      "Inherited host environment variables are not recorded and may affect results.",
+      "No filesystem observation paths were selected; filesystem effects remain unknown."
+    ],
+    "binary_sha256": "32cda6a4508dc4665038c07e67d25f352760ca3b8308bb258f0bdd4fd5982825",
+    "binary_hash_match": true,
+    "full_scenario_sha256": "eaed2e95af1041a154dfdea93fd74e25faa3c2dfbe5312d9f6bda6e54257af06",
+    "comparison_contract_sha256": "63a256145d6805731c5e38f70a0472a0b26d60ff8921a11a05cb3cd37e178bde"
+  },
+  {
+    "scenario_id": "small-interrupt",
+    "path": "research/evidence/terminal/suite-catalog-v6/small-interrupt.json",
+    "actual_sha256": "61fe0d77c00f0b8c6b0bddf0f60e03c5d65055a06eda05dd2df249847ace6019",
+    "indexed_sha256": "61fe0d77c00f0b8c6b0bddf0f60e03c5d65055a06eda05dd2df249847ace6019",
+    "file_hash_match": true,
+    "rea_version": "6.2.0",
+    "manifest_executable": {
+      "state": "path_metadata_unchanged",
+      "reason": null
+    },
+    "manifest_keys": [
+      "rea_version",
+      "provider_version",
+      "platform",
+      "architecture",
+      "pty_backend",
+      "started_at",
+      "completed_at",
+      "scenario",
+      "comparison_contract",
+      "full_scenario_sha256",
+      "comparison_contract_sha256",
+      "selected_executable_sha256",
+      "executable_sha256",
+      "executable_identity",
+      "normalization_sha256"
+    ],
+    "exit": {
+      "code": 0,
+      "signal": 0,
+      "reason": "exited"
+    },
+    "truncated": false,
+    "rendered_frame_count": 25,
+    "filesystem_observation_paths": [],
+    "cleanup": {
+      "owned_process_group": "verified",
+      "temporary_root": "removed"
+    },
+    "limitations": [
+      "The executable digest is a prelaunch file sample; matching path metadata immediately after spawn does not prove an atomic operating-system image binding.",
+      "Process trees are sampled and may omit short-lived descendants.",
+      "Filesystem observations are before/after snapshots, not syscall traces.",
+      "Inherited host environment variables are not recorded and may affect results.",
+      "No filesystem observation paths were selected; filesystem effects remain unknown."
+    ],
+    "binary_sha256": "32cda6a4508dc4665038c07e67d25f352760ca3b8308bb258f0bdd4fd5982825",
+    "binary_hash_match": true,
+    "full_scenario_sha256": "1b2caeec51ebeaad5750f3589c30e958135c516bcf0336dfdb834a43221bdfae",
+    "comparison_contract_sha256": "5a9fbbf8c5d91f292027fc7c4b6b789edb25b5cd4ceb59a50963c0d42beb32f1"
+  },
+  {
+    "scenario_id": "suite-baccarat-mixed",
+    "path": "research/evidence/terminal/suite-catalog-v6/suite-baccarat-mixed.json",
+    "actual_sha256": "2e02a6e9eca4909a429527bee7e240d428514d9590c1003bba463ccddf1f0da1",
+    "indexed_sha256": "2e02a6e9eca4909a429527bee7e240d428514d9590c1003bba463ccddf1f0da1",
+    "file_hash_match": true,
+    "rea_version": "6.2.0",
+    "manifest_executable": {
+      "state": "path_metadata_unchanged",
+      "reason": null
+    },
+    "manifest_keys": [
+      "rea_version",
+      "provider_version",
+      "platform",
+      "architecture",
+      "pty_backend",
+      "started_at",
+      "completed_at",
+      "scenario",
+      "comparison_contract",
+      "full_scenario_sha256",
+      "comparison_contract_sha256",
+      "selected_executable_sha256",
+      "executable_sha256",
+      "executable_identity",
+      "normalization_sha256"
+    ],
+    "exit": {
+      "code": 0,
+      "signal": 0,
+      "reason": "exited"
+    },
+    "truncated": false,
+    "rendered_frame_count": 244,
+    "filesystem_observation_paths": [],
+    "cleanup": {
+      "owned_process_group": "verified",
+      "temporary_root": "removed"
+    },
+    "limitations": [
+      "The executable digest is a prelaunch file sample; matching path metadata immediately after spawn does not prove an atomic operating-system image binding.",
+      "Process trees are sampled and may omit short-lived descendants.",
+      "Filesystem observations are before/after snapshots, not syscall traces.",
+      "Inherited host environment variables are not recorded and may affect results.",
+      "No filesystem observation paths were selected; filesystem effects remain unknown."
+    ],
+    "binary_sha256": "32cda6a4508dc4665038c07e67d25f352760ca3b8308bb258f0bdd4fd5982825",
+    "binary_hash_match": true,
+    "full_scenario_sha256": "c6779dd7ca65f784f6ee069cd099433be437cf172b3c5b6d1e3593cacded61ca",
+    "comparison_contract_sha256": "12d038983f85bf48247b9f6db1ed8c1653fe44487c52d1c0ec665bf5c2e4800b"
+  },
+  {
+    "scenario_id": "suite-keyboard-menus",
+    "path": "research/evidence/terminal/suite-catalog-v6/suite-keyboard-menus.json",
+    "actual_sha256": "963d6235fcda954d128c55c6810332dab1185e1a4f5c4a6b471c91c0398b8095",
+    "indexed_sha256": "963d6235fcda954d128c55c6810332dab1185e1a4f5c4a6b471c91c0398b8095",
+    "file_hash_match": true,
+    "rea_version": "6.2.0",
+    "manifest_executable": {
+      "state": "path_metadata_unchanged",
+      "reason": null
+    },
+    "manifest_keys": [
+      "rea_version",
+      "provider_version",
+      "platform",
+      "architecture",
+      "pty_backend",
+      "started_at",
+      "completed_at",
+      "scenario",
+      "comparison_contract",
+      "full_scenario_sha256",
+      "comparison_contract_sha256",
+      "selected_executable_sha256",
+      "executable_sha256",
+      "executable_identity",
+      "normalization_sha256"
+    ],
+    "exit": {
+      "code": 0,
+      "signal": 0,
+      "reason": "exited"
+    },
+    "truncated": false,
+    "rendered_frame_count": 145,
+    "filesystem_observation_paths": [],
+    "cleanup": {
+      "owned_process_group": "verified",
+      "temporary_root": "removed"
+    },
+    "limitations": [
+      "The executable digest is a prelaunch file sample; matching path metadata immediately after spawn does not prove an atomic operating-system image binding.",
+      "Process trees are sampled and may omit short-lived descendants.",
+      "Filesystem observations are before/after snapshots, not syscall traces.",
+      "Inherited host environment variables are not recorded and may affect results.",
+      "No filesystem observation paths were selected; filesystem effects remain unknown."
+    ],
+    "binary_sha256": "32cda6a4508dc4665038c07e67d25f352760ca3b8308bb258f0bdd4fd5982825",
+    "binary_hash_match": true,
+    "full_scenario_sha256": "192f38a163a0336df8ebf5c16a9cb8818b20f8607f39a2aeddfb93cf17e51fb7",
+    "comparison_contract_sha256": "5e3469e98343b1f6c28022abfbc462e43d86abca16e90cd36cf6d794eca43004"
+  },
+  {
+    "scenario_id": "suite-theme-cli-confirm",
+    "path": "research/evidence/terminal/suite-catalog-v6/suite-theme-cli-confirm.json",
+    "actual_sha256": "53579bb8927821137007b0658e2c4d4f445e153b1e7458f094234f9559fa8453",
+    "indexed_sha256": "53579bb8927821137007b0658e2c4d4f445e153b1e7458f094234f9559fa8453",
+    "file_hash_match": true,
+    "rea_version": "6.2.0",
+    "manifest_executable": {
+      "state": "path_metadata_unchanged",
+      "reason": null
+    },
+    "manifest_keys": [
+      "rea_version",
+      "provider_version",
+      "platform",
+      "architecture",
+      "pty_backend",
+      "started_at",
+      "completed_at",
+      "scenario",
+      "comparison_contract",
+      "full_scenario_sha256",
+      "comparison_contract_sha256",
+      "selected_executable_sha256",
+      "executable_sha256",
+      "executable_identity",
+      "normalization_sha256"
+    ],
+    "exit": {
+      "code": 0,
+      "signal": 0,
+      "reason": "exited"
+    },
+    "truncated": false,
+    "rendered_frame_count": 36,
+    "filesystem_observation_paths": [],
+    "cleanup": {
+      "owned_process_group": "verified",
+      "temporary_root": "removed"
+    },
+    "limitations": [
+      "The executable digest is a prelaunch file sample; matching path metadata immediately after spawn does not prove an atomic operating-system image binding.",
+      "Process trees are sampled and may omit short-lived descendants.",
+      "Filesystem observations are before/after snapshots, not syscall traces.",
+      "Inherited host environment variables are not recorded and may affect results.",
+      "No filesystem observation paths were selected; filesystem effects remain unknown."
+    ],
+    "binary_sha256": "32cda6a4508dc4665038c07e67d25f352760ca3b8308bb258f0bdd4fd5982825",
+    "binary_hash_match": true,
+    "full_scenario_sha256": "da44c1b19dc9b7b2d0a1d6b90e70e32a1fc388442300baa1a2a2fec7b81669d7",
+    "comparison_contract_sha256": "790ab2aaaaaf2a39c2d09126a10fb8ad61b3957d4dd10c1b9abade9cecac8774"
+  },
+  {
+    "scenario_id": "suite-theme-persists",
+    "path": "research/evidence/terminal/suite-catalog-v6/suite-theme-persists.json",
+    "actual_sha256": "1bf47a166fcc0aba41d3e2b3a3e90ea358532d63c5d4d4adc432c19fbaee5768",
+    "indexed_sha256": "1bf47a166fcc0aba41d3e2b3a3e90ea358532d63c5d4d4adc432c19fbaee5768",
+    "file_hash_match": true,
+    "rea_version": "6.2.0",
+    "manifest_executable": {
+      "state": "path_metadata_unchanged",
+      "reason": null
+    },
+    "manifest_keys": [
+      "rea_version",
+      "provider_version",
+      "platform",
+      "architecture",
+      "pty_backend",
+      "started_at",
+      "completed_at",
+      "scenario",
+      "comparison_contract",
+      "full_scenario_sha256",
+      "comparison_contract_sha256",
+      "selected_executable_sha256",
+      "executable_sha256",
+      "executable_identity",
+      "normalization_sha256"
+    ],
+    "exit": {
+      "code": 0,
+      "signal": 0,
+      "reason": "exited"
+    },
+    "truncated": false,
+    "rendered_frame_count": 169,
+    "filesystem_observation_paths": [],
+    "cleanup": {
+      "owned_process_group": "verified",
+      "temporary_root": "removed"
+    },
+    "limitations": [
+      "The executable digest is a prelaunch file sample; matching path metadata immediately after spawn does not prove an atomic operating-system image binding.",
+      "Process trees are sampled and may omit short-lived descendants.",
+      "Filesystem observations are before/after snapshots, not syscall traces.",
+      "Inherited host environment variables are not recorded and may affect results.",
+      "No filesystem observation paths were selected; filesystem effects remain unknown."
+    ],
+    "binary_sha256": "32cda6a4508dc4665038c07e67d25f352760ca3b8308bb258f0bdd4fd5982825",
+    "binary_hash_match": true,
+    "full_scenario_sha256": "5d9756bc65b9dcebe1138ff004b8ebe82301c9067d92773811b1306ee23961f3",
+    "comparison_contract_sha256": "aef5f989b79f21a9393136fc95e96acca4de6e19c3a6f5ca4fe45b0bd3856e71"
+  },
+  {
+    "scenario_id": "wide-mouse-ctrlc",
+    "path": "research/evidence/terminal/suite-catalog-v6/wide-mouse-ctrlc.json",
+    "actual_sha256": "5c937b3ef37b04a5481022b7f64d583a67d4f380f47bb3277ce4be63ca972337",
+    "indexed_sha256": "5c937b3ef37b04a5481022b7f64d583a67d4f380f47bb3277ce4be63ca972337",
+    "file_hash_match": true,
+    "rea_version": "6.2.0",
+    "manifest_executable": {
+      "state": "path_metadata_unchanged",
+      "reason": null
+    },
+    "manifest_keys": [
+      "rea_version",
+      "provider_version",
+      "platform",
+      "architecture",
+      "pty_backend",
+      "started_at",
+      "completed_at",
+      "scenario",
+      "comparison_contract",
+      "full_scenario_sha256",
+      "comparison_contract_sha256",
+      "selected_executable_sha256",
+      "executable_sha256",
+      "executable_identity",
+      "normalization_sha256"
+    ],
+    "exit": {
+      "code": 0,
+      "signal": 0,
+      "reason": "exited"
+    },
+    "truncated": false,
+    "rendered_frame_count": 33,
+    "filesystem_observation_paths": [],
+    "cleanup": {
+      "owned_process_group": "verified",
+      "temporary_root": "removed"
+    },
+    "limitations": [
+      "The executable digest is a prelaunch file sample; matching path metadata immediately after spawn does not prove an atomic operating-system image binding.",
+      "Process trees are sampled and may omit short-lived descendants.",
+      "Filesystem observations are before/after snapshots, not syscall traces.",
+      "Inherited host environment variables are not recorded and may affect results.",
+      "No filesystem observation paths were selected; filesystem effects remain unknown."
+    ],
+    "binary_sha256": "32cda6a4508dc4665038c07e67d25f352760ca3b8308bb258f0bdd4fd5982825",
+    "binary_hash_match": true,
+    "full_scenario_sha256": "d77c9bd9d897a257b15a0b7429041ddb427abd4117e7ccc98f7ce002e913a5b2",
+    "comparison_contract_sha256": "7f40d592908a050b8b70511b4e6f03de6277bf6ccab923f238b72cc698030ce7"
+  },
+  {
+    "scenario_id": "wide-play-resize-quit-complete",
+    "path": "research/evidence/terminal/suite-catalog-v6/wide-play-resize-quit-complete.json",
+    "actual_sha256": "7bf3e866fcaced98c5506e7bb622720ae60f6f491e20e7e2dd253c99ae6e3a68",
+    "indexed_sha256": "7bf3e866fcaced98c5506e7bb622720ae60f6f491e20e7e2dd253c99ae6e3a68",
+    "file_hash_match": true,
+    "rea_version": "6.2.0",
+    "manifest_executable": {
+      "state": "path_metadata_unchanged",
+      "reason": null
+    },
+    "manifest_keys": [
+      "rea_version",
+      "provider_version",
+      "platform",
+      "architecture",
+      "pty_backend",
+      "started_at",
+      "completed_at",
+      "scenario",
+      "comparison_contract",
+      "full_scenario_sha256",
+      "comparison_contract_sha256",
+      "selected_executable_sha256",
+      "executable_sha256",
+      "executable_identity",
+      "normalization_sha256"
+    ],
+    "exit": {
+      "code": 0,
+      "signal": 0,
+      "reason": "exited"
+    },
+    "truncated": false,
+    "rendered_frame_count": 124,
+    "filesystem_observation_paths": [],
+    "cleanup": {
+      "owned_process_group": "verified",
+      "temporary_root": "removed"
+    },
+    "limitations": [
+      "The executable digest is a prelaunch file sample; matching path metadata immediately after spawn does not prove an atomic operating-system image binding.",
+      "Process trees are sampled and may omit short-lived descendants.",
+      "Filesystem observations are before/after snapshots, not syscall traces.",
+      "Inherited host environment variables are not recorded and may affect results.",
+      "No filesystem observation paths were selected; filesystem effects remain unknown."
+    ],
+    "binary_sha256": "32cda6a4508dc4665038c07e67d25f352760ca3b8308bb258f0bdd4fd5982825",
+    "binary_hash_match": true,
+    "full_scenario_sha256": "76b94f9815e17af7064112cbd1a94505db6379d5ddde5b249758e67f496b5e1a",
+    "comparison_contract_sha256": "75bcb9dafd6239ed60625feae6ea6ca5a4df4a59d5b33607dce1511c8d888b31"
+  }
+]

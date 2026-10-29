@@ -1,0 +1,68 @@
+{
+  "schema_version": 1,
+  "game_id": "lightning-blackjack",
+  "variant_id": "lightning",
+  "title": "First Person Lightning Blackjack",
+  "entry_url": "https://games.evolution.com/first-person/first-person-lightning-blackjack/",
+  "captured_date": "2026-10-12",
+  "configuration": {
+    "seats": 1,
+    "decks": 8,
+    "side_features": [],
+    "currency": "USD",
+    "money_scale": 100,
+    "main_limits_cents": [
+      100,
+      500000
+    ],
+    "fee_percent": 100,
+    "chip_cents": [
+      100,
+      200,
+      500,
+      2500,
+      10000,
+      50000
+    ],
+    "no_additional_split_double_fee": "table inscription; action settlement still open",
+    "cash_out_rtp": null
+  },
+  "roster": [
+    {
+      "bet_id": "lightning-blackjack.hand-1.main",
+      "capture": "verified"
+    },
+    {
+      "bet_id": "lightning-blackjack.hand-1.lightning-main",
+      "capture": "partial: ordinary fully-qualified spend and above-limit mixed principal/loss witnessed; other payouts and allocations open"
+    },
+    {
+      "bet_id": "lightning-blackjack.hand-1.lightning-fee",
+      "direct_placement": false,
+      "capture": "verified automatic100%fee"
+    }
+  ],
+  "source_build": "rngblackja.lightning.b946f860.js",
+  "source_sha256": "a626d25059f3adc0014f4128297db2a04729790d6c104541901df4a28f70f594",
+  "locale": "English USD demo; no jurisdiction authority claim",
+  "rea_installed": "6.2.0; schema/services validated in separate Blackjack lane on same installed package",
+  "newer_source_docs": "6.4.0 distinct from installed capabilities",
+  "engine_adapter": false,
+  "family_reuse": "standard Blackjack Card/Table decisions and App public reveal/effect clock; own one-seat renderer, limits, chips, menus, fees, qualification and fixtures",
+  "native_tests": 10,
+  "fixture_files": 5,
+  "ordinary_followup_evidence": [
+    "../validation/catalog-comparison/lightning-carry-followup.json",
+    "../validation/catalog-comparison/lightning-partial-followup.json"
+  ],
+  "latest_discovery": "partial discovery; ordinary betting and Double remain open",
+  "additional_capture_builds": [
+    {
+      "build": "rngblackja.lightning.2c10175d.js",
+      "sha256": "34339f93ba14d8122eb964180f2586ec51116fa5581f1ff2ef163dffe81e03ec",
+      "capture_date": "2026-10-14",
+      "status": "startup discovery; no accepted wager",
+      "evidence": "../validation/catalog-comparison/lightning-blackjack-new-build-discovery.json"
+    }
+  ]
+}

@@ -1,0 +1,227 @@
+{
+  "schema_version": 1,
+  "game_id": "baccarat",
+  "variant_id": "baccarat.no-commission.rngbaccara-2a68c59a",
+  "observation_mode": "normal-demo",
+  "source_build": "rngbaccara.regular.2a68c59a",
+  "source_sha256": "ac5702bb091187b9281c1e4d01a9d32f3d32e35a98a559483b25c29d5acf7b18",
+  "scope": "Four individually acknowledged wagers, one fresh hand, literal returns, wallet credit, actual full Repeat/Undo",
+  "new_paid_rounds": 1,
+  "round": {
+    "initial": 4,
+    "final": 5
+  },
+  "cards": {
+    "player": [
+      {
+        "rank": 11,
+        "suit": 2
+      },
+      {
+        "rank": 9,
+        "suit": 0
+      }
+    ],
+    "banker": [
+      {
+        "rank": 5,
+        "suit": 1
+      },
+      {
+        "rank": 1,
+        "suit": 0
+      }
+    ],
+    "winner": "Player",
+    "natural": true
+  },
+  "shoe_counts": [
+    387,
+    383
+  ],
+  "accounting": {
+    "initial_balance_cents": 100000,
+    "submitted_stakes_cents": 2800,
+    "before_credit_cents": 97200,
+    "gross_return_cents": 200,
+    "net_cents": -2600,
+    "after_credit_cents": 97400,
+    "repeat_balance_cents": 94600,
+    "undo_balance_cents": 97400
+  },
+  "literal_payouts": [
+    {
+      "spot": "Banker",
+      "amount": 0.0
+    },
+    {
+      "spot": "Player",
+      "amount": 2.0
+    },
+    {
+      "spot": "SuperSix",
+      "amount": 0.0
+    },
+    {
+      "spot": "Tie",
+      "amount": 0.0
+    }
+  ],
+  "fresh_reply_identity_sha256": "e736aff94f4da5d5abdc63624fd8a1b183eb51b0e2b11fcbbc86f6a59c271ae0",
+  "request_reply_join": true,
+  "placements": [
+    {
+      "kind": "verified-wager-book",
+      "time_ms": 1791975193166,
+      "network_event_index": 70,
+      "expected_book": {
+        "Banker": 25
+      }
+    },
+    {
+      "kind": "verified-wager-book",
+      "time_ms": 1791975196313,
+      "network_event_index": 72,
+      "expected_book": {
+        "Banker": 25,
+        "Player": 1
+      }
+    },
+    {
+      "kind": "verified-wager-book",
+      "time_ms": 1791975199652,
+      "network_event_index": 76,
+      "expected_book": {
+        "Banker": 25,
+        "Player": 1,
+        "Tie": 1
+      }
+    },
+    {
+      "kind": "verified-wager-book",
+      "time_ms": 1791975202766,
+      "network_event_index": 80,
+      "expected_book": {
+        "Banker": 25,
+        "Player": 1,
+        "Tie": 1,
+        "SuperSix": 1
+      }
+    }
+  ],
+  "restored_footer": {
+    "label": "LAST WIN",
+    "value": 2,
+    "meaning": "Gross return, not active principal"
+  },
+  "actual_game_artifact": {
+    "url": {
+      "origin": "https://static.egcdn.com",
+      "path": "/frontend/evo/r3/js/rngbaccara.regular.2a68c59a.js"
+    },
+    "status": 200,
+    "target_id": "C5CCC9BB429A8B0A4615B9C6A3E99CDB",
+    "file": "cdn/ac5702bb091187b9281c1e4d01a9d32f3d32e35a98a559483b25c29d5acf7b18.js",
+    "bytes": 849203,
+    "sha256": "ac5702bb091187b9281c1e4d01a9d32f3d32e35a98a559483b25c29d5acf7b18",
+    "producer": "passive Network.getResponseBody"
+  },
+  "source_frames": 1233,
+  "game_frames": 1227,
+  "script_records": 21,
+  "motion": {
+    "reduced_motion": "no-preference",
+    "service_workers": "browser-default-allowed",
+    "diagnostic_logger": false,
+    "REA_inspector": false,
+    "clock": "recorder arrival; browser metadata retained separately",
+    "median_arrival_gap_ms": 52.0,
+    "max_arrival_gap_ms": 1367,
+    "exact_render_cadence_claim": false
+  },
+  "REA": {
+    "installed_version": "6.2.0",
+    "source_docs_version": "6.4.0",
+    "target_discovery": {
+      "path": "research/evidence/baccarat/rea-no-commission-mixed-20261014-v3/baseline-REA-discovery.json",
+      "sha256": "b1464fc8aeabdb6037b5e5299c3dde6b5ad1ec58e3ba17243a2b257680364e08"
+    },
+    "static_analysis_reuse": {
+      "path": "research/evidence/baccarat/rea-no-commission-mixed-20261014-v1/REA-game-analysis.json",
+      "sha256": "fb8650950568c166e29cf85491f1c85ac107e87ed0509d3f0812944f23c58f12",
+      "scope": "Exact byte-identical full game bundle; shared imports omitted; partial application graph"
+    },
+    "iframe_listener_diagnostic": "Separate diagnostic attempt rejected target_not_allowed; no runtime path closure"
+  },
+  "fixture": {
+    "path": "games/baccarat/fixtures/ordinary-no-commission-four-target-2a68c59a.json",
+    "sha256": "1682b159bdfde704219ceab09f871050bb90f6cf6c18bfe06571ac37f6f5138c"
+  },
+  "failed_predecessor": {
+    "path": "research/evidence/baccarat/rea-no-commission-mixed-20261014-v2",
+    "paid_rounds": 0,
+    "scope": "Four acknowledgements; subsequent PlayerPair unacknowledged",
+    "failure": {
+      "error": "Intended wager not acknowledged: G PlayerPair1 at freshly inspected side region",
+      "time_ms": 1791975032237
+    },
+    "recording_sha256": "0cea33a93870796c418bcc97db4a0ec2771b2e3d4ff8a4925e46e0274d21896f",
+    "owned_cleanup": {
+      "browser_pid": 957797,
+      "browser_exit": 0,
+      "owned_process_terminal": true
+    }
+  },
+  "diagnostic_index": "games/validation/catalog-comparison/baccarat-g-pointer-diagnostic.json",
+  "owned_cleanup": {
+    "browser_pid": 959192,
+    "browser_exit": 0,
+    "owned_process_terminal": true
+  },
+  "limitations": [
+    "Only G; H-L and unseen payouts remain independent and open",
+    "Banker score6 on a losing hand does not witness half-pay Banker6 or winning Super6",
+    "Post-wager1 telemetry despite25 visual selection is unresolved; native selects1 explicitly",
+    "Initial four historical rounds/roads are not reconstructed",
+    "Sparse reviewed source frames bracket choreography; no source-exact timing certification",
+    "No server RNG or production authority recovered"
+  ],
+  "private_records": [
+    {
+      "path": "research/evidence/baccarat/rea-no-commission-mixed-20261014-v3/recording.json",
+      "sha256": "0dc009e69fcdf31580f230f7aee5be5ef88bbc3f5d888ddd14d5c9d237ab3fcb"
+    },
+    {
+      "path": "research/evidence/baccarat/rea-no-commission-mixed-20261014-v3/network.json",
+      "sha256": "b2a8fbb633d32fcaf8a30a72613355916387eeaf5338c2c070a04e9cb84a921e"
+    },
+    {
+      "path": "research/evidence/baccarat/rea-no-commission-mixed-20261014-v3/g-four-target-hand-protocol.json",
+      "sha256": "2a4bbb7a08b6da4eb58abe5955c2b9e42bed967a711355585b693a3949ede588"
+    },
+    {
+      "path": "research/evidence/baccarat/rea-no-commission-mixed-20261014-v3/g-restored974.json",
+      "sha256": "ae6713259e5f24fe63ac18d90248a0d6c8883777484e26ace1d64d497354f95e"
+    },
+    {
+      "path": "research/evidence/baccarat/rea-no-commission-mixed-20261014-v3/g-repeat-debit.json",
+      "sha256": "10c544395f06f62b52bc98dfafbe643f804b28643c07e936570b3053ae3738a7"
+    },
+    {
+      "path": "research/evidence/baccarat/rea-no-commission-mixed-20261014-v3/g-undo-refund.json",
+      "sha256": "019afbd57801c540c5e0b960f09bf4db6a3e4057c1856dc450618b6c60d84f07"
+    },
+    {
+      "path": "research/evidence/baccarat/rea-no-commission-mixed-20261014-v3/ordinary-mixed-review.json",
+      "sha256": "7ba419f086cb5bf756366153372a8c784172b3563e03b83851a51493ce61c65a"
+    },
+    {
+      "path": "research/evidence/baccarat/rea-no-commission-mixed-20261014-v3/ordinary-mixed-review.png",
+      "sha256": "bb02f225a6f22bc70e499361488097fded7c0fead245d3e26379403b1b557670"
+    },
+    {
+      "path": "research/evidence/baccarat/rea-no-commission-mixed-20261014-v3/owned-browser-cleanup.json",
+      "sha256": "75e44562ae51ce097197073c87419612f4713d31d52ccdcc11cd3ea204e9ac33"
+    }
+  ]
+}

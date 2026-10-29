@@ -1,0 +1,210 @@
+{
+  "candidate": {
+    "binary_sha256": "f22efeb8a729e8038e15563ae890922f5d2fb165e8a69807f211609cc8e8db9a",
+    "source_and_tests_digest": "51356c2285ea73985f7a19ff0da1f489bc8c0c2b1a854bab2b250d3ed6dc11f2",
+    "implemented_game_ids": [
+      "craps",
+      "baccarat",
+      "lightning-baccarat",
+      "blackjack",
+      "xxxtreme-lightning-roulette",
+      "american-roulette",
+      "golden-wealth-baccarat"
+    ],
+    "named_tests": 89,
+    "commands": [
+      {
+        "command": "cargo test --locked --offline",
+        "exit_code": 0,
+        "retained_log": "research/evidence/terminal/suite-catalog-v4/cargo-test.log",
+        "log_sha256": "ff9cb7b638554774f2d57a4fd17c44c722fd28b691bf12280e004499e73ed103"
+      },
+      {
+        "command": "cargo clippy --locked --offline --all-targets -- -D warnings",
+        "exit_code": 0,
+        "retained_log": "research/evidence/terminal/suite-catalog-v4/cargo-clippy.log",
+        "log_sha256": "63ab6f127cf6d1f138966ba5c3d55569696df464fe24a7088034a753c79bc47e"
+      },
+      {
+        "command": "cargo build --locked --offline --bin evolution-terminal",
+        "exit_code": 0,
+        "retained_log": "research/evidence/terminal/suite-catalog-v4/cargo-build.log",
+        "log_sha256": "dd621e9ff7c9eac161c730aa8a79332dd68698435a7a84d044d9ad39dfa1f5d2"
+      }
+    ],
+    "git_state": "uncommitted; no candidate Git SHA"
+  },
+  "status": "failed-packaged-admission",
+  "process_scenarios": [
+    {
+      "scenario_id": "baccarat-player-capture",
+      "exit": {
+        "code": 0,
+        "signal": 0,
+        "reason": "exited"
+      },
+      "sha256": "8ffb7d03e4f91e08e49d84b4e3ff161ec1dfeafc456df42ec1a108dd44239431",
+      "evidence_id": "ev_b988b5ba7ee8466968ef69242efbb39f76c07f1c9634a7a01086741fb5300e2e",
+      "frames": 105
+    },
+    {
+      "scenario_id": "compact-reduced-controls",
+      "exit": {
+        "code": 0,
+        "signal": 0,
+        "reason": "exited"
+      },
+      "sha256": "b8e8660c89d6ca77406a32e840ce51011fd6bdbe3f972a8aa6113989eb9c3227",
+      "evidence_id": "ev_0088684bb7970cec357cb8e102647f58a8225177877d456b38365d1194c0edc1",
+      "frames": 65
+    },
+    {
+      "scenario_id": "craps-mixed-capture",
+      "exit": {
+        "code": 1,
+        "signal": 0,
+        "reason": "exited"
+      },
+      "sha256": "f4eafe75a9b486acaa9089f3031b4450e12e14dbb298f6672091209d20e4f9ae",
+      "evidence_id": "ev_307052b878e1e331e368b9f7c2701c65bc6ec71b87f918056107394ea02b9499",
+      "frames": 1
+    },
+    {
+      "scenario_id": "native-american-roulette-capture",
+      "exit": {
+        "code": 0,
+        "signal": 0,
+        "reason": "exited"
+      },
+      "sha256": "10cdfe41fc2c31f82406c0062ed81d370d1f347e76cd9f506b46df28851a4713",
+      "evidence_id": "ev_96322b705a35303a73a21c602c32ef957b1b19b315f7fbbea4f0367020c12db7",
+      "frames": 143
+    },
+    {
+      "scenario_id": "native-blackjack-capture",
+      "exit": {
+        "code": 0,
+        "signal": 0,
+        "reason": "exited"
+      },
+      "sha256": "f92b05900da47933a84c296c7a3351c031d380ada7b16e35fcf1551fe50d016e",
+      "evidence_id": "ev_242b6161c5329e9a73eb0e4afa5c854b75f925b848b9d2186517f756ffb6abfa",
+      "frames": 111
+    },
+    {
+      "scenario_id": "native-golden-wealth-baccarat-capture",
+      "exit": {
+        "code": 0,
+        "signal": 0,
+        "reason": "exited"
+      },
+      "sha256": "49be2fd6ffb6dd7286f8ddc65bf3a8ab31c389c101123bf6e4ae7fcd2bb3ab40",
+      "evidence_id": "ev_485ab13a31785066deb8f05e47c5ba574f081c61707d810e7bc9aae90896728b",
+      "frames": 258
+    },
+    {
+      "scenario_id": "native-lightning-baccarat-capture",
+      "exit": {
+        "code": 0,
+        "signal": 0,
+        "reason": "exited"
+      },
+      "sha256": "7c883b95dd9fcdd657debe8e1368ef3f611be81c13070a990d0364d40ed83235",
+      "evidence_id": "ev_81ef6d564d012aecd7e08a7a2d653393c0cd5b3f2f921fdd5747fb1b59bfc42c",
+      "frames": 230
+    },
+    {
+      "scenario_id": "native-xxxtreme-lightning-roulette-capture",
+      "exit": {
+        "code": 0,
+        "signal": 0,
+        "reason": "exited"
+      },
+      "sha256": "59eb451402ac12d4e7a9e68cceee046de96e3e57c06c33c14202cde69b0bce47",
+      "evidence_id": "ev_71731a3886793fcf71a5eb6793d82c2dbfa51cbb9786f9622e18e5a6331b416c",
+      "frames": 134
+    },
+    {
+      "scenario_id": "ordinary-seven-loss-5",
+      "exit": {
+        "code": 1,
+        "signal": 0,
+        "reason": "exited"
+      },
+      "sha256": "63431664ddf7f920525f33e8439e8ec70896ae3fa7fafd8f605f6a15b8fa9436",
+      "evidence_id": "ev_0b8f5db554d7c2acdcc03bc1a0ebc52b0d2614b4b5bcda913e5db943a211ade3",
+      "frames": 1
+    },
+    {
+      "scenario_id": "small-interrupt",
+      "exit": {
+        "code": 0,
+        "signal": 0,
+        "reason": "exited"
+      },
+      "sha256": "c8271c972f21135cf77df70eb3fda48c45e1aa3876ef5980dd41450cfe944677",
+      "evidence_id": "ev_3af381fa306cd2628aeefa00bfa4d26fecc5822bfe2e9dd1d72345fc9d33b293",
+      "frames": 23
+    },
+    {
+      "scenario_id": "suite-baccarat-mixed",
+      "exit": {
+        "code": 0,
+        "signal": 0,
+        "reason": "exited"
+      },
+      "sha256": "751d80a6860f105d1389860116f778f05237db41d980f3ec037fca497b701bee",
+      "evidence_id": "ev_539826c2e484f1a71fdb8767a3eef5d5677c1ecbffe67aa42b379f8ac6dc3434",
+      "frames": 176
+    },
+    {
+      "scenario_id": "suite-keyboard-menus",
+      "exit": {
+        "code": 0,
+        "signal": 0,
+        "reason": "exited"
+      },
+      "sha256": "c5045a848802197733fb4d71f6211913572a3de9f2a8c01feaffc1692603e919",
+      "evidence_id": "ev_2e46c958515eb94ba6c51cd95360cdc9993810be9e0b7b3f90cb2f3f5ccfcc58",
+      "frames": 84
+    },
+    {
+      "scenario_id": "suite-theme-persists",
+      "exit": {
+        "code": 0,
+        "signal": 0,
+        "reason": "exited"
+      },
+      "sha256": "99ab792b4d27e4a8bfba2a559698a732dd9a64db9e3180d2077b8fb311f27cec",
+      "evidence_id": "ev_9fbd0d7f5db16713892199a04490a6dd2fdb207e9a31a7946663d6470b29e81d",
+      "frames": 104
+    },
+    {
+      "scenario_id": "wide-mouse-ctrlc",
+      "exit": {
+        "code": 0,
+        "signal": 0,
+        "reason": "exited"
+      },
+      "sha256": "03518bff5c9e82b5986d79e445ce601500aeb5845732dd6f90dcf3b74d831de8",
+      "evidence_id": "ev_1269b0b793ade8cf910f98a2e7acca1cb03962a4c3e346c3c2288cbc8cd5f22b",
+      "frames": 15
+    },
+    {
+      "scenario_id": "wide-play-resize-quit-complete",
+      "exit": {
+        "code": 0,
+        "signal": 0,
+        "reason": "exited"
+      },
+      "sha256": "51dbd9477e4016eedd7b40ccf9125d26a1c34ebece3bbab3ae94f49716606b1a",
+      "evidence_id": "ev_da3c9630e2bfd176aa87b7df0076755a017d52a0545d4410dc77b06341f00dff",
+      "frames": 74
+    }
+  ],
+  "failure": "Two Craps fixtures lacked required explicit game_id; runner previously checked wrapper errors only. Source and fixture corrections require a new candidate.",
+  "independent_pty_cases": 32,
+  "independent_pty_passed": 32,
+  "theme_restart": "saved retro and fresh process SVG restored its palette; scoped check passed",
+  "private_evidence_run": "research/evidence/terminal/suite-catalog-v4"
+}

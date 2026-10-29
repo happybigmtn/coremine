@@ -1,0 +1,86 @@
+{
+  "executable": "/home/r/Coding/Evolution/target/debug/evolution-terminal",
+  "arguments": [
+    "--game",
+    "craps",
+    "--replay",
+    "games/craps/fixtures/ordinary-dontpass8-odds-three-round-loss-6bbff499.json",
+    "--theme",
+    "casino",
+    "--reduced-motion"
+  ],
+  "working_directory": "/home/r/Coding/Evolution",
+  "environment": {
+    "TERM": "xterm-256color",
+    "COLORTERM": "truecolor",
+    "XDG_CONFIG_HOME": "/home/r/Coding/Evolution/research/evidence/terminal/craps-dark-odds-v1/config-loss-132-reduced",
+    "NO_COLOR": ""
+  },
+  "terminal": {
+    "columns": 132,
+    "rows": 40,
+    "scrollback": 100
+  },
+  "events": [
+    {
+      "at_ms": 250,
+      "type": "input",
+      "data": "bdp\r"
+    },
+    {
+      "at_ms": 750,
+      "type": "input",
+      "data": " "
+    },
+    {
+      "at_ms": 4000,
+      "type": "input",
+      "data": "o\r"
+    },
+    {
+      "at_ms": 4500,
+      "type": "input",
+      "data": "\u001b"
+    },
+    {
+      "at_ms": 5100,
+      "type": "input",
+      "data": " "
+    },
+    {
+      "at_ms": 8200,
+      "type": "input",
+      "data": " "
+    },
+    {
+      "at_ms": 11200,
+      "type": "input",
+      "data": "v"
+    },
+    {
+      "at_ms": 12000,
+      "type": "input",
+      "data": "\u001b"
+    },
+    {
+      "at_ms": 12400,
+      "type": "input",
+      "data": " "
+    },
+    {
+      "at_ms": 13000,
+      "type": "input",
+      "data": "q"
+    }
+  ],
+  "timeout_ms": 20000,
+  "idle_timeout_ms": 20000,
+  "settle_ms": 150,
+  "limits": {
+    "output_bytes": 30000000,
+    "files": 100,
+    "file_bytes": 1000000,
+    "processes": 100,
+    "filesystem_depth": 2
+  }
+}

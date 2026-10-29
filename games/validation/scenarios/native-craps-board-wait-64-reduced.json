@@ -1,0 +1,86 @@
+{
+  "executable": "/home/r/Coding/Evolution/target/debug/evolution-terminal",
+  "arguments": [
+    "--game",
+    "craps",
+    "--replay",
+    "games/craps/fixtures/ordinary-off-board-pass6-mixed-wait-6bbff499.json",
+    "--theme",
+    "casino",
+    "--reduced-motion"
+  ],
+  "working_directory": "/home/r/Coding/Evolution",
+  "environment": {
+    "TERM": "xterm-256color",
+    "COLORTERM": "truecolor",
+    "XDG_CONFIG_HOME": "/home/r/Coding/Evolution/research/evidence/terminal/craps-board-wait-v1/config-native-craps-board-wait-64-reduced",
+    "NO_COLOR": ""
+  },
+  "terminal": {
+    "columns": 64,
+    "rows": 22,
+    "scrollback": 100
+  },
+  "events": [
+    {
+      "at_ms": 250,
+      "type": "input",
+      "data": "bw4\r"
+    },
+    {
+      "at_ms": 650,
+      "type": "input",
+      "data": "bw6\r"
+    },
+    {
+      "at_ms": 1050,
+      "type": "input",
+      "data": "bl5\r"
+    },
+    {
+      "at_ms": 1450,
+      "type": "input",
+      "data": "bh8\r"
+    },
+    {
+      "at_ms": 1850,
+      "type": "input",
+      "data": "bp\r"
+    },
+    {
+      "at_ms": 2500,
+      "type": "input",
+      "data": " "
+    },
+    {
+      "at_ms": 6000,
+      "type": "input",
+      "data": " "
+    },
+    {
+      "at_ms": 9500,
+      "type": "input",
+      "data": " "
+    },
+    {
+      "at_ms": 13000,
+      "type": "input",
+      "data": " "
+    },
+    {
+      "at_ms": 13750,
+      "type": "input",
+      "data": "q"
+    }
+  ],
+  "timeout_ms": 22000,
+  "idle_timeout_ms": 22000,
+  "settle_ms": 150,
+  "limits": {
+    "output_bytes": 30000000,
+    "files": 100,
+    "file_bytes": 1000000,
+    "processes": 100,
+    "filesystem_depth": 2
+  }
+}

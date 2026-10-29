@@ -1,0 +1,79 @@
+npm notice run edge-web@0.1.0 build
+npm notice run vite build && node scripts/check-bundle.mjs dist && node scripts/budget.mjs dist --sound > dist-budget.json
+(!) Your Vite config uses features that are unsupported by `configLoader: 'native'`, which is planned to become the default in a future major version of Vite:
+  - import "./journeys/wait" without a file extension (vite.config.ts:2:25). Add the file extension
+Set `VITE_CONFIG_NATIVE_IGNORE_WARNING=true` to suppress this warning.
+vite v8.3.4 building client environment for production...
+transforming...
+✓ 219 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/index.html                                        0.67 kB │ gzip:  0.37 kB
+dist/assets/dmserif-DB2erGUC.json                      1.73 kB │ gzip:  0.55 kB
+dist/.vite/manifest.json                              11.96 kB │ gzip:  1.74 kB
+dist/assets/dmserif-BoNdLLhM.png                      21.96 kB
+dist/assets/inter-400-C38fXH4l.woff2                  23.66 kB
+dist/assets/inter-500-Cerq10X2.woff2                  24.27 kB
+dist/assets/inter-700-Yt3aPRUw.woff2                  24.35 kB
+dist/assets/inter-600-LgqL8muc.woff2                  24.45 kB
+dist/assets/dm-serif-display-400-C5_t9oOD.woff2       24.74 kB
+dist/assets/warm_bar_512-Ctv8cpdv.hdr                384.15 kB
+dist/assets/cards-vaQofaZW.css                         0.42 kB │ gzip:  0.28 kB
+dist/assets/layer-KfhWcbaB.css                         0.96 kB │ gzip:  0.49 kB
+dist/assets/Lobby-SN-xWSKB.css                         4.80 kB │ gzip:  1.32 kB
+dist/assets/blackjack-2gcml7iS.css                     6.90 kB │ gzip:  1.94 kB
+dist/assets/craps-Da36oV_U.css                         7.76 kB │ gzip:  2.09 kB
+dist/assets/baccarat-GlMBkNt_.css                      7.94 kB │ gzip:  2.12 kB
+dist/assets/american-roulette-CWu6qLVy.css            10.21 kB │ gzip:  2.78 kB
+dist/assets/lightning-baccarat-wJ4Kb2vv.css           22.31 kB │ gzip:  4.79 kB
+dist/assets/index-CDHUFrsJ.css                        54.91 kB │ gzip: 10.52 kB
+dist/assets/dragon-tiger-BfN_oynC.js                   0.03 kB │ gzip:  0.05 kB
+dist/assets/dream-catcher-BfN_oynC.js                  0.03 kB │ gzip:  0.05 kB
+dist/assets/golden-wealth-baccarat-BfN_oynC.js         0.03 kB │ gzip:  0.05 kB
+dist/assets/lightning-blackjack-BfN_oynC.js            0.03 kB │ gzip:  0.05 kB
+dist/assets/mega-ball-BfN_oynC.js                      0.03 kB │ gzip:  0.05 kB
+dist/assets/xxxtreme-lightning-roulette-BfN_oynC.js    0.03 kB │ gzip:  0.05 kB
+dist/assets/guide-unit-1DSOkfHV.js                     0.06 kB │ gzip:  0.08 kB
+dist/assets/stacks-DFpVBYHP.js                         0.38 kB │ gzip:  0.26 kB
+dist/assets/rig-m6oKb9IJ.js                            0.55 kB │ gzip:  0.31 kB
+dist/assets/projection-BN6I5OJO.js                     1.01 kB │ gzip:  0.57 kB
+dist/assets/voices-DE_tFdQg.js                         2.03 kB │ gzip:  0.86 kB
+dist/assets/chips-BxkeXbnf.js                          2.08 kB │ gzip:  1.00 kB
+dist/assets/voices-28Vb-nRo.js                         2.45 kB │ gzip:  1.17 kB
+dist/assets/hooks-CN-8wRQf.js                          2.98 kB │ gzip:  1.33 kB
+dist/assets/host-M0v9eMX9.js                           3.17 kB │ gzip:  1.26 kB
+dist/assets/sound-engine-BW9EeuOi.js                   3.20 kB │ gzip:  1.39 kB
+dist/assets/guide-BC-03SDW.js                          3.34 kB │ gzip:  1.45 kB
+dist/assets/Lobby-D9YvLDNA.js                          3.82 kB │ gzip:  1.71 kB
+dist/assets/build-BC8JHnAm.js                          4.41 kB │ gzip:  2.33 kB
+dist/assets/layer-CbRsAxXp.js                          5.01 kB │ gzip:  2.29 kB
+dist/assets/voices-C9mfe4Ou.js                         5.67 kB │ gzip:  2.30 kB
+dist/assets/rig-DaPCCyyY.js                            8.77 kB │ gzip:  3.86 kB
+dist/assets/cards-Bc20aoD_.js                          9.03 kB │ gzip:  3.82 kB
+dist/assets/preact-CGLFIpUj.js                        10.93 kB │ gzip:  4.66 kB
+dist/assets/table-CEuJDboq.js                         12.64 kB │ gzip:  5.29 kB
+dist/assets/baccarat-DpLqlp_a.js                      15.90 kB │ gzip:  5.86 kB
+dist/assets/build-Cth3f15a.js                         16.98 kB │ gzip:  7.19 kB
+dist/assets/build-yJheTvC1.js                         22.99 kB │ gzip:  9.56 kB
+dist/assets/craps-CVRKuCzy.js                         33.23 kB │ gzip: 12.05 kB
+dist/assets/blackjack-pLX3vYFj.js                     43.19 kB │ gzip: 17.69 kB
+dist/assets/american-roulette-OWIqQxUr.js             46.82 kB │ gzip: 17.62 kB
+dist/assets/lightning-baccarat-D5Tlsur0.js            62.30 kB │ gzip: 22.65 kB
+dist/assets/table-kFHM2vuM.js                        129.88 kB │ gzip: 43.98 kB
+dist/assets/three.core-DrTkb6ZX.js                   232.32 kB │ gzip: 64.21 kB
+dist/assets/webgl-DQ4xp96p.js                        352.78 kB │ gzip: 84.93 kB
+
+✓ built in 415ms
+check-bundle: 48 files clean
+budget: lobby 0.69 MB raw (0.43 MB brotli); budget 6 MB per first load
+budget: american-roulette: flat 0.75 MB, 3D 1.42 MB raw (0.63 MB brotli)
+budget: baccarat: flat 0.72 MB, 3D 1.34 MB raw (0.57 MB brotli)
+budget: blackjack: flat 0.98 MB, 3D 0.98 MB raw (0.50 MB brotli)
+budget: craps: flat 0.72 MB, 3D 0.72 MB raw (0.44 MB brotli)
+budget: dragon-tiger: flat 0.68 MB, 3D 0.68 MB raw (0.42 MB brotli)
+budget: dream-catcher: flat 0.68 MB, 3D 0.68 MB raw (0.42 MB brotli)
+budget: golden-wealth-baccarat: flat 0.68 MB, 3D 0.68 MB raw (0.42 MB brotli)
+budget: lightning-baccarat: flat 0.78 MB, 3D 1.45 MB raw (0.62 MB brotli)
+budget: lightning-blackjack: flat 0.68 MB, 3D 0.68 MB raw (0.42 MB brotli)
+budget: mega-ball: flat 0.68 MB, 3D 0.68 MB raw (0.42 MB brotli)
+budget: xxxtreme-lightning-roulette: flat 0.68 MB, 3D 0.68 MB raw (0.42 MB brotli)

@@ -1,0 +1,664 @@
+{
+  "schema_version": 1,
+  "id": "standard-baccarat-mixed-followup-001",
+  "game": "baccarat",
+  "classification": "ordinary-placement-capture-with-unsubmitted-expired-book",
+  "completion": {
+    "capture": "partial-four-accepted-targets-zero-rounds",
+    "specification": "partial-placement-and-expiry-journey",
+    "terminal_validation": "not-run",
+    "engine_integration": "not-performed"
+  },
+  "scope": {
+    "maximum_active_browser_minutes": 15,
+    "maximum_profiles": 2,
+    "maximum_actual_rounds": 6,
+    "profiles_used": 1,
+    "actual_rounds_submitted": 0,
+    "actual_rounds_settled": 0,
+    "cdp_port": 9358,
+    "profile_born_utc": "2026-10-13T04:17:00.975565Z",
+    "browser_stopped_and_port_closed_confirmed_utc": "2026-10-13T04:29:27Z",
+    "upper_bound_browser_seconds": 746.025,
+    "stop_reason": "native-session-expired-before-fifth-target; root-instructed-no-new-profile"
+  },
+  "tool_boundary": {
+    "installed_rea_version": "6.2.0",
+    "newer_source_version": "6.4.0",
+    "installed_schemas": [
+      {
+        "path": "research/evidence/catalog-comparison/baccarat-mixed/rea-6.2-browser-scenario-schema.js",
+        "sha256": "3a9058807797950ed3d5a7d95387690edf5d1fee01ed9f9722b1c2d31122179d"
+      },
+      {
+        "path": "research/evidence/catalog-comparison/baccarat-mixed/rea-6.2-browser-values-schema.js",
+        "sha256": "8b76f72390bb37a93d604d1a444da7dc739d1a62838918d9c1e90327606f2ea9"
+      }
+    ],
+    "scenario_coordinate_drag_actions": false,
+    "installed_reduced_motion_default": "reduce",
+    "acquisition": "companion-Playwright-native-input-plus-passive-CDP; no REA observation result generated in this followup"
+  },
+  "actual_client": {
+    "iframe": {
+      "origin": "https://showcase.evo-games.com",
+      "path": "/frontend/evo/r2/"
+    },
+    "native_table_label": "First Person Baccarat A",
+    "mode": "Commission",
+    "client_version": "14.20260907.160426-98c165e0",
+    "game_script": {
+      "url": {
+        "origin": "https://static.egcdn.com",
+        "path": "/frontend/evo/r2/js/rngbaccara.regular.f73e7557.js"
+      },
+      "status": 200,
+      "file": "cdn/61bd704692d9676293532420b9bef9dfd7f826cbade8317ff7614475f8fc9f59.js",
+      "bytes": 848899,
+      "sha256": "61bd704692d9676293532420b9bef9dfd7f826cbade8317ff7614475f8fc9f59",
+      "producer": "passive Network.getResponseBody"
+    },
+    "captured_unique_cdn_scripts": 18,
+    "cdn_sources": [
+      {
+        "url": {
+          "origin": "https://static.egcdn.com",
+          "path": "/frontend/evo/r2/js/promotions.5f601da3.js"
+        },
+        "status": 200,
+        "file": "cdn/4774a132470cbe9b845d7daf8befe4b145ba0073b71e0a4185f1582736747599.js",
+        "bytes": 7789,
+        "sha256": "4774a132470cbe9b845d7daf8befe4b145ba0073b71e0a4185f1582736747599",
+        "producer": "passive Network.getResponseBody"
+      },
+      {
+        "url": {
+          "origin": "https://static.egcdn.com",
+          "path": "/frontend/evo/r2/js/vendor.96edc5b8.js"
+        },
+        "status": 200,
+        "file": "cdn/f12e37714db70a0b5bdc1383096aa8520de94ed6308cc3834f205ff9584e705d.js",
+        "bytes": 407504,
+        "sha256": "f12e37714db70a0b5bdc1383096aa8520de94ed6308cc3834f205ff9584e705d",
+        "producer": "passive Network.getResponseBody"
+      },
+      {
+        "url": {
+          "origin": "https://static.egcdn.com",
+          "path": "/frontend/evo/r2/js/commons.10c9b41f.js"
+        },
+        "status": 200,
+        "file": "cdn/6de9ab8cb7082d88b3ad950aa2de7151d364a9b7e7c68f56b7e359195bc42f3a.js",
+        "bytes": 2499414,
+        "sha256": "6de9ab8cb7082d88b3ad950aa2de7151d364a9b7e7c68f56b7e359195bc42f3a",
+        "producer": "passive Network.getResponseBody"
+      },
+      {
+        "url": {
+          "origin": "https://static.egcdn.com",
+          "path": "/frontend/sound-tech/ecas-distribution/provider.3746b8f0.js"
+        },
+        "status": 200,
+        "file": "cdn/3746b8f0ddd6ee878d1855d2ac34d49d0cd39c52f86fcad89e74bc8b22863284.js",
+        "bytes": 257415,
+        "sha256": "3746b8f0ddd6ee878d1855d2ac34d49d0cd39c52f86fcad89e74bc8b22863284",
+        "producer": "passive Network.getResponseBody"
+      },
+      {
+        "url": {
+          "origin": "https://static.egcdn.com",
+          "path": "/frontend/evo/r2/js/rngbaccara.regular.f73e7557.js"
+        },
+        "status": 200,
+        "file": "cdn/61bd704692d9676293532420b9bef9dfd7f826cbade8317ff7614475f8fc9f59.js",
+        "bytes": 848899,
+        "sha256": "61bd704692d9676293532420b9bef9dfd7f826cbade8317ff7614475f8fc9f59",
+        "producer": "passive Network.getResponseBody"
+      },
+      {
+        "url": {
+          "origin": "https://static.egcdn.com",
+          "path": "/frontend/evo/r2/js/commons.rng.bafa111f.js"
+        },
+        "status": 200,
+        "file": "cdn/6a7c0e2a7d50c3e96c3b0691abc0be612f1df34633e78227d06f64da33353143.js",
+        "bytes": 2320170,
+        "sha256": "6a7c0e2a7d50c3e96c3b0691abc0be612f1df34633e78227d06f64da33353143",
+        "producer": "passive Network.getResponseBody"
+      },
+      {
+        "url": {
+          "origin": "https://static.egcdn.com",
+          "path": "/frontend/evo/r2/js/695.0faf6ec0.js"
+        },
+        "status": 200,
+        "file": "cdn/cd89faeebc09848bbc5d53b24882e4dbfb6cdf13316a7d4eef52a0436e42fe31.js",
+        "bytes": 18492,
+        "sha256": "cd89faeebc09848bbc5d53b24882e4dbfb6cdf13316a7d4eef52a0436e42fe31",
+        "producer": "passive Network.getResponseBody"
+      },
+      {
+        "url": {
+          "origin": "https://static.egcdn.com",
+          "path": "/frontend/evo/r2/js/63.6f4ad399.js"
+        },
+        "status": 200,
+        "file": "cdn/6b5f432acba40a728b23088fc63bb6ca9e3d18736a2ef1b4f7b89cfd9debc514.js",
+        "bytes": 25569,
+        "sha256": "6b5f432acba40a728b23088fc63bb6ca9e3d18736a2ef1b4f7b89cfd9debc514",
+        "producer": "passive Network.getResponseBody"
+      },
+      {
+        "url": {
+          "origin": "https://static.egcdn.com",
+          "path": "/frontend/evo/r2/js/725.d1d892f6.js"
+        },
+        "status": 200,
+        "file": "cdn/3b800a8dabaa7a036bad714dab6a4e8e7540cf9e1cc139666e47e487c326cd01.js",
+        "bytes": 113546,
+        "sha256": "3b800a8dabaa7a036bad714dab6a4e8e7540cf9e1cc139666e47e487c326cd01",
+        "producer": "passive Network.getResponseBody"
+      },
+      {
+        "url": {
+          "origin": "https://static.egcdn.com",
+          "path": "/frontend/evo/r2/js/532.517aec43.js"
+        },
+        "status": 200,
+        "file": "cdn/3f5b1b43561b9800f7650bc6372d47d04cd29f49fa5ec4631646bc0571e793be.js",
+        "bytes": 7518,
+        "sha256": "3f5b1b43561b9800f7650bc6372d47d04cd29f49fa5ec4631646bc0571e793be",
+        "producer": "passive Network.getResponseBody"
+      },
+      {
+        "url": {
+          "origin": "https://static.egcdn.com",
+          "path": "/frontend/evo/r2/js/686.6edaee26.js"
+        },
+        "status": 200,
+        "file": "cdn/273b5bce1d43edf423b457c761b9985ad03cfb01a5b6ab0f946c2ca76e4107c0.js",
+        "bytes": 48363,
+        "sha256": "273b5bce1d43edf423b457c761b9985ad03cfb01a5b6ab0f946c2ca76e4107c0",
+        "producer": "passive Network.getResponseBody"
+      },
+      {
+        "url": {
+          "origin": "https://static.egcdn.com",
+          "path": "/frontend/evo/r2/js/962.71a04934.js"
+        },
+        "status": 200,
+        "file": "cdn/83932502af57693c2790ab31edcad497d7fe5e8f0a0043949197ac27e3fd7df1.js",
+        "bytes": 240946,
+        "sha256": "83932502af57693c2790ab31edcad497d7fe5e8f0a0043949197ac27e3fd7df1",
+        "producer": "passive Network.getResponseBody"
+      },
+      {
+        "url": {
+          "origin": "https://static.egcdn.com",
+          "path": "/frontend/evo/r2/js/229.c57e4783.js"
+        },
+        "status": 200,
+        "file": "cdn/4d4e872ddf87c8147547c1d12c202f933bc7d514002fb351e9e4c754c7795dab.js",
+        "bytes": 3448,
+        "sha256": "4d4e872ddf87c8147547c1d12c202f933bc7d514002fb351e9e4c754c7795dab",
+        "producer": "passive Network.getResponseBody"
+      },
+      {
+        "url": {
+          "origin": "https://static.egcdn.com",
+          "path": "/frontend/evo/r2/js/760.ce198779.js"
+        },
+        "status": 200,
+        "file": "cdn/2c9dda0753dd03911a20e9a182dcb549dbc7d88be79d503f6dc6a06ecd826561.js",
+        "bytes": 12507,
+        "sha256": "2c9dda0753dd03911a20e9a182dcb549dbc7d88be79d503f6dc6a06ecd826561",
+        "producer": "passive Network.getResponseBody"
+      },
+      {
+        "url": {
+          "origin": "https://static.egcdn.com",
+          "path": "/frontend/evo/r2/js/349.26655511.js"
+        },
+        "status": 200,
+        "file": "cdn/f0f5d928732024a567d8e95330f5fa574daa48c795abdfb8d26fd527adeb50d0.js",
+        "bytes": 577,
+        "sha256": "f0f5d928732024a567d8e95330f5fa574daa48c795abdfb8d26fd527adeb50d0",
+        "producer": "passive Network.getResponseBody"
+      },
+      {
+        "url": {
+          "origin": "https://static.egcdn.com",
+          "path": "/frontend/evo/r2/js/281.406255a9.js"
+        },
+        "status": 200,
+        "file": "cdn/21705b42c77585df88307ef4ab133551d1c31843258aac8e77a4641850aa4492.js",
+        "bytes": 743,
+        "sha256": "21705b42c77585df88307ef4ab133551d1c31843258aac8e77a4641850aa4492",
+        "producer": "passive Network.getResponseBody"
+      },
+      {
+        "url": {
+          "origin": "https://static.egcdn.com",
+          "path": "/frontend/evo/r2/js/502.fd1e5ccf.js"
+        },
+        "status": 200,
+        "file": "cdn/113466e65dfd95cd9e6ac2220c4a38f39a7b55cb077c305b0ad4a582123861f9.js",
+        "bytes": 9890,
+        "sha256": "113466e65dfd95cd9e6ac2220c4a38f39a7b55cb077c305b0ad4a582123861f9",
+        "producer": "passive Network.getResponseBody"
+      },
+      {
+        "url": {
+          "origin": "https://static.egcdn.com",
+          "path": "/frontend/evo/r2/js/596.a9ac8bcf.js"
+        },
+        "status": 200,
+        "file": "cdn/7cb4106eff5a1488f1116372d20bb25395d5ad1bf5a0bb0e3150245f7c4244e7.js",
+        "bytes": 77092,
+        "sha256": "7cb4106eff5a1488f1116372d20bb25395d5ad1bf5a0bb0e3150245f7c4244e7",
+        "producer": "passive Network.getResponseBody"
+      }
+    ],
+    "chip_amounts_dollars": [],
+    "configuration_only_commission_shoes": [
+      "A",
+      "B",
+      "C",
+      "D",
+      "E",
+      "F"
+    ],
+    "configuration_only_no_commission_shoes": [
+      "G",
+      "H",
+      "I",
+      "J",
+      "K",
+      "L"
+    ],
+    "A_initial_cards_left_from_setup": 240,
+    "A_initial_visible_stats": {
+      "hands": 35,
+      "player": 18,
+      "banker": 15,
+      "tie": 2,
+      "player_pairs": 0,
+      "banker_pairs": 4
+    },
+    "A_bet_limits_from_own_setup": {
+      "EitherPair": {
+        "min": 1,
+        "max": 2500
+      },
+      "Player": {
+        "min": 1,
+        "max": 10000
+      },
+      "PerfectPair": {
+        "min": 0.5,
+        "max": 100
+      },
+      "BankerBonus": {
+        "min": 0.5,
+        "max": 500
+      },
+      "PlayerPair": {
+        "min": 1,
+        "max": 2500
+      },
+      "BankerPair": {
+        "min": 1,
+        "max": 2500
+      },
+      "PlayerBonus": {
+        "min": 0.5,
+        "max": 500
+      },
+      "Banker": {
+        "min": 1,
+        "max": 10000
+      },
+      "Tie": {
+        "min": 1,
+        "max": 2500
+      }
+    },
+    "own_visible_payouts": {
+      "Player": "1:1",
+      "Banker": "0.95:1",
+      "Tie": "8:1",
+      "PlayerPair": "11:1",
+      "BankerPair": "11:1"
+    }
+  },
+  "placement_evidence": [
+    {
+      "intended_target": "Player",
+      "stake_cents": 100,
+      "scene": "Commission A Player rectangle",
+      "canvas_bounds": {
+        "x": -29,
+        "y": 105,
+        "width": 1440,
+        "height": 810
+      },
+      "native_click_xy": [
+        351.16,
+        631.014
+      ],
+      "native_code": "BAC_Player",
+      "network_event_index": 35,
+      "native_ack_received_at": "2026-10-13T04:26:30.800Z",
+      "accepted_book_cents": {
+        "Player": 100
+      },
+      "visible_balance_after_cents": 99900,
+      "visible_total_after_cents": 100,
+      "snapshot": {
+        "path": "research/evidence/catalog-comparison/baccarat-mixed/mixed-3/player-placed.json",
+        "sha256": "af29442afd03382b224dec8ab00b04f75c1be12838012aafc9c4f4b21447693e"
+      },
+      "image": {
+        "path": "research/evidence/catalog-comparison/baccarat-mixed/mixed-3/player-placed.png",
+        "sha256": "ca4cb8ac323b7e14d4d2ea3297ce11a5247569ef492a3de180d5d79af74a833c"
+      },
+      "classification": "ordinary-unsubmitted-placement",
+      "terminal_validation": "not-run-for-this-followup"
+    },
+    {
+      "intended_target": "Banker",
+      "stake_cents": 100,
+      "scene": "Commission A Banker rectangle",
+      "canvas_bounds": {
+        "x": -29,
+        "y": 105,
+        "width": 1440,
+        "height": 810
+      },
+      "native_click_xy": [
+        990.52,
+        631.014
+      ],
+      "native_code": "BAC_Banker",
+      "network_event_index": 40,
+      "native_ack_received_at": "2026-10-13T04:26:41.293Z",
+      "accepted_book_cents": {
+        "Player": 100,
+        "Banker": 100
+      },
+      "visible_balance_after_cents": 99800,
+      "visible_total_after_cents": 200,
+      "snapshot": {
+        "path": "research/evidence/catalog-comparison/baccarat-mixed/mixed-3/banker-placed.json",
+        "sha256": "e57e902f6fcc7d75797204953637f185bb9d62d02180f4c47871a95f87553c51"
+      },
+      "image": {
+        "path": "research/evidence/catalog-comparison/baccarat-mixed/mixed-3/banker-placed.png",
+        "sha256": "d239f669e8172ee5c823616d03242c25cff33a715969e16d9edc78e5554d1b22"
+      },
+      "classification": "ordinary-unsubmitted-placement",
+      "terminal_validation": "not-run-for-this-followup"
+    },
+    {
+      "intended_target": "Tie",
+      "stake_cents": 100,
+      "scene": "Commission A Tie arch",
+      "canvas_bounds": {
+        "x": -29,
+        "y": 105,
+        "width": 1440,
+        "height": 810
+      },
+      "native_click_xy": [
+        691,
+        629.88
+      ],
+      "native_code": "BAC_Tie",
+      "network_event_index": 47,
+      "native_ack_received_at": "2026-10-13T04:26:55.927Z",
+      "accepted_book_cents": {
+        "Player": 100,
+        "Banker": 100,
+        "Tie": 100
+      },
+      "visible_balance_after_cents": 99700,
+      "visible_total_after_cents": 300,
+      "snapshot": {
+        "path": "research/evidence/catalog-comparison/baccarat-mixed/mixed-3/tie-placed.json",
+        "sha256": "2c0923af81fe227511366e17c5874cc134be4ec628e2baea9c35366f597af299"
+      },
+      "image": {
+        "path": "research/evidence/catalog-comparison/baccarat-mixed/mixed-3/tie-placed.png",
+        "sha256": "2fb45c95a64b6d23657759892116fc495ad3ecc6c8bc00542abb18c8475c98a7"
+      },
+      "classification": "ordinary-unsubmitted-placement",
+      "terminal_validation": "not-run-for-this-followup"
+    },
+    {
+      "intended_target": "PlayerPair",
+      "stake_cents": 100,
+      "scene": "Commission A Player Pair strip",
+      "canvas_bounds": {
+        "x": -29,
+        "y": 105,
+        "width": 1440,
+        "height": 810
+      },
+      "native_click_xy": [
+        470.67999999999995,
+        518.1
+      ],
+      "native_code": "BAC_PlayerPair",
+      "network_event_index": 55,
+      "native_ack_received_at": "2026-10-13T04:27:07.873Z",
+      "accepted_book_cents": {
+        "Player": 100,
+        "Banker": 100,
+        "Tie": 100,
+        "PlayerPair": 100
+      },
+      "visible_balance_after_cents": 99600,
+      "visible_total_after_cents": 400,
+      "snapshot": {
+        "path": "research/evidence/catalog-comparison/baccarat-mixed/mixed-3/player-pair-placed.json",
+        "sha256": "3be2e557f983c033dd315a25fa4df65a27ecd2539a055781b3910c9a83d60b8a"
+      },
+      "image": {
+        "path": "research/evidence/catalog-comparison/baccarat-mixed/mixed-3/player-pair-placed.png",
+        "sha256": "e08249546e0927904a174dade7a898ffb48899779eb818d8a1e63a0d6f80cc32"
+      },
+      "classification": "ordinary-unsubmitted-placement",
+      "terminal_validation": "not-run-for-this-followup"
+    }
+  ],
+  "final_unsubmitted_book_cents": {
+    "Player": 100,
+    "Banker": 100,
+    "Tie": 100,
+    "PlayerPair": 100
+  },
+  "final_visible_balance_cents": 99600,
+  "final_visible_total_cents": 400,
+  "settlement": null,
+  "book_fixture_boundary": "placement-event fixture-ready evidence only; cannot construct a CaptureFixture claiming round result/gross/net/balance-restored controls",
+  "failures": [
+    {
+      "capture": "mixed-1",
+      "kind": "wrong-denomination",
+      "description": "Intended $1 chip was not verified selected before Player input; actual native Player stake25, balance975,total25. No round. Preserved. Later native Undo restored1000,total0."
+    },
+    {
+      "capture": "mixed-2",
+      "kind": "inactivity-pause",
+      "description": "Undo attempt while native GAME PAUSED DUE TO INACTIVITY remained failed; pause retained and subsequently resumed by real inactivity-message control."
+    },
+    {
+      "capture": "recover-1",
+      "kind": "incorrect-join-state-assumption",
+      "description": "Native pause resumed close-table A; subsequent join/leave locator unavailable and timed out. No native round."
+    },
+    {
+      "capture": "mixed-3",
+      "kind": "session-expired",
+      "description": "Before BankerPair could accept its stake native SESSION EXPIRED blocked further inputs. Four accepted placements only; no PlayGame/result/settlement."
+    }
+  ],
+  "recordings": [
+    {
+      "capture": "discovery-1",
+      "index": {
+        "path": "research/evidence/catalog-comparison/baccarat-mixed/discovery-1/recording.json",
+        "sha256": "78b569d4f51c99640640e380d48c8d59662c7b97f5f397ac54a2a425fc941b29"
+      },
+      "network": {
+        "path": "research/evidence/catalog-comparison/baccarat-mixed/discovery-1/network.json",
+        "sha256": "26254a33b2c992967c595392af01b2f379600a4ea5270c3f85edd1bd9a517d38"
+      },
+      "frame_count": 363,
+      "span_seconds": 30.502,
+      "median_frame_gap_seconds": 0.053,
+      "max_frame_gap_seconds": 1.123,
+      "reduced_motion": "no-preference",
+      "outcome_or_timing_instrumentation": false
+    },
+    {
+      "capture": "join-1",
+      "index": {
+        "path": "research/evidence/catalog-comparison/baccarat-mixed/join-1/recording.json",
+        "sha256": "bcc13478c0b4197d98ef178ec9543d0ebae78866fb5d1998726f91a4a57dc47e"
+      },
+      "network": {
+        "path": "research/evidence/catalog-comparison/baccarat-mixed/join-1/network.json",
+        "sha256": "cc5bf5204fc1178c73e7fd462cced30d39abd40e1f2bce8ad5c5218411199827"
+      },
+      "frame_count": 38,
+      "span_seconds": 53.153,
+      "median_frame_gap_seconds": 1.272,
+      "max_frame_gap_seconds": 3.513,
+      "reduced_motion": "no-preference",
+      "outcome_or_timing_instrumentation": false
+    },
+    {
+      "capture": "mixed-1",
+      "index": {
+        "path": "research/evidence/catalog-comparison/baccarat-mixed/mixed-1/recording.json",
+        "sha256": "d633992db06d0b9f5006f2c4ad20596b46ced877e1f3ccb5b3c51100e8985728"
+      },
+      "network": {
+        "path": "research/evidence/catalog-comparison/baccarat-mixed/mixed-1/network.json",
+        "sha256": "8ecd7b9b88cea22813556c0cbc9cdddb64a67cd44fe048073381cc62efb1df9e"
+      },
+      "frame_count": 145,
+      "span_seconds": 42.037,
+      "median_frame_gap_seconds": 0.162,
+      "max_frame_gap_seconds": 1.712,
+      "reduced_motion": "no-preference",
+      "outcome_or_timing_instrumentation": false
+    },
+    {
+      "capture": "mixed-2",
+      "index": {
+        "path": "research/evidence/catalog-comparison/baccarat-mixed/mixed-2/recording.json",
+        "sha256": "40a2b49d7037a03db47e39a7e941e223034f8180bde5b4dcf1fc7f089288745b"
+      },
+      "network": {
+        "path": "research/evidence/catalog-comparison/baccarat-mixed/mixed-2/network.json",
+        "sha256": "b6ed4eb15dcd2e3a946a7ad820654c787494e64818cec44b30a60f1a2b44a972"
+      },
+      "frame_count": 1,
+      "span_seconds": 0.0,
+      "median_frame_gap_seconds": null,
+      "max_frame_gap_seconds": null,
+      "reduced_motion": "no-preference",
+      "outcome_or_timing_instrumentation": false
+    },
+    {
+      "capture": "mixed-3",
+      "index": {
+        "path": "research/evidence/catalog-comparison/baccarat-mixed/mixed-3/recording.json",
+        "sha256": "8ba272d7814c31083425f98e2a5d45afd234b57c56e23b786585a1c98dfbecd2"
+      },
+      "network": {
+        "path": "research/evidence/catalog-comparison/baccarat-mixed/mixed-3/network.json",
+        "sha256": "8a4d48163b6588b36a089c8a9b42036868152a45976455be93121e89b48eb65a"
+      },
+      "frame_count": 337,
+      "span_seconds": 125.401,
+      "median_frame_gap_seconds": 0.21,
+      "max_frame_gap_seconds": 16.749,
+      "reduced_motion": "no-preference",
+      "outcome_or_timing_instrumentation": false
+    },
+    {
+      "capture": "recover-1",
+      "index": {
+        "path": "research/evidence/catalog-comparison/baccarat-mixed/recover-1/recording.json",
+        "sha256": "94c3f8dd2ce3126f73251777d0c5349b6e381dd54c554c2270ec84c66dee12e6"
+      },
+      "network": {
+        "path": "research/evidence/catalog-comparison/baccarat-mixed/recover-1/network.json",
+        "sha256": "4f68c48624c4e36ee9bd7930f210f59b7efc69c6606068dbff8f8e998856cc7c"
+      },
+      "frame_count": 126,
+      "span_seconds": 31.621,
+      "median_frame_gap_seconds": 0.216,
+      "max_frame_gap_seconds": 3.22,
+      "reduced_motion": "no-preference",
+      "outcome_or_timing_instrumentation": false
+    }
+  ],
+  "continuous_capture_boundary": "Each process has continuous timestamped normal-motion screencast while attached. Attachment gaps between processes; variable everyNthFrame3; no claim of continuous whole-session film or frame-perfect animation timing. mixed-3 max frame gap16.749sec under concurrent SwiftShader contention.",
+  "requirements": [
+    {
+      "id": "BM-PLACEMENT",
+      "state": "verified-four-of-five",
+      "evidence": [
+        "placement_evidence"
+      ]
+    },
+    {
+      "id": "BM-BANKER-PAIR",
+      "state": "open",
+      "reason": "expired before native acceptance"
+    },
+    {
+      "id": "BM-FRESH-ROUND",
+      "state": "open",
+      "reason": "zero PlayGame requests"
+    },
+    {
+      "id": "BM-PER-WAGER-RECEIPT",
+      "state": "open",
+      "reason": "no result or settlement"
+    },
+    {
+      "id": "BM-GROSS-NET-FINAL",
+      "state": "open",
+      "reason": "unsubmitted book only; settlement:null"
+    },
+    {
+      "id": "BM-RESTORED-CONTROLS",
+      "state": "open",
+      "reason": "expired overlay; no post-settlement controls"
+    },
+    {
+      "id": "BM-MODE-SHOE-ROADS",
+      "state": "partial",
+      "reason": "own Commission A label/35-hand road/card dispenser and own Setup observed; no alternate shoe/mode play or fresh road transition"
+    },
+    {
+      "id": "BM-NATIVE-MAPPING",
+      "state": "not-run",
+      "reason": "no source/tests changed; root owns later terminal mappings"
+    }
+  ],
+  "open_questions": [
+    "All requested mixed-book settlement/outcome/round/balance/restored-control requirements remain open.",
+    "Native Banker Pair acceptance and all Pair-win/tie-push/Banker commission settlement branches remain uncaptured in this followup.",
+    "No Commission selector is visible and G-L appear in this own GameSetup, but no No Commission gameplay was joined or captured.",
+    "Roads/240 cards left observed at entry only; no fresh road increment, shoe exhaustion or shuffle captured.",
+    "Four accepted placements do not certify entire nine-target commission roster or full standard Baccarat coverage."
+  ],
+  "generated_utc": "2026-10-13T04:31:08.316484+00:00",
+  "placement_authority_boundary": "Outgoing CLIENT_BET_CHIP telemetry and visible client-book debits; no submitted PlayGame, server wager acceptance, settlement or actual bankroll transaction is claimed."
+}

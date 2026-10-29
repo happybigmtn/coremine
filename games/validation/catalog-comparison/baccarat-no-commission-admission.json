@@ -1,0 +1,642 @@
+{
+  "schema_version": 1,
+  "game_id": "baccarat",
+  "git_state": "Qualified candidate; committed binding follows separately",
+  "binary_sha256": "7535625493a641442088c8f2d346c7ed6bc33466fb6e91fd0771b456090f8584",
+  "source_and_tests_digest": "43803d1fcf3d7650abab6900dc88f1311fa89b978fd20f58d719a472761ebfd5",
+  "guarded_input_count": 327,
+  "all_guarded_inputs_match": true,
+  "source_build": "rngbaccara.regular.2a68c59a",
+  "source_index": "baccarat-no-commission-evidence.json",
+  "source_index_sha256": "bc98db2c7964434d7b5499359a5a4f2cb0b2865a083a85bbeb33be260f851a1b",
+  "ordinary_hands": 1,
+  "attempts": 9,
+  "failed_attempts_retained": 8,
+  "source_game_frames": 1524,
+  "source_total_frames": 1530,
+  "captured_script_records": 21,
+  "tests": {
+    "named_passes": 287,
+    "strict_all_target_clippy": "pass",
+    "locked_offline_build": "pass",
+    "formatting": "Touched Rust files pass; repository-wide pre-existing formatting drift remains"
+  },
+  "native": {
+    "actual_REA_processes": 24,
+    "new_G_journeys": 4,
+    "semantic_checks": 141,
+    "rendered_frames": 3351,
+    "actual_color_frame_readbacks": 14,
+    "kernel_TTY_cases": 48,
+    "excluded_partial_snapshots": 351
+  },
+  "completion_states": {
+    "capture": "Independent2a68c59a G:21/214 source cases verified,193open; one ordinary hand and Repeat/Undo; eight incomplete attempts retained",
+    "specification": "Named source/native mapping, omissions and unresolved questions recorded; full pack partial",
+    "terminal_validation": "287tests/24freshREAprocesses/141checks/14SGR/48TTY pass; finite G slice only, full eleven-game fidelity open",
+    "engine_integration": "Deferred; no PaperRNG/EDGE/onchain changes"
+  },
+  "mapping": "../../../docs/baccarat-no-commission.md",
+  "primary_review": {
+    "path": "baccarat-no-commission-review.json",
+    "sha256": "037275c399c56b2f809e330f51e6a98d086fd3b8beb5452e50cfd723d2f12ae3"
+  },
+  "artifacts": [
+    {
+      "path": "research/evidence/terminal/baccarat-no-commission-v1/actual-color-cells-132-normal-menu.json",
+      "sha256": "9a4c4e6db0a64b6c52b32bf6c91fb3bc354bab095a10b59b3bb4d3d104a01be7"
+    },
+    {
+      "path": "research/evidence/terminal/baccarat-no-commission-v1/actual-color-cells-132-normal-menu.png",
+      "sha256": "6063b837c990a58a4197c3c7f319ec9e615fa2f96ea38d8646f4f7775df62058"
+    },
+    {
+      "path": "research/evidence/terminal/baccarat-no-commission-v1/actual-color-cells-132-normal-public.json",
+      "sha256": "859e8e2e8923341837d1c07c81d1478bbc62447e2e768ffb7caa246bf1307945"
+    },
+    {
+      "path": "research/evidence/terminal/baccarat-no-commission-v1/actual-color-cells-132-normal-public.png",
+      "sha256": "a15dc9f028ea23df1ee187d6261e33d2df21ea5cbbfdc359099b2add8b7ee210"
+    },
+    {
+      "path": "research/evidence/terminal/baccarat-no-commission-v1/actual-color-cells-132-normal-settled.json",
+      "sha256": "d19826a48cf8adf94648b214273dc89e9e307c4f35c8c850f3d59060d756822f"
+    },
+    {
+      "path": "research/evidence/terminal/baccarat-no-commission-v1/actual-color-cells-132-normal-settled.png",
+      "sha256": "92970f371cc2a9e3b14f9eb28a2f09dac2981c522c51898e85d76c36308fb89c"
+    },
+    {
+      "path": "research/evidence/terminal/baccarat-no-commission-v1/actual-color-cells-132-normal-stake.json",
+      "sha256": "fca9faa9e0ca32cbfbc7e3cf16423ab41fc90656f544f448a759aef94201f17a"
+    },
+    {
+      "path": "research/evidence/terminal/baccarat-no-commission-v1/actual-color-cells-132-normal-stake.png",
+      "sha256": "f33cfac99d766155c3eee275ac9880bdba80fde25096d387bdbc1e3b19bf9a19"
+    },
+    {
+      "path": "research/evidence/terminal/baccarat-no-commission-v1/actual-color-cells-132-reduced-menu.json",
+      "sha256": "e5497bc0737d455895ff7186e2cad870b19010cb67b46846d6d19fe28ea9d5a1"
+    },
+    {
+      "path": "research/evidence/terminal/baccarat-no-commission-v1/actual-color-cells-132-reduced-menu.png",
+      "sha256": "6063b837c990a58a4197c3c7f319ec9e615fa2f96ea38d8646f4f7775df62058"
+    },
+    {
+      "path": "research/evidence/terminal/baccarat-no-commission-v1/actual-color-cells-132-reduced-settled.json",
+      "sha256": "79ead316977138f511ada505b8b089a0aa1df0f8e12e8c95ec11043e8529d3d5"
+    },
+    {
+      "path": "research/evidence/terminal/baccarat-no-commission-v1/actual-color-cells-132-reduced-settled.png",
+      "sha256": "92970f371cc2a9e3b14f9eb28a2f09dac2981c522c51898e85d76c36308fb89c"
+    },
+    {
+      "path": "research/evidence/terminal/baccarat-no-commission-v1/actual-color-cells-132-reduced-stake.json",
+      "sha256": "e2d4968e9bd160ca42bb99976fc885d4552a1c4d32981519fa563fa0f252a828"
+    },
+    {
+      "path": "research/evidence/terminal/baccarat-no-commission-v1/actual-color-cells-132-reduced-stake.png",
+      "sha256": "f33cfac99d766155c3eee275ac9880bdba80fde25096d387bdbc1e3b19bf9a19"
+    },
+    {
+      "path": "research/evidence/terminal/baccarat-no-commission-v1/actual-color-cells-64-normal-menu.json",
+      "sha256": "187fef8bf0b931c0a83195d002599254ea05f3f115ad29268582282a02c6d1b2"
+    },
+    {
+      "path": "research/evidence/terminal/baccarat-no-commission-v1/actual-color-cells-64-normal-menu.png",
+      "sha256": "dacef2b2eb578897b26aef17289b40cbebb7ca545ba043581d0b86d8d12a76ea"
+    },
+    {
+      "path": "research/evidence/terminal/baccarat-no-commission-v1/actual-color-cells-64-normal-public.json",
+      "sha256": "59e0547c0bf5216341eb4019716c4ffc72e8eafaa341c892b933335ac0f8e2aa"
+    },
+    {
+      "path": "research/evidence/terminal/baccarat-no-commission-v1/actual-color-cells-64-normal-public.png",
+      "sha256": "6290b827c7653878cf4c1d76005a63a650e708dc4f611127a2b41f3be8ac65c9"
+    },
+    {
+      "path": "research/evidence/terminal/baccarat-no-commission-v1/actual-color-cells-64-normal-settled.json",
+      "sha256": "71671ee2dd567608ad1867b47f3dfea01ee9236a1a614e847061539b893d79f1"
+    },
+    {
+      "path": "research/evidence/terminal/baccarat-no-commission-v1/actual-color-cells-64-normal-settled.png",
+      "sha256": "916f23345276e51877d264365f6d5cf99cb8c2570d1546deeac36214f1b7ebd3"
+    },
+    {
+      "path": "research/evidence/terminal/baccarat-no-commission-v1/actual-color-cells-64-normal-stake.json",
+      "sha256": "dda8811645270b7ee755bb9b927622bad769185ddfd6d0fb3790d830cc449ed1"
+    },
+    {
+      "path": "research/evidence/terminal/baccarat-no-commission-v1/actual-color-cells-64-normal-stake.png",
+      "sha256": "831eec1a018e628533ed08b9d796d36aee49ea84b76f93b4a6af16c1085b61f6"
+    },
+    {
+      "path": "research/evidence/terminal/baccarat-no-commission-v1/actual-color-cells-64-reduced-menu.json",
+      "sha256": "b16e078ebcf82ef89de48e8d61c89ad2f31fe0d61b468d7d98dbaeea80c4b2ca"
+    },
+    {
+      "path": "research/evidence/terminal/baccarat-no-commission-v1/actual-color-cells-64-reduced-menu.png",
+      "sha256": "dacef2b2eb578897b26aef17289b40cbebb7ca545ba043581d0b86d8d12a76ea"
+    },
+    {
+      "path": "research/evidence/terminal/baccarat-no-commission-v1/actual-color-cells-64-reduced-settled.json",
+      "sha256": "83c5f24f798973e4b1443116b22e76030c87390efffb748428461ee277734a67"
+    },
+    {
+      "path": "research/evidence/terminal/baccarat-no-commission-v1/actual-color-cells-64-reduced-settled.png",
+      "sha256": "916f23345276e51877d264365f6d5cf99cb8c2570d1546deeac36214f1b7ebd3"
+    },
+    {
+      "path": "research/evidence/terminal/baccarat-no-commission-v1/actual-color-cells-64-reduced-stake.json",
+      "sha256": "7c42d839c3bbfa0c127c45ababdf21fe0054efa39555fb304d2a4038b619ea6a"
+    },
+    {
+      "path": "research/evidence/terminal/baccarat-no-commission-v1/actual-color-cells-64-reduced-stake.png",
+      "sha256": "831eec1a018e628533ed08b9d796d36aee49ea84b76f93b4a6af16c1085b61f6"
+    },
+    {
+      "path": "research/evidence/terminal/baccarat-no-commission-v1/baccarat-player-capture.command.log",
+      "sha256": "9fe342a153329a142eaff9d2e8410a5b6306f5ba0942977049c6fc2294a609ab"
+    },
+    {
+      "path": "research/evidence/terminal/baccarat-no-commission-v1/baccarat-player-capture.json",
+      "sha256": "f9782f1ba48f89a20358294c22db2075fe6620a80d195e52192e1be87bf0a299"
+    },
+    {
+      "path": "research/evidence/terminal/baccarat-no-commission-v1/candidate-before.json",
+      "sha256": "c6fa96e86806413bcb62ceb4bd043d70e0d94f2395fcb2a283fceaa1b4517114"
+    },
+    {
+      "path": "research/evidence/terminal/baccarat-no-commission-v1/capture.py",
+      "sha256": "7091f3587bb9e0b6b6daf1132608560e67e88f910c5bc03a3d60abb4b0626378"
+    },
+    {
+      "path": "research/evidence/terminal/baccarat-no-commission-v1/cargo-build.log",
+      "sha256": "a11a1de8037a032bda7e33f88e31dc898d0129cfe94956add639cd289d2ce985"
+    },
+    {
+      "path": "research/evidence/terminal/baccarat-no-commission-v1/cargo-clippy.log",
+      "sha256": "b562f724aeceb6367ca44ecf1994c427af19a5a8774feda3d2392a4e5500058b"
+    },
+    {
+      "path": "research/evidence/terminal/baccarat-no-commission-v1/cargo-test.log",
+      "sha256": "cdc3b51638b7a82a38a361216be5dcf043b8cdaeb317e9811ae728853f8ab1f8"
+    },
+    {
+      "path": "research/evidence/terminal/baccarat-no-commission-v1/color-verifier.log",
+      "sha256": "cfaee9d68345d543bc425f97c226ce8d41f7d6e3e6b248be9ba4965d5856f16a"
+    },
+    {
+      "path": "research/evidence/terminal/baccarat-no-commission-v1/commands.json",
+      "sha256": "94f34b318cfc22453969fb0118f8ad78e75e3597f4616cfbdadae40b0e03f67b"
+    },
+    {
+      "path": "research/evidence/terminal/baccarat-no-commission-v1/draw_boundaries.py",
+      "sha256": "a46276ba4c7a7ee61de0b16f0c769a4aaaac9cff15ea24ddddc8641821527246"
+    },
+    {
+      "path": "research/evidence/terminal/baccarat-no-commission-v1/focused-test.log",
+      "sha256": "5c188e47a9dcfe6a93983c516adb40ac5d0b51778bc6c01c2e204f185eb25184"
+    },
+    {
+      "path": "research/evidence/terminal/baccarat-no-commission-v1/historical-current-index.json",
+      "sha256": "c85c08cbdb5539a4d88d777887735923b438a1746849d78c938e5d15e14e4ddf"
+    },
+    {
+      "path": "research/evidence/terminal/baccarat-no-commission-v1/historical-full-index.json",
+      "sha256": "4a7dffaa54fa300ee68308ba35da174171086281d91bdfb10b3d3a6631981fd4"
+    },
+    {
+      "path": "research/evidence/terminal/baccarat-no-commission-v1/independent-american-roulette-ctrl-c.ansi",
+      "sha256": "f060b56ae48692f3f71e471c86534dbba7d3ce8935fa4331baab079d64802b66"
+    },
+    {
+      "path": "research/evidence/terminal/baccarat-no-commission-v1/independent-american-roulette-quit.ansi",
+      "sha256": "f060b56ae48692f3f71e471c86534dbba7d3ce8935fa4331baab079d64802b66"
+    },
+    {
+      "path": "research/evidence/terminal/baccarat-no-commission-v1/independent-american-roulette-sigint.ansi",
+      "sha256": "b80fea6d1c0dc1640a8b4d20d0ed82373444dde512fc63743761c8736cdec66c"
+    },
+    {
+      "path": "research/evidence/terminal/baccarat-no-commission-v1/independent-american-roulette-sigterm.ansi",
+      "sha256": "3276b281cf471795d4266e18f784b2f3bbe709609edb5f92f0ce6d048736cf83"
+    },
+    {
+      "path": "research/evidence/terminal/baccarat-no-commission-v1/independent-baccarat-ctrl-c.ansi",
+      "sha256": "695d3bcf4c502c1af6cfe8820f5c57d2fb88420da42d577023c60e6f38e3fca7"
+    },
+    {
+      "path": "research/evidence/terminal/baccarat-no-commission-v1/independent-baccarat-quit.ansi",
+      "sha256": "0571a146f409e171a054df21f1eb52cc0447f5a99343186e1a246386dfb76cd5"
+    },
+    {
+      "path": "research/evidence/terminal/baccarat-no-commission-v1/independent-baccarat-sigint.ansi",
+      "sha256": "16e4f72ceddba54553c27f1f259588eaa5f46c6fad07b92de8d25a1e7efc7a81"
+    },
+    {
+      "path": "research/evidence/terminal/baccarat-no-commission-v1/independent-baccarat-sigterm.ansi",
+      "sha256": "c5ec95e67a4426cc35737a7cd71112faf383af14b98a18e724abe9393dabab74"
+    },
+    {
+      "path": "research/evidence/terminal/baccarat-no-commission-v1/independent-blackjack-ctrl-c.ansi",
+      "sha256": "fc177813669afafcd0cb0af26931af95b920fa68f86fb6fc7c8171e30d3192c2"
+    },
+    {
+      "path": "research/evidence/terminal/baccarat-no-commission-v1/independent-blackjack-quit.ansi",
+      "sha256": "fa1ab04614065a801e1136ae9e7aa3f0dc3b30ee6aebc15b58d0a0826aa53492"
+    },
+    {
+      "path": "research/evidence/terminal/baccarat-no-commission-v1/independent-blackjack-sigint.ansi",
+      "sha256": "fc177813669afafcd0cb0af26931af95b920fa68f86fb6fc7c8171e30d3192c2"
+    },
+    {
+      "path": "research/evidence/terminal/baccarat-no-commission-v1/independent-blackjack-sigterm.ansi",
+      "sha256": "fa1ab04614065a801e1136ae9e7aa3f0dc3b30ee6aebc15b58d0a0826aa53492"
+    },
+    {
+      "path": "research/evidence/terminal/baccarat-no-commission-v1/independent-craps-ctrl-c.ansi",
+      "sha256": "b4f2d904091797a1a8c4985c975eebe54b24501cc0fbdb5bbb931a58e9cbf265"
+    },
+    {
+      "path": "research/evidence/terminal/baccarat-no-commission-v1/independent-craps-quit.ansi",
+      "sha256": "3949ea8c4f611282417d18f631b02d6eab5044408681bf960810110e4ac8a426"
+    },
+    {
+      "path": "research/evidence/terminal/baccarat-no-commission-v1/independent-craps-sigint.ansi",
+      "sha256": "b4f2d904091797a1a8c4985c975eebe54b24501cc0fbdb5bbb931a58e9cbf265"
+    },
+    {
+      "path": "research/evidence/terminal/baccarat-no-commission-v1/independent-craps-sigterm.ansi",
+      "sha256": "89347eed37b9e57827f35a7bd9c64fc91fb20625014e6e713fdeb3c88876de27"
+    },
+    {
+      "path": "research/evidence/terminal/baccarat-no-commission-v1/independent-dragon-tiger-ctrl-c.ansi",
+      "sha256": "c787884f7f33a7139fb4f7f8264805d86d39761d866bb290fefa16908f9c7160"
+    },
+    {
+      "path": "research/evidence/terminal/baccarat-no-commission-v1/independent-dragon-tiger-quit.ansi",
+      "sha256": "b5e62580b50095796809f172325fcb882f0ec67a99bbd075d1f9e33e9f0712d7"
+    },
+    {
+      "path": "research/evidence/terminal/baccarat-no-commission-v1/independent-dragon-tiger-sigint.ansi",
+      "sha256": "b5e62580b50095796809f172325fcb882f0ec67a99bbd075d1f9e33e9f0712d7"
+    },
+    {
+      "path": "research/evidence/terminal/baccarat-no-commission-v1/independent-dragon-tiger-sigterm.ansi",
+      "sha256": "b5e62580b50095796809f172325fcb882f0ec67a99bbd075d1f9e33e9f0712d7"
+    },
+    {
+      "path": "research/evidence/terminal/baccarat-no-commission-v1/independent-dream-catcher-ctrl-c.ansi",
+      "sha256": "d151d5bcc719bcab96ee51cc1816f468b07e69752f94513cd021a707fc7115d0"
+    },
+    {
+      "path": "research/evidence/terminal/baccarat-no-commission-v1/independent-dream-catcher-quit.ansi",
+      "sha256": "8e65b7e590d1f265796c1e556914c24d90d6385429de746b349252ffa4963bd9"
+    },
+    {
+      "path": "research/evidence/terminal/baccarat-no-commission-v1/independent-dream-catcher-sigint.ansi",
+      "sha256": "154fbfd971d5625529f586f4882cf13499af27b2f1ad407edee47c3362005800"
+    },
+    {
+      "path": "research/evidence/terminal/baccarat-no-commission-v1/independent-dream-catcher-sigterm.ansi",
+      "sha256": "8e65b7e590d1f265796c1e556914c24d90d6385429de746b349252ffa4963bd9"
+    },
+    {
+      "path": "research/evidence/terminal/baccarat-no-commission-v1/independent-golden-wealth-baccarat-ctrl-c.ansi",
+      "sha256": "207f0e9b1e6ea933bea9de70e123555b17e23a3c5731f80beb393824542b50ec"
+    },
+    {
+      "path": "research/evidence/terminal/baccarat-no-commission-v1/independent-golden-wealth-baccarat-quit.ansi",
+      "sha256": "ac3dd69c5eafbb55231ded77238f21d0f02612adc624d28b51ced69267ecf850"
+    },
+    {
+      "path": "research/evidence/terminal/baccarat-no-commission-v1/independent-golden-wealth-baccarat-sigint.ansi",
+      "sha256": "b11d5191bbc7def8b22da8987f91b69d38a4e9f3984fc31f8e2ad546cda1d794"
+    },
+    {
+      "path": "research/evidence/terminal/baccarat-no-commission-v1/independent-golden-wealth-baccarat-sigterm.ansi",
+      "sha256": "207f0e9b1e6ea933bea9de70e123555b17e23a3c5731f80beb393824542b50ec"
+    },
+    {
+      "path": "research/evidence/terminal/baccarat-no-commission-v1/independent-lightning-baccarat-ctrl-c.ansi",
+      "sha256": "529f0f092618ea49bd4a2a921e3dec44e027a97c4c956b0f1c9a82ab4fccb5ad"
+    },
+    {
+      "path": "research/evidence/terminal/baccarat-no-commission-v1/independent-lightning-baccarat-quit.ansi",
+      "sha256": "dc6a7aff0b0554623e8a06e2b5a0d68c73997a0d721301f542e9ffeeb391a227"
+    },
+    {
+      "path": "research/evidence/terminal/baccarat-no-commission-v1/independent-lightning-baccarat-sigint.ansi",
+      "sha256": "2fa43f42f81ef5ecc6db13ff1fae2e20d7481ab1d59111a582e48372e78cde6b"
+    },
+    {
+      "path": "research/evidence/terminal/baccarat-no-commission-v1/independent-lightning-baccarat-sigterm.ansi",
+      "sha256": "2fa43f42f81ef5ecc6db13ff1fae2e20d7481ab1d59111a582e48372e78cde6b"
+    },
+    {
+      "path": "research/evidence/terminal/baccarat-no-commission-v1/independent-lightning-blackjack-ctrl-c.ansi",
+      "sha256": "5fc0bc5da64df722b3c0f7eb43b430b4bbaf84586afd2f932acd73456929c596"
+    },
+    {
+      "path": "research/evidence/terminal/baccarat-no-commission-v1/independent-lightning-blackjack-quit.ansi",
+      "sha256": "4ac3b96a3f8bf4056070ad0c95b1690f552660bc65d9a1d33a584819cdde9a89"
+    },
+    {
+      "path": "research/evidence/terminal/baccarat-no-commission-v1/independent-lightning-blackjack-sigint.ansi",
+      "sha256": "b3a0265726783d8fa10f587c3197ec08cbba6e056bc11844e5722f3c505d90d4"
+    },
+    {
+      "path": "research/evidence/terminal/baccarat-no-commission-v1/independent-lightning-blackjack-sigterm.ansi",
+      "sha256": "14a7aae578e75cc479b453a9ac18fd2f6fad5a8f4e26c467dad86b21eaedf88d"
+    },
+    {
+      "path": "research/evidence/terminal/baccarat-no-commission-v1/independent-mega-ball-ctrl-c.ansi",
+      "sha256": "5700d587759fd88c46f175d232a10341ca59628d91f7082e94a8009ac6b8ac63"
+    },
+    {
+      "path": "research/evidence/terminal/baccarat-no-commission-v1/independent-mega-ball-quit.ansi",
+      "sha256": "5700d587759fd88c46f175d232a10341ca59628d91f7082e94a8009ac6b8ac63"
+    },
+    {
+      "path": "research/evidence/terminal/baccarat-no-commission-v1/independent-mega-ball-sigint.ansi",
+      "sha256": "5700d587759fd88c46f175d232a10341ca59628d91f7082e94a8009ac6b8ac63"
+    },
+    {
+      "path": "research/evidence/terminal/baccarat-no-commission-v1/independent-mega-ball-sigterm.ansi",
+      "sha256": "5700d587759fd88c46f175d232a10341ca59628d91f7082e94a8009ac6b8ac63"
+    },
+    {
+      "path": "research/evidence/terminal/baccarat-no-commission-v1/independent-selector-ctrl-c.ansi",
+      "sha256": "f0b0701da99b1db5d5616ab31e39696da119c52eccd4e7d8f89775b57060e4f2"
+    },
+    {
+      "path": "research/evidence/terminal/baccarat-no-commission-v1/independent-selector-quit.ansi",
+      "sha256": "f0b0701da99b1db5d5616ab31e39696da119c52eccd4e7d8f89775b57060e4f2"
+    },
+    {
+      "path": "research/evidence/terminal/baccarat-no-commission-v1/independent-selector-sigint.ansi",
+      "sha256": "f0b0701da99b1db5d5616ab31e39696da119c52eccd4e7d8f89775b57060e4f2"
+    },
+    {
+      "path": "research/evidence/terminal/baccarat-no-commission-v1/independent-selector-sigterm.ansi",
+      "sha256": "f0b0701da99b1db5d5616ab31e39696da119c52eccd4e7d8f89775b57060e4f2"
+    },
+    {
+      "path": "research/evidence/terminal/baccarat-no-commission-v1/independent-xxxtreme-lightning-roulette-ctrl-c.ansi",
+      "sha256": "2da6cb3373805eec5e439e5415de87f7f63f17a04161dbe73de37f8eed2c0ed8"
+    },
+    {
+      "path": "research/evidence/terminal/baccarat-no-commission-v1/independent-xxxtreme-lightning-roulette-quit.ansi",
+      "sha256": "fe4403b2e5000c5ef91067e225ebd2316bcd521e17b5b847fb29e67499edb916"
+    },
+    {
+      "path": "research/evidence/terminal/baccarat-no-commission-v1/independent-xxxtreme-lightning-roulette-sigint.ansi",
+      "sha256": "fe4403b2e5000c5ef91067e225ebd2316bcd521e17b5b847fb29e67499edb916"
+    },
+    {
+      "path": "research/evidence/terminal/baccarat-no-commission-v1/independent-xxxtreme-lightning-roulette-sigterm.ansi",
+      "sha256": "fe4403b2e5000c5ef91067e225ebd2316bcd521e17b5b847fb29e67499edb916"
+    },
+    {
+      "path": "research/evidence/terminal/baccarat-no-commission-v1/inputs-before.json",
+      "sha256": "f9816fadfeb64ea2e987f3ce94792fb88c3fa88ec29790f3619363b96eab9890"
+    },
+    {
+      "path": "research/evidence/terminal/baccarat-no-commission-v1/installed-process-wrapper-schema.txt",
+      "sha256": "e1fcfda437031a4e574d43e5b5979dc504ba5c222be5aee39d80ced667849095"
+    },
+    {
+      "path": "research/evidence/terminal/baccarat-no-commission-v1/native-baccarat-mixed-banker-132-normal.command.log",
+      "sha256": "5e5ebec9a993be448ed65c4de22fe27e4b63669758c61cb3b3cfb1eca7d59138"
+    },
+    {
+      "path": "research/evidence/terminal/baccarat-no-commission-v1/native-baccarat-mixed-banker-132-normal.json",
+      "sha256": "caa5478e2f06aa5e35e4ace8612bec087f6f1d20484f82ec17f2f48d362fade9"
+    },
+    {
+      "path": "research/evidence/terminal/baccarat-no-commission-v1/native-baccarat-mixed-banker-132-reduced.command.log",
+      "sha256": "8983a7de500c5e51e6131e4fb8c7aa4d64fbbafb4e26d01a2e90a484d15102b2"
+    },
+    {
+      "path": "research/evidence/terminal/baccarat-no-commission-v1/native-baccarat-mixed-banker-132-reduced.json",
+      "sha256": "bf5979ed7d44c2f89ac3307c9e33264da0d3fef51c359eb7c95ad9fcc3d6f35a"
+    },
+    {
+      "path": "research/evidence/terminal/baccarat-no-commission-v1/native-baccarat-mixed-banker-64-normal.command.log",
+      "sha256": "b7f9954184e12973b274b89431fb96673783f1360c970406dbf3ba4fe84693ac"
+    },
+    {
+      "path": "research/evidence/terminal/baccarat-no-commission-v1/native-baccarat-mixed-banker-64-normal.json",
+      "sha256": "b247fd62ddee493b351ed07403b11d044ebdd06fe8b74bc6d53752799d01a702"
+    },
+    {
+      "path": "research/evidence/terminal/baccarat-no-commission-v1/native-baccarat-mixed-banker-64-reduced.command.log",
+      "sha256": "81835d921b22a8ae16193f5d1334c4dbb6259cabc6f5fa84a357d662c7e8b628"
+    },
+    {
+      "path": "research/evidence/terminal/baccarat-no-commission-v1/native-baccarat-mixed-banker-64-reduced.json",
+      "sha256": "f5e5e1bcb3a0592452770b711a7e0ead0952fe09097cbdb54b4d3a1acf7c5421"
+    },
+    {
+      "path": "research/evidence/terminal/baccarat-no-commission-v1/native-baccarat-no-commission-132-normal.command.log",
+      "sha256": "9c347a820010b39c1722e7d0c4960aa746f3e1dfdfdf8c402db3591f4b7a3db3"
+    },
+    {
+      "path": "research/evidence/terminal/baccarat-no-commission-v1/native-baccarat-no-commission-132-normal.json",
+      "sha256": "6506f61a3ac9b4efcd1cfa1218abd3994645382df4556c4dbf00eb3c7add1678"
+    },
+    {
+      "path": "research/evidence/terminal/baccarat-no-commission-v1/native-baccarat-no-commission-132-reduced.command.log",
+      "sha256": "1f65d3b34cdc75fa6eac70bd6c5c3b82fb380a92ed99c3077e0ae61358389924"
+    },
+    {
+      "path": "research/evidence/terminal/baccarat-no-commission-v1/native-baccarat-no-commission-132-reduced.json",
+      "sha256": "2a49e3f73c59bd5681419f4d10432a1550695dd88d746836cae6044bbaeccc1d"
+    },
+    {
+      "path": "research/evidence/terminal/baccarat-no-commission-v1/native-baccarat-no-commission-64-normal.command.log",
+      "sha256": "e3f3620c82d2efe280547cdb2b29df928970f7b75c5c1015f937cafa661b2cef"
+    },
+    {
+      "path": "research/evidence/terminal/baccarat-no-commission-v1/native-baccarat-no-commission-64-normal.json",
+      "sha256": "85a783a60ccffab05c2f58deb02ed8e5786cd79e80518de4a8bc9131e28df982"
+    },
+    {
+      "path": "research/evidence/terminal/baccarat-no-commission-v1/native-baccarat-no-commission-64-reduced.command.log",
+      "sha256": "b95d370b1f1e301250fa0862de0b103e06fba5c0c08769116bb8c53dbb8d3e52"
+    },
+    {
+      "path": "research/evidence/terminal/baccarat-no-commission-v1/native-baccarat-no-commission-64-reduced.json",
+      "sha256": "ebcf6521acf8e5e6f21bc694e74020d8c3bcea262b9f310c2326c5b1df18f53d"
+    },
+    {
+      "path": "research/evidence/terminal/baccarat-no-commission-v1/native-baccarat-ordinary-cap-132-normal.command.log",
+      "sha256": "60539a463d362936549e8e040fb22666d301a30672c0831ee9377c6c0f2be0b8"
+    },
+    {
+      "path": "research/evidence/terminal/baccarat-no-commission-v1/native-baccarat-ordinary-cap-132-normal.json",
+      "sha256": "13cb91903a9126572422dba7e7bbf76e343ebc23ea93947a77cf024e44fc7662"
+    },
+    {
+      "path": "research/evidence/terminal/baccarat-no-commission-v1/native-baccarat-ordinary-cap-132-reduced.command.log",
+      "sha256": "bee316ca9905953f21a0763d626c214a7bab9b20f26fb234f59d93a474b8290c"
+    },
+    {
+      "path": "research/evidence/terminal/baccarat-no-commission-v1/native-baccarat-ordinary-cap-132-reduced.json",
+      "sha256": "e303bcc8ea27b69b41c3b27985ee1e1e64a2819fd547d4d358506f3146cb8449"
+    },
+    {
+      "path": "research/evidence/terminal/baccarat-no-commission-v1/native-baccarat-ordinary-cap-64-normal.command.log",
+      "sha256": "a0b5c8f504cf950b1883b16537e1588e16640d0158e31a8cad6a7a5041f9fc8b"
+    },
+    {
+      "path": "research/evidence/terminal/baccarat-no-commission-v1/native-baccarat-ordinary-cap-64-normal.json",
+      "sha256": "c72474a87d8d96f4d7615141c98486f5003e2ed04936deea7e0c0af3f6b865f3"
+    },
+    {
+      "path": "research/evidence/terminal/baccarat-no-commission-v1/native-baccarat-ordinary-cap-64-reduced.command.log",
+      "sha256": "7c59e37d531a6ed1937c2608ff9e60bc5e2b6e6dad48ee3ee5b8e8def52b40fb"
+    },
+    {
+      "path": "research/evidence/terminal/baccarat-no-commission-v1/native-baccarat-ordinary-cap-64-reduced.json",
+      "sha256": "36d8c9f8cb3cace24867939a993f8d12e71779ea15e9a9f1235788a73b4f04eb"
+    },
+    {
+      "path": "research/evidence/terminal/baccarat-no-commission-v1/native-color-readback.json",
+      "sha256": "99b6a0d80b6bc7014ade07fbc3542c79aa0abeff7e0fb39d9c7b837d142052d1"
+    },
+    {
+      "path": "research/evidence/terminal/baccarat-no-commission-v1/native-vim-american-roulette.command.log",
+      "sha256": "77decb7f36c446d85ab2dd6196c38cbbbb5d15416a2af0b9df8429b235094a93"
+    },
+    {
+      "path": "research/evidence/terminal/baccarat-no-commission-v1/native-vim-american-roulette.json",
+      "sha256": "3c25678cf19bd00e36adb13d53be293b6343ef6dff184537ee7e94f5e54bffb7"
+    },
+    {
+      "path": "research/evidence/terminal/baccarat-no-commission-v1/native-vim-baccarat.command.log",
+      "sha256": "90128af82f54df9a4007a12faf4e0a459fa8c3c73880351c402e440ff81850d6"
+    },
+    {
+      "path": "research/evidence/terminal/baccarat-no-commission-v1/native-vim-baccarat.json",
+      "sha256": "fc2f09a9efb202699f8baa7b665fecb43cbf377e9c87113fc84ad4f6e8b3dfe2"
+    },
+    {
+      "path": "research/evidence/terminal/baccarat-no-commission-v1/native-vim-blackjack.command.log",
+      "sha256": "6e3f59a365a0be009be917a460ab271779bf4d9edfcc9d292619bf2cdfac06a3"
+    },
+    {
+      "path": "research/evidence/terminal/baccarat-no-commission-v1/native-vim-blackjack.json",
+      "sha256": "10d4338fff3562ffae4589ff6b85da5c82e49ead72b802affdcc4581c9dac2bc"
+    },
+    {
+      "path": "research/evidence/terminal/baccarat-no-commission-v1/native-vim-craps.command.log",
+      "sha256": "28d66d4fb9726533fb1afa9ff5d1e339ae606524b93715c2b3c795e69e93a46b"
+    },
+    {
+      "path": "research/evidence/terminal/baccarat-no-commission-v1/native-vim-craps.json",
+      "sha256": "fa90a07b6afe5eed799cda0d2542c0828d9d4d191ea46adaa1f7509f8cb005b1"
+    },
+    {
+      "path": "research/evidence/terminal/baccarat-no-commission-v1/native-vim-dragon-tiger.command.log",
+      "sha256": "a11347b79dd0c4fdb78e29801e2b83a6ede35e9ff88bf5aa1cc8892710543ae1"
+    },
+    {
+      "path": "research/evidence/terminal/baccarat-no-commission-v1/native-vim-dragon-tiger.json",
+      "sha256": "490126c3d859d825ea53246c47eb72e8c22472d0f205eeb44f50083eeb794050"
+    },
+    {
+      "path": "research/evidence/terminal/baccarat-no-commission-v1/native-vim-dream-catcher.command.log",
+      "sha256": "2e78efb07731faa4918d0683310497a7cffa6def1e0be7ca822b5c4db32fb3fa"
+    },
+    {
+      "path": "research/evidence/terminal/baccarat-no-commission-v1/native-vim-dream-catcher.json",
+      "sha256": "26b0fb1d07b8d08b14316eb97bf3c77c20010693de067c652ad642c7e5661a21"
+    },
+    {
+      "path": "research/evidence/terminal/baccarat-no-commission-v1/native-vim-golden-wealth-baccarat.command.log",
+      "sha256": "79216225e125d456031eb6e82f9ac33a31ea4b721932cb0d8f5143d3ef05f677"
+    },
+    {
+      "path": "research/evidence/terminal/baccarat-no-commission-v1/native-vim-golden-wealth-baccarat.json",
+      "sha256": "66a108d9aeb238a17baaf122e5f492ac84e8c3a4fc4e6a92d92085613bc9b146"
+    },
+    {
+      "path": "research/evidence/terminal/baccarat-no-commission-v1/native-vim-lightning-baccarat.command.log",
+      "sha256": "a987c5e42a516f54ed03eb2b7b5eb3f8b6e8b96a9437c369c4969e0c24a7fc3c"
+    },
+    {
+      "path": "research/evidence/terminal/baccarat-no-commission-v1/native-vim-lightning-baccarat.json",
+      "sha256": "79037207a478089153df1fe4928959f79b7d99ca82ec06842944f106e4623835"
+    },
+    {
+      "path": "research/evidence/terminal/baccarat-no-commission-v1/native-vim-lightning-blackjack.command.log",
+      "sha256": "c2825138e9468255618ba2c3600a6d2221b7a639d790195aea9f8596368ce874"
+    },
+    {
+      "path": "research/evidence/terminal/baccarat-no-commission-v1/native-vim-lightning-blackjack.json",
+      "sha256": "93b16e3f62407eecc9a4f1f7c16c8bd81a017c5dceb1629ddd5e9bc9688688fd"
+    },
+    {
+      "path": "research/evidence/terminal/baccarat-no-commission-v1/native-vim-mega-ball.command.log",
+      "sha256": "c85313f8b6108fc79dedf534bc58041344e1213b3d18faf0c4aeceeeff795fc8"
+    },
+    {
+      "path": "research/evidence/terminal/baccarat-no-commission-v1/native-vim-mega-ball.json",
+      "sha256": "e7f8dbb76ff829a649bb6e03d3fda39449c4af22a1ca6a9e52a383400ca54cac"
+    },
+    {
+      "path": "research/evidence/terminal/baccarat-no-commission-v1/native-vim-xxxtreme-lightning-roulette.command.log",
+      "sha256": "33b2e79984153477b78ac7743aad9092a9b801a47f2e071d6ac7b688133e9d9a"
+    },
+    {
+      "path": "research/evidence/terminal/baccarat-no-commission-v1/native-vim-xxxtreme-lightning-roulette.json",
+      "sha256": "88a71d32bd63105b911f9e353bc52097609e2a86f18a92cb79d134f30c6efe64"
+    },
+    {
+      "path": "research/evidence/terminal/baccarat-no-commission-v1/pre-correction-color-assumption.log",
+      "sha256": "d67f86ca45e1d779563028d6e00d75d6a1ebb121771e835a981c498657255aea"
+    },
+    {
+      "path": "research/evidence/terminal/baccarat-no-commission-v1/pre-correction-suit-test.log",
+      "sha256": "44a7a8e5f35faeaee2cdb857b32dd4d417a87ac64d495d6ab1ed912a6063bc20"
+    },
+    {
+      "path": "research/evidence/terminal/baccarat-no-commission-v1/process-commands.json",
+      "sha256": "33cb9b7a937ed2c8059b137bf6a6094b41bd301aecc408847536bac7711b2ce3"
+    },
+    {
+      "path": "research/evidence/terminal/baccarat-no-commission-v1/publish.py",
+      "sha256": "1342e37697e83907b619e7c27b759fc08294dc614949f267a760d032bebb2f72"
+    },
+    {
+      "path": "research/evidence/terminal/baccarat-no-commission-v1/read-colors.mjs",
+      "sha256": "b1c65cc210eb045118b582df7507e657ef0eecfcf2a27969918567416946b5e3"
+    },
+    {
+      "path": "research/evidence/terminal/baccarat-no-commission-v1/regression-admission.json",
+      "sha256": "bf39f5a836e1a24fe6c7d2665e5915c50aaff9dfd0d1657a1f66e469e9c344b0"
+    },
+    {
+      "path": "research/evidence/terminal/baccarat-no-commission-v1/regression-verifier.log",
+      "sha256": "2cda400b762cf67868a7078550cff529db553d5953cf87600bfd88ea3a17e609"
+    },
+    {
+      "path": "research/evidence/terminal/baccarat-no-commission-v1/render-cells.py",
+      "sha256": "eb3c9c9ca6fb28ec5e0e3063ce2dee9faaff92fda6d9efe085eeeb536c68c9ca"
+    },
+    {
+      "path": "research/evidence/terminal/baccarat-no-commission-v1/rendered-image-index.json",
+      "sha256": "44f63dee7b47a22d5031a0577fe1814f8f35e22eaedac7affc38e709e29d0fb3"
+    },
+    {
+      "path": "research/evidence/terminal/baccarat-no-commission-v1/selected-regressions.json",
+      "sha256": "981833a613eea0ad88052bad4e2f9aad720fe0f9822099ec98d8f51b5fcc2d5c"
+    },
+    {
+      "path": "research/evidence/terminal/baccarat-no-commission-v1/verify-regressions.py",
+      "sha256": "76d1d01aef789595d3fa0bc479801f55bf056542c0a180fa5daa958602ec34fe"
+    }
+  ]
+}

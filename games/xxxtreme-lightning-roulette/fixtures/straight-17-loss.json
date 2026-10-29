@@ -1,0 +1,69 @@
+{
+  "schema_version": 1,
+  "observation_mode": "normal-demo",
+  "configuration": "xxxtreme-lightning-roulette.USD.14.20260930.071017-2fbb562b",
+  "initial_balance_cents": 100000,
+  "after_place_balance_cents": 99990,
+  "final_balance_cents": 99990,
+  "gross_return_cents": 0,
+  "net_cents": -10,
+  "bets": [
+    {
+      "bet": {
+        "kind": "straight",
+        "value": 17
+      },
+      "stake_cents": 10
+    }
+  ],
+  "round": {
+    "number": 4,
+    "lightning": [
+      {
+        "number": 12,
+        "multiplier": 50
+      },
+      {
+        "number": 5,
+        "multiplier": 50
+      },
+      {
+        "number": 32,
+        "multiplier": 500
+      },
+      {
+        "number": 17,
+        "multiplier": 100
+      },
+      {
+        "number": 2,
+        "multiplier": 100
+      },
+      {
+        "number": 18,
+        "multiplier": 50
+      }
+    ],
+    "chains": [
+      {
+        "from": 5,
+        "to": 2
+      },
+      {
+        "from": 5,
+        "to": 18
+      },
+      {
+        "from": 32,
+        "to": 17
+      }
+    ],
+    "doubles": []
+  },
+  "evidence": [
+    "games/xxxtreme-lightning-roulette/evidence.json#ordinary-v4",
+    "research/evidence/xxxtreme-lightning-roulette/straight-17-v4/straight-17-place.png",
+    "research/evidence/xxxtreme-lightning-roulette/straight-17-v4/complete.state.json"
+  ],
+  "game_id": "xxxtreme-lightning-roulette"
+}

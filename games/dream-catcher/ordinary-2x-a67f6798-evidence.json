@@ -1,0 +1,254 @@
+{
+  "schema_version": 1,
+  "game_id": "dream-catcher",
+  "observation_mode": "normal-demo",
+  "source": {
+    "url": {
+      "origin": "https://static.egcdn.com",
+      "path": "/frontend/evo/r2/js/rngmoneywh.horizon.a67f6798.js"
+    },
+    "sha256": "31809c388750626c83022a4fec5b5434def4e62749e368e1bf2e52616cd148a6",
+    "bytes": 659830
+  },
+  "rounds": [
+    {
+      "cycle": 1,
+      "initial_cents": 100000,
+      "stake_cents": 60,
+      "gross_cents": 20,
+      "net_cents": -40,
+      "final_cents": 99960,
+      "outcome": [
+        {
+          "value": "01",
+          "sector": 8
+        }
+      ],
+      "multiplier": 1,
+      "request_index": 49,
+      "result_index": 53,
+      "transport_debit_index": 51,
+      "transport_credit_index": 52,
+      "transport_debit_version": 2,
+      "transport_credit_version": 3
+    },
+    {
+      "cycle": 2,
+      "initial_cents": 99960,
+      "stake_cents": 60,
+      "gross_cents": 60,
+      "net_cents": 0,
+      "final_cents": 99960,
+      "outcome": [
+        {
+          "value": "05",
+          "sector": 4
+        }
+      ],
+      "multiplier": 1,
+      "request_index": 81,
+      "result_index": 85,
+      "transport_debit_index": 83,
+      "transport_credit_index": 84,
+      "transport_debit_version": 4,
+      "transport_credit_version": 5
+    },
+    {
+      "cycle": 3,
+      "initial_cents": 99960,
+      "stake_cents": 60,
+      "gross_cents": 60,
+      "net_cents": 0,
+      "final_cents": 99960,
+      "outcome": [
+        {
+          "value": "05",
+          "sector": 25
+        }
+      ],
+      "multiplier": 1,
+      "request_index": 106,
+      "result_index": 110,
+      "transport_debit_index": 108,
+      "transport_credit_index": 109,
+      "transport_debit_version": 6,
+      "transport_credit_version": 7
+    },
+    {
+      "cycle": 4,
+      "initial_cents": 99960,
+      "stake_cents": 60,
+      "gross_cents": 60,
+      "net_cents": 0,
+      "final_cents": 99960,
+      "outcome": [
+        {
+          "value": "05",
+          "sector": 43
+        }
+      ],
+      "multiplier": 1,
+      "request_index": 131,
+      "result_index": 135,
+      "transport_debit_index": 133,
+      "transport_credit_index": 134,
+      "transport_debit_version": 8,
+      "transport_credit_version": 9
+    },
+    {
+      "cycle": 5,
+      "initial_cents": 99960,
+      "stake_cents": 60,
+      "gross_cents": 210,
+      "net_cents": 150,
+      "final_cents": 100110,
+      "outcome": [
+        {
+          "value": "20",
+          "sector": 36
+        }
+      ],
+      "multiplier": 1,
+      "request_index": 154,
+      "result_index": 158,
+      "transport_debit_index": 156,
+      "transport_credit_index": 157,
+      "transport_debit_version": 10,
+      "transport_credit_version": 11
+    },
+    {
+      "cycle": 6,
+      "initial_cents": 100110,
+      "stake_cents": 60,
+      "gross_cents": 20,
+      "net_cents": -40,
+      "final_cents": 100070,
+      "outcome": [
+        {
+          "value": "01",
+          "sector": 21
+        }
+      ],
+      "multiplier": 1,
+      "request_index": 189,
+      "result_index": 195,
+      "transport_debit_index": 192,
+      "transport_credit_index": 193,
+      "transport_debit_version": 12,
+      "transport_credit_version": 13
+    },
+    {
+      "cycle": 7,
+      "initial_cents": 100070,
+      "stake_cents": 60,
+      "gross_cents": 30,
+      "net_cents": -30,
+      "final_cents": 100040,
+      "outcome": [
+        {
+          "value": "X2",
+          "sector": 1
+        },
+        {
+          "value": "01",
+          "sector": 44
+        }
+      ],
+      "multiplier": 2,
+      "request_index": 214,
+      "result_index": 217,
+      "transport_debit_index": 216,
+      "transport_credit_index": 218,
+      "transport_debit_version": 14,
+      "transport_credit_version": 15
+    }
+  ],
+  "frames": 1495,
+  "dropped_events": 0,
+  "receipt_per_target_checks": 42,
+  "raw_bindings": {
+    "network.json": "5191f285cb65d76e17e8cbcd04a604709da29596f568aa88057a043c5562c51a",
+    "recording.json": "8aa99c262e2218c5c6b08c8289ad4dabe6683ea85832d7ebf3664b288acfe762",
+    "cycles.json": "5d55dccfe29c35ee8b29a3af7594afbc89bbe4e9afd7c7dbbd701c8badc36691",
+    "public-samples.json": "de96fd81cfbf8c43211767b3a226adea2c76625c0d20acda48f6b9de158bf39c"
+  },
+  "ordinary_multiplier_rounds": 1,
+  "multiplier_timeline": [
+    {
+      "cycle": 7,
+      "first_complete_odds_sample_ms": 1791941322542,
+      "first_spin_control_sample_ms": 1791941322542,
+      "next_quick_spin_sample_ms": 1791941327638,
+      "sampled_auto_window_ms": 5096,
+      "retained_stake_cents": 60,
+      "visible_profit_odds": [
+        2,
+        4,
+        10,
+        20,
+        40,
+        80
+      ]
+    }
+  ],
+  "completion": {
+    "capture": "Sevenordinarymixedrounds complete; oneautomatic2X\u21921 continuation complete. Remainingbranchesopen.",
+    "specification": "Evidence-linked2Xretain/odds/re-spin/settle/reset translation implemented; missingbranchesexplicit.",
+    "terminal": "Four focusedDreamboundary/ordinaryjourneytests requested; packagedexactcandidatepending.",
+    "engine": "not integrated"
+  },
+  "variant_id": "dream-catcher.USD.a67f6798",
+  "release_version": null,
+  "version_note": "GameSetup has no version field; no release identifier or closure inherited from fcc78992 or the original2.20261009 ledger.",
+  "installed_rea": "6.2.0",
+  "source_documentation": "6.4.0 commitbb266226707135ad9f181e6c3afd6af0ef62fb22",
+  "actual_iframe": {
+    "origin": "https://showcase.evo-games.com",
+    "path": "/frontend/evo/r2/"
+  },
+  "actual_launcher": {
+    "origin": "https://games.evolution.com",
+    "path": "/mobile-game/"
+  },
+  "input": "Companion nativeDOM clicks; six actualbetspot selectors with freshboundingrectangles beforeeverybet. SourceSPIN only onceperpaidround; no quick/manualbonusinput.",
+  "normal_motion": true,
+  "speed": "Normal",
+  "service_workers": "normal allow",
+  "patches": "None: no timing/RNG/response/balance/debugger patches.",
+  "native_fixture": "games/dream-catcher/fixtures/ordinary-all-six-2x-one-a67f6798.json",
+  "native_fixture_sha256": "b361d2ab5c1281091d0acdf7fc50d01a0f410e9df764db209d25de81f11f59b6",
+  "primary_visual_review": [
+    {
+      "frame": "research/evidence/parallel-dream-v1/session-3/frames/01355.jpg",
+      "observation": "Fresh2X wheelstop; each10c chipretained; oddsannotationbegins"
+    },
+    {
+      "frame": "research/evidence/parallel-dream-v1/session-3/frames/01362.jpg",
+      "observation": "Central2X impact; pertargetoddsnumbersanimating"
+    },
+    {
+      "frame": "research/evidence/parallel-dream-v1/session-3/frames/01375.jpg",
+      "observation": "2X settledemphasis; effectivedisplayedodds2/4/10/20/40/80; visibleSPINcountdown"
+    },
+    {
+      "frame": "research/evidence/parallel-dream-v1/session-3/frames/01389.jpg",
+      "observation": "Retained10cchips; continuationwindowclosing; no extradebit"
+    },
+    {
+      "frame": "research/evidence/parallel-dream-v1/session-3/frames/01470.jpg",
+      "observation": "FinalOnepublic; baseoddsreset; wallet100040c andLASTWIN30c; loserscollected"
+    },
+    {
+      "frame": "research/evidence/parallel-dream-v1/session-3/frames/01481.jpg",
+      "observation": "YOUWIN30c;30c chip onOne; restoredREBET; wallet100040c"
+    }
+  ],
+  "limitations": [
+    "Onlyautomatic2X\u21921 captured;7X/manual/consecutivechains/caps remainopen.",
+    "Bettinggridflagfalsethroughbonusis a lockindicator; attemptededitrejectionwas not exercised ordinarily.",
+    "Rawtimestampedframeshavevariablecadence; no sourceconstantFPSor crispnessqualification.",
+    "Native compressedtiming, publicreveal-creditgap and originalglyphs are deliberateadaptations; no copiedassets.",
+    "Source first sampledSPIN\u2192nextsampledQUICKwindow5096ms; thisis sampledbounding, not exact timerlatency.",
+    "Source transportedcredit canarrivebeforepublicstop; nativecashremainsgatedonpublicnumber."
+  ]
+}

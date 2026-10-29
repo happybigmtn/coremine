@@ -1,0 +1,773 @@
+   Compiling edge-table-server v0.1.0 (/home/edgedev/Projects/edge-worktrees/codex-craps/crates/edge-table-server)
+    Finished `test` profile [unoptimized] target(s) in 56.47s
+     Running unittests src/lib.rs (/home/edgedev/.cache/edge-targets/codex-craps/debug/deps/edge_table_server-f8ba60ca71853431)
+
+running 8 tests
+test run::tests::an_expected_net_is_minus_c_for_the_rounds_played_exactly ... ok
+test run::tests::a_stopped_run_says_where_it_stopped_and_why_first ... ok
+test run::tests::the_summary_sentence_reads_the_same_for_a_gain_or_a_loss ... ok
+test websocket::tests::a_masked_fragmented_text_reassembles_around_a_ping ... ok
+test websocket::tests::a_message_above_the_limit_is_refused_before_it_is_read ... ok
+test websocket::tests::an_unmasked_client_frame_is_a_protocol_violation ... ok
+test websocket::tests::the_accept_key_is_rfc_6455s_worked_example ... ok
+test websocket::tests::frames_round_trip_at_every_length_class ... ok
+
+test result: ok. 8 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+
+     Running unittests src/main.rs (/home/edgedev/.cache/edge-targets/codex-craps/debug/deps/edge_table_server-05c9d87cf877230f)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/account.rs (/home/edgedev/.cache/edge-targets/codex-craps/debug/deps/account-f6c27b42b34c51de)
+
+running 6 tests
+test a_withdrawal_pays_the_identitys_own_wallet_and_nothing_above_what_is_free ... ok
+test a_deposit_above_the_wallet_or_not_positive_is_refused_and_moves_nothing ... ok
+test a_deposit_moves_coremine_from_the_wallet_into_custody_as_an_external_inflow ... ok
+test the_account_view_shows_the_wallet_custody_and_edge_in_the_ledgers_own_currency ... ok
+test the_ledgers_read_handles_give_only_what_is_new_since_a_count ... ok
+test deposit_play_claim_after_a_close_and_withdraw_conserves_coremine_after_every_event ... ok
+
+test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.74s
+
+     Running tests/account_journey.rs (/home/edgedev/.cache/edge-targets/codex-craps/debug/deps/account_journey-c6e4a7d769174305)
+
+running 3 tests
+test withdraw_cannot_name_another_account_and_there_is_no_transfer_tool ... ok
+test miner_status_reads_the_stub_worker_status_and_offers_no_control ... ok
+test an_agent_deposits_plays_claims_after_a_close_and_withdraws_with_coremine_conserved ... ok
+
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.68s
+
+     Running tests/admission_live_limit.rs (/home/edgedev/.cache/edge-targets/codex-craps/debug/deps/admission_live_limit-b3f419475e4ca4c0)
+
+running 1 test
+test a_numeric_admission_refusal_carries_the_journals_live_limit_in_quote_reply_and_event ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.23s
+
+     Running tests/audit.rs (/home/edgedev/.cache/edge-targets/codex-craps/debug/deps/audit-77393694b813ff94)
+
+running 1 test
+test the_audit_reports_the_journals_balance_typed_events_settlements_and_canonical_journal ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.52s
+
+     Running tests/baccarat_book.rs (/home/edgedev/.cache/edge-targets/codex-craps/debug/deps/baccarat_book-1af31e70d868588b)
+
+running 5 tests
+test n_chips_at_once_are_n_placements ... ok
+test a_targets_room_is_the_crates_own_quote ... ok
+test every_crate_refusal_maps_to_one_code ... ok
+test edits_undo_clear_double_and_rebet_through_the_server ... ok
+test the_tooltip_prints_the_crates_payout_where_n_to_one_cannot ... ok
+
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 5.39s
+
+     Running tests/baccarat_cards.rs (/home/edgedev/.cache/edge-targets/codex-craps/debug/deps/baccarat_cards-d7ceb19f321684b5)
+
+running 3 tests
+test a_public_card_serializes_as_printed_rank_and_suit_letter ... ok
+test every_card_prints_as_the_rule_crates_label ... ok
+test the_unseen_composition_goes_to_letters_and_back ... ok
+
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/baccarat_coup.rs (/home/edgedev/.cache/edge-targets/codex-craps/debug/deps/baccarat_coup-91a398951142f969)
+
+running 3 tests
+test the_shoe_view_follows_the_shoe_through_its_reshuffle ... ok
+test every_card_lands_face_down_in_deal_order_and_is_turned_once_player_first ... ok
+test the_outcome_shows_the_hand_the_crates_natural_and_returns ... ok
+
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.10s
+
+     Running tests/baccarat_mcp.rs (/home/edgedev/.cache/edge-targets/codex-craps/debug/deps/baccarat_mcp-8154c62b71e39ccd)
+
+running 4 tests
+test a_preview_below_the_minimum_is_released_at_commit_and_the_submitted_book_is_played ... ok
+test an_agent_places_player_and_tie_quotes_deals_and_reads_the_coup ... ok
+test the_transcript_replays_to_the_same_snapshot_and_journal ... ok
+test two_servers_on_one_seed_deal_one_shoe ... ok
+
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 2.57s
+
+     Running tests/baccarat_probe.rs (/home/edgedev/.cache/edge-targets/codex-craps/debug/deps/baccarat_probe-2e5b32cb96be7ddc)
+
+running 1 test
+test two_hundred_coups_show_only_dealt_cards_in_shoe_order has been running for over 60 seconds
+test two_hundred_coups_show_only_dealt_cards_in_shoe_order ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 213.13s
+
+     Running tests/baccarat_roster.rs (/home/edgedev/.cache/edge-targets/codex-craps/debug/deps/baccarat_roster-1636ee1b0bfc3da1)
+
+running 3 tests
+test ids_round_trip_and_families_are_the_economys ... ok
+test the_checked_in_artifact_is_the_generated_one ... ok
+test the_roster_has_the_ten_targets_under_their_ids ... ok
+
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/blackjack_browser_seed.rs (/home/edgedev/.cache/edge-targets/codex-craps/debug/deps/blackjack_browser_seed-f03e7682436b61a4)
+
+running 2 tests
+test scan ... ignored, a search: run it to find a seed when the twin's derivation changes
+test the_journey_seed_deals_the_scripted_hands ... ok
+
+test result: ok. 1 passed; 0 failed; 1 ignored; 0 measured; 0 filtered out; finished in 0.01s
+
+     Running tests/blackjack_cards.rs (/home/edgedev/.cache/edge-targets/codex-craps/debug/deps/blackjack_cards-4c79d12815b11085)
+
+running 2 tests
+test every_card_prints_as_the_rule_crates_label_and_parses_back ... ok
+test the_unseen_composition_is_keyed_by_letter_not_by_the_crates_integer ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/blackjack_decisions.rs (/home/edgedev/.cache/edge-targets/codex-craps/debug/deps/blackjack_decisions-35686b024ecf371d)
+
+running 22 tests
+test a_hand_in_flight_survives_a_restart_and_resumes_at_its_offers ... ignored, S4: needs restore_blackjack public on the owner (E1) to reopen a hand in flight
+test a_lost_reply_is_recovered_by_resending_the_request_and_the_owner_is_called_once ... ok
+test double_adds_one_stake_of_its_kind_and_settles_in_the_same_call ... ok
+test a_round_the_opening_decides_settles_in_the_deal_stage ... ok
+test a_double_the_balance_cannot_fund_is_refused_as_a_value_and_changes_nothing ... ok
+test insurance_is_offered_on_an_ace_up_and_taken_adds_half_the_main ... ok
+test main_on_spot_one_deals_four_with_the_hole_down_and_waits_for_hit_stand_or_double ... ok
+test no_insurance_is_journaled_and_adds_nothing ... ok
+test refused_decisions_and_moves_while_deciding_change_nothing ... ok
+test game_state_never_says_dealer_or_counts_the_hole_card_before_it_is_turned ... ok
+test the_fixture_is_well_formed_and_names_the_vocabulary ... ok
+test request_spellings_do_not_change_the_canonical_journal ... ok
+test split_adds_one_stake_and_makes_hand_two_without_renaming_hand_one ... ok
+test the_table_lists_its_actions_and_the_economys_reason_for_no_projection ... ok
+test the_twin_finds_every_situation_the_journeys_need ... ok
+test no_quote_answers_while_the_hole_card_is_down ... ok
+test the_identitys_table_carries_across_reopening_it_and_the_next_deal_is_accepted ... ok
+test undo_refuses_a_book_the_balance_no_longer_covers_and_keeps_its_history ... ok
+test undo_keeps_at_most_the_native_128_books_and_the_most_recent_first ... ok
+test the_hole_card_appears_nowhere_before_it_is_turned ... ok
+test without_an_ace_up_insurance_is_never_offered ... ok
+test two_sessions_on_one_seed_with_the_same_decisions_journal_the_same_and_replay ... ok
+
+test result: ok. 21 passed; 0 failed; 1 ignored; 0 measured; 0 filtered out; finished in 2.31s
+
+     Running tests/blackjack_mcp.rs (/home/edgedev/.cache/edge-targets/codex-craps/debug/deps/blackjack_mcp-7cbd89c5e605e56e)
+
+running 1 test
+test an_agent_plays_three_hands_deciding_over_mcp_and_the_balance_is_the_journals ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.97s
+
+     Running tests/blackjack_offers.rs (/home/edgedev/.cache/edge-targets/codex-craps/debug/deps/blackjack_offers-599c3c9dd147bd8e)
+
+running 11 tests
+test a_pair_also_offers_split_for_the_hand_stake ... ok
+test a_round_with_no_player_turn_offers_nothing ... ok
+test a_decision_the_balance_cannot_fund_is_shown_unavailable_and_the_table_is_untouched ... ok
+test a_two_card_hand_without_a_pair_offers_hit_stand_and_double_on_its_target ... ok
+test cash_out_and_unknown_words_are_not_in_the_vocabulary ... ok
+test split_hands_keep_their_creation_numbers_in_play_order ... ok
+test an_ace_upcard_offers_insurance_and_no_insurance_with_no_target ... ok
+test the_vocabulary_maps_one_to_one_onto_the_native_decisions ... ok
+test the_table_publishes_its_actions_with_keys_labels_and_phases ... ok
+test the_offer_targets_the_hand_on_its_turn ... ok
+test no_upcard_but_an_ace_ever_offers_insurance ... ok
+
+test result: ok. 11 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.06s
+
+     Running tests/blackjack_roster.rs (/home/edgedev/.cache/edge-targets/codex-craps/debug/deps/blackjack_roster-9e9eda88a47343e7)
+
+running 4 tests
+test lists_fifteen_targets_spot_by_spot_main_first ... ok
+test reads_only_its_own_spelling_of_a_target ... ok
+test the_checked_in_artifact_is_the_generated_one ... ok
+test the_side_bets_pay_what_the_crate_pays ... ok
+
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/book_model.rs (/home/edgedev/.cache/edge-targets/codex-craps/debug/deps/book_model-9404b9f81d069b4d)
+
+running 16 tests
+test a_chip_above_the_balance_or_off_the_rail_cannot_be_selected ... ok
+test a_fresh_model_has_an_open_empty_book_and_the_smallest_chip ... ok
+test a_chip_is_clamped_to_the_room_left_under_the_target_limit_then_refused ... ok
+test a_committed_book_is_closed_to_edits_until_it_settles ... ok
+test a_placement_beyond_the_balance_is_refused_and_changes_nothing ... ok
+test a_refusal_names_its_rule_without_writing_its_amount ... ok
+test a_multi_chip_placement_is_all_or_nothing_and_one_undo ... ok
+test clear_returns_every_stake_and_undo_restores_it ... ok
+test a_refused_commit_returns_the_book_to_the_table ... ok
+test double_beyond_the_balance_is_refused ... ok
+test placing_puts_the_selected_chip_on_the_target_and_reserves_it_from_the_balance ... ok
+test rebet_restores_the_last_settled_book_only_onto_an_empty_book ... ok
+test neighbours_place_one_chip_on_each_wheel_neighbour_as_one_undo ... ok
+test double_doubles_every_target_within_its_limit ... ok
+test remove_takes_one_selected_chip_off_a_target_or_what_is_left ... ok
+test the_balance_follows_the_spendable_amount_the_backend_reports ... ok
+
+test result: ok. 16 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.02s
+
+     Running tests/book_parity.rs (/home/edgedev/.cache/edge-targets/codex-craps/debug/deps/book_parity-8fd5cc72eb590ff7)
+
+running 2 tests
+test a_chip_above_the_balance_is_not_selected_by_either ... ok
+test the_client_keys_and_the_book_commands_build_equal_books ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.09s
+
+     Running tests/books_outlive.rs (/home/edgedev/.cache/edge-targets/codex-craps/debug/deps/books_outlive-2d66dce9a1ffe2b0)
+
+running 4 tests
+test last_net_sums_the_intents_settlements_and_resets_at_committed ... ok
+test a_deposit_with_a_contract_on_keeps_the_locked_stake_out_of_the_balance ... ok
+test a_carried_layout_comes_back_after_credited_with_its_locked_targets ... ok
+test the_new_fields_are_omitted_when_empty ... ok
+
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/browser_socket.rs (/home/edgedev/.cache/edge-targets/codex-craps/debug/deps/browser_socket-f7ae070cdb72c9d5)
+
+running 7 tests
+test a_foreign_host_or_origin_is_refused_before_the_upgrade ... ok
+test a_ping_message_keeps_the_socket_alive_without_reaching_the_core ... ok
+test a_refusal_over_the_socket_is_a_value_and_a_malformed_call_is_an_error ... ok
+test a_seed_file_that_is_not_32_bytes_of_hex_is_refused ... ok
+test a_browser_session_places_on_17_commits_and_reads_its_settlement_over_the_socket ... ok
+test one_script_over_the_socket_and_over_mcp_gives_equal_canonical_journals ... ok
+test a_socket_must_authenticate_first_and_within_five_seconds ... ok
+
+test result: ok. 7 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 5.73s
+
+     Running tests/cadence.rs (/home/edgedev/.cache/edge-targets/codex-craps/debug/deps/cadence-51488826bc135c64)
+
+running 8 tests
+test the_cadence_is_labelled_with_its_capture ... ok
+test the_browsers_test_fixture_is_the_served_table ... ok
+test the_portrait_camera_to_the_wheel_is_cm36s_phone_reference_at_each_rate ... ok
+test the_result_collection_and_rebet_window_are_cm36s_measured_reference_at_each_rate ... ok
+test the_return_and_bets_open_are_cm36s_measured_reference_at_each_rate ... ok
+test the_reveal_to_the_result_is_cm36s_measured_reference_at_each_rate ... ok
+test the_balls_beats_are_cm36s_measured_reference_at_each_rate ... ok
+test every_round_is_stamped_with_its_reveal_inside_the_measured_result_range ... ok
+
+test result: ok. 8 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 36.52s
+
+     Running tests/card_protocol.rs (/home/edgedev/.cache/edge-targets/codex-craps/debug/deps/card_protocol-78abdf1218e81ede)
+
+running 3 tests
+test dealt_and_turned_cards_fold_by_spot_and_the_next_commit_clears_them ... ok
+test the_card_events_serialize_as_the_spec_writes_them ... ok
+test a_table_without_cards_has_neither_key_in_its_snapshot ... ok
+
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/card_seam.rs (/home/edgedev/.cache/edge-targets/codex-craps/debug/deps/card_seam-862b21e6618ab10e)
+
+running 2 tests
+test a_book_changed_at_commit_is_announced_then_the_cards_are_stamped_from_the_commit ... ok
+test the_opening_shoe_follows_table_opened ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.82s
+
+     Running tests/compose.rs (/home/edgedev/.cache/edge-targets/codex-craps/debug/deps/compose-697333cbc007ee77)
+
+running 14 tests
+test a_neighbour_count_outside_0_to_9_or_an_unknown_centre_is_refused_as_a_value ... ok
+test a_placement_past_a_maximum_is_refused_with_the_rule_and_the_limit ... ok
+test a_neighbour_bundle_is_one_edit_and_one_undo ... ok
+test a_refusal_reason_writes_no_atomic_amount ... ok
+test every_book_tool_is_listed ... ok
+test clear_empties_the_book_and_undo_restores_it ... ok
+test double_doubles_every_target ... ok
+test neighbours_wrap_the_wheel_and_keep_0_and_00_apart ... ok
+test double_names_each_target_held_at_its_maximum_and_refuses_when_none_can_grow ... ok
+test quote_of_a_full_target_says_why_one_more_chip_would_be_refused ... ok
+test quote_of_a_target_gives_the_tooltip_name_payout_maximum_and_cost ... ok
+test remove_takes_one_chip_of_the_selected_value_off_the_target ... ok
+test the_book_quote_names_the_minimum_stake ... ok
+test rebet_reserves_the_previous_book_without_committing ... ok
+
+test result: ok. 14 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 4.64s
+
+     Running tests/craps_admission.rs (/home/edgedev/.cache/edge-targets/codex-craps/debug/deps/craps_admission-30dabf0f620bf82d)
+
+running 7 tests
+test mcp_exhausted_book_budget_still_allows_a_locked_contract_to_resolve ... ok
+test mcp_editing_only_the_second_book_invalidates_the_roll_quote_without_charge ... ok
+test mcp_adding_a_second_book_invalidates_the_field_quote_without_charge ... ok
+test mcp_editing_a_later_odds_book_invalidates_the_roll_quote_without_charge ... ok
+test quote_preflights_every_book_in_order_on_the_pending_contract_draw ... ok
+test mcp_refuses_a_three_book_roll_before_any_admission_when_one_budget_slot_remains ... ok
+test mcp_quote_totals_include_both_field_and_pass_books ... ok
+
+test result: ok. 7 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 3.76s
+
+     Running tests/craps_book.rs (/home/edgedev/.cache/edge-targets/codex-craps/debug/deps/craps_book-0a1b5137d91c83a0)
+
+running 4 tests
+test locked_refusal_texts_are_the_terminal_ones ... ok
+test table_rules_refuse_as_values ... ok
+test placing_pressing_and_taking_down_move_the_balance_view ... ok
+test undo_double_clear_and_rebet_follow_the_rule_crate ... ok
+
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.30s
+
+     Running tests/craps_cadence.rs (/home/edgedev/.cache/edge-targets/codex-craps/debug/deps/craps_cadence-346db6521b3ba462)
+
+running 12 tests
+test each_camera_move_ends_inside_the_captured_arrival_band ... ok
+test a_net_win_holds_bets_closed_4181_ms_after_the_result ... ok
+test the_cadence_is_labelled_with_its_capture ... ok
+test a_served_roll_is_stamped_from_its_intent_at_the_commit_for_a_win_and_a_no_win ... ok
+test the_configured_camera_durations_are_the_reference_bundles ... ok
+test a_roll_without_a_net_win_opens_bets_3844_ms_after_the_result ... ok
+test the_result_offset_lies_in_its_window_for_many_intents_and_is_stable_for_one ... ok
+test every_served_normal_beat_lies_in_its_widened_band_on_every_device ... ok
+test the_stamps_windows_lie_in_the_desktop_capture ... ok
+test the_opened_table_serves_crapss_cadence_table ... ok
+test the_same_intent_is_stamped_the_same_on_two_tables ... ok
+test the_canonical_journal_drops_the_stamps_and_a_transcript_replays_unchanged ... ok
+
+test result: ok. 12 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.22s
+
+     Running tests/craps_contracts.rs (/home/edgedev/.cache/edge-targets/codex-craps/debug/deps/craps_contracts-2fbf177d37ddee35)
+
+running 4 tests
+test a_come_bet_is_renamed_by_the_number_it_travels_to ... ok
+test a_fresh_pass_before_the_point_is_the_same_target_as_after ... ok
+test every_wager_on_the_layout_has_a_target_id ... ok
+test targets_resolve_to_wagers_odds_or_fresh_bets ... ok
+
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.02s
+
+     Running tests/craps_journey.rs (/home/edgedev/.cache/edge-targets/codex-craps/debug/deps/craps_journey-824a01c6cac81064)
+
+running 3 tests
+test the_transcript_replays_to_the_same_snapshot_and_journal_with_books_renumbered ... ok
+test two_servers_on_one_seed_roll_the_same_dice_from_table_chance ... ok
+test an_agent_plays_a_pass_line_through_its_point_over_mcp ... ok
+
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 5.92s
+
+     Running tests/craps_roll.rs (/home/edgedev/.cache/edge-targets/codex-craps/debug/deps/craps_roll-c683a6c85d979337)
+
+running 5 tests
+test a_come_out_admitting_three_books_settles_each_with_its_own_book_id ... ok
+test a_dark_contract_with_a_point_is_locked_too ... ok
+test a_roll_with_nothing_on_the_layout_is_refused ... ok
+test a_pass_line_journey_through_a_point ... ok
+test a_travelled_come_is_carried_under_its_number ... ok
+
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.55s
+
+     Running tests/craps_roster.rs (/home/edgedev/.cache/edge-targets/codex-craps/debug/deps/craps_roster-0cd40fb04770d6d5)
+
+running 4 tests
+test the_roster_declares_contract_and_odds_templates ... ok
+test the_roster_lists_every_base_target_by_its_rule_crate_id ... ok
+test the_checked_in_artifact_matches_the_generated_one ... ok
+test every_target_id_reads_back_to_its_bet ... ok
+
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/craps_skeleton.rs (/home/edgedev/.cache/edge-targets/codex-craps/debug/deps/craps_skeleton-ce7302143a4278d1)
+
+running 5 tests
+test the_probe_rejects_a_precommit_leak_even_when_the_faces_repeat - should panic ... ok
+test every_book_refused_returns_riding_principal_but_keeps_fresh_reservations ... ok
+test dark_contracts_are_locked_and_every_obligation_is_named_over_mcp ... ok
+test all_28_base_targets_settle_like_the_terminal_economy_over_mcp ... ok
+test two_seeded_mcp_servers_and_transcript_replay_have_identical_canonical_journals ... ok
+
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 27.64s
+
+     Running tests/craps_state.rs (/home/edgedev/.cache/edge-targets/codex-craps/debug/deps/craps_state-81699bd2fd2a259c)
+
+running 3 tests
+test steps_serialize_as_tagged_plain_data ... ok
+test the_come_out_state_dims_come_and_shows_no_contracts ... ok
+test a_point_on_state_lists_the_contract_and_its_odds ... ok
+
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.35s
+
+     Running tests/craps_table.rs (/home/edgedev/.cache/edge-targets/codex-craps/debug/deps/craps_table-41cb9f679cd247ea)
+
+running 7 tests
+test a_roll_admitting_three_books_emits_three_accepted_and_names_each_settlement ... ok
+test a_roll_whose_every_book_is_refused_draws_nothing_and_reopens_bets ... ok
+test a_deposit_with_a_point_on_keeps_the_locked_stake_out_of_the_balance ... ok
+test craps_is_listed_open_and_opens_with_its_chips_and_roster ... ok
+test double_and_clear_skip_the_locked_contract ... ok
+test stopped_riding_hard_eight_refreshes_game_state_without_drawing ... ok
+test a_pass_line_rides_through_its_point_locked_with_its_odds ... ok
+
+test result: ok. 7 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 2.11s
+
+     Running tests/craps_undo_funds.rs (/home/edgedev/.cache/edge-targets/codex-craps/debug/deps/craps_undo_funds-e6bf5433d0e9dafa)
+
+running 2 tests
+test undo_after_withdrawing_all_funds_is_refused_atomically_and_can_be_retried ... ok
+test undo_cannot_spend_a_locked_contracts_principal_after_withdrawal ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.02s
+
+     Running tests/decide_events.rs (/home/edgedev/.cache/edge-targets/codex-craps/debug/deps/decide_events-25e31ab00417eb9f)
+
+running 5 tests
+test a_snapshot_without_a_deciding_round_serialises_as_before ... ok
+test the_snapshot_folds_a_deciding_round ... ok
+test the_records_have_their_wire_shapes ... ok
+test between_round_offers_leave_the_phase_alone ... ok
+test an_added_stake_is_the_native_added_principal_after_less_before ... ok
+
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.03s
+
+     Running tests/decide_grammar.rs (/home/edgedev/.cache/edge-targets/codex-craps/debug/deps/decide_grammar-600f6066990d99f8)
+
+running 7 tests
+test a_decide_names_its_action_target_revision_and_request ... ok
+test an_action_is_a_lowercase_word_and_extra_fields_are_refused ... ok
+test a_decide_without_its_revision_or_request_is_not_a_command ... ok
+test decide_is_a_command_that_edits_and_is_journaled ... ok
+test insurance_is_decided_without_a_target ... ok
+test request_ids_are_one_to_sixty_four_safe_characters ... ok
+test the_tool_list_carries_decide_with_its_schema ... ok
+
+test result: ok. 7 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+
+     Running tests/decide_record.rs (/home/edgedev/.cache/edge-targets/codex-craps/debug/deps/decide_record-7302f7ce815e5d8c)
+
+running 15 tests
+test a_halted_round_refuses_every_new_request_but_still_replays_answered_ones ... ok
+test a_request_from_an_earlier_round_conflicts_even_with_equal_arguments ... ok
+test a_recorded_request_replays_its_first_answer_whatever_the_round_now_offers ... ok
+test a_refused_request_is_recorded_too_so_a_request_has_one_answer ... ok
+test a_table_wide_offer_refuses_a_target ... ok
+test a_request_reused_with_other_arguments_is_refused_request_conflict ... ok
+test a_watcher_cannot_decide ... ok
+test an_offered_action_at_the_current_revision_is_applied ... ok
+test an_action_or_target_not_on_offer_is_refused_not_offered ... ok
+test an_old_revision_is_refused_stale_and_names_the_current_one ... ok
+test every_refusal_has_its_stable_rule_name ... ok
+test request_conflict_comes_before_not_offered_and_stale_revision ... ok
+test no_deciding_round_refuses_no_round ... ok
+test not_offered_comes_before_stale_revision ... ok
+test an_unfunded_offer_is_refused_by_its_reason_after_the_revision_check ... ok
+
+test result: ok. 15 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+
+     Running tests/deciding_core.rs (/home/edgedev/.cache/edge-targets/codex-craps/debug/deps/deciding_core-0daa79a9e826f3f0)
+
+running 10 tests
+test a_failure_after_the_owner_acknowledged_stops_the_round_for_recovery ... ok
+test a_committed_round_that_offers_decisions_waits_in_the_deciding_phase ... ok
+test a_decision_emits_decided_then_its_stage_anchored_at_decided_at ... ok
+test a_retried_request_replays_its_first_answer_and_calls_the_owner_once ... ok
+test an_economy_refusal_changes_nothing_and_the_offers_stay ... ok
+test decide_without_a_table_or_a_round_is_refused ... ok
+test the_decision_that_ends_the_round_settles_it_and_the_net_counts_added_stakes ... ok
+test refusals_change_nothing_in_their_order ... ok
+test while_deciding_the_session_cannot_commit_move_money_or_leave ... ok
+test two_sessions_with_the_same_decisions_give_equal_canonical_journals ... ok
+
+test result: ok. 10 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.28s
+
+     Running tests/favourites.rs (/home/edgedev/.cache/edge-targets/codex-craps/debug/deps/favourites-5ae2ba6ed01abcc6)
+
+running 8 tests
+test favourites_are_listed_as_reads_and_edited_as_commands ... ok
+test a_favourite_the_balance_cannot_cover_is_refused_whole ... ok
+test a_favourite_is_placed_in_one_action_and_one_undo ... ok
+test the_book_on_the_felt_is_saved_with_its_chips_numbers_and_amount ... ok
+test an_empty_felt_saves_the_last_settled_book_and_nothing_saves_nothing ... ok
+test the_list_names_the_favourite_an_unnamed_save_would_make ... ok
+test the_same_book_is_saved_once_and_unknown_favourites_are_refused ... ok
+test the_thirty_first_favourite_is_refused_until_one_is_deleted ... ok
+
+test result: ok. 8 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.95s
+
+     Running tests/favourites_transports.rs (/home/edgedev/.cache/edge-targets/codex-craps/debug/deps/favourites_transports-4574b8b8cd79e411)
+
+running 1 test
+test a_favourite_saved_in_the_browser_is_listed_and_placed_over_mcp_by_the_same_identity ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.65s
+
+     Running tests/fee_aware_movements.rs (/home/edgedev/.cache/edge-targets/codex-craps/debug/deps/fee_aware_movements-8c3bfc7511fccd5b)
+
+running 2 tests
+test a_deposit_is_followed_in_its_own_reply_by_the_books_balance_with_its_fee ... ok
+test withdrawal_admission_reads_the_reserved_cost_not_the_total_bet ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.23s
+
+     Running tests/game_seam.rs (/home/edgedev/.cache/edge-targets/codex-craps/debug/deps/game_seam-080eee1e461192f3)
+
+running 4 tests
+test a_game_without_statistics_refuses_them_and_a_favourite_stays_with_its_game ... ok
+test ultra_at_a_table_without_runs_names_the_economys_runs_reason ... ok
+test statistics_and_favourite_edits_need_an_open_table_and_the_list_does_not ... ok
+test a_stub_game_registers_through_the_seam_and_plays_on_the_local_ledger ... ok
+
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.44s
+
+     Running tests/house_view.rs (/home/edgedev/.cache/edge-targets/codex-craps/debug/deps/house_view-dab71793e4ad273d)
+
+running 6 tests
+test capacity_buffer_and_custody_reconcile_with_the_ledger ... ok
+test limits_are_the_admission_rooms_of_economy_section_3_4 ... ok
+test a_coremine_instance_shows_its_own_registers_k_min ... ok
+test the_account_view_band_and_backstops_are_the_views ... ok
+test the_f5_house_rows_show_the_views_figures ... ok
+test the_view_serializes_for_the_dashboard ... ok
+
+test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.63s
+
+     Running tests/identities.rs (/home/edgedev/.cache/edge-targets/codex-craps/debug/deps/identities-d5857b3a782fe2d1)
+
+running 6 tests
+test an_identity_holds_a_bounded_number_of_live_session_tokens ... ok
+test every_writer_has_a_wallet_of_its_own_and_their_movements_export_in_order ... ok
+test the_identity_command_shows_a_token_once_and_stores_only_its_hash ... ok
+test every_command_is_attributed_to_the_identity_whose_token_sent_it ... ok
+test a_name_issued_again_after_revocation_is_a_new_identity_with_a_fresh_session ... ok
+test a_revoked_development_identity_stays_revoked_across_a_restart ... ok
+
+test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.71s
+
+     Running tests/idle.rs (/home/edgedev/.cache/edge-targets/codex-craps/debug/deps/idle-d8c7e720b0ff5dd6)
+
+running 1 test
+test an_idle_server_with_no_run_open_does_not_wake ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 2.86s
+
+     Running tests/limits.rs (/home/edgedev/.cache/edge-targets/codex-craps/debug/deps/limits-892011837d16883e)
+
+running 5 tests
+test books_per_edge_hour_refuse_at_the_bound_with_the_room_left_until_the_hour_ends ... ok
+test a_burst_of_40_then_20_a_second ... ok
+test in_flight::a_second_commit_while_the_first_is_in_flight_is_refused ... ok
+test the_server_refuses_a_book_past_the_hourly_budget_with_its_room ... ok
+test the_server_refuses_past_the_rate_as_a_value_and_records_nothing_for_it ... ok
+
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.54s
+
+     Running tests/lobby.rs (/home/edgedev/.cache/edge-targets/codex-craps/debug/deps/lobby-ad69fb49d23b31f8)
+
+running 6 tests
+test no_displayed_string_in_the_listings_carries_a_mark_of_the_reference ... ok
+test opening_an_arriving_table_is_refused_with_its_reason_and_writes_nothing ... ok
+test every_projection_and_runs_line_is_the_economys_own ... ok
+test a_reload_reads_the_open_table_from_the_session ... ok
+test the_lobby_lists_eleven_tables_in_order_with_the_landed_tables_open_and_the_rest_arriving ... ok
+test the_listed_reasons_match_known_good_wording ... ok
+
+test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.50s
+
+     Running tests/mcp_journey.rs (/home/edgedev/.cache/edge-targets/codex-craps/debug/deps/mcp_journey-6c86130403d4d5db)
+
+running 8 tests
+test a_stake_above_the_balance_is_refused_as_a_value_and_writes_nothing ... ok
+test a_commit_bound_to_a_stale_quote_is_refused_quote_changed ... ok
+test a_restart_keeps_the_previous_run_and_draws_a_new_seed ... ok
+test an_agent_places_one_coremine_on_17_quotes_commits_and_reads_its_settlement ... ok
+test the_server_listens_on_loopback_only ... ok
+test the_server_lists_the_tools_of_this_slice ... ok
+test an_agent_projects_the_open_book_and_a_json_book_over_mcp ... ok
+test the_exported_transcript_replays_to_the_served_snapshot_and_the_exported_journal ... ok
+
+test result: ok. 8 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 2.31s
+
+     Running tests/mega_ball_journey.rs (/home/edgedev/.cache/edge-targets/codex-craps/debug/deps/mega_ball_journey-616fb380ade4eb3c)
+
+running 7 tests
+test a_purchase_above_the_round_stake_is_refused_as_a_value_and_writes_nothing ... ok
+test an_agent_buys_a_card_draws_and_reads_its_settlement ... ok
+test no_seed_appears_in_the_transcript_state_files_log_or_debug ... ok
+test one_seed_gives_two_servers_the_same_cards_and_draw_and_reopening_new_cards ... ok
+test the_local_ledger_admits_a_card_only_when_funded_and_never_several ... ok
+test the_draws_journal_is_what_a_direct_wallet_play_writes ... ok
+test the_transcript_replays_to_the_same_snapshot_and_journal ... ok
+
+test result: ok. 7 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 2.03s
+
+     Running tests/mega_ball_recovery.rs (/home/edgedev/.cache/edge-targets/codex-craps/debug/deps/mega_ball_recovery-e630a4e0d6af6d20)
+
+running 1 test
+test a_draw_that_fails_after_acceptance_is_held_and_settled_once_the_economy_catches_up ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.59s
+
+     Running tests/miner_status.rs (/home/edgedev/.cache/edge-targets/codex-craps/debug/deps/miner_status-58fbd330eb5f610e)
+
+running 2 tests
+test miner_status_reads_the_workers_status_file_and_changes_nothing ... ok
+test a_node_without_a_status_file_or_with_a_malformed_one_refuses_as_a_value ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.60s
+
+     Running tests/policy_version.rs (/home/edgedev/.cache/edge-targets/codex-craps/debug/deps/policy_version-820615778398b35c)
+
+running 1 test
+test the_local_ledger_activates_edge2_at_genesis ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.22s
+
+     Running tests/projection.rs (/home/edgedev/.cache/edge-targets/codex-craps/debug/deps/projection-6ce8bcb1128b85fa)
+
+running 8 tests
+test a_refused_projection_is_charged_its_cpu ... ok
+test project_refuses_as_values ... ok
+test the_projection_cpu_budget_refuses_at_its_bound_and_a_cached_request_costs_nothing ... ok
+test american_roulette_fixtures_through_project_on_the_open_table ... ok
+test the_worker_is_one_thread_at_nice_19 ... ok
+test the_reply_carries_edge_and_a_projection_id_independent_of_leg_order ... ok
+test json_books_project_the_three_other_independent_draw_games_with_no_table_open ... ok
+test a_full_queue_is_refused_busy ... ok
+
+test result: ok. 8 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 8.71s
+
+     Running tests/rates.rs (/home/edgedev/.cache/edge-targets/codex-craps/debug/deps/rates-91909f18519e13ed)
+
+running 6 tests
+test set_rate_needs_a_table_and_the_rate_survives_reopening_it ... ok
+test the_set_rate_tool_is_the_chevron_key ... ok
+test an_agent_sets_the_rate_over_mcp_mid_session_and_every_viewer_sees_it ... ok
+test ultra_is_refused_until_runs_arrive_and_the_same_rate_changes_nothing ... ok
+test set_rate_applies_from_the_next_round_and_every_round_keeps_the_rate_it_was_committed_at ... ok
+test a_rate_never_changes_a_quote_an_outcome_a_credit_a_limit_or_a_reservation ... ok
+
+test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 29.77s
+
+     Running tests/reach.rs (/home/edgedev/.cache/edge-targets/codex-craps/debug/deps/reach-b40baed9fafe0cde)
+
+running 3 tests
+test requests_outside_an_mcp_session_are_refused ... ok
+test foreign_hosts_and_origins_are_refused_before_authentication ... ok
+test rebinding_is_refused_before_authentication_on_mcp_the_socket_and_status ... ok
+
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.38s
+
+     Running tests/roles.rs (/home/edgedev/.cache/edge-targets/codex-craps/debug/deps/roles-d19e0a8f1e93fbe2)
+
+running 3 tests
+test a_status_reader_reads_status_and_nothing_else ... ok
+test a_watcher_cannot_reach_a_session_it_is_not_scoped_to ... ok
+test a_watcher_sees_the_writers_session_and_cannot_bet ... ok
+
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.50s
+
+     Running tests/roster_artifact.rs (/home/edgedev/.cache/edge-targets/codex-craps/debug/deps/roster_artifact-284e8a92f1142400)
+
+running 11 tests
+test board_anchors_are_distinct_keys ... ok
+test counts_each_family_as_an_american_table_has_it ... ok
+test every_pocket_is_covered_by_the_targets_an_american_table_offers_it ... ok
+test payouts_follow_the_pocket_count ... ok
+test lists_159_distinct_targets ... ok
+test ids_round_trip_through_the_rules_roster ... ok
+test the_checked_in_artifact_is_the_generated_one ... ok
+test the_wheel_is_the_double_zero_order_from_zero ... ok
+test zero_and_double_zero_stay_apart_everywhere ... ok
+test covered_pockets_are_exactly_the_pockets_that_settle_as_wins ... ok
+test worked_examples_cover_the_pockets_of_the_layout ... ok
+
+test result: ok. 11 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.11s
+
+     Running tests/run_executor.rs (/home/edgedev/.cache/edge-targets/codex-craps/debug/deps/run_executor-8caefd8c36f3bb40)
+
+running 23 tests
+test a_browser_started_run_pauses_2_s_after_its_tab_is_hidden_and_resumes_on_return ... ok
+test a_capacity_refusal_mid_run_stops_it_before_that_round_with_the_reason ... ok
+test a_run_quote_overflow_is_refused_quote_overflow_and_writes_nothing ... ok
+test a_run_whose_projection_is_older_than_60_s_or_of_another_book_is_refused_quote_changed ... ok
+test a_tab_hidden_when_a_run_ended_does_not_pause_the_next_run_on_a_visible_tab ... ok
+test a_transcript_with_a_paused_and_resumed_run_replays_to_the_same_events ... ok
+test a_stop_while_a_long_run_finishes_ends_it_before_its_next_round ... ok
+test a_x10_normal_run_plays_one_round_at_a_time_at_the_cadence_and_ends_on_its_summary ... ok
+test an_mcp_started_run_does_not_pause_on_visibility ... ok
+test finish_plays_every_remaining_round_now_in_order_and_returns_the_reservation ... ok
+test pause_holds_the_run_between_rounds_and_resume_continues_it ... ok
+test run_rounds_enter_the_sessions_spin_history ... ok
+test resume_after_a_pause_is_not_re_paused_by_a_hidden_flag_left_from_an_earlier_run ... ok
+test stop_ends_the_run_before_its_next_round_and_returns_the_unspent_reservation ... ok
+test set_rate_mid_run_applies_from_the_next_round ... ok
+test the_books_per_hour_budget_refuses_a_run_whose_rounds_this_hour_pass_it_and_writes_nothing ... ok
+test the_composer_readout_shows_the_identitys_remaining_run_budgets ... ok
+test the_longest_run_budget_refuses_naming_the_rule_and_room_and_writes_nothing ... ok
+test the_max_profit_per_hour_budget_refuses_naming_the_rule_and_room_and_writes_nothing ... ok
+test the_executor_holds_a_backend_to_its_own_ceiling_such_as_devnets_1000 ... ok
+test the_same_run_from_a_browser_and_over_mcp_gives_an_equal_canonical_journal ... ok
+test a_length_above_the_committed_ceiling_is_refused_naming_the_ceiling ... ok
+test a_long_runs_events_arrive_in_pages_a_transport_carries_and_fold_to_the_snapshot has been running for over 60 seconds
+test a_long_runs_events_arrive_in_pages_a_transport_carries_and_fold_to_the_snapshot ... ok
+
+test result: ok. 23 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 78.49s
+
+     Running tests/run_journey.rs (/home/edgedev/.cache/edge-targets/codex-craps/debug/deps/run_journey-37f6792fd5f7cbf2)
+
+running 4 tests
+test an_agent_commits_a_x10_run_watches_it_play_and_finishes_it ... ok
+test an_agent_pauses_resumes_finishes_and_stops_a_x1000_run ... ok
+test an_agent_meets_d130s_boundary_at_10000_rounds ... ok
+test an_agent_finishes_a_x1000_run_and_its_journal_summary_and_history_agree has been running for over 60 seconds
+test an_agent_finishes_a_x1000_run_and_its_journal_summary_and_history_agree ... ok
+
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 153.30s
+
+     Running tests/run_measure.rs (/home/edgedev/.cache/edge-targets/codex-craps/debug/deps/run_measure-f958daa0078c1592)
+
+running 1 test
+test measure_a_flat_x10000_run_on_the_local_ledger ... ignored, a measurement: plays 10,000 rounds; run in release with --ignored --nocapture
+
+test result: ok. 0 passed; 0 failed; 1 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/runs.rs (/home/edgedev/.cache/edge-targets/codex-craps/debug/deps/runs-1a241d873ae7aea4)
+
+running 7 tests
+test a_flat_runs_expected_cost_is_exactly_n_times_one_rounds ... ok
+test a_long_run_over_the_priced_state_budget_is_quote_overflow_naming_the_longest_that_fits ... ok
+test a_run_past_the_hours_a2_room_is_refused_naming_the_room_and_writes_nothing ... ok
+test a_run_the_funds_cannot_carry_is_refused_naming_the_balance_and_writes_nothing ... ok
+test a_played_runs_edge_is_the_sum_of_its_rounds_credits ... ok
+test a_x10000_run_is_still_subject_to_funds_and_to_a2_and_a_refusal_writes_nothing ... ok
+test the_committed_ceiling_is_d130s_as_far_as_the_economys_run_session_accepts ... ok
+
+test result: ok. 7 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 24.00s
+
+     Running tests/schema_v2.rs (/home/edgedev/.cache/edge-targets/codex-craps/debug/deps/schema_v2-3a7c51e568a111dd)
+
+running 1 test
+test american_roulette_differs_from_schema_v1_only_in_its_version ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.42s
+
+     Running tests/slot_boundary.rs (/home/edgedev/.cache/edge-targets/codex-craps/debug/deps/slot_boundary-baf199d120443865)
+
+running 3 tests
+test every_game_but_american_roulette_has_a_server_slot_directory ... ok
+test the_boundary_check_finds_a_mention_and_spares_what_is_allowed ... ok
+test no_file_outside_a_games_slot_names_that_game ... FAILED
+
+failures:
+
+---- no_file_outside_a_games_slot_names_that_game stdout ----
+
+thread 'no_file_outside_a_games_slot_names_that_game' (1615884) panicked at crates/edge-table-server/tests/slot_boundary.rs:270:5:
+files outside a game's slot name it:
+web/journeys/shell-fixes.journey.ts:5: names dream-catcher ("dream-catcher")
+web/journeys/shell-fixes.journey.ts:10: names dream-catcher ("dream-catcher")
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+
+failures:
+    no_file_outside_a_games_slot_names_that_game
+
+test result: FAILED. 2 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.58s
+
+error: test failed, to rerun pass `-p edge-table-server --test slot_boundary`

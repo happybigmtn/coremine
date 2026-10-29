@@ -1,0 +1,1200 @@
+{
+ "count": 133,
+ "hashed": 129,
+ "note": "reference assets, never to ship; scan the product tree with scripts/check-reference-assets --index <this file>",
+ "resources": [
+  {
+   "urls": [
+    "https://assets.egcdn.com/images/spin_svg-loading.png"
+   ],
+   "class": "reference",
+   "mime": "image/png",
+   "bytes": 0,
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+   "urls": [
+    "https://assets.egcdn.com/s-assets/fonts/AvenirPro-Regular.woff2"
+   ],
+   "class": "reference",
+   "mime": "font/woff2",
+   "bytes": 0,
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+   "urls": [
+    "https://assets.egcdn.com/s-assets/fonts/rng-baccarat/GraphikText-Medium.woff"
+   ],
+   "class": "reference",
+   "mime": "font/woff",
+   "bytes": 0,
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+   "urls": [
+    "https://bshots.egcvi.com/thumbnail/rng_goldenwealthbaccarat_med_M.jpg"
+   ],
+   "class": "reference",
+   "mime": "image/jpeg",
+   "bytes": 19225,
+   "sha256": "e0720d3ccf905bf134198cf050ec178855b7d4d31f4145a16f2f0070237e7767"
+  },
+  {
+   "urls": [
+    "https://code.jquery.com/jquery-3.7.0.min.js"
+   ],
+   "class": "third-party",
+   "mime": "application/javascript",
+   "bytes": 87462,
+   "sha256": "d8f9afbf492e4c139e9d2bcb9ba6ef7c14921eb509fb703bc7a3f911b774eff8"
+  },
+  {
+   "urls": [
+    "https://games.evolution.com/favicon.ico"
+   ],
+   "class": "reference",
+   "mime": "text/html",
+   "bytes": 548,
+   "sha256": "d465172175d35d493fb1633e237700022bd849fa123164790b168b8318acb090"
+  },
+  {
+   "urls": [
+    "https://games.evolution.com/mobile-game/"
+   ],
+   "class": "reference",
+   "mime": "text/html",
+   "bytes": 2980,
+   "sha256": "1ed6b629a2cb5b8bf54c308166143c49cab8fb38e8dcfc6c0c818bd6cf64ada0"
+  },
+  {
+   "urls": [
+    "https://games.evolution.com/wp-content/themes/evolution-games/assets/css/mobile-game-loader-86ffd7e443.css"
+   ],
+   "class": "reference",
+   "mime": "text/css",
+   "bytes": 1957,
+   "sha256": "b3ba9376711dfb6cde2874bf17574f923c9b6232ec8a9a696c6b2f868c7ec335"
+  },
+  {
+   "urls": [
+    "https://games.evolution.com/wp-content/themes/evolution-games/assets/img/icon/undo.svg"
+   ],
+   "class": "reference",
+   "mime": "image/svg+xml",
+   "bytes": 613,
+   "sha256": "d4379774aceedda31bce4218c9894916acd232f340f7e0439f773ef63ee0b0de"
+  },
+  {
+   "urls": [
+    "https://games.evolution.com/wp-content/uploads/2021/11/evolution_gaming.svg"
+   ],
+   "class": "reference",
+   "mime": "image/svg+xml",
+   "bytes": 3954,
+   "sha256": "15441a3703da510957bf2625c8ae5417fed6ecbd1128625a75c990011d12d403"
+  },
+  {
+   "urls": [
+    "https://games.evolution.com/wp-json/games/v1/start"
+   ],
+   "class": "session",
+   "session_response": true,
+   "mime": "application/json"
+  },
+  {
+   "urls": [
+    "https://showcase.evo-games.com/config"
+   ],
+   "class": "session",
+   "session_response": true,
+   "mime": "application/json"
+  },
+  {
+   "urls": [
+    "https://showcase.evo-games.com/frontend/evo/r2/"
+   ],
+   "class": "reference",
+   "mime": "text/html",
+   "bytes": 514060,
+   "sha256": "7253d27d9d8657d54aae2f16c0cccd90cd495ec392e7c225e5d00b33a420a455"
+  },
+  {
+   "urls": [
+    "https://showcase.evo-games.com/frontend/evo/r2/images/bonsai.eead6b68.jpg"
+   ],
+   "class": "reference",
+   "mime": "image/jpeg",
+   "bytes": 40373,
+   "sha256": "a5a532f37ba108e9f0f74f2a7289ccce74ef4ad94d4a9b08f361e52899ef94b2"
+  },
+  {
+   "urls": [
+    "https://showcase.evo-games.com/frontend/evo/r2/images/bonsaiop.fa35fcec.webp"
+   ],
+   "class": "reference",
+   "mime": "image/webp",
+   "bytes": 23990,
+   "sha256": "979bdf005dddf1614ecbb6a12a102fce5e87a33dce5829bece29f5801ecc98f1"
+  },
+  {
+   "urls": [
+    "https://showcase.evo-games.com/frontend/evo/r2/images/bowlbottom.024f9763.jpg"
+   ],
+   "class": "reference",
+   "mime": "image/jpeg",
+   "bytes": 46153,
+   "sha256": "c61202a9aa7003ea771652ca9eab6d5c7387e47181fe1ca8ae7f574079da401f"
+  },
+  {
+   "urls": [
+    "https://showcase.evo-games.com/frontend/evo/r2/images/bowltopbas.b44e7c26.jpg"
+   ],
+   "class": "reference",
+   "mime": "image/jpeg",
+   "bytes": 71508,
+   "sha256": "baa28d4ab150316b9111bc62cc6a05afe3063470b024641975f70e444ec73882"
+  },
+  {
+   "urls": [
+    "https://showcase.evo-games.com/frontend/evo/r2/images/bowltoprou.34627fb8.jpg"
+   ],
+   "class": "reference",
+   "mime": "image/jpeg",
+   "bytes": 29997,
+   "sha256": "db17ba44c06b9643e824a3907e23a767175fe3d8326fa72bd191891bf1e5f6a3"
+  },
+  {
+   "urls": [
+    "https://showcase.evo-games.com/frontend/evo/r2/images/cardholder.4b57c772.jpg"
+   ],
+   "class": "reference",
+   "mime": "image/jpeg",
+   "bytes": 28766,
+   "sha256": "c12fcfdfc56733cb44c6833b98d6017889984dbd800029407049acf96e9aa8fc"
+  },
+  {
+   "urls": [
+    "https://showcase.evo-games.com/frontend/evo/r2/images/cardholder.f0bc49e8.webp"
+   ],
+   "class": "reference",
+   "mime": "image/webp",
+   "bytes": 3614,
+   "sha256": "3cf91d4222e78497f8a44c27dc3cf1f57544d7d635059486cdd3e813da15505d"
+  },
+  {
+   "urls": [
+    "https://showcase.evo-games.com/frontend/evo/r2/images/cardshoe.a2425ebc.jpg"
+   ],
+   "class": "reference",
+   "mime": "image/jpeg",
+   "bytes": 77028,
+   "sha256": "520e8bf88e835833bdee928fa1448a358c900d5af9bc283342e0d9e96d1cdcd2"
+  },
+  {
+   "urls": [
+    "https://showcase.evo-games.com/frontend/evo/r2/images/cardshoeop.e6512b40.jpg"
+   ],
+   "class": "reference",
+   "mime": "image/jpeg",
+   "bytes": 59459,
+   "sha256": "dbe7fa4babe00ca55a7d9f37ed4e55590a03f20feb71487a750537d79e2d116e"
+  },
+  {
+   "urls": [
+    "https://showcase.evo-games.com/frontend/evo/r2/images/cardstack.525f4c21.jpg"
+   ],
+   "class": "reference",
+   "mime": "image/jpeg",
+   "bytes": 16009,
+   "sha256": "c3d2d3813d10fb4f7e4e2b9d5468804b3985cb4b1d082cb486f2d4b1f2fe4e7f"
+  },
+  {
+   "urls": [
+    "https://showcase.evo-games.com/frontend/evo/r2/images/cardstackd.1cfa6474.webp"
+   ],
+   "class": "reference",
+   "mime": "image/webp",
+   "bytes": 31468,
+   "sha256": "9fccb378aa4af84a542c90b6e4a558fec1f5add932297f824b57c944b531f1a5"
+  },
+  {
+   "urls": [
+    "https://showcase.evo-games.com/frontend/evo/r2/images/cardstackd.4c70d5f8.webp"
+   ],
+   "class": "reference",
+   "mime": "image/webp",
+   "bytes": 4768,
+   "sha256": "05b0446590c467b7bbd1272a3a727908540a3b60f8205dbe92c3d66d9f3c20d8"
+  },
+  {
+   "urls": [
+    "https://showcase.evo-games.com/frontend/evo/r2/images/cardstackn.7155350f.webp"
+   ],
+   "class": "reference",
+   "mime": "image/webp",
+   "bytes": 4772,
+   "sha256": "0aeb834835b8eccdbed1ce7c6044fb788543a3cf8de2fd350871e97babc4a213"
+  },
+  {
+   "urls": [
+    "https://showcase.evo-games.com/frontend/evo/r2/images/coinlowcoi.5578f8b5.jpg"
+   ],
+   "class": "reference",
+   "mime": "image/jpeg",
+   "bytes": 3447,
+   "sha256": "070926a1980575adefd7ff4ccded7e3a9f47e0da07286560fbd463b07a14e887"
+  },
+  {
+   "urls": [
+    "https://showcase.evo-games.com/frontend/evo/r2/images/coinlowcoi.d90bd31f.jpg"
+   ],
+   "class": "reference",
+   "mime": "image/jpeg",
+   "bytes": 12566,
+   "sha256": "a72decbd2f4c49b79d99267a076e520f6c9b7563158c6aacbc7f2cfc3f50b848"
+  },
+  {
+   "urls": [
+    "https://showcase.evo-games.com/frontend/evo/r2/images/coinlowcoi.de02aeed.jpg"
+   ],
+   "class": "reference",
+   "mime": "image/jpeg",
+   "bytes": 7417,
+   "sha256": "d827a32fc303c70cb0637253ae569151e514e7dc427abfadf290d896b3c96f7d"
+  },
+  {
+   "urls": [
+    "https://showcase.evo-games.com/frontend/evo/r2/images/coinswall.3ec44963.jpg"
+   ],
+   "class": "reference",
+   "mime": "image/jpeg",
+   "bytes": 61739,
+   "sha256": "d802f9b4e20d857fe4e023cfa41db310fe6a5a9536536f8ce26126979b237117"
+  },
+  {
+   "urls": [
+    "https://showcase.evo-games.com/frontend/evo/r2/images/coinswallo.56eb5cc6.webp"
+   ],
+   "class": "reference",
+   "mime": "image/webp",
+   "bytes": 29556,
+   "sha256": "e61434efcbc6f923138f23f4d24e475a254ce78e054b42ec2b75db63df241526"
+  },
+  {
+   "urls": [
+    "https://showcase.evo-games.com/frontend/evo/r2/images/cuttingcar.125700ca.webp"
+   ],
+   "class": "reference",
+   "mime": "image/webp",
+   "bytes": 1788,
+   "sha256": "904f635b4ac5494e32f0d19e7548b51d37242c3d6a818d70a30a7288eef49828"
+  },
+  {
+   "urls": [
+    "https://showcase.evo-games.com/frontend/evo/r2/images/fin.09eabb4d.webp"
+   ],
+   "class": "reference",
+   "mime": "image/webp",
+   "bytes": 2212,
+   "sha256": "66c329e2cea5b6c0b726c788f77810131f82057b7a2fe9c6c432e444f60b6492"
+  },
+  {
+   "urls": [
+    "https://showcase.evo-games.com/frontend/evo/r2/images/fivespotsg.352795d5.jpg"
+   ],
+   "class": "reference",
+   "mime": "image/jpeg",
+   "bytes": 51240,
+   "sha256": "a221bf2526e05b1ac4b56aef1205d4f59e9878623ad10572d0776196b449d6c6"
+  },
+  {
+   "urls": [
+    "https://showcase.evo-games.com/frontend/evo/r2/images/highlightm.4e87bb1d.jpg"
+   ],
+   "class": "reference",
+   "mime": "image/jpeg",
+   "bytes": 2770,
+   "sha256": "4ff61d067dca5e03f00ffd5908bb1d05ab9ef4618b2bf740fa8114543b8b7f6b"
+  },
+  {
+   "urls": [
+    "https://showcase.evo-games.com/frontend/evo/r2/images/highlights.6fde2866.jpg"
+   ],
+   "class": "reference",
+   "mime": "image/jpeg",
+   "bytes": 1237,
+   "sha256": "b7b160ea495086a1aa2057fa95afaf5c290e28d6292e713258627dc951a98a19"
+  },
+  {
+   "urls": [
+    "https://showcase.evo-games.com/frontend/evo/r2/images/highlightt.4d67f700.jpg"
+   ],
+   "class": "reference",
+   "mime": "image/jpeg",
+   "bytes": 3210,
+   "sha256": "0a22449d10b72ab6b74433ca35ee5c6e080b33b3d746704a3d0b09a27d81523a"
+  },
+  {
+   "urls": [
+    "https://showcase.evo-games.com/frontend/evo/r2/images/opticalfib.aa116480.jpg"
+   ],
+   "class": "reference",
+   "mime": "image/jpeg",
+   "bytes": 68386,
+   "sha256": "398e17118d7bad7ad04e71abfe2f4ad2814a6e5c8e2441084c620dcc10bf3553"
+  },
+  {
+   "urls": [
+    "https://showcase.evo-games.com/log"
+   ],
+   "class": "session",
+   "session_response": true,
+   "mime": "application/json"
+  },
+  {
+   "urls": [
+    "https://showcase.evo-games.com/public/everest-snapshot-api/v2/snapshots"
+   ],
+   "class": "reference",
+   "mime": "",
+   "bytes": 0,
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+   "urls": [
+    "https://showcase.evo-games.com/setup"
+   ],
+   "class": "session",
+   "session_response": true,
+   "mime": "application/json"
+  },
+  {
+   "urls": [
+    "https://showcase.evo-games.com/style"
+   ],
+   "class": "reference",
+   "mime": "application/json",
+   "bytes": 178,
+   "sha256": "ac2a0aba79fc1ffba83718cb00d9ea6ae3ae67a3969195d5b9f6eb430cb6c4d1"
+  },
+  {
+   "urls": [
+    "https://showcase.evo-games.comhttps://showcase.evo-games.com/23b80715-71a3-43f2-b918-a34b80f432f9"
+   ],
+   "class": "reference",
+   "mime": "audio/wav",
+   "bytes": 32044,
+   "sha256": "d20d0e6e2fd04e08697a95b930f38a440d5697c19d304dab1413cd8fcae00b32"
+  },
+  {
+   "urls": [
+    "https://showcase.evo-games.comhttps://showcase.evo-games.com/7cc0177d-6e30-495c-af4c-9644490cd437"
+   ],
+   "class": "reference",
+   "mime": "audio/wav",
+   "bytes": 32044,
+   "sha256": "d20d0e6e2fd04e08697a95b930f38a440d5697c19d304dab1413cd8fcae00b32"
+  },
+  {
+   "urls": [
+    "https://showcase.evo-games.comhttps://showcase.evo-games.com/e4bdad55-41ab-4268-b586-4b5e504c5eae"
+   ],
+   "class": "reference",
+   "mime": "audio/wav",
+   "bytes": 32044,
+   "sha256": "d20d0e6e2fd04e08697a95b930f38a440d5697c19d304dab1413cd8fcae00b32"
+  },
+  {
+   "urls": [
+    "https://static.egcdn.com/frontend/evo/branding/rng-goldenwealth_ba_loading-screen.6d622ec.jpg"
+   ],
+   "class": "reference",
+   "mime": "image/jpeg",
+   "bytes": 65848,
+   "sha256": "f7f7fedfe73b788608f46145d2dfe20601d85a29bf9a4050ebbf494f0eba550e"
+  },
+  {
+   "urls": [
+    "https://static.egcdn.com/frontend/evo/r2/fonts/evocardobo.c19abcd7.woff2"
+   ],
+   "class": "reference",
+   "mime": "font/woff2",
+   "bytes": 12560,
+   "sha256": "550850b93d985c641cba2f9a867c305dfb94b4056f65a9b45561b110dff8beb3"
+  },
+  {
+   "urls": [
+    "https://static.egcdn.com/frontend/evo/r2/fonts/interroman.var.1619226a.woff2"
+   ],
+   "class": "reference",
+   "mime": "font/woff2",
+   "bytes": 121560,
+   "sha256": "ed5fb70f277fb7a417e8501addaa0bfe94f717096fc04bfbb9541f1a3b0c6831"
+  },
+  {
+   "urls": [
+    "https://static.egcdn.com/frontend/evo/r2/images/back.0e760503.webp"
+   ],
+   "class": "reference",
+   "mime": "image/webp",
+   "bytes": 27856,
+   "sha256": "610d4a59124eab7e3fea8e9d2239c24f26ad67ecbfb7412ec60df75f65e95124"
+  },
+  {
+   "urls": [
+    "https://static.egcdn.com/frontend/evo/r2/images/cardeffect.5861db9d.webp"
+   ],
+   "class": "reference",
+   "mime": "image/webp",
+   "bytes": 183266,
+   "sha256": "62aa20766b517ce8cbf836c1f141a68874aaaba46ca1ebc6ce4d8c281c09d158"
+  },
+  {
+   "urls": [
+    "https://static.egcdn.com/frontend/evo/r2/images/cards.c20feb80.webp"
+   ],
+   "class": "reference",
+   "mime": "image/webp",
+   "bytes": 108604,
+   "sha256": "5abf7d7dd1fd08693b67765e395946d6b18becbf990d93f0725071a4e60f0433"
+  },
+  {
+   "urls": [
+    "https://static.egcdn.com/frontend/evo/r2/images/chipdhq.0806370e.webp"
+   ],
+   "class": "reference",
+   "mime": "image/webp",
+   "bytes": 30454,
+   "sha256": "a193c42078ee4f4b059ef0d1fbb1cf15aafee9c28056109843d00a19ff437837"
+  },
+  {
+   "urls": [
+    "https://static.egcdn.com/frontend/evo/r2/images/multiplier.13d85e93.webp"
+   ],
+   "class": "reference",
+   "mime": "image/webp",
+   "bytes": 191562,
+   "sha256": "c1ccd1973eb45d60a82076749df81e4884aa1e496b2cdabc952ea61962f75523"
+  },
+  {
+   "urls": [
+    "https://static.egcdn.com/frontend/evo/r2/images/plaquehq.0e22ba1b.jpg"
+   ],
+   "class": "reference",
+   "mime": "image/jpeg",
+   "bytes": 22740,
+   "sha256": "081e629817ed0de109027c35e063a729eb013c900abeb36326b0968df95e8293"
+  },
+  {
+   "urls": [
+    "https://static.egcdn.com/frontend/evo/r2/images/rngtotalbe.a0ae156a.svg"
+   ],
+   "class": "reference",
+   "mime": "image/svg+xml",
+   "bytes": 3846,
+   "sha256": "73eb1349aa93c1074f387566ec2e424a3591bbd993736625f1a59c39caed7a70"
+  },
+  {
+   "urls": [
+    "https://static.egcdn.com/frontend/evo/r2/images/roomgolive.e5515afe.webp"
+   ],
+   "class": "reference",
+   "mime": "image/webp",
+   "bytes": 509260,
+   "sha256": "995af62bf62b666d6123b49bc17a358685eb530feaae7a8fbc1d6419667efa1f"
+  },
+  {
+   "urls": [
+    "https://static.egcdn.com/frontend/evo/r2/images/roomhq.6309a79d.webp"
+   ],
+   "class": "reference",
+   "mime": "image/webp",
+   "bytes": 941782,
+   "sha256": "4f9f29c7f83d7788908fd0944a96a861b094e747f609209f3c14307db61065c6"
+  },
+  {
+   "urls": [
+    "https://static.egcdn.com/frontend/evo/r2/images/rtr.a9dd22f0.webp"
+   ],
+   "class": "reference",
+   "mime": "image/webp",
+   "bytes": 4306,
+   "sha256": "4805ba4c8b513e40d48222a48b2e8c1c97fbcadc9e5816a140800c3d381ba1b4"
+  },
+  {
+   "urls": [
+    "https://static.egcdn.com/frontend/evo/r2/images/rtr2x.d3615138.webp"
+   ],
+   "class": "reference",
+   "mime": "image/webp",
+   "bytes": 9484,
+   "sha256": "e49b80c3f1582152333694383e4281a5efea4238d8bde8e46f61e450dbedaa3d"
+  },
+  {
+   "urls": [
+    "https://static.egcdn.com/frontend/evo/r2/images/tablehq.8504205a.webp"
+   ],
+   "class": "reference",
+   "mime": "image/webp",
+   "bytes": 239142,
+   "sha256": "a28b031910c305456d40afec696da930c3251e4e63d3b979818d21faf6e1d742"
+  },
+  {
+   "urls": [
+    "https://static.egcdn.com/frontend/evo/r2/images/tagbanker.974f52b9.jpg"
+   ],
+   "class": "reference",
+   "mime": "image/jpeg",
+   "bytes": 57579,
+   "sha256": "9b77ed82bff371b8eb800178d03b544102020409a0ed4f8024018077ea9349e6"
+  },
+  {
+   "urls": [
+    "https://static.egcdn.com/frontend/evo/r2/images/tagplayer.18e1dba3.jpg"
+   ],
+   "class": "reference",
+   "mime": "image/jpeg",
+   "bytes": 51459,
+   "sha256": "870ad36ceba7d7c2330cbebd66014f2b4f61692111e4952536aafa8b6bc36714"
+  },
+  {
+   "urls": [
+    "https://static.egcdn.com/frontend/evo/r2/js/1025.044c4886.js"
+   ],
+   "class": "reference",
+   "mime": "application/javascript",
+   "bytes": 1031,
+   "sha256": "e90371aef05832724e25548efa10b08e169d4c41a85a2813ceba5e1a377a6ba0"
+  },
+  {
+   "urls": [
+    "https://static.egcdn.com/frontend/evo/r2/js/1040.a003ccdc.js"
+   ],
+   "class": "reference",
+   "mime": "application/javascript",
+   "bytes": 581,
+   "sha256": "084f384c020bff0559dabceb0e384de74918077abf5f30e328104959880fb0c1"
+  },
+  {
+   "urls": [
+    "https://static.egcdn.com/frontend/evo/r2/js/1041.461b5205.js"
+   ],
+   "class": "reference",
+   "mime": "application/javascript",
+   "bytes": 3450,
+   "sha256": "5707e0e072e490c6f1a50a11760b2d58101b20a3936cd61c77d077cc1d6c7043"
+  },
+  {
+   "urls": [
+    "https://static.egcdn.com/frontend/evo/r2/js/111.47cc887d.js"
+   ],
+   "class": "reference",
+   "mime": "application/javascript",
+   "bytes": 9896,
+   "sha256": "45258bb1e4c3d11a7a69444e7a09e23955bf019f7d745f834e6bdd77ac9c6be5"
+  },
+  {
+   "urls": [
+    "https://static.egcdn.com/frontend/evo/r2/js/199.e78943e5.js"
+   ],
+   "class": "reference",
+   "mime": "application/javascript",
+   "bytes": 113587,
+   "sha256": "8cdfad00abe14bf7164d6c408108bc81d562b777cd95fe62bf135e2839914b15"
+  },
+  {
+   "urls": [
+    "https://static.egcdn.com/frontend/evo/r2/js/223.9de3f068.js"
+   ],
+   "class": "reference",
+   "mime": "application/javascript",
+   "bytes": 48410,
+   "sha256": "719f36a76ce0a272743a5ae0d61802adb6494f485c87ec6fd94ca6991aa26ffd"
+  },
+  {
+   "urls": [
+    "https://static.egcdn.com/frontend/evo/r2/js/260.08fd7866.js"
+   ],
+   "class": "reference",
+   "mime": "application/javascript",
+   "bytes": 7523,
+   "sha256": "d9e12c7b6ba04d242be3ca402e94b508d5e7c32573d45b2fc0e572666bab6810"
+  },
+  {
+   "urls": [
+    "https://static.egcdn.com/frontend/evo/r2/js/269.6f74e3f6.js"
+   ],
+   "class": "reference",
+   "mime": "application/javascript",
+   "bytes": 16214,
+   "sha256": "f72e91fdf995bfa402fb7c2e1d4653b4fb551da4f6add1ccec817cbd4c616711"
+  },
+  {
+   "urls": [
+    "https://static.egcdn.com/frontend/evo/r2/js/346.cc4dcac4.js"
+   ],
+   "class": "reference",
+   "mime": "application/javascript",
+   "bytes": 8902,
+   "sha256": "137e075daa5bc7f722dca47c6ce27e83dc77bd569f4c817db7a295eeb2786f3e"
+  },
+  {
+   "urls": [
+    "https://static.egcdn.com/frontend/evo/r2/js/354.24ec1eeb.js"
+   ],
+   "class": "reference",
+   "mime": "application/javascript",
+   "bytes": 1330,
+   "sha256": "f286cdabf8d79cd1909778b383451628106526816f6e84cafa656aa01b21495f"
+  },
+  {
+   "urls": [
+    "https://static.egcdn.com/frontend/evo/r2/js/38.8e648e93.js"
+   ],
+   "class": "reference",
+   "mime": "application/javascript",
+   "bytes": 1093,
+   "sha256": "debb5e8bb27c54f3b0f61f8c4b4fac6ee44379a1cf8ced7b7cf505ad9b61955d"
+  },
+  {
+   "urls": [
+    "https://static.egcdn.com/frontend/evo/r2/js/502.2f9a6e1c.js"
+   ],
+   "class": "reference",
+   "mime": "application/javascript",
+   "bytes": 5540,
+   "sha256": "d407f3191dc17ad30842fae1374e4ba898e5ae8f65ffbaaa0502394f15ababde"
+  },
+  {
+   "urls": [
+    "https://static.egcdn.com/frontend/evo/r2/js/529.c2268d96.js"
+   ],
+   "class": "reference",
+   "mime": "application/javascript",
+   "bytes": 12513,
+   "sha256": "d76bbdcd9bd67d0d9b0f3170e167914ea6291c30b047aaa89acb070728672df7"
+  },
+  {
+   "urls": [
+    "https://static.egcdn.com/frontend/evo/r2/js/575.5f239d1b.js"
+   ],
+   "class": "reference",
+   "mime": "application/javascript",
+   "bytes": 2456,
+   "sha256": "9af89477df99a06cf73e3909b07497f065ed3cd649e71a528cf8b651c3dc25c1"
+  },
+  {
+   "urls": [
+    "https://static.egcdn.com/frontend/evo/r2/js/741.108a8089.js"
+   ],
+   "class": "reference",
+   "mime": "application/javascript",
+   "bytes": 25612,
+   "sha256": "1bfaf3538b056bda953b73caf3e483b9abca2a04fdd77de69f398e2390e907c5"
+  },
+  {
+   "urls": [
+    "https://static.egcdn.com/frontend/evo/r2/js/842.3cd38e8a.js"
+   ],
+   "class": "reference",
+   "mime": "application/javascript",
+   "bytes": 241016,
+   "sha256": "19fc62d799fc24e3ceaba27a19cd8e13a59cec21f326f491be3b25764f4ac952"
+  },
+  {
+   "urls": [
+    "https://static.egcdn.com/frontend/evo/r2/js/854.70cb4783.js"
+   ],
+   "class": "reference",
+   "mime": "application/javascript",
+   "bytes": 745,
+   "sha256": "9c7038ca9250641d4f1e86f69554b1074cacf62e4b2076bbda04057af12b5197"
+  },
+  {
+   "urls": [
+    "https://static.egcdn.com/frontend/evo/r2/js/870.120c95dc.js"
+   ],
+   "class": "reference",
+   "mime": "application/javascript",
+   "bytes": 77111,
+   "sha256": "69c0a504de79644815af8efdae3b02bd7a81ba6adeb8d1e27b19eb7a9fdd6734"
+  },
+  {
+   "urls": [
+    "https://static.egcdn.com/frontend/evo/r2/js/973.f1d3faa9.js"
+   ],
+   "class": "reference",
+   "mime": "application/javascript",
+   "bytes": 647,
+   "sha256": "3c1b76615726f45f1d650e635826569b59d82364389b0e62837a48cc87351503"
+  },
+  {
+   "urls": [
+    "https://static.egcdn.com/frontend/evo/r2/js/991.0ce8131b.js"
+   ],
+   "class": "reference",
+   "mime": "application/javascript",
+   "bytes": 2486,
+   "sha256": "88b6ee33ab112f4d548b6a590964acf59188b021a0d180cd0617a10ecc9b5f0a"
+  },
+  {
+   "urls": [
+    "https://static.egcdn.com/frontend/evo/r2/js/commons.821ce432.js"
+   ],
+   "class": "reference",
+   "mime": "application/javascript",
+   "bytes": 2726362,
+   "sha256": "1939fd295b82f602f3e56c8961c438fb6ee5a279564553668c9a12c8f80bc632"
+  },
+  {
+   "urls": [
+    "https://static.egcdn.com/frontend/evo/r2/js/commons.rng.c32885cc.js"
+   ],
+   "class": "reference",
+   "mime": "application/javascript",
+   "bytes": 2320126,
+   "sha256": "b249e4d171862dab8a117db22da50c49ff9bae17098ff6ecda78ec60735e370c"
+  },
+  {
+   "urls": [
+    "https://static.egcdn.com/frontend/evo/r2/js/promotions.99db2dc5.js"
+   ],
+   "class": "reference",
+   "mime": "application/javascript",
+   "bytes": 7793,
+   "sha256": "c8ba143a357be6f24e5ab69a194defbd9af0068a3601c052bf4d9ec101979b13"
+  },
+  {
+   "urls": [
+    "https://static.egcdn.com/frontend/evo/r2/js/rngbaccara.goldenweal.59896b8f.js"
+   ],
+   "class": "reference",
+   "mime": "application/javascript",
+   "bytes": 866584,
+   "sha256": "f79657f26973b15b471a3d6466b54cc3b56f7c6cc24d1337788226bf4fcd9873"
+  },
+  {
+   "urls": [
+    "https://static.egcdn.com/frontend/evo/r2/js/vendor.1687f8a7.js"
+   ],
+   "class": "reference",
+   "mime": "application/javascript",
+   "bytes": 407522,
+   "sha256": "2fe08b84b729634e2da089113403682652e2b776b681f713521143313d08b116"
+  },
+  {
+   "urls": [
+    "https://static.egcdn.com/frontend/evo/r2/models/bowl.12aa3555.babylon"
+   ],
+   "class": "reference",
+   "mime": "application/babylon",
+   "bytes": 128931,
+   "sha256": "1d8d3418399dab7badbd11a754d653d9d15caf3f5d1cc3d26d09442efa3e8597"
+  },
+  {
+   "urls": [
+    "https://static.egcdn.com/frontend/evo/r2/models/cameraidle.1955358b.babylon"
+   ],
+   "class": "reference",
+   "mime": "application/babylon",
+   "bytes": 85531,
+   "sha256": "1bf323804c883f5d9918763eccf22d1505c9e28232bfb0f54022626009882271"
+  },
+  {
+   "urls": [
+    "https://static.egcdn.com/frontend/evo/r2/models/card.66dd9601.babylon"
+   ],
+   "class": "reference",
+   "mime": "application/babylon",
+   "bytes": 35310,
+   "sha256": "a760f70a84decdb1466af5db607c9a35ea9fbe949d2272f93abe7c5875b0210c"
+  },
+  {
+   "urls": [
+    "https://static.egcdn.com/frontend/evo/r2/models/card.c6a28aae.babylon"
+   ],
+   "class": "reference",
+   "mime": "application/babylon",
+   "bytes": 29862,
+   "sha256": "603732e6d993f0bf322a7a18d365b30e37d21f2ca011630619078f809e1e7ac8"
+  },
+  {
+   "urls": [
+    "https://static.egcdn.com/frontend/evo/r2/models/cardholder.33577bba.babylon"
+   ],
+   "class": "reference",
+   "mime": "application/babylon",
+   "bytes": 12634,
+   "sha256": "5e020f9ac98eb18ea497fd68596808b4794cf07e123bc3b20a562e880475cacd"
+  },
+  {
+   "urls": [
+    "https://static.egcdn.com/frontend/evo/r2/models/cardshoe.15b06a69.babylon"
+   ],
+   "class": "reference",
+   "mime": "application/babylon",
+   "bytes": 44682,
+   "sha256": "ea96a27f0f583bd80bc418604751ff911972916069d0f1b5863bf6f4cdf272ee"
+  },
+  {
+   "urls": [
+    "https://static.egcdn.com/frontend/evo/r2/models/chip.b75698dd.babylon"
+   ],
+   "class": "reference",
+   "mime": "application/babylon",
+   "bytes": 25333,
+   "sha256": "2c19a276ae5a99949bccd6f7995d0ffea99f1c57c563dee3fca6225cba97337b"
+  },
+  {
+   "urls": [
+    "https://static.egcdn.com/frontend/evo/r2/models/chipstackg.6f983cee.babylon"
+   ],
+   "class": "reference",
+   "mime": "application/babylon",
+   "bytes": 27232,
+   "sha256": "0beb88a449c8d1a83505bab6227e3ee8dda83835861429cdda6b204dff2b5603"
+  },
+  {
+   "urls": [
+    "https://static.egcdn.com/frontend/evo/r2/models/coin.dd17602c.babylon"
+   ],
+   "class": "reference",
+   "mime": "application/babylon",
+   "bytes": 14181,
+   "sha256": "bbbd19f0c95b83c432c9a08fedf046af2c5ed6fdb04ff51811a6b61e0bccb411"
+  },
+  {
+   "urls": [
+    "https://static.egcdn.com/frontend/evo/r2/models/common.tombstone.503dcdf0.babylon"
+   ],
+   "class": "reference",
+   "mime": "application/babylon",
+   "bytes": 3575,
+   "sha256": "5923682418a796da19b6e9200f7f50b4103f6a9c80aac0b9770f5b5495158393"
+  },
+  {
+   "urls": [
+    "https://static.egcdn.com/frontend/evo/r2/models/cutcard.a71258c9.babylon"
+   ],
+   "class": "reference",
+   "mime": "application/babylon",
+   "bytes": 14120,
+   "sha256": "fcfeae252c314695452a9850870a040bdfcf22fff3f78e6288c6caf7802cbf7a"
+  },
+  {
+   "urls": [
+    "https://static.egcdn.com/frontend/evo/r2/models/deckstraig.d7d3bc09.babylon"
+   ],
+   "class": "reference",
+   "mime": "application/babylon",
+   "bytes": 23246,
+   "sha256": "61a4eaf14b764a8b34ca307a19e35131d96bf2d9d4f089e02c76e142dae9d466"
+  },
+  {
+   "urls": [
+    "https://static.egcdn.com/frontend/evo/r2/models/default.33dd9d1f.env"
+   ],
+   "class": "reference",
+   "mime": "application/octet-stream",
+   "bytes": 273974,
+   "sha256": "ca3e30921265d084d46c62c5220217d99296c0c3eacaeb40ca15f7534dfdd8bc"
+  },
+  {
+   "urls": [
+    "https://static.egcdn.com/frontend/evo/r2/models/grid.79bc5c46.babylon"
+   ],
+   "class": "reference",
+   "mime": "application/babylon",
+   "bytes": 33941,
+   "sha256": "ef4f4892ad5147b8660d74e16f1f4780cd62236b46e0236f9ccf64348f54a052"
+  },
+  {
+   "urls": [
+    "https://static.egcdn.com/frontend/evo/r2/models/multiplier.8fd61066.babylon"
+   ],
+   "class": "reference",
+   "mime": "application/babylon",
+   "bytes": 109436,
+   "sha256": "c443289592df588fbf2d78af200f9071860d57ef991a4675953b8982283c56ab"
+  },
+  {
+   "urls": [
+    "https://static.egcdn.com/frontend/evo/r2/models/plaque.18310964.babylon"
+   ],
+   "class": "reference",
+   "mime": "application/babylon",
+   "bytes": 13346,
+   "sha256": "80b312096c6196e9d83c91fa34bd15cc643ed79d4955e2f12dda1830c3ad6b86"
+  },
+  {
+   "urls": [
+    "https://static.egcdn.com/frontend/evo/r2/models/riffledeck.4569bf07.babylon"
+   ],
+   "class": "reference",
+   "mime": "application/babylon",
+   "bytes": 66086,
+   "sha256": "03cce842b5d520d678762c82cf73e5c03d12bcb1d9ab6ead3cfd19e1a0e62e0d"
+  },
+  {
+   "urls": [
+    "https://static.egcdn.com/frontend/evo/r2/models/room.columnsl.3c465715.babylonmeshdata"
+   ],
+   "class": "reference",
+   "mime": "application/babylonmeshdata",
+   "bytes": 129538,
+   "sha256": "eb0009eb3828c35a01c9ebea6d95d641681ec99697d462f8575c87e6786d8e2c"
+  },
+  {
+   "urls": [
+    "https://static.egcdn.com/frontend/evo/r2/models/room.dragonl.8be9564d.babylonmeshdata"
+   ],
+   "class": "reference",
+   "mime": "application/babylonmeshdata",
+   "bytes": 1407410,
+   "sha256": "36dc73272e9913425658c7d2abc617041d2665b52fd3bbb225235aa2fe36271c"
+  },
+  {
+   "urls": [
+    "https://static.egcdn.com/frontend/evo/r2/models/room.incrementa.cc76dd00.babylon"
+   ],
+   "class": "reference",
+   "mime": "application/babylon",
+   "bytes": 770985,
+   "sha256": "36509b9778ccef861b16b3ba7a27a69442828967330af567ceb2fcf320ad000e"
+  },
+  {
+   "urls": [
+    "https://static.egcdn.com/frontend/evo/r2/models/room.mirrorr.e0582201.babylonmeshdata"
+   ],
+   "class": "reference",
+   "mime": "application/babylonmeshdata",
+   "bytes": 105222,
+   "sha256": "62b1859c01a17c56febf762ca73bcb51f26fbd7a0994f8e6b7122a3b4562f6a1"
+  },
+  {
+   "urls": [
+    "https://static.egcdn.com/frontend/evo/r2/models/table.decortable.13cfaece.babylonmeshdata"
+   ],
+   "class": "reference",
+   "mime": "application/babylonmeshdata",
+   "bytes": 138080,
+   "sha256": "1df128a46ddd472ade4fb6dc27b3db46baea1a11f329bac61ee4eec707109c55"
+  },
+  {
+   "urls": [
+    "https://static.egcdn.com/frontend/evo/r2/models/table.incrementa.735c1bab.babylon"
+   ],
+   "class": "reference",
+   "mime": "application/babylon",
+   "bytes": 176199,
+   "sha256": "071fbeb6e6bc16e77af6de8c2150370f6ff6d6d9d299a5a0238f59d95e1cbe84"
+  },
+  {
+   "urls": [
+    "https://static.egcdn.com/frontend/evo/r2/models/table.rimlowerde.b46a7478.babylonmeshdata"
+   ],
+   "class": "reference",
+   "mime": "application/babylonmeshdata",
+   "bytes": 114336,
+   "sha256": "ea242377cb18b879d0ad53eb427eed089a03455baa6d4f493c99af430cb76777"
+  },
+  {
+   "urls": [
+    "https://static.egcdn.com/frontend/evo/r2/models/table.rimlowermo.38a9cac8.babylonmeshdata"
+   ],
+   "class": "reference",
+   "mime": "application/babylonmeshdata",
+   "bytes": 114297,
+   "sha256": "27046bd63c94ba5ba739eff8c9f1c5c699976ac170f9f911a1736da1a370e13b"
+  },
+  {
+   "urls": [
+    "https://static.egcdn.com/frontend/evo/r2/models/table.rimupperl.bd0297d5.babylonmeshdata"
+   ],
+   "class": "reference",
+   "mime": "application/babylonmeshdata",
+   "bytes": 102232,
+   "sha256": "1a7e2e70be2c248e2d21e413d6dc2b3bb16595bf99a71c2699b212ee4d7f931d"
+  },
+  {
+   "urls": [
+    "https://static.egcdn.com/frontend/evo/r2/styles/commons.5a787b9b.css"
+   ],
+   "class": "reference",
+   "mime": "text/css",
+   "bytes": 497547,
+   "sha256": "7255869269dbe21b2269dbc53337a83c9173769e6a7ed90f55c9a15d8939434b"
+  },
+  {
+   "urls": [
+    "https://static.egcdn.com/frontend/evo/r2/styles/commons.rng.b0a36254.css"
+   ],
+   "class": "reference",
+   "mime": "text/css",
+   "bytes": 10626,
+   "sha256": "4a2b405c80c6372a605ef183399d66ae0892e4e96812cd2ce1ab13f94c572712"
+  },
+  {
+   "urls": [
+    "https://static.egcdn.com/frontend/evo/r2/styles/promotions.3ff5e687.css"
+   ],
+   "class": "reference",
+   "mime": "text/css",
+   "bytes": 406,
+   "sha256": "8ecf286881649934eb2a7105b078ed1fd218980b7a9d8518b1042e5a3a3e58a6"
+  },
+  {
+   "urls": [
+    "https://static.egcdn.com/frontend/evo/r2/styles/rngbaccara.goldenweal.2c3400dc.css"
+   ],
+   "class": "reference",
+   "mime": "text/css",
+   "bytes": 42940,
+   "sha256": "ae2f00d9333d50258c940df3821ec4f429d62ebc67d65df1c7db2c1c9b518863"
+  },
+  {
+   "urls": [
+    "https://static.egcdn.com/frontend/gametech/sounds/48kb.2ch.153846470763295.webm"
+   ],
+   "class": "reference",
+   "mime": "video/webm",
+   "bytes": 14095,
+   "sha256": "9db2dd43938bf6d05918e2e7d9eaefb8c22e84035c9d89590597a80c56b409cf"
+  },
+  {
+   "urls": [
+    "https://static.egcdn.com/frontend/gametech/sounds/48kb.2ch.306457185959946.webm"
+   ],
+   "class": "reference",
+   "mime": "video/webm",
+   "bytes": 1051732,
+   "sha256": "8e802483f5d796e57396db3558e3518412281325a2b3ec8a4db0efafde9eb880"
+  },
+  {
+   "urls": [
+    "https://static.egcdn.com/frontend/gametech/sounds/48kb.2ch.322401701836477.webm"
+   ],
+   "class": "reference",
+   "mime": "video/webm",
+   "bytes": 8761,
+   "sha256": "f0d7822c7e9b5ba199524e027ee4eac923b52e4802a3e742983a751fd3b6c48a"
+  },
+  {
+   "urls": [
+    "https://static.egcdn.com/frontend/gametech/sounds/48kb.2ch.555630258762553.webm"
+   ],
+   "class": "reference",
+   "mime": "video/webm",
+   "bytes": 5223,
+   "sha256": "c88914732565b35faf790be26df28f0e93f71fc47d9c1c3a72bf2c3c628855a1"
+  },
+  {
+   "urls": [
+    "https://static.egcdn.com/frontend/gametech/sounds/48kb.2ch.749287162635643.webm"
+   ],
+   "class": "reference",
+   "mime": "video/webm",
+   "bytes": 6420,
+   "sha256": "5a30c780f0f58b8f2739a23a25361ac3cc7da2c79a5c11fbc6c12ba7b1e3eddb"
+  },
+  {
+   "urls": [
+    "https://static.egcdn.com/frontend/gametech/sounds/48kb.2ch.752482242336990.webm"
+   ],
+   "class": "reference",
+   "mime": "video/webm",
+   "bytes": 87338,
+   "sha256": "c9a57a8d39a817623c18b1e0478b7c46bc7c4543566d458649bb42a2317c2485"
+  },
+  {
+   "urls": [
+    "https://static.egcdn.com/frontend/gametech/sounds/48kb.2ch.763640709814351.webm"
+   ],
+   "class": "reference",
+   "mime": "video/webm",
+   "bytes": 21683,
+   "sha256": "0e88f2da90a07c74d6a8cbc10003c8c5a0f876c9333548bff2a0632a4faf5117"
+  },
+  {
+   "urls": [
+    "https://static.egcdn.com/frontend/gametech/sounds/48kb.2ch.821112063147020.webm"
+   ],
+   "class": "reference",
+   "mime": "video/webm",
+   "bytes": 14222,
+   "sha256": "fe120eb9fd44c4053f76fbaa659c435d56c61aab74f40999188449bb0a82ea40"
+  },
+  {
+   "urls": [
+    "https://static.egcdn.com/frontend/gametech/sounds/48kb.2ch.894607311533275.webm"
+   ],
+   "class": "reference",
+   "mime": "video/webm",
+   "bytes": 23244,
+   "sha256": "893799dfa5c2864a2f010761ba487da85b42e12c7fc1bab93302e8e10530e44c"
+  },
+  {
+   "urls": [
+    "https://static.egcdn.com/frontend/gametech/sounds/evo-baccarat-goldenwealth-rng/ecasOptions.json"
+   ],
+   "class": "reference",
+   "mime": "application/json",
+   "bytes": 1843345,
+   "sha256": "dc046b248eb75b8ff979c58eb3ba19a93d26322859d45ec9853c272bc1cb9048"
+  },
+  {
+   "urls": [
+    "https://static.egcdn.com/frontend/loc/strings/en-GB/chat.json"
+   ],
+   "class": "reference",
+   "mime": "application/json",
+   "bytes": 33812,
+   "sha256": "dc8de9955e951e8ccc39984c12136cf59f44937e4b276a4868917a822bb59011"
+  },
+  {
+   "urls": [
+    "https://static.egcdn.com/frontend/loc/strings/en-GB/common.json"
+   ],
+   "class": "reference",
+   "mime": "application/json",
+   "bytes": 91896,
+   "sha256": "be5ac5defbd38fd12332df246d411269be04435a0e835d1b04c3c4cd6e4c77f3"
+  },
+  {
+   "urls": [
+    "https://static.egcdn.com/frontend/loc/strings/en-GB/rng-baccarat.json"
+   ],
+   "class": "reference",
+   "mime": "application/json",
+   "bytes": 32818,
+   "sha256": "62ccaabb4bf99ab147a690e040cbd6585926624f321b7c7db3975dbf622cb0c9"
+  },
+  {
+   "urls": [
+    "https://static.egcdn.com/frontend/sound-tech/ecas-distribution/hashes.json"
+   ],
+   "class": "reference",
+   "mime": "application/json",
+   "bytes": 941,
+   "sha256": "3e652f3763722e6d39d0c3cd1c0818ad3491f0577d8a253b86ab4fc8bc5899e8"
+  },
+  {
+   "urls": [
+    "https://static.egcdn.com/frontend/sound-tech/ecas-distribution/provider.075d59c1.js"
+   ],
+   "class": "reference",
+   "mime": "application/javascript",
+   "bytes": 257901,
+   "sha256": "075d59c15b6aaf96d25340877d0904d07b5dd0876aecefbc6ae6adebd6ed5270"
+  },
+  {
+   "urls": [
+    "https://studio.evolutiongaming.com/frontend/evo/r2/js/iframe.js"
+   ],
+   "class": "reference",
+   "mime": "application/javascript",
+   "bytes": 10500,
+   "sha256": "34dd7982fe0e803ee1f1f2f2e6aa2833f69d5f4b6c5141261485acd8a7455f91"
+  }
+ ]
+}

@@ -1,0 +1,2387 @@
+{
+  "schema_version": 1,
+  "audit_date": "2026-10-13 UTC (local 2026-10-12)",
+  "audit_status": "completed independent evidence comparison; replica qualification remains incomplete",
+  "scope": "All eleven catalog games, independent variants, ordinary/tutored/static evidence and exact native candidate; no implementation edits",
+  "custody": {
+    "audit_source_commit": "b5f8756bb065e2fc5ee2a6c9e044d36fc102e867",
+    "audit_git_status": [
+      "?? games/validation/catalog-comparison/"
+    ],
+    "candidate_verification_source_commit": "8a7b1abdc74a0829251eb0b296f9cb8c4665cc53",
+    "binary_path": "target/debug/evolution-terminal",
+    "binary_sha256": "32cda6a4508dc4665038c07e67d25f352760ca3b8308bb258f0bdd4fd5982825",
+    "source_and_tests_digest": "00fbaca55d8e5a45efb01b5dc479008c13bf14e2cd6347ee666a62b7014ec6dd",
+    "candidate_input_count": 99,
+    "candidate_input_mismatches": [],
+    "fixture_inputs": [
+      {
+        "path": "games/american-roulette/fixtures/double-zero-loss.json",
+        "sha256": "cce38934c7ace8b44c1e5ea729ffd7a768e7c64cd764d053c8e77a13a071d65f",
+        "candidate_indexed": true
+      },
+      {
+        "path": "games/american-roulette/fixtures/mixed-loss.json",
+        "sha256": "cd44ba9f8cc2fbbe9203ed0aaa0f2ef65e6c39d4d67f3a29ffbec12c239d8736",
+        "candidate_indexed": true
+      },
+      {
+        "path": "games/american-roulette/fixtures/red-black-win.json",
+        "sha256": "d3c00872b5069096d0ce6a55374061be4d1eb0023c251a80ea601edd7406f339",
+        "candidate_indexed": true
+      },
+      {
+        "path": "games/baccarat/fixtures/configuration.json",
+        "sha256": "7d86bf472b138e3043cdc67429bc636559243fc7ba4a6f06fbcaa787dedd095d",
+        "candidate_indexed": true
+      },
+      {
+        "path": "games/baccarat/fixtures/player-loss-natural-nine.json",
+        "sha256": "ea68e42f7534fb423b399e7b85391251f1c7f6e01d5282620b04b44464e97c18",
+        "candidate_indexed": true
+      },
+      {
+        "path": "games/blackjack/fixtures/ordinary-stand-loss-001.json",
+        "sha256": "769b8db564badc2042e4a7da98fbf04d7fdae7c21e1995cf865b465952efd127",
+        "candidate_indexed": true
+      },
+      {
+        "path": "games/craps/fixtures/ordinary-come11-dontcome-loss-pass8-held.json",
+        "sha256": "7f3fe68cc31f15f3b18efc21d343396e5c4b8c7475355633e77b61b416a19a44",
+        "candidate_indexed": false
+      },
+      {
+        "path": "games/craps/fixtures/ordinary-mixed-off-26-total-5.json",
+        "sha256": "7e7ea51fa8bdf73d914ae8eaea2d2aa8f7ddf59e9f42ecf68ac6253b1df107a2",
+        "candidate_indexed": false
+      },
+      {
+        "path": "games/craps/fixtures/ordinary-seven-loss-5.json",
+        "sha256": "1cb3e19eb6b5f13f03378ef54bdf616e6eab28e199600b6621fd165e0ca489d3",
+        "candidate_indexed": false
+      },
+      {
+        "path": "games/dragon-tiger/fixtures/mixed-dragon-eight.json",
+        "sha256": "ab0ea2d48f775b482bbeb35393d5ddb434328fb55496065579c7600b112b40e9",
+        "candidate_indexed": true
+      },
+      {
+        "path": "games/dragon-tiger/fixtures/mixed-rank-tie-three.json",
+        "sha256": "2fcca07c59809d76620107da4e6a891fc9db97847c08193e46ce5a2f9120d477",
+        "candidate_indexed": true
+      },
+      {
+        "path": "games/dream-catcher/fixtures/all-six-number2.json",
+        "sha256": "3820bc1c58f8e508a6ea3760b13d47db3a9e246af3db46843c07af02486f256a",
+        "candidate_indexed": true
+      },
+      {
+        "path": "games/golden-wealth-baccarat/fixtures/mixed-banker-golden-three.json",
+        "sha256": "8a900bd14f797f97e0c3a5ac52242bfe699a4512a478b9d9451c57e879f5b3ce",
+        "candidate_indexed": true
+      },
+      {
+        "path": "games/golden-wealth-baccarat/fixtures/ordinary-three-target-unmatched.json",
+        "sha256": "70a388fe257cc1674e36fad5d3d154de3620f87c2b1e120a9e5a86aebf465eea",
+        "candidate_indexed": true
+      },
+      {
+        "path": "games/lightning-baccarat/fixtures/mixed-banker-boost-eight.json",
+        "sha256": "ec982b8de3ce6fa2668626c58824386e9e07e4d479993e8c145c97bc1e8f480e",
+        "candidate_indexed": true
+      },
+      {
+        "path": "games/lightning-baccarat/fixtures/mixed-banker-losing-lightning.json",
+        "sha256": "770c8147d2cbd0b9a7e5252a945f68f9f65fd7c05c7e1e68dfda0c714c527ecc",
+        "candidate_indexed": true
+      },
+      {
+        "path": "games/lightning-baccarat/fixtures/mixed-banker-natural-eight.json",
+        "sha256": "ca883eff0908b684a9b5e582b37964db8ecd57150baac1b1cbde6170a0f86619",
+        "candidate_indexed": true
+      },
+      {
+        "path": "games/lightning-blackjack/fixtures/ordinary-main-win-carry6-001.json",
+        "sha256": "bfaf0b44f9c27e752d83da702b4f7344607421dcc2a3cb84e627a616f8b18f63",
+        "candidate_indexed": true
+      },
+      {
+        "path": "games/mega-ball/fixtures/ordinary-one-card-loss-001.json",
+        "sha256": "2bd1afe2675929ffdc05e22a9cf1d0728900d22a690517c30a218601ed0c7f66",
+        "candidate_indexed": true
+      },
+      {
+        "path": "games/mega-ball/fixtures/ordinary-ten-card-win-001.json",
+        "sha256": "95835b114d759de09522c1d24c199456651e72bc8e08fbb163abadef12673019",
+        "candidate_indexed": true
+      },
+      {
+        "path": "games/xxxtreme-lightning-roulette/fixtures/straight-17-loss.json",
+        "sha256": "9a90941a530b8cdd7fcab6907946d584522d10d51a4ddd9fecc28e343e7c1665",
+        "candidate_indexed": true
+      }
+    ],
+    "retained_commands": [
+      {
+        "command": "cargo test --locked --offline",
+        "exit_code": 0,
+        "retained_log": "research/evidence/terminal/suite-catalog-v6/cargo-test.log",
+        "log_sha256": "7dfec03a08e8a90f05ef3a5b8dcbd7f58e2ea2da116e9714380ed00fe10c3fe0",
+        "actual_sha256": "7dfec03a08e8a90f05ef3a5b8dcbd7f58e2ea2da116e9714380ed00fe10c3fe0",
+        "hash_match": true
+      },
+      {
+        "command": "cargo clippy --locked --offline --all-targets -- -D warnings",
+        "exit_code": 0,
+        "retained_log": "research/evidence/terminal/suite-catalog-v6/cargo-clippy.log",
+        "log_sha256": "8903a4105e1959f05938cf67f8f612dff776e73dd03088c0ce3a3762fd768e2c",
+        "actual_sha256": "8903a4105e1959f05938cf67f8f612dff776e73dd03088c0ce3a3762fd768e2c",
+        "hash_match": true
+      },
+      {
+        "command": "cargo build --locked --offline --bin evolution-terminal",
+        "exit_code": 0,
+        "retained_log": "research/evidence/terminal/suite-catalog-v6/cargo-build.log",
+        "log_sha256": "d7dae192715495fa89ccbe279af3efb9792c1dae1768228e369035e68a1df673",
+        "actual_sha256": "d7dae192715495fa89ccbe279af3efb9792c1dae1768228e369035e68a1df673",
+        "hash_match": true
+      }
+    ],
+    "actual_named_tests_in_retained_log": 129,
+    "implemented_game_ids": [
+      "craps",
+      "baccarat",
+      "lightning-baccarat",
+      "blackjack",
+      "xxxtreme-lightning-roulette",
+      "american-roulette",
+      "golden-wealth-baccarat",
+      "lightning-blackjack",
+      "dream-catcher",
+      "dragon-tiger",
+      "mega-ball"
+    ],
+    "scope": "Current source and existing admitted logs were verified; no Cargo campaign was rerun. All mutations are new auditor-owned artifacts."
+  },
+  "rea_environment": {
+    "installed_version": "6.2.0",
+    "installed_schema_directory": "research/evidence/catalog-comparison/environment",
+    "source_version": "6.4.0",
+    "source_commit": "bb266226707135ad9f181e6c3afd6af0ef62fb22",
+    "baseline_defaults": "Installed browser domain defaults reduced_motion=reduce and service_workers=block; retained baseline companion captures override with no-preference and normal owned profile.",
+    "companion_boundary": "Installed scenarios have no explicit coordinate/drag action. Passive CDP companion scene coordinates and per-bet receipts provide actual iframe interaction; launch-only REA is not game capture.",
+    "tool_limits": "Actual OOPIF REA target_not_allowed retained in prior campaigns; companion actual frame/CDN receipts exist. Failed CLI schema/help command attempts preserved separately from advertised MCP tools. No timing/outcome rewriting admitted."
+  },
+  "finite_validation": {
+    "named_tests": 129,
+    "retained_process_scenarios": 24,
+    "semantic_frame_checks": 58,
+    "fresh_native_snapshots": 66,
+    "native_snapshot_index": "games/validation/catalog-comparison/native/index.json",
+    "scope": "Existing 24 process captures/58 semantic checks and independent PTY/theme results have bounded assertion scope; 66 fresh synthetic snapshots are additional layout/reveal observations, not new ordinary captures.",
+    "independent_process_integrity_index": "games/validation/catalog-comparison/process-integrity.json"
+  },
+  "games": [
+    {
+      "game_id": "craps",
+      "title": "First Person Craps",
+      "completion": {
+        "capture": "partial independent ordinary capture",
+        "specification": "partial evidence-linked requirements",
+        "terminal_validation": "bounded named tests/process slices pass; full parity open; auditor findings retained",
+        "engine_integration": "deferred until all eleven faithful clients, mathematics and economics study"
+      },
+      "ledger": {
+        "path": "games/craps/coverage.json",
+        "sha256": "bf049e0693e8a6cefa1ccf43986feada09430a9e0cab51069a1dfcd98e8cc0c6",
+        "case_count": 1325,
+        "closure_counts": {
+          "verified": 77,
+          "open": 1248
+        },
+        "verified_observation_modes": {
+          "normal-demo": 49,
+          "tutorial": 28
+        },
+        "capture_linked_terminal_rows_in_existing_index": 47,
+        "warning": "Counts are original ledger rows, not unique rounds, independently exercised targets or fidelity percentages; ordinary configuration discovery and reused receipts can occupy multiple rows."
+      },
+      "variants": [
+        {
+          "variant_id": "craps.us-ny.en-GB.usd.rngcraps-795c3bbe",
+          "case_count": 1325,
+          "closure_counts": {
+            "verified": 77,
+            "open": 1248
+          },
+          "capture": "partial or discovery-only; ordinary branch gaps remain",
+          "specification": "partial evidence-linked",
+          "terminal_validation": "bounded packaged/native tests only; full parity open",
+          "engine_integration": "deferred",
+          "coverage_inheritance": false
+        }
+      ],
+      "roster": "28 base targets plus 24 parent-specific odds targets; enablement/outcomes remain individually open",
+      "ordinary_verified_slice": "Ordinary 26-target mixed book, total-five settlement and working/off retention; separate Come travel/eleven and Pass-eight held-contract witness. Tutorial 28 labels are isolated.",
+      "terminal_equivalent": "Compact board has regional stake badges, wager list, contract travel and attached odds; dice faces/public totals and TachyonFX pulses. Local rule tests do not establish all 1,325 browser cases.",
+      "unresolved": "Resolve contradictory late PassOdds balance, then every own-point contract travel, adjacent parent odds attachment/removal/win/loss, working/default/retention/quota, fractional rounding and recovery. Manual shooting has two failed drag attempts and stays bounded.",
+      "deliberate_adaptations": "Keyboard shooting; compressed roll timing; local cent rounding and some contract policies remain provisional.",
+      "next_decisive_validation": "One receipt-bound PassOdds cycle with public parent ID, odds debit, fresh dice, late credit, balance and restored controls; preserve both conflicting receipts.",
+      "implementation_owner": "src/demo.rs",
+      "specification_path": "games/craps/specs/terminal.md",
+      "issue_reference": ".scratch/edge-suite/issues/02-craps.md",
+      "finding_ids": [
+        "AUD-002",
+        "AUD-006",
+        "AUD-010",
+        "AUD-017",
+        "AUD-018",
+        "AUD-020"
+      ],
+      "behavioral_groups": [
+        {
+          "group_id": "core-betting",
+          "priority": "P0",
+          "required_cases": 116,
+          "scope": "Identity, placement/debit, legal phase, repeat/undo and exact active stake",
+          "completion": "open",
+          "ordering": "Capture -> requirement -> terminal equivalent -> fixture/PTY verifier; all four required",
+          "verified_cases": 28,
+          "remaining_cases": 88
+        },
+        {
+          "group_id": "core-round",
+          "priority": "P0",
+          "required_cases": 4,
+          "scope": "Submission, lock, fresh dice/history, settlement/balance and restored controls",
+          "completion": "open",
+          "ordering": "Capture -> requirement -> terminal equivalent -> fixture/PTY verifier; all four required",
+          "verified_cases": 3,
+          "remaining_cases": 1
+        },
+        {
+          "group_id": "persistent-contracts",
+          "priority": "P1",
+          "required_cases": 168,
+          "scope": "Every line family, own point, travel, survival and point collisions",
+          "completion": "open",
+          "ordering": "Capture -> requirement -> terminal equivalent -> fixture/PTY verifier; all four required",
+          "verified_cases": 2,
+          "remaining_cases": 166
+        },
+        {
+          "group_id": "attached-odds",
+          "priority": "P1",
+          "required_cases": 288,
+          "scope": "Every parent/point, attach/remove/cap, exact settlement and dependency",
+          "completion": "open",
+          "ordering": "Capture -> requirement -> terminal equivalent -> fixture/PTY verifier; all four required",
+          "verified_cases": 2,
+          "remaining_cases": 286
+        },
+        {
+          "group_id": "working-and-settings",
+          "priority": "P1",
+          "required_cases": 101,
+          "scope": "Working/off, retain, full/easy, shooting and setting persistence",
+          "completion": "open",
+          "ordering": "Capture -> requirement -> terminal equivalent -> fixture/PTY verifier; all four required",
+          "verified_cases": 3,
+          "remaining_cases": 98
+        },
+        {
+          "group_id": "mixed-and-preview",
+          "priority": "P1",
+          "required_cases": 65,
+          "scope": "Each My Numbers group/preview and compatible mixed book",
+          "completion": "open",
+          "ordering": "Capture -> requirement -> terminal equivalent -> fixture/PTY verifier; all four required",
+          "verified_cases": 3,
+          "remaining_cases": 62
+        },
+        {
+          "group_id": "outcome-matrix",
+          "priority": "P2",
+          "required_cases": 160,
+          "scope": "Every target total, hard/easy distinction, push, neutral and persistent result",
+          "completion": "open",
+          "ordering": "Capture -> requirement -> terminal equivalent -> fixture/PTY verifier; all four required",
+          "verified_cases": 8,
+          "remaining_cases": 152
+        },
+        {
+          "group_id": "amount-boundaries",
+          "priority": "P2",
+          "required_cases": 156,
+          "scope": "Minimum/maximum/caps, funds, rounding, failed edits and refunds",
+          "completion": "open",
+          "ordering": "Capture -> requirement -> terminal equivalent -> fixture/PTY verifier; all four required",
+          "verified_cases": 0,
+          "remaining_cases": 156
+        },
+        {
+          "group_id": "journey-and-recovery",
+          "priority": "P2",
+          "required_cases": 16,
+          "scope": "Launch/help/return/expiry/retry and active-wager leave",
+          "completion": "open",
+          "ordering": "Capture -> requirement -> terminal equivalent -> fixture/PTY verifier; all four required",
+          "verified_cases": 0,
+          "remaining_cases": 16
+        },
+        {
+          "group_id": "motion-and-accessibility",
+          "priority": "P2",
+          "required_cases": 10,
+          "scope": "Per-event timelines, modes, overlap, cancellation and fallback",
+          "completion": "open",
+          "ordering": "Capture -> requirement -> terminal equivalent -> fixture/PTY verifier; all four required",
+          "verified_cases": 0,
+          "remaining_cases": 10
+        },
+        {
+          "group_id": "controls",
+          "priority": "P2",
+          "required_cases": 57,
+          "scope": "All remaining enabled controls and availability",
+          "completion": "open",
+          "ordering": "Capture -> requirement -> terminal equivalent -> fixture/PTY verifier; all four required",
+          "verified_cases": 0,
+          "remaining_cases": 57
+        },
+        {
+          "group_id": "isolated-tutorial",
+          "priority": "P3",
+          "required_cases": 184,
+          "scope": "Tutorial observations only; cannot close ordinary-game or terminal parity",
+          "completion": "open",
+          "ordering": "Capture -> requirement -> terminal equivalent -> fixture/PTY verifier; all four required",
+          "verified_cases": 28,
+          "remaining_cases": 156
+        }
+      ],
+      "additional_open_discovery_requirements": 0
+    },
+    {
+      "game_id": "baccarat",
+      "title": "First Person Baccarat",
+      "completion": {
+        "capture": "partial independent ordinary capture",
+        "specification": "partial evidence-linked requirements",
+        "terminal_validation": "bounded named tests/process slices pass; full parity open; auditor findings retained",
+        "engine_integration": "deferred until all eleven faithful clients, mathematics and economics study"
+      },
+      "ledger": {
+        "path": "games/baccarat/coverage.json",
+        "sha256": "9aefdf185545ebf55102539a95ef3e4dc358446d057d8f3a722a66c692356740",
+        "case_count": 382,
+        "closure_counts": {
+          "open": 365,
+          "verified": 17
+        },
+        "verified_observation_modes": {
+          "normal-demo": 17
+        },
+        "capture_linked_terminal_rows_in_existing_index": 8,
+        "warning": "Counts are original ledger rows, not unique rounds, independently exercised targets or fidelity percentages; ordinary configuration discovery and reused receipts can occupy multiple rows."
+      },
+      "variants": [
+        {
+          "variant_id": "baccarat.configuration-undiscovered",
+          "case_count": 32,
+          "closure_counts": {
+            "open": 32
+          },
+          "capture": "partial or discovery-only; ordinary branch gaps remain",
+          "specification": "partial evidence-linked",
+          "terminal_validation": "bounded packaged/native tests only; full parity open",
+          "engine_integration": "deferred",
+          "coverage_inheritance": false
+        },
+        {
+          "variant_id": "baccarat.commission.rngbaccara-f73e7557",
+          "case_count": 168,
+          "closure_counts": {
+            "verified": 17,
+            "open": 151
+          },
+          "capture": "partial or discovery-only; ordinary branch gaps remain",
+          "specification": "partial evidence-linked",
+          "terminal_validation": "bounded packaged/native tests only; full parity open",
+          "engine_integration": "deferred",
+          "coverage_inheritance": false
+        },
+        {
+          "variant_id": "baccarat.no-commission.rngbaccara-f73e7557",
+          "case_count": 182,
+          "closure_counts": {
+            "open": 182
+          },
+          "capture": "configuration/help only; ordinary no-commission settlement absent",
+          "specification": "partial evidence-linked",
+          "terminal_validation": "bounded packaged/native tests only; full parity open",
+          "engine_integration": "deferred",
+          "coverage_inheritance": false
+        }
+      ],
+      "roster": "Commission A–F: nine bets; no-commission G–L adds Super Six. Multiple simultaneous wagers are implemented locally.",
+      "ordinary_verified_slice": "Commission A ordinary Player $1 loss against natural Banker nine, fresh round, balance, rebet and undo. Configuration discovery supports both rosters; it is not no-commission gameplay.",
+      "terminal_equivalent": "Shared bet/chip popups, multiple BTreeMap stakes, twelve local tables, staged Player/Banker faces and totals; aggregate result, chronological roads and selected-table dealing are incomplete equivalents.",
+      "unresolved": "Aged-shoe accepted side increment $.60 versus intended $1 differs from native atomic rejection; selected-shoe-only deal differs from multi-table coordinator; no ordinary no-commission Banker-six/Super-Six settlement; full roads/cut/shuffle/free-hand batches open.",
+      "deliberate_adaptations": "Road chronology, local table coordinator, shoe burn/cut and compressed timing; no inherited boosted-Baccarat proof.",
+      "next_decisive_validation": "Scene-specific side placement on aged shoe with accepted increment and complete mixed settlement, then independently join G–L for Banker-six/Super-Six.",
+      "implementation_owner": "src/baccarat",
+      "specification_path": "games/baccarat/specs/terminal.md",
+      "issue_reference": ".scratch/edge-suite/issues/03-baccarat.md",
+      "finding_ids": [
+        "AUD-008",
+        "AUD-009",
+        "AUD-011",
+        "AUD-015",
+        "AUD-017",
+        "AUD-018",
+        "AUD-019",
+        "AUD-020"
+      ],
+      "behavioral_groups": [],
+      "additional_open_discovery_requirements": 0
+    },
+    {
+      "game_id": "xxxtreme-lightning-roulette",
+      "title": "First Person XXXtreme Lightning Roulette",
+      "completion": {
+        "capture": "partial independent ordinary capture",
+        "specification": "partial evidence-linked requirements",
+        "terminal_validation": "bounded named tests/process slices pass; full parity open; auditor findings retained",
+        "engine_integration": "deferred until all eleven faithful clients, mathematics and economics study"
+      },
+      "ledger": {
+        "path": "games/xxxtreme-lightning-roulette/coverage.json",
+        "sha256": "8e83d9cbf1e7fed26dbd933ecea4f90d17b94460d691fce3b8ca3cdff9444e5e",
+        "case_count": 679,
+        "closure_counts": {
+          "open": 677,
+          "verified": 2
+        },
+        "verified_observation_modes": {
+          "normal-demo": 2
+        },
+        "capture_linked_terminal_rows_in_existing_index": 2,
+        "warning": "Counts are original ledger rows, not unique rounds, independently exercised targets or fidelity percentages; ordinary configuration discovery and reused receipts can occupy multiple rows."
+      },
+      "variants": [
+        {
+          "variant_id": "xxxtreme-lightning-roulette.USD.14.20260930.071017-2fbb562b",
+          "case_count": 664,
+          "closure_counts": {
+            "open": 662,
+            "verified": 2
+          },
+          "capture": "partial or discovery-only; ordinary branch gaps remain",
+          "specification": "partial evidence-linked",
+          "terminal_validation": "bounded packaged/native tests only; full parity open",
+          "engine_integration": "deferred",
+          "coverage_inheritance": false
+        },
+        {
+          "variant_id": "unspecified-in-ledger",
+          "case_count": 15,
+          "closure_counts": {
+            "open": 15
+          },
+          "capture": "partial or discovery-only; ordinary branch gaps remain",
+          "specification": "partial evidence-linked",
+          "terminal_validation": "bounded packaged/native tests only; full parity open",
+          "engine_integration": "deferred",
+          "coverage_inheritance": false
+        }
+      ],
+      "roster": "157 inferred base targets; only Straight 17 placement independently observed",
+      "ordinary_verified_slice": "Straight 17 $.10 ordinary loss, normal-motion yellow/chain/double/wheel sequence and receipt-bound controls restoration. Separate failed harness exposes an unboosted win but does not close boosted settlement.",
+      "terminal_equivalent": "Keyboard target selection, chip-labelled grid, wheel/ball arc and gated yellow/chain/double events, per-bet result rows; broad topology and local generator are not ordinary verified.",
+      "unresolved": "Actual boosted winning straight and mixed winning book are absent; per-target topology/enablement/debits, racetrack/finales/favorites/autoplay/speed/recovery and cap allocation open; local boost distribution is synthetic.",
+      "deliberate_adaptations": "4.6-second compressed spin versus roughly 18.6-second observed sequence; synthetic lightning probabilities and inferred zero-region topology.",
+      "next_decisive_validation": "Independently accepted mixed book including straight/non-straight with ordinary winning boost; capture chain/double identities and exact payout/balance before and after late credit.",
+      "implementation_owner": "src/xxxtreme_lightning_roulette",
+      "specification_path": "games/xxxtreme-lightning-roulette/SPEC.md",
+      "issue_reference": ".scratch/edge-suite/issues/04-xxxtreme-lightning-roulette.md",
+      "finding_ids": [
+        "AUD-005",
+        "AUD-014",
+        "AUD-016",
+        "AUD-017",
+        "AUD-018",
+        "AUD-020"
+      ],
+      "behavioral_groups": {
+        "P0": "attributable basic complete cycle + mixed wager + boosted winning straight",
+        "P1": "each inferred target enabled, placed, win, loss; yellow/chain/double transitions",
+        "P2": "per-target limits/minimums, bundles/racetrack, favourites, autoplay, speed, disconnect, payout cap"
+      },
+      "additional_open_discovery_requirements": 0
+    },
+    {
+      "game_id": "lightning-blackjack",
+      "title": "First Person Lightning Blackjack",
+      "completion": {
+        "capture": "partial independent ordinary capture",
+        "specification": "partial evidence-linked requirements",
+        "terminal_validation": "bounded named tests/process slices pass; full parity open; auditor findings retained",
+        "engine_integration": "deferred until all eleven faithful clients, mathematics and economics study"
+      },
+      "ledger": {
+        "path": "games/lightning-blackjack/coverage.json",
+        "sha256": "8859e65991881aacb457a5a788ad47d929ecb5687d6aa2d167574104abb9dc15",
+        "case_count": 96,
+        "closure_counts": {
+          "verified": 11,
+          "open": 85
+        },
+        "verified_observation_modes": {
+          "normal-demo": 11
+        },
+        "capture_linked_terminal_rows_in_existing_index": 11,
+        "warning": "Counts are original ledger rows, not unique rounds, independently exercised targets or fidelity percentages; ordinary configuration discovery and reused receipts can occupy multiple rows."
+      },
+      "variants": [
+        {
+          "variant_id": "unspecified-in-ledger",
+          "case_count": 96,
+          "closure_counts": {
+            "verified": 11,
+            "open": 85
+          },
+          "capture": "partial or discovery-only; ordinary branch gaps remain",
+          "specification": "partial evidence-linked",
+          "terminal_validation": "bounded packaged/native tests only; full parity open",
+          "engine_integration": "deferred",
+          "coverage_inheritance": false
+        }
+      ],
+      "roster": "One-seat Lightning Main, mandatory 100% fee, carryover credit and decision-dependent extra stakes",
+      "ordinary_verified_slice": "Ordinary $1 stake + $1 fee, ten/ten versus dealer 26, gross $2, balance $1000 and future qualifying 6× credit. This does not prove spending that credit.",
+      "terminal_equivalent": "Fee-aware main betting, opening-deal motion, public-only decision/reveal core and carry badge. r explicitly calls fee-aware place(previous_stake); suspected repeat-fee omission was cleared.",
+      "unresolved": "Next-hand LightningMain allocation/payout/expiry, partial allocation, natural qualification, split/double/insurance and extra-fee policies remain unverified. Quote probabilities remain local synthetic.",
+      "deliberate_adaptations": "Shared standard-Blackjack mechanics are reusable implementation, not inherited variant evidence; local quote distribution.",
+      "next_decisive_validation": "Use earned 6× in a new ordinary hand with request-level principal/lightning allocation, debits, public decisions, result, payout, balance and carry disposition.",
+      "implementation_owner": "src/lightning_blackjack",
+      "specification_path": "games/lightning-blackjack/specs/product.md",
+      "issue_reference": ".scratch/edge-suite/issues/07-lightning-blackjack.md",
+      "finding_ids": [
+        "AUD-004",
+        "AUD-015",
+        "AUD-017",
+        "AUD-018",
+        "AUD-019",
+        "AUD-020"
+      ],
+      "behavioral_groups": [
+        {
+          "priority": "P0",
+          "groups": [
+            "wagers",
+            "journeys",
+            "controls"
+          ],
+          "purpose": "Receipt-bound ordinary fee cycle, invalid costs, cancel/refund and restored controls."
+        },
+        {
+          "priority": "P1",
+          "groups": [
+            "lightning",
+            "decisions"
+          ],
+          "purpose": "Actual next-round LightningMain receipt/payout, independent split/double/insurance and carryover policies."
+        }
+      ],
+      "additional_open_discovery_requirements": 0
+    },
+    {
+      "game_id": "lightning-baccarat",
+      "title": "First Person Lightning Baccarat",
+      "completion": {
+        "capture": "partial independent ordinary capture",
+        "specification": "partial evidence-linked requirements",
+        "terminal_validation": "bounded named tests/process slices pass; full parity open; auditor findings retained",
+        "engine_integration": "deferred until all eleven faithful clients, mathematics and economics study"
+      },
+      "ledger": {
+        "path": "games/lightning-baccarat/coverage.json",
+        "sha256": "eb47b6c77dd18e89bf89232a7815aacd533ca652634969eaa1e7894bac2d48ff",
+        "case_count": 150,
+        "closure_counts": {
+          "verified": 56,
+          "open": 94
+        },
+        "verified_observation_modes": {
+          "normal-demo": 47,
+          "official-description": 6,
+          "static-inference": 3
+        },
+        "capture_linked_terminal_rows_in_existing_index": 39,
+        "warning": "Counts are original ledger rows, not unique rounds, independently exercised targets or fidelity percentages; ordinary configuration discovery and reused receipts can occupy multiple rows."
+      },
+      "variants": [
+        {
+          "variant_id": "lightning-baccarat.usd-commission-A",
+          "case_count": 150,
+          "closure_counts": {
+            "verified": 56,
+            "open": 94
+          },
+          "capture": "partial or discovery-only; ordinary branch gaps remain",
+          "specification": "partial evidence-linked",
+          "terminal_validation": "bounded packaged/native tests only; full parity open",
+          "engine_integration": "deferred",
+          "coverage_inheritance": false
+        }
+      ],
+      "roster": "Five individually accepted targets; 20% fee; own Lightning card-count/multiplier configuration",
+      "ordinary_verified_slice": "All five $1 stakes debit $6; unboosted Banker gross $1.95 and boosted 8× gross $8.95 independently recorded; rebet/undo and selection order observed.",
+      "terminal_equivalent": "Shared five-row mixed-wager panel, selection stage then ordered card reveals, fee badge and aggregate payout. A placement pulse targets the card stage, including failed placements, rather than the successful target.",
+      "unresolved": "Tie and pair winning economics remain mostly official-help/static inference; qualifying duplicate matches, multiplier combination/cap allocation and exact fractions open. Aggregate-only results and wrong-area chip pulse reduce presentation fidelity.",
+      "deliberate_adaptations": "Local selection probabilities, compressed motion, simplified roads/shoe and unresolved cap allocation.",
+      "next_decisive_validation": "Ordinary winning pair/Tie book with per-wager principal/fee/gross, selected identities, matches and restored controls; inspect overlap without forcing outcomes.",
+      "implementation_owner": "src/lightning_baccarat",
+      "specification_path": "games/lightning-baccarat/specs/terminal.md",
+      "issue_reference": ".scratch/edge-suite/issues/05-lightning-baccarat.md",
+      "finding_ids": [
+        "AUD-011",
+        "AUD-012",
+        "AUD-015",
+        "AUD-016",
+        "AUD-017",
+        "AUD-018",
+        "AUD-020"
+      ],
+      "behavioral_groups": {
+        "P0": "Ordinary all-five book, principal+fee debits, fresh result, settlement, restored controls, multiplier economics",
+        "P1": "All wager boundaries, outcomes, special controls, rare branches and variants"
+      },
+      "additional_open_discovery_requirements": 0
+    },
+    {
+      "game_id": "golden-wealth-baccarat",
+      "title": "First Person Golden Wealth Baccarat",
+      "completion": {
+        "capture": "partial independent ordinary capture",
+        "specification": "partial evidence-linked requirements",
+        "terminal_validation": "bounded named tests/process slices pass; full parity open; auditor findings retained",
+        "engine_integration": "deferred until all eleven faithful clients, mathematics and economics study"
+      },
+      "ledger": {
+        "path": "games/golden-wealth-baccarat/coverage.json",
+        "sha256": "31375b889c28a27b4f925da29a99bd5525a58f0db5c73636de02aeb493f1a511",
+        "case_count": 159,
+        "closure_counts": {
+          "verified": 55,
+          "open": 94,
+          "not-applicable": 10
+        },
+        "verified_observation_modes": {
+          "normal-demo": 49,
+          "official-description": 6
+        },
+        "capture_linked_terminal_rows_in_existing_index": 38,
+        "warning": "Counts are original ledger rows, not unique rounds, independently exercised targets or fidelity percentages; ordinary configuration discovery and reused receipts can occupy multiple rows."
+      },
+      "variants": [
+        {
+          "variant_id": "golden-wealth-baccarat.usd-commission-A",
+          "case_count": 159,
+          "closure_counts": {
+            "verified": 55,
+            "open": 94,
+            "not-applicable": 10
+          },
+          "capture": "partial or discovery-only; ordinary branch gaps remain",
+          "specification": "partial evidence-linked",
+          "terminal_validation": "bounded packaged/native tests only; full parity open",
+          "engine_integration": "deferred",
+          "coverage_inheritance": false
+        }
+      ],
+      "roster": "Five separately accepted targets; 20% fee; exactly five Golden selections and own 2/3/5/8 multipliers",
+      "ordinary_verified_slice": "Fresh 18→19 all-five $1 mixed book debits $6; Banker Golden 3× gross $3.95; balance $995.85; rebet $989.85 and undo restore $995.85. Earlier target-mismatch failures retained.",
+      "terminal_equivalent": "Shared boosted presentation with own five-card selection policy and configuration; fee-aware editing and aggregate result. Per-bet result visibility and target pulse are missing as in shared UI.",
+      "unresolved": "Pair/Tie wins, duplicate rank/suit identity and combining multiple Golden matches, rounding and cap allocation remain open. Cannot inherit Lightning Baccarat outcomes.",
+      "deliberate_adaptations": "Synthetic quote probabilities, compressed timing, simplified roads/shoe and cap pending state.",
+      "next_decisive_validation": "Own Golden multi-match/pair/Tie winning receipt with independent multiplier identities and per-wager settlement; retain uncertain cases rather than infer from sibling.",
+      "implementation_owner": "src/golden_wealth_baccarat",
+      "specification_path": "games/golden-wealth-baccarat/specs/terminal.md",
+      "issue_reference": ".scratch/edge-suite/issues/08-golden-wealth-baccarat.md",
+      "finding_ids": [
+        "AUD-011",
+        "AUD-012",
+        "AUD-015",
+        "AUD-016",
+        "AUD-017",
+        "AUD-018",
+        "AUD-020"
+      ],
+      "behavioral_groups": {
+        "P0": "Complete ordinary book debit/freshround/settlement/balance/controls and Golden3× economics",
+        "P1": "Every target outcome/boundary/side-dependency, special journeys and recovery"
+      },
+      "additional_open_discovery_requirements": 0
+    },
+    {
+      "game_id": "mega-ball",
+      "title": "First Person Mega Ball",
+      "completion": {
+        "capture": "partial independent ordinary capture",
+        "specification": "partial evidence-linked requirements",
+        "terminal_validation": "bounded named tests/process slices pass; full parity open; auditor findings retained",
+        "engine_integration": "deferred until all eleven faithful clients, mathematics and economics study"
+      },
+      "ledger": {
+        "path": "games/mega-ball/coverage.json",
+        "sha256": "c51f77165b54314814c4bea83bf33ec7ad1ac8416ade5743b41471850be95639",
+        "case_count": 119,
+        "closure_counts": {
+          "verified": 16,
+          "open": 103
+        },
+        "verified_observation_modes": {
+          "normal-demo": 16
+        },
+        "capture_linked_terminal_rows_in_existing_index": 14,
+        "warning": "Counts are original ledger rows, not unique rounds, independently exercised targets or fidelity percentages; ordinary configuration discovery and reused receipts can occupy multiple rows."
+      },
+      "variants": [
+        {
+          "variant_id": "mega-ball.rngmegabal-f85408b9.demo-usd",
+          "case_count": 119,
+          "closure_counts": {
+            "verified": 16,
+            "open": 103
+          },
+          "capture": "partial or discovery-only; ordinary branch gaps remain",
+          "specification": "partial evidence-linked",
+          "terminal_validation": "bounded packaged/native tests only; full parity open",
+          "engine_integration": "deferred",
+          "coverage_inheritance": false
+        }
+      ],
+      "roster": "Card bundles/portfolio up to 400; configurable price; numbered-ball and one/two-Mega branches; 119 core cases plus 36 separately open discovery requirements",
+      "ordinary_verified_slice": "Clean one-card $.20 debit, fresh normal ball draw, loss, balance $999.80 and restored purchase controls. Ten-card $2 book/$2.20 gross win is retained, with final harness LAST WIN/TOTAL BET readiness ambiguity.",
+      "terminal_equivalent": "Bundle popup, card grid paging, sequential numbered balls, distinct Mega reveal, line marking and aggregate result; pending settlement is a transparent unresolved state, not a faithful complete branch.",
+      "unresolved": "Two-Mega payout explicitly refuses settlement; boosted multiline/cap allocation also refuses uncertain cases and reserves stake. Generator always creates one 5× Mega. Price/control/generation/sort/filter and full 400-card journeys open.",
+      "deliberate_adaptations": "Local card generator and one-Mega 5× distribution; compressed numbered-ball cadence; pending branches remain incomplete.",
+      "next_decisive_validation": "One ordinary two-Mega or boosted multiline winning receipt including all cards, winning line identities, multiplier application, total gross/net/balance and restored controls; implement corresponding payout after evidence.",
+      "implementation_owner": "src/mega_ball",
+      "specification_path": "games/mega-ball/specs/product.md",
+      "issue_reference": ".scratch/edge-suite/issues/12-mega-ball.md",
+      "finding_ids": [
+        "AUD-003",
+        "AUD-016",
+        "AUD-017",
+        "AUD-018",
+        "AUD-019",
+        "AUD-020"
+      ],
+      "behavioral_groups": [],
+      "additional_open_discovery_requirements": 36
+    },
+    {
+      "game_id": "dream-catcher",
+      "title": "First Person Dream Catcher",
+      "completion": {
+        "capture": "partial independent ordinary capture",
+        "specification": "partial evidence-linked requirements",
+        "terminal_validation": "bounded named tests/process slices pass; full parity open; auditor findings retained",
+        "engine_integration": "deferred until all eleven faithful clients, mathematics and economics study"
+      },
+      "ledger": {
+        "path": "games/dream-catcher/coverage.json",
+        "sha256": "8c95d1087d99d28b3f1e6ce567645efe6f047e1e425bfc9b7f8b42874926d5f8",
+        "case_count": 109,
+        "closure_counts": {
+          "open": 97,
+          "verified": 12
+        },
+        "verified_observation_modes": {
+          "normal-demo": 12
+        },
+        "capture_linked_terminal_rows_in_existing_index": 12,
+        "warning": "Counts are original ledger rows, not unique rounds, independently exercised targets or fidelity percentages; ordinary configuration discovery and reused receipts can occupy multiple rows."
+      },
+      "variants": [
+        {
+          "variant_id": "dream-catcher.USD.2.20261009.082918-f83523c3",
+          "case_count": 70,
+          "closure_counts": {
+            "open": 58,
+            "verified": 12
+          },
+          "capture": "partial or discovery-only; ordinary branch gaps remain",
+          "specification": "partial evidence-linked",
+          "terminal_validation": "bounded packaged/native tests only; full parity open",
+          "engine_integration": "deferred",
+          "coverage_inheritance": false
+        },
+        {
+          "variant_id": "unspecified-in-ledger",
+          "case_count": 39,
+          "closure_counts": {
+            "open": 39
+          },
+          "capture": "partial or discovery-only; ordinary branch gaps remain",
+          "specification": "partial evidence-linked",
+          "terminal_validation": "bounded packaged/native tests only; full parity open",
+          "engine_integration": "deferred",
+          "coverage_inheritance": false
+        }
+      ],
+      "roster": "All six numbered targets independently placed; 54-sector help roster; 2×/7× continuation branches",
+      "ordinary_verified_slice": "All six $.10 stakes debit $.60; ordinary number 2 gross $.30, net −$.30 and controls restored; no ordinary multiplier continuation witness.",
+      "terminal_equivalent": "Six stake regions, wheel/pointer, multiplier continuation and retained book, manual/automatic continuation; local sequence fixtures cover logic but not browser parity.",
+      "unresolved": "2×/7× stake retention and chained payout, automatic five-second/manual restart, chain/cap basis, all other number wins, speeds/autoplay/stop/recovery remain open.",
+      "deliberate_adaptations": "3.4-second spin; provisional 20,000×/USD500,000 cap basis and local wheel demonstration.",
+      "next_decisive_validation": "Bounded ordinary 2× or 7× continuation through eventual numbered result with unchanged wager book, no second debit, correct chain product and restored controls.",
+      "implementation_owner": "src/dream_catcher",
+      "specification_path": "games/dream-catcher/SPEC.md",
+      "issue_reference": ".scratch/edge-suite/issues/11-dream-catcher.md",
+      "finding_ids": [
+        "AUD-013",
+        "AUD-016",
+        "AUD-017",
+        "AUD-018",
+        "AUD-020"
+      ],
+      "behavioral_groups": {
+        "P0": "all-six attributable mixed core cycle (observed); ordinary multiplier continuation next",
+        "P1": "every target win/loss plus2X/7X chains; current result excludes future state",
+        "P2": "caps/limits/undo/double/rebet/all/chips; autoplay/stop; Fast/Normal/Relax; reconnect"
+      },
+      "additional_open_discovery_requirements": 0
+    },
+    {
+      "game_id": "dragon-tiger",
+      "title": "First Person Dragon Tiger",
+      "completion": {
+        "capture": "partial independent ordinary capture",
+        "specification": "partial evidence-linked requirements",
+        "terminal_validation": "bounded named tests/process slices pass; full parity open; auditor findings retained",
+        "engine_integration": "deferred until all eleven faithful clients, mathematics and economics study"
+      },
+      "ledger": {
+        "path": "games/dragon-tiger/coverage.json",
+        "sha256": "02fbe64d41d6e6a11c459ad9e10b4bc911cdaacf101b560ff38b7704a0605d62",
+        "case_count": 135,
+        "closure_counts": {
+          "verified": 51,
+          "open": 76,
+          "not-applicable": 8
+        },
+        "verified_observation_modes": {
+          "normal-demo": 45,
+          "official-description": 5,
+          "static-inference": 1
+        },
+        "capture_linked_terminal_rows_in_existing_index": 35,
+        "warning": "Counts are original ledger rows, not unique rounds, independently exercised targets or fidelity percentages; ordinary configuration discovery and reused receipts can occupy multiple rows."
+      },
+      "variants": [
+        {
+          "variant_id": "dragon-tiger.usd-standard",
+          "case_count": 135,
+          "closure_counts": {
+            "verified": 51,
+            "open": 76,
+            "not-applicable": 8
+          },
+          "capture": "partial or discovery-only; ordinary branch gaps remain",
+          "specification": "partial evidence-linked",
+          "terminal_validation": "bounded packaged/native tests only; full parity open",
+          "engine_integration": "deferred",
+          "coverage_inheritance": false
+        }
+      ],
+      "roster": "Four individually accepted targets: Dragon, Tiger, Tie, Suited Tie; own seven chip denominations",
+      "ordinary_verified_slice": "All four $1 ordinary debit, Dragon 8 vs Tiger 4 gross $2; separate rank-Tie book proves half returns on main bets plus Tie win. Rebet/undo observed.",
+      "terminal_equivalent": "Four stake rows, Dragon-first and Tiger-second public faces, arrival flashes, local shoe and aggregate settlement. No future-card totals are intentionally displayed during staged reveal.",
+      "unresolved": "Suited Tie winning overlap and Tiger win ordinary receipts absent; fractional half-return rounding, boundaries, full roads/shuffle/cut/history/settings/recovery open; aggregate-only settlement hides bet attribution.",
+      "deliberate_adaptations": "Simplified roads, local shoe burn/cut, compressed timing; working/off and point contracts genuinely N/A.",
+      "next_decisive_validation": "Own suited-Tie winning book with Tie/main overlap and exact per-target return; stop bounded search if absent and retain open cases.",
+      "implementation_owner": "src/dragon_tiger",
+      "specification_path": "games/dragon-tiger/specs/terminal.md",
+      "issue_reference": ".scratch/edge-suite/issues/10-dragon-tiger.md",
+      "finding_ids": [
+        "AUD-011",
+        "AUD-015",
+        "AUD-017",
+        "AUD-018",
+        "AUD-020"
+      ],
+      "behavioral_groups": {
+        "P0": "Correct four-target debit, fresh round, settlement and restored-control journey; ordinary rank-Tie half returns",
+        "P1": "Every target boundary and outcome; Suited Tie overlap, shoe, roads, free hands, settings and recovery"
+      },
+      "additional_open_discovery_requirements": 0
+    },
+    {
+      "game_id": "blackjack",
+      "title": "First Person Blackjack",
+      "completion": {
+        "capture": "partial independent ordinary capture",
+        "specification": "partial evidence-linked requirements",
+        "terminal_validation": "bounded named tests/process slices pass; full parity open; auditor findings retained",
+        "engine_integration": "deferred until all eleven faithful clients, mathematics and economics study"
+      },
+      "ledger": {
+        "path": "games/blackjack/coverage.json",
+        "sha256": "3ccfaebfe9025f77b3430cb09403eecec343c5ae8d44fab137b9da37103fa8cc",
+        "case_count": 265,
+        "closure_counts": {
+          "open": 257,
+          "verified": 8
+        },
+        "verified_observation_modes": {
+          "normal-demo": 8
+        },
+        "capture_linked_terminal_rows_in_existing_index": 7,
+        "warning": "Counts are original ledger rows, not unique rounds, independently exercised targets or fidelity percentages; ordinary configuration discovery and reused receipts can occupy multiple rows."
+      },
+      "variants": [
+        {
+          "variant_id": "standard-eight-deck-five-seat-demo-usd-2026-10-12",
+          "case_count": 265,
+          "closure_counts": {
+            "open": 257,
+            "verified": 8
+          },
+          "capture": "partial or discovery-only; ordinary branch gaps remain",
+          "specification": "partial evidence-linked",
+          "terminal_validation": "bounded packaged/native tests only; full parity open",
+          "engine_integration": "deferred",
+          "coverage_inheritance": false
+        }
+      ],
+      "roster": "Five seats × Main/Perfect Pairs/21+3 = 15 targets; ordinary center Main only",
+      "ordinary_verified_slice": "Ordinary $1 center stake, KH/3H versus dealer QS/6S/3S, Stand, loss, balance $999 and controls restored. Cash Out $.50 is observed in opening state, not implemented.",
+      "terminal_equivalent": "Five-seat keyboard book, chip badges, sequential opening cards, decision popup, dealer draw and per-hand result rows; persistent financial header currently invisible.",
+      "unresolved": "Cash-out execution/pricing missing; native header clips balance/active/returned/net. Other fourteen targets, main wins/push/natural, split/double/insurance, side categories, multi-seat correlation, caps/timeouts/shoe/peek/recovery open.",
+      "deliberate_adaptations": "Inferred split/aces/DAS policies and compressed timing; standard family evidence does not close Lightning decisions.",
+      "next_decisive_validation": "Fix and verify visible balance at both supported dimensions; then independently accept cash-out on public decision state and capture exact refund plus restored controls.",
+      "implementation_owner": "src/blackjack",
+      "specification_path": "games/blackjack/specs/terminal.md",
+      "issue_reference": ".scratch/edge-suite/issues/06-blackjack.md",
+      "finding_ids": [
+        "AUD-001",
+        "AUD-007",
+        "AUD-015",
+        "AUD-017",
+        "AUD-018",
+        "AUD-019",
+        "AUD-020"
+      ],
+      "behavioral_groups": [
+        {
+          "priority": "P0",
+          "groups": [
+            "journeys",
+            "targets",
+            "controls"
+          ],
+          "intent": "Receipt-bound ordinary cycle and every board target debit/cancel; restore native controls."
+        },
+        {
+          "priority": "P1",
+          "groups": [
+            "main-outcomes",
+            "transitions",
+            "mixed-wagers"
+          ],
+          "intent": "Main win/push/natural, decision families, same-dealer multi-hand correlation."
+        },
+        {
+          "priority": "P2",
+          "groups": [
+            "pair-outcomes",
+            "triple-outcomes"
+          ],
+          "intent": "Rare side-bet categories; exact multipliers and losses; synthetic tests do not close captures."
+        }
+      ],
+      "additional_open_discovery_requirements": 0
+    },
+    {
+      "game_id": "american-roulette",
+      "title": "First Person American Roulette",
+      "completion": {
+        "capture": "partial independent ordinary capture",
+        "specification": "partial evidence-linked requirements",
+        "terminal_validation": "bounded named tests/process slices pass; full parity open; auditor findings retained",
+        "engine_integration": "deferred until all eleven faithful clients, mathematics and economics study"
+      },
+      "ledger": {
+        "path": "games/american-roulette/coverage.json",
+        "sha256": "afea701ee08802ee9a3bb78d6da246baee1ac0ace5db2615095aee033f225865",
+        "case_count": 683,
+        "closure_counts": {
+          "open": 672,
+          "verified": 11
+        },
+        "verified_observation_modes": {
+          "normal-demo": 11
+        },
+        "capture_linked_terminal_rows_in_existing_index": 11,
+        "warning": "Counts are original ledger rows, not unique rounds, independently exercised targets or fidelity percentages; ordinary configuration discovery and reused receipts can occupy multiple rows."
+      },
+      "variants": [
+        {
+          "variant_id": "american-roulette.USD.14.20260930.071017-2fbb562b",
+          "case_count": 670,
+          "closure_counts": {
+            "open": 660,
+            "verified": 10
+          },
+          "capture": "partial or discovery-only; ordinary branch gaps remain",
+          "specification": "partial evidence-linked",
+          "terminal_validation": "bounded packaged/native tests only; full parity open",
+          "engine_integration": "deferred",
+          "coverage_inheritance": false
+        },
+        {
+          "variant_id": "unspecified-in-ledger",
+          "case_count": 13,
+          "closure_counts": {
+            "verified": 1,
+            "open": 12
+          },
+          "capture": "partial or discovery-only; ordinary branch gaps remain",
+          "specification": "partial evidence-linked",
+          "terminal_validation": "bounded packaged/native tests only; full parity open",
+          "engine_integration": "deferred",
+          "coverage_inheritance": false
+        }
+      ],
+      "roster": "159 own source-mapped American targets; independent 0 and 00 and American Five; five targets placed ordinarily",
+      "ordinary_verified_slice": "Own 00 loss, 0/17/Red mixed loss and Red/Black ordinary number-11 book gross $.20/net zero, fresh result and restored controls. Same CDN SHA as XXXtreme is independently correct.",
+      "terminal_equivalent": "Independent American wheel/order and target map, shared keyboard grammar and result grid; local uniform 38-pocket RNG is a demonstration.",
+      "unresolved": "American Five, remaining 154 target placements/boundaries, winning double-zero topology, cap basis, racetrack/favorites/autoplay/speed/recovery open; inferred topology is not per-target ordinary proof.",
+      "deliberate_adaptations": "Compressed wheel timing; local uniform RNG; reused source artifact has own mapper/config/receipts, not inherited closure.",
+      "next_decisive_validation": "Own accepted American Five plus 0/00 mixed book with ordinary winning settlement; validate exact mapper, target identity and cents independently from European/XXXtreme.",
+      "implementation_owner": "src/american_roulette",
+      "specification_path": "games/american-roulette/SPEC.md",
+      "issue_reference": ".scratch/edge-suite/issues/09-american-roulette.md",
+      "finding_ids": [
+        "AUD-014",
+        "AUD-016",
+        "AUD-017",
+        "AUD-018",
+        "AUD-020"
+      ],
+      "behavioral_groups": {
+        "P0": "ordinary0/00 and mixed cycles; winning + Five next",
+        "P1": "each159 source-mapped target enabled/placement/win/loss",
+        "P2": "limits/chips/undo/double/rebet/racetrack/finales/favourites/autoplay/speed/recovery"
+      },
+      "additional_open_discovery_requirements": 0
+    }
+  ],
+  "findings": [
+    {
+      "finding_id": "AUD-001",
+      "priority": "P1",
+      "games": [
+        "blackjack"
+      ],
+      "classification": "missing-implementation",
+      "title": "Persistent Blackjack finances are clipped",
+      "detail": "src/blackjack/ui.rs:38 allocates three rows including borders for the two-line header at :48–62; only the title fits. Both fresh supported-size buffers and ordinary admitted settled PTY omit Balance.",
+      "next_decisive_validation": "Increase/render the finance row and assert visible $999 settled balance, active and net at 64×22 and 132×40.",
+      "evidence": [
+        "src/blackjack/ui.rs:38",
+        "research/evidence/terminal/suite-catalog-v6/native-blackjack-capture.json",
+        "games/validation/catalog-comparison/native/index.json"
+      ],
+      "requirement_id": "AUDIT.AUD-001",
+      "issue_references": [
+        ".scratch/edge-suite/issues/06-blackjack.md"
+      ]
+    },
+    {
+      "finding_id": "AUD-002",
+      "priority": "P1",
+      "games": [
+        "craps"
+      ],
+      "classification": "unresolved-capture",
+      "title": "Three runtime replay fixtures are outside candidate admission",
+      "detail": "scripts/validate-candidate.py:17–25 discovers fixture directories from Rust module names; Craps uses root modules. All three Craps JSONs are missing from the 99-file guard, while 18 sibling fixtures are included. Process filesystem observations are empty; path arguments alone do not bind input bytes.",
+      "next_decisive_validation": "Index every catalog fixture and scenario input, bind before/after hashes, and re-admit affected Craps replays; retain unaffected named tests.",
+      "evidence": [
+        "scripts/validate-candidate.py:17",
+        "scripts/index-terminal-validation.py:18",
+        "games/validation/catalog-comparison/custody.json"
+      ],
+      "requirement_id": "AUDIT.AUD-002",
+      "issue_references": [
+        ".scratch/edge-suite/issues/02-craps.md"
+      ]
+    },
+    {
+      "finding_id": "AUD-003",
+      "priority": "P0",
+      "games": [
+        "mega-ball"
+      ],
+      "classification": "missing-implementation",
+      "title": "Essential Mega payout branches remain unavailable",
+      "detail": "Two-Mega payouts, some boosted multiline payouts and cap allocation return errors. App reserves stake and enters pending settlement rather than restoring normal controls. Transparent refusal is appropriate while unknown, but is incomplete replica behavior.",
+      "next_decisive_validation": "Capture independent ordinary branch receipts and implement verified payout/restore behavior; verify no double credit and held principal.",
+      "evidence": [
+        "src/mega_ball/rules.rs:103",
+        "src/mega_ball/app.rs:223",
+        "games/mega-ball/coverage-priorities.md"
+      ],
+      "requirement_id": "AUDIT.AUD-003",
+      "issue_references": [
+        ".scratch/edge-suite/issues/12-mega-ball.md"
+      ]
+    },
+    {
+      "finding_id": "AUD-004",
+      "priority": "P0",
+      "games": [
+        "lightning-blackjack"
+      ],
+      "classification": "unresolved-capture",
+      "title": "Earned Lightning credit has not been spent in ordinary play",
+      "detail": "Ordinary witness proves earning future 6×, not allocation/payout/expiry on the following hand. Local qualification/proportional allocation policies are hypotheses.",
+      "next_decisive_validation": "Capture earned-credit next-round spend with principal/fee/carry identities and public settlement; add native journey fixture.",
+      "evidence": [
+        "games/lightning-blackjack/validation/capture-index.json",
+        "src/lightning_blackjack/rules.rs:44"
+      ],
+      "requirement_id": "AUDIT.AUD-004",
+      "issue_references": [
+        ".scratch/edge-suite/issues/07-lightning-blackjack.md"
+      ]
+    },
+    {
+      "finding_id": "AUD-005",
+      "priority": "P0",
+      "games": [
+        "xxxtreme-lightning-roulette"
+      ],
+      "classification": "unresolved-capture",
+      "title": "Core boosted winning payout is unverified",
+      "detail": "Only two normal ledger rows close the reliable Straight17 loss journey. A failed unboosted-win harness and normal animation sequence do not prove boosted straight settlement.",
+      "next_decisive_validation": "Capture ordinary boosted winning straight plus mixed book; reconcile public chain/double events, result and late settlement.",
+      "evidence": [
+        "games/xxxtreme-lightning-roulette/coverage.json",
+        "games/xxxtreme-lightning-roulette/SPEC.md",
+        "src/xxxtreme_lightning_roulette/rules.rs:352"
+      ],
+      "requirement_id": "AUDIT.AUD-005",
+      "issue_references": [
+        ".scratch/edge-suite/issues/04-xxxtreme-lightning-roulette.md"
+      ]
+    },
+    {
+      "finding_id": "AUD-006",
+      "priority": "P0",
+      "games": [
+        "craps"
+      ],
+      "classification": "contradiction",
+      "title": "PassOdds late settlement has conflicting balances",
+      "detail": "PassOdds $.50 attached to established point eight is observed. A subsequent seven shows UI $998.00 versus later internal DemoBalance $999.00 and LASTWIN $1.00; attachment is not clean odds-payout proof.",
+      "next_decisive_validation": "Capture complete public receipt chain and late credits through ready controls; preserve both values and do not select a preferred result by static inference.",
+      "evidence": [
+        "games/craps/parallel-passodds-discrepancy.json",
+        "games/craps/coverage.json",
+        "games/craps/specs/product.md"
+      ],
+      "requirement_id": "AUDIT.AUD-006",
+      "issue_references": [
+        ".scratch/edge-suite/issues/02-craps.md"
+      ]
+    },
+    {
+      "finding_id": "AUD-007",
+      "priority": "P1",
+      "games": [
+        "blackjack"
+      ],
+      "classification": "missing-implementation",
+      "title": "Observed Cash Out control is absent",
+      "detail": "Opening ordinary KH/3H with dealer QS offers $.50 Cash Out. Terminal decision roster has no cash-out operation or pricing boundary. Offer visibility alone does not establish accepted cash-out settlement.",
+      "next_decisive_validation": "Capture acceptance, amount, balance and controls; implement its verified availability/acceptance and explicitly leave pricing hypotheses open.",
+      "evidence": [
+        "research/evidence/blackjack/ordinary-complete-v1/opening-cards.png",
+        "games/blackjack/specs/product.md",
+        "src/blackjack/rules.rs"
+      ],
+      "requirement_id": "AUDIT.AUD-007",
+      "issue_references": [
+        ".scratch/edge-suite/issues/06-blackjack.md"
+      ]
+    },
+    {
+      "finding_id": "AUD-008",
+      "priority": "P1",
+      "games": [
+        "baccarat"
+      ],
+      "classification": "contradiction",
+      "title": "Effective capped side increments differ",
+      "detail": "Aged-shoe mixed capture accepts $.60 of intended $1 side stake after $3 mains; native eligibility/place atomically rejects oversized increments. Failed target-total assertion is preserved.",
+      "next_decisive_validation": "Record intended/accepted effective increment and exact mixed settlement, then implement cap clipping where observed.",
+      "evidence": [
+        "games/baccarat/exceptions.json",
+        "research/evidence/baccarat/ordinary-roster-mixed-v1/failure-final.json",
+        "src/baccarat/rules.rs:243"
+      ],
+      "requirement_id": "AUDIT.AUD-008",
+      "issue_references": [
+        ".scratch/edge-suite/issues/03-baccarat.md"
+      ]
+    },
+    {
+      "finding_id": "AUD-009",
+      "priority": "P1",
+      "games": [
+        "baccarat"
+      ],
+      "classification": "missing-implementation",
+      "title": "Multi-table dealing is reduced to selected shoe",
+      "detail": "Local twelve-table selection exists, but dealing only selected shoe does not implement Evolution simultaneous joined-table round/accounting coordination.",
+      "next_decisive_validation": "Capture two joined shoes with distinct books and one deal, public result order and shared balance; implement coordinator with exactly-once settlements.",
+      "evidence": [
+        "games/baccarat/exceptions.json",
+        "src/baccarat/app.rs:197",
+        "games/baccarat/specs/terminal.md"
+      ],
+      "requirement_id": "AUDIT.AUD-009",
+      "issue_references": [
+        ".scratch/edge-suite/issues/03-baccarat.md"
+      ]
+    },
+    {
+      "finding_id": "AUD-010",
+      "priority": "P1",
+      "games": [
+        "craps"
+      ],
+      "classification": "contradiction",
+      "title": "Held replay constructor accepts unsupported odds cap",
+      "detail": "from_captured_state accepts 3× light and 6× dark odds, but interactive odds() enforces 1×. Current admitted held fixture has zero odds, so its result is unaffected.",
+      "next_decisive_validation": "Use the same configuration authority in both constructors; assert rejection above observed cap and acceptance at cap.",
+      "evidence": [
+        "src/demo.rs:245",
+        "src/demo.rs:378",
+        "games/craps/fixtures/ordinary-come11-dontcome-loss-pass8-held.json"
+      ],
+      "requirement_id": "AUDIT.AUD-010",
+      "issue_references": [
+        ".scratch/edge-suite/issues/02-craps.md"
+      ]
+    },
+    {
+      "finding_id": "AUD-011",
+      "priority": "P1",
+      "games": [
+        "baccarat",
+        "lightning-baccarat",
+        "golden-wealth-baccarat",
+        "dragon-tiger"
+      ],
+      "classification": "missing-implementation",
+      "title": "Settled mixed wagers lose individual result attribution",
+      "detail": "These UIs show aggregate gross/net and emptied current books; they do not show each finished wager principal/fee/gross/net or winner chip collection. Model settlements exist, so financial tests can pass while players cannot inspect which bets paid.",
+      "next_decisive_validation": "Persist a completed-book result view and targeted win/loss/return cues; verify all target rows reconcile to aggregate and balance for mixed captures.",
+      "evidence": [
+        "src/baccarat/ui.rs:43",
+        "src/boosted_baccarat/ui.rs:152",
+        "src/dragon_tiger/ui.rs:41"
+      ],
+      "requirement_id": "AUDIT.AUD-011",
+      "issue_references": [
+        ".scratch/edge-suite/issues/03-baccarat.md",
+        ".scratch/edge-suite/issues/05-lightning-baccarat.md",
+        ".scratch/edge-suite/issues/08-golden-wealth-baccarat.md",
+        ".scratch/edge-suite/issues/10-dragon-tiger.md"
+      ]
+    },
+    {
+      "finding_id": "AUD-012",
+      "priority": "P2",
+      "games": [
+        "lightning-baccarat",
+        "golden-wealth-baccarat"
+      ],
+      "classification": "contradiction",
+      "title": "Chip pulse targets card stage and also runs on failure",
+      "detail": "Shared place() attaches the chip effect to stage_area, set to card row; betting rows are a different area. The effect runs after either Ok or Err.",
+      "next_decisive_validation": "Animate only accepted wager target; assert rejected placements change neither balance nor target arrival cue.",
+      "evidence": [
+        "src/boosted_baccarat/app.rs:240",
+        "src/boosted_baccarat/ui.rs:51",
+        "src/boosted_baccarat/ui.rs:152"
+      ],
+      "requirement_id": "AUDIT.AUD-012",
+      "issue_references": [
+        ".scratch/edge-suite/issues/05-lightning-baccarat.md",
+        ".scratch/edge-suite/issues/08-golden-wealth-baccarat.md"
+      ]
+    },
+    {
+      "finding_id": "AUD-013",
+      "priority": "P0",
+      "games": [
+        "dream-catcher"
+      ],
+      "classification": "unresolved-capture",
+      "title": "Ordinary multiplier continuation is missing",
+      "detail": "2×/7× continuation, stake retention and eventual chain settlement are central implemented hypotheses, but the ordinary all-six number-two witness never exercises them.",
+      "next_decisive_validation": "Bounded ordinary continuation through numbered win with unchanged principal, no duplicate debit and exact chain payout; replay through keyboard journey.",
+      "evidence": [
+        "games/dream-catcher/SPEC.md",
+        "games/dream-catcher/coverage.json",
+        "src/dream_catcher"
+      ],
+      "requirement_id": "AUDIT.AUD-013",
+      "issue_references": [
+        ".scratch/edge-suite/issues/11-dream-catcher.md"
+      ]
+    },
+    {
+      "finding_id": "AUD-014",
+      "priority": "P1",
+      "games": [
+        "american-roulette",
+        "xxxtreme-lightning-roulette"
+      ],
+      "classification": "unresolved-capture",
+      "title": "Large inferred target roster lacks independent target proof",
+      "detail": "American159 and XXXtreme157 topology is source/help-derived; ordinary accepted placement covers only five American targets and one XXXtreme straight. Parent module/code sharing does not close any sibling target.",
+      "next_decisive_validation": "Scene-specific target-by-target receipt/debit batches, then each distinct topology and payout family; include American Five and separate 0/00 identities.",
+      "evidence": [
+        "games/american-roulette/coverage.json",
+        "games/xxxtreme-lightning-roulette/coverage.json"
+      ],
+      "requirement_id": "AUDIT.AUD-014",
+      "issue_references": [
+        ".scratch/edge-suite/issues/09-american-roulette.md",
+        ".scratch/edge-suite/issues/04-xxxtreme-lightning-roulette.md"
+      ]
+    },
+    {
+      "finding_id": "AUD-015",
+      "priority": "P1",
+      "games": [
+        "baccarat",
+        "lightning-baccarat",
+        "golden-wealth-baccarat",
+        "dragon-tiger",
+        "blackjack",
+        "lightning-blackjack"
+      ],
+      "classification": "unresolved-capture",
+      "title": "Independent variant and decision/outcome coverage remains open",
+      "detail": "No-commission A–F/G–L configurations, three Baccarat families, two Blackjack families and Dragon/Suited-Tie each require own receipts. Help/static payout categories and inherited mechanics are not ordinary closure.",
+      "next_decisive_validation": "Run the open independent priority groups, with ordinary per-target accepted identity, debit, fresh outcome, settlement, balance and restored controls.",
+      "evidence": [
+        "games/catalog.json",
+        "games/validation/index.json",
+        "games/baccarat/exceptions.json"
+      ],
+      "requirement_id": "AUDIT.AUD-015",
+      "issue_references": [
+        ".scratch/edge-suite/issues/03-baccarat.md",
+        ".scratch/edge-suite/issues/05-lightning-baccarat.md",
+        ".scratch/edge-suite/issues/08-golden-wealth-baccarat.md",
+        ".scratch/edge-suite/issues/10-dragon-tiger.md",
+        ".scratch/edge-suite/issues/06-blackjack.md",
+        ".scratch/edge-suite/issues/07-lightning-blackjack.md"
+      ]
+    },
+    {
+      "finding_id": "AUD-016",
+      "priority": "P1",
+      "games": [
+        "american-roulette",
+        "xxxtreme-lightning-roulette",
+        "dream-catcher",
+        "lightning-baccarat",
+        "golden-wealth-baccarat",
+        "mega-ball"
+      ],
+      "classification": "unresolved-capture",
+      "title": "Cap allocation and fractional economics lack authority",
+      "detail": "Roulette settle() directly credits multiples with no aggregate-cap guard; other games use provisional cap basis or pending settlement. Exact cap/profit-versus-gross allocation and fractional rounding are not independently witnessed.",
+      "next_decisive_validation": "Document cap basis from actual configuration/help, capture decisive accepted boundary receipts when feasible, and guard unsupported over-cap inputs without inventing payouts.",
+      "evidence": [
+        "src/american_roulette/rules.rs:390",
+        "src/xxxtreme_lightning_roulette/rules.rs:352",
+        "src/boosted_baccarat/rules.rs:234",
+        "src/mega_ball/rules.rs:150",
+        "games/dream-catcher/SPEC.md"
+      ],
+      "requirement_id": "AUDIT.AUD-016",
+      "issue_references": [
+        ".scratch/edge-suite/issues/09-american-roulette.md",
+        ".scratch/edge-suite/issues/04-xxxtreme-lightning-roulette.md",
+        ".scratch/edge-suite/issues/11-dream-catcher.md",
+        ".scratch/edge-suite/issues/05-lightning-baccarat.md",
+        ".scratch/edge-suite/issues/08-golden-wealth-baccarat.md",
+        ".scratch/edge-suite/issues/12-mega-ball.md"
+      ]
+    },
+    {
+      "finding_id": "AUD-017",
+      "priority": "P1",
+      "games": [
+        "craps",
+        "baccarat",
+        "xxxtreme-lightning-roulette",
+        "lightning-blackjack",
+        "lightning-baccarat",
+        "golden-wealth-baccarat",
+        "mega-ball",
+        "dream-catcher",
+        "dragon-tiger",
+        "blackjack",
+        "american-roulette"
+      ],
+      "classification": "unresolved-capture",
+      "title": "Complete controls and recovery journeys remain open",
+      "detail": "Advanced controls (each game independently), limit/funds rejections, repeat/remove/undo combinations, history/settings, active-wager re-entry, speed/autoplay and restoration are not exhausted by menu smoke checks. Point/working/odds are N/A only for games without those concepts.",
+      "next_decisive_validation": "Use ledger behavioral groups and explicit exceptions; capture complete keyboard journeys and emitted debit/round/settlement semantics for each implemented control.",
+      "evidence": [
+        "REA.md",
+        "games/validation/index.json",
+        "games/validation/catalog-comparison/case-matrix.json"
+      ],
+      "requirement_id": "AUDIT.AUD-017",
+      "issue_references": [
+        ".scratch/edge-suite/issues/02-craps.md",
+        ".scratch/edge-suite/issues/03-baccarat.md",
+        ".scratch/edge-suite/issues/04-xxxtreme-lightning-roulette.md",
+        ".scratch/edge-suite/issues/07-lightning-blackjack.md",
+        ".scratch/edge-suite/issues/05-lightning-baccarat.md",
+        ".scratch/edge-suite/issues/08-golden-wealth-baccarat.md",
+        ".scratch/edge-suite/issues/12-mega-ball.md",
+        ".scratch/edge-suite/issues/11-dream-catcher.md",
+        ".scratch/edge-suite/issues/10-dragon-tiger.md",
+        ".scratch/edge-suite/issues/06-blackjack.md",
+        ".scratch/edge-suite/issues/09-american-roulette.md"
+      ]
+    },
+    {
+      "finding_id": "AUD-018",
+      "priority": "P2",
+      "games": [
+        "craps",
+        "baccarat",
+        "xxxtreme-lightning-roulette",
+        "lightning-blackjack",
+        "lightning-baccarat",
+        "golden-wealth-baccarat",
+        "mega-ball",
+        "dream-catcher",
+        "dragon-tiger",
+        "blackjack",
+        "american-roulette"
+      ],
+      "classification": "deliberate-adaptation",
+      "title": "Native motion is compressed and crispness is not comprehensively measured",
+      "detail": "Public reveal gates, per-card arrivals, wheel/ball, dice and Mega phases exist. Native compressed timings and sparse semantic checkpoints are not an event-by-event match to all ordinary timestamped animations, overlap/cancellation and terminal sizes.",
+      "next_decisive_validation": "Build per-event timestamp map with target arrival/hold/impact/result timing and no future leaks; verify continuous native frames, resize/mode switch/cancellation and result persistence for each game.",
+      "evidence": [
+        "games/validation/catalog-comparison/native/index.json",
+        "games/validation/index.json",
+        "REA.md"
+      ],
+      "requirement_id": "AUDIT.AUD-018",
+      "issue_references": [
+        ".scratch/edge-suite/issues/02-craps.md",
+        ".scratch/edge-suite/issues/03-baccarat.md",
+        ".scratch/edge-suite/issues/04-xxxtreme-lightning-roulette.md",
+        ".scratch/edge-suite/issues/07-lightning-blackjack.md",
+        ".scratch/edge-suite/issues/05-lightning-baccarat.md",
+        ".scratch/edge-suite/issues/08-golden-wealth-baccarat.md",
+        ".scratch/edge-suite/issues/12-mega-ball.md",
+        ".scratch/edge-suite/issues/11-dream-catcher.md",
+        ".scratch/edge-suite/issues/10-dragon-tiger.md",
+        ".scratch/edge-suite/issues/06-blackjack.md",
+        ".scratch/edge-suite/issues/09-american-roulette.md"
+      ]
+    },
+    {
+      "finding_id": "AUD-019",
+      "priority": "P2",
+      "games": [
+        "baccarat",
+        "lightning-blackjack",
+        "blackjack",
+        "mega-ball"
+      ],
+      "classification": "static-help-inference",
+      "title": "Some variant labels and completion prose are stale",
+      "detail": "Validation index labels Blackjack standard and Lightning lightning, Mega variant undiscovered despite an actual named configuration; some pack text still says packaged tests pending although the current candidate passed bounded tests.",
+      "next_decisive_validation": "Use exact discovered configuration IDs and current evidence SHA; retain partial parity despite updating finite validation state.",
+      "evidence": [
+        "games/validation/index.json",
+        "games/blackjack/coverage.json",
+        "games/lightning-blackjack/coverage.json",
+        "games/mega-ball/coverage.json"
+      ],
+      "requirement_id": "AUDIT.AUD-019",
+      "issue_references": [
+        ".scratch/edge-suite/issues/03-baccarat.md",
+        ".scratch/edge-suite/issues/07-lightning-blackjack.md",
+        ".scratch/edge-suite/issues/06-blackjack.md",
+        ".scratch/edge-suite/issues/12-mega-ball.md"
+      ]
+    },
+    {
+      "finding_id": "AUD-020",
+      "priority": "P2",
+      "games": [
+        "craps",
+        "baccarat",
+        "xxxtreme-lightning-roulette",
+        "lightning-blackjack",
+        "lightning-baccarat",
+        "golden-wealth-baccarat",
+        "mega-ball",
+        "dream-catcher",
+        "dragon-tiger",
+        "blackjack",
+        "american-roulette"
+      ],
+      "classification": "missing-implementation",
+      "title": "Approved future accounting event boundary is not implemented",
+      "detail": "TerminalGame exposes render/input/tick/session hooks, not an ordered round/accounting event envelope for the later EDGE ledger and 100-agent replay. This is deferred economics-stage infrastructure, not evidence of current engine integration.",
+      "next_decisive_validation": "Before EDGE math integration, define ordered stake/fee/round/public-outcome/per-bet-settlement events; replay the same keyboard journey with immutable event identities.",
+      "evidence": [
+        "src/shell.rs:7",
+        ".scratch/edge-suite/issues/13-house-edge-math.md",
+        ".scratch/edge-suite/issues/15-edge-agent-simulation.md"
+      ],
+      "requirement_id": "AUDIT.AUD-020",
+      "issue_references": [
+        ".scratch/edge-suite/issues/02-craps.md",
+        ".scratch/edge-suite/issues/03-baccarat.md",
+        ".scratch/edge-suite/issues/04-xxxtreme-lightning-roulette.md",
+        ".scratch/edge-suite/issues/07-lightning-blackjack.md",
+        ".scratch/edge-suite/issues/05-lightning-baccarat.md",
+        ".scratch/edge-suite/issues/08-golden-wealth-baccarat.md",
+        ".scratch/edge-suite/issues/12-mega-ball.md",
+        ".scratch/edge-suite/issues/11-dream-catcher.md",
+        ".scratch/edge-suite/issues/10-dragon-tiger.md",
+        ".scratch/edge-suite/issues/06-blackjack.md",
+        ".scratch/edge-suite/issues/09-american-roulette.md"
+      ]
+    }
+  ],
+  "source_artifact_checks": [
+    {
+      "game_id": "craps",
+      "declared_sha256": "18fef90dfef183f540e76424314459e6d52db77aa768ef6ae383fe010df20332",
+      "own_raw_copies": [
+        {
+          "path": "research/evidence/craps/normal-roster-reconciled-v5/cdn/18fef90dfef183f540e76424314459e6d52db77aa768ef6ae383fe010df20332.js",
+          "sha256": "18fef90dfef183f540e76424314459e6d52db77aa768ef6ae383fe010df20332",
+          "matches_declared": true,
+          "bytes": 1338999
+        },
+        {
+          "path": "research/evidence/craps/normal-roster-reconciled-v6/cdn/18fef90dfef183f540e76424314459e6d52db77aa768ef6ae383fe010df20332.js",
+          "sha256": "18fef90dfef183f540e76424314459e6d52db77aa768ef6ae383fe010df20332",
+          "matches_declared": true,
+          "bytes": 1338999
+        },
+        {
+          "path": "research/evidence/craps/normal-roster-reconciled-v7/cdn/18fef90dfef183f540e76424314459e6d52db77aa768ef6ae383fe010df20332.js",
+          "sha256": "18fef90dfef183f540e76424314459e6d52db77aa768ef6ae383fe010df20332",
+          "matches_declared": true,
+          "bytes": 1338999
+        },
+        {
+          "path": "research/evidence/craps/parallel-travel-v1/cdn/18fef90dfef183f540e76424314459e6d52db77aa768ef6ae383fe010df20332.js",
+          "sha256": "18fef90dfef183f540e76424314459e6d52db77aa768ef6ae383fe010df20332",
+          "matches_declared": true,
+          "bytes": 1338999
+        },
+        {
+          "path": "research/evidence/craps/parallel-travel-v2/cdn/18fef90dfef183f540e76424314459e6d52db77aa768ef6ae383fe010df20332.js",
+          "sha256": "18fef90dfef183f540e76424314459e6d52db77aa768ef6ae383fe010df20332",
+          "matches_declared": true,
+          "bytes": 1338999
+        }
+      ],
+      "all_copies_match": true,
+      "analysis_scope": "Craps whole app terminated; isolated payout module only partial"
+    },
+    {
+      "game_id": "baccarat",
+      "declared_sha256": "61bd704692d9676293532420b9bef9dfd7f826cbade8317ff7614475f8fc9f59",
+      "own_raw_copies": [
+        {
+          "path": "research/evidence/baccarat/discovery-v1/cdn/61bd704692d9676293532420b9bef9dfd7f826cbade8317ff7614475f8fc9f59.js",
+          "sha256": "61bd704692d9676293532420b9bef9dfd7f826cbade8317ff7614475f8fc9f59",
+          "matches_declared": true,
+          "bytes": 848899
+        },
+        {
+          "path": "research/evidence/baccarat/discovery-v2/cdn/61bd704692d9676293532420b9bef9dfd7f826cbade8317ff7614475f8fc9f59.js",
+          "sha256": "61bd704692d9676293532420b9bef9dfd7f826cbade8317ff7614475f8fc9f59",
+          "matches_declared": true,
+          "bytes": 848899
+        },
+        {
+          "path": "research/evidence/baccarat/ordinary-player-v1/cdn/61bd704692d9676293532420b9bef9dfd7f826cbade8317ff7614475f8fc9f59.js",
+          "sha256": "61bd704692d9676293532420b9bef9dfd7f826cbade8317ff7614475f8fc9f59",
+          "matches_declared": true,
+          "bytes": 848899
+        },
+        {
+          "path": "research/evidence/baccarat/ordinary-player-v2/cdn/61bd704692d9676293532420b9bef9dfd7f826cbade8317ff7614475f8fc9f59.js",
+          "sha256": "61bd704692d9676293532420b9bef9dfd7f826cbade8317ff7614475f8fc9f59",
+          "matches_declared": true,
+          "bytes": 848899
+        },
+        {
+          "path": "research/evidence/baccarat/ordinary-player-v3/cdn/61bd704692d9676293532420b9bef9dfd7f826cbade8317ff7614475f8fc9f59.js",
+          "sha256": "61bd704692d9676293532420b9bef9dfd7f826cbade8317ff7614475f8fc9f59",
+          "matches_declared": true,
+          "bytes": 848899
+        },
+        {
+          "path": "research/evidence/baccarat/ordinary-player-v4/cdn/61bd704692d9676293532420b9bef9dfd7f826cbade8317ff7614475f8fc9f59.js",
+          "sha256": "61bd704692d9676293532420b9bef9dfd7f826cbade8317ff7614475f8fc9f59",
+          "matches_declared": true,
+          "bytes": 848899
+        },
+        {
+          "path": "research/evidence/baccarat/ordinary-roster-mixed-v1/cdn/61bd704692d9676293532420b9bef9dfd7f826cbade8317ff7614475f8fc9f59.js",
+          "sha256": "61bd704692d9676293532420b9bef9dfd7f826cbade8317ff7614475f8fc9f59",
+          "matches_declared": true,
+          "bytes": 848899
+        },
+        {
+          "path": "research/evidence/baccarat/table-discovery-v1/cdn/61bd704692d9676293532420b9bef9dfd7f826cbade8317ff7614475f8fc9f59.js",
+          "sha256": "61bd704692d9676293532420b9bef9dfd7f826cbade8317ff7614475f8fc9f59",
+          "matches_declared": true,
+          "bytes": 848899
+        }
+      ],
+      "all_copies_match": true,
+      "analysis_scope": "actual main bytes plus configuration/module/static inspection; full import graph not admitted"
+    },
+    {
+      "game_id": "xxxtreme-lightning-roulette",
+      "declared_sha256": "5ccf529ae129df76a9c49b2ffa4c06254b15928c3ab299df690dacd5b077a10b",
+      "own_raw_copies": [
+        {
+          "path": "research/evidence/xxxtreme-lightning-roulette/discovery-v1/cdn/5ccf529ae129df76a9c49b2ffa4c06254b15928c3ab299df690dacd5b077a10b.js",
+          "sha256": "5ccf529ae129df76a9c49b2ffa4c06254b15928c3ab299df690dacd5b077a10b",
+          "matches_declared": true,
+          "bytes": 1469866
+        },
+        {
+          "path": "research/evidence/xxxtreme-lightning-roulette/help-v1/cdn/5ccf529ae129df76a9c49b2ffa4c06254b15928c3ab299df690dacd5b077a10b.js",
+          "sha256": "5ccf529ae129df76a9c49b2ffa4c06254b15928c3ab299df690dacd5b077a10b",
+          "matches_declared": true,
+          "bytes": 1469866
+        },
+        {
+          "path": "research/evidence/xxxtreme-lightning-roulette/speed-v1/cdn/5ccf529ae129df76a9c49b2ffa4c06254b15928c3ab299df690dacd5b077a10b.js",
+          "sha256": "5ccf529ae129df76a9c49b2ffa4c06254b15928c3ab299df690dacd5b077a10b",
+          "matches_declared": true,
+          "bytes": 1469866
+        },
+        {
+          "path": "research/evidence/xxxtreme-lightning-roulette/straight-17-v1/cdn/5ccf529ae129df76a9c49b2ffa4c06254b15928c3ab299df690dacd5b077a10b.js",
+          "sha256": "5ccf529ae129df76a9c49b2ffa4c06254b15928c3ab299df690dacd5b077a10b",
+          "matches_declared": true,
+          "bytes": 1469866
+        },
+        {
+          "path": "research/evidence/xxxtreme-lightning-roulette/straight-17-v2/cdn/5ccf529ae129df76a9c49b2ffa4c06254b15928c3ab299df690dacd5b077a10b.js",
+          "sha256": "5ccf529ae129df76a9c49b2ffa4c06254b15928c3ab299df690dacd5b077a10b",
+          "matches_declared": true,
+          "bytes": 1469866
+        },
+        {
+          "path": "research/evidence/xxxtreme-lightning-roulette/straight-17-v3/cdn/5ccf529ae129df76a9c49b2ffa4c06254b15928c3ab299df690dacd5b077a10b.js",
+          "sha256": "5ccf529ae129df76a9c49b2ffa4c06254b15928c3ab299df690dacd5b077a10b",
+          "matches_declared": true,
+          "bytes": 1469866
+        },
+        {
+          "path": "research/evidence/xxxtreme-lightning-roulette/straight-17-v4/cdn/5ccf529ae129df76a9c49b2ffa4c06254b15928c3ab299df690dacd5b077a10b.js",
+          "sha256": "5ccf529ae129df76a9c49b2ffa4c06254b15928c3ab299df690dacd5b077a10b",
+          "matches_declared": true,
+          "bytes": 1469866
+        },
+        {
+          "path": "research/evidence/xxxtreme-lightning-roulette/straight-17-v5/cdn/5ccf529ae129df76a9c49b2ffa4c06254b15928c3ab299df690dacd5b077a10b.js",
+          "sha256": "5ccf529ae129df76a9c49b2ffa4c06254b15928c3ab299df690dacd5b077a10b",
+          "matches_declared": true,
+          "bytes": 1469866
+        }
+      ],
+      "all_copies_match": true,
+      "analysis_scope": "actual main bytes plus configuration/module/static inspection; full import graph not admitted"
+    },
+    {
+      "game_id": "lightning-blackjack",
+      "declared_sha256": "a626d25059f3adc0014f4128297db2a04729790d6c104541901df4a28f70f594",
+      "own_raw_copies": [
+        {
+          "path": "research/evidence/lightning-blackjack/discovery-v1/cdn/a626d25059f3adc0014f4128297db2a04729790d6c104541901df4a28f70f594.js",
+          "sha256": "a626d25059f3adc0014f4128297db2a04729790d6c104541901df4a28f70f594",
+          "matches_declared": true,
+          "bytes": 1060195
+        },
+        {
+          "path": "research/evidence/lightning-blackjack/ordinary-v1/cdn/a626d25059f3adc0014f4128297db2a04729790d6c104541901df4a28f70f594.js",
+          "sha256": "a626d25059f3adc0014f4128297db2a04729790d6c104541901df4a28f70f594",
+          "matches_declared": true,
+          "bytes": 1060195
+        },
+        {
+          "path": "research/evidence/lightning-blackjack/ordinary-v2/cdn/a626d25059f3adc0014f4128297db2a04729790d6c104541901df4a28f70f594.js",
+          "sha256": "a626d25059f3adc0014f4128297db2a04729790d6c104541901df4a28f70f594",
+          "matches_declared": true,
+          "bytes": 1060195
+        },
+        {
+          "path": "research/evidence/lightning-blackjack/two-rounds-v1/cdn/a626d25059f3adc0014f4128297db2a04729790d6c104541901df4a28f70f594.js",
+          "sha256": "a626d25059f3adc0014f4128297db2a04729790d6c104541901df4a28f70f594",
+          "matches_declared": true,
+          "bytes": 1060195
+        }
+      ],
+      "all_copies_match": true,
+      "analysis_scope": "actual main bytes plus configuration/module/static inspection; full import graph not admitted"
+    },
+    {
+      "game_id": "lightning-baccarat",
+      "declared_sha256": "b59d235ba964139672159e2435fa9c20feed54156b999283870fba37f74b1cbb",
+      "own_raw_copies": [
+        {
+          "path": "research/evidence/lightning-baccarat/discovery-v3/cdn/b59d235ba964139672159e2435fa9c20feed54156b999283870fba37f74b1cbb.js",
+          "sha256": "b59d235ba964139672159e2435fa9c20feed54156b999283870fba37f74b1cbb",
+          "matches_declared": true,
+          "bytes": 865976
+        }
+      ],
+      "all_copies_match": true,
+      "analysis_scope": "full bounded loaded-script static analysis; ordinary behavior still separate"
+    },
+    {
+      "game_id": "golden-wealth-baccarat",
+      "declared_sha256": "2fdf74ce63c1b3a0ea841ddbe61e6624afc39f44c3aa319f743a643c9a6cc148",
+      "own_raw_copies": [
+        {
+          "path": "research/evidence/golden-wealth-baccarat/discovery-v1/cdn/2fdf74ce63c1b3a0ea841ddbe61e6624afc39f44c3aa319f743a643c9a6cc148.js",
+          "sha256": "2fdf74ce63c1b3a0ea841ddbe61e6624afc39f44c3aa319f743a643c9a6cc148",
+          "matches_declared": true,
+          "bytes": 866161
+        }
+      ],
+      "all_copies_match": true,
+      "analysis_scope": "full bounded loaded-script static analysis; ordinary behavior still separate"
+    },
+    {
+      "game_id": "mega-ball",
+      "declared_sha256": "7548031dd3f6f7ea9c1d24ac265301580e690d869c0affc5d4cc6ba6bf9110e2",
+      "own_raw_copies": [
+        {
+          "path": "research/evidence/mega-ball/discovery-v1/cdn/7548031dd3f6f7ea9c1d24ac265301580e690d869c0affc5d4cc6ba6bf9110e2.js",
+          "sha256": "7548031dd3f6f7ea9c1d24ac265301580e690d869c0affc5d4cc6ba6bf9110e2",
+          "matches_declared": true,
+          "bytes": 613252
+        },
+        {
+          "path": "research/evidence/mega-ball/ordinary-v1/cdn/7548031dd3f6f7ea9c1d24ac265301580e690d869c0affc5d4cc6ba6bf9110e2.js",
+          "sha256": "7548031dd3f6f7ea9c1d24ac265301580e690d869c0affc5d4cc6ba6bf9110e2",
+          "matches_declared": true,
+          "bytes": 613252
+        },
+        {
+          "path": "research/evidence/mega-ball/ordinary-v2/cdn/7548031dd3f6f7ea9c1d24ac265301580e690d869c0affc5d4cc6ba6bf9110e2.js",
+          "sha256": "7548031dd3f6f7ea9c1d24ac265301580e690d869c0affc5d4cc6ba6bf9110e2",
+          "matches_declared": true,
+          "bytes": 613252
+        },
+        {
+          "path": "research/evidence/mega-ball/ordinary-v3/cdn/7548031dd3f6f7ea9c1d24ac265301580e690d869c0affc5d4cc6ba6bf9110e2.js",
+          "sha256": "7548031dd3f6f7ea9c1d24ac265301580e690d869c0affc5d4cc6ba6bf9110e2",
+          "matches_declared": true,
+          "bytes": 613252
+        },
+        {
+          "path": "research/evidence/mega-ball/ordinary-v4/cdn/7548031dd3f6f7ea9c1d24ac265301580e690d869c0affc5d4cc6ba6bf9110e2.js",
+          "sha256": "7548031dd3f6f7ea9c1d24ac265301580e690d869c0affc5d4cc6ba6bf9110e2",
+          "matches_declared": true,
+          "bytes": 613252
+        }
+      ],
+      "all_copies_match": true,
+      "analysis_scope": "actual main bytes plus configuration/module/static inspection; full import graph not admitted"
+    },
+    {
+      "game_id": "dream-catcher",
+      "declared_sha256": "08834c2480e23efa7ea63d01bbc42fbd679233cf30213b4828d14e5a599092d6",
+      "own_raw_copies": [
+        {
+          "path": "research/evidence/dream-catcher/all-six-v1/cdn/08834c2480e23efa7ea63d01bbc42fbd679233cf30213b4828d14e5a599092d6.js",
+          "sha256": "08834c2480e23efa7ea63d01bbc42fbd679233cf30213b4828d14e5a599092d6",
+          "matches_declared": true,
+          "bytes": 659176
+        },
+        {
+          "path": "research/evidence/dream-catcher/all-six-v2/cdn/08834c2480e23efa7ea63d01bbc42fbd679233cf30213b4828d14e5a599092d6.js",
+          "sha256": "08834c2480e23efa7ea63d01bbc42fbd679233cf30213b4828d14e5a599092d6",
+          "matches_declared": true,
+          "bytes": 659176
+        },
+        {
+          "path": "research/evidence/dream-catcher/discovery-v1/cdn/08834c2480e23efa7ea63d01bbc42fbd679233cf30213b4828d14e5a599092d6.js",
+          "sha256": "08834c2480e23efa7ea63d01bbc42fbd679233cf30213b4828d14e5a599092d6",
+          "matches_declared": true,
+          "bytes": 659176
+        }
+      ],
+      "all_copies_match": true,
+      "analysis_scope": "actual main bytes plus configuration/module/static inspection; full import graph not admitted"
+    },
+    {
+      "game_id": "dragon-tiger",
+      "declared_sha256": "b82a20838bb49402d2de4949f3764262f617b55bf6a2ef0fc15e60d43779d93b",
+      "own_raw_copies": [
+        {
+          "path": "research/evidence/dragon-tiger/discovery-v1/cdn/b82a20838bb49402d2de4949f3764262f617b55bf6a2ef0fc15e60d43779d93b.js",
+          "sha256": "b82a20838bb49402d2de4949f3764262f617b55bf6a2ef0fc15e60d43779d93b",
+          "matches_declared": true,
+          "bytes": 681143
+        }
+      ],
+      "all_copies_match": true,
+      "analysis_scope": "full bounded loaded-script static analysis; ordinary behavior still separate"
+    },
+    {
+      "game_id": "blackjack",
+      "declared_sha256": "e3dbcbc63c110b6f003e9ff01c1f1586b55fe6a5fbb0e9d4449c7b4fe34a3819",
+      "own_raw_copies": [
+        {
+          "path": "research/evidence/blackjack/approach-v1/cdn/e3dbcbc63c110b6f003e9ff01c1f1586b55fe6a5fbb0e9d4449c7b4fe34a3819.js",
+          "sha256": "e3dbcbc63c110b6f003e9ff01c1f1586b55fe6a5fbb0e9d4449c7b4fe34a3819",
+          "matches_declared": true,
+          "bytes": 1060189
+        },
+        {
+          "path": "research/evidence/blackjack/discovery-v3/cdn/e3dbcbc63c110b6f003e9ff01c1f1586b55fe6a5fbb0e9d4449c7b4fe34a3819.js",
+          "sha256": "e3dbcbc63c110b6f003e9ff01c1f1586b55fe6a5fbb0e9d4449c7b4fe34a3819",
+          "matches_declared": true,
+          "bytes": 1060189
+        },
+        {
+          "path": "research/evidence/blackjack/ordinary-complete-v1/cdn/e3dbcbc63c110b6f003e9ff01c1f1586b55fe6a5fbb0e9d4449c7b4fe34a3819.js",
+          "sha256": "e3dbcbc63c110b6f003e9ff01c1f1586b55fe6a5fbb0e9d4449c7b4fe34a3819",
+          "matches_declared": true,
+          "bytes": 1060189
+        },
+        {
+          "path": "research/evidence/blackjack/ordinary-stand-v1/cdn/e3dbcbc63c110b6f003e9ff01c1f1586b55fe6a5fbb0e9d4449c7b4fe34a3819.js",
+          "sha256": "e3dbcbc63c110b6f003e9ff01c1f1586b55fe6a5fbb0e9d4449c7b4fe34a3819",
+          "matches_declared": true,
+          "bytes": 1060189
+        },
+        {
+          "path": "research/evidence/blackjack/ordinary-stand-v2/cdn/e3dbcbc63c110b6f003e9ff01c1f1586b55fe6a5fbb0e9d4449c7b4fe34a3819.js",
+          "sha256": "e3dbcbc63c110b6f003e9ff01c1f1586b55fe6a5fbb0e9d4449c7b4fe34a3819",
+          "matches_declared": true,
+          "bytes": 1060189
+        }
+      ],
+      "all_copies_match": true,
+      "analysis_scope": "actual main bytes plus configuration/module/static inspection; full import graph not admitted"
+    },
+    {
+      "game_id": "american-roulette",
+      "declared_sha256": "5ccf529ae129df76a9c49b2ffa4c06254b15928c3ab299df690dacd5b077a10b",
+      "own_raw_copies": [
+        {
+          "path": "research/evidence/american-roulette/discovery-v1/cdn/5ccf529ae129df76a9c49b2ffa4c06254b15928c3ab299df690dacd5b077a10b.js",
+          "sha256": "5ccf529ae129df76a9c49b2ffa4c06254b15928c3ab299df690dacd5b077a10b",
+          "matches_declared": true,
+          "bytes": 1469866
+        },
+        {
+          "path": "research/evidence/american-roulette/double-zero-v1/cdn/5ccf529ae129df76a9c49b2ffa4c06254b15928c3ab299df690dacd5b077a10b.js",
+          "sha256": "5ccf529ae129df76a9c49b2ffa4c06254b15928c3ab299df690dacd5b077a10b",
+          "matches_declared": true,
+          "bytes": 1469866
+        },
+        {
+          "path": "research/evidence/american-roulette/mixed-v1/cdn/5ccf529ae129df76a9c49b2ffa4c06254b15928c3ab299df690dacd5b077a10b.js",
+          "sha256": "5ccf529ae129df76a9c49b2ffa4c06254b15928c3ab299df690dacd5b077a10b",
+          "matches_declared": true,
+          "bytes": 1469866
+        },
+        {
+          "path": "research/evidence/american-roulette/red-black-win-v1/cdn/5ccf529ae129df76a9c49b2ffa4c06254b15928c3ab299df690dacd5b077a10b.js",
+          "sha256": "5ccf529ae129df76a9c49b2ffa4c06254b15928c3ab299df690dacd5b077a10b",
+          "matches_declared": true,
+          "bytes": 1469866
+        }
+      ],
+      "all_copies_match": true,
+      "analysis_scope": "actual main bytes plus configuration/module/static inspection; full import graph not admitted"
+    }
+  ],
+  "ordinary_recordings": [
+    {
+      "game_id": "craps",
+      "recording_path": "research/evidence/craps/normal-roster-reconciled-v7/recording.json",
+      "recording_sha256": "43321d5e9b8b67eec062b559c4c7e695e38cc4452a217c014b4a45208570f473",
+      "campaign": "normal-roster-reconciled-v7",
+      "retained_frame_count": 911,
+      "first_to_last_seconds": 54.171846,
+      "maximum_interframe_gap_seconds": 0.31147,
+      "normal_motion": true,
+      "instrumentation": null,
+      "sampled_frame_checks": [
+        {
+          "frame_index": 0,
+          "path": "research/evidence/craps/normal-roster-reconciled-v7/frames/00000.jpg",
+          "exists": true,
+          "declared_sha256": "4ab30263f03277285b8f3cea39650533c2f732353c6de4de521592a653f95c84",
+          "actual_sha256": "4ab30263f03277285b8f3cea39650533c2f732353c6de4de521592a653f95c84",
+          "match": true
+        },
+        {
+          "frame_index": 455,
+          "path": "research/evidence/craps/normal-roster-reconciled-v7/frames/00455.jpg",
+          "exists": true,
+          "declared_sha256": "19b4adba31ee04d1ebdf3e23c525b3e62f586b14e66d0a84cfa035776b9f4b7f",
+          "actual_sha256": "19b4adba31ee04d1ebdf3e23c525b3e62f586b14e66d0a84cfa035776b9f4b7f",
+          "match": true
+        },
+        {
+          "frame_index": 910,
+          "path": "research/evidence/craps/normal-roster-reconciled-v7/frames/00910.jpg",
+          "exists": true,
+          "declared_sha256": "95006a80038b93518dbc5ad141ac1e2d0835dc4c1afbbb378f5278f46a2231fb",
+          "actual_sha256": "95006a80038b93518dbc5ad141ac1e2d0835dc4c1afbbb378f5278f46a2231fb",
+          "match": true
+        }
+      ],
+      "scope": "Existing ordinary evidence reused; no fresh browser outcome was obtained by this auditor. Variable cadence and gaps are retained; three sampled frame hashes checked, not a fixed-FPS movie or exhaustive frame review."
+    },
+    {
+      "game_id": "baccarat",
+      "recording_path": "research/evidence/baccarat/ordinary-player-v4/recording.json",
+      "recording_sha256": "8ea38514d8f0a471d67166f149c8577db7db7c5217a801afd072895766286fb0",
+      "campaign": "ordinary-player-v4",
+      "retained_frame_count": 341,
+      "first_to_last_seconds": 21.907585,
+      "maximum_interframe_gap_seconds": 0.476491,
+      "normal_motion": true,
+      "instrumentation": "passive CDP Network and screencast; no precise V8",
+      "sampled_frame_checks": [
+        {
+          "frame_index": 0,
+          "path": "research/evidence/baccarat/ordinary-player-v4/frames/00000.jpg",
+          "exists": true,
+          "declared_sha256": "550bbcea8b016c477df96532fa79096b3ede06d1334f9f8f20e88fdae5d1edfe",
+          "actual_sha256": "550bbcea8b016c477df96532fa79096b3ede06d1334f9f8f20e88fdae5d1edfe",
+          "match": true
+        },
+        {
+          "frame_index": 170,
+          "path": "research/evidence/baccarat/ordinary-player-v4/frames/00170.jpg",
+          "exists": true,
+          "declared_sha256": "790dbf8ef92850c042a011c65cf94a6379536d01ea590376689ce36ebe9bed74",
+          "actual_sha256": "790dbf8ef92850c042a011c65cf94a6379536d01ea590376689ce36ebe9bed74",
+          "match": true
+        },
+        {
+          "frame_index": 340,
+          "path": "research/evidence/baccarat/ordinary-player-v4/frames/00340.jpg",
+          "exists": true,
+          "declared_sha256": "a433b3375d7a29122fb5be64d8080fcd172ae97123a863686b1883d6f519cfeb",
+          "actual_sha256": "a433b3375d7a29122fb5be64d8080fcd172ae97123a863686b1883d6f519cfeb",
+          "match": true
+        }
+      ],
+      "scope": "Existing ordinary evidence reused; no fresh browser outcome was obtained by this auditor. Variable cadence and gaps are retained; three sampled frame hashes checked, not a fixed-FPS movie or exhaustive frame review."
+    },
+    {
+      "game_id": "xxxtreme-lightning-roulette",
+      "recording_path": "research/evidence/xxxtreme-lightning-roulette/straight-17-v4/recording.json",
+      "recording_sha256": "1c68ceaf9091aa08cd927648f2ffcf2626a9a4e95912581cdfc1f5bab94b9c39",
+      "campaign": "straight-17-v4",
+      "retained_frame_count": 774,
+      "first_to_last_seconds": 29.778471,
+      "maximum_interframe_gap_seconds": 0.612099,
+      "normal_motion": true,
+      "instrumentation": false,
+      "sampled_frame_checks": [
+        {
+          "frame_index": 0,
+          "path": "research/evidence/xxxtreme-lightning-roulette/straight-17-v4/frames/00000.jpg",
+          "exists": true,
+          "declared_sha256": "f837d044e1c7dc4941c892ad948b74a536b4aa1f40d0055777f983065a1db93d",
+          "actual_sha256": "f837d044e1c7dc4941c892ad948b74a536b4aa1f40d0055777f983065a1db93d",
+          "match": true
+        },
+        {
+          "frame_index": 387,
+          "path": "research/evidence/xxxtreme-lightning-roulette/straight-17-v4/frames/00387.jpg",
+          "exists": true,
+          "declared_sha256": "259a807eae8a72ee3e6c57c40f23181e4f53ba46b860f94f95e3f760d1e96fc0",
+          "actual_sha256": "259a807eae8a72ee3e6c57c40f23181e4f53ba46b860f94f95e3f760d1e96fc0",
+          "match": true
+        },
+        {
+          "frame_index": 773,
+          "path": "research/evidence/xxxtreme-lightning-roulette/straight-17-v4/frames/00773.jpg",
+          "exists": true,
+          "declared_sha256": "04b20a320d20b0b7daa8ddf1b874b4e306cad9e0c94b5a9c6810f3c61b9445a2",
+          "actual_sha256": "04b20a320d20b0b7daa8ddf1b874b4e306cad9e0c94b5a9c6810f3c61b9445a2",
+          "match": true
+        }
+      ],
+      "scope": "Existing ordinary evidence reused; no fresh browser outcome was obtained by this auditor. Variable cadence and gaps are retained; three sampled frame hashes checked, not a fixed-FPS movie or exhaustive frame review."
+    },
+    {
+      "game_id": "lightning-blackjack",
+      "recording_path": "research/evidence/lightning-blackjack/ordinary-v2/recording.json",
+      "recording_sha256": "b11528c9dad7c3353dac5454e7e05f1a6c34dd29443e8e71252b99b99d8c7831",
+      "campaign": "ordinary-v2",
+      "retained_frame_count": 407,
+      "first_to_last_seconds": 40.177071,
+      "maximum_interframe_gap_seconds": 5.221571,
+      "normal_motion": true,
+      "instrumentation": false,
+      "sampled_frame_checks": [
+        {
+          "frame_index": 0,
+          "path": "research/evidence/lightning-blackjack/ordinary-v2/frames/00000.jpg",
+          "exists": true,
+          "declared_sha256": "b4c3551faa0da129d3e0ba43e919b43952723fc95f944b5b25891c1283aafeb8",
+          "actual_sha256": "b4c3551faa0da129d3e0ba43e919b43952723fc95f944b5b25891c1283aafeb8",
+          "match": true
+        },
+        {
+          "frame_index": 203,
+          "path": "research/evidence/lightning-blackjack/ordinary-v2/frames/00203.jpg",
+          "exists": true,
+          "declared_sha256": "c27754b36882170a9468da4e0bcedc6f5d9764d7c18380e00040b12ee7f47627",
+          "actual_sha256": "c27754b36882170a9468da4e0bcedc6f5d9764d7c18380e00040b12ee7f47627",
+          "match": true
+        },
+        {
+          "frame_index": 406,
+          "path": "research/evidence/lightning-blackjack/ordinary-v2/frames/00406.jpg",
+          "exists": true,
+          "declared_sha256": "60c964f3a1c6b3fe219e4546b38df49f09d6da09191b9bce68a2507c07f7f268",
+          "actual_sha256": "60c964f3a1c6b3fe219e4546b38df49f09d6da09191b9bce68a2507c07f7f268",
+          "match": true
+        }
+      ],
+      "scope": "Existing ordinary evidence reused; no fresh browser outcome was obtained by this auditor. Variable cadence and gaps are retained; three sampled frame hashes checked, not a fixed-FPS movie or exhaustive frame review."
+    },
+    {
+      "game_id": "lightning-baccarat",
+      "recording_path": "research/evidence/lightning-baccarat/mixed-v1/recording.json",
+      "recording_sha256": "564108ac4c53b6c6d6ba0b22eacfef2c292a8e933f61a37be6d8e3b3586be03d",
+      "campaign": "mixed-v1",
+      "retained_frame_count": 520,
+      "first_to_last_seconds": 29.805706,
+      "maximum_interframe_gap_seconds": 0.660491,
+      "normal_motion": true,
+      "instrumentation": "passive CDP network/screencast; no V8 or game-state changes",
+      "sampled_frame_checks": [
+        {
+          "frame_index": 0,
+          "path": "research/evidence/lightning-baccarat/mixed-v1/frames/00000.jpg",
+          "exists": true,
+          "declared_sha256": "2f6831e4e4bda782bf6611439fa12412b8c9814d2a8c165aa050aed68f5b8d24",
+          "actual_sha256": "2f6831e4e4bda782bf6611439fa12412b8c9814d2a8c165aa050aed68f5b8d24",
+          "match": true
+        },
+        {
+          "frame_index": 260,
+          "path": "research/evidence/lightning-baccarat/mixed-v1/frames/00260.jpg",
+          "exists": true,
+          "declared_sha256": "cb05023bcba30a49e64f839890923f1fc0c84c59f4b4a00a68fa4d72a9a313c6",
+          "actual_sha256": "cb05023bcba30a49e64f839890923f1fc0c84c59f4b4a00a68fa4d72a9a313c6",
+          "match": true
+        },
+        {
+          "frame_index": 519,
+          "path": "research/evidence/lightning-baccarat/mixed-v1/frames/00519.jpg",
+          "exists": true,
+          "declared_sha256": "6311b51ca57d62f742b209b1903ea2580b55742f6577c38807a2329da651fec1",
+          "actual_sha256": "6311b51ca57d62f742b209b1903ea2580b55742f6577c38807a2329da651fec1",
+          "match": true
+        }
+      ],
+      "scope": "Existing ordinary evidence reused; no fresh browser outcome was obtained by this auditor. Variable cadence and gaps are retained; three sampled frame hashes checked, not a fixed-FPS movie or exhaustive frame review."
+    },
+    {
+      "game_id": "golden-wealth-baccarat",
+      "recording_path": "research/evidence/golden-wealth-baccarat/mixed-v3/recording.json",
+      "recording_sha256": "fd76fbb93a1e575fbbda40ab6a3ee5202c878438fd8f50ae6eb9bfccae3a808f",
+      "campaign": "mixed-v3",
+      "retained_frame_count": 832,
+      "first_to_last_seconds": 62.906328,
+      "maximum_interframe_gap_seconds": 3.154058,
+      "normal_motion": true,
+      "instrumentation": "passive CDP network/screencast; no V8 or game-state changes",
+      "sampled_frame_checks": [
+        {
+          "frame_index": 0,
+          "path": "research/evidence/golden-wealth-baccarat/mixed-v3/frames/00000.jpg",
+          "exists": true,
+          "declared_sha256": "5e2ccecddb92d06b52760806568ad4767e9a25283d98c8cd88769753924861e6",
+          "actual_sha256": "5e2ccecddb92d06b52760806568ad4767e9a25283d98c8cd88769753924861e6",
+          "match": true
+        },
+        {
+          "frame_index": 416,
+          "path": "research/evidence/golden-wealth-baccarat/mixed-v3/frames/00416.jpg",
+          "exists": true,
+          "declared_sha256": "e5cfa3f2be70af551781c4053d6192f3922b8c8d575f13a012c18e2e67f3a584",
+          "actual_sha256": "e5cfa3f2be70af551781c4053d6192f3922b8c8d575f13a012c18e2e67f3a584",
+          "match": true
+        },
+        {
+          "frame_index": 831,
+          "path": "research/evidence/golden-wealth-baccarat/mixed-v3/frames/00831.jpg",
+          "exists": true,
+          "declared_sha256": "76d1745a1ce76f62bc3c2e39af7c66b8032aecb4c9e248d7a6b9084c6aff12b6",
+          "actual_sha256": "76d1745a1ce76f62bc3c2e39af7c66b8032aecb4c9e248d7a6b9084c6aff12b6",
+          "match": true
+        }
+      ],
+      "scope": "Existing ordinary evidence reused; no fresh browser outcome was obtained by this auditor. Variable cadence and gaps are retained; three sampled frame hashes checked, not a fixed-FPS movie or exhaustive frame review."
+    },
+    {
+      "game_id": "mega-ball",
+      "recording_path": "research/evidence/mega-ball/ordinary-v4/recording.json",
+      "recording_sha256": "156c5ea2a31447d59be04b2bd5c1465c269428c841e4523ffbf45d988d9d1026",
+      "campaign": "ordinary-v4",
+      "retained_frame_count": 601,
+      "first_to_last_seconds": 38.597984,
+      "maximum_interframe_gap_seconds": 3.094216,
+      "normal_motion": true,
+      "instrumentation": false,
+      "sampled_frame_checks": [
+        {
+          "frame_index": 0,
+          "path": "research/evidence/mega-ball/ordinary-v4/frames/00000.jpg",
+          "exists": true,
+          "declared_sha256": "600fc0894c778356b91db2662d269c9bee54ec8e158212b92bd6341d665d1057",
+          "actual_sha256": "600fc0894c778356b91db2662d269c9bee54ec8e158212b92bd6341d665d1057",
+          "match": true
+        },
+        {
+          "frame_index": 300,
+          "path": "research/evidence/mega-ball/ordinary-v4/frames/00300.jpg",
+          "exists": true,
+          "declared_sha256": "20d5bd685b8ab59a29eea707485e49bc2bafe3aacb6ec3968e65a0f2ddb7815d",
+          "actual_sha256": "20d5bd685b8ab59a29eea707485e49bc2bafe3aacb6ec3968e65a0f2ddb7815d",
+          "match": true
+        },
+        {
+          "frame_index": 600,
+          "path": "research/evidence/mega-ball/ordinary-v4/frames/00600.jpg",
+          "exists": true,
+          "declared_sha256": "580aa64fe6ff048c995a4a96754a1feddcc6d5f0c2df25b95230ee0c1c7632bb",
+          "actual_sha256": "580aa64fe6ff048c995a4a96754a1feddcc6d5f0c2df25b95230ee0c1c7632bb",
+          "match": true
+        }
+      ],
+      "scope": "Existing ordinary evidence reused; no fresh browser outcome was obtained by this auditor. Variable cadence and gaps are retained; three sampled frame hashes checked, not a fixed-FPS movie or exhaustive frame review."
+    },
+    {
+      "game_id": "dream-catcher",
+      "recording_path": "research/evidence/dream-catcher/all-six-v2/recording.json",
+      "recording_sha256": "239cd16821385821323c6c172d0ecc06bdf56fb3a7ccafb65d3aade4e495f537",
+      "campaign": "all-six-v2",
+      "retained_frame_count": 777,
+      "first_to_last_seconds": 83.824027,
+      "maximum_interframe_gap_seconds": 1.141377,
+      "normal_motion": true,
+      "instrumentation": false,
+      "sampled_frame_checks": [
+        {
+          "frame_index": 0,
+          "path": "research/evidence/dream-catcher/all-six-v2/frames/00000.jpg",
+          "exists": true,
+          "declared_sha256": "6111413c5dd9576aa247daaae569925ff8bbf8ef2a7e1c0616678c0efed0f4e8",
+          "actual_sha256": "6111413c5dd9576aa247daaae569925ff8bbf8ef2a7e1c0616678c0efed0f4e8",
+          "match": true
+        },
+        {
+          "frame_index": 388,
+          "path": "research/evidence/dream-catcher/all-six-v2/frames/00388.jpg",
+          "exists": true,
+          "declared_sha256": "e993ffa10939bf640f3b3efbbca8d5f353ef1058319efacf17443d5867041784",
+          "actual_sha256": "e993ffa10939bf640f3b3efbbca8d5f353ef1058319efacf17443d5867041784",
+          "match": true
+        },
+        {
+          "frame_index": 776,
+          "path": "research/evidence/dream-catcher/all-six-v2/frames/00776.jpg",
+          "exists": true,
+          "declared_sha256": "134d0205a05fc5c15f8300b621c9887bb5e882e332c8d5cc43038160af1174fe",
+          "actual_sha256": "134d0205a05fc5c15f8300b621c9887bb5e882e332c8d5cc43038160af1174fe",
+          "match": true
+        }
+      ],
+      "scope": "Existing ordinary evidence reused; no fresh browser outcome was obtained by this auditor. Variable cadence and gaps are retained; three sampled frame hashes checked, not a fixed-FPS movie or exhaustive frame review."
+    },
+    {
+      "game_id": "dragon-tiger",
+      "recording_path": "research/evidence/dragon-tiger/mixed-v1/recording.json",
+      "recording_sha256": "1ffe5fda2f4798368fc8f6b4416bb622a6b7c97b1b7220101c7b5af511a90da8",
+      "campaign": "mixed-v1",
+      "retained_frame_count": 481,
+      "first_to_last_seconds": 22.607248,
+      "maximum_interframe_gap_seconds": 0.547787,
+      "normal_motion": true,
+      "instrumentation": "passive CDP network/screencast; no V8 or game-state changes",
+      "sampled_frame_checks": [
+        {
+          "frame_index": 0,
+          "path": "research/evidence/dragon-tiger/mixed-v1/frames/00000.jpg",
+          "exists": true,
+          "declared_sha256": "79b9e0363c488793b135da98b653f0247b9c205bfc56b773c16523953d10e9d4",
+          "actual_sha256": "79b9e0363c488793b135da98b653f0247b9c205bfc56b773c16523953d10e9d4",
+          "match": true
+        },
+        {
+          "frame_index": 240,
+          "path": "research/evidence/dragon-tiger/mixed-v1/frames/00240.jpg",
+          "exists": true,
+          "declared_sha256": "3d1cae58e71d32e7a15a746d122e25da2831f1b404874b5b8a185bc776c3161c",
+          "actual_sha256": "3d1cae58e71d32e7a15a746d122e25da2831f1b404874b5b8a185bc776c3161c",
+          "match": true
+        },
+        {
+          "frame_index": 480,
+          "path": "research/evidence/dragon-tiger/mixed-v1/frames/00480.jpg",
+          "exists": true,
+          "declared_sha256": "015fe716357ea811e6565ab2349ac9fa72aaef8f432a58583367f4b8cf471abd",
+          "actual_sha256": "015fe716357ea811e6565ab2349ac9fa72aaef8f432a58583367f4b8cf471abd",
+          "match": true
+        }
+      ],
+      "scope": "Existing ordinary evidence reused; no fresh browser outcome was obtained by this auditor. Variable cadence and gaps are retained; three sampled frame hashes checked, not a fixed-FPS movie or exhaustive frame review."
+    },
+    {
+      "game_id": "blackjack",
+      "recording_path": "research/evidence/blackjack/ordinary-complete-v1/recording.json",
+      "recording_sha256": "5810f34934d0007859a1f82776b36285b459c24b46423d50d40ca6efdc4b61f7",
+      "campaign": "ordinary-complete-v1",
+      "retained_frame_count": 471,
+      "first_to_last_seconds": 83.19424,
+      "maximum_interframe_gap_seconds": 7.025985,
+      "normal_motion": true,
+      "instrumentation": false,
+      "sampled_frame_checks": [
+        {
+          "frame_index": 0,
+          "path": "research/evidence/blackjack/ordinary-complete-v1/frames/00000.jpg",
+          "exists": true,
+          "declared_sha256": "44b56925e4250db463516ccd7fc23b2d1e8df6b005768ada7232ed738a60e64c",
+          "actual_sha256": "44b56925e4250db463516ccd7fc23b2d1e8df6b005768ada7232ed738a60e64c",
+          "match": true
+        },
+        {
+          "frame_index": 235,
+          "path": "research/evidence/blackjack/ordinary-complete-v1/frames/00235.jpg",
+          "exists": true,
+          "declared_sha256": "74c34d8ccdb82e80a1514f9d68ea889668eb8ae6047999b982183f694d382d85",
+          "actual_sha256": "74c34d8ccdb82e80a1514f9d68ea889668eb8ae6047999b982183f694d382d85",
+          "match": true
+        },
+        {
+          "frame_index": 470,
+          "path": "research/evidence/blackjack/ordinary-complete-v1/frames/00470.jpg",
+          "exists": true,
+          "declared_sha256": "3e367d920613efa539e634bf949f605491015b44bb936b2f58d27b8d03b72208",
+          "actual_sha256": "3e367d920613efa539e634bf949f605491015b44bb936b2f58d27b8d03b72208",
+          "match": true
+        }
+      ],
+      "scope": "Existing ordinary evidence reused; no fresh browser outcome was obtained by this auditor. Variable cadence and gaps are retained; three sampled frame hashes checked, not a fixed-FPS movie or exhaustive frame review."
+    },
+    {
+      "game_id": "american-roulette",
+      "recording_path": "research/evidence/american-roulette/red-black-win-v1/recording.json",
+      "recording_sha256": "05ddeb36f4a8b9f9485d48c75ef1798ed8f407d499ce6fabb1097c07bf84a27f",
+      "campaign": "red-black-win-v1",
+      "retained_frame_count": 791,
+      "first_to_last_seconds": 35.798624,
+      "maximum_interframe_gap_seconds": 1.006625,
+      "normal_motion": true,
+      "instrumentation": false,
+      "sampled_frame_checks": [
+        {
+          "frame_index": 0,
+          "path": "research/evidence/american-roulette/red-black-win-v1/frames/00000.jpg",
+          "exists": true,
+          "declared_sha256": "0527d784438122a4d885f411b8205ea1a0bcc1aa5e0dc121d8c0bbe680f7b89b",
+          "actual_sha256": "0527d784438122a4d885f411b8205ea1a0bcc1aa5e0dc121d8c0bbe680f7b89b",
+          "match": true
+        },
+        {
+          "frame_index": 395,
+          "path": "research/evidence/american-roulette/red-black-win-v1/frames/00395.jpg",
+          "exists": true,
+          "declared_sha256": "e5cdb415e3fec2063dd0d15197ff78ead404faf33544c7dfe35727a21f199c96",
+          "actual_sha256": "e5cdb415e3fec2063dd0d15197ff78ead404faf33544c7dfe35727a21f199c96",
+          "match": true
+        },
+        {
+          "frame_index": 790,
+          "path": "research/evidence/american-roulette/red-black-win-v1/frames/00790.jpg",
+          "exists": true,
+          "declared_sha256": "a3cea62aa8a8551c5df4dfed1c483628b8e2ad46e8d52dcdd194ba29e60ac1c9",
+          "actual_sha256": "a3cea62aa8a8551c5df4dfed1c483628b8e2ad46e8d52dcdd194ba29e60ac1c9",
+          "match": true
+        }
+      ],
+      "scope": "Existing ordinary evidence reused; no fresh browser outcome was obtained by this auditor. Variable cadence and gaps are retained; three sampled frame hashes checked, not a fixed-FPS movie or exhaustive frame review."
+    }
+  ],
+  "requirement_case_matrix": "games/validation/catalog-comparison/case-matrix.json",
+  "shared_boundary": {
+    "presentation": "Shared keyboard menus/chips/themes and reusable FX, with independently owned rules. Multiple bets locally supported where allowed; Baccarat acceptance/coordinator and per-bet results remain gaps.",
+    "keyboard_journey": "Approved b → mnemonic → Enter; i chip selection; edit/cancel/deal/public reveal/settle/restored controls. Finite fixtures exercise subsets, not every game/control.",
+    "future": "Ordered emitted round/accounting events for EDGE/100-agent replay absent; all economics/PaperRNG/onchain integration deferred."
+  },
+  "limitations": [
+    "No fresh ordinary gameplay run in this audit; decisive source/receipts/normal-motion recordings already retained were reused independently.",
+    "All source ledgers inventoried, but every ordinary frame and every open outcome was not visually replayed. Three frame hashes per selected baseline campaign checked.",
+    "Fresh native snapshots use local seed42, Retro theme and synthetic scene/time controls; timing is not a real keyboard journey. Existing admitted process captures provide bounded keyboard/normal animation witnesses.",
+    "No value-bearing financial authority or randomness is inferred from local demonstrations. House-edge/EDGE simulation cannot use synthetic bonus probabilities as Evolution RTP.",
+    "No source, existing ledger, Cargo or Git edits; raw assets remain private and report metadata sanitized."
+  ],
+  "ledger_totals": {
+    "verified": 316,
+    "open": 3768,
+    "not-applicable": 18
+  },
+  "verified_by_observation_mode": {
+    "normal-demo": 267,
+    "tutorial": 28,
+    "official-description": 17,
+    "static-inference": 4
+  }
+}

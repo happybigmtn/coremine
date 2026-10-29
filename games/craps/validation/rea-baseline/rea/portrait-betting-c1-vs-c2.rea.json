@@ -1,0 +1,57 @@
+{
+ "name": "portrait-betting-c1-vs-c2",
+ "before": "raw/portrait-nomusic-c1/start.png",
+ "after": "raw/portrait-nomusic-c2/start.png",
+ "result": {
+  "evidence_id": "ev_fca02ef04ac6e8c61bee99b84b88e152799c1187499ad30f6fe0900896d731f2",
+  "subject": null,
+  "provider": {
+   "id": "rea-cdp-browser",
+   "name": "REA Chrome DevTools Protocol observation provider",
+   "version": "2"
+  },
+  "analysis_profile": null,
+  "predicate_type": "rea.web-screenshot-diff",
+  "operation": "compare_web_screenshots",
+  "parameters": {
+   "before_artifact_sha256": "0b2437d7a43e407b78df0ae9d22f65f496b5b0d25e5eb867d3a06cf5609273f9",
+   "after_artifact_sha256": "01080f07286e9ce6d2ffc9c4a4dbe86eba031ae5f3bd7925776c0ed66a41cc7d",
+   "channel_threshold": 16
+  },
+  "raw_result": null,
+  "normalized_result": {
+   "before": {
+    "width": 1170,
+    "height": 2532
+   },
+   "after": {
+    "width": 1170,
+    "height": 2532
+   },
+   "channel_threshold": 16,
+   "limitations": [
+    "Pixel comparison does not perform OCR, semantic layout analysis, or perceptual color correction.",
+    "Only non-interlaced 8-bit RGB and RGBA PNG screenshots are accepted.",
+    "PNG tRNS transparency is accepted only as a six-byte RGB color key; tRNS on RGBA or with another length is rejected."
+   ],
+   "status": "different",
+   "compared_pixels": 2962440,
+   "changed_pixels": 3298,
+   "changed_ratio": 0.001113271492418412,
+   "maximum_channel_delta": 251,
+   "mean_absolute_channel_delta": 0.15935554812924482
+  },
+  "confidence": "observed",
+  "authority": "external-service",
+  "environment": null,
+  "limitations": [
+   "Artifact identity is unavailable for this observation.",
+   "Pixel comparison does not perform OCR, semantic layout analysis, or perceptual color correction.",
+   "Only non-interlaced 8-bit RGB and RGBA PNG screenshots are accepted.",
+   "PNG tRNS transparency is accepted only as a six-byte RGB color key; tRNS on RGBA or with another length is rejected."
+  ],
+  "relationship_coverage": null,
+  "locations": [],
+  "evidence_links": []
+ }
+}

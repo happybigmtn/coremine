@@ -1,0 +1,23 @@
+    Finished `test` profile [unoptimized] target(s) in 0.21s
+     Running tests/dragon_tiger_recovered_balance.rs (/home/edgedev/.cache/edge-targets/dragon-tiger-DT-21/debug/deps/dragon_tiger_recovered_balance-59ac8b65face54af)
+
+running 1 test
+test a_refused_wager_after_another_tables_owed_book_pays_serves_the_recovered_balance ... FAILED
+
+failures:
+
+---- a_refused_wager_after_another_tables_owed_book_pays_serves_the_recovered_balance stdout ----
+
+thread 'a_refused_wager_after_another_tables_owed_book_pays_serves_the_recovered_balance' (2784398) panicked at crates/edge-table-server/tests/dragon_tiger_recovered_balance.rs:134:5:
+assertion `left == right` failed: balance + total bet is the wallet's available: {"events":[{"at":1792763099041,"book":{"suited_tie":50000},"intent":1,"kind":"committed","rate":"normal","seq":7,"stake":50000,"v":2},{"command":"commit","intent":1,"kind":"refused","live_limit":13159,"reason":"Refused before the deal: A1 single-book profit · chips stay on the table","rule":"A1","seq":8,"v":2}],"math":{"edges":{"suited_tie":"13.98%"},"quote_line":[],"session":{"expected_cost":"0","expected_cost_text":"0.00 CMLOC","mining":{"reason":"this node publishes no miner status","status":"unknown"},"net":0,"net_text":"0.00 CMLOC","rounds":0}},"refused":{"live_limit":13159,"reason":"Refused before the deal: A1 single-book profit · chips stay on the table","rule":"A1"},"seq":8,"state":{"balance":49900,"book":{"suited_tie":50000},"chip":50000,"game":{"compose":{"admission":{"live_limit":13160,"reason":"A1 single-book profit","rule":"A1","text":"The house would refuse this book at the deal: A1 single-book profit"},"legs":{},"notes":[{"code":"shoe_side_bet","text":"ties earn no EDGE"}],"refused":{"dragon":{"live_limit":null,"reason":"Balance 499.00 cannot cover this chip","rule":"insufficient_balance"},"suited_tie":{"live_limit":50000,"reason":"Suited Tie limit 500.00","rule":"target_limit"},"tie":{"live_limit":null,"reason":"Balance 499.00 cannot cover this chip","rule":"insufficient_balance"},"tiger":{"live_limit":null,"reason":"Balance 499.00 cannot cover this chip","rule":"insufficient_balance"}}}},"history":[],"intent":null,"last_net":null,"last_run":null,"phase":"open","rate":"normal","run":null,"schema":2,"seq":8,"shoe":{"burn_card":null,"burned":0,"cut_reached":false,"dealt":0,"decks":8,"remaining":416,"shoe":1,"unseen":{"10":{"C":8,"D":8,"H":8,"S":8},"2":{"C":8,"D":8,"H":8,"S":8},"3":{"C":8,"D":8,"H":8,"S":8},"4":{"C":8,"D":8,"H":8,"S":8},"5":{"C":8,"D":8,"H":8,"S":8},"6":{"C":8,"D":8,"H":8,"S":8},"7":{"C":8,"D":8,"H":8,"S":8},"8":{"C":8,"D":8,"H":8,"S":8},"9":{"C":8,"D":8,"H":8,"S":8},"A":{"C":8,"D":8,"H":8,"S":8},"J":{"C":8,"D":8,"H":8,"S":8},"K":{"C":8,"D":8,"H":8,"S":8},"Q":{"C":8,"D":8,"H":8,"S":8}}},"table":{"backend":"local","cadence":{"offsets_ms":{"dealt_dragon":400,"dealt_tiger":1275,"new_shoe":4705,"outcome_determined":2170,"shoe":4170,"turned_dragon":865,"turned_tiger":1580},"order":["accepted","dealt dragon","turned dragon","dealt tiger","turned tiger","outcome_determined","settled","credited","shoe"],"source":"placeholder: order only; DT-07 replaces it with the measured cadence"},"chips":[50,100,200,500,2500,10000,50000],"game":"dragon-tiger","limits":{"stake_quantum":50,"table_limit":1150000},"name":"Meridian Dragon Tiger","roster":{"artifact":"dragon-tiger-roster.json","schema":2,"targets":4},"runs":null,"unit":{"atomic_per_unit":100,"symbol":"CMLOC"}},"total_bet":50000}}
+  left: Number(49900)
+ right: 50100
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+
+failures:
+    a_refused_wager_after_another_tables_owed_book_pays_serves_the_recovered_balance
+
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.53s
+
+error: test failed, to rerun pass `-p edge-table-server --test dragon_tiger_recovered_balance`

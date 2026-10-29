@@ -1,0 +1,99 @@
+   Compiling craps-terminal v0.1.0 (/home/r/Coding/Evolution-wt/t34)
+    Finished `test` profile [unoptimized] target(s) in 5.44s
+     Running tests/economy_buffer.rs (target-local/debug/deps/economy_buffer-60000584e2e4b708)
+
+running 20 tests
+test a_book_drawn_in_a_later_hour_adds_its_risk_to_that_hour ... ok
+test an_outstanding_advance_is_rebuilding ... ok
+test an_unpriced_book_enters_as_the_mean_zero_two_point_bound ... ok
+test a_draw_settled_across_hours_adds_its_joint_risk_once ... ok
+test a_book_without_an_exact_joint_law_enters_as_the_two_point_bound ... ok
+test a_tampered_buffer_or_average_is_quarantined_on_replay ... ok
+test the_spec_smoothing_example_holds_seven_days_then_halves_every_thirty ... ok
+test hours_without_draws_leave_every_term_at_its_degenerate_value ... ok
+test a_voided_book_never_reaches_chance_and_adds_nothing ... ok
+test one_straight_moves_the_averages_and_lifts_b_in_its_hour ... ok
+test books_on_one_draw_enter_as_one_joint_draw ... ok
+test draws_without_positive_drift_have_no_tail_term_and_mu_zero_no_variance_term ... ok
+test a_book_whose_cost_lies_outside_its_range_is_quarantined ... ok
+test skipped_hours_close_as_empty_hours ... ok
+test with_mu_zero_the_tail_term_still_sets_b_star ... ok
+test every_band_below_stalled_is_reached ... ok
+test a_falling_b_star_is_announced_and_held_for_168_hours_then_decays ... ok
+test stalled_needs_a_month_old_head_and_activity_below_half_its_level ... ok
+test wash_play_cannot_move_the_buffer ... ok
+test model_inputs_match_the_simulator_on_a_sixty_day_series ... ok
+
+test result: ok. 20 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 8.59s
+
+     Running tests/lightning_blackjack.rs (target-local/debug/deps/lightning_blackjack-4c8a9a16a2a9afc5)
+
+running 14 tests
+test keyboard_one_seat_menu_confirms_both_costs_once_and_chips_are_variant_specific ... ok
+test guide_worked_amounts_are_bound_to_independent_ordinary_receipts ... ok
+test captured_journey_rejects_broken_money_and_carry_handoffs ... ok
+test ordinary_fee_win_receipt_reconciles_and_awards_future_six_times ... ok
+test synthetic_uncommitted_undo_clear_and_clear_undo_preserve_fee_inclusive_balance ... ok
+test malformed_fixture_cannot_claim_fee_or_next_round_award ... ok
+test ordinary_normal_motion_and_reduced_motion_have_same_fee_and_carry_result ... ok
+test ordinary_carried_loss_and_win_match_each_spend_receipt ... ok
+test ordinary_earned_carry_flows_into_next_hand_in_one_keyboard_session ... ok
+test replay_guide_and_evidence_notes_pause_actual_cards_and_keep_hidden_identity_private ... ok
+test first_play_guide_completes_skips_reopens_and_never_places_a_live_bet ... ok
+test hidden_dealer_identity_and_color_never_change_variant_render ... ok
+test four_illustrated_examples_fit_compact_and_normal_motion_converges_to_reduced_endpoints ... ok
+test ordinary_two_round_keyboard_journey_earns_carry_then_separates_each_chip_and_loss ... ok
+
+test result: ok. 14 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.10s
+
+     Running tests/lightning_blackjack_economics.rs (target-local/debug/deps/lightning_blackjack_economics-cf37fb209c48ae83)
+
+running 43 tests
+test carry::a5_variance_bounds_rational_gain_rounding_with_partial_eligibility ... ok
+test carry::a_quote_must_name_the_accounts_open_carry ... ok
+test carry::a5_variance_reserves_probability_residual_at_the_largest_squared_endpoint ... ok
+test carry::a_void_gives_back_the_carry_its_main_redeemed ... ok
+test carry::journal_refuses_an_understated_or_unknown_carry_liability ... ok
+test carry::a_carry_redeemed_in_its_last_epoch_is_pre_admitted_after_k_shrinks ... ok
+test carry::duplicate_draw_cannot_consume_a_fresh_fee_or_a_paid_carry ... ok
+test carry::a_main_above_the_carry_limit_goes_through_admission ... ok
+test carry::lightning_draw_identity_cannot_be_shared_with_another_game_in_either_order ... ok
+test carry::quotes_and_policy_disclose_the_seven_epoch_carry_life ... ok
+test classic_blackjack_keeps_resplits_and_double_after_split ... ok
+test earned_carry_is_retained_and_disclosed_until_the_next_main ... ok
+test carry::a_carry_holds_its_payable_back_from_x_and_is_forfeited_once_at_the_7th_close ... ok
+test carry::only_an_offered_carry_of_a_lightning_round_is_booked ... ok
+test carry::voiding_after_the_carrys_life_cannot_reopen_an_expired_liability ... ok
+test economy::a_payable_books_its_earned_carry_when_space_settles_it ... ok
+test carry::the_ledger_books_a_carry_once_and_forfeits_it_only_at_its_last_close ... ok
+test economy::a_clock_behind_a_closed_boundary_shows_between_rounds ... ok
+test carry::fee_round_certifies_every_reachable_successor_before_selling_the_chain ... ok
+test every_round_is_dealt_from_a_fresh_eight_deck_shoe ... ok
+test economy::a_carry_left_seven_closes_is_forfeited_and_leaves_the_table ... ok
+test economy::reattaching_the_wallet_restores_its_paid_for_boost ... ok
+test hint_boost_ignores_the_eligible_fraction ... ok
+test hint_continuation_values_match_the_model ... ok
+test hint_doubles_more_under_a_large_boost ... ok
+test economy::main_and_fee_are_one_book_and_a_split_adds_its_stake ... ok
+test lightning_splits_once_and_split_hands_cannot_double ... ok
+test local_deal_draws_one_offer_set_after_bets_lock ... ok
+test offer_tickets_walk_cumulative_integer_weights ... ok
+test economy::a_won_round_books_its_carry_and_the_next_main_redeems_it ... ok
+test retained_model_output_matches_rust_constants ... ok
+test pending_carry_is_shown_and_reserved_until_the_next_round ... ok
+test carry::pending_redemption_holds_payable_through_healthy_close_and_void ... ok
+test strategy_hint_is_off_by_default_and_toggles_with_t ... ok
+test economy::lightning_blackjack_earns_no_edge_locally_and_is_refused_a8_on_mainnet ... ok
+test hint_reproduces_the_model_basic_strategy_chart ... ok
+test carry::many_identities_cannot_grow_reserved_exposure_through_paid_successors_after_shrink ... ok
+test carry::hourly_buffer_uses_the_drawn_carrys_potential_adjusted_law ... ok
+test carry::pending_redemption_past_expiry_releases_exactly_once_on_settle_or_void ... ok
+test carry::a6_prices_each_round_on_its_potential_adjusted_gain ... ok
+test carry::stop_and_hold_carries_count_in_a3_and_a4_until_a3_refuses ... ok
+test fixed_seed_basic_strategy_session_matches_exact_steady_state_rtp has been running for over 60 seconds
+test fixed_seed_hinted_session_matches_the_reference_gain has been running for over 60 seconds
+test fixed_seed_basic_strategy_session_matches_exact_steady_state_rtp ... ok
+test fixed_seed_hinted_session_matches_the_reference_gain ... ok
+
+test result: ok. 43 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 126.46s
+

@@ -1,0 +1,158 @@
+{
+  "schema_version": 2,
+  "game_id": "baccarat",
+  "fixture_id": "baccarat.commission.player-banker.third-card.banker-six.normal-demo",
+  "observation_mode": "normal-demo",
+  "configuration": "commission",
+  "source_build": "rngbaccara.regular.52e67a61",
+  "source_sha256": "b186f40e14e24c30312ebe43bbdf1acea58c9e93a6370a00952bb36afde95dd1",
+  "initial_balance_cents": 100000,
+  "initial_round_number": 51,
+  "fresh_round": {
+    "initial": 51,
+    "final": 52
+  },
+  "shoe_name": "A",
+  "shoe_cards_before": 161,
+  "shoe_cards_after": 156,
+  "betting_policy": {
+    "limits": {
+      "EitherPair": [
+        100,
+        250000
+      ],
+      "Player": [
+        100,
+        1000000
+      ],
+      "PerfectPair": [
+        50,
+        10000
+      ],
+      "BankerBonus": [
+        50,
+        50000
+      ],
+      "PlayerPair": [
+        100,
+        250000
+      ],
+      "BankerPair": [
+        100,
+        250000
+      ],
+      "PlayerBonus": [
+        50,
+        50000
+      ],
+      "Banker": [
+        100,
+        1000000
+      ],
+      "Tie": [
+        100,
+        250000
+      ]
+    },
+    "coefficients": {
+      "PerfectPair": [
+        1,
+        2
+      ],
+      "BankerBonus": [
+        1,
+        2
+      ],
+      "SuperSix": [
+        1,
+        2
+      ],
+      "PlayerBonus": [
+        1,
+        2
+      ]
+    }
+  },
+  "placements": [
+    {
+      "target_id": "player",
+      "requested_cents": 100,
+      "effective_cents": 100,
+      "balance_cents": 99900,
+      "active_cents": 100
+    },
+    {
+      "target_id": "banker",
+      "requested_cents": 100,
+      "effective_cents": 100,
+      "balance_cents": 99800,
+      "active_cents": 200
+    }
+  ],
+  "after_place": {
+    "balance_cents": 99800,
+    "active_cents": 200
+  },
+  "after_submit": {
+    "balance_cents": 99800,
+    "active_cents": 200
+  },
+  "submitted_bets": [
+    {
+      "target_id": "player",
+      "stake_cents": 100
+    },
+    {
+      "target_id": "banker",
+      "stake_cents": 100
+    }
+  ],
+  "hand": {
+    "player": [
+      {
+        "rank": 11,
+        "suit": 0
+      },
+      {
+        "rank": 12,
+        "suit": 3
+      },
+      {
+        "rank": 4,
+        "suit": 1
+      }
+    ],
+    "banker": [
+      {
+        "rank": 6,
+        "suit": 1
+      },
+      {
+        "rank": 10,
+        "suit": 3
+      }
+    ],
+    "winner": "Banker",
+    "natural": false
+  },
+  "wager_settlements": [
+    {
+      "target_id": "player",
+      "stake_cents": 100,
+      "gross_cents": 0,
+      "net_cents": -100
+    },
+    {
+      "target_id": "banker",
+      "stake_cents": 100,
+      "gross_cents": 195,
+      "net_cents": 95
+    }
+  ],
+  "settlement": {
+    "gross_cents": 195,
+    "net_cents": -5,
+    "balance_cents": 99995,
+    "active_cents": 0
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "id": "normal-controls-v2",
+  "mode": "normal-demo",
+  "fresh_launch": false,
+  "actions": [
+    {
+      "id": "table-hover",
+      "kind": "hover",
+      "x": 0.45,
+      "y": 0.78,
+      "ms": 6500
+    },
+    {
+      "id": "menu",
+      "kind": "click",
+      "selector": "[data-role=\"craps-menu-button\"]"
+    }
+  ]
+}

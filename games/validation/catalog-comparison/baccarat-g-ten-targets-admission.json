@@ -1,0 +1,820 @@
+{
+  "schema_version": 1,
+  "game_id": "baccarat",
+  "git_state": "All345 guarded Git blobs and working bytes match implementation commit",
+  "binary_sha256": "5df18361f673d5b0544674c0ced1af02262cfdb7d6b1325ad1f06df51db0e0b9",
+  "predecessor_binary_sha256": "b8e64c0a26ea84567c9f0d8f94e11c7b26ab8ab968fc7811ab06401e376be6a5",
+  "guarded_input_count": 345,
+  "source_and_tests_digest": "bf7a5ee1270441a7fa7cf2c387fff8750870da51c8ce4d754a8cf495bd1e32be",
+  "tests": {
+    "named_passes": 295,
+    "commands": [
+      {
+        "command": "cargo test --locked --offline",
+        "exit_code": 0,
+        "retained_log": "research/evidence/terminal/baccarat-ten-targets-v1/cargo-test.log",
+        "log_sha256": "44f227781618a942c013818befce92e83e12e4ffb751e414f457318521b2ce9e"
+      },
+      {
+        "command": "cargo clippy --locked --offline --all-targets --all-features -- -D warnings",
+        "exit_code": 0,
+        "retained_log": "research/evidence/terminal/baccarat-ten-targets-v1/clippy.log",
+        "log_sha256": "9cc7bb6b7ef1ba7a5c9116ef8eb860dc60e432f463b6ec7653c65ce2cc552553"
+      },
+      {
+        "command": "cargo build --locked --offline",
+        "exit_code": 0,
+        "retained_log": "research/evidence/terminal/baccarat-ten-targets-v1/build.log",
+        "log_sha256": "a11a1de8037a032bda7e33f88e31dc898d0129cfe94956add639cd289d2ce985"
+      }
+    ]
+  },
+  "native": {
+    "fresh_REA_processes": 36,
+    "fresh_semantic_checkpoints": 243,
+    "actual_SGR_readbacks": 20,
+    "companion_PNGs": 20,
+    "fresh_kernel_TTY_cases": 48
+  },
+  "source_reference": {
+    "path": "games/validation/catalog-comparison/baccarat-g-ten-targets-evidence.json",
+    "sha256": "184cdbc267270a3a179553df8ba7cdfac78bfce264d0ed9486ae1f5b0b5e44bb"
+  },
+  "source_rounds_added": 1,
+  "source_cases_added": 18,
+  "completion_states": {
+    "capture": "G52/214 independent source cases;162open; otherbuilds/shoes independent",
+    "specification": "Allten observations mapped; burnrank/spatial/cadence/denomination/unseen branches open",
+    "terminal_validation": "Finite36journeys/243checkpoints/20SGR/48TTY pass; full11game fidelity incomplete",
+    "engine_integration": "Deferred; no EDGE/PaperRNG/production/onchain authority changes"
+  },
+  "review": {
+    "path": "games/validation/catalog-comparison/baccarat-g-ten-targets-review.json",
+    "sha256": "90b57b3ddf5b65edc301158171ffc9cec6677105c6481bf1e09e6fdc90d8d93e"
+  },
+  "mapping": "../../../docs/baccarat-ten-targets.md",
+  "retained_artifacts": [
+    {
+      "path": "research/evidence/terminal/baccarat-ten-targets-v1/actual-color-cells-132-normal-bonus-receipt.json",
+      "sha256": "6f1479e301cf5e53489c31f15a6bfca66084fe616e30d308ec96b6972a4c06dc"
+    },
+    {
+      "path": "research/evidence/terminal/baccarat-ten-targets-v1/actual-color-cells-132-normal-bonus-receipt.png",
+      "sha256": "4bf7d896a0497b0d1e264db791530726abe4230dcf0ef6dfb1e0fcc17c1657e3"
+    },
+    {
+      "path": "research/evidence/terminal/baccarat-ten-targets-v1/actual-color-cells-132-normal-collecting.json",
+      "sha256": "99eee6d64f8f7cd2146ae1e54bb6a9142ba0556d5d9acef5e7e3d135f1b00c6d"
+    },
+    {
+      "path": "research/evidence/terminal/baccarat-ten-targets-v1/actual-color-cells-132-normal-collecting.png",
+      "sha256": "b1a4d74a80b25b15f64048d2c192c552bfa33e3681075b857d25230f70540531"
+    },
+    {
+      "path": "research/evidence/terminal/baccarat-ten-targets-v1/actual-color-cells-132-normal-public.json",
+      "sha256": "4604caa7e841de2c4bada7911543d51424195230d744d4a5c195fd3e1e063bf8"
+    },
+    {
+      "path": "research/evidence/terminal/baccarat-ten-targets-v1/actual-color-cells-132-normal-public.png",
+      "sha256": "b2a61f8d10b266db8268677126b47cb78ac8f5387050f6b8532345264744a9bc"
+    },
+    {
+      "path": "research/evidence/terminal/baccarat-ten-targets-v1/actual-color-cells-132-normal-receipt.json",
+      "sha256": "fa86405e0b88704debf946d4e19a414d0ba945e0c4b89b9de0afbbfb59f66aef"
+    },
+    {
+      "path": "research/evidence/terminal/baccarat-ten-targets-v1/actual-color-cells-132-normal-receipt.png",
+      "sha256": "70341dc26371290888e87c1a4caeb0cb79879700c46332f831d53800c8625a5f"
+    },
+    {
+      "path": "research/evidence/terminal/baccarat-ten-targets-v1/actual-color-cells-132-normal-settled.json",
+      "sha256": "cd32342323c2648813a7fe82d5d4a3a12546a947173daf28386192f24df148bd"
+    },
+    {
+      "path": "research/evidence/terminal/baccarat-ten-targets-v1/actual-color-cells-132-normal-settled.png",
+      "sha256": "1bc2a4bd2436b59e93ae6c8416f0c5ad72e2581367403465a7971a90c20300a9"
+    },
+    {
+      "path": "research/evidence/terminal/baccarat-ten-targets-v1/actual-color-cells-132-normal-stake.json",
+      "sha256": "bc6b176337e43fd9e94e010a846765217b79e377ef6abf314722678d3ce16773"
+    },
+    {
+      "path": "research/evidence/terminal/baccarat-ten-targets-v1/actual-color-cells-132-normal-stake.png",
+      "sha256": "6e5d9b5052dfe59c6e2eced4526276eeacff11232ead9130ebdde43ea32fd791"
+    },
+    {
+      "path": "research/evidence/terminal/baccarat-ten-targets-v1/actual-color-cells-132-reduced-bonus-receipt.json",
+      "sha256": "8f7e16089b561ad736908aa42074b1d47685665caae87edb7df3e9162e926d92"
+    },
+    {
+      "path": "research/evidence/terminal/baccarat-ten-targets-v1/actual-color-cells-132-reduced-bonus-receipt.png",
+      "sha256": "4bf7d896a0497b0d1e264db791530726abe4230dcf0ef6dfb1e0fcc17c1657e3"
+    },
+    {
+      "path": "research/evidence/terminal/baccarat-ten-targets-v1/actual-color-cells-132-reduced-receipt.json",
+      "sha256": "00bcda1cd9e0d5c13a6529cabf1b819c9acba7b7edd41418c2e53d70dfee8fa4"
+    },
+    {
+      "path": "research/evidence/terminal/baccarat-ten-targets-v1/actual-color-cells-132-reduced-receipt.png",
+      "sha256": "70341dc26371290888e87c1a4caeb0cb79879700c46332f831d53800c8625a5f"
+    },
+    {
+      "path": "research/evidence/terminal/baccarat-ten-targets-v1/actual-color-cells-132-reduced-settled.json",
+      "sha256": "fcfd312d46feefef7c9b99b71d67f0d05a98cdacd8f8c59a4223e92975460b73"
+    },
+    {
+      "path": "research/evidence/terminal/baccarat-ten-targets-v1/actual-color-cells-132-reduced-settled.png",
+      "sha256": "1bc2a4bd2436b59e93ae6c8416f0c5ad72e2581367403465a7971a90c20300a9"
+    },
+    {
+      "path": "research/evidence/terminal/baccarat-ten-targets-v1/actual-color-cells-132-reduced-stake.json",
+      "sha256": "7ac9283d74618e1de1b769bbf7d8f9ef7cd96c63bd91650c30473ee2106a8936"
+    },
+    {
+      "path": "research/evidence/terminal/baccarat-ten-targets-v1/actual-color-cells-132-reduced-stake.png",
+      "sha256": "6e5d9b5052dfe59c6e2eced4526276eeacff11232ead9130ebdde43ea32fd791"
+    },
+    {
+      "path": "research/evidence/terminal/baccarat-ten-targets-v1/actual-color-cells-64-normal-bonus-receipt.json",
+      "sha256": "307638a9338b147be2033d68836da7b3b549398781b80f3d5d08621da5512d23"
+    },
+    {
+      "path": "research/evidence/terminal/baccarat-ten-targets-v1/actual-color-cells-64-normal-bonus-receipt.png",
+      "sha256": "6b73de1fd334a89d858b16f74dbefc1e0cb396b427e6f3bfa745d1ef85cc6d30"
+    },
+    {
+      "path": "research/evidence/terminal/baccarat-ten-targets-v1/actual-color-cells-64-normal-collecting.json",
+      "sha256": "93ab25e4172c7b659aa4631aa65d3706a083ae47099b435891f68955b34f00c8"
+    },
+    {
+      "path": "research/evidence/terminal/baccarat-ten-targets-v1/actual-color-cells-64-normal-collecting.png",
+      "sha256": "7707b2d5a8d1ece7423ca4db73db7cd1ccf823ed0c61ba1d78bac708cc18bce9"
+    },
+    {
+      "path": "research/evidence/terminal/baccarat-ten-targets-v1/actual-color-cells-64-normal-public.json",
+      "sha256": "8b203635c8f6af8017cae2c3e8f110dce70db097e3bdd0e275fd16aeb3f3ffed"
+    },
+    {
+      "path": "research/evidence/terminal/baccarat-ten-targets-v1/actual-color-cells-64-normal-public.png",
+      "sha256": "5c2fe0988b30778aa5c37dd6fdfa2d2461a4ed9a318e393d431bec2adc623b86"
+    },
+    {
+      "path": "research/evidence/terminal/baccarat-ten-targets-v1/actual-color-cells-64-normal-receipt.json",
+      "sha256": "3d0c774cb4843bbef5518002f3bbcf2fe652fcfe73a3e27df3a1ba0f47f6f9fa"
+    },
+    {
+      "path": "research/evidence/terminal/baccarat-ten-targets-v1/actual-color-cells-64-normal-receipt.png",
+      "sha256": "a540d73628eca76b71239bc7bc27b63a1c3983ab80f1fe14283bd73cc8528a9e"
+    },
+    {
+      "path": "research/evidence/terminal/baccarat-ten-targets-v1/actual-color-cells-64-normal-settled.json",
+      "sha256": "03ba6eb5bdc9c43aac07249c435cea0397a6e0ef743adf91472597eb974c246c"
+    },
+    {
+      "path": "research/evidence/terminal/baccarat-ten-targets-v1/actual-color-cells-64-normal-settled.png",
+      "sha256": "0fb7eb1da868d6afeecf294cfb241360688460fe39740a29b1ad60861ff00f74"
+    },
+    {
+      "path": "research/evidence/terminal/baccarat-ten-targets-v1/actual-color-cells-64-normal-stake.json",
+      "sha256": "2a7ec0c2bc2c62abd043d92d2a9e796b06e49b495b33b056cee64d797e74a56b"
+    },
+    {
+      "path": "research/evidence/terminal/baccarat-ten-targets-v1/actual-color-cells-64-normal-stake.png",
+      "sha256": "9ca94e015f7973e61183bc89ea03bbbf142896526ba89aa6a3211f4f75de32bb"
+    },
+    {
+      "path": "research/evidence/terminal/baccarat-ten-targets-v1/actual-color-cells-64-reduced-bonus-receipt.json",
+      "sha256": "6d58fc351ab38476c2808ba1476046b44fd55c0cd599b42f906e011a0c079995"
+    },
+    {
+      "path": "research/evidence/terminal/baccarat-ten-targets-v1/actual-color-cells-64-reduced-bonus-receipt.png",
+      "sha256": "6b73de1fd334a89d858b16f74dbefc1e0cb396b427e6f3bfa745d1ef85cc6d30"
+    },
+    {
+      "path": "research/evidence/terminal/baccarat-ten-targets-v1/actual-color-cells-64-reduced-receipt.json",
+      "sha256": "d76cbcfb54f1e21a7f67090f234ca0dcec57464f42ceede74c15304fb0f5660d"
+    },
+    {
+      "path": "research/evidence/terminal/baccarat-ten-targets-v1/actual-color-cells-64-reduced-receipt.png",
+      "sha256": "a540d73628eca76b71239bc7bc27b63a1c3983ab80f1fe14283bd73cc8528a9e"
+    },
+    {
+      "path": "research/evidence/terminal/baccarat-ten-targets-v1/actual-color-cells-64-reduced-settled.json",
+      "sha256": "c40520392f26e63fc2ca06be671d9d0d9e323f23444867a2292bc3c0d42e9587"
+    },
+    {
+      "path": "research/evidence/terminal/baccarat-ten-targets-v1/actual-color-cells-64-reduced-settled.png",
+      "sha256": "0fb7eb1da868d6afeecf294cfb241360688460fe39740a29b1ad60861ff00f74"
+    },
+    {
+      "path": "research/evidence/terminal/baccarat-ten-targets-v1/actual-color-cells-64-reduced-stake.json",
+      "sha256": "c7b8a2d586b696fd6dbf0e6b4ebe0cecdeb51989d32de1e41a9c255bd8f271c5"
+    },
+    {
+      "path": "research/evidence/terminal/baccarat-ten-targets-v1/actual-color-cells-64-reduced-stake.png",
+      "sha256": "9ca94e015f7973e61183bc89ea03bbbf142896526ba89aa6a3211f4f75de32bb"
+    },
+    {
+      "path": "research/evidence/terminal/baccarat-ten-targets-v1/baccarat-player-capture.command.log",
+      "sha256": "9e09c9a8bea8629a1f9d32c5d7f30a3e21f514ba8c84f4518f304287cf141144"
+    },
+    {
+      "path": "research/evidence/terminal/baccarat-ten-targets-v1/baccarat-player-capture.json",
+      "sha256": "23f33f818847d1f53892eedc12a47038774a25065e8eb34827c0682ce45f23ae"
+    },
+    {
+      "path": "research/evidence/terminal/baccarat-ten-targets-v1/build.log",
+      "sha256": "a11a1de8037a032bda7e33f88e31dc898d0129cfe94956add639cd289d2ce985"
+    },
+    {
+      "path": "research/evidence/terminal/baccarat-ten-targets-v1/candidate-before.json",
+      "sha256": "6f13b8543dd31daea3155e116d2853c7071cd3aeb501378baee80200f3b79681"
+    },
+    {
+      "path": "research/evidence/terminal/baccarat-ten-targets-v1/capture.py",
+      "sha256": "cb53a036871fba0ad3ae79d88234632d5e3d99cd668e1efc44172af504c138e6"
+    },
+    {
+      "path": "research/evidence/terminal/baccarat-ten-targets-v1/cargo-test.log",
+      "sha256": "44f227781618a942c013818befce92e83e12e4ffb751e414f457318521b2ce9e"
+    },
+    {
+      "path": "research/evidence/terminal/baccarat-ten-targets-v1/clippy.log",
+      "sha256": "9cc7bb6b7ef1ba7a5c9116ef8eb860dc60e432f463b6ec7653c65ce2cc552553"
+    },
+    {
+      "path": "research/evidence/terminal/baccarat-ten-targets-v1/color-readback-v2.log",
+      "sha256": "8f2ffa9f477ef694de49f3d2b70e33c00acd0f47b08db9eee8265c5ebf48a155"
+    },
+    {
+      "path": "research/evidence/terminal/baccarat-ten-targets-v1/color-readback.log",
+      "sha256": "d668959d9765b87f3ba4651680f62039e05c422620566fadd27017dbe2a68fa9"
+    },
+    {
+      "path": "research/evidence/terminal/baccarat-ten-targets-v1/draw_boundaries.py",
+      "sha256": "a46276ba4c7a7ee61de0b16f0c769a4aaaac9cff15ea24ddddc8641821527246"
+    },
+    {
+      "path": "research/evidence/terminal/baccarat-ten-targets-v1/four-target-admission.json",
+      "sha256": "2a4114ad084e3f87c4d9601d81885a53264bbfa3e5c3e938603e6b7eb314654c"
+    },
+    {
+      "path": "research/evidence/terminal/baccarat-ten-targets-v1/historical-full-index.json",
+      "sha256": "4a7dffaa54fa300ee68308ba35da174171086281d91bdfb10b3d3a6631981fd4"
+    },
+    {
+      "path": "research/evidence/terminal/baccarat-ten-targets-v1/independent-american-roulette-ctrl-c.ansi",
+      "sha256": "3276b281cf471795d4266e18f784b2f3bbe709609edb5f92f0ce6d048736cf83"
+    },
+    {
+      "path": "research/evidence/terminal/baccarat-ten-targets-v1/independent-american-roulette-quit.ansi",
+      "sha256": "3276b281cf471795d4266e18f784b2f3bbe709609edb5f92f0ce6d048736cf83"
+    },
+    {
+      "path": "research/evidence/terminal/baccarat-ten-targets-v1/independent-american-roulette-sigint.ansi",
+      "sha256": "3276b281cf471795d4266e18f784b2f3bbe709609edb5f92f0ce6d048736cf83"
+    },
+    {
+      "path": "research/evidence/terminal/baccarat-ten-targets-v1/independent-american-roulette-sigterm.ansi",
+      "sha256": "3276b281cf471795d4266e18f784b2f3bbe709609edb5f92f0ce6d048736cf83"
+    },
+    {
+      "path": "research/evidence/terminal/baccarat-ten-targets-v1/independent-baccarat-ctrl-c.ansi",
+      "sha256": "8e25a7cc961bbd691b3a9f64d3d02ab8da56e14384c8c9099d8376cf719f79ee"
+    },
+    {
+      "path": "research/evidence/terminal/baccarat-ten-targets-v1/independent-baccarat-quit.ansi",
+      "sha256": "fd034239e98755145953a36df0275a8407fbbbf55eaa4ac681efdd679a4de51e"
+    },
+    {
+      "path": "research/evidence/terminal/baccarat-ten-targets-v1/independent-baccarat-sigint.ansi",
+      "sha256": "5288990f7ba2f1728e2cc1033a2abc08e08f70830adf0cc9b6d4a35ed352eeb3"
+    },
+    {
+      "path": "research/evidence/terminal/baccarat-ten-targets-v1/independent-baccarat-sigterm.ansi",
+      "sha256": "758e2497852d3b0f8bd784836c2174423720b59ad94301d9b1da8759ec4db65d"
+    },
+    {
+      "path": "research/evidence/terminal/baccarat-ten-targets-v1/independent-blackjack-ctrl-c.ansi",
+      "sha256": "fc177813669afafcd0cb0af26931af95b920fa68f86fb6fc7c8171e30d3192c2"
+    },
+    {
+      "path": "research/evidence/terminal/baccarat-ten-targets-v1/independent-blackjack-quit.ansi",
+      "sha256": "fc177813669afafcd0cb0af26931af95b920fa68f86fb6fc7c8171e30d3192c2"
+    },
+    {
+      "path": "research/evidence/terminal/baccarat-ten-targets-v1/independent-blackjack-sigint.ansi",
+      "sha256": "fa1ab04614065a801e1136ae9e7aa3f0dc3b30ee6aebc15b58d0a0826aa53492"
+    },
+    {
+      "path": "research/evidence/terminal/baccarat-ten-targets-v1/independent-blackjack-sigterm.ansi",
+      "sha256": "fc177813669afafcd0cb0af26931af95b920fa68f86fb6fc7c8171e30d3192c2"
+    },
+    {
+      "path": "research/evidence/terminal/baccarat-ten-targets-v1/independent-craps-ctrl-c.ansi",
+      "sha256": "b4f2d904091797a1a8c4985c975eebe54b24501cc0fbdb5bbb931a58e9cbf265"
+    },
+    {
+      "path": "research/evidence/terminal/baccarat-ten-targets-v1/independent-craps-quit.ansi",
+      "sha256": "b4f2d904091797a1a8c4985c975eebe54b24501cc0fbdb5bbb931a58e9cbf265"
+    },
+    {
+      "path": "research/evidence/terminal/baccarat-ten-targets-v1/independent-craps-sigint.ansi",
+      "sha256": "9277763cf9e722dd4d364843e06bd92cea0cc7ddab8cfad0c124407262a1a866"
+    },
+    {
+      "path": "research/evidence/terminal/baccarat-ten-targets-v1/independent-craps-sigterm.ansi",
+      "sha256": "b4f2d904091797a1a8c4985c975eebe54b24501cc0fbdb5bbb931a58e9cbf265"
+    },
+    {
+      "path": "research/evidence/terminal/baccarat-ten-targets-v1/independent-dragon-tiger-ctrl-c.ansi",
+      "sha256": "b5e62580b50095796809f172325fcb882f0ec67a99bbd075d1f9e33e9f0712d7"
+    },
+    {
+      "path": "research/evidence/terminal/baccarat-ten-targets-v1/independent-dragon-tiger-quit.ansi",
+      "sha256": "450e7b18eee27ec7610474ffd8e6d6f8f308161e3d39b349b6cb232bca14ea24"
+    },
+    {
+      "path": "research/evidence/terminal/baccarat-ten-targets-v1/independent-dragon-tiger-sigint.ansi",
+      "sha256": "b5e62580b50095796809f172325fcb882f0ec67a99bbd075d1f9e33e9f0712d7"
+    },
+    {
+      "path": "research/evidence/terminal/baccarat-ten-targets-v1/independent-dragon-tiger-sigterm.ansi",
+      "sha256": "b5e62580b50095796809f172325fcb882f0ec67a99bbd075d1f9e33e9f0712d7"
+    },
+    {
+      "path": "research/evidence/terminal/baccarat-ten-targets-v1/independent-dream-catcher-ctrl-c.ansi",
+      "sha256": "72cdb446968612db224e64c1e7559d7b95620000d9db8e9c9bcdb91daaee308e"
+    },
+    {
+      "path": "research/evidence/terminal/baccarat-ten-targets-v1/independent-dream-catcher-quit.ansi",
+      "sha256": "8e65b7e590d1f265796c1e556914c24d90d6385429de746b349252ffa4963bd9"
+    },
+    {
+      "path": "research/evidence/terminal/baccarat-ten-targets-v1/independent-dream-catcher-sigint.ansi",
+      "sha256": "8e65b7e590d1f265796c1e556914c24d90d6385429de746b349252ffa4963bd9"
+    },
+    {
+      "path": "research/evidence/terminal/baccarat-ten-targets-v1/independent-dream-catcher-sigterm.ansi",
+      "sha256": "d151d5bcc719bcab96ee51cc1816f468b07e69752f94513cd021a707fc7115d0"
+    },
+    {
+      "path": "research/evidence/terminal/baccarat-ten-targets-v1/independent-golden-wealth-baccarat-ctrl-c.ansi",
+      "sha256": "7a26a4801beade45a0a8b0f2b0df2a86fd35bf68b94e621cf904a603495ef838"
+    },
+    {
+      "path": "research/evidence/terminal/baccarat-ten-targets-v1/independent-golden-wealth-baccarat-quit.ansi",
+      "sha256": "207f0e9b1e6ea933bea9de70e123555b17e23a3c5731f80beb393824542b50ec"
+    },
+    {
+      "path": "research/evidence/terminal/baccarat-ten-targets-v1/independent-golden-wealth-baccarat-sigint.ansi",
+      "sha256": "91a56c3465dfbf718e22514b5ff1fa65d5d017324732d83f925a03ddc828bf28"
+    },
+    {
+      "path": "research/evidence/terminal/baccarat-ten-targets-v1/independent-golden-wealth-baccarat-sigterm.ansi",
+      "sha256": "341cd046b6e5fa0bb4b973a20c85c15c8217b7e9d7acbc0f03c9719c970f5de3"
+    },
+    {
+      "path": "research/evidence/terminal/baccarat-ten-targets-v1/independent-lightning-baccarat-ctrl-c.ansi",
+      "sha256": "529f0f092618ea49bd4a2a921e3dec44e027a97c4c956b0f1c9a82ab4fccb5ad"
+    },
+    {
+      "path": "research/evidence/terminal/baccarat-ten-targets-v1/independent-lightning-baccarat-quit.ansi",
+      "sha256": "2fa43f42f81ef5ecc6db13ff1fae2e20d7481ab1d59111a582e48372e78cde6b"
+    },
+    {
+      "path": "research/evidence/terminal/baccarat-ten-targets-v1/independent-lightning-baccarat-sigint.ansi",
+      "sha256": "529f0f092618ea49bd4a2a921e3dec44e027a97c4c956b0f1c9a82ab4fccb5ad"
+    },
+    {
+      "path": "research/evidence/terminal/baccarat-ten-targets-v1/independent-lightning-baccarat-sigterm.ansi",
+      "sha256": "529f0f092618ea49bd4a2a921e3dec44e027a97c4c956b0f1c9a82ab4fccb5ad"
+    },
+    {
+      "path": "research/evidence/terminal/baccarat-ten-targets-v1/independent-lightning-blackjack-ctrl-c.ansi",
+      "sha256": "14a7aae578e75cc479b453a9ac18fd2f6fad5a8f4e26c467dad86b21eaedf88d"
+    },
+    {
+      "path": "research/evidence/terminal/baccarat-ten-targets-v1/independent-lightning-blackjack-quit.ansi",
+      "sha256": "df72b82df24b988b0fecad2a6652e8ea98442120e56b30b46d2e2b1451e6959a"
+    },
+    {
+      "path": "research/evidence/terminal/baccarat-ten-targets-v1/independent-lightning-blackjack-sigint.ansi",
+      "sha256": "20c4ea4a40b9488dc98f8f1e51ee7d49bf461aeba0ff87cc6f1147afd4de3223"
+    },
+    {
+      "path": "research/evidence/terminal/baccarat-ten-targets-v1/independent-lightning-blackjack-sigterm.ansi",
+      "sha256": "5fc0bc5da64df722b3c0f7eb43b430b4bbaf84586afd2f932acd73456929c596"
+    },
+    {
+      "path": "research/evidence/terminal/baccarat-ten-targets-v1/independent-mega-ball-ctrl-c.ansi",
+      "sha256": "c066687492f48e6255d558b9d6b58675310a49059f7dabfeda4ec0322e02ba7d"
+    },
+    {
+      "path": "research/evidence/terminal/baccarat-ten-targets-v1/independent-mega-ball-quit.ansi",
+      "sha256": "5700d587759fd88c46f175d232a10341ca59628d91f7082e94a8009ac6b8ac63"
+    },
+    {
+      "path": "research/evidence/terminal/baccarat-ten-targets-v1/independent-mega-ball-sigint.ansi",
+      "sha256": "77cb9ec3922fec451521116321d858b4276f60e99f31bec5852a999e1cf1608f"
+    },
+    {
+      "path": "research/evidence/terminal/baccarat-ten-targets-v1/independent-mega-ball-sigterm.ansi",
+      "sha256": "c066687492f48e6255d558b9d6b58675310a49059f7dabfeda4ec0322e02ba7d"
+    },
+    {
+      "path": "research/evidence/terminal/baccarat-ten-targets-v1/independent-selector-ctrl-c.ansi",
+      "sha256": "f0b0701da99b1db5d5616ab31e39696da119c52eccd4e7d8f89775b57060e4f2"
+    },
+    {
+      "path": "research/evidence/terminal/baccarat-ten-targets-v1/independent-selector-quit.ansi",
+      "sha256": "f0b0701da99b1db5d5616ab31e39696da119c52eccd4e7d8f89775b57060e4f2"
+    },
+    {
+      "path": "research/evidence/terminal/baccarat-ten-targets-v1/independent-selector-sigint.ansi",
+      "sha256": "f0b0701da99b1db5d5616ab31e39696da119c52eccd4e7d8f89775b57060e4f2"
+    },
+    {
+      "path": "research/evidence/terminal/baccarat-ten-targets-v1/independent-selector-sigterm.ansi",
+      "sha256": "f0b0701da99b1db5d5616ab31e39696da119c52eccd4e7d8f89775b57060e4f2"
+    },
+    {
+      "path": "research/evidence/terminal/baccarat-ten-targets-v1/independent-xxxtreme-lightning-roulette-ctrl-c.ansi",
+      "sha256": "2da6cb3373805eec5e439e5415de87f7f63f17a04161dbe73de37f8eed2c0ed8"
+    },
+    {
+      "path": "research/evidence/terminal/baccarat-ten-targets-v1/independent-xxxtreme-lightning-roulette-quit.ansi",
+      "sha256": "fe4403b2e5000c5ef91067e225ebd2316bcd521e17b5b847fb29e67499edb916"
+    },
+    {
+      "path": "research/evidence/terminal/baccarat-ten-targets-v1/independent-xxxtreme-lightning-roulette-sigint.ansi",
+      "sha256": "fe4403b2e5000c5ef91067e225ebd2316bcd521e17b5b847fb29e67499edb916"
+    },
+    {
+      "path": "research/evidence/terminal/baccarat-ten-targets-v1/independent-xxxtreme-lightning-roulette-sigterm.ansi",
+      "sha256": "fe4403b2e5000c5ef91067e225ebd2316bcd521e17b5b847fb29e67499edb916"
+    },
+    {
+      "path": "research/evidence/terminal/baccarat-ten-targets-v1/inputs-before.json",
+      "sha256": "91c787b402d8fa56d87b62b927613e5f30c41452ebf7aed438aea296d85310bb"
+    },
+    {
+      "path": "research/evidence/terminal/baccarat-ten-targets-v1/kernel-tty.log",
+      "sha256": "2beffa696a995824c98b99fd289f805ea0551a7283060c34bb5e2d09897e7897"
+    },
+    {
+      "path": "research/evidence/terminal/baccarat-ten-targets-v1/native-baccarat-g-banker-placement-132-normal.command.log",
+      "sha256": "345061793414fc1ae4123d1cb1fd26984e8e342bafb1e6245a21f40a0acd689d"
+    },
+    {
+      "path": "research/evidence/terminal/baccarat-ten-targets-v1/native-baccarat-g-banker-placement-132-normal.json",
+      "sha256": "3432001eec3b2b2f80bf194376afff5543c711ded6d7d485bc30e8c7defcb3c3"
+    },
+    {
+      "path": "research/evidence/terminal/baccarat-ten-targets-v1/native-baccarat-g-banker-placement-132-reduced.command.log",
+      "sha256": "be2aa94038275e626e6e77032df59e899ec568f8589f3ae651430cc067f8fb56"
+    },
+    {
+      "path": "research/evidence/terminal/baccarat-ten-targets-v1/native-baccarat-g-banker-placement-132-reduced.json",
+      "sha256": "27b13c8266caae88609b4dd26ffef234fa4014f7bb2c5b81b7ad762a452c30d9"
+    },
+    {
+      "path": "research/evidence/terminal/baccarat-ten-targets-v1/native-baccarat-g-banker-placement-64-normal.command.log",
+      "sha256": "b9407ec2174b424daf95f0c7f18b3efc661995cfd65cdc3fd46b37f643caf22d"
+    },
+    {
+      "path": "research/evidence/terminal/baccarat-ten-targets-v1/native-baccarat-g-banker-placement-64-normal.json",
+      "sha256": "96b974d6a01c22a350a3e64e823846afb428b022fa1c5a2f2fe31a1ca50cb330"
+    },
+    {
+      "path": "research/evidence/terminal/baccarat-ten-targets-v1/native-baccarat-g-banker-placement-64-reduced.command.log",
+      "sha256": "af2d33e6f239462968e997f24fe0a30027575da87fbdffa7be1561c585b7e742"
+    },
+    {
+      "path": "research/evidence/terminal/baccarat-ten-targets-v1/native-baccarat-g-banker-placement-64-reduced.json",
+      "sha256": "a237ee4b440979840c50af74c8e21db2e0428394811b026fbc5dfa06326efffa"
+    },
+    {
+      "path": "research/evidence/terminal/baccarat-ten-targets-v1/native-baccarat-g-four-target-132-normal.command.log",
+      "sha256": "f4de6278d98972f92744f042024d1f6105e257cee8601368c8678141c55c0a4a"
+    },
+    {
+      "path": "research/evidence/terminal/baccarat-ten-targets-v1/native-baccarat-g-four-target-132-normal.json",
+      "sha256": "0850cf3b0efe35c297e9ad808b2b885247f1613390a02ba429cf8a05c3c23219"
+    },
+    {
+      "path": "research/evidence/terminal/baccarat-ten-targets-v1/native-baccarat-g-four-target-132-reduced.command.log",
+      "sha256": "9742f9d97e84e9c71903a22007c9830b4b7ce4b7fa13d3f080b938fa22cf2a14"
+    },
+    {
+      "path": "research/evidence/terminal/baccarat-ten-targets-v1/native-baccarat-g-four-target-132-reduced.json",
+      "sha256": "5e9c87e03b04b738b0304c8a2da502303f723d0a3a41a962be01058bc3129afb"
+    },
+    {
+      "path": "research/evidence/terminal/baccarat-ten-targets-v1/native-baccarat-g-four-target-64-normal.command.log",
+      "sha256": "75cc843db445bb5126ea64ccd42912509d0970bee7a4346cdf1a8517322f0e1a"
+    },
+    {
+      "path": "research/evidence/terminal/baccarat-ten-targets-v1/native-baccarat-g-four-target-64-normal.json",
+      "sha256": "24d0316675a1c909158b0d2f280022803b94bd7b5c8af8f779766f7a81bfe342"
+    },
+    {
+      "path": "research/evidence/terminal/baccarat-ten-targets-v1/native-baccarat-g-four-target-64-reduced.command.log",
+      "sha256": "c7cfc657ddd3f36e1933018e4f250fd8dbee97023818c011ad2f63c15fa136eb"
+    },
+    {
+      "path": "research/evidence/terminal/baccarat-ten-targets-v1/native-baccarat-g-four-target-64-reduced.json",
+      "sha256": "76a5d2ef7ab70d2d138041b1cb3f2f9898cbe66fa2208150ec6c1a9e2a5f5095"
+    },
+    {
+      "path": "research/evidence/terminal/baccarat-ten-targets-v1/native-baccarat-g-ten-targets-132-normal.command.log",
+      "sha256": "6596484536e066032f92776a24050c5dc9c71e11b30a23fb2f6191e60e7829a7"
+    },
+    {
+      "path": "research/evidence/terminal/baccarat-ten-targets-v1/native-baccarat-g-ten-targets-132-normal.json",
+      "sha256": "bb8b6b32e7aa1df563be3c4da85e4e864793433557c89b96783f57a46b04a597"
+    },
+    {
+      "path": "research/evidence/terminal/baccarat-ten-targets-v1/native-baccarat-g-ten-targets-132-reduced.command.log",
+      "sha256": "eaab3a92cdec5bd67ee0c66a583e1ea217ba206fddbe04ec0cadfee79c4b9ad8"
+    },
+    {
+      "path": "research/evidence/terminal/baccarat-ten-targets-v1/native-baccarat-g-ten-targets-132-reduced.json",
+      "sha256": "a87221dc75d1bd52859a274122c21bac5f98581628e0ba40ae6c68830d217fcb"
+    },
+    {
+      "path": "research/evidence/terminal/baccarat-ten-targets-v1/native-baccarat-g-ten-targets-64-normal.command.log",
+      "sha256": "00175fc75cd24515ad42393fd7546c76ce23997a9cf4a363fb4aa45d36f7bb9a"
+    },
+    {
+      "path": "research/evidence/terminal/baccarat-ten-targets-v1/native-baccarat-g-ten-targets-64-normal.json",
+      "sha256": "3d71078e2307d8b171479ebe618a63fd152cd6443d5e8c9e0bd25271e77bc7a3"
+    },
+    {
+      "path": "research/evidence/terminal/baccarat-ten-targets-v1/native-baccarat-g-ten-targets-64-reduced.command.log",
+      "sha256": "6822348c2d9e6d1d4d6fd0e84bbf0bb981e9c905a87f3bab8fff3dc164084974"
+    },
+    {
+      "path": "research/evidence/terminal/baccarat-ten-targets-v1/native-baccarat-g-ten-targets-64-reduced.json",
+      "sha256": "cd49b0498d0a0bf995b371787ea7096cfa98b06e42887ed44c2f8311fb88b639"
+    },
+    {
+      "path": "research/evidence/terminal/baccarat-ten-targets-v1/native-baccarat-mixed-banker-132-normal.command.log",
+      "sha256": "38a1d2558610a0cfa110121540007a96a042ff08614448491346ed22eb54eedb"
+    },
+    {
+      "path": "research/evidence/terminal/baccarat-ten-targets-v1/native-baccarat-mixed-banker-132-normal.json",
+      "sha256": "6d7f7668bc4a35c4d06726e5178d098a161284a8b4e6233a2a85c9a3369fad54"
+    },
+    {
+      "path": "research/evidence/terminal/baccarat-ten-targets-v1/native-baccarat-mixed-banker-132-reduced.command.log",
+      "sha256": "b2cc50f6589198dc15d82e3c65f96295f42d9c4dc6eb188c9e125c5163ecbb36"
+    },
+    {
+      "path": "research/evidence/terminal/baccarat-ten-targets-v1/native-baccarat-mixed-banker-132-reduced.json",
+      "sha256": "b70393b397b32f578a7e29cf1e40475ff5d799f160e38d70a5e8389bc281edd1"
+    },
+    {
+      "path": "research/evidence/terminal/baccarat-ten-targets-v1/native-baccarat-mixed-banker-64-normal.command.log",
+      "sha256": "439c178beff022dce2c991ff1bb94c035377e7f67652f2f2430ab7d7bbc5ea86"
+    },
+    {
+      "path": "research/evidence/terminal/baccarat-ten-targets-v1/native-baccarat-mixed-banker-64-normal.json",
+      "sha256": "3444d194d66ace1c46de59ea7e1d5a5d0e9dd508e71d92b84d4c58b3dc3b50c2"
+    },
+    {
+      "path": "research/evidence/terminal/baccarat-ten-targets-v1/native-baccarat-mixed-banker-64-reduced.command.log",
+      "sha256": "048346df813cb98a9e6760ad29e43e282b77373987a8095fbe1d731a90d9d6e6"
+    },
+    {
+      "path": "research/evidence/terminal/baccarat-ten-targets-v1/native-baccarat-mixed-banker-64-reduced.json",
+      "sha256": "d3158a54262a71dab5259f51c00c28ed840b45cbe4a068ed7e77c5167477352f"
+    },
+    {
+      "path": "research/evidence/terminal/baccarat-ten-targets-v1/native-baccarat-no-commission-132-normal.command.log",
+      "sha256": "5ca12b5bbf8eb1cde289ee6632f3a2a31bea91d8601603edbabf658f41e16205"
+    },
+    {
+      "path": "research/evidence/terminal/baccarat-ten-targets-v1/native-baccarat-no-commission-132-normal.json",
+      "sha256": "2feef40e2587aefa7a536b016fec4f0f090cdbd9625f4598c1e3b120f4053dd8"
+    },
+    {
+      "path": "research/evidence/terminal/baccarat-ten-targets-v1/native-baccarat-no-commission-132-reduced.command.log",
+      "sha256": "466a3ae5bd08f243727d6da37d61b62f9aeaa7b79d19e75e1efbe9bab3eb1b91"
+    },
+    {
+      "path": "research/evidence/terminal/baccarat-ten-targets-v1/native-baccarat-no-commission-132-reduced.json",
+      "sha256": "5b2eb6529111bb0351e534e7fc7e8e65aa5380bc59d5bc638bf942411654ef0c"
+    },
+    {
+      "path": "research/evidence/terminal/baccarat-ten-targets-v1/native-baccarat-no-commission-64-normal.command.log",
+      "sha256": "a44553b952774ccb4cb904a3059762b710451d6d42bbf500b52fcebe6e1a9b37"
+    },
+    {
+      "path": "research/evidence/terminal/baccarat-ten-targets-v1/native-baccarat-no-commission-64-normal.json",
+      "sha256": "e08a26d81c7ce816b8cdea844a19a47314bd0a5e2c2fed7f59eaa509aa71061e"
+    },
+    {
+      "path": "research/evidence/terminal/baccarat-ten-targets-v1/native-baccarat-no-commission-64-reduced.command.log",
+      "sha256": "cff466f30ebfa4e55acf22aa8a315d538720941f337ec25989a462ed00b0c7b3"
+    },
+    {
+      "path": "research/evidence/terminal/baccarat-ten-targets-v1/native-baccarat-no-commission-64-reduced.json",
+      "sha256": "ca72c3e83951ff30ea80deafa44f9a437867f106611f006d64d5eb33355ba0a4"
+    },
+    {
+      "path": "research/evidence/terminal/baccarat-ten-targets-v1/native-baccarat-ordinary-cap-132-normal.command.log",
+      "sha256": "a0a1b2e65311fbf70183164cf05441429b9c9cfa9e3b292bce8c349f200b58d6"
+    },
+    {
+      "path": "research/evidence/terminal/baccarat-ten-targets-v1/native-baccarat-ordinary-cap-132-normal.json",
+      "sha256": "3e6cf22c11375871ee5fd69ad570d0f0519bc416813d9768499300b6ba803a3f"
+    },
+    {
+      "path": "research/evidence/terminal/baccarat-ten-targets-v1/native-baccarat-ordinary-cap-132-reduced.command.log",
+      "sha256": "0ce200ae5c6612615d57f6ff26edf2831196fd786f6e57d6f263ed8b8e12a7d7"
+    },
+    {
+      "path": "research/evidence/terminal/baccarat-ten-targets-v1/native-baccarat-ordinary-cap-132-reduced.json",
+      "sha256": "a9a0e17a5e512bcffa1935295c670cff0c0585700a1bbbdd8e340b6ca5b7966a"
+    },
+    {
+      "path": "research/evidence/terminal/baccarat-ten-targets-v1/native-baccarat-ordinary-cap-64-normal.command.log",
+      "sha256": "53d81847c0ef22c4b6e51aef92cedab6bcfb0f8760ad195ca276c97a621f8259"
+    },
+    {
+      "path": "research/evidence/terminal/baccarat-ten-targets-v1/native-baccarat-ordinary-cap-64-normal.json",
+      "sha256": "06e57abbe94d4a3e935981d46a77cb362085510cb1d79dba2fe2c73425d06b63"
+    },
+    {
+      "path": "research/evidence/terminal/baccarat-ten-targets-v1/native-baccarat-ordinary-cap-64-reduced.command.log",
+      "sha256": "ab47926cdbcfc9ccc6973db75efae2a829c5924b1f313c0b1b5dd7014e94df68"
+    },
+    {
+      "path": "research/evidence/terminal/baccarat-ten-targets-v1/native-baccarat-ordinary-cap-64-reduced.json",
+      "sha256": "b83f75adb44367bee2db804a5be4e0222eee831b98840a85d4997108065a2a0d"
+    },
+    {
+      "path": "research/evidence/terminal/baccarat-ten-targets-v1/native-color-readback.json",
+      "sha256": "e1995d555a565947e775597be58ce90ee45eb749c084c3eeed3b50ab24463ffa"
+    },
+    {
+      "path": "research/evidence/terminal/baccarat-ten-targets-v1/native-vim-american-roulette.command.log",
+      "sha256": "609f25e757f50f0bc1612ec9fa2a584198f277c97f31b6cd1c9d2f0bea5f4120"
+    },
+    {
+      "path": "research/evidence/terminal/baccarat-ten-targets-v1/native-vim-american-roulette.json",
+      "sha256": "6d9f81f8ec3b86f378ccf5e7902d4450729af067d6bca94d8dff3ccfd293a5dd"
+    },
+    {
+      "path": "research/evidence/terminal/baccarat-ten-targets-v1/native-vim-baccarat.command.log",
+      "sha256": "0b571132afa3ce1f30da8d404b8b1a4c3b6142c6364fdc78fd6ab47cb7149124"
+    },
+    {
+      "path": "research/evidence/terminal/baccarat-ten-targets-v1/native-vim-baccarat.json",
+      "sha256": "2056c2d8c8d534707c3c0421aa1917619b87066437b0334a1a5b42044e61bdad"
+    },
+    {
+      "path": "research/evidence/terminal/baccarat-ten-targets-v1/native-vim-blackjack.command.log",
+      "sha256": "b60669c0b56df9770fa7aed9b070a9a27f7128daec193fb3a7cb85636d7de978"
+    },
+    {
+      "path": "research/evidence/terminal/baccarat-ten-targets-v1/native-vim-blackjack.json",
+      "sha256": "b072112e8fe3fa58413fa9b056daf264f34bcdf45590ff73ecfdb077250d82e9"
+    },
+    {
+      "path": "research/evidence/terminal/baccarat-ten-targets-v1/native-vim-craps.command.log",
+      "sha256": "1650c8a9321e271aa8425c83c1289174d350d34eb83e40d96b09a14e28ceecdd"
+    },
+    {
+      "path": "research/evidence/terminal/baccarat-ten-targets-v1/native-vim-craps.json",
+      "sha256": "70ad72f69425f40051e242f6bdbd3ddff4ced495346cd310809611e9aaea98b8"
+    },
+    {
+      "path": "research/evidence/terminal/baccarat-ten-targets-v1/native-vim-dragon-tiger.command.log",
+      "sha256": "38ca54eff4524b9a963fafbe6110087fe44143203534027c56c832da00fce8e2"
+    },
+    {
+      "path": "research/evidence/terminal/baccarat-ten-targets-v1/native-vim-dragon-tiger.json",
+      "sha256": "37ed3771c816829e28ac27942d5f05ba39c5854f46ca719dabf9dd9fae618af1"
+    },
+    {
+      "path": "research/evidence/terminal/baccarat-ten-targets-v1/native-vim-dream-catcher.command.log",
+      "sha256": "96b9c30f3f8d6fcb21ede7a544110ba64cc946171c7dd13e486b148dce4edefc"
+    },
+    {
+      "path": "research/evidence/terminal/baccarat-ten-targets-v1/native-vim-dream-catcher.json",
+      "sha256": "73158d90eb8a36057abf7502c13398575be0b1311da900585df7d2b2f0d70451"
+    },
+    {
+      "path": "research/evidence/terminal/baccarat-ten-targets-v1/native-vim-golden-wealth-baccarat.command.log",
+      "sha256": "f8c6addd3ecc12685a7b5ab98857a45974969ae2eafb59b4c78bf8cab637da55"
+    },
+    {
+      "path": "research/evidence/terminal/baccarat-ten-targets-v1/native-vim-golden-wealth-baccarat.json",
+      "sha256": "01a82c2ee4b4e0d4d46fb51dc7c5af98b53775b4c68d2fda9c8a2ea49815fd3e"
+    },
+    {
+      "path": "research/evidence/terminal/baccarat-ten-targets-v1/native-vim-lightning-baccarat.command.log",
+      "sha256": "9814e1f20bb8a15dd573df81b278a1bc003b533c194c9845d3db8e719c7e283c"
+    },
+    {
+      "path": "research/evidence/terminal/baccarat-ten-targets-v1/native-vim-lightning-baccarat.json",
+      "sha256": "1707b252149856d5cb7fd5575375f7a93f3325bc8dec18aa7f678d5f0038efea"
+    },
+    {
+      "path": "research/evidence/terminal/baccarat-ten-targets-v1/native-vim-lightning-blackjack.command.log",
+      "sha256": "2270a469afe2203d2733615ed6a0423a9b89c1c0bb3fa306faa925c8c5887665"
+    },
+    {
+      "path": "research/evidence/terminal/baccarat-ten-targets-v1/native-vim-lightning-blackjack.json",
+      "sha256": "e7ab3f0075ba8119ebb88cd300c04f44d87293eb395c5a7029cf6f0779fd35f9"
+    },
+    {
+      "path": "research/evidence/terminal/baccarat-ten-targets-v1/native-vim-mega-ball.command.log",
+      "sha256": "f0cb69a49012a428b0b7c01dec23bbae44e2d0bc4276a8fea382445d133d5e53"
+    },
+    {
+      "path": "research/evidence/terminal/baccarat-ten-targets-v1/native-vim-mega-ball.json",
+      "sha256": "c925b95856a15e5ee679642324b105d894d4bdd876dc147b721f7af9dfa28038"
+    },
+    {
+      "path": "research/evidence/terminal/baccarat-ten-targets-v1/native-vim-xxxtreme-lightning-roulette.command.log",
+      "sha256": "65b19972c8d13f3bb0ae088e476d0acbf2125c3799eecc680d3f121d39881f0e"
+    },
+    {
+      "path": "research/evidence/terminal/baccarat-ten-targets-v1/native-vim-xxxtreme-lightning-roulette.json",
+      "sha256": "c7dd5f92e95906e5c3815045d826604588fafd13f5ec603ef9cc41eec1b3b8c2"
+    },
+    {
+      "path": "research/evidence/terminal/baccarat-ten-targets-v1/process-commands.json",
+      "sha256": "c567053b7ceb1ff87aeb5a81e02eab62c3a5411c1b78285673d4ac882ce2bd88"
+    },
+    {
+      "path": "research/evidence/terminal/baccarat-ten-targets-v1/publish-evidence.py",
+      "sha256": "9750dea53027fe5411b90b8dd2b06b9e85d801f8cec22860e4af2b1ef52b4170"
+    },
+    {
+      "path": "research/evidence/terminal/baccarat-ten-targets-v1/read-colors.mjs",
+      "sha256": "829a982675d86c1cf79cbf5492192c5dff08b214c984b15a7c0cd002648990ba"
+    },
+    {
+      "path": "research/evidence/terminal/baccarat-ten-targets-v1/regression-admission.json",
+      "sha256": "b6ea94377c802dcebb1c7d7ad5236cf92eeb3df26c942698c802971be900142f"
+    },
+    {
+      "path": "research/evidence/terminal/baccarat-ten-targets-v1/render-cells.py",
+      "sha256": "9082ff5be087c89339b542ddca271df6f4f194dcadee814b379d8a89ec737baf"
+    },
+    {
+      "path": "research/evidence/terminal/baccarat-ten-targets-v1/rendered-image-index.json",
+      "sha256": "7204d8876f720375feba7c5ded486f2a08d05dec4ef9860eca87a9308e90f7fd"
+    },
+    {
+      "path": "research/evidence/terminal/baccarat-ten-targets-v1/selected-regressions.json",
+      "sha256": "84b558eaa2dd2ed8d4ac3853c8923da13de5a2579cbb66c151c1c7789bff638e"
+    },
+    {
+      "path": "research/evidence/terminal/baccarat-ten-targets-v1/ten-target-admission.json",
+      "sha256": "c8ade34b8e949f34dda46454c8b4c176aa26fb7cd73ed0f3f6e37a4d54ffc82e"
+    },
+    {
+      "path": "research/evidence/terminal/baccarat-ten-targets-v1/verify-four.py",
+      "sha256": "cabf0d4d76a3e056b6a8a478b0abea84b6a39accc062961d238d029a741b0aeb"
+    },
+    {
+      "path": "research/evidence/terminal/baccarat-ten-targets-v1/verify-regressions.py",
+      "sha256": "5496f0f45cb6d045674883e1a84a9b70b47b05ed38aa2fd5576b7198c451e2fb"
+    },
+    {
+      "path": "research/evidence/terminal/baccarat-ten-targets-v1/verify-ten.py",
+      "sha256": "b0d4936d6e572ee5f011ad0ee8f668ce466576e89b00f657d9f0635e85c5b10b"
+    },
+    {
+      "path": "research/evidence/terminal/baccarat-ten-targets-v1/installed-capabilities.json",
+      "sha256": "b8bd787ad95402a82cc4eced11da2d43ed91fb2b44ab15cd2e2ea4c802b5522b"
+    },
+    {
+      "path": "research/evidence/terminal/baccarat-ten-targets-v1/installed-domain-processScenario.js",
+      "sha256": "9a97a7b24495ea1de9ef4b2532822b9ae670b5d7d8c1328d2a15a41fef126677"
+    },
+    {
+      "path": "research/evidence/terminal/baccarat-ten-targets-v1/installed-domain-schema.json",
+      "sha256": "d82b19f8b80b710d9d34375f6eed477e457bf97518b045086753a40c89224554"
+    },
+    {
+      "path": "research/evidence/terminal/baccarat-ten-targets-v1/installed-package.json",
+      "sha256": "6eb8d762ec057c872d33c6924ce04b13e4a059abd778f25f650eee51da12b1b4"
+    },
+    {
+      "path": "research/evidence/terminal/baccarat-ten-targets-v1/installed-wrapper-schema.json",
+      "sha256": "e1fcfda437031a4e574d43e5b5979dc504ba5c222be5aee39d80ced667849095"
+    },
+    {
+      "path": "research/evidence/terminal/baccarat-ten-targets-v1/promotion.json",
+      "sha256": "80cd3ec44c9f3912ebb74814b4ba6cd945114c38379fdae23d036a8cae137c21"
+    }
+  ],
+  "REA_reconstruction_closure": "unknown; primary finite cross-medium project comparison only",
+  "implementation_commit": "bbc0206158fd5bb52c284c8e12833f844091ffd6"
+}

@@ -1,0 +1,74 @@
+{
+  "executable": "/home/r/Coding/Evolution/target/debug/evolution-terminal",
+  "arguments": [
+    "--game",
+    "craps",
+    "--seed",
+    "42"
+  ],
+  "working_directory": "/home/r/Coding/Evolution",
+  "environment": {
+    "TERM": "xterm-256color",
+    "COLORTERM": "truecolor",
+    "XDG_CONFIG_HOME": "/home/r/Coding/Evolution/research/evidence/terminal/suite-catalog-v6/config"
+  },
+  "terminal": {
+    "columns": 132,
+    "rows": 40,
+    "scrollback": 100
+  },
+  "events": [
+    {
+      "at_ms": 300,
+      "type": "input",
+      "data": "\r"
+    },
+    {
+      "at_ms": 600,
+      "type": "input",
+      "data": " "
+    },
+    {
+      "at_ms": 900,
+      "type": "resize",
+      "columns": 80,
+      "rows": 24
+    },
+    {
+      "at_ms": 1500,
+      "type": "input",
+      "data": " "
+    },
+    {
+      "at_ms": 2200,
+      "type": "resize",
+      "columns": 180,
+      "rows": 50
+    },
+    {
+      "at_ms": 2600,
+      "type": "input",
+      "data": "o"
+    },
+    {
+      "at_ms": 3000,
+      "type": "input",
+      "data": "\u001b"
+    },
+    {
+      "at_ms": 3500,
+      "type": "input",
+      "data": "q"
+    }
+  ],
+  "timeout_ms": 12000,
+  "idle_timeout_ms": 12000,
+  "settle_ms": 150,
+  "limits": {
+    "output_bytes": 15000000,
+    "files": 100,
+    "file_bytes": 1000000,
+    "processes": 100,
+    "filesystem_depth": 2
+  }
+}

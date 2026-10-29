@@ -1,0 +1,3649 @@
+{
+  "schema_version": 2,
+  "game_id": "dragon-tiger",
+  "variant_id": "dragon-tiger.usd-standard.9a7ef72b",
+  "prioritized_groups": {
+    "P0": "Correct four-target debit, fresh round, settlement and restored-control journey; ordinary rank-Tie half returns",
+    "P1": "Every target boundary and outcome; Suited Tie overlap, shoe, roads, free hands, settings and recovery"
+  },
+  "exceptions": [
+    "Earlier7ca3dc6e and tutorial/static/synthetic closures are not inherited.",
+    "Working/off and point carry were not offered in the observed two-card round; unsupported branches remain explicit.",
+    "The earlier Tiger-only witness has no subsequent REBET/UNDO. The independent ordinary-controls witness does show reserve-only REBET, UNDO, DOUBLE and clear after restoration; finite capture exhaustion remains a terminal adaptation.",
+    "Exact deck/burn/cut and completed shuffle lifecycle remain open. Ordinary-controls replay preserves captured405\u2192403\u2192401 shoe counts and own11\u219213\u219215 native round sequence; earlier29\u219231 synthetic counter is scoped to its older fixture."
+  ],
+  "cases": [
+    {
+      "case_id": "dragon-tiger.dragon.place",
+      "game_id": "dragon-tiger",
+      "variant_id": "dragon-tiger.usd-standard.9a7ef72b",
+      "requirement_ids": [
+        "DT.dragon.place"
+      ],
+      "priority": "P0",
+      "behavioral_group": "place",
+      "observation_mode": "normal-demo",
+      "closure": "verified",
+      "initial_state": "USD enabled four-target standard table; ownchiproster.50/1/2/5/25/100/500",
+      "actions": "place",
+      "observed_outcome": "Scoped four100c targets; owned fresh10\u219211 Tiger7S/9S with literal0/200/0/0 returns; transport and visible recovery reconcile99800c; REBET visible. No subsequent browser repeat/undo claimed.",
+      "evidence": [
+        "games/validation/catalog-comparison/dragon-tiger-tiger-evidence.json"
+      ],
+      "source_sha256": "c7aa461bff5e78e097552b16fcb20d33b89944d4ead45ec72fe1f83e24d2611d",
+      "terminal_fixture_ids": [
+        "ordinary-four-target-tiger-nine-9a7ef72b"
+      ],
+      "implementation_owner": "src/dragon_tiger",
+      "terminal_validation": "206namedtests,108actualREAprocesses,874renderedchecks,48PTY; four current Tiger normal/reduced64/132 journeys and actual SGR readbacks pass",
+      "next_evidence": null,
+      "terminal_state": "verified-scoped-native-adaptation",
+      "implementation_digest": "d621e1782cbfdf95fd4e61f47eec11f40c385be22e8c29e38945e27a2997c7af",
+      "verifier": [
+        "tests/dragon_tiger.rs::ordinary_tiger_nine_literal_receipts_keyboard_journey_and_finite_replay",
+        "research/evidence/catalog-comparison/dragon-tiger-tiger-ordinary-v6/verify-tiger.py"
+      ],
+      "candidate_validation": "../validation/index.json"
+    },
+    {
+      "case_id": "dragon-tiger.dragon.stake-debit",
+      "game_id": "dragon-tiger",
+      "variant_id": "dragon-tiger.usd-standard.9a7ef72b",
+      "requirement_ids": [
+        "DT.dragon.stake-debit"
+      ],
+      "priority": "P0",
+      "behavioral_group": "stake",
+      "observation_mode": "normal-demo",
+      "closure": "verified",
+      "initial_state": "USD enabled four-target standard table; ownchiproster.50/1/2/5/25/100/500",
+      "actions": "stake-debit",
+      "observed_outcome": "Scoped four100c targets; owned fresh10\u219211 Tiger7S/9S with literal0/200/0/0 returns; transport and visible recovery reconcile99800c; REBET visible. No subsequent browser repeat/undo claimed.",
+      "evidence": [
+        "games/validation/catalog-comparison/dragon-tiger-tiger-evidence.json"
+      ],
+      "source_sha256": "c7aa461bff5e78e097552b16fcb20d33b89944d4ead45ec72fe1f83e24d2611d",
+      "terminal_fixture_ids": [
+        "ordinary-four-target-tiger-nine-9a7ef72b"
+      ],
+      "implementation_owner": "src/dragon_tiger",
+      "terminal_validation": "206namedtests,108actualREAprocesses,874renderedchecks,48PTY; four current Tiger normal/reduced64/132 journeys and actual SGR readbacks pass",
+      "next_evidence": null,
+      "terminal_state": "verified-scoped-native-adaptation",
+      "implementation_digest": "d621e1782cbfdf95fd4e61f47eec11f40c385be22e8c29e38945e27a2997c7af",
+      "verifier": [
+        "tests/dragon_tiger.rs::ordinary_tiger_nine_literal_receipts_keyboard_journey_and_finite_replay",
+        "research/evidence/catalog-comparison/dragon-tiger-tiger-ordinary-v6/verify-tiger.py"
+      ],
+      "candidate_validation": "../validation/index.json"
+    },
+    {
+      "case_id": "dragon-tiger.dragon.fresh-round",
+      "game_id": "dragon-tiger",
+      "variant_id": "dragon-tiger.usd-standard.9a7ef72b",
+      "requirement_ids": [
+        "DT.dragon.fresh-round"
+      ],
+      "priority": "P0",
+      "behavioral_group": "fresh",
+      "observation_mode": "normal-demo",
+      "closure": "verified",
+      "initial_state": "USD enabled four-target standard table; ownchiproster.50/1/2/5/25/100/500",
+      "actions": "fresh-round",
+      "observed_outcome": "Scoped four100c targets; owned fresh10\u219211 Tiger7S/9S with literal0/200/0/0 returns; transport and visible recovery reconcile99800c; REBET visible. No subsequent browser repeat/undo claimed.",
+      "evidence": [
+        "games/validation/catalog-comparison/dragon-tiger-tiger-evidence.json"
+      ],
+      "source_sha256": "c7aa461bff5e78e097552b16fcb20d33b89944d4ead45ec72fe1f83e24d2611d",
+      "terminal_fixture_ids": [
+        "ordinary-four-target-tiger-nine-9a7ef72b"
+      ],
+      "implementation_owner": "src/dragon_tiger",
+      "terminal_validation": "206namedtests,108actualREAprocesses,874renderedchecks,48PTY; four current Tiger normal/reduced64/132 journeys and actual SGR readbacks pass",
+      "next_evidence": null,
+      "terminal_state": "verified-scoped-native-adaptation",
+      "implementation_digest": "d621e1782cbfdf95fd4e61f47eec11f40c385be22e8c29e38945e27a2997c7af",
+      "verifier": [
+        "tests/dragon_tiger.rs::ordinary_tiger_nine_literal_receipts_keyboard_journey_and_finite_replay",
+        "research/evidence/catalog-comparison/dragon-tiger-tiger-ordinary-v6/verify-tiger.py"
+      ],
+      "candidate_validation": "../validation/index.json"
+    },
+    {
+      "case_id": "dragon-tiger.dragon.settlement-balance",
+      "game_id": "dragon-tiger",
+      "variant_id": "dragon-tiger.usd-standard.9a7ef72b",
+      "requirement_ids": [
+        "DT.dragon.settlement-balance"
+      ],
+      "priority": "P0",
+      "behavioral_group": "settlement",
+      "observation_mode": "normal-demo",
+      "closure": "verified",
+      "initial_state": "USD enabled four-target standard table; ownchiproster.50/1/2/5/25/100/500",
+      "actions": "settlement-balance",
+      "observed_outcome": "Scoped four100c targets; owned fresh10\u219211 Tiger7S/9S with literal0/200/0/0 returns; transport and visible recovery reconcile99800c; REBET visible. No subsequent browser repeat/undo claimed.",
+      "evidence": [
+        "games/validation/catalog-comparison/dragon-tiger-tiger-evidence.json"
+      ],
+      "source_sha256": "c7aa461bff5e78e097552b16fcb20d33b89944d4ead45ec72fe1f83e24d2611d",
+      "terminal_fixture_ids": [
+        "ordinary-four-target-tiger-nine-9a7ef72b"
+      ],
+      "implementation_owner": "src/dragon_tiger",
+      "terminal_validation": "206namedtests,108actualREAprocesses,874renderedchecks,48PTY; four current Tiger normal/reduced64/132 journeys and actual SGR readbacks pass",
+      "next_evidence": null,
+      "terminal_state": "verified-scoped-native-adaptation",
+      "implementation_digest": "d621e1782cbfdf95fd4e61f47eec11f40c385be22e8c29e38945e27a2997c7af",
+      "verifier": [
+        "tests/dragon_tiger.rs::ordinary_tiger_nine_literal_receipts_keyboard_journey_and_finite_replay",
+        "research/evidence/catalog-comparison/dragon-tiger-tiger-ordinary-v6/verify-tiger.py"
+      ],
+      "candidate_validation": "../validation/index.json"
+    },
+    {
+      "case_id": "dragon-tiger.dragon.restored-controls",
+      "game_id": "dragon-tiger",
+      "variant_id": "dragon-tiger.usd-standard.9a7ef72b",
+      "requirement_ids": [
+        "DT.dragon.restored-controls"
+      ],
+      "priority": "P0",
+      "behavioral_group": "restored",
+      "observation_mode": "normal-demo",
+      "closure": "verified",
+      "initial_state": "USD enabled four-target standard table; ownchiproster.50/1/2/5/25/100/500",
+      "actions": "restored-controls",
+      "observed_outcome": "Scoped four100c targets; owned fresh10\u219211 Tiger7S/9S with literal0/200/0/0 returns; transport and visible recovery reconcile99800c; REBET visible. No subsequent browser repeat/undo claimed.",
+      "evidence": [
+        "games/validation/catalog-comparison/dragon-tiger-tiger-evidence.json"
+      ],
+      "source_sha256": "c7aa461bff5e78e097552b16fcb20d33b89944d4ead45ec72fe1f83e24d2611d",
+      "terminal_fixture_ids": [
+        "ordinary-four-target-tiger-nine-9a7ef72b"
+      ],
+      "implementation_owner": "src/dragon_tiger",
+      "terminal_validation": "206namedtests,108actualREAprocesses,874renderedchecks,48PTY; four current Tiger normal/reduced64/132 journeys and actual SGR readbacks pass",
+      "next_evidence": null,
+      "terminal_state": "verified-scoped-native-adaptation",
+      "implementation_digest": "d621e1782cbfdf95fd4e61f47eec11f40c385be22e8c29e38945e27a2997c7af",
+      "verifier": [
+        "tests/dragon_tiger.rs::ordinary_tiger_nine_literal_receipts_keyboard_journey_and_finite_replay",
+        "research/evidence/catalog-comparison/dragon-tiger-tiger-ordinary-v6/verify-tiger.py"
+      ],
+      "candidate_validation": "../validation/index.json"
+    },
+    {
+      "case_id": "dragon-tiger.dragon.repeat",
+      "game_id": "dragon-tiger",
+      "variant_id": "dragon-tiger.usd-standard.9a7ef72b",
+      "requirement_ids": [
+        "DT.dragon.repeat"
+      ],
+      "priority": "P0",
+      "behavioral_group": "repeat",
+      "observation_mode": "normal-demo",
+      "closure": "verified",
+      "initial_state": "USD enabled four-target standard table; ownchiproster.50/1/2/5/25/100/500",
+      "actions": "repeat",
+      "observed_outcome": "Scoped two ordinary100c four-target books: Tiger3D/JS then Dragon9C/6S; centreREBET reserves only, undo refunds, separateDEAL owns fresh secondround, everytargetdouble100\u2192200/undo200\u2192100; final99600c. Sourcebrushrefund/shuffle onlypartial.",
+      "evidence": [
+        "games/validation/catalog-comparison/dragon-tiger-controls-evidence.json"
+      ],
+      "source_sha256": "c7aa461bff5e78e097552b16fcb20d33b89944d4ead45ec72fe1f83e24d2611d",
+      "terminal_fixture_ids": [
+        "ordinary-controls-tiger-dragon-journey-9a7ef72b"
+      ],
+      "implementation_owner": "src/dragon_tiger",
+      "terminal_validation": "17Dragon tests within239package tests; four actual normal/reduced64/132 controls journeys;48 independent phase/receipt checks; fullvisual fidelity fails/open",
+      "next_evidence": null,
+      "terminal_state": "verified-scoped-native-adaptation",
+      "implementation_digest": "d621e1782cbfdf95fd4e61f47eec11f40c385be22e8c29e38945e27a2997c7af",
+      "verifier": [
+        "research/evidence/catalog-comparison/dragon-tiger-controls-ordinary-v1/verify-controls.py",
+        "tests/dragon_tiger.rs::ordinary_two_round_space_rebet_undo_double_journey_preserves_every_target_and_receipt"
+      ],
+      "candidate_validation": "../validation/index.json"
+    },
+    {
+      "case_id": "dragon-tiger.dragon.undo",
+      "game_id": "dragon-tiger",
+      "variant_id": "dragon-tiger.usd-standard.9a7ef72b",
+      "requirement_ids": [
+        "DT.dragon.undo"
+      ],
+      "priority": "P0",
+      "behavioral_group": "undo",
+      "observation_mode": "normal-demo",
+      "closure": "verified",
+      "initial_state": "USD enabled four-target standard table; ownchiproster.50/1/2/5/25/100/500",
+      "actions": "undo",
+      "observed_outcome": "Scoped two ordinary100c four-target books: Tiger3D/JS then Dragon9C/6S; centreREBET reserves only, undo refunds, separateDEAL owns fresh secondround, everytargetdouble100\u2192200/undo200\u2192100; final99600c. Sourcebrushrefund/shuffle onlypartial.",
+      "evidence": [
+        "games/validation/catalog-comparison/dragon-tiger-controls-evidence.json"
+      ],
+      "source_sha256": "c7aa461bff5e78e097552b16fcb20d33b89944d4ead45ec72fe1f83e24d2611d",
+      "terminal_fixture_ids": [
+        "ordinary-controls-tiger-dragon-journey-9a7ef72b"
+      ],
+      "implementation_owner": "src/dragon_tiger",
+      "terminal_validation": "17Dragon tests within239package tests; four actual normal/reduced64/132 controls journeys;48 independent phase/receipt checks; fullvisual fidelity fails/open",
+      "next_evidence": null,
+      "terminal_state": "verified-scoped-native-adaptation",
+      "implementation_digest": "d621e1782cbfdf95fd4e61f47eec11f40c385be22e8c29e38945e27a2997c7af",
+      "verifier": [
+        "research/evidence/catalog-comparison/dragon-tiger-controls-ordinary-v1/verify-controls.py",
+        "tests/dragon_tiger.rs::ordinary_two_round_space_rebet_undo_double_journey_preserves_every_target_and_receipt"
+      ],
+      "candidate_validation": "../validation/index.json"
+    },
+    {
+      "case_id": "dragon-tiger.dragon.loss",
+      "game_id": "dragon-tiger",
+      "variant_id": "dragon-tiger.usd-standard.9a7ef72b",
+      "requirement_ids": [
+        "DT.dragon.loss"
+      ],
+      "priority": "P1",
+      "behavioral_group": "loss",
+      "observation_mode": "normal-demo",
+      "closure": "verified",
+      "initial_state": "USD enabled four-target standard table; ownchiproster.50/1/2/5/25/100/500",
+      "actions": "loss",
+      "observed_outcome": "Scoped four100c targets; owned fresh10\u219211 Tiger7S/9S with literal0/200/0/0 returns; transport and visible recovery reconcile99800c; REBET visible. No subsequent browser repeat/undo claimed.",
+      "evidence": [
+        "games/validation/catalog-comparison/dragon-tiger-tiger-evidence.json"
+      ],
+      "source_sha256": "c7aa461bff5e78e097552b16fcb20d33b89944d4ead45ec72fe1f83e24d2611d",
+      "terminal_fixture_ids": [
+        "ordinary-four-target-tiger-nine-9a7ef72b"
+      ],
+      "implementation_owner": "src/dragon_tiger",
+      "terminal_validation": "206namedtests,108actualREAprocesses,874renderedchecks,48PTY; four current Tiger normal/reduced64/132 journeys and actual SGR readbacks pass",
+      "next_evidence": null,
+      "terminal_state": "verified-scoped-native-adaptation",
+      "implementation_digest": "d621e1782cbfdf95fd4e61f47eec11f40c385be22e8c29e38945e27a2997c7af",
+      "verifier": [
+        "tests/dragon_tiger.rs::ordinary_tiger_nine_literal_receipts_keyboard_journey_and_finite_replay",
+        "research/evidence/catalog-comparison/dragon-tiger-tiger-ordinary-v6/verify-tiger.py"
+      ],
+      "candidate_validation": "../validation/index.json"
+    },
+    {
+      "case_id": "dragon-tiger.dragon.win-standard",
+      "game_id": "dragon-tiger",
+      "variant_id": "dragon-tiger.usd-standard.9a7ef72b",
+      "requirement_ids": [
+        "DT.dragon.win-standard"
+      ],
+      "priority": "P0",
+      "behavioral_group": "win",
+      "observation_mode": "normal-demo",
+      "closure": "verified",
+      "initial_state": "USD enabled four-target standard table; ownchiproster.50/1/2/5/25/100/500",
+      "actions": "win-standard",
+      "observed_outcome": "Scoped two ordinary100c four-target books: Tiger3D/JS then Dragon9C/6S; centreREBET reserves only, undo refunds, separateDEAL owns fresh secondround, everytargetdouble100\u2192200/undo200\u2192100; final99600c. Sourcebrushrefund/shuffle onlypartial.",
+      "evidence": [
+        "games/validation/catalog-comparison/dragon-tiger-controls-evidence.json"
+      ],
+      "source_sha256": "c7aa461bff5e78e097552b16fcb20d33b89944d4ead45ec72fe1f83e24d2611d",
+      "terminal_fixture_ids": [
+        "ordinary-controls-tiger-dragon-journey-9a7ef72b"
+      ],
+      "implementation_owner": "src/dragon_tiger",
+      "terminal_validation": "17Dragon tests within239package tests; four actual normal/reduced64/132 controls journeys;48 independent phase/receipt checks; fullvisual fidelity fails/open",
+      "next_evidence": null,
+      "terminal_state": "verified-scoped-native-adaptation",
+      "implementation_digest": "d621e1782cbfdf95fd4e61f47eec11f40c385be22e8c29e38945e27a2997c7af",
+      "verifier": [
+        "research/evidence/catalog-comparison/dragon-tiger-controls-ordinary-v1/verify-controls.py",
+        "tests/dragon_tiger.rs::ordinary_two_round_space_rebet_undo_double_journey_preserves_every_target_and_receipt"
+      ],
+      "candidate_validation": "../validation/index.json"
+    },
+    {
+      "case_id": "dragon-tiger.dragon.tie-half-return",
+      "game_id": "dragon-tiger",
+      "variant_id": "dragon-tiger.usd-standard.9a7ef72b",
+      "requirement_ids": [
+        "DT.dragon.tie-half-return"
+      ],
+      "priority": "P0",
+      "behavioral_group": "tie",
+      "observation_mode": "normal-demo",
+      "closure": "open",
+      "initial_state": "USD enabled four-target standard table; ownchiproster.50/1/2/5/25/100/500",
+      "actions": "tie-half-return",
+      "observed_outcome": null,
+      "evidence": [],
+      "source_sha256": "c7aa461bff5e78e097552b16fcb20d33b89944d4ead45ec72fe1f83e24d2611d",
+      "terminal_fixture_ids": [],
+      "implementation_owner": "src/dragon_tiger",
+      "terminal_validation": "Not yet source-witnessed for this build",
+      "next_evidence": "Independent ordinary witness for this exact target/action/outcome/configuration",
+      "terminal_state": "open",
+      "implementation_digest": null,
+      "verifier": []
+    },
+    {
+      "case_id": "dragon-tiger.dragon.increment",
+      "game_id": "dragon-tiger",
+      "variant_id": "dragon-tiger.usd-standard.9a7ef72b",
+      "requirement_ids": [
+        "DT.dragon.increment"
+      ],
+      "priority": "P1",
+      "behavioral_group": "increment",
+      "observation_mode": "normal-demo",
+      "closure": "open",
+      "initial_state": "USD enabled four-target standard table; ownchiproster.50/1/2/5/25/100/500",
+      "actions": "increment",
+      "observed_outcome": null,
+      "evidence": [],
+      "source_sha256": "c7aa461bff5e78e097552b16fcb20d33b89944d4ead45ec72fe1f83e24d2611d",
+      "terminal_fixture_ids": [],
+      "implementation_owner": "src/dragon_tiger",
+      "terminal_validation": "Not yet source-witnessed for this build",
+      "next_evidence": "Independent ordinary witness for this exact target/action/outcome/configuration",
+      "terminal_state": "open",
+      "implementation_digest": null,
+      "verifier": []
+    },
+    {
+      "case_id": "dragon-tiger.dragon.decrement",
+      "game_id": "dragon-tiger",
+      "variant_id": "dragon-tiger.usd-standard.9a7ef72b",
+      "requirement_ids": [
+        "DT.dragon.decrement"
+      ],
+      "priority": "P1",
+      "behavioral_group": "decrement",
+      "observation_mode": "normal-demo",
+      "closure": "open",
+      "initial_state": "USD enabled four-target standard table; ownchiproster.50/1/2/5/25/100/500",
+      "actions": "decrement",
+      "observed_outcome": null,
+      "evidence": [],
+      "source_sha256": "c7aa461bff5e78e097552b16fcb20d33b89944d4ead45ec72fe1f83e24d2611d",
+      "terminal_fixture_ids": [],
+      "implementation_owner": "src/dragon_tiger",
+      "terminal_validation": "Not yet source-witnessed for this build",
+      "next_evidence": "Independent ordinary witness for this exact target/action/outcome/configuration",
+      "terminal_state": "open",
+      "implementation_digest": null,
+      "verifier": []
+    },
+    {
+      "case_id": "dragon-tiger.dragon.remove",
+      "game_id": "dragon-tiger",
+      "variant_id": "dragon-tiger.usd-standard.9a7ef72b",
+      "requirement_ids": [
+        "DT.dragon.remove"
+      ],
+      "priority": "P1",
+      "behavioral_group": "remove",
+      "observation_mode": "normal-demo",
+      "closure": "open",
+      "initial_state": "USD enabled four-target standard table; ownchiproster.50/1/2/5/25/100/500",
+      "actions": "remove",
+      "observed_outcome": null,
+      "evidence": [],
+      "source_sha256": "c7aa461bff5e78e097552b16fcb20d33b89944d4ead45ec72fe1f83e24d2611d",
+      "terminal_fixture_ids": [],
+      "implementation_owner": "src/dragon_tiger",
+      "terminal_validation": "Not yet source-witnessed for this build",
+      "next_evidence": "Independent ordinary witness for this exact target/action/outcome/configuration",
+      "terminal_state": "open",
+      "implementation_digest": null,
+      "verifier": []
+    },
+    {
+      "case_id": "dragon-tiger.dragon.minimum-reject",
+      "game_id": "dragon-tiger",
+      "variant_id": "dragon-tiger.usd-standard.9a7ef72b",
+      "requirement_ids": [
+        "DT.dragon.minimum-reject"
+      ],
+      "priority": "P1",
+      "behavioral_group": "minimum",
+      "observation_mode": "normal-demo",
+      "closure": "open",
+      "initial_state": "USD enabled four-target standard table; ownchiproster.50/1/2/5/25/100/500",
+      "actions": "minimum-reject",
+      "observed_outcome": null,
+      "evidence": [],
+      "source_sha256": "c7aa461bff5e78e097552b16fcb20d33b89944d4ead45ec72fe1f83e24d2611d",
+      "terminal_fixture_ids": [],
+      "implementation_owner": "src/dragon_tiger",
+      "terminal_validation": "Not yet source-witnessed for this build",
+      "next_evidence": "Independent ordinary witness for this exact target/action/outcome/configuration",
+      "terminal_state": "open",
+      "implementation_digest": null,
+      "verifier": []
+    },
+    {
+      "case_id": "dragon-tiger.dragon.maximum-clip",
+      "game_id": "dragon-tiger",
+      "variant_id": "dragon-tiger.usd-standard.9a7ef72b",
+      "requirement_ids": [
+        "DT.dragon.maximum-clip"
+      ],
+      "priority": "P1",
+      "behavioral_group": "maximum",
+      "observation_mode": "normal-demo",
+      "closure": "open",
+      "initial_state": "USD enabled four-target standard table; ownchiproster.50/1/2/5/25/100/500",
+      "actions": "maximum-clip",
+      "observed_outcome": null,
+      "evidence": [],
+      "source_sha256": "c7aa461bff5e78e097552b16fcb20d33b89944d4ead45ec72fe1f83e24d2611d",
+      "terminal_fixture_ids": [],
+      "implementation_owner": "src/dragon_tiger",
+      "terminal_validation": "Not yet source-witnessed for this build",
+      "next_evidence": "Independent ordinary witness for this exact target/action/outcome/configuration",
+      "terminal_state": "open",
+      "implementation_digest": null,
+      "verifier": []
+    },
+    {
+      "case_id": "dragon-tiger.dragon.insufficient-funds",
+      "game_id": "dragon-tiger",
+      "variant_id": "dragon-tiger.usd-standard.9a7ef72b",
+      "requirement_ids": [
+        "DT.dragon.insufficient-funds"
+      ],
+      "priority": "P1",
+      "behavioral_group": "insufficient",
+      "observation_mode": "normal-demo",
+      "closure": "open",
+      "initial_state": "USD enabled four-target standard table; ownchiproster.50/1/2/5/25/100/500",
+      "actions": "insufficient-funds",
+      "observed_outcome": null,
+      "evidence": [],
+      "source_sha256": "c7aa461bff5e78e097552b16fcb20d33b89944d4ead45ec72fe1f83e24d2611d",
+      "terminal_fixture_ids": [],
+      "implementation_owner": "src/dragon_tiger",
+      "terminal_validation": "Not yet source-witnessed for this build",
+      "next_evidence": "Independent ordinary witness for this exact target/action/outcome/configuration",
+      "terminal_state": "open",
+      "implementation_digest": null,
+      "verifier": []
+    },
+    {
+      "case_id": "dragon-tiger.dragon.double",
+      "game_id": "dragon-tiger",
+      "variant_id": "dragon-tiger.usd-standard.9a7ef72b",
+      "requirement_ids": [
+        "DT.dragon.double"
+      ],
+      "priority": "P1",
+      "behavioral_group": "double",
+      "observation_mode": "normal-demo",
+      "closure": "verified",
+      "initial_state": "USD enabled four-target standard table; ownchiproster.50/1/2/5/25/100/500",
+      "actions": "double",
+      "observed_outcome": "Scoped two ordinary100c four-target books: Tiger3D/JS then Dragon9C/6S; centreREBET reserves only, undo refunds, separateDEAL owns fresh secondround, everytargetdouble100\u2192200/undo200\u2192100; final99600c. Sourcebrushrefund/shuffle onlypartial.",
+      "evidence": [
+        "games/validation/catalog-comparison/dragon-tiger-controls-evidence.json"
+      ],
+      "source_sha256": "c7aa461bff5e78e097552b16fcb20d33b89944d4ead45ec72fe1f83e24d2611d",
+      "terminal_fixture_ids": [
+        "ordinary-controls-tiger-dragon-journey-9a7ef72b"
+      ],
+      "implementation_owner": "src/dragon_tiger",
+      "terminal_validation": "17Dragon tests within239package tests; four actual normal/reduced64/132 controls journeys;48 independent phase/receipt checks; fullvisual fidelity fails/open",
+      "next_evidence": null,
+      "terminal_state": "verified-scoped-native-adaptation",
+      "implementation_digest": "d621e1782cbfdf95fd4e61f47eec11f40c385be22e8c29e38945e27a2997c7af",
+      "verifier": [
+        "research/evidence/catalog-comparison/dragon-tiger-controls-ordinary-v1/verify-controls.py",
+        "tests/dragon_tiger.rs::ordinary_two_round_space_rebet_undo_double_journey_preserves_every_target_and_receipt"
+      ],
+      "candidate_validation": "../validation/index.json"
+    },
+    {
+      "case_id": "dragon-tiger.dragon.clear-refund",
+      "game_id": "dragon-tiger",
+      "variant_id": "dragon-tiger.usd-standard.9a7ef72b",
+      "requirement_ids": [
+        "DT.dragon.clear-refund"
+      ],
+      "priority": "P1",
+      "behavioral_group": "clear",
+      "observation_mode": "normal-demo",
+      "closure": "open",
+      "initial_state": "USD enabled four-target standard table; ownchiproster.50/1/2/5/25/100/500",
+      "actions": "clear-refund",
+      "observed_outcome": null,
+      "evidence": [],
+      "source_sha256": "c7aa461bff5e78e097552b16fcb20d33b89944d4ead45ec72fe1f83e24d2611d",
+      "terminal_fixture_ids": [],
+      "implementation_owner": "src/dragon_tiger",
+      "terminal_validation": "Not yet source-witnessed for this build",
+      "next_evidence": "Independent ordinary witness for this exact target/action/outcome/configuration",
+      "terminal_state": "open",
+      "implementation_digest": null,
+      "verifier": [],
+      "partial_observation": "Source brush refunded400c and submittedShuffleShoe98\u2192ownedShoeShuffled99; continuousframesstopduringanimation. Native xrefund-only; fullshuffle/burn/restoredready remainsopen.",
+      "partial_evidence": [
+        "games/validation/catalog-comparison/dragon-tiger-controls-evidence.json"
+      ]
+    },
+    {
+      "case_id": "dragon-tiger.dragon.repeat-insufficient-funds",
+      "game_id": "dragon-tiger",
+      "variant_id": "dragon-tiger.usd-standard.9a7ef72b",
+      "requirement_ids": [
+        "DT.dragon.repeat-insufficient-funds"
+      ],
+      "priority": "P1",
+      "behavioral_group": "repeat",
+      "observation_mode": "normal-demo",
+      "closure": "open",
+      "initial_state": "USD enabled four-target standard table; ownchiproster.50/1/2/5/25/100/500",
+      "actions": "repeat-insufficient-funds",
+      "observed_outcome": null,
+      "evidence": [],
+      "source_sha256": "c7aa461bff5e78e097552b16fcb20d33b89944d4ead45ec72fe1f83e24d2611d",
+      "terminal_fixture_ids": [],
+      "implementation_owner": "src/dragon_tiger",
+      "terminal_validation": "Not yet source-witnessed for this build",
+      "next_evidence": "Independent ordinary witness for this exact target/action/outcome/configuration",
+      "terminal_state": "open",
+      "implementation_digest": null,
+      "verifier": []
+    },
+    {
+      "case_id": "dragon-tiger.dragon.invalid-phase-edit",
+      "game_id": "dragon-tiger",
+      "variant_id": "dragon-tiger.usd-standard.9a7ef72b",
+      "requirement_ids": [
+        "DT.dragon.invalid-phase-edit"
+      ],
+      "priority": "P1",
+      "behavioral_group": "invalid",
+      "observation_mode": "normal-demo",
+      "closure": "open",
+      "initial_state": "USD enabled four-target standard table; ownchiproster.50/1/2/5/25/100/500",
+      "actions": "invalid-phase-edit",
+      "observed_outcome": null,
+      "evidence": [],
+      "source_sha256": "c7aa461bff5e78e097552b16fcb20d33b89944d4ead45ec72fe1f83e24d2611d",
+      "terminal_fixture_ids": [],
+      "implementation_owner": "src/dragon_tiger",
+      "terminal_validation": "Not yet source-witnessed for this build",
+      "next_evidence": "Independent ordinary witness for this exact target/action/outcome/configuration",
+      "terminal_state": "open",
+      "implementation_digest": null,
+      "verifier": []
+    },
+    {
+      "case_id": "dragon-tiger.dragon.malfunction-refund",
+      "game_id": "dragon-tiger",
+      "variant_id": "dragon-tiger.usd-standard.9a7ef72b",
+      "requirement_ids": [
+        "DT.dragon.malfunction-refund"
+      ],
+      "priority": "P1",
+      "behavioral_group": "malfunction",
+      "observation_mode": "normal-demo",
+      "closure": "open",
+      "initial_state": "USD enabled four-target standard table; ownchiproster.50/1/2/5/25/100/500",
+      "actions": "malfunction-refund",
+      "observed_outcome": null,
+      "evidence": [],
+      "source_sha256": "c7aa461bff5e78e097552b16fcb20d33b89944d4ead45ec72fe1f83e24d2611d",
+      "terminal_fixture_ids": [],
+      "implementation_owner": "src/dragon_tiger",
+      "terminal_validation": "Not yet source-witnessed for this build",
+      "next_evidence": "Independent ordinary witness for this exact target/action/outcome/configuration",
+      "terminal_state": "open",
+      "implementation_digest": null,
+      "verifier": []
+    },
+    {
+      "case_id": "dragon-tiger.dragon.suited-tie-outcome",
+      "game_id": "dragon-tiger",
+      "variant_id": "dragon-tiger.usd-standard.9a7ef72b",
+      "requirement_ids": [
+        "DT.dragon.suited-tie-outcome"
+      ],
+      "priority": "P1",
+      "behavioral_group": "suited",
+      "observation_mode": "normal-demo",
+      "closure": "open",
+      "initial_state": "USD enabled four-target standard table; ownchiproster.50/1/2/5/25/100/500",
+      "actions": "suited-tie-outcome",
+      "observed_outcome": null,
+      "evidence": [],
+      "source_sha256": "c7aa461bff5e78e097552b16fcb20d33b89944d4ead45ec72fe1f83e24d2611d",
+      "terminal_fixture_ids": [],
+      "implementation_owner": "src/dragon_tiger",
+      "terminal_validation": "Not yet source-witnessed for this build",
+      "next_evidence": "Independent ordinary witness for this exact target/action/outcome/configuration",
+      "terminal_state": "open",
+      "implementation_digest": null,
+      "verifier": []
+    },
+    {
+      "case_id": "dragon-tiger.dragon.disconnect-before-deal",
+      "game_id": "dragon-tiger",
+      "variant_id": "dragon-tiger.usd-standard.9a7ef72b",
+      "requirement_ids": [
+        "DT.dragon.disconnect-before-deal"
+      ],
+      "priority": "P1",
+      "behavioral_group": "disconnect",
+      "observation_mode": "normal-demo",
+      "closure": "open",
+      "initial_state": "USD enabled four-target standard table; ownchiproster.50/1/2/5/25/100/500",
+      "actions": "disconnect-before-deal",
+      "observed_outcome": null,
+      "evidence": [],
+      "source_sha256": "c7aa461bff5e78e097552b16fcb20d33b89944d4ead45ec72fe1f83e24d2611d",
+      "terminal_fixture_ids": [],
+      "implementation_owner": "src/dragon_tiger",
+      "terminal_validation": "Not yet source-witnessed for this build",
+      "next_evidence": "Independent ordinary witness for this exact target/action/outcome/configuration",
+      "terminal_state": "open",
+      "implementation_digest": null,
+      "verifier": []
+    },
+    {
+      "case_id": "dragon-tiger.dragon.disconnect-after-deal",
+      "game_id": "dragon-tiger",
+      "variant_id": "dragon-tiger.usd-standard.9a7ef72b",
+      "requirement_ids": [
+        "DT.dragon.disconnect-after-deal"
+      ],
+      "priority": "P1",
+      "behavioral_group": "disconnect",
+      "observation_mode": "normal-demo",
+      "closure": "open",
+      "initial_state": "USD enabled four-target standard table; ownchiproster.50/1/2/5/25/100/500",
+      "actions": "disconnect-after-deal",
+      "observed_outcome": null,
+      "evidence": [],
+      "source_sha256": "c7aa461bff5e78e097552b16fcb20d33b89944d4ead45ec72fe1f83e24d2611d",
+      "terminal_fixture_ids": [],
+      "implementation_owner": "src/dragon_tiger",
+      "terminal_validation": "Not yet source-witnessed for this build",
+      "next_evidence": "Independent ordinary witness for this exact target/action/outcome/configuration",
+      "terminal_state": "open",
+      "implementation_digest": null,
+      "verifier": []
+    },
+    {
+      "case_id": "dragon-tiger.dragon.working-off",
+      "game_id": "dragon-tiger",
+      "variant_id": "dragon-tiger.usd-standard.9a7ef72b",
+      "requirement_ids": [
+        "DT.dragon.working-off"
+      ],
+      "priority": "P1",
+      "behavioral_group": "working",
+      "observation_mode": "official-description",
+      "closure": "open",
+      "initial_state": "USD enabled four-target standard table; ownchiproster.50/1/2/5/25/100/500",
+      "actions": "working-off",
+      "observed_outcome": null,
+      "evidence": [],
+      "source_sha256": "c7aa461bff5e78e097552b16fcb20d33b89944d4ead45ec72fe1f83e24d2611d",
+      "terminal_fixture_ids": [],
+      "implementation_owner": "src/dragon_tiger",
+      "terminal_validation": "Not yet source-witnessed for this build",
+      "next_evidence": "Independent ordinary witness for this exact target/action/outcome/configuration",
+      "terminal_state": "open",
+      "implementation_digest": null,
+      "verifier": []
+    },
+    {
+      "case_id": "dragon-tiger.dragon.contract-carry",
+      "game_id": "dragon-tiger",
+      "variant_id": "dragon-tiger.usd-standard.9a7ef72b",
+      "requirement_ids": [
+        "DT.dragon.contract-carry"
+      ],
+      "priority": "P1",
+      "behavioral_group": "contract",
+      "observation_mode": "official-description",
+      "closure": "open",
+      "initial_state": "USD enabled four-target standard table; ownchiproster.50/1/2/5/25/100/500",
+      "actions": "contract-carry",
+      "observed_outcome": null,
+      "evidence": [],
+      "source_sha256": "c7aa461bff5e78e097552b16fcb20d33b89944d4ead45ec72fe1f83e24d2611d",
+      "terminal_fixture_ids": [],
+      "implementation_owner": "src/dragon_tiger",
+      "terminal_validation": "Not yet source-witnessed for this build",
+      "next_evidence": "Independent ordinary witness for this exact target/action/outcome/configuration",
+      "terminal_state": "open",
+      "implementation_digest": null,
+      "verifier": []
+    },
+    {
+      "case_id": "dragon-tiger.tiger.place",
+      "game_id": "dragon-tiger",
+      "variant_id": "dragon-tiger.usd-standard.9a7ef72b",
+      "requirement_ids": [
+        "DT.tiger.place"
+      ],
+      "priority": "P0",
+      "behavioral_group": "place",
+      "observation_mode": "normal-demo",
+      "closure": "verified",
+      "initial_state": "USD enabled four-target standard table; ownchiproster.50/1/2/5/25/100/500",
+      "actions": "place",
+      "observed_outcome": "Scoped four100c targets; owned fresh10\u219211 Tiger7S/9S with literal0/200/0/0 returns; transport and visible recovery reconcile99800c; REBET visible. No subsequent browser repeat/undo claimed.",
+      "evidence": [
+        "games/validation/catalog-comparison/dragon-tiger-tiger-evidence.json"
+      ],
+      "source_sha256": "c7aa461bff5e78e097552b16fcb20d33b89944d4ead45ec72fe1f83e24d2611d",
+      "terminal_fixture_ids": [
+        "ordinary-four-target-tiger-nine-9a7ef72b"
+      ],
+      "implementation_owner": "src/dragon_tiger",
+      "terminal_validation": "206namedtests,108actualREAprocesses,874renderedchecks,48PTY; four current Tiger normal/reduced64/132 journeys and actual SGR readbacks pass",
+      "next_evidence": null,
+      "terminal_state": "verified-scoped-native-adaptation",
+      "implementation_digest": "d621e1782cbfdf95fd4e61f47eec11f40c385be22e8c29e38945e27a2997c7af",
+      "verifier": [
+        "tests/dragon_tiger.rs::ordinary_tiger_nine_literal_receipts_keyboard_journey_and_finite_replay",
+        "research/evidence/catalog-comparison/dragon-tiger-tiger-ordinary-v6/verify-tiger.py"
+      ],
+      "candidate_validation": "../validation/index.json"
+    },
+    {
+      "case_id": "dragon-tiger.tiger.stake-debit",
+      "game_id": "dragon-tiger",
+      "variant_id": "dragon-tiger.usd-standard.9a7ef72b",
+      "requirement_ids": [
+        "DT.tiger.stake-debit"
+      ],
+      "priority": "P0",
+      "behavioral_group": "stake",
+      "observation_mode": "normal-demo",
+      "closure": "verified",
+      "initial_state": "USD enabled four-target standard table; ownchiproster.50/1/2/5/25/100/500",
+      "actions": "stake-debit",
+      "observed_outcome": "Scoped four100c targets; owned fresh10\u219211 Tiger7S/9S with literal0/200/0/0 returns; transport and visible recovery reconcile99800c; REBET visible. No subsequent browser repeat/undo claimed.",
+      "evidence": [
+        "games/validation/catalog-comparison/dragon-tiger-tiger-evidence.json"
+      ],
+      "source_sha256": "c7aa461bff5e78e097552b16fcb20d33b89944d4ead45ec72fe1f83e24d2611d",
+      "terminal_fixture_ids": [
+        "ordinary-four-target-tiger-nine-9a7ef72b"
+      ],
+      "implementation_owner": "src/dragon_tiger",
+      "terminal_validation": "206namedtests,108actualREAprocesses,874renderedchecks,48PTY; four current Tiger normal/reduced64/132 journeys and actual SGR readbacks pass",
+      "next_evidence": null,
+      "terminal_state": "verified-scoped-native-adaptation",
+      "implementation_digest": "d621e1782cbfdf95fd4e61f47eec11f40c385be22e8c29e38945e27a2997c7af",
+      "verifier": [
+        "tests/dragon_tiger.rs::ordinary_tiger_nine_literal_receipts_keyboard_journey_and_finite_replay",
+        "research/evidence/catalog-comparison/dragon-tiger-tiger-ordinary-v6/verify-tiger.py"
+      ],
+      "candidate_validation": "../validation/index.json"
+    },
+    {
+      "case_id": "dragon-tiger.tiger.fresh-round",
+      "game_id": "dragon-tiger",
+      "variant_id": "dragon-tiger.usd-standard.9a7ef72b",
+      "requirement_ids": [
+        "DT.tiger.fresh-round"
+      ],
+      "priority": "P0",
+      "behavioral_group": "fresh",
+      "observation_mode": "normal-demo",
+      "closure": "verified",
+      "initial_state": "USD enabled four-target standard table; ownchiproster.50/1/2/5/25/100/500",
+      "actions": "fresh-round",
+      "observed_outcome": "Scoped four100c targets; owned fresh10\u219211 Tiger7S/9S with literal0/200/0/0 returns; transport and visible recovery reconcile99800c; REBET visible. No subsequent browser repeat/undo claimed.",
+      "evidence": [
+        "games/validation/catalog-comparison/dragon-tiger-tiger-evidence.json"
+      ],
+      "source_sha256": "c7aa461bff5e78e097552b16fcb20d33b89944d4ead45ec72fe1f83e24d2611d",
+      "terminal_fixture_ids": [
+        "ordinary-four-target-tiger-nine-9a7ef72b"
+      ],
+      "implementation_owner": "src/dragon_tiger",
+      "terminal_validation": "206namedtests,108actualREAprocesses,874renderedchecks,48PTY; four current Tiger normal/reduced64/132 journeys and actual SGR readbacks pass",
+      "next_evidence": null,
+      "terminal_state": "verified-scoped-native-adaptation",
+      "implementation_digest": "d621e1782cbfdf95fd4e61f47eec11f40c385be22e8c29e38945e27a2997c7af",
+      "verifier": [
+        "tests/dragon_tiger.rs::ordinary_tiger_nine_literal_receipts_keyboard_journey_and_finite_replay",
+        "research/evidence/catalog-comparison/dragon-tiger-tiger-ordinary-v6/verify-tiger.py"
+      ],
+      "candidate_validation": "../validation/index.json"
+    },
+    {
+      "case_id": "dragon-tiger.tiger.settlement-balance",
+      "game_id": "dragon-tiger",
+      "variant_id": "dragon-tiger.usd-standard.9a7ef72b",
+      "requirement_ids": [
+        "DT.tiger.settlement-balance"
+      ],
+      "priority": "P0",
+      "behavioral_group": "settlement",
+      "observation_mode": "normal-demo",
+      "closure": "verified",
+      "initial_state": "USD enabled four-target standard table; ownchiproster.50/1/2/5/25/100/500",
+      "actions": "settlement-balance",
+      "observed_outcome": "Scoped four100c targets; owned fresh10\u219211 Tiger7S/9S with literal0/200/0/0 returns; transport and visible recovery reconcile99800c; REBET visible. No subsequent browser repeat/undo claimed.",
+      "evidence": [
+        "games/validation/catalog-comparison/dragon-tiger-tiger-evidence.json"
+      ],
+      "source_sha256": "c7aa461bff5e78e097552b16fcb20d33b89944d4ead45ec72fe1f83e24d2611d",
+      "terminal_fixture_ids": [
+        "ordinary-four-target-tiger-nine-9a7ef72b"
+      ],
+      "implementation_owner": "src/dragon_tiger",
+      "terminal_validation": "206namedtests,108actualREAprocesses,874renderedchecks,48PTY; four current Tiger normal/reduced64/132 journeys and actual SGR readbacks pass",
+      "next_evidence": null,
+      "terminal_state": "verified-scoped-native-adaptation",
+      "implementation_digest": "d621e1782cbfdf95fd4e61f47eec11f40c385be22e8c29e38945e27a2997c7af",
+      "verifier": [
+        "tests/dragon_tiger.rs::ordinary_tiger_nine_literal_receipts_keyboard_journey_and_finite_replay",
+        "research/evidence/catalog-comparison/dragon-tiger-tiger-ordinary-v6/verify-tiger.py"
+      ],
+      "candidate_validation": "../validation/index.json"
+    },
+    {
+      "case_id": "dragon-tiger.tiger.restored-controls",
+      "game_id": "dragon-tiger",
+      "variant_id": "dragon-tiger.usd-standard.9a7ef72b",
+      "requirement_ids": [
+        "DT.tiger.restored-controls"
+      ],
+      "priority": "P0",
+      "behavioral_group": "restored",
+      "observation_mode": "normal-demo",
+      "closure": "verified",
+      "initial_state": "USD enabled four-target standard table; ownchiproster.50/1/2/5/25/100/500",
+      "actions": "restored-controls",
+      "observed_outcome": "Scoped four100c targets; owned fresh10\u219211 Tiger7S/9S with literal0/200/0/0 returns; transport and visible recovery reconcile99800c; REBET visible. No subsequent browser repeat/undo claimed.",
+      "evidence": [
+        "games/validation/catalog-comparison/dragon-tiger-tiger-evidence.json"
+      ],
+      "source_sha256": "c7aa461bff5e78e097552b16fcb20d33b89944d4ead45ec72fe1f83e24d2611d",
+      "terminal_fixture_ids": [
+        "ordinary-four-target-tiger-nine-9a7ef72b"
+      ],
+      "implementation_owner": "src/dragon_tiger",
+      "terminal_validation": "206namedtests,108actualREAprocesses,874renderedchecks,48PTY; four current Tiger normal/reduced64/132 journeys and actual SGR readbacks pass",
+      "next_evidence": null,
+      "terminal_state": "verified-scoped-native-adaptation",
+      "implementation_digest": "d621e1782cbfdf95fd4e61f47eec11f40c385be22e8c29e38945e27a2997c7af",
+      "verifier": [
+        "tests/dragon_tiger.rs::ordinary_tiger_nine_literal_receipts_keyboard_journey_and_finite_replay",
+        "research/evidence/catalog-comparison/dragon-tiger-tiger-ordinary-v6/verify-tiger.py"
+      ],
+      "candidate_validation": "../validation/index.json"
+    },
+    {
+      "case_id": "dragon-tiger.tiger.repeat",
+      "game_id": "dragon-tiger",
+      "variant_id": "dragon-tiger.usd-standard.9a7ef72b",
+      "requirement_ids": [
+        "DT.tiger.repeat"
+      ],
+      "priority": "P0",
+      "behavioral_group": "repeat",
+      "observation_mode": "normal-demo",
+      "closure": "verified",
+      "initial_state": "USD enabled four-target standard table; ownchiproster.50/1/2/5/25/100/500",
+      "actions": "repeat",
+      "observed_outcome": "Scoped two ordinary100c four-target books: Tiger3D/JS then Dragon9C/6S; centreREBET reserves only, undo refunds, separateDEAL owns fresh secondround, everytargetdouble100\u2192200/undo200\u2192100; final99600c. Sourcebrushrefund/shuffle onlypartial.",
+      "evidence": [
+        "games/validation/catalog-comparison/dragon-tiger-controls-evidence.json"
+      ],
+      "source_sha256": "c7aa461bff5e78e097552b16fcb20d33b89944d4ead45ec72fe1f83e24d2611d",
+      "terminal_fixture_ids": [
+        "ordinary-controls-tiger-dragon-journey-9a7ef72b"
+      ],
+      "implementation_owner": "src/dragon_tiger",
+      "terminal_validation": "17Dragon tests within239package tests; four actual normal/reduced64/132 controls journeys;48 independent phase/receipt checks; fullvisual fidelity fails/open",
+      "next_evidence": null,
+      "terminal_state": "verified-scoped-native-adaptation",
+      "implementation_digest": "d621e1782cbfdf95fd4e61f47eec11f40c385be22e8c29e38945e27a2997c7af",
+      "verifier": [
+        "research/evidence/catalog-comparison/dragon-tiger-controls-ordinary-v1/verify-controls.py",
+        "tests/dragon_tiger.rs::ordinary_two_round_space_rebet_undo_double_journey_preserves_every_target_and_receipt"
+      ],
+      "candidate_validation": "../validation/index.json"
+    },
+    {
+      "case_id": "dragon-tiger.tiger.undo",
+      "game_id": "dragon-tiger",
+      "variant_id": "dragon-tiger.usd-standard.9a7ef72b",
+      "requirement_ids": [
+        "DT.tiger.undo"
+      ],
+      "priority": "P0",
+      "behavioral_group": "undo",
+      "observation_mode": "normal-demo",
+      "closure": "verified",
+      "initial_state": "USD enabled four-target standard table; ownchiproster.50/1/2/5/25/100/500",
+      "actions": "undo",
+      "observed_outcome": "Scoped two ordinary100c four-target books: Tiger3D/JS then Dragon9C/6S; centreREBET reserves only, undo refunds, separateDEAL owns fresh secondround, everytargetdouble100\u2192200/undo200\u2192100; final99600c. Sourcebrushrefund/shuffle onlypartial.",
+      "evidence": [
+        "games/validation/catalog-comparison/dragon-tiger-controls-evidence.json"
+      ],
+      "source_sha256": "c7aa461bff5e78e097552b16fcb20d33b89944d4ead45ec72fe1f83e24d2611d",
+      "terminal_fixture_ids": [
+        "ordinary-controls-tiger-dragon-journey-9a7ef72b"
+      ],
+      "implementation_owner": "src/dragon_tiger",
+      "terminal_validation": "17Dragon tests within239package tests; four actual normal/reduced64/132 controls journeys;48 independent phase/receipt checks; fullvisual fidelity fails/open",
+      "next_evidence": null,
+      "terminal_state": "verified-scoped-native-adaptation",
+      "implementation_digest": "d621e1782cbfdf95fd4e61f47eec11f40c385be22e8c29e38945e27a2997c7af",
+      "verifier": [
+        "research/evidence/catalog-comparison/dragon-tiger-controls-ordinary-v1/verify-controls.py",
+        "tests/dragon_tiger.rs::ordinary_two_round_space_rebet_undo_double_journey_preserves_every_target_and_receipt"
+      ],
+      "candidate_validation": "../validation/index.json"
+    },
+    {
+      "case_id": "dragon-tiger.tiger.loss",
+      "game_id": "dragon-tiger",
+      "variant_id": "dragon-tiger.usd-standard.9a7ef72b",
+      "requirement_ids": [
+        "DT.tiger.loss"
+      ],
+      "priority": "P1",
+      "behavioral_group": "loss",
+      "observation_mode": "normal-demo",
+      "closure": "open",
+      "initial_state": "USD enabled four-target standard table; ownchiproster.50/1/2/5/25/100/500",
+      "actions": "loss",
+      "observed_outcome": null,
+      "evidence": [],
+      "source_sha256": "c7aa461bff5e78e097552b16fcb20d33b89944d4ead45ec72fe1f83e24d2611d",
+      "terminal_fixture_ids": [],
+      "implementation_owner": "src/dragon_tiger",
+      "terminal_validation": "Not yet source-witnessed for this build",
+      "next_evidence": "Independent ordinary witness for this exact target/action/outcome/configuration",
+      "terminal_state": "open",
+      "implementation_digest": null,
+      "verifier": []
+    },
+    {
+      "case_id": "dragon-tiger.tiger.win-standard",
+      "game_id": "dragon-tiger",
+      "variant_id": "dragon-tiger.usd-standard.9a7ef72b",
+      "requirement_ids": [
+        "DT.tiger.win-standard"
+      ],
+      "priority": "P0",
+      "behavioral_group": "win",
+      "observation_mode": "normal-demo",
+      "closure": "verified",
+      "initial_state": "USD enabled four-target standard table; ownchiproster.50/1/2/5/25/100/500",
+      "actions": "win-standard",
+      "observed_outcome": "Scoped four100c targets; owned fresh10\u219211 Tiger7S/9S with literal0/200/0/0 returns; transport and visible recovery reconcile99800c; REBET visible. No subsequent browser repeat/undo claimed.",
+      "evidence": [
+        "games/validation/catalog-comparison/dragon-tiger-tiger-evidence.json"
+      ],
+      "source_sha256": "c7aa461bff5e78e097552b16fcb20d33b89944d4ead45ec72fe1f83e24d2611d",
+      "terminal_fixture_ids": [
+        "ordinary-four-target-tiger-nine-9a7ef72b"
+      ],
+      "implementation_owner": "src/dragon_tiger",
+      "terminal_validation": "206namedtests,108actualREAprocesses,874renderedchecks,48PTY; four current Tiger normal/reduced64/132 journeys and actual SGR readbacks pass",
+      "next_evidence": null,
+      "terminal_state": "verified-scoped-native-adaptation",
+      "implementation_digest": "d621e1782cbfdf95fd4e61f47eec11f40c385be22e8c29e38945e27a2997c7af",
+      "verifier": [
+        "tests/dragon_tiger.rs::ordinary_tiger_nine_literal_receipts_keyboard_journey_and_finite_replay",
+        "research/evidence/catalog-comparison/dragon-tiger-tiger-ordinary-v6/verify-tiger.py"
+      ],
+      "candidate_validation": "../validation/index.json"
+    },
+    {
+      "case_id": "dragon-tiger.tiger.tie-half-return",
+      "game_id": "dragon-tiger",
+      "variant_id": "dragon-tiger.usd-standard.9a7ef72b",
+      "requirement_ids": [
+        "DT.tiger.tie-half-return"
+      ],
+      "priority": "P0",
+      "behavioral_group": "tie",
+      "observation_mode": "normal-demo",
+      "closure": "open",
+      "initial_state": "USD enabled four-target standard table; ownchiproster.50/1/2/5/25/100/500",
+      "actions": "tie-half-return",
+      "observed_outcome": null,
+      "evidence": [],
+      "source_sha256": "c7aa461bff5e78e097552b16fcb20d33b89944d4ead45ec72fe1f83e24d2611d",
+      "terminal_fixture_ids": [],
+      "implementation_owner": "src/dragon_tiger",
+      "terminal_validation": "Not yet source-witnessed for this build",
+      "next_evidence": "Independent ordinary witness for this exact target/action/outcome/configuration",
+      "terminal_state": "open",
+      "implementation_digest": null,
+      "verifier": []
+    },
+    {
+      "case_id": "dragon-tiger.tiger.increment",
+      "game_id": "dragon-tiger",
+      "variant_id": "dragon-tiger.usd-standard.9a7ef72b",
+      "requirement_ids": [
+        "DT.tiger.increment"
+      ],
+      "priority": "P1",
+      "behavioral_group": "increment",
+      "observation_mode": "normal-demo",
+      "closure": "open",
+      "initial_state": "USD enabled four-target standard table; ownchiproster.50/1/2/5/25/100/500",
+      "actions": "increment",
+      "observed_outcome": null,
+      "evidence": [],
+      "source_sha256": "c7aa461bff5e78e097552b16fcb20d33b89944d4ead45ec72fe1f83e24d2611d",
+      "terminal_fixture_ids": [],
+      "implementation_owner": "src/dragon_tiger",
+      "terminal_validation": "Not yet source-witnessed for this build",
+      "next_evidence": "Independent ordinary witness for this exact target/action/outcome/configuration",
+      "terminal_state": "open",
+      "implementation_digest": null,
+      "verifier": []
+    },
+    {
+      "case_id": "dragon-tiger.tiger.decrement",
+      "game_id": "dragon-tiger",
+      "variant_id": "dragon-tiger.usd-standard.9a7ef72b",
+      "requirement_ids": [
+        "DT.tiger.decrement"
+      ],
+      "priority": "P1",
+      "behavioral_group": "decrement",
+      "observation_mode": "normal-demo",
+      "closure": "open",
+      "initial_state": "USD enabled four-target standard table; ownchiproster.50/1/2/5/25/100/500",
+      "actions": "decrement",
+      "observed_outcome": null,
+      "evidence": [],
+      "source_sha256": "c7aa461bff5e78e097552b16fcb20d33b89944d4ead45ec72fe1f83e24d2611d",
+      "terminal_fixture_ids": [],
+      "implementation_owner": "src/dragon_tiger",
+      "terminal_validation": "Not yet source-witnessed for this build",
+      "next_evidence": "Independent ordinary witness for this exact target/action/outcome/configuration",
+      "terminal_state": "open",
+      "implementation_digest": null,
+      "verifier": []
+    },
+    {
+      "case_id": "dragon-tiger.tiger.remove",
+      "game_id": "dragon-tiger",
+      "variant_id": "dragon-tiger.usd-standard.9a7ef72b",
+      "requirement_ids": [
+        "DT.tiger.remove"
+      ],
+      "priority": "P1",
+      "behavioral_group": "remove",
+      "observation_mode": "normal-demo",
+      "closure": "open",
+      "initial_state": "USD enabled four-target standard table; ownchiproster.50/1/2/5/25/100/500",
+      "actions": "remove",
+      "observed_outcome": null,
+      "evidence": [],
+      "source_sha256": "c7aa461bff5e78e097552b16fcb20d33b89944d4ead45ec72fe1f83e24d2611d",
+      "terminal_fixture_ids": [],
+      "implementation_owner": "src/dragon_tiger",
+      "terminal_validation": "Not yet source-witnessed for this build",
+      "next_evidence": "Independent ordinary witness for this exact target/action/outcome/configuration",
+      "terminal_state": "open",
+      "implementation_digest": null,
+      "verifier": []
+    },
+    {
+      "case_id": "dragon-tiger.tiger.minimum-reject",
+      "game_id": "dragon-tiger",
+      "variant_id": "dragon-tiger.usd-standard.9a7ef72b",
+      "requirement_ids": [
+        "DT.tiger.minimum-reject"
+      ],
+      "priority": "P1",
+      "behavioral_group": "minimum",
+      "observation_mode": "normal-demo",
+      "closure": "open",
+      "initial_state": "USD enabled four-target standard table; ownchiproster.50/1/2/5/25/100/500",
+      "actions": "minimum-reject",
+      "observed_outcome": null,
+      "evidence": [],
+      "source_sha256": "c7aa461bff5e78e097552b16fcb20d33b89944d4ead45ec72fe1f83e24d2611d",
+      "terminal_fixture_ids": [],
+      "implementation_owner": "src/dragon_tiger",
+      "terminal_validation": "Not yet source-witnessed for this build",
+      "next_evidence": "Independent ordinary witness for this exact target/action/outcome/configuration",
+      "terminal_state": "open",
+      "implementation_digest": null,
+      "verifier": []
+    },
+    {
+      "case_id": "dragon-tiger.tiger.maximum-clip",
+      "game_id": "dragon-tiger",
+      "variant_id": "dragon-tiger.usd-standard.9a7ef72b",
+      "requirement_ids": [
+        "DT.tiger.maximum-clip"
+      ],
+      "priority": "P1",
+      "behavioral_group": "maximum",
+      "observation_mode": "normal-demo",
+      "closure": "open",
+      "initial_state": "USD enabled four-target standard table; ownchiproster.50/1/2/5/25/100/500",
+      "actions": "maximum-clip",
+      "observed_outcome": null,
+      "evidence": [],
+      "source_sha256": "c7aa461bff5e78e097552b16fcb20d33b89944d4ead45ec72fe1f83e24d2611d",
+      "terminal_fixture_ids": [],
+      "implementation_owner": "src/dragon_tiger",
+      "terminal_validation": "Not yet source-witnessed for this build",
+      "next_evidence": "Independent ordinary witness for this exact target/action/outcome/configuration",
+      "terminal_state": "open",
+      "implementation_digest": null,
+      "verifier": []
+    },
+    {
+      "case_id": "dragon-tiger.tiger.insufficient-funds",
+      "game_id": "dragon-tiger",
+      "variant_id": "dragon-tiger.usd-standard.9a7ef72b",
+      "requirement_ids": [
+        "DT.tiger.insufficient-funds"
+      ],
+      "priority": "P1",
+      "behavioral_group": "insufficient",
+      "observation_mode": "normal-demo",
+      "closure": "open",
+      "initial_state": "USD enabled four-target standard table; ownchiproster.50/1/2/5/25/100/500",
+      "actions": "insufficient-funds",
+      "observed_outcome": null,
+      "evidence": [],
+      "source_sha256": "c7aa461bff5e78e097552b16fcb20d33b89944d4ead45ec72fe1f83e24d2611d",
+      "terminal_fixture_ids": [],
+      "implementation_owner": "src/dragon_tiger",
+      "terminal_validation": "Not yet source-witnessed for this build",
+      "next_evidence": "Independent ordinary witness for this exact target/action/outcome/configuration",
+      "terminal_state": "open",
+      "implementation_digest": null,
+      "verifier": []
+    },
+    {
+      "case_id": "dragon-tiger.tiger.double",
+      "game_id": "dragon-tiger",
+      "variant_id": "dragon-tiger.usd-standard.9a7ef72b",
+      "requirement_ids": [
+        "DT.tiger.double"
+      ],
+      "priority": "P1",
+      "behavioral_group": "double",
+      "observation_mode": "normal-demo",
+      "closure": "verified",
+      "initial_state": "USD enabled four-target standard table; ownchiproster.50/1/2/5/25/100/500",
+      "actions": "double",
+      "observed_outcome": "Scoped two ordinary100c four-target books: Tiger3D/JS then Dragon9C/6S; centreREBET reserves only, undo refunds, separateDEAL owns fresh secondround, everytargetdouble100\u2192200/undo200\u2192100; final99600c. Sourcebrushrefund/shuffle onlypartial.",
+      "evidence": [
+        "games/validation/catalog-comparison/dragon-tiger-controls-evidence.json"
+      ],
+      "source_sha256": "c7aa461bff5e78e097552b16fcb20d33b89944d4ead45ec72fe1f83e24d2611d",
+      "terminal_fixture_ids": [
+        "ordinary-controls-tiger-dragon-journey-9a7ef72b"
+      ],
+      "implementation_owner": "src/dragon_tiger",
+      "terminal_validation": "17Dragon tests within239package tests; four actual normal/reduced64/132 controls journeys;48 independent phase/receipt checks; fullvisual fidelity fails/open",
+      "next_evidence": null,
+      "terminal_state": "verified-scoped-native-adaptation",
+      "implementation_digest": "d621e1782cbfdf95fd4e61f47eec11f40c385be22e8c29e38945e27a2997c7af",
+      "verifier": [
+        "research/evidence/catalog-comparison/dragon-tiger-controls-ordinary-v1/verify-controls.py",
+        "tests/dragon_tiger.rs::ordinary_two_round_space_rebet_undo_double_journey_preserves_every_target_and_receipt"
+      ],
+      "candidate_validation": "../validation/index.json"
+    },
+    {
+      "case_id": "dragon-tiger.tiger.clear-refund",
+      "game_id": "dragon-tiger",
+      "variant_id": "dragon-tiger.usd-standard.9a7ef72b",
+      "requirement_ids": [
+        "DT.tiger.clear-refund"
+      ],
+      "priority": "P1",
+      "behavioral_group": "clear",
+      "observation_mode": "normal-demo",
+      "closure": "open",
+      "initial_state": "USD enabled four-target standard table; ownchiproster.50/1/2/5/25/100/500",
+      "actions": "clear-refund",
+      "observed_outcome": null,
+      "evidence": [],
+      "source_sha256": "c7aa461bff5e78e097552b16fcb20d33b89944d4ead45ec72fe1f83e24d2611d",
+      "terminal_fixture_ids": [],
+      "implementation_owner": "src/dragon_tiger",
+      "terminal_validation": "Not yet source-witnessed for this build",
+      "next_evidence": "Independent ordinary witness for this exact target/action/outcome/configuration",
+      "terminal_state": "open",
+      "implementation_digest": null,
+      "verifier": [],
+      "partial_observation": "Source brush refunded400c and submittedShuffleShoe98\u2192ownedShoeShuffled99; continuousframesstopduringanimation. Native xrefund-only; fullshuffle/burn/restoredready remainsopen.",
+      "partial_evidence": [
+        "games/validation/catalog-comparison/dragon-tiger-controls-evidence.json"
+      ]
+    },
+    {
+      "case_id": "dragon-tiger.tiger.repeat-insufficient-funds",
+      "game_id": "dragon-tiger",
+      "variant_id": "dragon-tiger.usd-standard.9a7ef72b",
+      "requirement_ids": [
+        "DT.tiger.repeat-insufficient-funds"
+      ],
+      "priority": "P1",
+      "behavioral_group": "repeat",
+      "observation_mode": "normal-demo",
+      "closure": "open",
+      "initial_state": "USD enabled four-target standard table; ownchiproster.50/1/2/5/25/100/500",
+      "actions": "repeat-insufficient-funds",
+      "observed_outcome": null,
+      "evidence": [],
+      "source_sha256": "c7aa461bff5e78e097552b16fcb20d33b89944d4ead45ec72fe1f83e24d2611d",
+      "terminal_fixture_ids": [],
+      "implementation_owner": "src/dragon_tiger",
+      "terminal_validation": "Not yet source-witnessed for this build",
+      "next_evidence": "Independent ordinary witness for this exact target/action/outcome/configuration",
+      "terminal_state": "open",
+      "implementation_digest": null,
+      "verifier": []
+    },
+    {
+      "case_id": "dragon-tiger.tiger.invalid-phase-edit",
+      "game_id": "dragon-tiger",
+      "variant_id": "dragon-tiger.usd-standard.9a7ef72b",
+      "requirement_ids": [
+        "DT.tiger.invalid-phase-edit"
+      ],
+      "priority": "P1",
+      "behavioral_group": "invalid",
+      "observation_mode": "normal-demo",
+      "closure": "open",
+      "initial_state": "USD enabled four-target standard table; ownchiproster.50/1/2/5/25/100/500",
+      "actions": "invalid-phase-edit",
+      "observed_outcome": null,
+      "evidence": [],
+      "source_sha256": "c7aa461bff5e78e097552b16fcb20d33b89944d4ead45ec72fe1f83e24d2611d",
+      "terminal_fixture_ids": [],
+      "implementation_owner": "src/dragon_tiger",
+      "terminal_validation": "Not yet source-witnessed for this build",
+      "next_evidence": "Independent ordinary witness for this exact target/action/outcome/configuration",
+      "terminal_state": "open",
+      "implementation_digest": null,
+      "verifier": []
+    },
+    {
+      "case_id": "dragon-tiger.tiger.malfunction-refund",
+      "game_id": "dragon-tiger",
+      "variant_id": "dragon-tiger.usd-standard.9a7ef72b",
+      "requirement_ids": [
+        "DT.tiger.malfunction-refund"
+      ],
+      "priority": "P1",
+      "behavioral_group": "malfunction",
+      "observation_mode": "normal-demo",
+      "closure": "open",
+      "initial_state": "USD enabled four-target standard table; ownchiproster.50/1/2/5/25/100/500",
+      "actions": "malfunction-refund",
+      "observed_outcome": null,
+      "evidence": [],
+      "source_sha256": "c7aa461bff5e78e097552b16fcb20d33b89944d4ead45ec72fe1f83e24d2611d",
+      "terminal_fixture_ids": [],
+      "implementation_owner": "src/dragon_tiger",
+      "terminal_validation": "Not yet source-witnessed for this build",
+      "next_evidence": "Independent ordinary witness for this exact target/action/outcome/configuration",
+      "terminal_state": "open",
+      "implementation_digest": null,
+      "verifier": []
+    },
+    {
+      "case_id": "dragon-tiger.tiger.suited-tie-outcome",
+      "game_id": "dragon-tiger",
+      "variant_id": "dragon-tiger.usd-standard.9a7ef72b",
+      "requirement_ids": [
+        "DT.tiger.suited-tie-outcome"
+      ],
+      "priority": "P1",
+      "behavioral_group": "suited",
+      "observation_mode": "normal-demo",
+      "closure": "open",
+      "initial_state": "USD enabled four-target standard table; ownchiproster.50/1/2/5/25/100/500",
+      "actions": "suited-tie-outcome",
+      "observed_outcome": null,
+      "evidence": [],
+      "source_sha256": "c7aa461bff5e78e097552b16fcb20d33b89944d4ead45ec72fe1f83e24d2611d",
+      "terminal_fixture_ids": [],
+      "implementation_owner": "src/dragon_tiger",
+      "terminal_validation": "Not yet source-witnessed for this build",
+      "next_evidence": "Independent ordinary witness for this exact target/action/outcome/configuration",
+      "terminal_state": "open",
+      "implementation_digest": null,
+      "verifier": []
+    },
+    {
+      "case_id": "dragon-tiger.tiger.disconnect-before-deal",
+      "game_id": "dragon-tiger",
+      "variant_id": "dragon-tiger.usd-standard.9a7ef72b",
+      "requirement_ids": [
+        "DT.tiger.disconnect-before-deal"
+      ],
+      "priority": "P1",
+      "behavioral_group": "disconnect",
+      "observation_mode": "normal-demo",
+      "closure": "open",
+      "initial_state": "USD enabled four-target standard table; ownchiproster.50/1/2/5/25/100/500",
+      "actions": "disconnect-before-deal",
+      "observed_outcome": null,
+      "evidence": [],
+      "source_sha256": "c7aa461bff5e78e097552b16fcb20d33b89944d4ead45ec72fe1f83e24d2611d",
+      "terminal_fixture_ids": [],
+      "implementation_owner": "src/dragon_tiger",
+      "terminal_validation": "Not yet source-witnessed for this build",
+      "next_evidence": "Independent ordinary witness for this exact target/action/outcome/configuration",
+      "terminal_state": "open",
+      "implementation_digest": null,
+      "verifier": []
+    },
+    {
+      "case_id": "dragon-tiger.tiger.disconnect-after-deal",
+      "game_id": "dragon-tiger",
+      "variant_id": "dragon-tiger.usd-standard.9a7ef72b",
+      "requirement_ids": [
+        "DT.tiger.disconnect-after-deal"
+      ],
+      "priority": "P1",
+      "behavioral_group": "disconnect",
+      "observation_mode": "normal-demo",
+      "closure": "open",
+      "initial_state": "USD enabled four-target standard table; ownchiproster.50/1/2/5/25/100/500",
+      "actions": "disconnect-after-deal",
+      "observed_outcome": null,
+      "evidence": [],
+      "source_sha256": "c7aa461bff5e78e097552b16fcb20d33b89944d4ead45ec72fe1f83e24d2611d",
+      "terminal_fixture_ids": [],
+      "implementation_owner": "src/dragon_tiger",
+      "terminal_validation": "Not yet source-witnessed for this build",
+      "next_evidence": "Independent ordinary witness for this exact target/action/outcome/configuration",
+      "terminal_state": "open",
+      "implementation_digest": null,
+      "verifier": []
+    },
+    {
+      "case_id": "dragon-tiger.tiger.working-off",
+      "game_id": "dragon-tiger",
+      "variant_id": "dragon-tiger.usd-standard.9a7ef72b",
+      "requirement_ids": [
+        "DT.tiger.working-off"
+      ],
+      "priority": "P1",
+      "behavioral_group": "working",
+      "observation_mode": "official-description",
+      "closure": "open",
+      "initial_state": "USD enabled four-target standard table; ownchiproster.50/1/2/5/25/100/500",
+      "actions": "working-off",
+      "observed_outcome": null,
+      "evidence": [],
+      "source_sha256": "c7aa461bff5e78e097552b16fcb20d33b89944d4ead45ec72fe1f83e24d2611d",
+      "terminal_fixture_ids": [],
+      "implementation_owner": "src/dragon_tiger",
+      "terminal_validation": "Not yet source-witnessed for this build",
+      "next_evidence": "Independent ordinary witness for this exact target/action/outcome/configuration",
+      "terminal_state": "open",
+      "implementation_digest": null,
+      "verifier": []
+    },
+    {
+      "case_id": "dragon-tiger.tiger.contract-carry",
+      "game_id": "dragon-tiger",
+      "variant_id": "dragon-tiger.usd-standard.9a7ef72b",
+      "requirement_ids": [
+        "DT.tiger.contract-carry"
+      ],
+      "priority": "P1",
+      "behavioral_group": "contract",
+      "observation_mode": "official-description",
+      "closure": "open",
+      "initial_state": "USD enabled four-target standard table; ownchiproster.50/1/2/5/25/100/500",
+      "actions": "contract-carry",
+      "observed_outcome": null,
+      "evidence": [],
+      "source_sha256": "c7aa461bff5e78e097552b16fcb20d33b89944d4ead45ec72fe1f83e24d2611d",
+      "terminal_fixture_ids": [],
+      "implementation_owner": "src/dragon_tiger",
+      "terminal_validation": "Not yet source-witnessed for this build",
+      "next_evidence": "Independent ordinary witness for this exact target/action/outcome/configuration",
+      "terminal_state": "open",
+      "implementation_digest": null,
+      "verifier": []
+    },
+    {
+      "case_id": "dragon-tiger.tie.place",
+      "game_id": "dragon-tiger",
+      "variant_id": "dragon-tiger.usd-standard.9a7ef72b",
+      "requirement_ids": [
+        "DT.tie.place"
+      ],
+      "priority": "P0",
+      "behavioral_group": "place",
+      "observation_mode": "normal-demo",
+      "closure": "verified",
+      "initial_state": "USD enabled four-target standard table; ownchiproster.50/1/2/5/25/100/500",
+      "actions": "place",
+      "observed_outcome": "Scoped four100c targets; owned fresh10\u219211 Tiger7S/9S with literal0/200/0/0 returns; transport and visible recovery reconcile99800c; REBET visible. No subsequent browser repeat/undo claimed.",
+      "evidence": [
+        "games/validation/catalog-comparison/dragon-tiger-tiger-evidence.json"
+      ],
+      "source_sha256": "c7aa461bff5e78e097552b16fcb20d33b89944d4ead45ec72fe1f83e24d2611d",
+      "terminal_fixture_ids": [
+        "ordinary-four-target-tiger-nine-9a7ef72b"
+      ],
+      "implementation_owner": "src/dragon_tiger",
+      "terminal_validation": "206namedtests,108actualREAprocesses,874renderedchecks,48PTY; four current Tiger normal/reduced64/132 journeys and actual SGR readbacks pass",
+      "next_evidence": null,
+      "terminal_state": "verified-scoped-native-adaptation",
+      "implementation_digest": "d621e1782cbfdf95fd4e61f47eec11f40c385be22e8c29e38945e27a2997c7af",
+      "verifier": [
+        "tests/dragon_tiger.rs::ordinary_tiger_nine_literal_receipts_keyboard_journey_and_finite_replay",
+        "research/evidence/catalog-comparison/dragon-tiger-tiger-ordinary-v6/verify-tiger.py"
+      ],
+      "candidate_validation": "../validation/index.json"
+    },
+    {
+      "case_id": "dragon-tiger.tie.stake-debit",
+      "game_id": "dragon-tiger",
+      "variant_id": "dragon-tiger.usd-standard.9a7ef72b",
+      "requirement_ids": [
+        "DT.tie.stake-debit"
+      ],
+      "priority": "P0",
+      "behavioral_group": "stake",
+      "observation_mode": "normal-demo",
+      "closure": "verified",
+      "initial_state": "USD enabled four-target standard table; ownchiproster.50/1/2/5/25/100/500",
+      "actions": "stake-debit",
+      "observed_outcome": "Scoped four100c targets; owned fresh10\u219211 Tiger7S/9S with literal0/200/0/0 returns; transport and visible recovery reconcile99800c; REBET visible. No subsequent browser repeat/undo claimed.",
+      "evidence": [
+        "games/validation/catalog-comparison/dragon-tiger-tiger-evidence.json"
+      ],
+      "source_sha256": "c7aa461bff5e78e097552b16fcb20d33b89944d4ead45ec72fe1f83e24d2611d",
+      "terminal_fixture_ids": [
+        "ordinary-four-target-tiger-nine-9a7ef72b"
+      ],
+      "implementation_owner": "src/dragon_tiger",
+      "terminal_validation": "206namedtests,108actualREAprocesses,874renderedchecks,48PTY; four current Tiger normal/reduced64/132 journeys and actual SGR readbacks pass",
+      "next_evidence": null,
+      "terminal_state": "verified-scoped-native-adaptation",
+      "implementation_digest": "d621e1782cbfdf95fd4e61f47eec11f40c385be22e8c29e38945e27a2997c7af",
+      "verifier": [
+        "tests/dragon_tiger.rs::ordinary_tiger_nine_literal_receipts_keyboard_journey_and_finite_replay",
+        "research/evidence/catalog-comparison/dragon-tiger-tiger-ordinary-v6/verify-tiger.py"
+      ],
+      "candidate_validation": "../validation/index.json"
+    },
+    {
+      "case_id": "dragon-tiger.tie.fresh-round",
+      "game_id": "dragon-tiger",
+      "variant_id": "dragon-tiger.usd-standard.9a7ef72b",
+      "requirement_ids": [
+        "DT.tie.fresh-round"
+      ],
+      "priority": "P0",
+      "behavioral_group": "fresh",
+      "observation_mode": "normal-demo",
+      "closure": "verified",
+      "initial_state": "USD enabled four-target standard table; ownchiproster.50/1/2/5/25/100/500",
+      "actions": "fresh-round",
+      "observed_outcome": "Scoped four100c targets; owned fresh10\u219211 Tiger7S/9S with literal0/200/0/0 returns; transport and visible recovery reconcile99800c; REBET visible. No subsequent browser repeat/undo claimed.",
+      "evidence": [
+        "games/validation/catalog-comparison/dragon-tiger-tiger-evidence.json"
+      ],
+      "source_sha256": "c7aa461bff5e78e097552b16fcb20d33b89944d4ead45ec72fe1f83e24d2611d",
+      "terminal_fixture_ids": [
+        "ordinary-four-target-tiger-nine-9a7ef72b"
+      ],
+      "implementation_owner": "src/dragon_tiger",
+      "terminal_validation": "206namedtests,108actualREAprocesses,874renderedchecks,48PTY; four current Tiger normal/reduced64/132 journeys and actual SGR readbacks pass",
+      "next_evidence": null,
+      "terminal_state": "verified-scoped-native-adaptation",
+      "implementation_digest": "d621e1782cbfdf95fd4e61f47eec11f40c385be22e8c29e38945e27a2997c7af",
+      "verifier": [
+        "tests/dragon_tiger.rs::ordinary_tiger_nine_literal_receipts_keyboard_journey_and_finite_replay",
+        "research/evidence/catalog-comparison/dragon-tiger-tiger-ordinary-v6/verify-tiger.py"
+      ],
+      "candidate_validation": "../validation/index.json"
+    },
+    {
+      "case_id": "dragon-tiger.tie.settlement-balance",
+      "game_id": "dragon-tiger",
+      "variant_id": "dragon-tiger.usd-standard.9a7ef72b",
+      "requirement_ids": [
+        "DT.tie.settlement-balance"
+      ],
+      "priority": "P0",
+      "behavioral_group": "settlement",
+      "observation_mode": "normal-demo",
+      "closure": "verified",
+      "initial_state": "USD enabled four-target standard table; ownchiproster.50/1/2/5/25/100/500",
+      "actions": "settlement-balance",
+      "observed_outcome": "Scoped four100c targets; owned fresh10\u219211 Tiger7S/9S with literal0/200/0/0 returns; transport and visible recovery reconcile99800c; REBET visible. No subsequent browser repeat/undo claimed.",
+      "evidence": [
+        "games/validation/catalog-comparison/dragon-tiger-tiger-evidence.json"
+      ],
+      "source_sha256": "c7aa461bff5e78e097552b16fcb20d33b89944d4ead45ec72fe1f83e24d2611d",
+      "terminal_fixture_ids": [
+        "ordinary-four-target-tiger-nine-9a7ef72b"
+      ],
+      "implementation_owner": "src/dragon_tiger",
+      "terminal_validation": "206namedtests,108actualREAprocesses,874renderedchecks,48PTY; four current Tiger normal/reduced64/132 journeys and actual SGR readbacks pass",
+      "next_evidence": null,
+      "terminal_state": "verified-scoped-native-adaptation",
+      "implementation_digest": "d621e1782cbfdf95fd4e61f47eec11f40c385be22e8c29e38945e27a2997c7af",
+      "verifier": [
+        "tests/dragon_tiger.rs::ordinary_tiger_nine_literal_receipts_keyboard_journey_and_finite_replay",
+        "research/evidence/catalog-comparison/dragon-tiger-tiger-ordinary-v6/verify-tiger.py"
+      ],
+      "candidate_validation": "../validation/index.json"
+    },
+    {
+      "case_id": "dragon-tiger.tie.restored-controls",
+      "game_id": "dragon-tiger",
+      "variant_id": "dragon-tiger.usd-standard.9a7ef72b",
+      "requirement_ids": [
+        "DT.tie.restored-controls"
+      ],
+      "priority": "P0",
+      "behavioral_group": "restored",
+      "observation_mode": "normal-demo",
+      "closure": "verified",
+      "initial_state": "USD enabled four-target standard table; ownchiproster.50/1/2/5/25/100/500",
+      "actions": "restored-controls",
+      "observed_outcome": "Scoped four100c targets; owned fresh10\u219211 Tiger7S/9S with literal0/200/0/0 returns; transport and visible recovery reconcile99800c; REBET visible. No subsequent browser repeat/undo claimed.",
+      "evidence": [
+        "games/validation/catalog-comparison/dragon-tiger-tiger-evidence.json"
+      ],
+      "source_sha256": "c7aa461bff5e78e097552b16fcb20d33b89944d4ead45ec72fe1f83e24d2611d",
+      "terminal_fixture_ids": [
+        "ordinary-four-target-tiger-nine-9a7ef72b"
+      ],
+      "implementation_owner": "src/dragon_tiger",
+      "terminal_validation": "206namedtests,108actualREAprocesses,874renderedchecks,48PTY; four current Tiger normal/reduced64/132 journeys and actual SGR readbacks pass",
+      "next_evidence": null,
+      "terminal_state": "verified-scoped-native-adaptation",
+      "implementation_digest": "d621e1782cbfdf95fd4e61f47eec11f40c385be22e8c29e38945e27a2997c7af",
+      "verifier": [
+        "tests/dragon_tiger.rs::ordinary_tiger_nine_literal_receipts_keyboard_journey_and_finite_replay",
+        "research/evidence/catalog-comparison/dragon-tiger-tiger-ordinary-v6/verify-tiger.py"
+      ],
+      "candidate_validation": "../validation/index.json"
+    },
+    {
+      "case_id": "dragon-tiger.tie.repeat",
+      "game_id": "dragon-tiger",
+      "variant_id": "dragon-tiger.usd-standard.9a7ef72b",
+      "requirement_ids": [
+        "DT.tie.repeat"
+      ],
+      "priority": "P0",
+      "behavioral_group": "repeat",
+      "observation_mode": "normal-demo",
+      "closure": "verified",
+      "initial_state": "USD enabled four-target standard table; ownchiproster.50/1/2/5/25/100/500",
+      "actions": "repeat",
+      "observed_outcome": "Scoped two ordinary100c four-target books: Tiger3D/JS then Dragon9C/6S; centreREBET reserves only, undo refunds, separateDEAL owns fresh secondround, everytargetdouble100\u2192200/undo200\u2192100; final99600c. Sourcebrushrefund/shuffle onlypartial.",
+      "evidence": [
+        "games/validation/catalog-comparison/dragon-tiger-controls-evidence.json"
+      ],
+      "source_sha256": "c7aa461bff5e78e097552b16fcb20d33b89944d4ead45ec72fe1f83e24d2611d",
+      "terminal_fixture_ids": [
+        "ordinary-controls-tiger-dragon-journey-9a7ef72b"
+      ],
+      "implementation_owner": "src/dragon_tiger",
+      "terminal_validation": "17Dragon tests within239package tests; four actual normal/reduced64/132 controls journeys;48 independent phase/receipt checks; fullvisual fidelity fails/open",
+      "next_evidence": null,
+      "terminal_state": "verified-scoped-native-adaptation",
+      "implementation_digest": "d621e1782cbfdf95fd4e61f47eec11f40c385be22e8c29e38945e27a2997c7af",
+      "verifier": [
+        "research/evidence/catalog-comparison/dragon-tiger-controls-ordinary-v1/verify-controls.py",
+        "tests/dragon_tiger.rs::ordinary_two_round_space_rebet_undo_double_journey_preserves_every_target_and_receipt"
+      ],
+      "candidate_validation": "../validation/index.json"
+    },
+    {
+      "case_id": "dragon-tiger.tie.undo",
+      "game_id": "dragon-tiger",
+      "variant_id": "dragon-tiger.usd-standard.9a7ef72b",
+      "requirement_ids": [
+        "DT.tie.undo"
+      ],
+      "priority": "P0",
+      "behavioral_group": "undo",
+      "observation_mode": "normal-demo",
+      "closure": "verified",
+      "initial_state": "USD enabled four-target standard table; ownchiproster.50/1/2/5/25/100/500",
+      "actions": "undo",
+      "observed_outcome": "Scoped two ordinary100c four-target books: Tiger3D/JS then Dragon9C/6S; centreREBET reserves only, undo refunds, separateDEAL owns fresh secondround, everytargetdouble100\u2192200/undo200\u2192100; final99600c. Sourcebrushrefund/shuffle onlypartial.",
+      "evidence": [
+        "games/validation/catalog-comparison/dragon-tiger-controls-evidence.json"
+      ],
+      "source_sha256": "c7aa461bff5e78e097552b16fcb20d33b89944d4ead45ec72fe1f83e24d2611d",
+      "terminal_fixture_ids": [
+        "ordinary-controls-tiger-dragon-journey-9a7ef72b"
+      ],
+      "implementation_owner": "src/dragon_tiger",
+      "terminal_validation": "17Dragon tests within239package tests; four actual normal/reduced64/132 controls journeys;48 independent phase/receipt checks; fullvisual fidelity fails/open",
+      "next_evidence": null,
+      "terminal_state": "verified-scoped-native-adaptation",
+      "implementation_digest": "d621e1782cbfdf95fd4e61f47eec11f40c385be22e8c29e38945e27a2997c7af",
+      "verifier": [
+        "research/evidence/catalog-comparison/dragon-tiger-controls-ordinary-v1/verify-controls.py",
+        "tests/dragon_tiger.rs::ordinary_two_round_space_rebet_undo_double_journey_preserves_every_target_and_receipt"
+      ],
+      "candidate_validation": "../validation/index.json"
+    },
+    {
+      "case_id": "dragon-tiger.tie.loss",
+      "game_id": "dragon-tiger",
+      "variant_id": "dragon-tiger.usd-standard.9a7ef72b",
+      "requirement_ids": [
+        "DT.tie.loss"
+      ],
+      "priority": "P1",
+      "behavioral_group": "loss",
+      "observation_mode": "normal-demo",
+      "closure": "verified",
+      "initial_state": "USD enabled four-target standard table; ownchiproster.50/1/2/5/25/100/500",
+      "actions": "loss",
+      "observed_outcome": "Scoped four100c targets; owned fresh10\u219211 Tiger7S/9S with literal0/200/0/0 returns; transport and visible recovery reconcile99800c; REBET visible. No subsequent browser repeat/undo claimed.",
+      "evidence": [
+        "games/validation/catalog-comparison/dragon-tiger-tiger-evidence.json"
+      ],
+      "source_sha256": "c7aa461bff5e78e097552b16fcb20d33b89944d4ead45ec72fe1f83e24d2611d",
+      "terminal_fixture_ids": [
+        "ordinary-four-target-tiger-nine-9a7ef72b"
+      ],
+      "implementation_owner": "src/dragon_tiger",
+      "terminal_validation": "206namedtests,108actualREAprocesses,874renderedchecks,48PTY; four current Tiger normal/reduced64/132 journeys and actual SGR readbacks pass",
+      "next_evidence": null,
+      "terminal_state": "verified-scoped-native-adaptation",
+      "implementation_digest": "d621e1782cbfdf95fd4e61f47eec11f40c385be22e8c29e38945e27a2997c7af",
+      "verifier": [
+        "tests/dragon_tiger.rs::ordinary_tiger_nine_literal_receipts_keyboard_journey_and_finite_replay",
+        "research/evidence/catalog-comparison/dragon-tiger-tiger-ordinary-v6/verify-tiger.py"
+      ],
+      "candidate_validation": "../validation/index.json"
+    },
+    {
+      "case_id": "dragon-tiger.tie.win-standard",
+      "game_id": "dragon-tiger",
+      "variant_id": "dragon-tiger.usd-standard.9a7ef72b",
+      "requirement_ids": [
+        "DT.tie.win-standard"
+      ],
+      "priority": "P0",
+      "behavioral_group": "win",
+      "observation_mode": "normal-demo",
+      "closure": "open",
+      "initial_state": "USD enabled four-target standard table; ownchiproster.50/1/2/5/25/100/500",
+      "actions": "win-standard",
+      "observed_outcome": null,
+      "evidence": [],
+      "source_sha256": "c7aa461bff5e78e097552b16fcb20d33b89944d4ead45ec72fe1f83e24d2611d",
+      "terminal_fixture_ids": [],
+      "implementation_owner": "src/dragon_tiger",
+      "terminal_validation": "Not yet source-witnessed for this build",
+      "next_evidence": "Independent ordinary witness for this exact target/action/outcome/configuration",
+      "terminal_state": "open",
+      "implementation_digest": null,
+      "verifier": []
+    },
+    {
+      "case_id": "dragon-tiger.tie.tie-outcome",
+      "game_id": "dragon-tiger",
+      "variant_id": "dragon-tiger.usd-standard.9a7ef72b",
+      "requirement_ids": [
+        "DT.tie.tie-outcome"
+      ],
+      "priority": "P1",
+      "behavioral_group": "tie",
+      "observation_mode": "normal-demo",
+      "closure": "open",
+      "initial_state": "USD enabled four-target standard table; ownchiproster.50/1/2/5/25/100/500",
+      "actions": "tie-outcome",
+      "observed_outcome": null,
+      "evidence": [],
+      "source_sha256": "c7aa461bff5e78e097552b16fcb20d33b89944d4ead45ec72fe1f83e24d2611d",
+      "terminal_fixture_ids": [],
+      "implementation_owner": "src/dragon_tiger",
+      "terminal_validation": "Not yet source-witnessed for this build",
+      "next_evidence": "Independent ordinary witness for this exact target/action/outcome/configuration",
+      "terminal_state": "open",
+      "implementation_digest": null,
+      "verifier": []
+    },
+    {
+      "case_id": "dragon-tiger.tie.increment",
+      "game_id": "dragon-tiger",
+      "variant_id": "dragon-tiger.usd-standard.9a7ef72b",
+      "requirement_ids": [
+        "DT.tie.increment"
+      ],
+      "priority": "P1",
+      "behavioral_group": "increment",
+      "observation_mode": "normal-demo",
+      "closure": "open",
+      "initial_state": "USD enabled four-target standard table; ownchiproster.50/1/2/5/25/100/500",
+      "actions": "increment",
+      "observed_outcome": null,
+      "evidence": [],
+      "source_sha256": "c7aa461bff5e78e097552b16fcb20d33b89944d4ead45ec72fe1f83e24d2611d",
+      "terminal_fixture_ids": [],
+      "implementation_owner": "src/dragon_tiger",
+      "terminal_validation": "Not yet source-witnessed for this build",
+      "next_evidence": "Independent ordinary witness for this exact target/action/outcome/configuration",
+      "terminal_state": "open",
+      "implementation_digest": null,
+      "verifier": []
+    },
+    {
+      "case_id": "dragon-tiger.tie.decrement",
+      "game_id": "dragon-tiger",
+      "variant_id": "dragon-tiger.usd-standard.9a7ef72b",
+      "requirement_ids": [
+        "DT.tie.decrement"
+      ],
+      "priority": "P1",
+      "behavioral_group": "decrement",
+      "observation_mode": "normal-demo",
+      "closure": "open",
+      "initial_state": "USD enabled four-target standard table; ownchiproster.50/1/2/5/25/100/500",
+      "actions": "decrement",
+      "observed_outcome": null,
+      "evidence": [],
+      "source_sha256": "c7aa461bff5e78e097552b16fcb20d33b89944d4ead45ec72fe1f83e24d2611d",
+      "terminal_fixture_ids": [],
+      "implementation_owner": "src/dragon_tiger",
+      "terminal_validation": "Not yet source-witnessed for this build",
+      "next_evidence": "Independent ordinary witness for this exact target/action/outcome/configuration",
+      "terminal_state": "open",
+      "implementation_digest": null,
+      "verifier": []
+    },
+    {
+      "case_id": "dragon-tiger.tie.remove",
+      "game_id": "dragon-tiger",
+      "variant_id": "dragon-tiger.usd-standard.9a7ef72b",
+      "requirement_ids": [
+        "DT.tie.remove"
+      ],
+      "priority": "P1",
+      "behavioral_group": "remove",
+      "observation_mode": "normal-demo",
+      "closure": "open",
+      "initial_state": "USD enabled four-target standard table; ownchiproster.50/1/2/5/25/100/500",
+      "actions": "remove",
+      "observed_outcome": null,
+      "evidence": [],
+      "source_sha256": "c7aa461bff5e78e097552b16fcb20d33b89944d4ead45ec72fe1f83e24d2611d",
+      "terminal_fixture_ids": [],
+      "implementation_owner": "src/dragon_tiger",
+      "terminal_validation": "Not yet source-witnessed for this build",
+      "next_evidence": "Independent ordinary witness for this exact target/action/outcome/configuration",
+      "terminal_state": "open",
+      "implementation_digest": null,
+      "verifier": []
+    },
+    {
+      "case_id": "dragon-tiger.tie.minimum-reject",
+      "game_id": "dragon-tiger",
+      "variant_id": "dragon-tiger.usd-standard.9a7ef72b",
+      "requirement_ids": [
+        "DT.tie.minimum-reject"
+      ],
+      "priority": "P1",
+      "behavioral_group": "minimum",
+      "observation_mode": "normal-demo",
+      "closure": "open",
+      "initial_state": "USD enabled four-target standard table; ownchiproster.50/1/2/5/25/100/500",
+      "actions": "minimum-reject",
+      "observed_outcome": null,
+      "evidence": [],
+      "source_sha256": "c7aa461bff5e78e097552b16fcb20d33b89944d4ead45ec72fe1f83e24d2611d",
+      "terminal_fixture_ids": [],
+      "implementation_owner": "src/dragon_tiger",
+      "terminal_validation": "Not yet source-witnessed for this build",
+      "next_evidence": "Independent ordinary witness for this exact target/action/outcome/configuration",
+      "terminal_state": "open",
+      "implementation_digest": null,
+      "verifier": []
+    },
+    {
+      "case_id": "dragon-tiger.tie.maximum-clip",
+      "game_id": "dragon-tiger",
+      "variant_id": "dragon-tiger.usd-standard.9a7ef72b",
+      "requirement_ids": [
+        "DT.tie.maximum-clip"
+      ],
+      "priority": "P1",
+      "behavioral_group": "maximum",
+      "observation_mode": "normal-demo",
+      "closure": "open",
+      "initial_state": "USD enabled four-target standard table; ownchiproster.50/1/2/5/25/100/500",
+      "actions": "maximum-clip",
+      "observed_outcome": null,
+      "evidence": [],
+      "source_sha256": "c7aa461bff5e78e097552b16fcb20d33b89944d4ead45ec72fe1f83e24d2611d",
+      "terminal_fixture_ids": [],
+      "implementation_owner": "src/dragon_tiger",
+      "terminal_validation": "Not yet source-witnessed for this build",
+      "next_evidence": "Independent ordinary witness for this exact target/action/outcome/configuration",
+      "terminal_state": "open",
+      "implementation_digest": null,
+      "verifier": []
+    },
+    {
+      "case_id": "dragon-tiger.tie.insufficient-funds",
+      "game_id": "dragon-tiger",
+      "variant_id": "dragon-tiger.usd-standard.9a7ef72b",
+      "requirement_ids": [
+        "DT.tie.insufficient-funds"
+      ],
+      "priority": "P1",
+      "behavioral_group": "insufficient",
+      "observation_mode": "normal-demo",
+      "closure": "open",
+      "initial_state": "USD enabled four-target standard table; ownchiproster.50/1/2/5/25/100/500",
+      "actions": "insufficient-funds",
+      "observed_outcome": null,
+      "evidence": [],
+      "source_sha256": "c7aa461bff5e78e097552b16fcb20d33b89944d4ead45ec72fe1f83e24d2611d",
+      "terminal_fixture_ids": [],
+      "implementation_owner": "src/dragon_tiger",
+      "terminal_validation": "Not yet source-witnessed for this build",
+      "next_evidence": "Independent ordinary witness for this exact target/action/outcome/configuration",
+      "terminal_state": "open",
+      "implementation_digest": null,
+      "verifier": []
+    },
+    {
+      "case_id": "dragon-tiger.tie.double",
+      "game_id": "dragon-tiger",
+      "variant_id": "dragon-tiger.usd-standard.9a7ef72b",
+      "requirement_ids": [
+        "DT.tie.double"
+      ],
+      "priority": "P1",
+      "behavioral_group": "double",
+      "observation_mode": "normal-demo",
+      "closure": "verified",
+      "initial_state": "USD enabled four-target standard table; ownchiproster.50/1/2/5/25/100/500",
+      "actions": "double",
+      "observed_outcome": "Scoped two ordinary100c four-target books: Tiger3D/JS then Dragon9C/6S; centreREBET reserves only, undo refunds, separateDEAL owns fresh secondround, everytargetdouble100\u2192200/undo200\u2192100; final99600c. Sourcebrushrefund/shuffle onlypartial.",
+      "evidence": [
+        "games/validation/catalog-comparison/dragon-tiger-controls-evidence.json"
+      ],
+      "source_sha256": "c7aa461bff5e78e097552b16fcb20d33b89944d4ead45ec72fe1f83e24d2611d",
+      "terminal_fixture_ids": [
+        "ordinary-controls-tiger-dragon-journey-9a7ef72b"
+      ],
+      "implementation_owner": "src/dragon_tiger",
+      "terminal_validation": "17Dragon tests within239package tests; four actual normal/reduced64/132 controls journeys;48 independent phase/receipt checks; fullvisual fidelity fails/open",
+      "next_evidence": null,
+      "terminal_state": "verified-scoped-native-adaptation",
+      "implementation_digest": "d621e1782cbfdf95fd4e61f47eec11f40c385be22e8c29e38945e27a2997c7af",
+      "verifier": [
+        "research/evidence/catalog-comparison/dragon-tiger-controls-ordinary-v1/verify-controls.py",
+        "tests/dragon_tiger.rs::ordinary_two_round_space_rebet_undo_double_journey_preserves_every_target_and_receipt"
+      ],
+      "candidate_validation": "../validation/index.json"
+    },
+    {
+      "case_id": "dragon-tiger.tie.clear-refund",
+      "game_id": "dragon-tiger",
+      "variant_id": "dragon-tiger.usd-standard.9a7ef72b",
+      "requirement_ids": [
+        "DT.tie.clear-refund"
+      ],
+      "priority": "P1",
+      "behavioral_group": "clear",
+      "observation_mode": "normal-demo",
+      "closure": "open",
+      "initial_state": "USD enabled four-target standard table; ownchiproster.50/1/2/5/25/100/500",
+      "actions": "clear-refund",
+      "observed_outcome": null,
+      "evidence": [],
+      "source_sha256": "c7aa461bff5e78e097552b16fcb20d33b89944d4ead45ec72fe1f83e24d2611d",
+      "terminal_fixture_ids": [],
+      "implementation_owner": "src/dragon_tiger",
+      "terminal_validation": "Not yet source-witnessed for this build",
+      "next_evidence": "Independent ordinary witness for this exact target/action/outcome/configuration",
+      "terminal_state": "open",
+      "implementation_digest": null,
+      "verifier": [],
+      "partial_observation": "Source brush refunded400c and submittedShuffleShoe98\u2192ownedShoeShuffled99; continuousframesstopduringanimation. Native xrefund-only; fullshuffle/burn/restoredready remainsopen.",
+      "partial_evidence": [
+        "games/validation/catalog-comparison/dragon-tiger-controls-evidence.json"
+      ]
+    },
+    {
+      "case_id": "dragon-tiger.tie.repeat-insufficient-funds",
+      "game_id": "dragon-tiger",
+      "variant_id": "dragon-tiger.usd-standard.9a7ef72b",
+      "requirement_ids": [
+        "DT.tie.repeat-insufficient-funds"
+      ],
+      "priority": "P1",
+      "behavioral_group": "repeat",
+      "observation_mode": "normal-demo",
+      "closure": "open",
+      "initial_state": "USD enabled four-target standard table; ownchiproster.50/1/2/5/25/100/500",
+      "actions": "repeat-insufficient-funds",
+      "observed_outcome": null,
+      "evidence": [],
+      "source_sha256": "c7aa461bff5e78e097552b16fcb20d33b89944d4ead45ec72fe1f83e24d2611d",
+      "terminal_fixture_ids": [],
+      "implementation_owner": "src/dragon_tiger",
+      "terminal_validation": "Not yet source-witnessed for this build",
+      "next_evidence": "Independent ordinary witness for this exact target/action/outcome/configuration",
+      "terminal_state": "open",
+      "implementation_digest": null,
+      "verifier": []
+    },
+    {
+      "case_id": "dragon-tiger.tie.invalid-phase-edit",
+      "game_id": "dragon-tiger",
+      "variant_id": "dragon-tiger.usd-standard.9a7ef72b",
+      "requirement_ids": [
+        "DT.tie.invalid-phase-edit"
+      ],
+      "priority": "P1",
+      "behavioral_group": "invalid",
+      "observation_mode": "normal-demo",
+      "closure": "open",
+      "initial_state": "USD enabled four-target standard table; ownchiproster.50/1/2/5/25/100/500",
+      "actions": "invalid-phase-edit",
+      "observed_outcome": null,
+      "evidence": [],
+      "source_sha256": "c7aa461bff5e78e097552b16fcb20d33b89944d4ead45ec72fe1f83e24d2611d",
+      "terminal_fixture_ids": [],
+      "implementation_owner": "src/dragon_tiger",
+      "terminal_validation": "Not yet source-witnessed for this build",
+      "next_evidence": "Independent ordinary witness for this exact target/action/outcome/configuration",
+      "terminal_state": "open",
+      "implementation_digest": null,
+      "verifier": []
+    },
+    {
+      "case_id": "dragon-tiger.tie.malfunction-refund",
+      "game_id": "dragon-tiger",
+      "variant_id": "dragon-tiger.usd-standard.9a7ef72b",
+      "requirement_ids": [
+        "DT.tie.malfunction-refund"
+      ],
+      "priority": "P1",
+      "behavioral_group": "malfunction",
+      "observation_mode": "normal-demo",
+      "closure": "open",
+      "initial_state": "USD enabled four-target standard table; ownchiproster.50/1/2/5/25/100/500",
+      "actions": "malfunction-refund",
+      "observed_outcome": null,
+      "evidence": [],
+      "source_sha256": "c7aa461bff5e78e097552b16fcb20d33b89944d4ead45ec72fe1f83e24d2611d",
+      "terminal_fixture_ids": [],
+      "implementation_owner": "src/dragon_tiger",
+      "terminal_validation": "Not yet source-witnessed for this build",
+      "next_evidence": "Independent ordinary witness for this exact target/action/outcome/configuration",
+      "terminal_state": "open",
+      "implementation_digest": null,
+      "verifier": []
+    },
+    {
+      "case_id": "dragon-tiger.tie.suited-tie-outcome",
+      "game_id": "dragon-tiger",
+      "variant_id": "dragon-tiger.usd-standard.9a7ef72b",
+      "requirement_ids": [
+        "DT.tie.suited-tie-outcome"
+      ],
+      "priority": "P1",
+      "behavioral_group": "suited",
+      "observation_mode": "normal-demo",
+      "closure": "open",
+      "initial_state": "USD enabled four-target standard table; ownchiproster.50/1/2/5/25/100/500",
+      "actions": "suited-tie-outcome",
+      "observed_outcome": null,
+      "evidence": [],
+      "source_sha256": "c7aa461bff5e78e097552b16fcb20d33b89944d4ead45ec72fe1f83e24d2611d",
+      "terminal_fixture_ids": [],
+      "implementation_owner": "src/dragon_tiger",
+      "terminal_validation": "Not yet source-witnessed for this build",
+      "next_evidence": "Independent ordinary witness for this exact target/action/outcome/configuration",
+      "terminal_state": "open",
+      "implementation_digest": null,
+      "verifier": []
+    },
+    {
+      "case_id": "dragon-tiger.tie.disconnect-before-deal",
+      "game_id": "dragon-tiger",
+      "variant_id": "dragon-tiger.usd-standard.9a7ef72b",
+      "requirement_ids": [
+        "DT.tie.disconnect-before-deal"
+      ],
+      "priority": "P1",
+      "behavioral_group": "disconnect",
+      "observation_mode": "normal-demo",
+      "closure": "open",
+      "initial_state": "USD enabled four-target standard table; ownchiproster.50/1/2/5/25/100/500",
+      "actions": "disconnect-before-deal",
+      "observed_outcome": null,
+      "evidence": [],
+      "source_sha256": "c7aa461bff5e78e097552b16fcb20d33b89944d4ead45ec72fe1f83e24d2611d",
+      "terminal_fixture_ids": [],
+      "implementation_owner": "src/dragon_tiger",
+      "terminal_validation": "Not yet source-witnessed for this build",
+      "next_evidence": "Independent ordinary witness for this exact target/action/outcome/configuration",
+      "terminal_state": "open",
+      "implementation_digest": null,
+      "verifier": []
+    },
+    {
+      "case_id": "dragon-tiger.tie.disconnect-after-deal",
+      "game_id": "dragon-tiger",
+      "variant_id": "dragon-tiger.usd-standard.9a7ef72b",
+      "requirement_ids": [
+        "DT.tie.disconnect-after-deal"
+      ],
+      "priority": "P1",
+      "behavioral_group": "disconnect",
+      "observation_mode": "normal-demo",
+      "closure": "open",
+      "initial_state": "USD enabled four-target standard table; ownchiproster.50/1/2/5/25/100/500",
+      "actions": "disconnect-after-deal",
+      "observed_outcome": null,
+      "evidence": [],
+      "source_sha256": "c7aa461bff5e78e097552b16fcb20d33b89944d4ead45ec72fe1f83e24d2611d",
+      "terminal_fixture_ids": [],
+      "implementation_owner": "src/dragon_tiger",
+      "terminal_validation": "Not yet source-witnessed for this build",
+      "next_evidence": "Independent ordinary witness for this exact target/action/outcome/configuration",
+      "terminal_state": "open",
+      "implementation_digest": null,
+      "verifier": []
+    },
+    {
+      "case_id": "dragon-tiger.tie.working-off",
+      "game_id": "dragon-tiger",
+      "variant_id": "dragon-tiger.usd-standard.9a7ef72b",
+      "requirement_ids": [
+        "DT.tie.working-off"
+      ],
+      "priority": "P1",
+      "behavioral_group": "working",
+      "observation_mode": "official-description",
+      "closure": "open",
+      "initial_state": "USD enabled four-target standard table; ownchiproster.50/1/2/5/25/100/500",
+      "actions": "working-off",
+      "observed_outcome": null,
+      "evidence": [],
+      "source_sha256": "c7aa461bff5e78e097552b16fcb20d33b89944d4ead45ec72fe1f83e24d2611d",
+      "terminal_fixture_ids": [],
+      "implementation_owner": "src/dragon_tiger",
+      "terminal_validation": "Not yet source-witnessed for this build",
+      "next_evidence": "Independent ordinary witness for this exact target/action/outcome/configuration",
+      "terminal_state": "open",
+      "implementation_digest": null,
+      "verifier": []
+    },
+    {
+      "case_id": "dragon-tiger.tie.contract-carry",
+      "game_id": "dragon-tiger",
+      "variant_id": "dragon-tiger.usd-standard.9a7ef72b",
+      "requirement_ids": [
+        "DT.tie.contract-carry"
+      ],
+      "priority": "P1",
+      "behavioral_group": "contract",
+      "observation_mode": "official-description",
+      "closure": "open",
+      "initial_state": "USD enabled four-target standard table; ownchiproster.50/1/2/5/25/100/500",
+      "actions": "contract-carry",
+      "observed_outcome": null,
+      "evidence": [],
+      "source_sha256": "c7aa461bff5e78e097552b16fcb20d33b89944d4ead45ec72fe1f83e24d2611d",
+      "terminal_fixture_ids": [],
+      "implementation_owner": "src/dragon_tiger",
+      "terminal_validation": "Not yet source-witnessed for this build",
+      "next_evidence": "Independent ordinary witness for this exact target/action/outcome/configuration",
+      "terminal_state": "open",
+      "implementation_digest": null,
+      "verifier": []
+    },
+    {
+      "case_id": "dragon-tiger.suited_tie.place",
+      "game_id": "dragon-tiger",
+      "variant_id": "dragon-tiger.usd-standard.9a7ef72b",
+      "requirement_ids": [
+        "DT.suited_tie.place"
+      ],
+      "priority": "P0",
+      "behavioral_group": "place",
+      "observation_mode": "normal-demo",
+      "closure": "verified",
+      "initial_state": "USD enabled four-target standard table; ownchiproster.50/1/2/5/25/100/500",
+      "actions": "place",
+      "observed_outcome": "Scoped four100c targets; owned fresh10\u219211 Tiger7S/9S with literal0/200/0/0 returns; transport and visible recovery reconcile99800c; REBET visible. No subsequent browser repeat/undo claimed.",
+      "evidence": [
+        "games/validation/catalog-comparison/dragon-tiger-tiger-evidence.json"
+      ],
+      "source_sha256": "c7aa461bff5e78e097552b16fcb20d33b89944d4ead45ec72fe1f83e24d2611d",
+      "terminal_fixture_ids": [
+        "ordinary-four-target-tiger-nine-9a7ef72b"
+      ],
+      "implementation_owner": "src/dragon_tiger",
+      "terminal_validation": "206namedtests,108actualREAprocesses,874renderedchecks,48PTY; four current Tiger normal/reduced64/132 journeys and actual SGR readbacks pass",
+      "next_evidence": null,
+      "terminal_state": "verified-scoped-native-adaptation",
+      "implementation_digest": "d621e1782cbfdf95fd4e61f47eec11f40c385be22e8c29e38945e27a2997c7af",
+      "verifier": [
+        "tests/dragon_tiger.rs::ordinary_tiger_nine_literal_receipts_keyboard_journey_and_finite_replay",
+        "research/evidence/catalog-comparison/dragon-tiger-tiger-ordinary-v6/verify-tiger.py"
+      ],
+      "candidate_validation": "../validation/index.json"
+    },
+    {
+      "case_id": "dragon-tiger.suited_tie.stake-debit",
+      "game_id": "dragon-tiger",
+      "variant_id": "dragon-tiger.usd-standard.9a7ef72b",
+      "requirement_ids": [
+        "DT.suited_tie.stake-debit"
+      ],
+      "priority": "P0",
+      "behavioral_group": "stake",
+      "observation_mode": "normal-demo",
+      "closure": "verified",
+      "initial_state": "USD enabled four-target standard table; ownchiproster.50/1/2/5/25/100/500",
+      "actions": "stake-debit",
+      "observed_outcome": "Scoped four100c targets; owned fresh10\u219211 Tiger7S/9S with literal0/200/0/0 returns; transport and visible recovery reconcile99800c; REBET visible. No subsequent browser repeat/undo claimed.",
+      "evidence": [
+        "games/validation/catalog-comparison/dragon-tiger-tiger-evidence.json"
+      ],
+      "source_sha256": "c7aa461bff5e78e097552b16fcb20d33b89944d4ead45ec72fe1f83e24d2611d",
+      "terminal_fixture_ids": [
+        "ordinary-four-target-tiger-nine-9a7ef72b"
+      ],
+      "implementation_owner": "src/dragon_tiger",
+      "terminal_validation": "206namedtests,108actualREAprocesses,874renderedchecks,48PTY; four current Tiger normal/reduced64/132 journeys and actual SGR readbacks pass",
+      "next_evidence": null,
+      "terminal_state": "verified-scoped-native-adaptation",
+      "implementation_digest": "d621e1782cbfdf95fd4e61f47eec11f40c385be22e8c29e38945e27a2997c7af",
+      "verifier": [
+        "tests/dragon_tiger.rs::ordinary_tiger_nine_literal_receipts_keyboard_journey_and_finite_replay",
+        "research/evidence/catalog-comparison/dragon-tiger-tiger-ordinary-v6/verify-tiger.py"
+      ],
+      "candidate_validation": "../validation/index.json"
+    },
+    {
+      "case_id": "dragon-tiger.suited_tie.fresh-round",
+      "game_id": "dragon-tiger",
+      "variant_id": "dragon-tiger.usd-standard.9a7ef72b",
+      "requirement_ids": [
+        "DT.suited_tie.fresh-round"
+      ],
+      "priority": "P0",
+      "behavioral_group": "fresh",
+      "observation_mode": "normal-demo",
+      "closure": "verified",
+      "initial_state": "USD enabled four-target standard table; ownchiproster.50/1/2/5/25/100/500",
+      "actions": "fresh-round",
+      "observed_outcome": "Scoped four100c targets; owned fresh10\u219211 Tiger7S/9S with literal0/200/0/0 returns; transport and visible recovery reconcile99800c; REBET visible. No subsequent browser repeat/undo claimed.",
+      "evidence": [
+        "games/validation/catalog-comparison/dragon-tiger-tiger-evidence.json"
+      ],
+      "source_sha256": "c7aa461bff5e78e097552b16fcb20d33b89944d4ead45ec72fe1f83e24d2611d",
+      "terminal_fixture_ids": [
+        "ordinary-four-target-tiger-nine-9a7ef72b"
+      ],
+      "implementation_owner": "src/dragon_tiger",
+      "terminal_validation": "206namedtests,108actualREAprocesses,874renderedchecks,48PTY; four current Tiger normal/reduced64/132 journeys and actual SGR readbacks pass",
+      "next_evidence": null,
+      "terminal_state": "verified-scoped-native-adaptation",
+      "implementation_digest": "d621e1782cbfdf95fd4e61f47eec11f40c385be22e8c29e38945e27a2997c7af",
+      "verifier": [
+        "tests/dragon_tiger.rs::ordinary_tiger_nine_literal_receipts_keyboard_journey_and_finite_replay",
+        "research/evidence/catalog-comparison/dragon-tiger-tiger-ordinary-v6/verify-tiger.py"
+      ],
+      "candidate_validation": "../validation/index.json"
+    },
+    {
+      "case_id": "dragon-tiger.suited_tie.settlement-balance",
+      "game_id": "dragon-tiger",
+      "variant_id": "dragon-tiger.usd-standard.9a7ef72b",
+      "requirement_ids": [
+        "DT.suited_tie.settlement-balance"
+      ],
+      "priority": "P0",
+      "behavioral_group": "settlement",
+      "observation_mode": "normal-demo",
+      "closure": "verified",
+      "initial_state": "USD enabled four-target standard table; ownchiproster.50/1/2/5/25/100/500",
+      "actions": "settlement-balance",
+      "observed_outcome": "Scoped four100c targets; owned fresh10\u219211 Tiger7S/9S with literal0/200/0/0 returns; transport and visible recovery reconcile99800c; REBET visible. No subsequent browser repeat/undo claimed.",
+      "evidence": [
+        "games/validation/catalog-comparison/dragon-tiger-tiger-evidence.json"
+      ],
+      "source_sha256": "c7aa461bff5e78e097552b16fcb20d33b89944d4ead45ec72fe1f83e24d2611d",
+      "terminal_fixture_ids": [
+        "ordinary-four-target-tiger-nine-9a7ef72b"
+      ],
+      "implementation_owner": "src/dragon_tiger",
+      "terminal_validation": "206namedtests,108actualREAprocesses,874renderedchecks,48PTY; four current Tiger normal/reduced64/132 journeys and actual SGR readbacks pass",
+      "next_evidence": null,
+      "terminal_state": "verified-scoped-native-adaptation",
+      "implementation_digest": "d621e1782cbfdf95fd4e61f47eec11f40c385be22e8c29e38945e27a2997c7af",
+      "verifier": [
+        "tests/dragon_tiger.rs::ordinary_tiger_nine_literal_receipts_keyboard_journey_and_finite_replay",
+        "research/evidence/catalog-comparison/dragon-tiger-tiger-ordinary-v6/verify-tiger.py"
+      ],
+      "candidate_validation": "../validation/index.json"
+    },
+    {
+      "case_id": "dragon-tiger.suited_tie.restored-controls",
+      "game_id": "dragon-tiger",
+      "variant_id": "dragon-tiger.usd-standard.9a7ef72b",
+      "requirement_ids": [
+        "DT.suited_tie.restored-controls"
+      ],
+      "priority": "P0",
+      "behavioral_group": "restored",
+      "observation_mode": "normal-demo",
+      "closure": "verified",
+      "initial_state": "USD enabled four-target standard table; ownchiproster.50/1/2/5/25/100/500",
+      "actions": "restored-controls",
+      "observed_outcome": "Scoped four100c targets; owned fresh10\u219211 Tiger7S/9S with literal0/200/0/0 returns; transport and visible recovery reconcile99800c; REBET visible. No subsequent browser repeat/undo claimed.",
+      "evidence": [
+        "games/validation/catalog-comparison/dragon-tiger-tiger-evidence.json"
+      ],
+      "source_sha256": "c7aa461bff5e78e097552b16fcb20d33b89944d4ead45ec72fe1f83e24d2611d",
+      "terminal_fixture_ids": [
+        "ordinary-four-target-tiger-nine-9a7ef72b"
+      ],
+      "implementation_owner": "src/dragon_tiger",
+      "terminal_validation": "206namedtests,108actualREAprocesses,874renderedchecks,48PTY; four current Tiger normal/reduced64/132 journeys and actual SGR readbacks pass",
+      "next_evidence": null,
+      "terminal_state": "verified-scoped-native-adaptation",
+      "implementation_digest": "d621e1782cbfdf95fd4e61f47eec11f40c385be22e8c29e38945e27a2997c7af",
+      "verifier": [
+        "tests/dragon_tiger.rs::ordinary_tiger_nine_literal_receipts_keyboard_journey_and_finite_replay",
+        "research/evidence/catalog-comparison/dragon-tiger-tiger-ordinary-v6/verify-tiger.py"
+      ],
+      "candidate_validation": "../validation/index.json"
+    },
+    {
+      "case_id": "dragon-tiger.suited_tie.repeat",
+      "game_id": "dragon-tiger",
+      "variant_id": "dragon-tiger.usd-standard.9a7ef72b",
+      "requirement_ids": [
+        "DT.suited_tie.repeat"
+      ],
+      "priority": "P0",
+      "behavioral_group": "repeat",
+      "observation_mode": "normal-demo",
+      "closure": "verified",
+      "initial_state": "USD enabled four-target standard table; ownchiproster.50/1/2/5/25/100/500",
+      "actions": "repeat",
+      "observed_outcome": "Scoped two ordinary100c four-target books: Tiger3D/JS then Dragon9C/6S; centreREBET reserves only, undo refunds, separateDEAL owns fresh secondround, everytargetdouble100\u2192200/undo200\u2192100; final99600c. Sourcebrushrefund/shuffle onlypartial.",
+      "evidence": [
+        "games/validation/catalog-comparison/dragon-tiger-controls-evidence.json"
+      ],
+      "source_sha256": "c7aa461bff5e78e097552b16fcb20d33b89944d4ead45ec72fe1f83e24d2611d",
+      "terminal_fixture_ids": [
+        "ordinary-controls-tiger-dragon-journey-9a7ef72b"
+      ],
+      "implementation_owner": "src/dragon_tiger",
+      "terminal_validation": "17Dragon tests within239package tests; four actual normal/reduced64/132 controls journeys;48 independent phase/receipt checks; fullvisual fidelity fails/open",
+      "next_evidence": null,
+      "terminal_state": "verified-scoped-native-adaptation",
+      "implementation_digest": "d621e1782cbfdf95fd4e61f47eec11f40c385be22e8c29e38945e27a2997c7af",
+      "verifier": [
+        "research/evidence/catalog-comparison/dragon-tiger-controls-ordinary-v1/verify-controls.py",
+        "tests/dragon_tiger.rs::ordinary_two_round_space_rebet_undo_double_journey_preserves_every_target_and_receipt"
+      ],
+      "candidate_validation": "../validation/index.json"
+    },
+    {
+      "case_id": "dragon-tiger.suited_tie.undo",
+      "game_id": "dragon-tiger",
+      "variant_id": "dragon-tiger.usd-standard.9a7ef72b",
+      "requirement_ids": [
+        "DT.suited_tie.undo"
+      ],
+      "priority": "P0",
+      "behavioral_group": "undo",
+      "observation_mode": "normal-demo",
+      "closure": "verified",
+      "initial_state": "USD enabled four-target standard table; ownchiproster.50/1/2/5/25/100/500",
+      "actions": "undo",
+      "observed_outcome": "Scoped two ordinary100c four-target books: Tiger3D/JS then Dragon9C/6S; centreREBET reserves only, undo refunds, separateDEAL owns fresh secondround, everytargetdouble100\u2192200/undo200\u2192100; final99600c. Sourcebrushrefund/shuffle onlypartial.",
+      "evidence": [
+        "games/validation/catalog-comparison/dragon-tiger-controls-evidence.json"
+      ],
+      "source_sha256": "c7aa461bff5e78e097552b16fcb20d33b89944d4ead45ec72fe1f83e24d2611d",
+      "terminal_fixture_ids": [
+        "ordinary-controls-tiger-dragon-journey-9a7ef72b"
+      ],
+      "implementation_owner": "src/dragon_tiger",
+      "terminal_validation": "17Dragon tests within239package tests; four actual normal/reduced64/132 controls journeys;48 independent phase/receipt checks; fullvisual fidelity fails/open",
+      "next_evidence": null,
+      "terminal_state": "verified-scoped-native-adaptation",
+      "implementation_digest": "d621e1782cbfdf95fd4e61f47eec11f40c385be22e8c29e38945e27a2997c7af",
+      "verifier": [
+        "research/evidence/catalog-comparison/dragon-tiger-controls-ordinary-v1/verify-controls.py",
+        "tests/dragon_tiger.rs::ordinary_two_round_space_rebet_undo_double_journey_preserves_every_target_and_receipt"
+      ],
+      "candidate_validation": "../validation/index.json"
+    },
+    {
+      "case_id": "dragon-tiger.suited_tie.loss",
+      "game_id": "dragon-tiger",
+      "variant_id": "dragon-tiger.usd-standard.9a7ef72b",
+      "requirement_ids": [
+        "DT.suited_tie.loss"
+      ],
+      "priority": "P1",
+      "behavioral_group": "loss",
+      "observation_mode": "normal-demo",
+      "closure": "verified",
+      "initial_state": "USD enabled four-target standard table; ownchiproster.50/1/2/5/25/100/500",
+      "actions": "loss",
+      "observed_outcome": "Scoped four100c targets; owned fresh10\u219211 Tiger7S/9S with literal0/200/0/0 returns; transport and visible recovery reconcile99800c; REBET visible. No subsequent browser repeat/undo claimed.",
+      "evidence": [
+        "games/validation/catalog-comparison/dragon-tiger-tiger-evidence.json"
+      ],
+      "source_sha256": "c7aa461bff5e78e097552b16fcb20d33b89944d4ead45ec72fe1f83e24d2611d",
+      "terminal_fixture_ids": [
+        "ordinary-four-target-tiger-nine-9a7ef72b"
+      ],
+      "implementation_owner": "src/dragon_tiger",
+      "terminal_validation": "206namedtests,108actualREAprocesses,874renderedchecks,48PTY; four current Tiger normal/reduced64/132 journeys and actual SGR readbacks pass",
+      "next_evidence": null,
+      "terminal_state": "verified-scoped-native-adaptation",
+      "implementation_digest": "d621e1782cbfdf95fd4e61f47eec11f40c385be22e8c29e38945e27a2997c7af",
+      "verifier": [
+        "tests/dragon_tiger.rs::ordinary_tiger_nine_literal_receipts_keyboard_journey_and_finite_replay",
+        "research/evidence/catalog-comparison/dragon-tiger-tiger-ordinary-v6/verify-tiger.py"
+      ],
+      "candidate_validation": "../validation/index.json"
+    },
+    {
+      "case_id": "dragon-tiger.suited_tie.win-standard",
+      "game_id": "dragon-tiger",
+      "variant_id": "dragon-tiger.usd-standard.9a7ef72b",
+      "requirement_ids": [
+        "DT.suited_tie.win-standard"
+      ],
+      "priority": "P0",
+      "behavioral_group": "win",
+      "observation_mode": "normal-demo",
+      "closure": "open",
+      "initial_state": "USD enabled four-target standard table; ownchiproster.50/1/2/5/25/100/500",
+      "actions": "win-standard",
+      "observed_outcome": null,
+      "evidence": [],
+      "source_sha256": "c7aa461bff5e78e097552b16fcb20d33b89944d4ead45ec72fe1f83e24d2611d",
+      "terminal_fixture_ids": [],
+      "implementation_owner": "src/dragon_tiger",
+      "terminal_validation": "Not yet source-witnessed for this build",
+      "next_evidence": "Independent ordinary witness for this exact target/action/outcome/configuration",
+      "terminal_state": "open",
+      "implementation_digest": null,
+      "verifier": []
+    },
+    {
+      "case_id": "dragon-tiger.suited_tie.tie-outcome",
+      "game_id": "dragon-tiger",
+      "variant_id": "dragon-tiger.usd-standard.9a7ef72b",
+      "requirement_ids": [
+        "DT.suited_tie.tie-outcome"
+      ],
+      "priority": "P1",
+      "behavioral_group": "tie",
+      "observation_mode": "normal-demo",
+      "closure": "open",
+      "initial_state": "USD enabled four-target standard table; ownchiproster.50/1/2/5/25/100/500",
+      "actions": "tie-outcome",
+      "observed_outcome": null,
+      "evidence": [],
+      "source_sha256": "c7aa461bff5e78e097552b16fcb20d33b89944d4ead45ec72fe1f83e24d2611d",
+      "terminal_fixture_ids": [],
+      "implementation_owner": "src/dragon_tiger",
+      "terminal_validation": "Not yet source-witnessed for this build",
+      "next_evidence": "Independent ordinary witness for this exact target/action/outcome/configuration",
+      "terminal_state": "open",
+      "implementation_digest": null,
+      "verifier": []
+    },
+    {
+      "case_id": "dragon-tiger.suited_tie.increment",
+      "game_id": "dragon-tiger",
+      "variant_id": "dragon-tiger.usd-standard.9a7ef72b",
+      "requirement_ids": [
+        "DT.suited_tie.increment"
+      ],
+      "priority": "P1",
+      "behavioral_group": "increment",
+      "observation_mode": "normal-demo",
+      "closure": "open",
+      "initial_state": "USD enabled four-target standard table; ownchiproster.50/1/2/5/25/100/500",
+      "actions": "increment",
+      "observed_outcome": null,
+      "evidence": [],
+      "source_sha256": "c7aa461bff5e78e097552b16fcb20d33b89944d4ead45ec72fe1f83e24d2611d",
+      "terminal_fixture_ids": [],
+      "implementation_owner": "src/dragon_tiger",
+      "terminal_validation": "Not yet source-witnessed for this build",
+      "next_evidence": "Independent ordinary witness for this exact target/action/outcome/configuration",
+      "terminal_state": "open",
+      "implementation_digest": null,
+      "verifier": []
+    },
+    {
+      "case_id": "dragon-tiger.suited_tie.decrement",
+      "game_id": "dragon-tiger",
+      "variant_id": "dragon-tiger.usd-standard.9a7ef72b",
+      "requirement_ids": [
+        "DT.suited_tie.decrement"
+      ],
+      "priority": "P1",
+      "behavioral_group": "decrement",
+      "observation_mode": "normal-demo",
+      "closure": "open",
+      "initial_state": "USD enabled four-target standard table; ownchiproster.50/1/2/5/25/100/500",
+      "actions": "decrement",
+      "observed_outcome": null,
+      "evidence": [],
+      "source_sha256": "c7aa461bff5e78e097552b16fcb20d33b89944d4ead45ec72fe1f83e24d2611d",
+      "terminal_fixture_ids": [],
+      "implementation_owner": "src/dragon_tiger",
+      "terminal_validation": "Not yet source-witnessed for this build",
+      "next_evidence": "Independent ordinary witness for this exact target/action/outcome/configuration",
+      "terminal_state": "open",
+      "implementation_digest": null,
+      "verifier": []
+    },
+    {
+      "case_id": "dragon-tiger.suited_tie.remove",
+      "game_id": "dragon-tiger",
+      "variant_id": "dragon-tiger.usd-standard.9a7ef72b",
+      "requirement_ids": [
+        "DT.suited_tie.remove"
+      ],
+      "priority": "P1",
+      "behavioral_group": "remove",
+      "observation_mode": "normal-demo",
+      "closure": "open",
+      "initial_state": "USD enabled four-target standard table; ownchiproster.50/1/2/5/25/100/500",
+      "actions": "remove",
+      "observed_outcome": null,
+      "evidence": [],
+      "source_sha256": "c7aa461bff5e78e097552b16fcb20d33b89944d4ead45ec72fe1f83e24d2611d",
+      "terminal_fixture_ids": [],
+      "implementation_owner": "src/dragon_tiger",
+      "terminal_validation": "Not yet source-witnessed for this build",
+      "next_evidence": "Independent ordinary witness for this exact target/action/outcome/configuration",
+      "terminal_state": "open",
+      "implementation_digest": null,
+      "verifier": []
+    },
+    {
+      "case_id": "dragon-tiger.suited_tie.minimum-reject",
+      "game_id": "dragon-tiger",
+      "variant_id": "dragon-tiger.usd-standard.9a7ef72b",
+      "requirement_ids": [
+        "DT.suited_tie.minimum-reject"
+      ],
+      "priority": "P1",
+      "behavioral_group": "minimum",
+      "observation_mode": "normal-demo",
+      "closure": "open",
+      "initial_state": "USD enabled four-target standard table; ownchiproster.50/1/2/5/25/100/500",
+      "actions": "minimum-reject",
+      "observed_outcome": null,
+      "evidence": [],
+      "source_sha256": "c7aa461bff5e78e097552b16fcb20d33b89944d4ead45ec72fe1f83e24d2611d",
+      "terminal_fixture_ids": [],
+      "implementation_owner": "src/dragon_tiger",
+      "terminal_validation": "Not yet source-witnessed for this build",
+      "next_evidence": "Independent ordinary witness for this exact target/action/outcome/configuration",
+      "terminal_state": "open",
+      "implementation_digest": null,
+      "verifier": []
+    },
+    {
+      "case_id": "dragon-tiger.suited_tie.maximum-clip",
+      "game_id": "dragon-tiger",
+      "variant_id": "dragon-tiger.usd-standard.9a7ef72b",
+      "requirement_ids": [
+        "DT.suited_tie.maximum-clip"
+      ],
+      "priority": "P1",
+      "behavioral_group": "maximum",
+      "observation_mode": "normal-demo",
+      "closure": "open",
+      "initial_state": "USD enabled four-target standard table; ownchiproster.50/1/2/5/25/100/500",
+      "actions": "maximum-clip",
+      "observed_outcome": null,
+      "evidence": [],
+      "source_sha256": "c7aa461bff5e78e097552b16fcb20d33b89944d4ead45ec72fe1f83e24d2611d",
+      "terminal_fixture_ids": [],
+      "implementation_owner": "src/dragon_tiger",
+      "terminal_validation": "Not yet source-witnessed for this build",
+      "next_evidence": "Independent ordinary witness for this exact target/action/outcome/configuration",
+      "terminal_state": "open",
+      "implementation_digest": null,
+      "verifier": []
+    },
+    {
+      "case_id": "dragon-tiger.suited_tie.insufficient-funds",
+      "game_id": "dragon-tiger",
+      "variant_id": "dragon-tiger.usd-standard.9a7ef72b",
+      "requirement_ids": [
+        "DT.suited_tie.insufficient-funds"
+      ],
+      "priority": "P1",
+      "behavioral_group": "insufficient",
+      "observation_mode": "normal-demo",
+      "closure": "open",
+      "initial_state": "USD enabled four-target standard table; ownchiproster.50/1/2/5/25/100/500",
+      "actions": "insufficient-funds",
+      "observed_outcome": null,
+      "evidence": [],
+      "source_sha256": "c7aa461bff5e78e097552b16fcb20d33b89944d4ead45ec72fe1f83e24d2611d",
+      "terminal_fixture_ids": [],
+      "implementation_owner": "src/dragon_tiger",
+      "terminal_validation": "Not yet source-witnessed for this build",
+      "next_evidence": "Independent ordinary witness for this exact target/action/outcome/configuration",
+      "terminal_state": "open",
+      "implementation_digest": null,
+      "verifier": []
+    },
+    {
+      "case_id": "dragon-tiger.suited_tie.double",
+      "game_id": "dragon-tiger",
+      "variant_id": "dragon-tiger.usd-standard.9a7ef72b",
+      "requirement_ids": [
+        "DT.suited_tie.double"
+      ],
+      "priority": "P1",
+      "behavioral_group": "double",
+      "observation_mode": "normal-demo",
+      "closure": "verified",
+      "initial_state": "USD enabled four-target standard table; ownchiproster.50/1/2/5/25/100/500",
+      "actions": "double",
+      "observed_outcome": "Scoped two ordinary100c four-target books: Tiger3D/JS then Dragon9C/6S; centreREBET reserves only, undo refunds, separateDEAL owns fresh secondround, everytargetdouble100\u2192200/undo200\u2192100; final99600c. Sourcebrushrefund/shuffle onlypartial.",
+      "evidence": [
+        "games/validation/catalog-comparison/dragon-tiger-controls-evidence.json"
+      ],
+      "source_sha256": "c7aa461bff5e78e097552b16fcb20d33b89944d4ead45ec72fe1f83e24d2611d",
+      "terminal_fixture_ids": [
+        "ordinary-controls-tiger-dragon-journey-9a7ef72b"
+      ],
+      "implementation_owner": "src/dragon_tiger",
+      "terminal_validation": "17Dragon tests within239package tests; four actual normal/reduced64/132 controls journeys;48 independent phase/receipt checks; fullvisual fidelity fails/open",
+      "next_evidence": null,
+      "terminal_state": "verified-scoped-native-adaptation",
+      "implementation_digest": "d621e1782cbfdf95fd4e61f47eec11f40c385be22e8c29e38945e27a2997c7af",
+      "verifier": [
+        "research/evidence/catalog-comparison/dragon-tiger-controls-ordinary-v1/verify-controls.py",
+        "tests/dragon_tiger.rs::ordinary_two_round_space_rebet_undo_double_journey_preserves_every_target_and_receipt"
+      ],
+      "candidate_validation": "../validation/index.json"
+    },
+    {
+      "case_id": "dragon-tiger.suited_tie.clear-refund",
+      "game_id": "dragon-tiger",
+      "variant_id": "dragon-tiger.usd-standard.9a7ef72b",
+      "requirement_ids": [
+        "DT.suited_tie.clear-refund"
+      ],
+      "priority": "P1",
+      "behavioral_group": "clear",
+      "observation_mode": "normal-demo",
+      "closure": "open",
+      "initial_state": "USD enabled four-target standard table; ownchiproster.50/1/2/5/25/100/500",
+      "actions": "clear-refund",
+      "observed_outcome": null,
+      "evidence": [],
+      "source_sha256": "c7aa461bff5e78e097552b16fcb20d33b89944d4ead45ec72fe1f83e24d2611d",
+      "terminal_fixture_ids": [],
+      "implementation_owner": "src/dragon_tiger",
+      "terminal_validation": "Not yet source-witnessed for this build",
+      "next_evidence": "Independent ordinary witness for this exact target/action/outcome/configuration",
+      "terminal_state": "open",
+      "implementation_digest": null,
+      "verifier": [],
+      "partial_observation": "Source brush refunded400c and submittedShuffleShoe98\u2192ownedShoeShuffled99; continuousframesstopduringanimation. Native xrefund-only; fullshuffle/burn/restoredready remainsopen.",
+      "partial_evidence": [
+        "games/validation/catalog-comparison/dragon-tiger-controls-evidence.json"
+      ]
+    },
+    {
+      "case_id": "dragon-tiger.suited_tie.repeat-insufficient-funds",
+      "game_id": "dragon-tiger",
+      "variant_id": "dragon-tiger.usd-standard.9a7ef72b",
+      "requirement_ids": [
+        "DT.suited_tie.repeat-insufficient-funds"
+      ],
+      "priority": "P1",
+      "behavioral_group": "repeat",
+      "observation_mode": "normal-demo",
+      "closure": "open",
+      "initial_state": "USD enabled four-target standard table; ownchiproster.50/1/2/5/25/100/500",
+      "actions": "repeat-insufficient-funds",
+      "observed_outcome": null,
+      "evidence": [],
+      "source_sha256": "c7aa461bff5e78e097552b16fcb20d33b89944d4ead45ec72fe1f83e24d2611d",
+      "terminal_fixture_ids": [],
+      "implementation_owner": "src/dragon_tiger",
+      "terminal_validation": "Not yet source-witnessed for this build",
+      "next_evidence": "Independent ordinary witness for this exact target/action/outcome/configuration",
+      "terminal_state": "open",
+      "implementation_digest": null,
+      "verifier": []
+    },
+    {
+      "case_id": "dragon-tiger.suited_tie.invalid-phase-edit",
+      "game_id": "dragon-tiger",
+      "variant_id": "dragon-tiger.usd-standard.9a7ef72b",
+      "requirement_ids": [
+        "DT.suited_tie.invalid-phase-edit"
+      ],
+      "priority": "P1",
+      "behavioral_group": "invalid",
+      "observation_mode": "normal-demo",
+      "closure": "open",
+      "initial_state": "USD enabled four-target standard table; ownchiproster.50/1/2/5/25/100/500",
+      "actions": "invalid-phase-edit",
+      "observed_outcome": null,
+      "evidence": [],
+      "source_sha256": "c7aa461bff5e78e097552b16fcb20d33b89944d4ead45ec72fe1f83e24d2611d",
+      "terminal_fixture_ids": [],
+      "implementation_owner": "src/dragon_tiger",
+      "terminal_validation": "Not yet source-witnessed for this build",
+      "next_evidence": "Independent ordinary witness for this exact target/action/outcome/configuration",
+      "terminal_state": "open",
+      "implementation_digest": null,
+      "verifier": []
+    },
+    {
+      "case_id": "dragon-tiger.suited_tie.malfunction-refund",
+      "game_id": "dragon-tiger",
+      "variant_id": "dragon-tiger.usd-standard.9a7ef72b",
+      "requirement_ids": [
+        "DT.suited_tie.malfunction-refund"
+      ],
+      "priority": "P1",
+      "behavioral_group": "malfunction",
+      "observation_mode": "normal-demo",
+      "closure": "open",
+      "initial_state": "USD enabled four-target standard table; ownchiproster.50/1/2/5/25/100/500",
+      "actions": "malfunction-refund",
+      "observed_outcome": null,
+      "evidence": [],
+      "source_sha256": "c7aa461bff5e78e097552b16fcb20d33b89944d4ead45ec72fe1f83e24d2611d",
+      "terminal_fixture_ids": [],
+      "implementation_owner": "src/dragon_tiger",
+      "terminal_validation": "Not yet source-witnessed for this build",
+      "next_evidence": "Independent ordinary witness for this exact target/action/outcome/configuration",
+      "terminal_state": "open",
+      "implementation_digest": null,
+      "verifier": []
+    },
+    {
+      "case_id": "dragon-tiger.suited_tie.suited-tie-outcome",
+      "game_id": "dragon-tiger",
+      "variant_id": "dragon-tiger.usd-standard.9a7ef72b",
+      "requirement_ids": [
+        "DT.suited_tie.suited-tie-outcome"
+      ],
+      "priority": "P1",
+      "behavioral_group": "suited",
+      "observation_mode": "normal-demo",
+      "closure": "open",
+      "initial_state": "USD enabled four-target standard table; ownchiproster.50/1/2/5/25/100/500",
+      "actions": "suited-tie-outcome",
+      "observed_outcome": null,
+      "evidence": [],
+      "source_sha256": "c7aa461bff5e78e097552b16fcb20d33b89944d4ead45ec72fe1f83e24d2611d",
+      "terminal_fixture_ids": [],
+      "implementation_owner": "src/dragon_tiger",
+      "terminal_validation": "Not yet source-witnessed for this build",
+      "next_evidence": "Independent ordinary witness for this exact target/action/outcome/configuration",
+      "terminal_state": "open",
+      "implementation_digest": null,
+      "verifier": []
+    },
+    {
+      "case_id": "dragon-tiger.suited_tie.disconnect-before-deal",
+      "game_id": "dragon-tiger",
+      "variant_id": "dragon-tiger.usd-standard.9a7ef72b",
+      "requirement_ids": [
+        "DT.suited_tie.disconnect-before-deal"
+      ],
+      "priority": "P1",
+      "behavioral_group": "disconnect",
+      "observation_mode": "normal-demo",
+      "closure": "open",
+      "initial_state": "USD enabled four-target standard table; ownchiproster.50/1/2/5/25/100/500",
+      "actions": "disconnect-before-deal",
+      "observed_outcome": null,
+      "evidence": [],
+      "source_sha256": "c7aa461bff5e78e097552b16fcb20d33b89944d4ead45ec72fe1f83e24d2611d",
+      "terminal_fixture_ids": [],
+      "implementation_owner": "src/dragon_tiger",
+      "terminal_validation": "Not yet source-witnessed for this build",
+      "next_evidence": "Independent ordinary witness for this exact target/action/outcome/configuration",
+      "terminal_state": "open",
+      "implementation_digest": null,
+      "verifier": []
+    },
+    {
+      "case_id": "dragon-tiger.suited_tie.disconnect-after-deal",
+      "game_id": "dragon-tiger",
+      "variant_id": "dragon-tiger.usd-standard.9a7ef72b",
+      "requirement_ids": [
+        "DT.suited_tie.disconnect-after-deal"
+      ],
+      "priority": "P1",
+      "behavioral_group": "disconnect",
+      "observation_mode": "normal-demo",
+      "closure": "open",
+      "initial_state": "USD enabled four-target standard table; ownchiproster.50/1/2/5/25/100/500",
+      "actions": "disconnect-after-deal",
+      "observed_outcome": null,
+      "evidence": [],
+      "source_sha256": "c7aa461bff5e78e097552b16fcb20d33b89944d4ead45ec72fe1f83e24d2611d",
+      "terminal_fixture_ids": [],
+      "implementation_owner": "src/dragon_tiger",
+      "terminal_validation": "Not yet source-witnessed for this build",
+      "next_evidence": "Independent ordinary witness for this exact target/action/outcome/configuration",
+      "terminal_state": "open",
+      "implementation_digest": null,
+      "verifier": []
+    },
+    {
+      "case_id": "dragon-tiger.suited_tie.working-off",
+      "game_id": "dragon-tiger",
+      "variant_id": "dragon-tiger.usd-standard.9a7ef72b",
+      "requirement_ids": [
+        "DT.suited_tie.working-off"
+      ],
+      "priority": "P1",
+      "behavioral_group": "working",
+      "observation_mode": "official-description",
+      "closure": "open",
+      "initial_state": "USD enabled four-target standard table; ownchiproster.50/1/2/5/25/100/500",
+      "actions": "working-off",
+      "observed_outcome": null,
+      "evidence": [],
+      "source_sha256": "c7aa461bff5e78e097552b16fcb20d33b89944d4ead45ec72fe1f83e24d2611d",
+      "terminal_fixture_ids": [],
+      "implementation_owner": "src/dragon_tiger",
+      "terminal_validation": "Not yet source-witnessed for this build",
+      "next_evidence": "Independent ordinary witness for this exact target/action/outcome/configuration",
+      "terminal_state": "open",
+      "implementation_digest": null,
+      "verifier": []
+    },
+    {
+      "case_id": "dragon-tiger.suited_tie.contract-carry",
+      "game_id": "dragon-tiger",
+      "variant_id": "dragon-tiger.usd-standard.9a7ef72b",
+      "requirement_ids": [
+        "DT.suited_tie.contract-carry"
+      ],
+      "priority": "P1",
+      "behavioral_group": "contract",
+      "observation_mode": "official-description",
+      "closure": "open",
+      "initial_state": "USD enabled four-target standard table; ownchiproster.50/1/2/5/25/100/500",
+      "actions": "contract-carry",
+      "observed_outcome": null,
+      "evidence": [],
+      "source_sha256": "c7aa461bff5e78e097552b16fcb20d33b89944d4ead45ec72fe1f83e24d2611d",
+      "terminal_fixture_ids": [],
+      "implementation_owner": "src/dragon_tiger",
+      "terminal_validation": "Not yet source-witnessed for this build",
+      "next_evidence": "Independent ordinary witness for this exact target/action/outcome/configuration",
+      "terminal_state": "open",
+      "implementation_digest": null,
+      "verifier": []
+    },
+    {
+      "case_id": "dragon-tiger.rules.rank-order",
+      "game_id": "dragon-tiger",
+      "variant_id": "dragon-tiger.usd-standard.9a7ef72b",
+      "requirement_ids": [
+        "DT.rules.rank-order"
+      ],
+      "priority": "P1",
+      "behavioral_group": "rank",
+      "observation_mode": "official-description",
+      "closure": "open",
+      "initial_state": "USD enabled four-target standard table; ownchiproster.50/1/2/5/25/100/500",
+      "actions": "rank-order",
+      "observed_outcome": null,
+      "evidence": [],
+      "source_sha256": "c7aa461bff5e78e097552b16fcb20d33b89944d4ead45ec72fe1f83e24d2611d",
+      "terminal_fixture_ids": [],
+      "implementation_owner": "src/dragon_tiger",
+      "terminal_validation": "Not yet source-witnessed for this build",
+      "next_evidence": "Independent ordinary witness for this exact target/action/outcome/configuration",
+      "terminal_state": "open",
+      "implementation_digest": null,
+      "verifier": []
+    },
+    {
+      "case_id": "dragon-tiger.rules.shoe-eight-decks",
+      "game_id": "dragon-tiger",
+      "variant_id": "dragon-tiger.usd-standard.9a7ef72b",
+      "requirement_ids": [
+        "DT.rules.shoe-eight-decks"
+      ],
+      "priority": "P1",
+      "behavioral_group": "shoe",
+      "observation_mode": "official-description",
+      "closure": "open",
+      "initial_state": "USD enabled four-target standard table; ownchiproster.50/1/2/5/25/100/500",
+      "actions": "shoe-eight-decks",
+      "observed_outcome": null,
+      "evidence": [],
+      "source_sha256": "c7aa461bff5e78e097552b16fcb20d33b89944d4ead45ec72fe1f83e24d2611d",
+      "terminal_fixture_ids": [],
+      "implementation_owner": "src/dragon_tiger",
+      "terminal_validation": "Not yet source-witnessed for this build",
+      "next_evidence": "Independent ordinary witness for this exact target/action/outcome/configuration",
+      "terminal_state": "open",
+      "implementation_digest": null,
+      "verifier": []
+    },
+    {
+      "case_id": "dragon-tiger.rules.limits",
+      "game_id": "dragon-tiger",
+      "variant_id": "dragon-tiger.usd-standard.9a7ef72b",
+      "requirement_ids": [
+        "DT.rules.limits"
+      ],
+      "priority": "P1",
+      "behavioral_group": "limits",
+      "observation_mode": "official-description",
+      "closure": "open",
+      "initial_state": "USD enabled four-target standard table; ownchiproster.50/1/2/5/25/100/500",
+      "actions": "limits",
+      "observed_outcome": null,
+      "evidence": [],
+      "source_sha256": "c7aa461bff5e78e097552b16fcb20d33b89944d4ead45ec72fe1f83e24d2611d",
+      "terminal_fixture_ids": [],
+      "implementation_owner": "src/dragon_tiger",
+      "terminal_validation": "Not yet source-witnessed for this build",
+      "next_evidence": "Independent ordinary witness for this exact target/action/outcome/configuration",
+      "terminal_state": "open",
+      "implementation_digest": null,
+      "verifier": []
+    },
+    {
+      "case_id": "dragon-tiger.rules.tie-half-return",
+      "game_id": "dragon-tiger",
+      "variant_id": "dragon-tiger.usd-standard.9a7ef72b",
+      "requirement_ids": [
+        "DT.rules.tie-half-return"
+      ],
+      "priority": "P0",
+      "behavioral_group": "tie",
+      "observation_mode": "official-description",
+      "closure": "open",
+      "initial_state": "USD enabled four-target standard table; ownchiproster.50/1/2/5/25/100/500",
+      "actions": "tie-half-return",
+      "observed_outcome": null,
+      "evidence": [],
+      "source_sha256": "c7aa461bff5e78e097552b16fcb20d33b89944d4ead45ec72fe1f83e24d2611d",
+      "terminal_fixture_ids": [],
+      "implementation_owner": "src/dragon_tiger",
+      "terminal_validation": "Not yet source-witnessed for this build",
+      "next_evidence": "Independent ordinary witness for this exact target/action/outcome/configuration",
+      "terminal_state": "open",
+      "implementation_digest": null,
+      "verifier": []
+    },
+    {
+      "case_id": "dragon-tiger.rules.payouts",
+      "game_id": "dragon-tiger",
+      "variant_id": "dragon-tiger.usd-standard.9a7ef72b",
+      "requirement_ids": [
+        "DT.rules.payouts"
+      ],
+      "priority": "P1",
+      "behavioral_group": "payouts",
+      "observation_mode": "official-description",
+      "closure": "open",
+      "initial_state": "USD enabled four-target standard table; ownchiproster.50/1/2/5/25/100/500",
+      "actions": "payouts",
+      "observed_outcome": null,
+      "evidence": [],
+      "source_sha256": "c7aa461bff5e78e097552b16fcb20d33b89944d4ead45ec72fe1f83e24d2611d",
+      "terminal_fixture_ids": [],
+      "implementation_owner": "src/dragon_tiger",
+      "terminal_validation": "Not yet source-witnessed for this build",
+      "next_evidence": "Independent ordinary witness for this exact target/action/outcome/configuration",
+      "terminal_state": "open",
+      "implementation_digest": null,
+      "verifier": []
+    },
+    {
+      "case_id": "dragon-tiger.rules.tie-also-on-suited",
+      "game_id": "dragon-tiger",
+      "variant_id": "dragon-tiger.usd-standard.9a7ef72b",
+      "requirement_ids": [
+        "DT.rules.tie-also-on-suited"
+      ],
+      "priority": "P1",
+      "behavioral_group": "tie",
+      "observation_mode": "static-inference",
+      "closure": "open",
+      "initial_state": "USD enabled four-target standard table; ownchiproster.50/1/2/5/25/100/500",
+      "actions": "tie-also-on-suited",
+      "observed_outcome": null,
+      "evidence": [],
+      "source_sha256": "c7aa461bff5e78e097552b16fcb20d33b89944d4ead45ec72fe1f83e24d2611d",
+      "terminal_fixture_ids": [],
+      "implementation_owner": "src/dragon_tiger",
+      "terminal_validation": "Not yet source-witnessed for this build",
+      "next_evidence": "Independent ordinary witness for this exact target/action/outcome/configuration",
+      "terminal_state": "open",
+      "implementation_digest": null,
+      "verifier": []
+    },
+    {
+      "case_id": "dragon-tiger.rules.cut-card-104",
+      "game_id": "dragon-tiger",
+      "variant_id": "dragon-tiger.usd-standard.9a7ef72b",
+      "requirement_ids": [
+        "DT.rules.cut-card-104"
+      ],
+      "priority": "P1",
+      "behavioral_group": "cut",
+      "observation_mode": "static-inference",
+      "closure": "open",
+      "initial_state": "USD enabled four-target standard table; ownchiproster.50/1/2/5/25/100/500",
+      "actions": "cut-card-104",
+      "observed_outcome": null,
+      "evidence": [],
+      "source_sha256": "c7aa461bff5e78e097552b16fcb20d33b89944d4ead45ec72fe1f83e24d2611d",
+      "terminal_fixture_ids": [],
+      "implementation_owner": "src/dragon_tiger",
+      "terminal_validation": "Not yet source-witnessed for this build",
+      "next_evidence": "Independent ordinary witness for this exact target/action/outcome/configuration",
+      "terminal_state": "open",
+      "implementation_digest": null,
+      "verifier": []
+    },
+    {
+      "case_id": "dragon-tiger.journey.age-consent-launch",
+      "game_id": "dragon-tiger",
+      "variant_id": "dragon-tiger.usd-standard.9a7ef72b",
+      "requirement_ids": [
+        "DT.journey.age-consent-launch"
+      ],
+      "priority": "P1",
+      "behavioral_group": "age",
+      "observation_mode": "normal-demo",
+      "closure": "open",
+      "initial_state": "USD enabled four-target standard table; ownchiproster.50/1/2/5/25/100/500",
+      "actions": "age-consent-launch",
+      "observed_outcome": null,
+      "evidence": [],
+      "source_sha256": "c7aa461bff5e78e097552b16fcb20d33b89944d4ead45ec72fe1f83e24d2611d",
+      "terminal_fixture_ids": [],
+      "implementation_owner": "src/dragon_tiger",
+      "terminal_validation": "Not yet source-witnessed for this build",
+      "next_evidence": "Independent ordinary witness for this exact target/action/outcome/configuration",
+      "terminal_state": "open",
+      "implementation_digest": null,
+      "verifier": []
+    },
+    {
+      "case_id": "dragon-tiger.journey.actual-iframe-cdn",
+      "game_id": "dragon-tiger",
+      "variant_id": "dragon-tiger.usd-standard.9a7ef72b",
+      "requirement_ids": [
+        "DT.journey.actual-iframe-cdn"
+      ],
+      "priority": "P1",
+      "behavioral_group": "actual",
+      "observation_mode": "normal-demo",
+      "closure": "verified",
+      "initial_state": "USD enabled four-target standard table; ownchiproster.50/1/2/5/25/100/500",
+      "actions": "actual-iframe-cdn",
+      "observed_outcome": "Scoped four100c targets; owned fresh10\u219211 Tiger7S/9S with literal0/200/0/0 returns; transport and visible recovery reconcile99800c; REBET visible. No subsequent browser repeat/undo claimed.",
+      "evidence": [
+        "games/validation/catalog-comparison/dragon-tiger-tiger-evidence.json"
+      ],
+      "source_sha256": "c7aa461bff5e78e097552b16fcb20d33b89944d4ead45ec72fe1f83e24d2611d",
+      "terminal_fixture_ids": [
+        "ordinary-four-target-tiger-nine-9a7ef72b"
+      ],
+      "implementation_owner": "src/dragon_tiger",
+      "terminal_validation": "206namedtests,108actualREAprocesses,874renderedchecks,48PTY; four current Tiger normal/reduced64/132 journeys and actual SGR readbacks pass",
+      "next_evidence": null,
+      "terminal_state": "verified-scoped-native-adaptation",
+      "implementation_digest": "d621e1782cbfdf95fd4e61f47eec11f40c385be22e8c29e38945e27a2997c7af",
+      "verifier": [
+        "tests/dragon_tiger.rs::ordinary_tiger_nine_literal_receipts_keyboard_journey_and_finite_replay",
+        "research/evidence/catalog-comparison/dragon-tiger-tiger-ordinary-v6/verify-tiger.py"
+      ],
+      "candidate_validation": "../validation/index.json"
+    },
+    {
+      "case_id": "dragon-tiger.journey.scene-target-identity",
+      "game_id": "dragon-tiger",
+      "variant_id": "dragon-tiger.usd-standard.9a7ef72b",
+      "requirement_ids": [
+        "DT.journey.scene-target-identity"
+      ],
+      "priority": "P1",
+      "behavioral_group": "scene",
+      "observation_mode": "normal-demo",
+      "closure": "verified",
+      "initial_state": "USD enabled four-target standard table; ownchiproster.50/1/2/5/25/100/500",
+      "actions": "scene-target-identity",
+      "observed_outcome": "Scoped four100c targets; owned fresh10\u219211 Tiger7S/9S with literal0/200/0/0 returns; transport and visible recovery reconcile99800c; REBET visible. No subsequent browser repeat/undo claimed.",
+      "evidence": [
+        "games/validation/catalog-comparison/dragon-tiger-tiger-evidence.json"
+      ],
+      "source_sha256": "c7aa461bff5e78e097552b16fcb20d33b89944d4ead45ec72fe1f83e24d2611d",
+      "terminal_fixture_ids": [
+        "ordinary-four-target-tiger-nine-9a7ef72b"
+      ],
+      "implementation_owner": "src/dragon_tiger",
+      "terminal_validation": "206namedtests,108actualREAprocesses,874renderedchecks,48PTY; four current Tiger normal/reduced64/132 journeys and actual SGR readbacks pass",
+      "next_evidence": null,
+      "terminal_state": "verified-scoped-native-adaptation",
+      "implementation_digest": "d621e1782cbfdf95fd4e61f47eec11f40c385be22e8c29e38945e27a2997c7af",
+      "verifier": [
+        "tests/dragon_tiger.rs::ordinary_tiger_nine_literal_receipts_keyboard_journey_and_finite_replay",
+        "research/evidence/catalog-comparison/dragon-tiger-tiger-ordinary-v6/verify-tiger.py"
+      ],
+      "candidate_validation": "../validation/index.json"
+    },
+    {
+      "case_id": "dragon-tiger.journey.face-down-deal",
+      "game_id": "dragon-tiger",
+      "variant_id": "dragon-tiger.usd-standard.9a7ef72b",
+      "requirement_ids": [
+        "DT.journey.face-down-deal"
+      ],
+      "priority": "P1",
+      "behavioral_group": "face",
+      "observation_mode": "normal-demo",
+      "closure": "verified",
+      "initial_state": "USD enabled four-target standard table; ownchiproster.50/1/2/5/25/100/500",
+      "actions": "face-down-deal",
+      "observed_outcome": "Scoped four100c targets; owned fresh10\u219211 Tiger7S/9S with literal0/200/0/0 returns; transport and visible recovery reconcile99800c; REBET visible. No subsequent browser repeat/undo claimed.",
+      "evidence": [
+        "games/validation/catalog-comparison/dragon-tiger-tiger-evidence.json"
+      ],
+      "source_sha256": "c7aa461bff5e78e097552b16fcb20d33b89944d4ead45ec72fe1f83e24d2611d",
+      "terminal_fixture_ids": [
+        "ordinary-four-target-tiger-nine-9a7ef72b"
+      ],
+      "implementation_owner": "src/dragon_tiger",
+      "terminal_validation": "206namedtests,108actualREAprocesses,874renderedchecks,48PTY; four current Tiger normal/reduced64/132 journeys and actual SGR readbacks pass",
+      "next_evidence": null,
+      "terminal_state": "verified-scoped-native-adaptation",
+      "implementation_digest": "d621e1782cbfdf95fd4e61f47eec11f40c385be22e8c29e38945e27a2997c7af",
+      "verifier": [
+        "tests/dragon_tiger.rs::ordinary_tiger_nine_literal_receipts_keyboard_journey_and_finite_replay",
+        "research/evidence/catalog-comparison/dragon-tiger-tiger-ordinary-v6/verify-tiger.py"
+      ],
+      "candidate_validation": "../validation/index.json"
+    },
+    {
+      "case_id": "dragon-tiger.journey.dragon-before-tiger",
+      "game_id": "dragon-tiger",
+      "variant_id": "dragon-tiger.usd-standard.9a7ef72b",
+      "requirement_ids": [
+        "DT.journey.dragon-before-tiger"
+      ],
+      "priority": "P1",
+      "behavioral_group": "dragon",
+      "observation_mode": "normal-demo",
+      "closure": "verified",
+      "initial_state": "USD enabled four-target standard table; ownchiproster.50/1/2/5/25/100/500",
+      "actions": "dragon-before-tiger",
+      "observed_outcome": "Scoped four100c targets; owned fresh10\u219211 Tiger7S/9S with literal0/200/0/0 returns; transport and visible recovery reconcile99800c; REBET visible. No subsequent browser repeat/undo claimed.",
+      "evidence": [
+        "games/validation/catalog-comparison/dragon-tiger-tiger-evidence.json"
+      ],
+      "source_sha256": "c7aa461bff5e78e097552b16fcb20d33b89944d4ead45ec72fe1f83e24d2611d",
+      "terminal_fixture_ids": [
+        "ordinary-four-target-tiger-nine-9a7ef72b"
+      ],
+      "implementation_owner": "src/dragon_tiger",
+      "terminal_validation": "206namedtests,108actualREAprocesses,874renderedchecks,48PTY; four current Tiger normal/reduced64/132 journeys and actual SGR readbacks pass",
+      "next_evidence": null,
+      "terminal_state": "verified-scoped-native-adaptation",
+      "implementation_digest": "d621e1782cbfdf95fd4e61f47eec11f40c385be22e8c29e38945e27a2997c7af",
+      "verifier": [
+        "tests/dragon_tiger.rs::ordinary_tiger_nine_literal_receipts_keyboard_journey_and_finite_replay",
+        "research/evidence/catalog-comparison/dragon-tiger-tiger-ordinary-v6/verify-tiger.py"
+      ],
+      "candidate_validation": "../validation/index.json"
+    },
+    {
+      "case_id": "dragon-tiger.journey.camera-transition",
+      "game_id": "dragon-tiger",
+      "variant_id": "dragon-tiger.usd-standard.9a7ef72b",
+      "requirement_ids": [
+        "DT.journey.camera-transition"
+      ],
+      "priority": "P1",
+      "behavioral_group": "camera",
+      "observation_mode": "normal-demo",
+      "closure": "verified",
+      "initial_state": "USD enabled four-target standard table; ownchiproster.50/1/2/5/25/100/500",
+      "actions": "camera-transition",
+      "observed_outcome": "Scoped four100c targets; owned fresh10\u219211 Tiger7S/9S with literal0/200/0/0 returns; transport and visible recovery reconcile99800c; REBET visible. No subsequent browser repeat/undo claimed.",
+      "evidence": [
+        "games/validation/catalog-comparison/dragon-tiger-tiger-evidence.json"
+      ],
+      "source_sha256": "c7aa461bff5e78e097552b16fcb20d33b89944d4ead45ec72fe1f83e24d2611d",
+      "terminal_fixture_ids": [
+        "ordinary-four-target-tiger-nine-9a7ef72b"
+      ],
+      "implementation_owner": "src/dragon_tiger",
+      "terminal_validation": "206namedtests,108actualREAprocesses,874renderedchecks,48PTY; four current Tiger normal/reduced64/132 journeys and actual SGR readbacks pass",
+      "next_evidence": null,
+      "terminal_state": "verified-scoped-native-adaptation",
+      "implementation_digest": "d621e1782cbfdf95fd4e61f47eec11f40c385be22e8c29e38945e27a2997c7af",
+      "verifier": [
+        "tests/dragon_tiger.rs::ordinary_tiger_nine_literal_receipts_keyboard_journey_and_finite_replay",
+        "research/evidence/catalog-comparison/dragon-tiger-tiger-ordinary-v6/verify-tiger.py"
+      ],
+      "candidate_validation": "../validation/index.json"
+    },
+    {
+      "case_id": "dragon-tiger.journey.winning-highlight",
+      "game_id": "dragon-tiger",
+      "variant_id": "dragon-tiger.usd-standard.9a7ef72b",
+      "requirement_ids": [
+        "DT.journey.winning-highlight"
+      ],
+      "priority": "P1",
+      "behavioral_group": "winning",
+      "observation_mode": "normal-demo",
+      "closure": "verified",
+      "initial_state": "USD enabled four-target standard table; ownchiproster.50/1/2/5/25/100/500",
+      "actions": "winning-highlight",
+      "observed_outcome": "Scoped four100c targets; owned fresh10\u219211 Tiger7S/9S with literal0/200/0/0 returns; transport and visible recovery reconcile99800c; REBET visible. No subsequent browser repeat/undo claimed.",
+      "evidence": [
+        "games/validation/catalog-comparison/dragon-tiger-tiger-evidence.json"
+      ],
+      "source_sha256": "c7aa461bff5e78e097552b16fcb20d33b89944d4ead45ec72fe1f83e24d2611d",
+      "terminal_fixture_ids": [
+        "ordinary-four-target-tiger-nine-9a7ef72b"
+      ],
+      "implementation_owner": "src/dragon_tiger",
+      "terminal_validation": "206namedtests,108actualREAprocesses,874renderedchecks,48PTY; four current Tiger normal/reduced64/132 journeys and actual SGR readbacks pass",
+      "next_evidence": null,
+      "terminal_state": "verified-scoped-native-adaptation",
+      "implementation_digest": "d621e1782cbfdf95fd4e61f47eec11f40c385be22e8c29e38945e27a2997c7af",
+      "verifier": [
+        "tests/dragon_tiger.rs::ordinary_tiger_nine_literal_receipts_keyboard_journey_and_finite_replay",
+        "research/evidence/catalog-comparison/dragon-tiger-tiger-ordinary-v6/verify-tiger.py"
+      ],
+      "candidate_validation": "../validation/index.json"
+    },
+    {
+      "case_id": "dragon-tiger.journey.restored-deal-rebet-undo",
+      "game_id": "dragon-tiger",
+      "variant_id": "dragon-tiger.usd-standard.9a7ef72b",
+      "requirement_ids": [
+        "DT.journey.restored-deal-rebet-undo"
+      ],
+      "priority": "P1",
+      "behavioral_group": "restored",
+      "observation_mode": "normal-demo",
+      "closure": "verified",
+      "initial_state": "USD enabled four-target standard table; ownchiproster.50/1/2/5/25/100/500",
+      "actions": "restored-deal-rebet-undo",
+      "observed_outcome": "Scoped two ordinary100c four-target books: Tiger3D/JS then Dragon9C/6S; centreREBET reserves only, undo refunds, separateDEAL owns fresh secondround, everytargetdouble100\u2192200/undo200\u2192100; final99600c. Sourcebrushrefund/shuffle onlypartial.",
+      "evidence": [
+        "games/validation/catalog-comparison/dragon-tiger-controls-evidence.json"
+      ],
+      "source_sha256": "c7aa461bff5e78e097552b16fcb20d33b89944d4ead45ec72fe1f83e24d2611d",
+      "terminal_fixture_ids": [
+        "ordinary-controls-tiger-dragon-journey-9a7ef72b"
+      ],
+      "implementation_owner": "src/dragon_tiger",
+      "terminal_validation": "17Dragon tests within239package tests; four actual normal/reduced64/132 controls journeys;48 independent phase/receipt checks; fullvisual fidelity fails/open",
+      "next_evidence": null,
+      "terminal_state": "verified-scoped-native-adaptation",
+      "implementation_digest": "d621e1782cbfdf95fd4e61f47eec11f40c385be22e8c29e38945e27a2997c7af",
+      "verifier": [
+        "research/evidence/catalog-comparison/dragon-tiger-controls-ordinary-v1/verify-controls.py",
+        "tests/dragon_tiger.rs::ordinary_two_round_space_rebet_undo_double_journey_preserves_every_target_and_receipt"
+      ],
+      "candidate_validation": "../validation/index.json"
+    },
+    {
+      "case_id": "dragon-tiger.journey.free-hand",
+      "game_id": "dragon-tiger",
+      "variant_id": "dragon-tiger.usd-standard.9a7ef72b",
+      "requirement_ids": [
+        "DT.journey.free-hand"
+      ],
+      "priority": "P1",
+      "behavioral_group": "free",
+      "observation_mode": "normal-demo",
+      "closure": "open",
+      "initial_state": "USD enabled four-target standard table; ownchiproster.50/1/2/5/25/100/500",
+      "actions": "free-hand",
+      "observed_outcome": null,
+      "evidence": [],
+      "source_sha256": "c7aa461bff5e78e097552b16fcb20d33b89944d4ead45ec72fe1f83e24d2611d",
+      "terminal_fixture_ids": [],
+      "implementation_owner": "src/dragon_tiger",
+      "terminal_validation": "Not yet source-witnessed for this build",
+      "next_evidence": "Independent ordinary witness for this exact target/action/outcome/configuration",
+      "terminal_state": "open",
+      "implementation_digest": null,
+      "verifier": []
+    },
+    {
+      "case_id": "dragon-tiger.journey.free-hand-batch",
+      "game_id": "dragon-tiger",
+      "variant_id": "dragon-tiger.usd-standard.9a7ef72b",
+      "requirement_ids": [
+        "DT.journey.free-hand-batch"
+      ],
+      "priority": "P1",
+      "behavioral_group": "free",
+      "observation_mode": "normal-demo",
+      "closure": "open",
+      "initial_state": "USD enabled four-target standard table; ownchiproster.50/1/2/5/25/100/500",
+      "actions": "free-hand-batch",
+      "observed_outcome": null,
+      "evidence": [],
+      "source_sha256": "c7aa461bff5e78e097552b16fcb20d33b89944d4ead45ec72fe1f83e24d2611d",
+      "terminal_fixture_ids": [],
+      "implementation_owner": "src/dragon_tiger",
+      "terminal_validation": "Not yet source-witnessed for this build",
+      "next_evidence": "Independent ordinary witness for this exact target/action/outcome/configuration",
+      "terminal_state": "open",
+      "implementation_digest": null,
+      "verifier": []
+    },
+    {
+      "case_id": "dragon-tiger.journey.shuffle",
+      "game_id": "dragon-tiger",
+      "variant_id": "dragon-tiger.usd-standard.9a7ef72b",
+      "requirement_ids": [
+        "DT.journey.shuffle"
+      ],
+      "priority": "P1",
+      "behavioral_group": "shuffle",
+      "observation_mode": "normal-demo",
+      "closure": "open",
+      "initial_state": "USD enabled four-target standard table; ownchiproster.50/1/2/5/25/100/500",
+      "actions": "shuffle",
+      "observed_outcome": null,
+      "evidence": [],
+      "source_sha256": "c7aa461bff5e78e097552b16fcb20d33b89944d4ead45ec72fe1f83e24d2611d",
+      "terminal_fixture_ids": [],
+      "implementation_owner": "src/dragon_tiger",
+      "terminal_validation": "Not yet source-witnessed for this build",
+      "next_evidence": "Independent ordinary witness for this exact target/action/outcome/configuration",
+      "terminal_state": "open",
+      "implementation_digest": null,
+      "verifier": [],
+      "partial_observation": "Source brush refunded400c and submittedShuffleShoe98\u2192ownedShoeShuffled99; continuousframesstopduringanimation. Native xrefund-only; fullshuffle/burn/restoredready remainsopen.",
+      "partial_evidence": [
+        "games/validation/catalog-comparison/dragon-tiger-controls-evidence.json"
+      ]
+    },
+    {
+      "case_id": "dragon-tiger.journey.shuffle-skip",
+      "game_id": "dragon-tiger",
+      "variant_id": "dragon-tiger.usd-standard.9a7ef72b",
+      "requirement_ids": [
+        "DT.journey.shuffle-skip"
+      ],
+      "priority": "P1",
+      "behavioral_group": "shuffle",
+      "observation_mode": "normal-demo",
+      "closure": "open",
+      "initial_state": "USD enabled four-target standard table; ownchiproster.50/1/2/5/25/100/500",
+      "actions": "shuffle-skip",
+      "observed_outcome": null,
+      "evidence": [],
+      "source_sha256": "c7aa461bff5e78e097552b16fcb20d33b89944d4ead45ec72fe1f83e24d2611d",
+      "terminal_fixture_ids": [],
+      "implementation_owner": "src/dragon_tiger",
+      "terminal_validation": "Not yet source-witnessed for this build",
+      "next_evidence": "Independent ordinary witness for this exact target/action/outcome/configuration",
+      "terminal_state": "open",
+      "implementation_digest": null,
+      "verifier": []
+    },
+    {
+      "case_id": "dragon-tiger.journey.manual-cut",
+      "game_id": "dragon-tiger",
+      "variant_id": "dragon-tiger.usd-standard.9a7ef72b",
+      "requirement_ids": [
+        "DT.journey.manual-cut"
+      ],
+      "priority": "P1",
+      "behavioral_group": "manual",
+      "observation_mode": "normal-demo",
+      "closure": "open",
+      "initial_state": "USD enabled four-target standard table; ownchiproster.50/1/2/5/25/100/500",
+      "actions": "manual-cut",
+      "observed_outcome": null,
+      "evidence": [],
+      "source_sha256": "c7aa461bff5e78e097552b16fcb20d33b89944d4ead45ec72fe1f83e24d2611d",
+      "terminal_fixture_ids": [],
+      "implementation_owner": "src/dragon_tiger",
+      "terminal_validation": "Not yet source-witnessed for this build",
+      "next_evidence": "Independent ordinary witness for this exact target/action/outcome/configuration",
+      "terminal_state": "open",
+      "implementation_digest": null,
+      "verifier": []
+    },
+    {
+      "case_id": "dragon-tiger.journey.automatic-cut",
+      "game_id": "dragon-tiger",
+      "variant_id": "dragon-tiger.usd-standard.9a7ef72b",
+      "requirement_ids": [
+        "DT.journey.automatic-cut"
+      ],
+      "priority": "P1",
+      "behavioral_group": "automatic",
+      "observation_mode": "normal-demo",
+      "closure": "open",
+      "initial_state": "USD enabled four-target standard table; ownchiproster.50/1/2/5/25/100/500",
+      "actions": "automatic-cut",
+      "observed_outcome": null,
+      "evidence": [],
+      "source_sha256": "c7aa461bff5e78e097552b16fcb20d33b89944d4ead45ec72fe1f83e24d2611d",
+      "terminal_fixture_ids": [],
+      "implementation_owner": "src/dragon_tiger",
+      "terminal_validation": "Not yet source-witnessed for this build",
+      "next_evidence": "Independent ordinary witness for this exact target/action/outcome/configuration",
+      "terminal_state": "open",
+      "implementation_digest": null,
+      "verifier": []
+    },
+    {
+      "case_id": "dragon-tiger.journey.settings",
+      "game_id": "dragon-tiger",
+      "variant_id": "dragon-tiger.usd-standard.9a7ef72b",
+      "requirement_ids": [
+        "DT.journey.settings"
+      ],
+      "priority": "P1",
+      "behavioral_group": "settings",
+      "observation_mode": "normal-demo",
+      "closure": "open",
+      "initial_state": "USD enabled four-target standard table; ownchiproster.50/1/2/5/25/100/500",
+      "actions": "settings",
+      "observed_outcome": null,
+      "evidence": [],
+      "source_sha256": "c7aa461bff5e78e097552b16fcb20d33b89944d4ead45ec72fe1f83e24d2611d",
+      "terminal_fixture_ids": [],
+      "implementation_owner": "src/dragon_tiger",
+      "terminal_validation": "Not yet source-witnessed for this build",
+      "next_evidence": "Independent ordinary witness for this exact target/action/outcome/configuration",
+      "terminal_state": "open",
+      "implementation_digest": null,
+      "verifier": []
+    },
+    {
+      "case_id": "dragon-tiger.journey.sound",
+      "game_id": "dragon-tiger",
+      "variant_id": "dragon-tiger.usd-standard.9a7ef72b",
+      "requirement_ids": [
+        "DT.journey.sound"
+      ],
+      "priority": "P1",
+      "behavioral_group": "sound",
+      "observation_mode": "normal-demo",
+      "closure": "open",
+      "initial_state": "USD enabled four-target standard table; ownchiproster.50/1/2/5/25/100/500",
+      "actions": "sound",
+      "observed_outcome": null,
+      "evidence": [],
+      "source_sha256": "c7aa461bff5e78e097552b16fcb20d33b89944d4ead45ec72fe1f83e24d2611d",
+      "terminal_fixture_ids": [],
+      "implementation_owner": "src/dragon_tiger",
+      "terminal_validation": "Not yet source-witnessed for this build",
+      "next_evidence": "Independent ordinary witness for this exact target/action/outcome/configuration",
+      "terminal_state": "open",
+      "implementation_digest": null,
+      "verifier": []
+    },
+    {
+      "case_id": "dragon-tiger.journey.history",
+      "game_id": "dragon-tiger",
+      "variant_id": "dragon-tiger.usd-standard.9a7ef72b",
+      "requirement_ids": [
+        "DT.journey.history"
+      ],
+      "priority": "P1",
+      "behavioral_group": "history",
+      "observation_mode": "normal-demo",
+      "closure": "open",
+      "initial_state": "USD enabled four-target standard table; ownchiproster.50/1/2/5/25/100/500",
+      "actions": "history",
+      "observed_outcome": null,
+      "evidence": [],
+      "source_sha256": "c7aa461bff5e78e097552b16fcb20d33b89944d4ead45ec72fe1f83e24d2611d",
+      "terminal_fixture_ids": [],
+      "implementation_owner": "src/dragon_tiger",
+      "terminal_validation": "Not yet source-witnessed for this build",
+      "next_evidence": "Independent ordinary witness for this exact target/action/outcome/configuration",
+      "terminal_state": "open",
+      "implementation_digest": null,
+      "verifier": []
+    },
+    {
+      "case_id": "dragon-tiger.journey.full-roads",
+      "game_id": "dragon-tiger",
+      "variant_id": "dragon-tiger.usd-standard.9a7ef72b",
+      "requirement_ids": [
+        "DT.journey.full-roads"
+      ],
+      "priority": "P1",
+      "behavioral_group": "full",
+      "observation_mode": "normal-demo",
+      "closure": "open",
+      "initial_state": "USD enabled four-target standard table; ownchiproster.50/1/2/5/25/100/500",
+      "actions": "full-roads",
+      "observed_outcome": null,
+      "evidence": [],
+      "source_sha256": "c7aa461bff5e78e097552b16fcb20d33b89944d4ead45ec72fe1f83e24d2611d",
+      "terminal_fixture_ids": [],
+      "implementation_owner": "src/dragon_tiger",
+      "terminal_validation": "Not yet source-witnessed for this build",
+      "next_evidence": "Independent ordinary witness for this exact target/action/outcome/configuration",
+      "terminal_state": "open",
+      "implementation_digest": null,
+      "verifier": []
+    },
+    {
+      "case_id": "dragon-tiger.journey.probe-roads",
+      "game_id": "dragon-tiger",
+      "variant_id": "dragon-tiger.usd-standard.9a7ef72b",
+      "requirement_ids": [
+        "DT.journey.probe-roads"
+      ],
+      "priority": "P1",
+      "behavioral_group": "probe",
+      "observation_mode": "normal-demo",
+      "closure": "open",
+      "initial_state": "USD enabled four-target standard table; ownchiproster.50/1/2/5/25/100/500",
+      "actions": "probe-roads",
+      "observed_outcome": null,
+      "evidence": [],
+      "source_sha256": "c7aa461bff5e78e097552b16fcb20d33b89944d4ead45ec72fe1f83e24d2611d",
+      "terminal_fixture_ids": [],
+      "implementation_owner": "src/dragon_tiger",
+      "terminal_validation": "Not yet source-witnessed for this build",
+      "next_evidence": "Independent ordinary witness for this exact target/action/outcome/configuration",
+      "terminal_state": "open",
+      "implementation_digest": null,
+      "verifier": []
+    },
+    {
+      "case_id": "dragon-tiger.journey.road-language-score-mode",
+      "game_id": "dragon-tiger",
+      "variant_id": "dragon-tiger.usd-standard.9a7ef72b",
+      "requirement_ids": [
+        "DT.journey.road-language-score-mode"
+      ],
+      "priority": "P1",
+      "behavioral_group": "road",
+      "observation_mode": "normal-demo",
+      "closure": "open",
+      "initial_state": "USD enabled four-target standard table; ownchiproster.50/1/2/5/25/100/500",
+      "actions": "road-language-score-mode",
+      "observed_outcome": null,
+      "evidence": [],
+      "source_sha256": "c7aa461bff5e78e097552b16fcb20d33b89944d4ead45ec72fe1f83e24d2611d",
+      "terminal_fixture_ids": [],
+      "implementation_owner": "src/dragon_tiger",
+      "terminal_validation": "Not yet source-witnessed for this build",
+      "next_evidence": "Independent ordinary witness for this exact target/action/outcome/configuration",
+      "terminal_state": "open",
+      "implementation_digest": null,
+      "verifier": []
+    },
+    {
+      "case_id": "dragon-tiger.journey.reentry",
+      "game_id": "dragon-tiger",
+      "variant_id": "dragon-tiger.usd-standard.9a7ef72b",
+      "requirement_ids": [
+        "DT.journey.reentry"
+      ],
+      "priority": "P1",
+      "behavioral_group": "reentry",
+      "observation_mode": "normal-demo",
+      "closure": "open",
+      "initial_state": "USD enabled four-target standard table; ownchiproster.50/1/2/5/25/100/500",
+      "actions": "reentry",
+      "observed_outcome": null,
+      "evidence": [],
+      "source_sha256": "c7aa461bff5e78e097552b16fcb20d33b89944d4ead45ec72fe1f83e24d2611d",
+      "terminal_fixture_ids": [],
+      "implementation_owner": "src/dragon_tiger",
+      "terminal_validation": "Not yet source-witnessed for this build",
+      "next_evidence": "Independent ordinary witness for this exact target/action/outcome/configuration",
+      "terminal_state": "open",
+      "implementation_digest": null,
+      "verifier": []
+    },
+    {
+      "case_id": "dragon-tiger.journey.error-retry",
+      "game_id": "dragon-tiger",
+      "variant_id": "dragon-tiger.usd-standard.9a7ef72b",
+      "requirement_ids": [
+        "DT.journey.error-retry"
+      ],
+      "priority": "P1",
+      "behavioral_group": "error",
+      "observation_mode": "normal-demo",
+      "closure": "open",
+      "initial_state": "USD enabled four-target standard table; ownchiproster.50/1/2/5/25/100/500",
+      "actions": "error-retry",
+      "observed_outcome": null,
+      "evidence": [],
+      "source_sha256": "c7aa461bff5e78e097552b16fcb20d33b89944d4ead45ec72fe1f83e24d2611d",
+      "terminal_fixture_ids": [],
+      "implementation_owner": "src/dragon_tiger",
+      "terminal_validation": "Not yet source-witnessed for this build",
+      "next_evidence": "Independent ordinary witness for this exact target/action/outcome/configuration",
+      "terminal_state": "open",
+      "implementation_digest": null,
+      "verifier": []
+    },
+    {
+      "case_id": "dragon-tiger.journey.tutorial-enter-exit",
+      "game_id": "dragon-tiger",
+      "variant_id": "dragon-tiger.usd-standard.9a7ef72b",
+      "requirement_ids": [
+        "DT.journey.tutorial-enter-exit"
+      ],
+      "priority": "P1",
+      "behavioral_group": "tutorial",
+      "observation_mode": "normal-demo",
+      "closure": "open",
+      "initial_state": "USD enabled four-target standard table; ownchiproster.50/1/2/5/25/100/500",
+      "actions": "tutorial-enter-exit",
+      "observed_outcome": null,
+      "evidence": [],
+      "source_sha256": "c7aa461bff5e78e097552b16fcb20d33b89944d4ead45ec72fe1f83e24d2611d",
+      "terminal_fixture_ids": [],
+      "implementation_owner": "src/dragon_tiger",
+      "terminal_validation": "Not yet source-witnessed for this build",
+      "next_evidence": "Independent ordinary witness for this exact target/action/outcome/configuration",
+      "terminal_state": "open",
+      "implementation_digest": null,
+      "verifier": []
+    },
+    {
+      "case_id": "dragon-tiger.journey.capture-pty-parity",
+      "game_id": "dragon-tiger",
+      "variant_id": "dragon-tiger.usd-standard.9a7ef72b",
+      "requirement_ids": [
+        "DT.journey.capture-pty-parity"
+      ],
+      "priority": "P1",
+      "behavioral_group": "capture",
+      "observation_mode": "normal-demo",
+      "closure": "open",
+      "initial_state": "USD enabled four-target standard table; ownchiproster.50/1/2/5/25/100/500",
+      "actions": "capture-pty-parity",
+      "observed_outcome": null,
+      "evidence": [],
+      "source_sha256": "c7aa461bff5e78e097552b16fcb20d33b89944d4ead45ec72fe1f83e24d2611d",
+      "terminal_fixture_ids": [],
+      "implementation_owner": "src/dragon_tiger",
+      "terminal_validation": "Not yet source-witnessed for this build",
+      "next_evidence": "Independent ordinary witness for this exact target/action/outcome/configuration",
+      "terminal_state": "open",
+      "implementation_digest": null,
+      "verifier": []
+    }
+  ],
+  "terminal_binding_policy": {
+    "scope": "Only normal-demo cases supported by specific passed native assertions gain verified-capture-linked. Help, static, synthetic and unasserted per-leg/motion branches retain their capture classification without native closure.",
+    "candidate_digest": "d621e1782cbfdf95fd4e61f47eec11f40c385be22e8c29e38945e27a2997c7af",
+    "candidate_binding": "../validation/index.json",
+    "linked_cases": 35,
+    "total_cases": 135,
+    "capture_closure_unchanged": true
+  },
+  "source_build": "rngdragont.regular.9a7ef72b.js",
+  "source_sha256": "c7aa461bff5e78e097552b16fcb20d33b89944d4ead45ec72fe1f83e24d2611d",
+  "coverage_inheritance": "none; all original required IDs reset before closing this owned ordinary sequence",
+  "ordinary_journeys": 2,
+  "states": {
+    "capture": "partial: independent9a build has one Tiger journey plus source-linked two-roundTiger/DragonREBET-undo-doublejourney; shuffleinitiationonly",
+    "specification": "partial: captured controls and opposite winner mapped; fullgame open",
+    "terminal_validation": "named behavioral slices pass current frozen139process/239test package; independent actual phase/receipt review; visual fidelity fails/open",
+    "engine_integration": "deferred"
+  },
+  "candidate_validation": "../validation/index.json",
+  "input_digest": "d621e1782cbfdf95fd4e61f47eec11f40c385be22e8c29e38945e27a2997c7af"
+}

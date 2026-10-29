@@ -1,0 +1,22 @@
+   Compiling edge-table-server v0.1.0 (/home/edgedev/Projects/edge-worktrees/codex-lightning-baccarat/crates/edge-table-server)
+    Finished `test` profile [unoptimized] target(s) in 3.98s
+     Running tests/lightning_baccarat_statistics.rs (/home/edgedev/.cache/edge-targets/codex-lightning-baccarat/debug/deps/lightning_baccarat_statistics-fd888e9db0d97eee)
+
+running 1 test
+test unsupported_charges_are_refused_by_the_authored_rules_before_settlement ... FAILED
+
+failures:
+
+---- unsupported_charges_are_refused_by_the_authored_rules_before_settlement stdout ----
+
+thread 'unsupported_charges_are_refused_by_the_authored_rules_before_settlement' (1162247) panicked at crates/edge-table-server/tests/lightning_baccarat_statistics.rs:151:42:
+unsupported multiplier cannot enter pay: Object {"arcs": Number(3), "bead_road": Array [Array [Object {"ties": Number(0), "winner": String("player")}, Null, Null, Null, Null, Null]], "big_road": Array [Array [Object {"ties": Number(0), "winner": String("player")}, Null, Null, Null, Null, Null]], "charged_cards_seen": Number(3), "coups": Number(1), "coups_with_arc": Number(1), "highest_compound_charge": Number(2), "naturals": Number(1), "pairs": Object {"banker": Number(0), "player": Number(1)}, "shoe": Number(1), "wins": Object {"banker": Number(0), "player": Number(1), "tie": Number(0)}}
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+
+failures:
+    unsupported_charges_are_refused_by_the_authored_rules_before_settlement
+
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 7 filtered out; finished in 0.00s
+
+error: test failed, to rerun pass `-p edge-table-server --test lightning_baccarat_statistics`

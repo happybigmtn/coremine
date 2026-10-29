@@ -1,0 +1,21 @@
+// node hold.mjs ROLE HOLD_MS -- press and hold the DOM control ROLE with the read-only observer running;
+// prints wallet changes relative to the press (adapted from CM-36's hold.mjs)
+import fs from 'node:fs/promises';
+import { connect, attachGame, sleep, epoch } from './cdp.mjs';
+const [role, hold] = process.argv.slice(2);
+const c = await connect(); const G = await attachGame(c);
+await G.ev(await fs.readFile(new URL('./observer.js', import.meta.url), 'utf8'));
+await c.send('Input.dispatchMouseEvent', { type: 'mouseMoved', x: 700, y: 300 }, G.s); await sleep(2500); await G.ev('window.__crx.drain()');
+const p = await G.ev(`(()=>{const e=[...document.querySelectorAll('[data-role="${role}"]')].find(e=>{const r=e.getBoundingClientRect();return r.width>0&&r.top<innerHeight});const r=e.getBoundingClientRect();return [r.x+r.width/2,r.y+r.height/2]})()`);
+const x = p[0] + G.off.x, y = p[1] + G.off.y;
+await c.send('Input.dispatchMouseEvent', { type: 'mouseMoved', x, y }, G.s);
+const t0 = epoch();
+await c.send('Input.dispatchMouseEvent', { type: 'mousePressed', x, y, button: 'left', buttons: 1, clickCount: 1 }, G.s);
+await sleep(+hold);
+const t1 = epoch();
+await c.send('Input.dispatchMouseEvent', { type: 'mouseReleased', x, y, button: 'left', buttons: 0, clickCount: 1 }, G.s);
+await sleep(1000);
+const d = await G.ev('window.__crx.drain()');
+console.log(JSON.stringify({ role, press: t0, release_after_ms: Math.round(t1 - t0), changes: d.log.filter(l => ['total', 'balance', 'totalTitle', 'tooltip'].includes(l[1])).map(l => [Math.round(l[0] - t0), l[1], l[2]]) }));
+await G.ev('window.__crx.stop()');
+c.close(); process.exit(0);

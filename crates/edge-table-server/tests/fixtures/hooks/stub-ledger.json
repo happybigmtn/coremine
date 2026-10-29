@@ -1,0 +1,138 @@
+[
+  {
+    "id": "wheel_edge",
+    "name": "The wheel's edge",
+    "class": "rule",
+    "kind": "exact",
+    "formula": {
+      "target_edge": {
+        "target": "red"
+      }
+    },
+    "trigger": {
+      "kind": "composition"
+    },
+    "off": "priced",
+    "copy": "{edge} house edge on every bet"
+  },
+  {
+    "id": "green_pockets",
+    "name": "The green pockets",
+    "class": "rule",
+    "kind": "exact",
+    "formula": "edge_over_fair",
+    "trigger": {
+      "kind": "composition",
+      "targets": [
+        "red",
+        "black"
+      ]
+    },
+    "off": "priced",
+    "copy": "The green pockets keep {edge} of every even-money stake: {cost} on this book, against nothing on a fair table."
+  },
+  {
+    "id": "turbo_pace",
+    "name": "Turbo",
+    "class": "process",
+    "kind": "exact",
+    "formula": {
+      "cost_per_hour": {
+        "rate": "turbo"
+      }
+    },
+    "trigger": {
+      "kind": "rate_change",
+      "to": "turbo"
+    },
+    "off": "opt_in",
+    "copy": "Turbo fits up to {rounds_per_hour} rounds an hour: {cost_per_hour} an hour at this book, against {base_cost_per_hour} at Normal."
+  },
+  {
+    "id": "one_press_rebet",
+    "name": "One-press rebet",
+    "class": "process",
+    "kind": "mechanism_only",
+    "does": "One press puts the last book back, with no fresh choice in between.",
+    "citation": {
+      "source": "Parke & Griffiths, The psychology of the fruit machine: the role of structural characteristics (revisited), International Journal of Mental Health and Addiction",
+      "year": 2006,
+      "link": "https://doi.org/10.1007/s11469-006-9014-z"
+    },
+    "trigger": {
+      "kind": "command",
+      "command": "rebet"
+    },
+    "off": "opt_in",
+    "copy": "One press put the last book back, with no fresh choice in between: {fired} times in {rounds} rounds."
+  },
+  {
+    "id": "committed_run",
+    "name": "A committed Run",
+    "class": "process",
+    "kind": "exact",
+    "formula": "book_cost",
+    "trigger": {
+      "kind": "command",
+      "command": "run"
+    },
+    "off": "withheld",
+    "copy": "A Run repeats this book round after round; each round costs {cost} of its {stake}."
+  },
+  {
+    "id": "loss_as_win",
+    "name": "A loss shown as a win",
+    "class": "presentation",
+    "kind": "mechanism_only",
+    "does": "A round that lost overall is shown with a win's lights and sound because part of the book returned something.",
+    "citation": {
+      "source": "Dixon, Harrigan, Sandhu, Collins & Fugelsang, Losses disguised as wins in modern multi-line video slot machines, Addiction",
+      "year": 2010,
+      "link": "https://doi.org/10.1111/j.1360-0443.2010.03050.x"
+    },
+    "trigger": {
+      "kind": "reveal",
+      "cue": "result",
+      "when": "loss_with_win"
+    },
+    "off": "straight",
+    "copy": "This round lost overall while part of the book returned something; celebrated, it reads as a win. So far {rate} of rounds."
+  },
+  {
+    "id": "results_strip",
+    "name": "The results strip",
+    "class": "presentation",
+    "kind": "mechanism_only",
+    "does": "The strip of past outcomes invites reading patterns into independent draws.",
+    "citation": {
+      "source": "Croson & Sundali, The gambler's fallacy and the hot hand: empirical data from casinos, Journal of Risk and Uncertainty",
+      "year": 2005,
+      "link": "https://doi.org/10.1007/s11166-005-1153-2"
+    },
+    "trigger": {
+      "kind": "reveal",
+      "cue": "result",
+      "when": "always"
+    },
+    "off": "hidden",
+    "copy": "Past outcomes on the strip invite patterns; the next draw does not depend on them."
+  },
+  {
+    "id": "edge_standing",
+    "name": "EDGE and standing",
+    "class": "reward_status",
+    "kind": "mechanism_only",
+    "does": "Points, tiers and standings shown beside play reward coming back, not the outcome of any round.",
+    "citation": {
+      "source": "Hollingshead, Wohl & Davis, On being loyal to a casino, Journal of Behavioral Addictions",
+      "year": 2021,
+      "link": "https://doi.org/10.1556/2006.2021.00046"
+    },
+    "trigger": {
+      "kind": "drawer",
+      "drawer": "account"
+    },
+    "off": "hidden",
+    "copy": "EDGE and your standing reward coming back, not any round's outcome: opened {fired} times."
+  }
+]

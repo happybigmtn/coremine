@@ -1,0 +1,34 @@
+{
+  "reviewer": "adversarial",
+  "review_method": "Primary self-review, not independent agent qualification",
+  "depth": "Deep financial-boundary and animation composition review",
+  "binary_sha256": "a6d74f7ef82938ea454802328b1c6279c0458711b8d6f9ce7c082a3f733806f9",
+  "findings": [],
+  "resolved_findings": [
+    {
+      "scenario": "Raw $0.9167 is rounded to nearest cent and falsely interpreted as a $1000.92 source balance",
+      "resolution": "Preserve failed driver; read exact source credits100c/91c and visible100091c separately. Literal four-decimal map never substitutes for actual wallet credit."
+    },
+    {
+      "scenario": "Winning attached odds coalesce into a base-origin gross chip",
+      "resolution": "Typed base/odds amounts generate separate origin sprites; total credit stays once-only; real DP6 source and hit-region/actual SGR checks qualify the correction."
+    },
+    {
+      "scenario": "LAST WIN amount is mistaken for active stake",
+      "resolution": "Read the visible label title and the literal held book separately; source win hasLASTWIN191c andactive0."
+    },
+    {
+      "scenario": "A checker expects COME OUT where the actual native status is COME-OUT ROLL",
+      "resolution": "Retain checker failure; correct literal predicate against unchanged candidate/record bytes."
+    }
+  ],
+  "residual_risks": [
+    "Endpoint sprites can still coalesce; compact animates visible origins only",
+    "Four-decimal map validates consistency with captured cent credit, not unobserved server rules; exact raw values are source-byte bound",
+    "Whole eleven-game/cross-medium fidelity and historical wallet mismatches remain open"
+  ],
+  "testing_gaps": [
+    "Independent review not performed; current user instruction requires sequential main-thread work",
+    "Other fractional bets, amounts, working/off/retention controls and camera/impact cadence remain open"
+  ]
+}

@@ -1,0 +1,651 @@
+{
+  "id": "normal-roster-reconciled-v7",
+  "mode": "normal-demo",
+  "fresh_launch": true,
+  "scene_reference": "normal-core-seven-v3/seven-place.png; reacquire bounds for every action; numeric spots use number center; every named target requires its own outbound chip receipt and exact debit",
+  "actions": [
+    {
+      "id": "scene-loaded",
+      "kind": "wait_for",
+      "selector": "[data-role=\"loading-screen\"]",
+      "state": "hidden",
+      "timeout_ms": 45000,
+      "rea": false
+    },
+    {
+      "id": "table-hover",
+      "kind": "hover",
+      "x": 0.45,
+      "y": 0.78,
+      "ms": 500,
+      "capture": false,
+      "rea": false
+    },
+    {
+      "id": "table-ready",
+      "kind": "wait_state",
+      "condition": "chips-visible",
+      "rea": false
+    },
+    {
+      "id": "menu",
+      "kind": "click",
+      "selector": "[data-role=\"craps-menu-button\"]",
+      "rea": false
+    },
+    {
+      "id": "comeout-working",
+      "kind": "click",
+      "selector": "[data-role=\"craps-menu-turn-off-bets-on-come-out-roll\"]",
+      "rea": false
+    },
+    {
+      "id": "menu-close",
+      "kind": "click",
+      "selector": "[data-role=\"close-craps-menu-button\"]",
+      "rea": false
+    },
+    {
+      "id": "win.4-hover",
+      "kind": "hover",
+      "x": 0.292,
+      "y": 0.375,
+      "ms": 3500,
+      "capture": true,
+      "rea": false
+    },
+    {
+      "id": "win.4-place",
+      "kind": "canvas",
+      "x": 0.292,
+      "y": 0.375,
+      "target_id": "craps.win.4",
+      "network_target": "Win4",
+      "target_amount": 0.5,
+      "expect_total_delta": 0.5,
+      "rea": false
+    },
+    {
+      "id": "win.5-hover",
+      "kind": "hover",
+      "x": 0.348,
+      "y": 0.375,
+      "ms": 250,
+      "capture": false,
+      "rea": false
+    },
+    {
+      "id": "win.5-place",
+      "kind": "canvas",
+      "x": 0.348,
+      "y": 0.375,
+      "target_id": "craps.win.5",
+      "network_target": "Win5",
+      "target_amount": 0.5,
+      "expect_total_delta": 0.5,
+      "rea": false
+    },
+    {
+      "id": "win.6-hover",
+      "kind": "hover",
+      "x": 0.408,
+      "y": 0.375,
+      "ms": 250,
+      "capture": false,
+      "rea": false
+    },
+    {
+      "id": "win.6-place",
+      "kind": "canvas",
+      "x": 0.408,
+      "y": 0.375,
+      "target_id": "craps.win.6",
+      "network_target": "Win6",
+      "target_amount": 0.5,
+      "expect_total_delta": 0.5,
+      "rea": false
+    },
+    {
+      "id": "win.8-hover",
+      "kind": "hover",
+      "x": 0.465,
+      "y": 0.375,
+      "ms": 250,
+      "capture": false,
+      "rea": false
+    },
+    {
+      "id": "win.8-place",
+      "kind": "canvas",
+      "x": 0.465,
+      "y": 0.375,
+      "target_id": "craps.win.8",
+      "network_target": "Win8",
+      "target_amount": 0.5,
+      "expect_total_delta": 0.5,
+      "rea": false
+    },
+    {
+      "id": "win.9-hover",
+      "kind": "hover",
+      "x": 0.525,
+      "y": 0.375,
+      "ms": 250,
+      "capture": false,
+      "rea": false
+    },
+    {
+      "id": "win.9-place",
+      "kind": "canvas",
+      "x": 0.525,
+      "y": 0.375,
+      "target_id": "craps.win.9",
+      "network_target": "Win9",
+      "target_amount": 0.5,
+      "expect_total_delta": 0.5,
+      "rea": false
+    },
+    {
+      "id": "win.10-hover",
+      "kind": "hover",
+      "x": 0.583,
+      "y": 0.375,
+      "ms": 250,
+      "capture": false,
+      "rea": false
+    },
+    {
+      "id": "win.10-place",
+      "kind": "canvas",
+      "x": 0.583,
+      "y": 0.375,
+      "target_id": "craps.win.10",
+      "network_target": "Win10",
+      "target_amount": 0.5,
+      "expect_total_delta": 0.5,
+      "rea": false
+    },
+    {
+      "id": "lose.4-hover",
+      "kind": "hover",
+      "x": 0.292,
+      "y": 0.238,
+      "ms": 250,
+      "capture": false,
+      "rea": false
+    },
+    {
+      "id": "lose.4-place",
+      "kind": "canvas",
+      "x": 0.292,
+      "y": 0.238,
+      "target_id": "craps.lose.4",
+      "network_target": "Lose4",
+      "target_amount": 0.5,
+      "expect_total_delta": 0.5,
+      "rea": false
+    },
+    {
+      "id": "lose.5-hover",
+      "kind": "hover",
+      "x": 0.348,
+      "y": 0.238,
+      "ms": 250,
+      "capture": false,
+      "rea": false
+    },
+    {
+      "id": "lose.5-place",
+      "kind": "canvas",
+      "x": 0.348,
+      "y": 0.238,
+      "target_id": "craps.lose.5",
+      "network_target": "Lose5",
+      "target_amount": 0.5,
+      "expect_total_delta": 0.5,
+      "rea": false
+    },
+    {
+      "id": "lose.6-hover",
+      "kind": "hover",
+      "x": 0.408,
+      "y": 0.238,
+      "ms": 250,
+      "capture": false,
+      "rea": false
+    },
+    {
+      "id": "lose.6-place",
+      "kind": "canvas",
+      "x": 0.408,
+      "y": 0.238,
+      "target_id": "craps.lose.6",
+      "network_target": "Lose6",
+      "target_amount": 0.5,
+      "expect_total_delta": 0.5,
+      "rea": false
+    },
+    {
+      "id": "lose.8-hover",
+      "kind": "hover",
+      "x": 0.465,
+      "y": 0.238,
+      "ms": 250,
+      "capture": false,
+      "rea": false
+    },
+    {
+      "id": "lose.8-place",
+      "kind": "canvas",
+      "x": 0.465,
+      "y": 0.238,
+      "target_id": "craps.lose.8",
+      "network_target": "Lose8",
+      "target_amount": 0.5,
+      "expect_total_delta": 0.5,
+      "rea": false
+    },
+    {
+      "id": "lose.9-hover",
+      "kind": "hover",
+      "x": 0.525,
+      "y": 0.238,
+      "ms": 250,
+      "capture": false,
+      "rea": false
+    },
+    {
+      "id": "lose.9-place",
+      "kind": "canvas",
+      "x": 0.525,
+      "y": 0.238,
+      "target_id": "craps.lose.9",
+      "network_target": "Lose9",
+      "target_amount": 0.5,
+      "expect_total_delta": 0.5,
+      "rea": false
+    },
+    {
+      "id": "lose.10-hover",
+      "kind": "hover",
+      "x": 0.583,
+      "y": 0.238,
+      "ms": 250,
+      "capture": false,
+      "rea": false
+    },
+    {
+      "id": "lose.10-place",
+      "kind": "canvas",
+      "x": 0.583,
+      "y": 0.238,
+      "target_id": "craps.lose.10",
+      "network_target": "Lose10",
+      "target_amount": 0.5,
+      "expect_total_delta": 0.5,
+      "rea": false
+    },
+    {
+      "id": "hardway.4-hover",
+      "kind": "hover",
+      "x": 0.665,
+      "y": 0.235,
+      "ms": 250,
+      "capture": false,
+      "rea": false
+    },
+    {
+      "id": "hardway.4-place",
+      "kind": "canvas",
+      "x": 0.665,
+      "y": 0.235,
+      "target_id": "craps.hardway.4",
+      "network_target": "Hard4",
+      "target_amount": 0.5,
+      "expect_total_delta": 0.5,
+      "rea": false
+    },
+    {
+      "id": "hardway.6-hover",
+      "kind": "hover",
+      "x": 0.75,
+      "y": 0.235,
+      "ms": 250,
+      "capture": false,
+      "rea": false
+    },
+    {
+      "id": "hardway.6-place",
+      "kind": "canvas",
+      "x": 0.75,
+      "y": 0.235,
+      "target_id": "craps.hardway.6",
+      "network_target": "Hard6",
+      "target_amount": 0.5,
+      "expect_total_delta": 0.5,
+      "rea": false
+    },
+    {
+      "id": "hardway.8-hover",
+      "kind": "hover",
+      "x": 0.665,
+      "y": 0.347,
+      "ms": 250,
+      "capture": false,
+      "rea": false
+    },
+    {
+      "id": "hardway.8-place",
+      "kind": "canvas",
+      "x": 0.665,
+      "y": 0.347,
+      "target_id": "craps.hardway.8",
+      "network_target": "Hard8",
+      "target_amount": 0.5,
+      "expect_total_delta": 0.5,
+      "rea": false
+    },
+    {
+      "id": "hardway.10-hover",
+      "kind": "hover",
+      "x": 0.75,
+      "y": 0.347,
+      "ms": 250,
+      "capture": false,
+      "rea": false
+    },
+    {
+      "id": "hardway.10-place",
+      "kind": "canvas",
+      "x": 0.75,
+      "y": 0.347,
+      "target_id": "craps.hardway.10",
+      "network_target": "Hard10",
+      "target_amount": 0.5,
+      "expect_total_delta": 0.5,
+      "rea": false
+    },
+    {
+      "id": "pass-hover",
+      "kind": "hover",
+      "x": 0.36,
+      "y": 0.757,
+      "ms": 250,
+      "capture": false,
+      "rea": false,
+      "condition_phase": "off"
+    },
+    {
+      "id": "pass-place",
+      "kind": "canvas",
+      "x": 0.36,
+      "y": 0.757,
+      "target_id": "craps.pass",
+      "network_target": "PassLine",
+      "target_amount": 0.5,
+      "expect_total_delta": 0.5,
+      "rea": false,
+      "condition_phase": "off"
+    },
+    {
+      "id": "dont-pass-hover",
+      "kind": "hover",
+      "x": 0.4,
+      "y": 0.652,
+      "ms": 250,
+      "capture": false,
+      "rea": false,
+      "condition_phase": "off"
+    },
+    {
+      "id": "dont-pass-place",
+      "kind": "canvas",
+      "x": 0.4,
+      "y": 0.652,
+      "target_id": "craps.dont-pass",
+      "network_target": "DontPass",
+      "target_amount": 0.5,
+      "expect_total_delta": 0.5,
+      "rea": false,
+      "condition_phase": "off"
+    },
+    {
+      "id": "come-hover",
+      "kind": "hover",
+      "x": 0.46,
+      "y": 0.45,
+      "ms": 250,
+      "capture": false,
+      "rea": false,
+      "condition_phase": "on"
+    },
+    {
+      "id": "come-place",
+      "kind": "canvas",
+      "x": 0.46,
+      "y": 0.45,
+      "target_id": "craps.come",
+      "network_target": "Come",
+      "target_amount": 0.5,
+      "expect_total_delta": 0.5,
+      "rea": false,
+      "condition_phase": "on"
+    },
+    {
+      "id": "dont-come-hover",
+      "kind": "hover",
+      "x": 0.285,
+      "y": 0.46,
+      "ms": 250,
+      "capture": false,
+      "rea": false,
+      "condition_phase": "on"
+    },
+    {
+      "id": "dont-come-place",
+      "kind": "canvas",
+      "x": 0.285,
+      "y": 0.46,
+      "target_id": "craps.dont-come",
+      "network_target": "DontCome",
+      "target_amount": 0.5,
+      "expect_total_delta": 0.5,
+      "rea": false,
+      "condition_phase": "on"
+    },
+    {
+      "id": "field-hover",
+      "kind": "hover",
+      "x": 0.465,
+      "y": 0.56,
+      "ms": 250,
+      "capture": false,
+      "rea": false
+    },
+    {
+      "id": "field-place",
+      "kind": "canvas",
+      "x": 0.465,
+      "y": 0.56,
+      "target_id": "craps.field",
+      "network_target": "Field",
+      "target_amount": 0.5,
+      "expect_total_delta": 0.5,
+      "rea": false
+    },
+    {
+      "id": "seven-hover",
+      "kind": "hover",
+      "x": 0.67,
+      "y": 0.45,
+      "ms": 250,
+      "capture": false,
+      "rea": false
+    },
+    {
+      "id": "seven-place",
+      "kind": "canvas",
+      "x": 0.67,
+      "y": 0.45,
+      "target_id": "craps.seven",
+      "network_target": "Seven",
+      "target_amount": 0.5,
+      "expect_total_delta": 0.5,
+      "rea": false
+    },
+    {
+      "id": "craps-hover",
+      "kind": "hover",
+      "x": 0.753,
+      "y": 0.45,
+      "ms": 250,
+      "capture": false,
+      "rea": false
+    },
+    {
+      "id": "craps-place",
+      "kind": "canvas",
+      "x": 0.753,
+      "y": 0.45,
+      "target_id": "craps.craps",
+      "network_target": "Craps",
+      "target_amount": 0.5,
+      "expect_total_delta": 0.5,
+      "rea": false
+    },
+    {
+      "id": "two-hover",
+      "kind": "hover",
+      "x": 0.675,
+      "y": 0.56,
+      "ms": 250,
+      "capture": false,
+      "rea": false
+    },
+    {
+      "id": "two-place",
+      "kind": "canvas",
+      "x": 0.675,
+      "y": 0.56,
+      "target_id": "craps.two",
+      "network_target": "Crap2",
+      "target_amount": 0.5,
+      "expect_total_delta": 0.5,
+      "rea": false
+    },
+    {
+      "id": "three-hover",
+      "kind": "hover",
+      "x": 0.76,
+      "y": 0.56,
+      "ms": 250,
+      "capture": false,
+      "rea": false
+    },
+    {
+      "id": "three-place",
+      "kind": "canvas",
+      "x": 0.76,
+      "y": 0.56,
+      "target_id": "craps.three",
+      "network_target": "Crap3",
+      "target_amount": 0.5,
+      "expect_total_delta": 0.5,
+      "rea": false
+    },
+    {
+      "id": "eleven-hover",
+      "kind": "hover",
+      "x": 0.68,
+      "y": 0.66,
+      "ms": 250,
+      "capture": false,
+      "rea": false
+    },
+    {
+      "id": "eleven-place",
+      "kind": "canvas",
+      "x": 0.68,
+      "y": 0.66,
+      "target_id": "craps.eleven",
+      "network_target": "Eleven",
+      "target_amount": 0.5,
+      "expect_total_delta": 0.5,
+      "rea": false
+    },
+    {
+      "id": "twelve-hover",
+      "kind": "hover",
+      "x": 0.77,
+      "y": 0.66,
+      "ms": 250,
+      "capture": false,
+      "rea": false
+    },
+    {
+      "id": "twelve-place",
+      "kind": "canvas",
+      "x": 0.77,
+      "y": 0.66,
+      "target_id": "craps.twelve",
+      "network_target": "Crap12",
+      "target_amount": 0.5,
+      "expect_total_delta": 0.5,
+      "rea": false
+    },
+    {
+      "id": "ce-hover",
+      "kind": "hover",
+      "x": 0.73,
+      "y": 0.762,
+      "ms": 250,
+      "capture": false,
+      "rea": false
+    },
+    {
+      "id": "ce-place",
+      "kind": "canvas",
+      "x": 0.73,
+      "y": 0.762,
+      "target_id": "craps.ce",
+      "network_target": "CE",
+      "target_amount": 0.5,
+      "expect_total_delta": 0.5,
+      "rea": false
+    },
+    {
+      "id": "book-rea-anchor",
+      "kind": "wait_state",
+      "condition": "roll-ready"
+    },
+    {
+      "id": "submit",
+      "kind": "roll",
+      "rea": false
+    },
+    {
+      "id": "fresh-result",
+      "kind": "wait_state",
+      "condition": "fresh-round",
+      "rea": false
+    },
+    {
+      "id": "betting-restored",
+      "kind": "wait_state",
+      "condition": "chips-visible",
+      "timeout_ms": 45000,
+      "rea": false
+    },
+    {
+      "id": "final-rea-anchor",
+      "kind": "wait_state",
+      "condition": "roll-ready",
+      "timeout_ms": 45000
+    }
+  ],
+  "initial_rea": false,
+  "viewport": {
+    "width": 941,
+    "height": 1063
+  }
+}

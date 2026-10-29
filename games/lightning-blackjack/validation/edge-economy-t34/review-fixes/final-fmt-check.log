@@ -1,0 +1,11 @@
+Diff in /home/r/Coding/Evolution-wt/t34/crates/edge-math/tests/law.rs:113:
+     let fractional = Law::new(&fixed, 2).and_then(|law| law.cumulant_fixed_up(rate));
+     match (integer, fractional) {
+         (Ok(integer), Ok(fractional)) => assert_eq!(integer, fractional),
+-        (Err(error), _) | (_, Err(error)) => panic!("integer/fractional-law pricing failed: {error}"),
++        (Err(error), _) | (_, Err(error)) => {
++            panic!("integer/fractional-law pricing failed: {error}")
++        }
+     }
+ }
+ 

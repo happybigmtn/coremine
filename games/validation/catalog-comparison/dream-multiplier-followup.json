@@ -1,0 +1,1535 @@
+{
+  "schema_version": 1,
+  "game_id": "dream-catcher",
+  "finding": "AUD-013",
+  "priority": "P0",
+  "observation_mode": "normal-demo",
+  "conclusion": "Bounded ordinary numbered betting/settlement captured; multiplier continuation remains unresolved",
+  "completion": {
+    "capture": "8 numbered ordinary rounds complete; 2X/7X continuation not observed",
+    "specification": "Evidence supplement only; owning pack and ledger not edited",
+    "terminal_validation": "Not executed for new fixtures; source mathematical agreement is static inference",
+    "engine_integration": "PaperRNG, EDGE and onchain deferred"
+  },
+  "limits": {
+    "active_started_at": "2026-10-13T04:25:46.134Z",
+    "active_elapsed_ms": 372569.993907,
+    "completed_cycles": 8,
+    "completed_wheel_stops": 8,
+    "max_wheel_stops": 8,
+    "max_active_ms": 900000,
+    "profiles_used": 1,
+    "max_profiles": 2,
+    "stop_reason": "8 actual wheel stops reached; no rare-outcome chase",
+    "owned_cdp_port": 9356,
+    "owned_browser_closed": true
+  },
+  "environment": {
+    "installed_rea": "6.2.0",
+    "newer_source_docs": "6.4.0",
+    "installed_scenario_schema": "research/evidence/catalog-comparison/environment/browserScenarioInputSchema.json",
+    "installed_scenario_schema_sha256": "be4a8e65cc843bcb0f936c0c1ee748d73c71726328f3157d3f341193c8439966",
+    "separation": "Installed 6.2 input schemas checked separately; native companion performs real DOM clicks with state predicates. Scenario reduced-motion/service-worker defaults are not baseline capture settings.",
+    "outer_viewport": {
+      "width": 1280,
+      "height": 900,
+      "dpr": 2
+    },
+    "actual_game_viewport": {
+      "width": 742,
+      "height": 418,
+      "dpr": 2
+    },
+    "reduced_motion": false,
+    "speed": "Normal icon independently captured",
+    "service_workers": "allow",
+    "outcome_patching": false,
+    "timing_patching": false
+  },
+  "source_identity": {
+    "entry": "https://games.evolution.com/first-person/first-person-dream-catcher/",
+    "actual_game_origin": "https://showcase.evo-games.com",
+    "actual_game_path": "/frontend/evo/r2/",
+    "currency": "USD",
+    "language": "en",
+    "table_name": "First Person Dream Catcher",
+    "version": null,
+    "version_status": "GameSetup has no version field; old ledger variant build not inherited",
+    "game_setup_event_indices": [
+      11,
+      12
+    ],
+    "chips_cents": [
+      10,
+      50,
+      100,
+      500,
+      2500,
+      10000,
+      50000
+    ],
+    "game_module": {
+      "url": {
+        "origin": "https://static.egcdn.com",
+        "path": "/frontend/evo/r2/js/rngmoneywh.horizon.fcc78992.js"
+      },
+      "status": 200,
+      "file": "cdn/08834c2480e23efa7ea63d01bbc42fbd679233cf30213b4828d14e5a599092d6.js",
+      "bytes": 659176,
+      "sha256": "08834c2480e23efa7ea63d01bbc42fbd679233cf30213b4828d14e5a599092d6",
+      "producer": "passive Network.getResponseBody"
+    },
+    "manifest": "research/evidence/catalog-comparison/dream-multiplier/session-1/sources.json",
+    "captured_source_entries": 21,
+    "source_or_network_capture_dropped": 0
+  },
+  "counts": {
+    "fresh_rounds": 8,
+    "actual_wheel_stops": 8,
+    "accepted_target_placements": 48,
+    "distinct_enabled_targets": 6,
+    "full_books_in_request_and_result": 8,
+    "unique_fresh_results": 8,
+    "network_events": 277,
+    "timestamped_frames": 543,
+    "public_samples": 450,
+    "initial_balance_cents": 100000,
+    "total_stake_cents": 480,
+    "total_gross_cents": 400,
+    "net_cents": -80,
+    "final_balance_cents": 99920
+  },
+  "rounds": [
+    {
+      "cycle": "cycle-1",
+      "outcome": [
+        {
+          "value": "01",
+          "sector": 35
+        }
+      ],
+      "initial_balance_cents": 100000,
+      "stake_cents": 60,
+      "after_place_balance_cents": 99940,
+      "final_balance_cents": 99960,
+      "gross_return_cents": 20,
+      "net_cents": -40,
+      "play_event_index": 48,
+      "result_event_index": 52,
+      "balance_receipts": [
+        {
+          "event_index": 50,
+          "amount_cents": 99940,
+          "version": 2
+        },
+        {
+          "event_index": 51,
+          "amount_cents": 99960,
+          "version": 3
+        }
+      ],
+      "placements": [
+        {
+          "value": "01",
+          "selector": "[data-role=bet-spot-01]",
+          "rect": {
+            "x": 292,
+            "y": 573.8203125,
+            "width": 103.4609375,
+            "height": 35.5390625
+          },
+          "stake_cents": 10,
+          "before_balance": 1000,
+          "after_balance": 999.9,
+          "total_cents": 10
+        },
+        {
+          "value": "02",
+          "selector": "[data-role=bet-spot-02]",
+          "rect": {
+            "x": 399.8046875,
+            "y": 573.8203125,
+            "width": 103.46875,
+            "height": 35.5390625
+          },
+          "stake_cents": 10,
+          "before_balance": 999.9,
+          "after_balance": 999.8,
+          "total_cents": 20
+        },
+        {
+          "value": "05",
+          "selector": "[data-role=bet-spot-05]",
+          "rect": {
+            "x": 507.6171875,
+            "y": 573.8203125,
+            "width": 103.4609375,
+            "height": 35.5390625
+          },
+          "stake_cents": 10,
+          "before_balance": 999.8,
+          "after_balance": 999.7,
+          "total_cents": 30
+        },
+        {
+          "value": "10",
+          "selector": "[data-role=bet-spot-10]",
+          "rect": {
+            "x": 292,
+            "y": 613.703125,
+            "width": 103.4609375,
+            "height": 35.546875
+          },
+          "stake_cents": 10,
+          "before_balance": 999.7,
+          "after_balance": 999.6,
+          "total_cents": 40
+        },
+        {
+          "value": "20",
+          "selector": "[data-role=bet-spot-20]",
+          "rect": {
+            "x": 399.8046875,
+            "y": 613.703125,
+            "width": 103.46875,
+            "height": 35.546875
+          },
+          "stake_cents": 10,
+          "before_balance": 999.6,
+          "after_balance": 999.5,
+          "total_cents": 50
+        },
+        {
+          "value": "40",
+          "selector": "[data-role=bet-spot-40]",
+          "rect": {
+            "x": 507.6171875,
+            "y": 613.703125,
+            "width": 103.4609375,
+            "height": 35.546875
+          },
+          "stake_cents": 10,
+          "before_balance": 999.5,
+          "after_balance": 999.4,
+          "total_cents": 60
+        }
+      ],
+      "payout": [
+        {
+          "target": "40",
+          "stake_cents": 10,
+          "gross_cents": 0,
+          "limited": false
+        },
+        {
+          "target": "05",
+          "stake_cents": 10,
+          "gross_cents": 0,
+          "limited": false
+        },
+        {
+          "target": "10",
+          "stake_cents": 10,
+          "gross_cents": 0,
+          "limited": false
+        },
+        {
+          "target": "20",
+          "stake_cents": 10,
+          "gross_cents": 0,
+          "limited": false
+        },
+        {
+          "target": "02",
+          "stake_cents": 10,
+          "gross_cents": 0,
+          "limited": false
+        },
+        {
+          "target": "01",
+          "stake_cents": 10,
+          "gross_cents": 20,
+          "limited": false
+        }
+      ],
+      "restored_betting": true,
+      "restored_rebet_visible_and_enabled": true,
+      "states": [
+        "research/evidence/catalog-comparison/dream-multiplier/session-1/cycle-1-fresh-private-result.state.json",
+        "research/evidence/catalog-comparison/dream-multiplier/session-1/cycle-1-settled.state.json"
+      ]
+    },
+    {
+      "cycle": "cycle-2",
+      "outcome": [
+        {
+          "value": "01",
+          "sector": 5
+        }
+      ],
+      "initial_balance_cents": 99960,
+      "stake_cents": 60,
+      "after_place_balance_cents": 99900,
+      "final_balance_cents": 99920,
+      "gross_return_cents": 20,
+      "net_cents": -40,
+      "play_event_index": 84,
+      "result_event_index": 87,
+      "balance_receipts": [
+        {
+          "event_index": 86,
+          "amount_cents": 99900,
+          "version": 4
+        },
+        {
+          "event_index": 88,
+          "amount_cents": 99920,
+          "version": 5
+        }
+      ],
+      "placements": [
+        {
+          "value": "01",
+          "selector": "[data-role=bet-spot-01]",
+          "rect": {
+            "x": 292,
+            "y": 573.8203125,
+            "width": 103.4609375,
+            "height": 35.5390625
+          },
+          "stake_cents": 10,
+          "before_balance": 999.6,
+          "after_balance": 999.5,
+          "total_cents": 10
+        },
+        {
+          "value": "02",
+          "selector": "[data-role=bet-spot-02]",
+          "rect": {
+            "x": 399.8046875,
+            "y": 573.8203125,
+            "width": 103.46875,
+            "height": 35.5390625
+          },
+          "stake_cents": 10,
+          "before_balance": 999.5,
+          "after_balance": 999.4,
+          "total_cents": 20
+        },
+        {
+          "value": "05",
+          "selector": "[data-role=bet-spot-05]",
+          "rect": {
+            "x": 507.6171875,
+            "y": 573.8203125,
+            "width": 103.4609375,
+            "height": 35.5390625
+          },
+          "stake_cents": 10,
+          "before_balance": 999.4,
+          "after_balance": 999.3,
+          "total_cents": 30
+        },
+        {
+          "value": "10",
+          "selector": "[data-role=bet-spot-10]",
+          "rect": {
+            "x": 292,
+            "y": 613.703125,
+            "width": 103.4609375,
+            "height": 35.546875
+          },
+          "stake_cents": 10,
+          "before_balance": 999.3,
+          "after_balance": 999.2,
+          "total_cents": 40
+        },
+        {
+          "value": "20",
+          "selector": "[data-role=bet-spot-20]",
+          "rect": {
+            "x": 399.8046875,
+            "y": 613.703125,
+            "width": 103.46875,
+            "height": 35.546875
+          },
+          "stake_cents": 10,
+          "before_balance": 999.2,
+          "after_balance": 999.1,
+          "total_cents": 50
+        },
+        {
+          "value": "40",
+          "selector": "[data-role=bet-spot-40]",
+          "rect": {
+            "x": 507.6171875,
+            "y": 613.703125,
+            "width": 103.4609375,
+            "height": 35.546875
+          },
+          "stake_cents": 10,
+          "before_balance": 999.1,
+          "after_balance": 999,
+          "total_cents": 60
+        }
+      ],
+      "payout": [
+        {
+          "target": "40",
+          "stake_cents": 10,
+          "gross_cents": 0,
+          "limited": false
+        },
+        {
+          "target": "05",
+          "stake_cents": 10,
+          "gross_cents": 0,
+          "limited": false
+        },
+        {
+          "target": "10",
+          "stake_cents": 10,
+          "gross_cents": 0,
+          "limited": false
+        },
+        {
+          "target": "20",
+          "stake_cents": 10,
+          "gross_cents": 0,
+          "limited": false
+        },
+        {
+          "target": "02",
+          "stake_cents": 10,
+          "gross_cents": 0,
+          "limited": false
+        },
+        {
+          "target": "01",
+          "stake_cents": 10,
+          "gross_cents": 20,
+          "limited": false
+        }
+      ],
+      "restored_betting": true,
+      "restored_rebet_visible_and_enabled": true,
+      "states": [
+        "research/evidence/catalog-comparison/dream-multiplier/session-1/cycle-2-fresh-private-result.state.json",
+        "research/evidence/catalog-comparison/dream-multiplier/session-1/cycle-2-settled.state.json"
+      ]
+    },
+    {
+      "cycle": "cycle-3",
+      "outcome": [
+        {
+          "value": "01",
+          "sector": 49
+        }
+      ],
+      "initial_balance_cents": 99920,
+      "stake_cents": 60,
+      "after_place_balance_cents": 99860,
+      "final_balance_cents": 99880,
+      "gross_return_cents": 20,
+      "net_cents": -40,
+      "play_event_index": 117,
+      "result_event_index": 121,
+      "balance_receipts": [
+        {
+          "event_index": 119,
+          "amount_cents": 99860,
+          "version": 6
+        },
+        {
+          "event_index": 120,
+          "amount_cents": 99880,
+          "version": 7
+        }
+      ],
+      "placements": [
+        {
+          "value": "01",
+          "selector": "[data-role=bet-spot-01]",
+          "rect": {
+            "x": 292,
+            "y": 573.8203125,
+            "width": 103.4609375,
+            "height": 35.5390625
+          },
+          "stake_cents": 10,
+          "before_balance": 999.2,
+          "after_balance": 999.1,
+          "total_cents": 10
+        },
+        {
+          "value": "02",
+          "selector": "[data-role=bet-spot-02]",
+          "rect": {
+            "x": 399.8046875,
+            "y": 573.8203125,
+            "width": 103.46875,
+            "height": 35.5390625
+          },
+          "stake_cents": 10,
+          "before_balance": 999.1,
+          "after_balance": 999,
+          "total_cents": 20
+        },
+        {
+          "value": "05",
+          "selector": "[data-role=bet-spot-05]",
+          "rect": {
+            "x": 507.6171875,
+            "y": 573.8203125,
+            "width": 103.4609375,
+            "height": 35.5390625
+          },
+          "stake_cents": 10,
+          "before_balance": 999,
+          "after_balance": 998.9,
+          "total_cents": 30
+        },
+        {
+          "value": "10",
+          "selector": "[data-role=bet-spot-10]",
+          "rect": {
+            "x": 292,
+            "y": 613.703125,
+            "width": 103.4609375,
+            "height": 35.546875
+          },
+          "stake_cents": 10,
+          "before_balance": 998.9,
+          "after_balance": 998.8,
+          "total_cents": 40
+        },
+        {
+          "value": "20",
+          "selector": "[data-role=bet-spot-20]",
+          "rect": {
+            "x": 399.8046875,
+            "y": 613.703125,
+            "width": 103.46875,
+            "height": 35.546875
+          },
+          "stake_cents": 10,
+          "before_balance": 998.8,
+          "after_balance": 998.7,
+          "total_cents": 50
+        },
+        {
+          "value": "40",
+          "selector": "[data-role=bet-spot-40]",
+          "rect": {
+            "x": 507.6171875,
+            "y": 613.703125,
+            "width": 103.4609375,
+            "height": 35.546875
+          },
+          "stake_cents": 10,
+          "before_balance": 998.7,
+          "after_balance": 998.6,
+          "total_cents": 60
+        }
+      ],
+      "payout": [
+        {
+          "target": "40",
+          "stake_cents": 10,
+          "gross_cents": 0,
+          "limited": false
+        },
+        {
+          "target": "05",
+          "stake_cents": 10,
+          "gross_cents": 0,
+          "limited": false
+        },
+        {
+          "target": "10",
+          "stake_cents": 10,
+          "gross_cents": 0,
+          "limited": false
+        },
+        {
+          "target": "20",
+          "stake_cents": 10,
+          "gross_cents": 0,
+          "limited": false
+        },
+        {
+          "target": "02",
+          "stake_cents": 10,
+          "gross_cents": 0,
+          "limited": false
+        },
+        {
+          "target": "01",
+          "stake_cents": 10,
+          "gross_cents": 20,
+          "limited": false
+        }
+      ],
+      "restored_betting": true,
+      "restored_rebet_visible_and_enabled": true,
+      "states": [
+        "research/evidence/catalog-comparison/dream-multiplier/session-1/cycle-3-fresh-private-result.state.json",
+        "research/evidence/catalog-comparison/dream-multiplier/session-1/cycle-3-settled.state.json"
+      ]
+    },
+    {
+      "cycle": "cycle-4",
+      "outcome": [
+        {
+          "value": "02",
+          "sector": 34
+        }
+      ],
+      "initial_balance_cents": 99880,
+      "stake_cents": 60,
+      "after_place_balance_cents": 99820,
+      "final_balance_cents": 99850,
+      "gross_return_cents": 30,
+      "net_cents": -30,
+      "play_event_index": 147,
+      "result_event_index": 151,
+      "balance_receipts": [
+        {
+          "event_index": 149,
+          "amount_cents": 99820,
+          "version": 8
+        },
+        {
+          "event_index": 150,
+          "amount_cents": 99850,
+          "version": 9
+        }
+      ],
+      "placements": [
+        {
+          "value": "01",
+          "selector": "[data-role=bet-spot-01]",
+          "rect": {
+            "x": 292,
+            "y": 573.8203125,
+            "width": 103.4609375,
+            "height": 35.5390625
+          },
+          "stake_cents": 10,
+          "before_balance": 998.8,
+          "after_balance": 998.7,
+          "total_cents": 10
+        },
+        {
+          "value": "02",
+          "selector": "[data-role=bet-spot-02]",
+          "rect": {
+            "x": 399.8046875,
+            "y": 573.8203125,
+            "width": 103.46875,
+            "height": 35.5390625
+          },
+          "stake_cents": 10,
+          "before_balance": 998.7,
+          "after_balance": 998.6,
+          "total_cents": 20
+        },
+        {
+          "value": "05",
+          "selector": "[data-role=bet-spot-05]",
+          "rect": {
+            "x": 507.6171875,
+            "y": 573.8203125,
+            "width": 103.4609375,
+            "height": 35.5390625
+          },
+          "stake_cents": 10,
+          "before_balance": 998.6,
+          "after_balance": 998.5,
+          "total_cents": 30
+        },
+        {
+          "value": "10",
+          "selector": "[data-role=bet-spot-10]",
+          "rect": {
+            "x": 292,
+            "y": 613.703125,
+            "width": 103.4609375,
+            "height": 35.546875
+          },
+          "stake_cents": 10,
+          "before_balance": 998.5,
+          "after_balance": 998.4,
+          "total_cents": 40
+        },
+        {
+          "value": "20",
+          "selector": "[data-role=bet-spot-20]",
+          "rect": {
+            "x": 399.8046875,
+            "y": 613.703125,
+            "width": 103.46875,
+            "height": 35.546875
+          },
+          "stake_cents": 10,
+          "before_balance": 998.4,
+          "after_balance": 998.3,
+          "total_cents": 50
+        },
+        {
+          "value": "40",
+          "selector": "[data-role=bet-spot-40]",
+          "rect": {
+            "x": 507.6171875,
+            "y": 613.703125,
+            "width": 103.4609375,
+            "height": 35.546875
+          },
+          "stake_cents": 10,
+          "before_balance": 998.3,
+          "after_balance": 998.2,
+          "total_cents": 60
+        }
+      ],
+      "payout": [
+        {
+          "target": "40",
+          "stake_cents": 10,
+          "gross_cents": 0,
+          "limited": false
+        },
+        {
+          "target": "05",
+          "stake_cents": 10,
+          "gross_cents": 0,
+          "limited": false
+        },
+        {
+          "target": "10",
+          "stake_cents": 10,
+          "gross_cents": 0,
+          "limited": false
+        },
+        {
+          "target": "20",
+          "stake_cents": 10,
+          "gross_cents": 0,
+          "limited": false
+        },
+        {
+          "target": "02",
+          "stake_cents": 10,
+          "gross_cents": 30,
+          "limited": false
+        },
+        {
+          "target": "01",
+          "stake_cents": 10,
+          "gross_cents": 0,
+          "limited": false
+        }
+      ],
+      "restored_betting": true,
+      "restored_rebet_visible_and_enabled": true,
+      "states": [
+        "research/evidence/catalog-comparison/dream-multiplier/session-1/cycle-4-fresh-private-result.state.json",
+        "research/evidence/catalog-comparison/dream-multiplier/session-1/cycle-4-settled.state.json"
+      ]
+    },
+    {
+      "cycle": "cycle-5",
+      "outcome": [
+        {
+          "value": "01",
+          "sector": 16
+        }
+      ],
+      "initial_balance_cents": 99850,
+      "stake_cents": 60,
+      "after_place_balance_cents": 99790,
+      "final_balance_cents": 99810,
+      "gross_return_cents": 20,
+      "net_cents": -40,
+      "play_event_index": 180,
+      "result_event_index": 184,
+      "balance_receipts": [
+        {
+          "event_index": 182,
+          "amount_cents": 99790,
+          "version": 10
+        },
+        {
+          "event_index": 183,
+          "amount_cents": 99810,
+          "version": 11
+        }
+      ],
+      "placements": [
+        {
+          "value": "01",
+          "selector": "[data-role=bet-spot-01]",
+          "rect": {
+            "x": 292,
+            "y": 573.8203125,
+            "width": 103.4609375,
+            "height": 35.5390625
+          },
+          "stake_cents": 10,
+          "before_balance": 998.5,
+          "after_balance": 998.4,
+          "total_cents": 10
+        },
+        {
+          "value": "02",
+          "selector": "[data-role=bet-spot-02]",
+          "rect": {
+            "x": 399.8046875,
+            "y": 573.8203125,
+            "width": 103.46875,
+            "height": 35.5390625
+          },
+          "stake_cents": 10,
+          "before_balance": 998.4,
+          "after_balance": 998.3,
+          "total_cents": 20
+        },
+        {
+          "value": "05",
+          "selector": "[data-role=bet-spot-05]",
+          "rect": {
+            "x": 507.6171875,
+            "y": 573.8203125,
+            "width": 103.4609375,
+            "height": 35.5390625
+          },
+          "stake_cents": 10,
+          "before_balance": 998.3,
+          "after_balance": 998.2,
+          "total_cents": 30
+        },
+        {
+          "value": "10",
+          "selector": "[data-role=bet-spot-10]",
+          "rect": {
+            "x": 292,
+            "y": 613.703125,
+            "width": 103.4609375,
+            "height": 35.546875
+          },
+          "stake_cents": 10,
+          "before_balance": 998.2,
+          "after_balance": 998.1,
+          "total_cents": 40
+        },
+        {
+          "value": "20",
+          "selector": "[data-role=bet-spot-20]",
+          "rect": {
+            "x": 399.8046875,
+            "y": 613.703125,
+            "width": 103.46875,
+            "height": 35.546875
+          },
+          "stake_cents": 10,
+          "before_balance": 998.1,
+          "after_balance": 998,
+          "total_cents": 50
+        },
+        {
+          "value": "40",
+          "selector": "[data-role=bet-spot-40]",
+          "rect": {
+            "x": 507.6171875,
+            "y": 613.703125,
+            "width": 103.4609375,
+            "height": 35.546875
+          },
+          "stake_cents": 10,
+          "before_balance": 998,
+          "after_balance": 997.9,
+          "total_cents": 60
+        }
+      ],
+      "payout": [
+        {
+          "target": "40",
+          "stake_cents": 10,
+          "gross_cents": 0,
+          "limited": false
+        },
+        {
+          "target": "05",
+          "stake_cents": 10,
+          "gross_cents": 0,
+          "limited": false
+        },
+        {
+          "target": "10",
+          "stake_cents": 10,
+          "gross_cents": 0,
+          "limited": false
+        },
+        {
+          "target": "20",
+          "stake_cents": 10,
+          "gross_cents": 0,
+          "limited": false
+        },
+        {
+          "target": "02",
+          "stake_cents": 10,
+          "gross_cents": 0,
+          "limited": false
+        },
+        {
+          "target": "01",
+          "stake_cents": 10,
+          "gross_cents": 20,
+          "limited": false
+        }
+      ],
+      "restored_betting": true,
+      "restored_rebet_visible_and_enabled": true,
+      "states": [
+        "research/evidence/catalog-comparison/dream-multiplier/session-1/cycle-5-fresh-private-result.state.json",
+        "research/evidence/catalog-comparison/dream-multiplier/session-1/cycle-5-settled.state.json"
+      ]
+    },
+    {
+      "cycle": "cycle-6",
+      "outcome": [
+        {
+          "value": "01",
+          "sector": 52
+        }
+      ],
+      "initial_balance_cents": 99810,
+      "stake_cents": 60,
+      "after_place_balance_cents": 99750,
+      "final_balance_cents": 99770,
+      "gross_return_cents": 20,
+      "net_cents": -40,
+      "play_event_index": 212,
+      "result_event_index": 216,
+      "balance_receipts": [
+        {
+          "event_index": 214,
+          "amount_cents": 99750,
+          "version": 12
+        },
+        {
+          "event_index": 215,
+          "amount_cents": 99770,
+          "version": 13
+        }
+      ],
+      "placements": [
+        {
+          "value": "01",
+          "selector": "[data-role=bet-spot-01]",
+          "rect": {
+            "x": 292,
+            "y": 573.8203125,
+            "width": 103.4609375,
+            "height": 35.5390625
+          },
+          "stake_cents": 10,
+          "before_balance": 998.1,
+          "after_balance": 998,
+          "total_cents": 10
+        },
+        {
+          "value": "02",
+          "selector": "[data-role=bet-spot-02]",
+          "rect": {
+            "x": 399.8046875,
+            "y": 573.8203125,
+            "width": 103.46875,
+            "height": 35.5390625
+          },
+          "stake_cents": 10,
+          "before_balance": 998,
+          "after_balance": 997.9,
+          "total_cents": 20
+        },
+        {
+          "value": "05",
+          "selector": "[data-role=bet-spot-05]",
+          "rect": {
+            "x": 507.6171875,
+            "y": 573.8203125,
+            "width": 103.4609375,
+            "height": 35.5390625
+          },
+          "stake_cents": 10,
+          "before_balance": 997.9,
+          "after_balance": 997.8,
+          "total_cents": 30
+        },
+        {
+          "value": "10",
+          "selector": "[data-role=bet-spot-10]",
+          "rect": {
+            "x": 292,
+            "y": 613.703125,
+            "width": 103.4609375,
+            "height": 35.546875
+          },
+          "stake_cents": 10,
+          "before_balance": 997.8,
+          "after_balance": 997.7,
+          "total_cents": 40
+        },
+        {
+          "value": "20",
+          "selector": "[data-role=bet-spot-20]",
+          "rect": {
+            "x": 399.8046875,
+            "y": 613.703125,
+            "width": 103.46875,
+            "height": 35.546875
+          },
+          "stake_cents": 10,
+          "before_balance": 997.7,
+          "after_balance": 997.6,
+          "total_cents": 50
+        },
+        {
+          "value": "40",
+          "selector": "[data-role=bet-spot-40]",
+          "rect": {
+            "x": 507.6171875,
+            "y": 613.703125,
+            "width": 103.4609375,
+            "height": 35.546875
+          },
+          "stake_cents": 10,
+          "before_balance": 997.6,
+          "after_balance": 997.5,
+          "total_cents": 60
+        }
+      ],
+      "payout": [
+        {
+          "target": "40",
+          "stake_cents": 10,
+          "gross_cents": 0,
+          "limited": false
+        },
+        {
+          "target": "05",
+          "stake_cents": 10,
+          "gross_cents": 0,
+          "limited": false
+        },
+        {
+          "target": "10",
+          "stake_cents": 10,
+          "gross_cents": 0,
+          "limited": false
+        },
+        {
+          "target": "20",
+          "stake_cents": 10,
+          "gross_cents": 0,
+          "limited": false
+        },
+        {
+          "target": "02",
+          "stake_cents": 10,
+          "gross_cents": 0,
+          "limited": false
+        },
+        {
+          "target": "01",
+          "stake_cents": 10,
+          "gross_cents": 20,
+          "limited": false
+        }
+      ],
+      "restored_betting": true,
+      "restored_rebet_visible_and_enabled": true,
+      "states": [
+        "research/evidence/catalog-comparison/dream-multiplier/session-1/cycle-6-fresh-private-result.state.json",
+        "research/evidence/catalog-comparison/dream-multiplier/session-1/cycle-6-settled.state.json"
+      ]
+    },
+    {
+      "cycle": "cycle-7",
+      "outcome": [
+        {
+          "value": "20",
+          "sector": 15
+        }
+      ],
+      "initial_balance_cents": 99770,
+      "stake_cents": 60,
+      "after_place_balance_cents": 99710,
+      "final_balance_cents": 99920,
+      "gross_return_cents": 210,
+      "net_cents": 150,
+      "play_event_index": 238,
+      "result_event_index": 242,
+      "balance_receipts": [
+        {
+          "event_index": 240,
+          "amount_cents": 99710,
+          "version": 14
+        },
+        {
+          "event_index": 241,
+          "amount_cents": 99920,
+          "version": 15
+        }
+      ],
+      "placements": [
+        {
+          "value": "01",
+          "selector": "[data-role=bet-spot-01]",
+          "rect": {
+            "x": 292,
+            "y": 573.8203125,
+            "width": 103.4609375,
+            "height": 35.5390625
+          },
+          "stake_cents": 10,
+          "before_balance": 997.7,
+          "after_balance": 997.6,
+          "total_cents": 10
+        },
+        {
+          "value": "02",
+          "selector": "[data-role=bet-spot-02]",
+          "rect": {
+            "x": 399.8046875,
+            "y": 573.8203125,
+            "width": 103.46875,
+            "height": 35.5390625
+          },
+          "stake_cents": 10,
+          "before_balance": 997.6,
+          "after_balance": 997.5,
+          "total_cents": 20
+        },
+        {
+          "value": "05",
+          "selector": "[data-role=bet-spot-05]",
+          "rect": {
+            "x": 507.6171875,
+            "y": 573.8203125,
+            "width": 103.4609375,
+            "height": 35.5390625
+          },
+          "stake_cents": 10,
+          "before_balance": 997.5,
+          "after_balance": 997.4,
+          "total_cents": 30
+        },
+        {
+          "value": "10",
+          "selector": "[data-role=bet-spot-10]",
+          "rect": {
+            "x": 292,
+            "y": 613.703125,
+            "width": 103.4609375,
+            "height": 35.546875
+          },
+          "stake_cents": 10,
+          "before_balance": 997.4,
+          "after_balance": 997.3,
+          "total_cents": 40
+        },
+        {
+          "value": "20",
+          "selector": "[data-role=bet-spot-20]",
+          "rect": {
+            "x": 399.8046875,
+            "y": 613.703125,
+            "width": 103.46875,
+            "height": 35.546875
+          },
+          "stake_cents": 10,
+          "before_balance": 997.3,
+          "after_balance": 997.2,
+          "total_cents": 50
+        },
+        {
+          "value": "40",
+          "selector": "[data-role=bet-spot-40]",
+          "rect": {
+            "x": 507.6171875,
+            "y": 613.703125,
+            "width": 103.4609375,
+            "height": 35.546875
+          },
+          "stake_cents": 10,
+          "before_balance": 997.2,
+          "after_balance": 997.1,
+          "total_cents": 60
+        }
+      ],
+      "payout": [
+        {
+          "target": "40",
+          "stake_cents": 10,
+          "gross_cents": 0,
+          "limited": false
+        },
+        {
+          "target": "05",
+          "stake_cents": 10,
+          "gross_cents": 0,
+          "limited": false
+        },
+        {
+          "target": "10",
+          "stake_cents": 10,
+          "gross_cents": 0,
+          "limited": false
+        },
+        {
+          "target": "20",
+          "stake_cents": 10,
+          "gross_cents": 210,
+          "limited": false
+        },
+        {
+          "target": "02",
+          "stake_cents": 10,
+          "gross_cents": 0,
+          "limited": false
+        },
+        {
+          "target": "01",
+          "stake_cents": 10,
+          "gross_cents": 0,
+          "limited": false
+        }
+      ],
+      "restored_betting": true,
+      "restored_rebet_visible_and_enabled": true,
+      "states": [
+        "research/evidence/catalog-comparison/dream-multiplier/session-1/cycle-7-fresh-private-result.state.json",
+        "research/evidence/catalog-comparison/dream-multiplier/session-1/cycle-7-settled.state.json"
+      ]
+    },
+    {
+      "cycle": "cycle-8",
+      "outcome": [
+        {
+          "value": "05",
+          "sector": 25
+        }
+      ],
+      "initial_balance_cents": 99920,
+      "stake_cents": 60,
+      "after_place_balance_cents": 99860,
+      "final_balance_cents": 99920,
+      "gross_return_cents": 60,
+      "net_cents": 0,
+      "play_event_index": 265,
+      "result_event_index": 269,
+      "balance_receipts": [
+        {
+          "event_index": 267,
+          "amount_cents": 99860,
+          "version": 16
+        },
+        {
+          "event_index": 268,
+          "amount_cents": 99920,
+          "version": 17
+        }
+      ],
+      "placements": [
+        {
+          "value": "01",
+          "selector": "[data-role=bet-spot-01]",
+          "rect": {
+            "x": 292,
+            "y": 573.8203125,
+            "width": 103.4609375,
+            "height": 35.5390625
+          },
+          "stake_cents": 10,
+          "before_balance": 999.2,
+          "after_balance": 999.1,
+          "total_cents": 10
+        },
+        {
+          "value": "02",
+          "selector": "[data-role=bet-spot-02]",
+          "rect": {
+            "x": 399.8046875,
+            "y": 573.8203125,
+            "width": 103.46875,
+            "height": 35.5390625
+          },
+          "stake_cents": 10,
+          "before_balance": 999.1,
+          "after_balance": 999,
+          "total_cents": 20
+        },
+        {
+          "value": "05",
+          "selector": "[data-role=bet-spot-05]",
+          "rect": {
+            "x": 507.6171875,
+            "y": 573.8203125,
+            "width": 103.4609375,
+            "height": 35.5390625
+          },
+          "stake_cents": 10,
+          "before_balance": 999,
+          "after_balance": 998.9,
+          "total_cents": 30
+        },
+        {
+          "value": "10",
+          "selector": "[data-role=bet-spot-10]",
+          "rect": {
+            "x": 292,
+            "y": 613.703125,
+            "width": 103.4609375,
+            "height": 35.546875
+          },
+          "stake_cents": 10,
+          "before_balance": 998.9,
+          "after_balance": 998.8,
+          "total_cents": 40
+        },
+        {
+          "value": "20",
+          "selector": "[data-role=bet-spot-20]",
+          "rect": {
+            "x": 399.8046875,
+            "y": 613.703125,
+            "width": 103.46875,
+            "height": 35.546875
+          },
+          "stake_cents": 10,
+          "before_balance": 998.8,
+          "after_balance": 998.7,
+          "total_cents": 50
+        },
+        {
+          "value": "40",
+          "selector": "[data-role=bet-spot-40]",
+          "rect": {
+            "x": 507.6171875,
+            "y": 613.703125,
+            "width": 103.4609375,
+            "height": 35.546875
+          },
+          "stake_cents": 10,
+          "before_balance": 998.7,
+          "after_balance": 998.6,
+          "total_cents": 60
+        }
+      ],
+      "payout": [
+        {
+          "target": "40",
+          "stake_cents": 10,
+          "gross_cents": 0,
+          "limited": false
+        },
+        {
+          "target": "05",
+          "stake_cents": 10,
+          "gross_cents": 60,
+          "limited": false
+        },
+        {
+          "target": "10",
+          "stake_cents": 10,
+          "gross_cents": 0,
+          "limited": false
+        },
+        {
+          "target": "20",
+          "stake_cents": 10,
+          "gross_cents": 0,
+          "limited": false
+        },
+        {
+          "target": "02",
+          "stake_cents": 10,
+          "gross_cents": 0,
+          "limited": false
+        },
+        {
+          "target": "01",
+          "stake_cents": 10,
+          "gross_cents": 0,
+          "limited": false
+        }
+      ],
+      "restored_betting": true,
+      "restored_rebet_visible_and_enabled": true,
+      "states": [
+        "research/evidence/catalog-comparison/dream-multiplier/session-1/cycle-8-fresh-private-result.state.json",
+        "research/evidence/catalog-comparison/dream-multiplier/session-1/cycle-8-settled.state.json"
+      ]
+    }
+  ],
+  "motion": {
+    "recording": "research/evidence/catalog-comparison/dream-multiplier/session-1/recording.json",
+    "producer": "Chromium CDP Page.screencastFrame; timestamped variable cadence",
+    "continuous_capture_enabled": true,
+    "frame_hashes_verified": true,
+    "median_cdp_gap_seconds": 0.5579185485839844,
+    "max_cdp_gap_seconds": 3.105499029159546,
+    "boundary": "Variable-cadence normal-motion timestamps; no constant-FPS or crispness admission. Private result/balance traffic can precede visible wheel stop and restored controls. Only rendered/public states may advance native reveal."
+  },
+  "requirement_mapping": [
+    {
+      "requirements": [
+        "REQ.DREAM.BET",
+        "REQ.DREAM.SETTLE"
+      ],
+      "case_id": "dream-catcher.number1.win.normal-demo",
+      "historical_ledger_closure": "open",
+      "new_classification": "verified ordinary witness for this captured source/configuration; root binder/admission pending",
+      "cycles": [
+        "cycle-1",
+        "cycle-2",
+        "cycle-3",
+        "cycle-5",
+        "cycle-6"
+      ]
+    },
+    {
+      "requirements": [
+        "REQ.DREAM.BET",
+        "REQ.DREAM.SETTLE"
+      ],
+      "case_id": "dream-catcher.number2.loss.normal-demo",
+      "historical_ledger_closure": "open",
+      "new_classification": "verified ordinary witness for this captured source/configuration; root binder/admission pending",
+      "cycles": [
+        "cycle-1",
+        "cycle-2",
+        "cycle-3",
+        "cycle-5",
+        "cycle-6",
+        "cycle-7",
+        "cycle-8"
+      ]
+    },
+    {
+      "requirements": [
+        "REQ.DREAM.BET",
+        "REQ.DREAM.SETTLE"
+      ],
+      "case_id": "dream-catcher.number5.win.normal-demo",
+      "historical_ledger_closure": "open",
+      "new_classification": "verified ordinary witness for this captured source/configuration; root binder/admission pending",
+      "cycles": [
+        "cycle-8"
+      ]
+    },
+    {
+      "requirements": [
+        "REQ.DREAM.BET",
+        "REQ.DREAM.SETTLE"
+      ],
+      "case_id": "dream-catcher.number20.win.normal-demo",
+      "historical_ledger_closure": "open",
+      "new_classification": "verified ordinary witness for this captured source/configuration; root binder/admission pending",
+      "cycles": [
+        "cycle-7"
+      ]
+    },
+    {
+      "requirements": [
+        "REQ.DREAM.CONTINUATION"
+      ],
+      "case_prefixes": [
+        "dream-catcher.chain.2X",
+        "dream-catcher.chain.7X"
+      ],
+      "classification": "unresolved capture",
+      "finding": "AUD-013",
+      "evidence": "All eight fresh outcomes contain one numbered sector; initial preloaded 2X history excluded"
+    }
+  ],
+  "integration_ready_fixtures": [
+    {
+      "file": "research/evidence/catalog-comparison/dream-multiplier/ordinary-all-six-number1-cycle1.json",
+      "sha256": "23a70c60b50975e7ba2d863134d9c94cb6113acbfe35e3455adaabb064c405e0",
+      "cycle": "cycle-1",
+      "validation": "Receipt-derived integer arithmetic and schema inspection only; native replay not executed by auditor"
+    },
+    {
+      "file": "research/evidence/catalog-comparison/dream-multiplier/ordinary-all-six-number20-cycle7.json",
+      "sha256": "a28d84ff0f920d033e130f3ef53c25044a39d4ff1a0ba843f7f5ae07df1498d3",
+      "cycle": "cycle-7",
+      "validation": "Receipt-derived integer arithmetic and schema inspection only; native replay not executed by auditor"
+    },
+    {
+      "file": "research/evidence/catalog-comparison/dream-multiplier/ordinary-all-six-number5-cycle8.json",
+      "sha256": "fe69e3fa2b6f39260a6b493bf5b3515121df3c5713bd5847264ebc4bc8065cc7",
+      "cycle": "cycle-8",
+      "validation": "Receipt-derived integer arithmetic and schema inspection only; native replay not executed by auditor"
+    }
+  ],
+  "source_locations": [
+    {
+      "file": "src/dream_catcher/rules.rs",
+      "line": 105,
+      "classification": "static inference",
+      "note": "Unmultiplied winning gross equals stake times(number+1), matching captured One/Two/Five/Twenty; no cap or multiplier authority established"
+    },
+    {
+      "file": "src/dream_catcher/capture.rs",
+      "line": 10,
+      "classification": "static schema inspection",
+      "note": "Three sanitized numbered fixtures match current CaptureFixture serialization; no native replay run"
+    },
+    {
+      "file": "src/dream_catcher/ui.rs",
+      "line": 126,
+      "classification": "deliberate adaptation and unresolved capture",
+      "note": "Current native help openly labels compressed wheel timing and provisional caps; continuation behavior still lacks this ordinary witness"
+    }
+  ],
+  "failures_and_exclusions": [
+    {
+      "kind": "read-only companion diagnostic failure",
+      "artifact": "research/evidence/catalog-comparison/dream-multiplier/session-1/read-only-diagnostic-failure.json",
+      "note": "Auxiliary frame filter wrongly excluded iframe.html; zero game inputs; primary capture unaffected"
+    },
+    {
+      "kind": "not ordinary multiplier evidence",
+      "note": "2X appeared in initial seeded history. No fresh multiplier or continuation was observed."
+    },
+    {
+      "kind": "driver diagnostic arithmetic",
+      "note": "Raw JS net float artifacts are preserved; sanitized money derives from independently reconciled integer cents."
+    },
+    {
+      "kind": "not closure",
+      "note": "Visible Rebet enabled verified, but rebet/undo/hold-clear/speed variants/autoplay/reconnect were not exercised. Multi-wager six-target books are verified only at $0.10 each."
+    }
+  ],
+  "unknowns": [
+    "Fresh 2X/7X retained stakes and edit lock",
+    "Manual versus automatic continuation without another debit",
+    "Consecutive multipliers and cap basis",
+    "Number10 and Number40 ordinary winning settlement",
+    "Exact captured release version absent from GameSetup",
+    "Native parity for new numbered fixtures pending source integration and validation"
+  ],
+  "next_decisive_validation": "Root can integrate exact One/Five/Twenty fixtures and full keyboard debit/reveal/settlement tests. AUD-013 requires a separately bounded real multiplier-to-number cycle with no second debit and final balance/restored controls; no synthetic chain may close it.",
+  "local_issue_references": [
+    "AUD-013",
+    "games/validation/catalog-comparison/report.json"
+  ],
+  "custody": "Auditor wrote only own capture directory and these two sanitized followups; no source/Cargo/Git/owning-ledger edits",
+  "artifact_manifest": {
+    "file": "research/evidence/catalog-comparison/dream-multiplier/artifact-manifest.json",
+    "sha256": "90b8af4404d4a9446f2cdad4f37b67cee598ec700012fbe52e1495397620e006",
+    "artifact_count": 749
+  }
+}

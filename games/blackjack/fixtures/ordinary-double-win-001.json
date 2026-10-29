@@ -1,0 +1,113 @@
+{
+  "schema_version": 3,
+  "game_id": "blackjack",
+  "fixture_id": "ordinary-double-win-001",
+  "observation_mode": "normal-demo",
+  "evidence_id": "BJ-DOUBLE-NORMAL-001",
+  "seat": 3,
+  "initial_balance_cents": 100000,
+  "stake_cents": 100,
+  "after_place_balance_cents": 99900,
+  "player_cards": [
+    "2H",
+    "9D"
+  ],
+  "player_draw_cards": [
+    "9C"
+  ],
+  "dealer_cards": [
+    "6S",
+    "3S",
+    "9S"
+  ],
+  "draw_sequence": [
+    "2H",
+    "6S",
+    "9D",
+    "3S",
+    "9C",
+    "9S"
+  ],
+  "decisions": [
+    "double"
+  ],
+  "additional_stake_cents": 100,
+  "after_decision_balance_cents": 99800,
+  "gross_cents": 400,
+  "net_cents": 200,
+  "final_balance_cents": 100200,
+  "settlement_rows": [
+    {
+      "bet": "Main",
+      "stake_cents": 100,
+      "gross_cents": 200,
+      "multiplier": 2
+    },
+    {
+      "bet": "DoubleDown",
+      "stake_cents": 100,
+      "gross_cents": 200,
+      "multiplier": 2
+    }
+  ],
+  "public_opening": {
+    "player_cards": [
+      "2H",
+      "9D"
+    ],
+    "player_total": 11,
+    "dealer_upcard": "6S",
+    "dealer_hole_card": null,
+    "dealer_hole_revealed": false,
+    "available_decisions": [
+      "Hit",
+      "Stand",
+      "Double",
+      "EarlyCashOut"
+    ],
+    "split_enabled": false
+  },
+  "provenance": {
+    "observation_fixture_sha256": "6b222a5aecdb9a6e5e116f779bf97ced5ee0b160b8ed62242419c9e2388379be",
+    "network_sha256": "875c667ed63efca1d2ed76d8d7d50a1a783fdcdfd7ffa606122060db067ced6b",
+    "source_sha256": "e3dbcbc63c110b6f003e9ff01c1f1586b55fe6a5fbb0e9d4449c7b4fe34a3819",
+    "transport_evidence": {
+      "network": "session-1/network.json",
+      "place_request_index": 29,
+      "place_debit_index": 32,
+      "opening_index": 33,
+      "double_request_index": 59,
+      "double_debit_index": 61,
+      "first_settlement_credit_index": 62,
+      "resolved_index": 63,
+      "later_wallet_index": 79
+    },
+    "recording_sha256": "10e86400887045551062c0f17b00fb40528e94e274a59eceb1409309cc66b67a"
+  },
+  "accounting_authority": "two captured settlement rows and later wallet version5; terminal sums both principals into one hand receipt",
+  "wallet_visibility": {
+    "transient_result_balance_cents": 100200,
+    "result_frame": "session-1/frames/00574.jpg",
+    "result_frame_sha256": "7620a675d4e2f3b1aa19f0a817f9c5089b0b5bbe26d16209f7a2cffbd9253ec5",
+    "restored_balance_cents": 100000,
+    "reversion_unresolved": true,
+    "terminal_adaptation": "Retain receipt-consistent100200; do not reproduce unexplained browser ready-wallet reversion.",
+    "result_timestamp": 1791865002.034054,
+    "restored_frame": "session-1/frames/00595.jpg",
+    "restored_frame_sha256": "2c2ce04c66dbd1908e8d22b9419efb80f69a20d27ce487316776367e801db869",
+    "restored_timestamp": 1791865006.042848
+  },
+  "restored_controls": {
+    "visible": [
+      "REBET"
+    ],
+    "executed": []
+  },
+  "limitations": [
+    "Actual accepted seat3 was adopted after intended seat2 landed elsewhere; no exact-seat placement closure",
+    "Visible result wallet briefly100200 then ready wallet100000; restored-wallet parity remains disputed",
+    "One Double win only; Double loss/push/insufficient-funds and Split need separate ordinary witnesses",
+    "Terminal sums captured Main and DoubleDown receipts into the doubled hand; no production authority",
+    "Native reveal timing and later repeat/undo are terminal adaptations; no server RNG recovery"
+  ]
+}

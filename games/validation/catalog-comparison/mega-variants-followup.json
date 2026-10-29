@@ -1,0 +1,1027 @@
+{
+  "schema_version": 1,
+  "game_id": "mega-ball",
+  "campaign_id": "mega-variants-followup-2026-10-13",
+  "entry_url": "https://games.evolution.com/first-person/first-person-mega-ball/",
+  "actual_iframe": {
+    "origin": "https://showcase.evo-games.com",
+    "path": "/frontend/evo/r2/",
+    "table_id": "RngMegaBall00001"
+  },
+  "scope": {
+    "maximum_active_browser_minutes": 15,
+    "maximum_fresh_profiles": 2,
+    "maximum_actual_rounds": 6,
+    "fresh_profiles_used": 2,
+    "actual_completed_rounds": 4,
+    "fifth_attempt_started_no_round": true,
+    "observed_browser_span": {
+      "from_profile_birth_utc": "2026-10-13T03:55:57.700085Z",
+      "to_browser_close_failure_utc": "2026-10-13T04:08:16.311Z",
+      "seconds": 738.611
+    }
+  },
+  "tooling": {
+    "installed_rea_version": "6.2.0",
+    "newer_source_version": "6.4.0",
+    "installed_schema": {
+      "path": "research/evidence/catalog-comparison/mega-variants/rea-6.2-browser-scenario-schema.js",
+      "sha256": "3a9058807797950ed3d5a7d95387690edf5d1fee01ed9f9722b1c2d31122179d"
+    },
+    "installed_help": {
+      "path": "research/evidence/catalog-comparison/mega-variants/rea-6.2-browser-help.txt",
+      "sha256": "7bb668d2ffd6e39aaa511ffdccb046e8ffff6159d0bd486e066854199ca492c8"
+    },
+    "interaction": "Owned companion native DOM/canvas-coordinate inputs with fresh control bounds",
+    "cdp_port": 9358,
+    "runtime_instrumentation": false,
+    "reduced_motion": "no-preference",
+    "speed_control_changed": false,
+    "service_workers": "normal owned browser",
+    "browser_flags": [
+      "headless=new",
+      "window-size=1440,1100",
+      "profile2:disable-site-isolation-trials"
+    ],
+    "rea_game_iframe_observation_state": "Not executed successfully in this follow-up. Actual iframe/CDN/game traffic are companion evidence."
+  },
+  "discovery": {
+    "exposed_card_price_cents": 20,
+    "configured_card_price_limits_cents": [
+      1,
+      10000
+    ],
+    "exposed_bundles": [
+      1,
+      10,
+      25,
+      100
+    ],
+    "exposed_max_cards_help": 400,
+    "exposed_line_levels": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      "6+"
+    ],
+    "exposed_max_payout_cents": 50000000,
+    "two_mega_support": "Exposed help and received remote recent-history entry support two Mega Balls; no own two-Mega round captured.",
+    "numMegaBalls_config_value": "Not recovered; do not infer exact config key or claim configuration-only.",
+    "player_mega_count_selector": "No selector observed in betting interface or actual settings menu. Inaccessible to this journey, not proven globally absent.",
+    "settings_observed": [
+      "ALL SOUNDS",
+      "GAME EFFECTS",
+      "MUSIC"
+    ],
+    "settings_evidence": [
+      {
+        "path": "research/evidence/catalog-comparison/mega-variants/round-4/settings-open.json",
+        "sha256": "04e455636a9d2379d5e529022979cf67f95380c0c3ebaccfd9f06de6870107df"
+      },
+      {
+        "path": "research/evidence/catalog-comparison/mega-variants/round-4/settings-open.png",
+        "sha256": "22c326df679aec7ecaf66ba70651d7549b326a2c0ca6ce1bc0530d7e10a2957b"
+      },
+      {
+        "path": "research/evidence/catalog-comparison/mega-variants/settings-dismissal.json",
+        "sha256": "92a95816e4f30181ef288c0f8bad728295acdd481a1ed66ed2df2937465603a6"
+      }
+    ],
+    "evidence": [
+      {
+        "path": "research/evidence/catalog-comparison/mega-variants/discovery-3/entry.json",
+        "sha256": "ef9f7d6f20f6f10aaa61ff5a36a1ee2e0325a4e9c93c48710a9a04e7be684cc8"
+      },
+      {
+        "path": "research/evidence/catalog-comparison/mega-variants/discovery-3/network.json",
+        "sha256": "6c84bec86de97de075b6569d554dad9c2a38192e1275f1532dcf98906e66e8b7"
+      }
+    ],
+    "cdn_scripts": [
+      {
+        "url": {
+          "origin": "https://static.egcdn.com",
+          "path": "/frontend/evo/r2/js/promotions.5f601da3.js"
+        },
+        "status": 200,
+        "file": "cdn/4774a132470cbe9b845d7daf8befe4b145ba0073b71e0a4185f1582736747599.js",
+        "bytes": 7789,
+        "sha256": "4774a132470cbe9b845d7daf8befe4b145ba0073b71e0a4185f1582736747599",
+        "producer": "passive Network.getResponseBody"
+      },
+      {
+        "url": {
+          "origin": "https://static.egcdn.com",
+          "path": "/frontend/evo/r2/js/vendor.96edc5b8.js"
+        },
+        "status": 200,
+        "file": "cdn/f12e37714db70a0b5bdc1383096aa8520de94ed6308cc3834f205ff9584e705d.js",
+        "bytes": 407504,
+        "sha256": "f12e37714db70a0b5bdc1383096aa8520de94ed6308cc3834f205ff9584e705d",
+        "producer": "passive Network.getResponseBody"
+      },
+      {
+        "url": {
+          "origin": "https://static.egcdn.com",
+          "path": "/frontend/evo/r2/js/promotions.5f601da3.js"
+        },
+        "status": 200,
+        "file": "cdn/4774a132470cbe9b845d7daf8befe4b145ba0073b71e0a4185f1582736747599.js",
+        "bytes": 7789,
+        "sha256": "4774a132470cbe9b845d7daf8befe4b145ba0073b71e0a4185f1582736747599",
+        "producer": "passive Network.getResponseBody"
+      },
+      {
+        "url": {
+          "origin": "https://static.egcdn.com",
+          "path": "/frontend/evo/r2/js/vendor.96edc5b8.js"
+        },
+        "status": 200,
+        "file": "cdn/f12e37714db70a0b5bdc1383096aa8520de94ed6308cc3834f205ff9584e705d.js",
+        "bytes": 407504,
+        "sha256": "f12e37714db70a0b5bdc1383096aa8520de94ed6308cc3834f205ff9584e705d",
+        "producer": "passive Network.getResponseBody"
+      },
+      {
+        "url": {
+          "origin": "https://static.egcdn.com",
+          "path": "/frontend/evo/r2/js/commons.10c9b41f.js"
+        },
+        "status": 200,
+        "file": "cdn/6de9ab8cb7082d88b3ad950aa2de7151d364a9b7e7c68f56b7e359195bc42f3a.js",
+        "bytes": 2499414,
+        "sha256": "6de9ab8cb7082d88b3ad950aa2de7151d364a9b7e7c68f56b7e359195bc42f3a",
+        "producer": "passive Network.getResponseBody"
+      },
+      {
+        "url": {
+          "origin": "https://static.egcdn.com",
+          "path": "/frontend/evo/r2/js/commons.10c9b41f.js"
+        },
+        "status": 200,
+        "file": "cdn/6de9ab8cb7082d88b3ad950aa2de7151d364a9b7e7c68f56b7e359195bc42f3a.js",
+        "bytes": 2499414,
+        "sha256": "6de9ab8cb7082d88b3ad950aa2de7151d364a9b7e7c68f56b7e359195bc42f3a",
+        "producer": "passive Network.getResponseBody"
+      },
+      {
+        "url": {
+          "origin": "https://static.egcdn.com",
+          "path": "/frontend/sound-tech/ecas-distribution/provider.3746b8f0.js"
+        },
+        "status": 200,
+        "file": "cdn/3746b8f0ddd6ee878d1855d2ac34d49d0cd39c52f86fcad89e74bc8b22863284.js",
+        "bytes": 257415,
+        "sha256": "3746b8f0ddd6ee878d1855d2ac34d49d0cd39c52f86fcad89e74bc8b22863284",
+        "producer": "passive Network.getResponseBody"
+      },
+      {
+        "url": {
+          "origin": "https://static.egcdn.com",
+          "path": "/frontend/evo/r2/js/rngmegabal.f85408b9.js"
+        },
+        "status": 200,
+        "file": "cdn/7548031dd3f6f7ea9c1d24ac265301580e690d869c0affc5d4cc6ba6bf9110e2.js",
+        "bytes": 613252,
+        "sha256": "7548031dd3f6f7ea9c1d24ac265301580e690d869c0affc5d4cc6ba6bf9110e2",
+        "producer": "passive Network.getResponseBody"
+      },
+      {
+        "url": {
+          "origin": "https://static.egcdn.com",
+          "path": "/frontend/evo/r2/js/commons.rng.bafa111f.js"
+        },
+        "status": 200,
+        "file": "cdn/6a7c0e2a7d50c3e96c3b0691abc0be612f1df34633e78227d06f64da33353143.js",
+        "bytes": 2320170,
+        "sha256": "6a7c0e2a7d50c3e96c3b0691abc0be612f1df34633e78227d06f64da33353143",
+        "producer": "passive Network.getResponseBody"
+      },
+      {
+        "url": {
+          "origin": "https://static.egcdn.com",
+          "path": "/frontend/evo/r2/js/532.517aec43.js"
+        },
+        "status": 200,
+        "file": "cdn/3f5b1b43561b9800f7650bc6372d47d04cd29f49fa5ec4631646bc0571e793be.js",
+        "bytes": 7518,
+        "sha256": "3f5b1b43561b9800f7650bc6372d47d04cd29f49fa5ec4631646bc0571e793be",
+        "producer": "passive Network.getResponseBody"
+      },
+      {
+        "url": {
+          "origin": "https://static.egcdn.com",
+          "path": "/frontend/evo/r2/js/686.6edaee26.js"
+        },
+        "status": 200,
+        "file": "cdn/273b5bce1d43edf423b457c761b9985ad03cfb01a5b6ab0f946c2ca76e4107c0.js",
+        "bytes": 48363,
+        "sha256": "273b5bce1d43edf423b457c761b9985ad03cfb01a5b6ab0f946c2ca76e4107c0",
+        "producer": "passive Network.getResponseBody"
+      },
+      {
+        "url": {
+          "origin": "https://static.egcdn.com",
+          "path": "/frontend/evo/r2/js/962.71a04934.js"
+        },
+        "status": 200,
+        "file": "cdn/83932502af57693c2790ab31edcad497d7fe5e8f0a0043949197ac27e3fd7df1.js",
+        "bytes": 240946,
+        "sha256": "83932502af57693c2790ab31edcad497d7fe5e8f0a0043949197ac27e3fd7df1",
+        "producer": "passive Network.getResponseBody"
+      }
+    ],
+    "observed_numbered_draw_count": 20
+  },
+  "rounds": [
+    {
+      "round": 1,
+      "observation_mode": "ordinary-normal-demo",
+      "driver_state": "complete-coordinate-play-after-failed-dom-play",
+      "purchase_segment": "round-1b",
+      "draw_segment": "round-1c",
+      "same_game_identity_verified": true,
+      "all_ten_card_ids_and_grids_preserved_to_game_result": true,
+      "card_count": 10,
+      "card_price_cents": 20,
+      "debit_cents": 200,
+      "before_cents": 100000,
+      "reserved_balance_cents": 99800,
+      "gross_cents": 120,
+      "net_cents": -80,
+      "final_balance_cents": 99920,
+      "game_identity_sha256": "c7be587f284920f447f08791b43bc981fbef091529ed73d86855266cebfe088d",
+      "draws": [
+        5,
+        37,
+        17,
+        47,
+        1,
+        27,
+        41,
+        40,
+        3,
+        18,
+        32,
+        38,
+        9,
+        6,
+        21,
+        33,
+        22,
+        43,
+        16,
+        50
+      ],
+      "megas": [
+        {
+          "number": 13,
+          "multiplier": 10
+        }
+      ],
+      "payout_limit_reached": false,
+      "restored_controls": {
+        "buy_one_visible": true,
+        "repeat_visible": true,
+        "last_win_footer": true
+      },
+      "winning_cards": [
+        {
+          "index": 5,
+          "id_sha256": "f18a5fdf396a62ad469839835635533b88012143c1e51499a3c8dba9fdefbe12",
+          "numbers": [
+            1,
+            7,
+            3,
+            2,
+            6,
+            11,
+            18,
+            19,
+            16,
+            17,
+            25,
+            24,
+            0,
+            28,
+            21,
+            35,
+            36,
+            38,
+            32,
+            33,
+            44,
+            46,
+            49,
+            50,
+            47
+          ],
+          "native_line_codes": [
+            "R5",
+            "DLR"
+          ],
+          "gross_cents": 100
+        },
+        {
+          "index": 6,
+          "id_sha256": "3e774eb9ca57a90c5290a6322b44f3f70c88072b30f860dc01140c086217663b",
+          "numbers": [
+            1,
+            4,
+            10,
+            5,
+            6,
+            15,
+            18,
+            14,
+            11,
+            12,
+            28,
+            24,
+            0,
+            25,
+            29,
+            37,
+            36,
+            33,
+            40,
+            31,
+            44,
+            43,
+            42,
+            45,
+            41
+          ],
+          "native_line_codes": [
+            "DLR"
+          ],
+          "gross_cents": 20
+        }
+      ],
+      "evidence": [
+        {
+          "path": "research/evidence/catalog-comparison/mega-variants/round-1b/entry.json",
+          "sha256": "eccfc4f8013e00595298740fab188c579a65520f9d349771cc5b1150fb422cd4"
+        },
+        {
+          "path": "research/evidence/catalog-comparison/mega-variants/round-1b/ten-purchased.json",
+          "sha256": "58bcd0b6a7b3714102345e16e72332fd77461fbbe619c0d396416442b6c6d9da"
+        },
+        {
+          "path": "research/evidence/catalog-comparison/mega-variants/round-1b/network.json",
+          "sha256": "8290aebfb22a0845278736ed9317a58ebfd968374f608a7fd5d5c964d0a16797"
+        },
+        {
+          "path": "research/evidence/catalog-comparison/mega-variants/round-1c/network.json",
+          "sha256": "70edb3c33832129c8333f1e3b111e6bfc19556ecc0b4c52d05f4f0d9615301e7"
+        },
+        {
+          "path": "research/evidence/catalog-comparison/mega-variants/round-1c/recording.json",
+          "sha256": "14677ad17bf53cc859272a80641318c4ef505a75530bf95a5ec665a9140804b5"
+        },
+        {
+          "path": "research/evidence/catalog-comparison/mega-variants/round-1c/semantic-summary.json",
+          "sha256": "0226d559e789e939c4d2b92243c583e12fa423e3072645a7986353264126dd15"
+        },
+        {
+          "path": "research/evidence/catalog-comparison/mega-variants/round-1c/final.json",
+          "sha256": "3d01b6b80410cecf43aaed336addd3023b2a7080e4f1f85268ed27b415041ec7"
+        },
+        {
+          "path": "research/evidence/catalog-comparison/mega-variants/round-1c/final.png",
+          "sha256": "1cb5c317aa52490a5f9d2d4530490f446079581e60389d686a2c31a7a793033a"
+        }
+      ],
+      "selected_receipt_frames": [
+        {
+          "path": "research/evidence/catalog-comparison/mega-variants/round-1c/frames/00074.jpg",
+          "timestamp": 1791864137.895824,
+          "sha256": "1300921bbc08d765b6d4fe90e9c495ca42f17a06da4cfba5fe8cc4af27827eb2"
+        }
+      ],
+      "continuous_draw_frames": 88,
+      "recording_span_seconds": 70.944,
+      "median_frame_gap_seconds": 0.464,
+      "maximum_frame_gap_seconds": 2.995,
+      "dropped_network_events": 0,
+      "limits": [
+        "Variable cadence frames do not establish exact native animation timing.",
+        "Purchase and Play are separate recordings, with a gap after failed DOM Play; no continuous entire-journey claim."
+      ]
+    },
+    {
+      "round": 2,
+      "observation_mode": "ordinary-normal-demo",
+      "driver_state": "complete-success",
+      "purchase_segment": "round-2",
+      "draw_segment": "round-2",
+      "same_game_identity_verified": true,
+      "all_ten_card_ids_and_grids_preserved_to_game_result": true,
+      "card_count": 10,
+      "card_price_cents": 20,
+      "debit_cents": 200,
+      "before_cents": 99920,
+      "reserved_balance_cents": 99720,
+      "gross_cents": 40,
+      "net_cents": -160,
+      "final_balance_cents": 99760,
+      "game_identity_sha256": "71c0a5c80afa210c0c92c3134792fc2c3a5851ff7fbaf3d4505ff2477bf1320a",
+      "draws": [
+        16,
+        5,
+        41,
+        1,
+        24,
+        46,
+        17,
+        33,
+        26,
+        12,
+        19,
+        42,
+        28,
+        36,
+        21,
+        32,
+        10,
+        39,
+        30,
+        20
+      ],
+      "megas": [
+        {
+          "number": 2,
+          "multiplier": 5
+        }
+      ],
+      "payout_limit_reached": false,
+      "restored_controls": {
+        "buy_one_visible": true,
+        "repeat_visible": true,
+        "last_win_footer": true
+      },
+      "winning_cards": [
+        {
+          "index": 0,
+          "id_sha256": "b577d604e1e47de7d965ccd874501beb3c2e0d3e063cf7d02f7776988c2571fc",
+          "numbers": [
+            6,
+            3,
+            5,
+            7,
+            4,
+            19,
+            16,
+            20,
+            15,
+            18,
+            28,
+            24,
+            0,
+            21,
+            30,
+            39,
+            38,
+            35,
+            33,
+            40,
+            50,
+            41,
+            47,
+            48,
+            46
+          ],
+          "native_line_codes": [
+            "C3"
+          ],
+          "gross_cents": 20
+        },
+        {
+          "index": 4,
+          "id_sha256": "1dfba4bc2df5b77e82a7011fd9bb16f67f351d30fa7f8b50fa7b8e79ee43e6d6",
+          "numbers": [
+            3,
+            1,
+            6,
+            7,
+            2,
+            11,
+            19,
+            17,
+            12,
+            18,
+            21,
+            28,
+            0,
+            30,
+            26,
+            39,
+            38,
+            36,
+            37,
+            34,
+            47,
+            44,
+            43,
+            51,
+            45
+          ],
+          "native_line_codes": [
+            "C3"
+          ],
+          "gross_cents": 20
+        }
+      ],
+      "evidence": [
+        {
+          "path": "research/evidence/catalog-comparison/mega-variants/round-2/entry.json",
+          "sha256": "3d01b6b80410cecf43aaed336addd3023b2a7080e4f1f85268ed27b415041ec7"
+        },
+        {
+          "path": "research/evidence/catalog-comparison/mega-variants/round-2/ten-purchased.json",
+          "sha256": "30b5bd5292d644bd9fefb38b6cd72b6a806a58b7386183acbafed4f87f080eaf"
+        },
+        {
+          "path": "research/evidence/catalog-comparison/mega-variants/round-2/network.json",
+          "sha256": "63c9531b023bb58d5ec6f9d6e7b3539c7a55e9b4a499ab7fd2c76a9412651d13"
+        },
+        {
+          "path": "research/evidence/catalog-comparison/mega-variants/round-2/network.json",
+          "sha256": "63c9531b023bb58d5ec6f9d6e7b3539c7a55e9b4a499ab7fd2c76a9412651d13"
+        },
+        {
+          "path": "research/evidence/catalog-comparison/mega-variants/round-2/recording.json",
+          "sha256": "761d607cf6c87e889d087c875499ada8fdaec81dc453c3226ef2e2cf175210f5"
+        },
+        {
+          "path": "research/evidence/catalog-comparison/mega-variants/round-2/semantic-summary.json",
+          "sha256": "5ac6cfb78abd4521e2703c65da4a27982aa5febb3bf0da5bbb5ac1f320d6bf42"
+        },
+        {
+          "path": "research/evidence/catalog-comparison/mega-variants/round-2/final.json",
+          "sha256": "beacd80519a80124c6b260ea8c759c8e6de6f462546c2d02bde5d2a114252edd"
+        },
+        {
+          "path": "research/evidence/catalog-comparison/mega-variants/round-2/final.png",
+          "sha256": "9ac3c70b74923e6573beca348bba3f5c86456add333bbdd7b76be23a90e66bd1"
+        }
+      ],
+      "selected_receipt_frames": [],
+      "continuous_draw_frames": 141,
+      "recording_span_seconds": 58.741,
+      "median_frame_gap_seconds": 0.242,
+      "maximum_frame_gap_seconds": 1.624,
+      "dropped_network_events": 0,
+      "limits": [
+        "Variable cadence frames do not establish exact native animation timing."
+      ]
+    },
+    {
+      "round": 3,
+      "observation_mode": "ordinary-normal-demo",
+      "driver_state": "complete-success",
+      "purchase_segment": "round-3",
+      "draw_segment": "round-3",
+      "same_game_identity_verified": true,
+      "all_ten_card_ids_and_grids_preserved_to_game_result": true,
+      "card_count": 10,
+      "card_price_cents": 20,
+      "debit_cents": 200,
+      "before_cents": 99760,
+      "reserved_balance_cents": 99560,
+      "gross_cents": 120,
+      "net_cents": -80,
+      "final_balance_cents": 99680,
+      "game_identity_sha256": "2a9281da9df0c8cd8175b71c377daee2a03ca29a3ba5935c6da4fadec6f643f1",
+      "draws": [
+        5,
+        40,
+        38,
+        28,
+        15,
+        32,
+        45,
+        26,
+        1,
+        43,
+        37,
+        13,
+        9,
+        18,
+        19,
+        10,
+        3,
+        47,
+        25,
+        44
+      ],
+      "megas": [
+        {
+          "number": 6,
+          "multiplier": 5
+        }
+      ],
+      "payout_limit_reached": false,
+      "restored_controls": {
+        "buy_one_visible": true,
+        "repeat_visible": true,
+        "last_win_footer": true
+      },
+      "winning_cards": [
+        {
+          "index": 1,
+          "id_sha256": "23f7a35d1a2893b0a7e88adcd88aae8aeb9514b0a5e506d88316ab78cb51f228",
+          "numbers": [
+            10,
+            5,
+            9,
+            6,
+            1,
+            17,
+            15,
+            20,
+            14,
+            16,
+            21,
+            22,
+            0,
+            28,
+            24,
+            40,
+            36,
+            38,
+            34,
+            33,
+            41,
+            46,
+            50,
+            51,
+            44
+          ],
+          "native_line_codes": [
+            "C1"
+          ],
+          "gross_cents": 100
+        },
+        {
+          "index": 7,
+          "id_sha256": "883e514388fda70b269a0c95c3f93d40309ca584470c893724fa25b25fa65447",
+          "numbers": [
+            3,
+            5,
+            10,
+            8,
+            7,
+            15,
+            19,
+            20,
+            12,
+            13,
+            30,
+            28,
+            0,
+            25,
+            26,
+            34,
+            32,
+            39,
+            33,
+            31,
+            48,
+            43,
+            51,
+            46,
+            41
+          ],
+          "native_line_codes": [
+            "R2"
+          ],
+          "gross_cents": 20
+        }
+      ],
+      "evidence": [
+        {
+          "path": "research/evidence/catalog-comparison/mega-variants/round-3/entry.json",
+          "sha256": "beacd80519a80124c6b260ea8c759c8e6de6f462546c2d02bde5d2a114252edd"
+        },
+        {
+          "path": "research/evidence/catalog-comparison/mega-variants/round-3/ten-purchased.json",
+          "sha256": "0bc9e394a4e29152e33f36939a80fcd4fe5bcf7345358f988002d702c2802e8d"
+        },
+        {
+          "path": "research/evidence/catalog-comparison/mega-variants/round-3/network.json",
+          "sha256": "de1ca2e5408d4826a7b14a4bfec35fa34ab90546cf66face3b4ee95117588f91"
+        },
+        {
+          "path": "research/evidence/catalog-comparison/mega-variants/round-3/network.json",
+          "sha256": "de1ca2e5408d4826a7b14a4bfec35fa34ab90546cf66face3b4ee95117588f91"
+        },
+        {
+          "path": "research/evidence/catalog-comparison/mega-variants/round-3/recording.json",
+          "sha256": "b13d3cbb27db56e517d4eb33b377fe461aece328ae6fc52f2497ba9af067010e"
+        },
+        {
+          "path": "research/evidence/catalog-comparison/mega-variants/round-3/semantic-summary.json",
+          "sha256": "767c471f9e8d6edf5617bd8e9822fc65abf3ecc1f4dc84b0919447563fc599f9"
+        },
+        {
+          "path": "research/evidence/catalog-comparison/mega-variants/round-3/final.json",
+          "sha256": "c2a184499d2842f9028d16878a8f5565c1d48aa2c714ff433a46b69026bf5c94"
+        },
+        {
+          "path": "research/evidence/catalog-comparison/mega-variants/round-3/final.png",
+          "sha256": "4959009ae1ad3ee518a838c0a3f0ac8ff889d628d19a6cecaf34bad812b8e258"
+        }
+      ],
+      "selected_receipt_frames": [
+        {
+          "path": "research/evidence/catalog-comparison/mega-variants/round-3/frames/00119.jpg",
+          "timestamp": 1791864336.118985,
+          "sha256": "d6a6b5799b55451fab23ed1f51a177e956448218c553d680ef259e2a67f8148a"
+        }
+      ],
+      "continuous_draw_frames": 140,
+      "recording_span_seconds": 62.533,
+      "median_frame_gap_seconds": 0.258,
+      "maximum_frame_gap_seconds": 1.96,
+      "dropped_network_events": 0,
+      "limits": [
+        "Variable cadence frames do not establish exact native animation timing."
+      ]
+    },
+    {
+      "round": 4,
+      "observation_mode": "ordinary-normal-demo",
+      "driver_state": "complete-success",
+      "purchase_segment": "round-4",
+      "draw_segment": "round-4",
+      "same_game_identity_verified": true,
+      "all_ten_card_ids_and_grids_preserved_to_game_result": true,
+      "card_count": 10,
+      "card_price_cents": 20,
+      "debit_cents": 200,
+      "before_cents": 99680,
+      "reserved_balance_cents": 99480,
+      "gross_cents": 20,
+      "net_cents": -180,
+      "final_balance_cents": 99500,
+      "game_identity_sha256": "84f51cde9cd23192432eb7094901ee9f469d5af9ec624a59cbcc602f43799d95",
+      "draws": [
+        27,
+        11,
+        35,
+        14,
+        20,
+        44,
+        5,
+        18,
+        33,
+        49,
+        24,
+        1,
+        17,
+        42,
+        43,
+        29,
+        19,
+        31,
+        50,
+        13
+      ],
+      "megas": [
+        {
+          "number": 38,
+          "multiplier": 10
+        }
+      ],
+      "payout_limit_reached": false,
+      "restored_controls": {
+        "buy_one_visible": true,
+        "repeat_visible": true,
+        "last_win_footer": true
+      },
+      "winning_cards": [
+        {
+          "index": 2,
+          "id_sha256": "a3bc6351b3e1339890a4a39eccd11e17c8e956be308fbd6ed9129e442a790c77",
+          "numbers": [
+            1,
+            9,
+            2,
+            5,
+            10,
+            11,
+            20,
+            18,
+            14,
+            19,
+            23,
+            21,
+            0,
+            26,
+            29,
+            37,
+            34,
+            38,
+            39,
+            32,
+            47,
+            46,
+            50,
+            48,
+            42
+          ],
+          "native_line_codes": [
+            "C2"
+          ],
+          "gross_cents": 20
+        }
+      ],
+      "evidence": [
+        {
+          "path": "research/evidence/catalog-comparison/mega-variants/round-4/entry.json",
+          "sha256": "c2a184499d2842f9028d16878a8f5565c1d48aa2c714ff433a46b69026bf5c94"
+        },
+        {
+          "path": "research/evidence/catalog-comparison/mega-variants/round-4/ten-purchased.json",
+          "sha256": "3491b83719861be07fec7160cf8cbcbdea3833f999b1a6a67a9cb7938ccae584"
+        },
+        {
+          "path": "research/evidence/catalog-comparison/mega-variants/round-4/network.json",
+          "sha256": "4a7768d240bf337abdc1185a15e01d99b9614e44126fcafd8c5096824a46d551"
+        },
+        {
+          "path": "research/evidence/catalog-comparison/mega-variants/round-4/network.json",
+          "sha256": "4a7768d240bf337abdc1185a15e01d99b9614e44126fcafd8c5096824a46d551"
+        },
+        {
+          "path": "research/evidence/catalog-comparison/mega-variants/round-4/recording.json",
+          "sha256": "a848bd830ca61af1acd0383075ad1f6cacb6de61df94fb565668d31bb9d4790c"
+        },
+        {
+          "path": "research/evidence/catalog-comparison/mega-variants/round-4/semantic-summary.json",
+          "sha256": "11b58648ff3e7750ec3229bbbfbf2d86be0dd97595f27b1b7844771f70a3b567"
+        },
+        {
+          "path": "research/evidence/catalog-comparison/mega-variants/round-4/final.json",
+          "sha256": "50acabf56c36283dabc38c48df0438604e03c6a75e663c8c6735be1b6072f27e"
+        },
+        {
+          "path": "research/evidence/catalog-comparison/mega-variants/round-4/final.png",
+          "sha256": "513c173ca20188d0e0133b78dcbd1b2ab5246d1b0ccfc04316caec48a2cd0e54"
+        }
+      ],
+      "selected_receipt_frames": [],
+      "continuous_draw_frames": 159,
+      "recording_span_seconds": 71.413,
+      "median_frame_gap_seconds": 0.27,
+      "maximum_frame_gap_seconds": 2.1,
+      "dropped_network_events": 0,
+      "limits": [
+        "Variable cadence frames do not establish exact native animation timing.",
+        "Settings overlay remained open during part of normal draw; separate ordinary dismissal is logged. No financial/settings option changed."
+      ]
+    }
+  ],
+  "proposed_evidence_bindings": [
+    {
+      "case_id": "MB-outcome-2-ordinary",
+      "evidence_round": 1,
+      "claim": "Card5 R5+DLR gross100c from20c; Mega13\u00d710 does not belong to either completed line",
+      "capture": "ordinary-supported narrow slice",
+      "terminal": "pending-fixture-integration"
+    },
+    {
+      "case_id": "MB-outcome-1-one-mega",
+      "evidence_round": 3,
+      "claim": "Card1 C1 including Mega6\u00d75 gross100c from20c; independent Card7 R2 stays20c",
+      "capture": "ordinary-supported narrow slice",
+      "terminal": "pending-fixture-integration"
+    },
+    {
+      "case_id": "MB-buy-10-empty-book",
+      "evidence_rounds": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "claim": "Each fresh ten-card book reserves200c at20c percard and preserves identities through GameResult",
+      "capture": "ordinary-supported",
+      "terminal": "no new validation in this task"
+    }
+  ],
+  "fixtures": [
+    {
+      "fixture_id": "ordinary-two-line-unboosted-001",
+      "path": "/tmp/mega-variants-fixtures/ordinary-two-line-unboosted-001.json",
+      "sha256": "e293ce7fc3ac7fc8a156b1b1758dd3a08b5baed3400accda435ec7de34e7fa5e",
+      "schema_version": 1,
+      "schema_compatibility": "Current-schema shape/card-line/arithmetic reviewed; existing Rust binary accepted loading in an exit0 snapshot invocation.",
+      "native_terminal_validation": "pending-integration",
+      "fixture_load_probe": {
+        "result": "exit0-load-accepted-only",
+        "post_invocation_binary_sha256": "147a1634126b683a4ef60c00b0126e515220642c080b51d1fda53fbe36deda36",
+        "limitation": "Generic snapshot scene purchased one card and remained READY, so this is not captured ten-card replay or candidate admission."
+      }
+    },
+    {
+      "fixture_id": "ordinary-mega-qualified-single-line-001",
+      "path": "/tmp/mega-variants-fixtures/ordinary-mega-qualified-single-line-001.json",
+      "sha256": "bff309583fc80d0e515327bb3759c76ca8892492a08aaddc0a08595fbd2b8b93",
+      "schema_version": 1,
+      "schema_compatibility": "Current-schema shape/card-line/arithmetic reviewed; existing Rust binary accepted loading in an exit0 snapshot invocation.",
+      "native_terminal_validation": "pending-integration",
+      "fixture_load_probe": {
+        "result": "exit0-load-accepted-only",
+        "post_invocation_binary_sha256": "147a1634126b683a4ef60c00b0126e515220642c080b51d1fda53fbe36deda36",
+        "limitation": "Generic snapshot scene purchased one card and remained READY, so this is not captured ten-card replay or candidate admission."
+      }
+    }
+  ],
+  "failures": [
+    {
+      "attempt": "discovery-1",
+      "phase": "pre-wager",
+      "reason": "Official launch opened a separate mobile-game page; old driver waited on launcher iframe.",
+      "evidence": {
+        "path": "research/evidence/catalog-comparison/mega-variants/discovery-1/failure.json",
+        "sha256": "b565412d1a0712ab720c432ea5ecb3df8ab31446099fba50c7320444ab4c62da"
+      }
+    },
+    {
+      "attempt": "discovery-2",
+      "phase": "pre-wager",
+      "reason": "OOP iframe did not become visible to the attached companion despite actual native game being loaded.",
+      "evidence": {
+        "path": "research/evidence/catalog-comparison/mega-variants/discovery-2/failure.json",
+        "sha256": "c659f5406e37bdaaf0f73fae715ec4bd7f96aa17657a493be484b6f41ff697a2"
+      }
+    },
+    {
+      "attempt": "round-1",
+      "phase": "pre-wager",
+      "reason": "No separate iframe target under profile2 site-isolation configuration; driver rejected before purchase.",
+      "evidence": {
+        "path": "research/evidence/catalog-comparison/mega-variants/round-1/failure.json",
+        "sha256": "709f339e34039171a0a41cf45284d9b7554827cde967dbfa51672f6e73cdf5df"
+      }
+    },
+    {
+      "attempt": "round-1b",
+      "phase": "after-purchase-before-start",
+      "reason": "Decorative DOM Play locator timed out after accepted200c purchase; native coordinate Play succeeded in round-1c.",
+      "evidence": {
+        "path": "research/evidence/catalog-comparison/mega-variants/round-1b/failure.json",
+        "sha256": "afa39cd4faa2adecdacc82e814a5c5d5fe7f4cd511a9d6812c83f1cba9283dcf"
+      }
+    },
+    {
+      "attempt": "round-5",
+      "phase": "pre-wager",
+      "reason": "Owned browser closed during entry screenshot; no purchase/StartGame, network collector did not finish writing network.json.",
+      "evidence": {
+        "path": "research/evidence/catalog-comparison/mega-variants/round-5/failure.json",
+        "sha256": "03934240b8721291a5f2d5ec6026941084e0d1a6cb58c58ab52fcabe6dad39c4"
+      }
+    }
+  ],
+  "unresolved": [
+    {
+      "case_id": "MB-journey-two-mega",
+      "status": "open",
+      "question": "Own complete two-Mega purchase/draw/settlement and exact second-ball selection authority."
+    },
+    {
+      "case_id": "MB-outcome-2-one-mega",
+      "status": "open",
+      "question": "Does a qualifying Mega multiply aggregate two-line base, individual lines, or another allocation?"
+    },
+    {
+      "case_id": "MB-outcome-2-two-mega",
+      "status": "open",
+      "question": "Combined multipliers and line qualification for two-Mega, including same/different lines."
+    },
+    {
+      "case_id": "MB-journey-maxpayout500k",
+      "status": "open",
+      "question": "Cap scope and per-card allocation; all four native payoutLimitReached values were false."
+    }
+  ],
+  "completion_states": {
+    "capture": "partial-four-ordinary-rounds",
+    "specification": "partial-narrow-new-findings",
+    "terminal_validation": "new-fixtures-pending-root-integration",
+    "engine_economics_onchain": "not-started"
+  },
+  "ledger_mutation": "None. Existing authoritative ledger counts/status are unchanged.",
+  "evidence_classes": {
+    "ordinary_gameplay": "Four owned native rounds, receipts and timestamped normal frames.",
+    "onboarding_help": "Exposed How To Play descriptions only; no tutorial round.",
+    "remote_history": "One received prior two-Mega history entry, not our owned settlement.",
+    "static_inference": "Loaded scripts contain second-PowerBall presentation support; not executed branch closure.",
+    "synthetic_fixtures": "No synthetic outcomes. Fixtures are sanitized ordinary projections, not new browser rounds."
+  }
+}

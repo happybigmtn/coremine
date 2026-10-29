@@ -1,0 +1,824 @@
+{
+  "schema_version": 2,
+  "observation_mode": "synthetic-fixture",
+  "binary_sha256": "21d074b8196af73a956fedef10ed4ea0064dd0c12d3676a30494f819aba2fa13",
+  "lockfile_sha256": "8ec640d3698f1e550e0d4f090644a97fdb60f7361d24ae4d943bf833f3aa64bf",
+  "cases": [
+    {
+      "game_id": "craps",
+      "ending": "quit",
+      "exit_code": 0,
+      "checks": {
+        "exit_zero": true,
+        "termios_restored": true,
+        "alternate_screen_entered": true,
+        "alternate_screen_left": true,
+        "mouse_enabled": true,
+        "mouse_disabled": true,
+        "intended_scene_seen": true
+      },
+      "passed": true,
+      "stdout_sha256": "152eec49bcbf137af140f93fc28b74d17d1fc53595930e219eaaec2eacc567b9",
+      "duration_seconds": 1.0513369529944612
+    },
+    {
+      "game_id": "craps",
+      "ending": "ctrl-c",
+      "exit_code": 0,
+      "checks": {
+        "exit_zero": true,
+        "termios_restored": true,
+        "alternate_screen_entered": true,
+        "alternate_screen_left": true,
+        "mouse_enabled": true,
+        "mouse_disabled": true,
+        "intended_scene_seen": true
+      },
+      "passed": true,
+      "stdout_sha256": "09c95f8ff1a0e9a6c1042c7b3553f7922858f884bc2ac685b7ab984c40b9e0e2",
+      "duration_seconds": 1.0539408790064044
+    },
+    {
+      "game_id": "craps",
+      "ending": "sigint",
+      "exit_code": 0,
+      "checks": {
+        "exit_zero": true,
+        "termios_restored": true,
+        "alternate_screen_entered": true,
+        "alternate_screen_left": true,
+        "mouse_enabled": true,
+        "mouse_disabled": true,
+        "intended_scene_seen": true
+      },
+      "passed": true,
+      "stdout_sha256": "6bff46f2a06a921c8b6b9b9f45d974a2fc81f4b086174264db99eb9941e0b902",
+      "duration_seconds": 1.077266095991945
+    },
+    {
+      "game_id": "craps",
+      "ending": "sigterm",
+      "exit_code": 0,
+      "checks": {
+        "exit_zero": true,
+        "termios_restored": true,
+        "alternate_screen_entered": true,
+        "alternate_screen_left": true,
+        "mouse_enabled": true,
+        "mouse_disabled": true,
+        "intended_scene_seen": true
+      },
+      "passed": true,
+      "stdout_sha256": "e3b8299a3135e74605cfed64b50574f599ace90fba25eee916ced323ab6af0bf",
+      "duration_seconds": 1.0549021110055037
+    },
+    {
+      "game_id": "baccarat",
+      "ending": "quit",
+      "exit_code": 0,
+      "checks": {
+        "exit_zero": true,
+        "termios_restored": true,
+        "alternate_screen_entered": true,
+        "alternate_screen_left": true,
+        "mouse_enabled": true,
+        "mouse_disabled": true,
+        "intended_scene_seen": true
+      },
+      "passed": true,
+      "stdout_sha256": "feb958dbd66c3a02238eb9fd59f5595b06ebdd85b144a8b97f8b33f324ab0783",
+      "duration_seconds": 1.0501217739947606
+    },
+    {
+      "game_id": "baccarat",
+      "ending": "ctrl-c",
+      "exit_code": 0,
+      "checks": {
+        "exit_zero": true,
+        "termios_restored": true,
+        "alternate_screen_entered": true,
+        "alternate_screen_left": true,
+        "mouse_enabled": true,
+        "mouse_disabled": true,
+        "intended_scene_seen": true
+      },
+      "passed": true,
+      "stdout_sha256": "3fc3fa51ea6068d87e2c270aad044a4b778656e0b5c078848317dcda23c314c9",
+      "duration_seconds": 1.051675611990504
+    },
+    {
+      "game_id": "baccarat",
+      "ending": "sigint",
+      "exit_code": 0,
+      "checks": {
+        "exit_zero": true,
+        "termios_restored": true,
+        "alternate_screen_entered": true,
+        "alternate_screen_left": true,
+        "mouse_enabled": true,
+        "mouse_disabled": true,
+        "intended_scene_seen": true
+      },
+      "passed": true,
+      "stdout_sha256": "feb958dbd66c3a02238eb9fd59f5595b06ebdd85b144a8b97f8b33f324ab0783",
+      "duration_seconds": 1.0524786659952952
+    },
+    {
+      "game_id": "baccarat",
+      "ending": "sigterm",
+      "exit_code": 0,
+      "checks": {
+        "exit_zero": true,
+        "termios_restored": true,
+        "alternate_screen_entered": true,
+        "alternate_screen_left": true,
+        "mouse_enabled": true,
+        "mouse_disabled": true,
+        "intended_scene_seen": true
+      },
+      "passed": true,
+      "stdout_sha256": "e365fb8d9ade898296262e56663b76be61c534955505fe35000c9662ebae08a4",
+      "duration_seconds": 1.0525139649980702
+    },
+    {
+      "game_id": "lightning-baccarat",
+      "ending": "quit",
+      "exit_code": 0,
+      "checks": {
+        "exit_zero": true,
+        "termios_restored": true,
+        "alternate_screen_entered": true,
+        "alternate_screen_left": true,
+        "mouse_enabled": true,
+        "mouse_disabled": true,
+        "intended_scene_seen": true
+      },
+      "passed": true,
+      "stdout_sha256": "77ce5505861482854f31bac4e0412d1f03d6995a0f6fd600e81adf9017f085d1",
+      "duration_seconds": 1.0456029109918745
+    },
+    {
+      "game_id": "lightning-baccarat",
+      "ending": "ctrl-c",
+      "exit_code": 0,
+      "checks": {
+        "exit_zero": true,
+        "termios_restored": true,
+        "alternate_screen_entered": true,
+        "alternate_screen_left": true,
+        "mouse_enabled": true,
+        "mouse_disabled": true,
+        "intended_scene_seen": true
+      },
+      "passed": true,
+      "stdout_sha256": "3fe73bf2636e77e47dbde98f03ba1ad181463f33d90ba3bc0a105cee204f5159",
+      "duration_seconds": 1.050425430003088
+    },
+    {
+      "game_id": "lightning-baccarat",
+      "ending": "sigint",
+      "exit_code": 0,
+      "checks": {
+        "exit_zero": true,
+        "termios_restored": true,
+        "alternate_screen_entered": true,
+        "alternate_screen_left": true,
+        "mouse_enabled": true,
+        "mouse_disabled": true,
+        "intended_scene_seen": true
+      },
+      "passed": true,
+      "stdout_sha256": "bb1fec07f92670087f2445153a6b0cf7bc8e086cb86627b3864afaef9ef7cff5",
+      "duration_seconds": 1.046799607007415
+    },
+    {
+      "game_id": "lightning-baccarat",
+      "ending": "sigterm",
+      "exit_code": 0,
+      "checks": {
+        "exit_zero": true,
+        "termios_restored": true,
+        "alternate_screen_entered": true,
+        "alternate_screen_left": true,
+        "mouse_enabled": true,
+        "mouse_disabled": true,
+        "intended_scene_seen": true
+      },
+      "passed": true,
+      "stdout_sha256": "4953be3e9d3b0846af1d774130edc74050eb2f36c07a11cac047cfa2d4cd185e",
+      "duration_seconds": 1.0520998430001782
+    },
+    {
+      "game_id": "blackjack",
+      "ending": "quit",
+      "exit_code": 0,
+      "checks": {
+        "exit_zero": true,
+        "termios_restored": true,
+        "alternate_screen_entered": true,
+        "alternate_screen_left": true,
+        "mouse_enabled": true,
+        "mouse_disabled": true,
+        "intended_scene_seen": true
+      },
+      "passed": true,
+      "stdout_sha256": "d36f8759ec555375e586dbe6c308442f6fd4e2423ade6b14c79d2d506e40ced7",
+      "duration_seconds": 1.0491818510054145
+    },
+    {
+      "game_id": "blackjack",
+      "ending": "ctrl-c",
+      "exit_code": 0,
+      "checks": {
+        "exit_zero": true,
+        "termios_restored": true,
+        "alternate_screen_entered": true,
+        "alternate_screen_left": true,
+        "mouse_enabled": true,
+        "mouse_disabled": true,
+        "intended_scene_seen": true
+      },
+      "passed": true,
+      "stdout_sha256": "cf7b85330d706d3040f625bc68db23c3e20245bb6ef00cbc1b646b989987574b",
+      "duration_seconds": 1.0487069439986954
+    },
+    {
+      "game_id": "blackjack",
+      "ending": "sigint",
+      "exit_code": 0,
+      "checks": {
+        "exit_zero": true,
+        "termios_restored": true,
+        "alternate_screen_entered": true,
+        "alternate_screen_left": true,
+        "mouse_enabled": true,
+        "mouse_disabled": true,
+        "intended_scene_seen": true
+      },
+      "passed": true,
+      "stdout_sha256": "d36f8759ec555375e586dbe6c308442f6fd4e2423ade6b14c79d2d506e40ced7",
+      "duration_seconds": 1.0537334469991038
+    },
+    {
+      "game_id": "blackjack",
+      "ending": "sigterm",
+      "exit_code": 0,
+      "checks": {
+        "exit_zero": true,
+        "termios_restored": true,
+        "alternate_screen_entered": true,
+        "alternate_screen_left": true,
+        "mouse_enabled": true,
+        "mouse_disabled": true,
+        "intended_scene_seen": true
+      },
+      "passed": true,
+      "stdout_sha256": "c1511b1b40357012884b44a0cead09c2fff6e050222f9431815a8239f9034354",
+      "duration_seconds": 1.0537654060026398
+    },
+    {
+      "game_id": "xxxtreme-lightning-roulette",
+      "ending": "quit",
+      "exit_code": 0,
+      "checks": {
+        "exit_zero": true,
+        "termios_restored": true,
+        "alternate_screen_entered": true,
+        "alternate_screen_left": true,
+        "mouse_enabled": true,
+        "mouse_disabled": true,
+        "intended_scene_seen": true
+      },
+      "passed": true,
+      "stdout_sha256": "cffe348ccb4588f1bc8ea989fc53cba9c168680e3c00b7171064d572faef548b",
+      "duration_seconds": 1.0462186299992027
+    },
+    {
+      "game_id": "xxxtreme-lightning-roulette",
+      "ending": "ctrl-c",
+      "exit_code": 0,
+      "checks": {
+        "exit_zero": true,
+        "termios_restored": true,
+        "alternate_screen_entered": true,
+        "alternate_screen_left": true,
+        "mouse_enabled": true,
+        "mouse_disabled": true,
+        "intended_scene_seen": true
+      },
+      "passed": true,
+      "stdout_sha256": "cffe348ccb4588f1bc8ea989fc53cba9c168680e3c00b7171064d572faef548b",
+      "duration_seconds": 1.044344560999889
+    },
+    {
+      "game_id": "xxxtreme-lightning-roulette",
+      "ending": "sigint",
+      "exit_code": 0,
+      "checks": {
+        "exit_zero": true,
+        "termios_restored": true,
+        "alternate_screen_entered": true,
+        "alternate_screen_left": true,
+        "mouse_enabled": true,
+        "mouse_disabled": true,
+        "intended_scene_seen": true
+      },
+      "passed": true,
+      "stdout_sha256": "8c1de3f80b870993b2f83527e0d392a984fa701ac85dfb95ef2732bb16eca418",
+      "duration_seconds": 1.0499013910011854
+    },
+    {
+      "game_id": "xxxtreme-lightning-roulette",
+      "ending": "sigterm",
+      "exit_code": 0,
+      "checks": {
+        "exit_zero": true,
+        "termios_restored": true,
+        "alternate_screen_entered": true,
+        "alternate_screen_left": true,
+        "mouse_enabled": true,
+        "mouse_disabled": true,
+        "intended_scene_seen": true
+      },
+      "passed": true,
+      "stdout_sha256": "eeb2e523160880dc052ce13572017542fee82dff18be07c75b5385b7c26cdc21",
+      "duration_seconds": 1.0536149139952613
+    },
+    {
+      "game_id": "american-roulette",
+      "ending": "quit",
+      "exit_code": 0,
+      "checks": {
+        "exit_zero": true,
+        "termios_restored": true,
+        "alternate_screen_entered": true,
+        "alternate_screen_left": true,
+        "mouse_enabled": true,
+        "mouse_disabled": true,
+        "intended_scene_seen": true
+      },
+      "passed": true,
+      "stdout_sha256": "ad2e52000a3e92a8278afd0550af93920cf6aa503af6867248abeb141e524d7c",
+      "duration_seconds": 1.0517475649976404
+    },
+    {
+      "game_id": "american-roulette",
+      "ending": "ctrl-c",
+      "exit_code": 0,
+      "checks": {
+        "exit_zero": true,
+        "termios_restored": true,
+        "alternate_screen_entered": true,
+        "alternate_screen_left": true,
+        "mouse_enabled": true,
+        "mouse_disabled": true,
+        "intended_scene_seen": true
+      },
+      "passed": true,
+      "stdout_sha256": "0cdd624548488fd25f345087ad51eeaaae516c2ae8f172d45ebb5f127f547264",
+      "duration_seconds": 1.0517308879934717
+    },
+    {
+      "game_id": "american-roulette",
+      "ending": "sigint",
+      "exit_code": 0,
+      "checks": {
+        "exit_zero": true,
+        "termios_restored": true,
+        "alternate_screen_entered": true,
+        "alternate_screen_left": true,
+        "mouse_enabled": true,
+        "mouse_disabled": true,
+        "intended_scene_seen": true
+      },
+      "passed": true,
+      "stdout_sha256": "ad2e52000a3e92a8278afd0550af93920cf6aa503af6867248abeb141e524d7c",
+      "duration_seconds": 1.0509515379962977
+    },
+    {
+      "game_id": "american-roulette",
+      "ending": "sigterm",
+      "exit_code": 0,
+      "checks": {
+        "exit_zero": true,
+        "termios_restored": true,
+        "alternate_screen_entered": true,
+        "alternate_screen_left": true,
+        "mouse_enabled": true,
+        "mouse_disabled": true,
+        "intended_scene_seen": true
+      },
+      "passed": true,
+      "stdout_sha256": "ad2e52000a3e92a8278afd0550af93920cf6aa503af6867248abeb141e524d7c",
+      "duration_seconds": 1.045268996997038
+    },
+    {
+      "game_id": "golden-wealth-baccarat",
+      "ending": "quit",
+      "exit_code": 0,
+      "checks": {
+        "exit_zero": true,
+        "termios_restored": true,
+        "alternate_screen_entered": true,
+        "alternate_screen_left": true,
+        "mouse_enabled": true,
+        "mouse_disabled": true,
+        "intended_scene_seen": true
+      },
+      "passed": true,
+      "stdout_sha256": "ab6e91d2c979f8719b9a8d95ee0cdfafe652240e794ae54fd34a80151415a3e4",
+      "duration_seconds": 1.0496322229882935
+    },
+    {
+      "game_id": "golden-wealth-baccarat",
+      "ending": "ctrl-c",
+      "exit_code": 0,
+      "checks": {
+        "exit_zero": true,
+        "termios_restored": true,
+        "alternate_screen_entered": true,
+        "alternate_screen_left": true,
+        "mouse_enabled": true,
+        "mouse_disabled": true,
+        "intended_scene_seen": true
+      },
+      "passed": true,
+      "stdout_sha256": "7a26a4801beade45a0a8b0f2b0df2a86fd35bf68b94e621cf904a603495ef838",
+      "duration_seconds": 1.048472683003638
+    },
+    {
+      "game_id": "golden-wealth-baccarat",
+      "ending": "sigint",
+      "exit_code": 0,
+      "checks": {
+        "exit_zero": true,
+        "termios_restored": true,
+        "alternate_screen_entered": true,
+        "alternate_screen_left": true,
+        "mouse_enabled": true,
+        "mouse_disabled": true,
+        "intended_scene_seen": true
+      },
+      "passed": true,
+      "stdout_sha256": "358cd3cddff46613406d7ba2c0eb9df5683464c87a07e15b668ba24d61962eb1",
+      "duration_seconds": 1.0759999080037232
+    },
+    {
+      "game_id": "golden-wealth-baccarat",
+      "ending": "sigterm",
+      "exit_code": 0,
+      "checks": {
+        "exit_zero": true,
+        "termios_restored": true,
+        "alternate_screen_entered": true,
+        "alternate_screen_left": true,
+        "mouse_enabled": true,
+        "mouse_disabled": true,
+        "intended_scene_seen": true
+      },
+      "passed": true,
+      "stdout_sha256": "341cd046b6e5fa0bb4b973a20c85c15c8217b7e9d7acbc0f03c9719c970f5de3",
+      "duration_seconds": 1.0508434900111752
+    },
+    {
+      "game_id": "lightning-blackjack",
+      "ending": "quit",
+      "exit_code": 0,
+      "checks": {
+        "exit_zero": true,
+        "termios_restored": true,
+        "alternate_screen_entered": true,
+        "alternate_screen_left": true,
+        "mouse_enabled": true,
+        "mouse_disabled": true,
+        "intended_scene_seen": true
+      },
+      "passed": true,
+      "stdout_sha256": "20c4ea4a40b9488dc98f8f1e51ee7d49bf461aeba0ff87cc6f1147afd4de3223",
+      "duration_seconds": 1.0488382940093288
+    },
+    {
+      "game_id": "lightning-blackjack",
+      "ending": "ctrl-c",
+      "exit_code": 0,
+      "checks": {
+        "exit_zero": true,
+        "termios_restored": true,
+        "alternate_screen_entered": true,
+        "alternate_screen_left": true,
+        "mouse_enabled": true,
+        "mouse_disabled": true,
+        "intended_scene_seen": true
+      },
+      "passed": true,
+      "stdout_sha256": "20c4ea4a40b9488dc98f8f1e51ee7d49bf461aeba0ff87cc6f1147afd4de3223",
+      "duration_seconds": 1.0510311929974705
+    },
+    {
+      "game_id": "lightning-blackjack",
+      "ending": "sigint",
+      "exit_code": 0,
+      "checks": {
+        "exit_zero": true,
+        "termios_restored": true,
+        "alternate_screen_entered": true,
+        "alternate_screen_left": true,
+        "mouse_enabled": true,
+        "mouse_disabled": true,
+        "intended_scene_seen": true
+      },
+      "passed": true,
+      "stdout_sha256": "20c4ea4a40b9488dc98f8f1e51ee7d49bf461aeba0ff87cc6f1147afd4de3223",
+      "duration_seconds": 1.0545809120085323
+    },
+    {
+      "game_id": "lightning-blackjack",
+      "ending": "sigterm",
+      "exit_code": 0,
+      "checks": {
+        "exit_zero": true,
+        "termios_restored": true,
+        "alternate_screen_entered": true,
+        "alternate_screen_left": true,
+        "mouse_enabled": true,
+        "mouse_disabled": true,
+        "intended_scene_seen": true
+      },
+      "passed": true,
+      "stdout_sha256": "5fc0bc5da64df722b3c0f7eb43b430b4bbaf84586afd2f932acd73456929c596",
+      "duration_seconds": 1.0537657130043954
+    },
+    {
+      "game_id": "dream-catcher",
+      "ending": "quit",
+      "exit_code": 0,
+      "checks": {
+        "exit_zero": true,
+        "termios_restored": true,
+        "alternate_screen_entered": true,
+        "alternate_screen_left": true,
+        "mouse_enabled": true,
+        "mouse_disabled": true,
+        "intended_scene_seen": true
+      },
+      "passed": true,
+      "stdout_sha256": "6e2d67ba4222143131b0c42ae2dc14a6df1b25ed830f8c3a317d53429d824364",
+      "duration_seconds": 1.0480397150095087
+    },
+    {
+      "game_id": "dream-catcher",
+      "ending": "ctrl-c",
+      "exit_code": 0,
+      "checks": {
+        "exit_zero": true,
+        "termios_restored": true,
+        "alternate_screen_entered": true,
+        "alternate_screen_left": true,
+        "mouse_enabled": true,
+        "mouse_disabled": true,
+        "intended_scene_seen": true
+      },
+      "passed": true,
+      "stdout_sha256": "888c0f91399e0adfff83c9ef992035c63a8d60e1ad0737c556bc5b8fb9ea0398",
+      "duration_seconds": 1.0491506529942853
+    },
+    {
+      "game_id": "dream-catcher",
+      "ending": "sigint",
+      "exit_code": 0,
+      "checks": {
+        "exit_zero": true,
+        "termios_restored": true,
+        "alternate_screen_entered": true,
+        "alternate_screen_left": true,
+        "mouse_enabled": true,
+        "mouse_disabled": true,
+        "intended_scene_seen": true
+      },
+      "passed": true,
+      "stdout_sha256": "8fb148aebb8eb1e0918b8d6062b266c992fb989391a7f352094c676d2fc6d0de",
+      "duration_seconds": 1.052550499996869
+    },
+    {
+      "game_id": "dream-catcher",
+      "ending": "sigterm",
+      "exit_code": 0,
+      "checks": {
+        "exit_zero": true,
+        "termios_restored": true,
+        "alternate_screen_entered": true,
+        "alternate_screen_left": true,
+        "mouse_enabled": true,
+        "mouse_disabled": true,
+        "intended_scene_seen": true
+      },
+      "passed": true,
+      "stdout_sha256": "8fb148aebb8eb1e0918b8d6062b266c992fb989391a7f352094c676d2fc6d0de",
+      "duration_seconds": 1.0531259820127161
+    },
+    {
+      "game_id": "dragon-tiger",
+      "ending": "quit",
+      "exit_code": 0,
+      "checks": {
+        "exit_zero": true,
+        "termios_restored": true,
+        "alternate_screen_entered": true,
+        "alternate_screen_left": true,
+        "mouse_enabled": true,
+        "mouse_disabled": true,
+        "intended_scene_seen": true
+      },
+      "passed": true,
+      "stdout_sha256": "6efe8b6b63c3adc359908139583e3026cc49a1b202547a4247a23552efc15cf8",
+      "duration_seconds": 1.0712900700018508
+    },
+    {
+      "game_id": "dragon-tiger",
+      "ending": "ctrl-c",
+      "exit_code": 0,
+      "checks": {
+        "exit_zero": true,
+        "termios_restored": true,
+        "alternate_screen_entered": true,
+        "alternate_screen_left": true,
+        "mouse_enabled": true,
+        "mouse_disabled": true,
+        "intended_scene_seen": true
+      },
+      "passed": true,
+      "stdout_sha256": "0729269b5982d25381060bb7afbacd8439625e5f8fd330024be406b2aebcee13",
+      "duration_seconds": 1.0425745590036968
+    },
+    {
+      "game_id": "dragon-tiger",
+      "ending": "sigint",
+      "exit_code": 0,
+      "checks": {
+        "exit_zero": true,
+        "termios_restored": true,
+        "alternate_screen_entered": true,
+        "alternate_screen_left": true,
+        "mouse_enabled": true,
+        "mouse_disabled": true,
+        "intended_scene_seen": true
+      },
+      "passed": true,
+      "stdout_sha256": "6efe8b6b63c3adc359908139583e3026cc49a1b202547a4247a23552efc15cf8",
+      "duration_seconds": 1.0727723160089226
+    },
+    {
+      "game_id": "dragon-tiger",
+      "ending": "sigterm",
+      "exit_code": 0,
+      "checks": {
+        "exit_zero": true,
+        "termios_restored": true,
+        "alternate_screen_entered": true,
+        "alternate_screen_left": true,
+        "mouse_enabled": true,
+        "mouse_disabled": true,
+        "intended_scene_seen": true
+      },
+      "passed": true,
+      "stdout_sha256": "6efe8b6b63c3adc359908139583e3026cc49a1b202547a4247a23552efc15cf8",
+      "duration_seconds": 1.0761445719981566
+    },
+    {
+      "game_id": "mega-ball",
+      "ending": "quit",
+      "exit_code": 0,
+      "checks": {
+        "exit_zero": true,
+        "termios_restored": true,
+        "alternate_screen_entered": true,
+        "alternate_screen_left": true,
+        "mouse_enabled": true,
+        "mouse_disabled": true,
+        "intended_scene_seen": true
+      },
+      "passed": true,
+      "stdout_sha256": "948859fb34d723090b3b0d97f9472788c3f072aa2339512457b0401023caf3f3",
+      "duration_seconds": 1.0440572919906117
+    },
+    {
+      "game_id": "mega-ball",
+      "ending": "ctrl-c",
+      "exit_code": 0,
+      "checks": {
+        "exit_zero": true,
+        "termios_restored": true,
+        "alternate_screen_entered": true,
+        "alternate_screen_left": true,
+        "mouse_enabled": true,
+        "mouse_disabled": true,
+        "intended_scene_seen": true
+      },
+      "passed": true,
+      "stdout_sha256": "d6aa50c7ef1c660638a8f8c2c2a5107cb46a94c7bb449a0e9f6fb506d813f112",
+      "duration_seconds": 1.0707612650003284
+    },
+    {
+      "game_id": "mega-ball",
+      "ending": "sigint",
+      "exit_code": 0,
+      "checks": {
+        "exit_zero": true,
+        "termios_restored": true,
+        "alternate_screen_entered": true,
+        "alternate_screen_left": true,
+        "mouse_enabled": true,
+        "mouse_disabled": true,
+        "intended_scene_seen": true
+      },
+      "passed": true,
+      "stdout_sha256": "948859fb34d723090b3b0d97f9472788c3f072aa2339512457b0401023caf3f3",
+      "duration_seconds": 1.0523749499989208
+    },
+    {
+      "game_id": "mega-ball",
+      "ending": "sigterm",
+      "exit_code": 0,
+      "checks": {
+        "exit_zero": true,
+        "termios_restored": true,
+        "alternate_screen_entered": true,
+        "alternate_screen_left": true,
+        "mouse_enabled": true,
+        "mouse_disabled": true,
+        "intended_scene_seen": true
+      },
+      "passed": true,
+      "stdout_sha256": "948859fb34d723090b3b0d97f9472788c3f072aa2339512457b0401023caf3f3",
+      "duration_seconds": 1.0781113560078666
+    },
+    {
+      "game_id": "selector",
+      "ending": "quit",
+      "exit_code": 0,
+      "checks": {
+        "exit_zero": true,
+        "termios_restored": true,
+        "alternate_screen_entered": true,
+        "alternate_screen_left": true,
+        "mouse_enabled": true,
+        "mouse_disabled": true,
+        "intended_scene_seen": true
+      },
+      "passed": true,
+      "stdout_sha256": "47fa28f81e82bc06dc864e81866cba8e72886f119a9e28dcdbbcd5f21a593dad",
+      "duration_seconds": 1.0621383139950922
+    },
+    {
+      "game_id": "selector",
+      "ending": "ctrl-c",
+      "exit_code": 0,
+      "checks": {
+        "exit_zero": true,
+        "termios_restored": true,
+        "alternate_screen_entered": true,
+        "alternate_screen_left": true,
+        "mouse_enabled": true,
+        "mouse_disabled": true,
+        "intended_scene_seen": true
+      },
+      "passed": true,
+      "stdout_sha256": "47fa28f81e82bc06dc864e81866cba8e72886f119a9e28dcdbbcd5f21a593dad",
+      "duration_seconds": 1.0555472090054536
+    },
+    {
+      "game_id": "selector",
+      "ending": "sigint",
+      "exit_code": 0,
+      "checks": {
+        "exit_zero": true,
+        "termios_restored": true,
+        "alternate_screen_entered": true,
+        "alternate_screen_left": true,
+        "mouse_enabled": true,
+        "mouse_disabled": true,
+        "intended_scene_seen": true
+      },
+      "passed": true,
+      "stdout_sha256": "47fa28f81e82bc06dc864e81866cba8e72886f119a9e28dcdbbcd5f21a593dad",
+      "duration_seconds": 1.0592354010004783
+    },
+    {
+      "game_id": "selector",
+      "ending": "sigterm",
+      "exit_code": 0,
+      "checks": {
+        "exit_zero": true,
+        "termios_restored": true,
+        "alternate_screen_entered": true,
+        "alternate_screen_left": true,
+        "mouse_enabled": true,
+        "mouse_disabled": true,
+        "intended_scene_seen": true
+      },
+      "passed": true,
+      "stdout_sha256": "47fa28f81e82bc06dc864e81866cba8e72886f119a9e28dcdbbcd5f21a593dad",
+      "duration_seconds": 1.059861263987841
+    }
+  ]
+}

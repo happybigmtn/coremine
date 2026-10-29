@@ -1,0 +1,279 @@
+{
+  "schema_version": 1,
+  "game_id": "dream-catcher",
+  "observation_mode": "terminal-replay-of-normal-demo",
+  "candidate_validation_index": "../validation/index.json",
+  "status": "Native replay tests exist and parent reported passing; the root index alone binds an admitted exact source/binary candidate. Scenario definitions are not execution evidence.",
+  "limits": [
+    "These projections verify the captured ordinary fixture only; capture closure is unchanged.",
+    "No tutorial, help, static inference or synthetic fixture becomes ordinary coverage.",
+    "The focused App replay tests exercise typed placement and finish; keyboard process journeys, reveal pacing, rendered controls and cleanup require root candidate process/semantic-frame evidence.",
+    "Fixture digests bind public fixture content; they do not authenticate private browser evidence or prove full Evolution parity."
+  ],
+  "projections": {
+    "all-six-number2": {
+      "capture_evidence": "evidence.json#all-six-v2",
+      "fixture": "fixtures/all-six-number2.json",
+      "fixture_sha256": "3820bc1c58f8e508a6ea3760b13d47db3a9e246af3db46843c07af02486f256a",
+      "native_test": {
+        "path": "../../tests/dream_catcher.rs",
+        "test": "ordinary_six_target_fixture_binds_precredit_balance_and_final_credit",
+        "fixture": "fixtures/all-six-number2.json",
+        "scope": "USD 1000.00 -> 999.40 -> 999.70; six10c wagers; fresh2 returns30c, other five lose; aggregate net-30c; repeated finish leaves cash unchanged"
+      },
+      "expected_projection": {
+        "initial_balance_cents": 100000,
+        "book": [
+          {
+            "bet": "One",
+            "stake_cents": 10
+          },
+          {
+            "bet": "Two",
+            "stake_cents": 10
+          },
+          {
+            "bet": "Five",
+            "stake_cents": 10
+          },
+          {
+            "bet": "Ten",
+            "stake_cents": 10
+          },
+          {
+            "bet": "Twenty",
+            "stake_cents": 10
+          },
+          {
+            "bet": "Forty",
+            "stake_cents": 10
+          }
+        ],
+        "after_place_balance_cents": 99940,
+        "fresh_round": {
+          "spins": [
+            {
+              "kind": "number",
+              "value": "Two"
+            }
+          ]
+        },
+        "gross_return_cents": 30,
+        "net_cents": -30,
+        "final_balance_cents": 99970
+      },
+      "candidate_validation_index": "../validation/index.json",
+      "keyboard_process_scenario": "../validation/scenarios/native-dream-catcher-capture.json"
+    },
+    "ordinary-all-six-number1-cycle1": {
+      "capture_evidence": "../validation/catalog-comparison/dream-multiplier-followup.json",
+      "fixture": "fixtures/ordinary-all-six-number1-cycle1.json",
+      "fixture_sha256": "23a70c60b50975e7ba2d863134d9c94cb6113acbfe35e3455adaabb064c405e0",
+      "native_test": {
+        "path": "../../tests/dream_catcher.rs",
+        "test": "ordinary_three_numbered_receipts_follow_keyboard_public_gates_and_spatial_payouts",
+        "fixture": "fixtures/ordinary-all-six-number1-cycle1.json",
+        "scope": "Six separate mnemonic/highlight/Enter placements; exact public reveal/credit gates, six receipts and spatial payout; normal/reduced and both sizes. Rebet/undo/held-key/FX cancellation are local validation."
+      },
+      "keyboard_process_scenarios": [
+        "../validation/scenarios/native-dream-number1-64.json",
+        "../validation/scenarios/native-dream-number1-132.json"
+      ],
+      "expected_projection": {
+        "schema_version": 1,
+        "game_id": "dream-catcher",
+        "observation_mode": "normal-demo",
+        "initial_balance_cents": 100000,
+        "after_place_balance_cents": 99940,
+        "final_balance_cents": 99960,
+        "gross_return_cents": 20,
+        "net_cents": -40,
+        "bets": [
+          {
+            "bet": "One",
+            "stake_cents": 10
+          },
+          {
+            "bet": "Two",
+            "stake_cents": 10
+          },
+          {
+            "bet": "Five",
+            "stake_cents": 10
+          },
+          {
+            "bet": "Ten",
+            "stake_cents": 10
+          },
+          {
+            "bet": "Twenty",
+            "stake_cents": 10
+          },
+          {
+            "bet": "Forty",
+            "stake_cents": 10
+          }
+        ],
+        "round": {
+          "spins": [
+            {
+              "kind": "number",
+              "value": "One"
+            }
+          ]
+        },
+        "evidence": [
+          "games/validation/catalog-comparison/dream-multiplier-followup.json#cycle-1",
+          "research/evidence/catalog-comparison/dream-multiplier/session-1/cycle-1-fresh-private-result.state.json",
+          "research/evidence/catalog-comparison/dream-multiplier/session-1/cycle-1-settled.state.json"
+        ]
+      },
+      "limits": [
+        "Unmultiplied numbered witness only; AUD-013 remains open",
+        "Winning gross chip stays on its own board target until a new book; losing rows retain principal/loss",
+        "Wide shows per-target stake/net; compact shows gross PAID or principal LOST and aggregate return/net",
+        "Explicit NO_COLOR empty enables native color evidence; initial uncolored captures retained separately"
+      ]
+    },
+    "ordinary-all-six-number20-cycle7": {
+      "capture_evidence": "../validation/catalog-comparison/dream-multiplier-followup.json",
+      "fixture": "fixtures/ordinary-all-six-number20-cycle7.json",
+      "fixture_sha256": "a28d84ff0f920d033e130f3ef53c25044a39d4ff1a0ba843f7f5ae07df1498d3",
+      "native_test": {
+        "path": "../../tests/dream_catcher.rs",
+        "test": "ordinary_three_numbered_receipts_follow_keyboard_public_gates_and_spatial_payouts",
+        "fixture": "fixtures/ordinary-all-six-number20-cycle7.json",
+        "scope": "Six separate mnemonic/highlight/Enter placements; exact public reveal/credit gates, six receipts and spatial payout; normal/reduced and both sizes. Rebet/undo/held-key/FX cancellation are local validation."
+      },
+      "keyboard_process_scenarios": [
+        "../validation/scenarios/native-dream-number20-64.json",
+        "../validation/scenarios/native-dream-number20-132.json"
+      ],
+      "expected_projection": {
+        "schema_version": 1,
+        "game_id": "dream-catcher",
+        "observation_mode": "normal-demo",
+        "initial_balance_cents": 99770,
+        "after_place_balance_cents": 99710,
+        "final_balance_cents": 99920,
+        "gross_return_cents": 210,
+        "net_cents": 150,
+        "bets": [
+          {
+            "bet": "One",
+            "stake_cents": 10
+          },
+          {
+            "bet": "Two",
+            "stake_cents": 10
+          },
+          {
+            "bet": "Five",
+            "stake_cents": 10
+          },
+          {
+            "bet": "Ten",
+            "stake_cents": 10
+          },
+          {
+            "bet": "Twenty",
+            "stake_cents": 10
+          },
+          {
+            "bet": "Forty",
+            "stake_cents": 10
+          }
+        ],
+        "round": {
+          "spins": [
+            {
+              "kind": "number",
+              "value": "Twenty"
+            }
+          ]
+        },
+        "evidence": [
+          "games/validation/catalog-comparison/dream-multiplier-followup.json#cycle-7",
+          "research/evidence/catalog-comparison/dream-multiplier/session-1/cycle-7-fresh-private-result.state.json",
+          "research/evidence/catalog-comparison/dream-multiplier/session-1/cycle-7-settled.state.json"
+        ]
+      },
+      "limits": [
+        "Unmultiplied numbered witness only; AUD-013 remains open",
+        "Winning gross chip stays on its own board target until a new book; losing rows retain principal/loss",
+        "Wide shows per-target stake/net; compact shows gross PAID or principal LOST and aggregate return/net",
+        "Explicit NO_COLOR empty enables native color evidence; initial uncolored captures retained separately"
+      ]
+    },
+    "ordinary-all-six-number5-cycle8": {
+      "capture_evidence": "../validation/catalog-comparison/dream-multiplier-followup.json",
+      "fixture": "fixtures/ordinary-all-six-number5-cycle8.json",
+      "fixture_sha256": "fe69e3fa2b6f39260a6b493bf5b3515121df3c5713bd5847264ebc4bc8065cc7",
+      "native_test": {
+        "path": "../../tests/dream_catcher.rs",
+        "test": "ordinary_three_numbered_receipts_follow_keyboard_public_gates_and_spatial_payouts",
+        "fixture": "fixtures/ordinary-all-six-number5-cycle8.json",
+        "scope": "Six separate mnemonic/highlight/Enter placements; exact public reveal/credit gates, six receipts and spatial payout; normal/reduced and both sizes. Rebet/undo/held-key/FX cancellation are local validation."
+      },
+      "keyboard_process_scenarios": [
+        "../validation/scenarios/native-dream-number5-64.json",
+        "../validation/scenarios/native-dream-number5-132.json"
+      ],
+      "expected_projection": {
+        "schema_version": 1,
+        "game_id": "dream-catcher",
+        "observation_mode": "normal-demo",
+        "initial_balance_cents": 99920,
+        "after_place_balance_cents": 99860,
+        "final_balance_cents": 99920,
+        "gross_return_cents": 60,
+        "net_cents": 0,
+        "bets": [
+          {
+            "bet": "One",
+            "stake_cents": 10
+          },
+          {
+            "bet": "Two",
+            "stake_cents": 10
+          },
+          {
+            "bet": "Five",
+            "stake_cents": 10
+          },
+          {
+            "bet": "Ten",
+            "stake_cents": 10
+          },
+          {
+            "bet": "Twenty",
+            "stake_cents": 10
+          },
+          {
+            "bet": "Forty",
+            "stake_cents": 10
+          }
+        ],
+        "round": {
+          "spins": [
+            {
+              "kind": "number",
+              "value": "Five"
+            }
+          ]
+        },
+        "evidence": [
+          "games/validation/catalog-comparison/dream-multiplier-followup.json#cycle-8",
+          "research/evidence/catalog-comparison/dream-multiplier/session-1/cycle-8-fresh-private-result.state.json",
+          "research/evidence/catalog-comparison/dream-multiplier/session-1/cycle-8-settled.state.json"
+        ]
+      },
+      "limits": [
+        "Unmultiplied numbered witness only; AUD-013 remains open",
+        "Winning gross chip stays on its own board target until a new book; losing rows retain principal/loss",
+        "Wide shows per-target stake/net; compact shows gross PAID or principal LOST and aggregate return/net",
+        "Explicit NO_COLOR empty enables native color evidence; initial uncolored captures retained separately"
+      ]
+    }
+  }
+}

@@ -1,0 +1,22 @@
+   Compiling craps-terminal v0.1.0 (/home/r/Coding/Evolution-wt/t34)
+    Finished `test` profile [unoptimized] target(s) in 12.76s
+     Running tests/lightning_blackjack_economics.rs (target-local/debug/deps/lightning_blackjack_economics-cf37fb209c48ae83)
+
+running 1 test
+test carry::a6_prices_each_round_on_its_potential_adjusted_gain ... FAILED
+
+failures:
+
+---- carry::a6_prices_each_round_on_its_potential_adjusted_gain stdout ----
+
+thread 'carry::a6_prices_each_round_on_its_potential_adjusted_gain' (66107) panicked at tests/lightning_blackjack_economics.rs:1188:9:
+fee round: admitted room 0.000270143116340709 vs exact 0.0000017732522509490797 (r = 0.00000025615305265129256)
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+
+failures:
+    carry::a6_prices_each_round_on_its_potential_adjusted_gain
+
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 34 filtered out; finished in 0.76s
+
+error: test failed, to rerun pass `--test lightning_blackjack_economics`

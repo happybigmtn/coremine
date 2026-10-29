@@ -1,0 +1,85 @@
+{
+  "executable": "/home/r/Coding/Evolution/target/debug/evolution-terminal",
+  "arguments": [
+    "--game",
+    "craps",
+    "--replay",
+    "games/craps/fixtures/ordinary-pass4-odds-four-round-win-6bbff499.json",
+    "--theme",
+    "casino"
+  ],
+  "working_directory": "/home/r/Coding/Evolution",
+  "environment": {
+    "TERM": "xterm-256color",
+    "COLORTERM": "truecolor",
+    "XDG_CONFIG_HOME": "/home/r/Coding/Evolution/research/evidence/terminal/craps-odds-resolution-v1/config-132-normal",
+    "NO_COLOR": ""
+  },
+  "terminal": {
+    "columns": 132,
+    "rows": 40,
+    "scrollback": 100
+  },
+  "events": [
+    {
+      "at_ms": 250,
+      "type": "input",
+      "data": "bp\r"
+    },
+    {
+      "at_ms": 800,
+      "type": "input",
+      "data": " "
+    },
+    {
+      "at_ms": 3700,
+      "type": "input",
+      "data": "o\r\u001b"
+    },
+    {
+      "at_ms": 4500,
+      "type": "input",
+      "data": " "
+    },
+    {
+      "at_ms": 7500,
+      "type": "input",
+      "data": " "
+    },
+    {
+      "at_ms": 10500,
+      "type": "input",
+      "data": " "
+    },
+    {
+      "at_ms": 13500,
+      "type": "input",
+      "data": "v"
+    },
+    {
+      "at_ms": 14200,
+      "type": "input",
+      "data": "\u001b"
+    },
+    {
+      "at_ms": 14300,
+      "type": "input",
+      "data": " "
+    },
+    {
+      "at_ms": 15100,
+      "type": "input",
+      "data": "q"
+    }
+  ],
+  "timeout_ms": 20000,
+  "idle_timeout_ms": 20000,
+  "settle_ms": 150,
+  "limits": {
+    "output_bytes": 15000000,
+    "files": 100,
+    "file_bytes": 1000000,
+    "processes": 100,
+    "filesystem_depth": 2
+  }
+}

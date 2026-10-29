@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "implementation_commit": "5cca475db324207903599f0736a916294da382f0",
+  "binary_sha256": "d3067728976cee1eff2da2b159fc20f42f8618f43473c7a1525bd51a6b6ef1d0",
+  "guarded_input_count": 297,
+  "all_guarded_inputs_match_committed_Git_blobs": true,
+  "source_and_tests_digest": "d937d8d8f66d0ed9897b2292ec1ea897e68678d89a90ad737261a23af0174872",
+  "guard_manifest_at_commit": "games/validation/index.json",
+  "guard_manifest_sha256": "bc5c57dce694e6a0455d67ffe4f3bbd84944cb1c72e45fd1480bdd18dd74e531",
+  "candidate_admission_at_commit": "games/validation/catalog-comparison/craps-chip-collection-admission.json",
+  "candidate_admission_sha256": "5b5bf7b0cc2cc6b9e93538223b905778de9324c25a0c8f7232124a1000876b30",
+  "stable_path": "target/evolution-terminal-verified",
+  "previous_binary_sha256": "20ce6b89796b70a413006772fd9b851a6eee7b5bff462af3929b90d13edde3c3",
+  "previous_binary_preserved": "target/evolution-terminal-before-craps-collection-20ce",
+  "promotion": "Atomic replacement of a digest-checked independent executable copy",
+  "finite_verification": {
+    "named_tests": 268,
+    "actual_REA_processes": 48,
+    "semantic_checks": 343,
+    "actual_color_frame_readbacks": 35,
+    "kernel_TTY_cases": 48,
+    "REA_finite_comparisons": 2
+  },
+  "completion": "Named collection slice admitted; full source/specification/eleven-game visual parity remain partial; engine integration deferred",
+  "limitations": [
+    "No new ordinary browser closure",
+    "Primary verification only; no blanket REA cross-medium certification",
+    "All prior captures/failures retained; earlier full145-process campaign remains historical"
+  ]
+}

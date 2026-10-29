@@ -1,0 +1,218 @@
+{
+  "schema_version": 1,
+  "game_id": "baccarat",
+  "observation_mode": "diagnostic",
+  "ordinary_coverage_delta": 0,
+  "paid_rounds": 0,
+  "source_build": "rngbaccara.regular.2a68c59a",
+  "source_sha256": "ac5702bb091187b9281c1e4d01a9d32f3d32e35a98a559483b25c29d5acf7b18",
+  "frame_count": 4129,
+  "script_records": 21,
+  "pointer_records": 32,
+  "telemetry": [
+    {
+      "event_index": 14,
+      "received_at": "2026-10-14T10:43:18.551Z",
+      "type": "CLIENT_CHIP_SELECTED",
+      "values": {
+        "value": 0,
+        "place": "chipstack"
+      }
+    },
+    {
+      "event_index": 29,
+      "received_at": "2026-10-14T10:43:41.569Z",
+      "type": "CLIENT_CHIP_SELECTED",
+      "values": {
+        "value": 25,
+        "place": "chipstack"
+      }
+    },
+    {
+      "event_index": 81,
+      "received_at": "2026-10-14T10:45:11.549Z",
+      "type": "CLIENT_BET_CHIP",
+      "values": {
+        "amount": 25,
+        "bets": {
+          "Banker": 25
+        },
+        "shoeName": "G"
+      }
+    },
+    {
+      "event_index": 82,
+      "received_at": "2026-10-14T10:45:11.549Z",
+      "type": "CLIENT_CHIP_SELECTED",
+      "values": {
+        "value": 1,
+        "place": "chipstack"
+      }
+    },
+    {
+      "event_index": 85,
+      "received_at": "2026-10-14T10:45:12.706Z",
+      "type": "CLIENT_BET_CHIP",
+      "values": {
+        "amount": 1,
+        "bets": {
+          "Banker": 25,
+          "Player": 1
+        },
+        "shoeName": "G"
+      }
+    },
+    {
+      "event_index": 86,
+      "received_at": "2026-10-14T10:45:12.706Z",
+      "type": "CLIENT_CHIP_SELECTED",
+      "values": {
+        "value": 1,
+        "place": "chipstack"
+      }
+    },
+    {
+      "event_index": 105,
+      "received_at": "2026-10-14T10:45:57.037Z",
+      "type": "CLIENT_BET_CHIP",
+      "values": {
+        "amount": 1,
+        "bets": {
+          "Banker": 25,
+          "Player": 2
+        },
+        "shoeName": "G"
+      }
+    },
+    {
+      "event_index": 106,
+      "received_at": "2026-10-14T10:45:57.039Z",
+      "type": "CLIENT_CHIP_SELECTED",
+      "values": {
+        "value": 1,
+        "place": "chipstack"
+      }
+    },
+    {
+      "event_index": 129,
+      "received_at": "2026-10-14T10:46:45.458Z",
+      "type": "CLIENT_BET_CHIP",
+      "values": {
+        "amount": 1,
+        "bets": {
+          "Banker": 25,
+          "Player": 3
+        },
+        "shoeName": "G"
+      }
+    },
+    {
+      "event_index": 130,
+      "received_at": "2026-10-14T10:46:45.458Z",
+      "type": "CLIENT_CHIP_SELECTED",
+      "values": {
+        "value": 1,
+        "place": "chipstack"
+      }
+    },
+    {
+      "event_index": 149,
+      "received_at": "2026-10-14T10:47:26.472Z",
+      "type": "CLIENT_BET_CHIP",
+      "values": {
+        "amount": 1,
+        "bets": {
+          "Banker": 25,
+          "Player": 3,
+          "Tie": 1
+        },
+        "shoeName": "G"
+      }
+    },
+    {
+      "event_index": 150,
+      "received_at": "2026-10-14T10:47:26.472Z",
+      "type": "CLIENT_CHIP_SELECTED",
+      "values": {
+        "value": 1,
+        "place": "chipstack"
+      }
+    },
+    {
+      "event_index": 153,
+      "received_at": "2026-10-14T10:47:30.106Z",
+      "type": "CLIENT_BET_CHIP",
+      "values": {
+        "amount": 1,
+        "bets": {
+          "Banker": 25,
+          "Player": 3,
+          "Tie": 1,
+          "SuperSix": 1
+        },
+        "shoeName": "G"
+      }
+    },
+    {
+      "event_index": 154,
+      "received_at": "2026-10-14T10:47:30.106Z",
+      "type": "CLIENT_CHIP_SELECTED",
+      "values": {
+        "value": 1,
+        "place": "chipstack"
+      }
+    }
+  ],
+  "REA_listener_inspection": {
+    "ok": false,
+    "error": "Browser observation inspect_web_event_listeners failed: target_not_allowed"
+  },
+  "owned_cleanup": {
+    "browser_pid": 955898,
+    "browser_exit": 0,
+    "owned_process_terminal": true
+  },
+  "findings": [
+    "Native press/release reached actual canvas for both Banker and Player",
+    "First Banker wager25; following Player wager1, then further Player1, Tie1 and SuperSix1",
+    "Post-wager CLIENT_CHIP_SELECTED reports1; attempted chip25 reselection and shorter native click did not restore25 in this run",
+    "REA installed provider rejects selected iframe with target_not_allowed; no listener registrations or executions claimed"
+  ],
+  "unknowns": [
+    "Original missed second Player action still not causally explained",
+    "Visual green25 selector versus actual subsequent1 wager needs further source/picking analysis",
+    "Quick-click requested10ms is nominal; retained action/pointer timestamps govern actual duration"
+  ],
+  "limitations": [
+    "Diagnostic passive DOM logger changes execution; frames are not normal animation baseline",
+    "No paid hand, outcome or payout coverage",
+    "Companion frame-locator discovery failed before any external entry click; retained scripts and errors",
+    "REA listener inspection failed; no successful actual-iframe listener evidence"
+  ],
+  "private_records": [
+    {
+      "path": "research/evidence/baccarat/rea-g-pointer-diagnostic-20261014-v1/recording.json",
+      "sha256": "c749e62c03e3193d42abbcb8d1d5d1ccd0de07ec540138e3f4a7bd22bbb9e577"
+    },
+    {
+      "path": "research/evidence/baccarat/rea-g-pointer-diagnostic-20261014-v1/network.json",
+      "sha256": "c8150be148d05b9b3c2132794bdadde40ae5779e10dc0ed0c7b620f5c54d4253"
+    },
+    {
+      "path": "research/evidence/baccarat/rea-g-pointer-diagnostic-20261014-v1/pointer-log.json",
+      "sha256": "8f3a77464e9d8350c5e08e8a3437a6194f503b31c55714ce69d037010c4499b9"
+    },
+    {
+      "path": "research/evidence/baccarat/rea-g-pointer-diagnostic-20261014-v1/diag-actual-iframe-REA-listeners.json",
+      "sha256": "99e1c8c2389590b7806ca32b8f7840faf4715d86724dbcef1a6a6cdcad35f86d"
+    },
+    {
+      "path": "research/evidence/baccarat/rea-g-pointer-diagnostic-20261014-v1/quick-pointer-actions.json",
+      "sha256": "43e0cf57dd964233bae466822580da095abf36c719284b4d6068a6eef7076da5"
+    },
+    {
+      "path": "research/evidence/baccarat/rea-g-pointer-diagnostic-20261014-v1/owned-browser-cleanup.json",
+      "sha256": "5f42536e2461d2c00d20e1da097aab779eebc02e6b4215af76d2927187a812c3"
+    }
+  ]
+}

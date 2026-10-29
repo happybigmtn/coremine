@@ -1,0 +1,25 @@
+    Blocking waiting for file lock on package cache
+   Compiling craps-terminal v0.1.0 (/home/r/Coding/Evolution-wt/t34)
+    Finished `test` profile [unoptimized] target(s) in 0.43s
+     Running tests/lightning_blackjack_economics.rs (target-local/debug/deps/lightning_blackjack_economics-cf37fb209c48ae83)
+
+running 1 test
+test carry::separate_accounts_cannot_hide_a_second_main_on_a_lightning_draw ... FAILED
+
+failures:
+
+---- carry::separate_accounts_cannot_hide_a_second_main_on_a_lightning_draw stdout ----
+
+thread 'carry::separate_accounts_cannot_hide_a_second_main_on_a_lightning_draw' (37899) panicked at tests/lightning_blackjack_economics.rs:1196:9:
+assertion `left == right` failed: a shared draw needs a joint potential-adjusted law
+  left: Accepted(BookId(2))
+ right: Refused(A6)
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+
+failures:
+    carry::separate_accounts_cannot_hide_a_second_main_on_a_lightning_draw
+
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 32 filtered out; finished in 0.10s
+
+error: test failed, to rerun pass `--test lightning_blackjack_economics`

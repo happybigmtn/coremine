@@ -1,0 +1,135 @@
+{
+ "desktop": {
+  "sc": [
+   1440,
+   900
+  ],
+  "chip": [
+   604,
+   663
+  ],
+  "seats": [
+   [
+    220,
+    367
+   ],
+   [
+    408,
+    530
+   ],
+   [
+    720,
+    595
+   ],
+   [
+    1030,
+    530
+   ],
+   [
+    1218,
+    367
+   ]
+  ],
+  "pp": [
+   660,
+   592
+  ],
+  "t213": [
+   778,
+   592
+  ]
+ },
+ "wide": {
+  "sc": [
+   1440,
+   810
+  ],
+  "chip": [
+   604,
+   640
+  ],
+  "seats": [
+   [
+    221,
+    345
+   ],
+   [
+    410,
+    506
+   ],
+   [
+    720,
+    572
+   ],
+   [
+    1030,
+    506
+   ],
+   [
+    1219,
+    345
+   ]
+  ],
+  "pp": [
+   665,
+   570
+  ],
+  "t213": [
+   774,
+   570
+  ],
+  "unverified": "derived, not yet clicked on the live reference; a live run must confirm each anchor before its rounds count",
+  "source": "../layout.json records.1440x810.betting_view (project.py projection of the reference table anchors through the betting pose); seats left to right as the desktop map; pp and t213 are seat 2 (centre); chip = projected chip-selector centre + the desktop map's 1-unit-chip offset (-116, -15.9) px at 1440 wide, scaled by width"
+ },
+ "wide_small": {
+  "sc": [
+   1024,
+   576
+  ],
+  "chip": [
+   430,
+   455
+  ],
+  "seats": [
+   [
+    157,
+    246
+   ],
+   [
+    292,
+    360
+   ],
+   [
+    512,
+    407
+   ],
+   [
+    732,
+    360
+   ],
+   [
+    867,
+    246
+   ]
+  ],
+  "pp": [
+   473,
+   405
+  ],
+  "t213": [
+   550,
+   405
+  ],
+  "unverified": "derived, not yet clicked on the live reference; a live run must confirm each anchor before its rounds count",
+  "source": "../layout.json records.1024x576.betting_view (project.py projection of the reference table anchors through the betting pose); seats left to right as the desktop map; pp and t213 are seat 2 (centre); chip = projected chip-selector centre + the desktop map's 1-unit-chip offset (-116, -15.9) px at 1440 wide, scaled by width"
+ },
+ "small": {
+  "unsupported": "1024x768 letterboxes the 16:9 canvas by an offset not yet measured on the live reference (desktop 1440x900 measured 23 px, not the centred 45 px); measure it before deriving a map"
+ },
+ "portrait": {
+  "unsupported": "the phone layout moves the chip selector and seats; no projection or live click map exists yet"
+ },
+ "landscape": {
+  "unsupported": "the phone layout moves the chip selector and seats; no projection or live click map exists yet"
+ }
+}

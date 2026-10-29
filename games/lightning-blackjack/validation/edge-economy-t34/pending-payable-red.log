@@ -1,0 +1,33 @@
+   Compiling craps-terminal v0.1.0 (/home/r/Coding/Evolution-wt/t34)
+    Finished `test` profile [unoptimized] target(s) in 0.98s
+     Running tests/lightning_blackjack_economics.rs (target-local/debug/deps/lightning_blackjack_economics-cf37fb209c48ae83)
+
+running 2 tests
+test carry::pending_redemption_holds_payable_through_healthy_close_and_void ... FAILED
+test carry::pending_redemption_past_expiry_releases_exactly_once_on_settle_or_void ... FAILED
+
+failures:
+
+---- carry::pending_redemption_holds_payable_through_healthy_close_and_void stdout ----
+
+thread 'carry::pending_redemption_holds_payable_through_healthy_close_and_void' (100337) panicked at tests/lightning_blackjack_economics.rs:1692:9:
+assertion `left == right` failed
+  left: Cents(0)
+ right: Cents(1606)
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+---- carry::pending_redemption_past_expiry_releases_exactly_once_on_settle_or_void stdout ----
+
+thread 'carry::pending_redemption_past_expiry_releases_exactly_once_on_settle_or_void' (100338) panicked at tests/lightning_blackjack_economics.rs:1717:13:
+assertion `left == right` failed
+  left: Cents(0)
+ right: Cents(1606)
+
+
+failures:
+    carry::pending_redemption_holds_payable_through_healthy_close_and_void
+    carry::pending_redemption_past_expiry_releases_exactly_once_on_settle_or_void
+
+test result: FAILED. 0 passed; 2 failed; 0 ignored; 0 measured; 39 filtered out; finished in 0.69s
+
+error: test failed, to rerun pass `--test lightning_blackjack_economics`

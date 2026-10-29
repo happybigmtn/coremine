@@ -1,0 +1,21 @@
+{
+  "id": "normal-mixed-roll-v2",
+  "mode": "normal-demo",
+  "initial_state": "Balance986.50 total13.50 pointOFF from retained mixed roster; actual canvas targets differ from planned targets when camera moves. Do not infer per-bet identity from those labels.",
+  "actions": [
+    {
+      "id": "roll-submit",
+      "kind": "roll"
+    },
+    {
+      "id": "roll-running",
+      "kind": "wait",
+      "ms": 4000
+    },
+    {
+      "id": "roll-restored",
+      "kind": "wait",
+      "ms": 15000
+    }
+  ]
+}

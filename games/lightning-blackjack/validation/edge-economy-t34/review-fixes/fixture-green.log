@@ -1,0 +1,22 @@
+   Compiling craps-terminal v0.1.0 (/home/r/Coding/Evolution-wt/t34)
+    Finished `test` profile [unoptimized] target(s) in 5.43s
+     Running tests/economy_journal.rs (target-local/debug/deps/economy_journal-943e9dca60fe3d40)
+
+running 1 test
+test every_fixture_accepted_reverifies_through_the_quote_service ... FAILED
+
+failures:
+
+---- every_fixture_accepted_reverifies_through_the_quote_service stdout ----
+
+thread 'every_fixture_accepted_reverifies_through_the_quote_service' (168392) panicked at tests/economy_journal.rs:805:45:
+"/home/r/Coding/Evolution-wt/t34/tests/fixtures/economy/american-roulette-tracer.jsonl" seq Seq(6): stale quote f1390689e5f0dbdc69a09dc3b0511f123fd14f52ce77f5ac6a6c079356be590a: the current terms hash to 35562c9945470b19957f3bf9bde13dd055ffecee51d16cb8b1cd5c4a97763013; re-quote before accepting
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+
+failures:
+    every_fixture_accepted_reverifies_through_the_quote_service
+
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 20 filtered out; finished in 0.07s
+
+error: test failed, to rerun pass `--test economy_journal`

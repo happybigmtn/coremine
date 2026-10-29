@@ -1,0 +1,76 @@
+{
+  "schema_version": 1,
+  "game_id": "mega-ball",
+  "fixture_id": "ordinary-one-card-loss-001",
+  "observation_mode": "normal-demo",
+  "initial_balance_cents": 100000,
+  "after_place_balance_cents": 99980,
+  "final_balance_cents": 99980,
+  "round": {
+    "cards": [
+      {
+        "numbers": [
+          10,
+          3,
+          5,
+          9,
+          7,
+          16,
+          15,
+          19,
+          13,
+          20,
+          30,
+          25,
+          0,
+          23,
+          29,
+          32,
+          39,
+          38,
+          40,
+          34,
+          42,
+          48,
+          44,
+          49,
+          50
+        ]
+      }
+    ],
+    "stake_cents": 20,
+    "balls": [
+      29,
+      43,
+      11,
+      9,
+      10,
+      48,
+      45,
+      36,
+      5,
+      15,
+      46,
+      16,
+      3,
+      44,
+      14,
+      32,
+      20,
+      13,
+      21,
+      24
+    ],
+    "megas": [
+      {
+        "number": 47,
+        "multiplier": 10
+      }
+    ]
+  },
+  "gross_cents": 0,
+  "net_cents": -20,
+  "evidence_run": "ordinary-v4",
+  "driver_status": "passed",
+  "frame_count": 601
+}

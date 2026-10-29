@@ -1,0 +1,7 @@
+Decimal100 exact K*1e18: -1242968766479430.389668110087572854024412370345466358408525525687818218686919478273890845657954036925
+directed-up inclusive integer bounds: -1242968766479430 -1242968766479421
+old symmetric tolerance wrongly accepts: -1242968766479431 and mutation -1242968766479439
+global policy hash: 13e8ae4d974cf96d44fa64374acb44cd11088bf7d6597e37eea07e1793405a49 -> fe23d66b4b9caee056916b9138eaa5633bb1c96e28687279e57155caabbfa659
+fixture: 13 events; changed sequences [1, 6, 9]
+Only global policy, dependent quote IDs, and dependent payload hashes changed; all semantics identical.
+Old logs remain authentic under original identities; current policy verification deliberately requires re-quote.

@@ -1,0 +1,451 @@
+{
+  "schema_version": 1,
+  "reviewer": "primary agent",
+  "installed_rea": "6.2.0",
+  "newer_source_rea": "6.4.0",
+  "campaigns": [
+    {
+      "capture_id": "baccarat-frame-binding-v1",
+      "root": "research/evidence/catalog-comparison/baccarat-frame-binding-v1",
+      "observation_mode": "normal-demo",
+      "producer": "companion CDP browser driver; not REA browser scenario",
+      "recording_sha256": "c8306330b5f8a2068cce55f64b808b96d94f6888a502881ad0963a80f5f4173c",
+      "network_sha256": "7a54daa25eafee5520e02a371168de1af46be3a2c6b6e1c8be96b565e35326d2",
+      "driver_sha256": "488030e7cadac51c9985aca363d3d0828e3d5ac0ab1f41e069e677a54353b274",
+      "all_frame_and_source_hashes_verified": true,
+      "frame_count": 1298,
+      "network_events": 165,
+      "source_records": 21,
+      "unique_source_files": 18,
+      "messages": [
+        {
+          "index": 13,
+          "type": "GameSetup",
+          "received_at": "2026-10-13T14:50:47.787Z"
+        },
+        {
+          "index": 159,
+          "type": "GameSetup",
+          "received_at": "2026-10-13T14:55:29.966Z"
+        },
+        {
+          "index": 161,
+          "type": "GameSetup",
+          "received_at": "2026-10-13T14:55:30.094Z"
+        }
+      ],
+      "full_recording_sampling": {
+        "frames": 1298,
+        "maximum_gap_ms": 19849.497,
+        "median_gap_ms": 225.031,
+        "gaps_above_250ms": 374
+      },
+      "normal_motion": "no-preference",
+      "instrumentation": "passive CDP Network/Runtime DOM read-only/screencast; no debugger/interception/timing/outcome patches",
+      "paid_rounds": 0,
+      "source_files": [
+        {
+          "path": "research/evidence/catalog-comparison/baccarat-frame-binding-v1/cdn/59b2406635e793f6af8b485ff4fe9965520ec6b533b5041a114ee459f06efccf.js",
+          "sha256": "59b2406635e793f6af8b485ff4fe9965520ec6b533b5041a114ee459f06efccf"
+        },
+        {
+          "path": "research/evidence/catalog-comparison/baccarat-frame-binding-v1/cdn/59b2406635e793f6af8b485ff4fe9965520ec6b533b5041a114ee459f06efccf.js",
+          "sha256": "59b2406635e793f6af8b485ff4fe9965520ec6b533b5041a114ee459f06efccf"
+        },
+        {
+          "path": "research/evidence/catalog-comparison/baccarat-frame-binding-v1/cdn/a57b74f55a170666160f3b7ae0dabebbed974a4420aeace9d5482b7690b5fd43.js",
+          "sha256": "a57b74f55a170666160f3b7ae0dabebbed974a4420aeace9d5482b7690b5fd43"
+        },
+        {
+          "path": "research/evidence/catalog-comparison/baccarat-frame-binding-v1/cdn/a57b74f55a170666160f3b7ae0dabebbed974a4420aeace9d5482b7690b5fd43.js",
+          "sha256": "a57b74f55a170666160f3b7ae0dabebbed974a4420aeace9d5482b7690b5fd43"
+        },
+        {
+          "path": "research/evidence/catalog-comparison/baccarat-frame-binding-v1/cdn/0542bf2c99ab5fd345c6ac886261f98dcbc5f05e78babbafff9b019ae05cf2a1.js",
+          "sha256": "0542bf2c99ab5fd345c6ac886261f98dcbc5f05e78babbafff9b019ae05cf2a1"
+        },
+        {
+          "path": "research/evidence/catalog-comparison/baccarat-frame-binding-v1/cdn/0542bf2c99ab5fd345c6ac886261f98dcbc5f05e78babbafff9b019ae05cf2a1.js",
+          "sha256": "0542bf2c99ab5fd345c6ac886261f98dcbc5f05e78babbafff9b019ae05cf2a1"
+        },
+        {
+          "path": "research/evidence/catalog-comparison/baccarat-frame-binding-v1/cdn/b186f40e14e24c30312ebe43bbdf1acea58c9e93a6370a00952bb36afde95dd1.js",
+          "sha256": "b186f40e14e24c30312ebe43bbdf1acea58c9e93a6370a00952bb36afde95dd1"
+        },
+        {
+          "path": "research/evidence/catalog-comparison/baccarat-frame-binding-v1/cdn/15044f6ee9b2f8d56db11fc868f69f76c5c340d88c4015800bb80a0ef33ac3f8.js",
+          "sha256": "15044f6ee9b2f8d56db11fc868f69f76c5c340d88c4015800bb80a0ef33ac3f8"
+        },
+        {
+          "path": "research/evidence/catalog-comparison/baccarat-frame-binding-v1/cdn/3746b8f0ddd6ee878d1855d2ac34d49d0cd39c52f86fcad89e74bc8b22863284.js",
+          "sha256": "3746b8f0ddd6ee878d1855d2ac34d49d0cd39c52f86fcad89e74bc8b22863284"
+        },
+        {
+          "path": "research/evidence/catalog-comparison/baccarat-frame-binding-v1/cdn/413c36669317949bab597dfa6635baa02a1b8ac2bfca1e1cc3515701e1baa29e.js",
+          "sha256": "413c36669317949bab597dfa6635baa02a1b8ac2bfca1e1cc3515701e1baa29e"
+        },
+        {
+          "path": "research/evidence/catalog-comparison/baccarat-frame-binding-v1/cdn/496ed07d44870b30aff48f7c3e50ff2f294053ab3f8ea71d7be6ff79a5737311.js",
+          "sha256": "496ed07d44870b30aff48f7c3e50ff2f294053ab3f8ea71d7be6ff79a5737311"
+        },
+        {
+          "path": "research/evidence/catalog-comparison/baccarat-frame-binding-v1/cdn/1402e93a8f697e6785b692ee2edbc88c20af1d5184b6dc583f12445c107dbbdb.js",
+          "sha256": "1402e93a8f697e6785b692ee2edbc88c20af1d5184b6dc583f12445c107dbbdb"
+        },
+        {
+          "path": "research/evidence/catalog-comparison/baccarat-frame-binding-v1/cdn/c915cd15bcf5b2479ec12de816616f96cc47a98d6fbfaea00f848f49aa3fade2.js",
+          "sha256": "c915cd15bcf5b2479ec12de816616f96cc47a98d6fbfaea00f848f49aa3fade2"
+        },
+        {
+          "path": "research/evidence/catalog-comparison/baccarat-frame-binding-v1/cdn/ecdefa3d4522e816fe17649999e41e027d538f7f13f7d7bdb196a81bbb0577a0.js",
+          "sha256": "ecdefa3d4522e816fe17649999e41e027d538f7f13f7d7bdb196a81bbb0577a0"
+        },
+        {
+          "path": "research/evidence/catalog-comparison/baccarat-frame-binding-v1/cdn/84246ae57d48f5228f8c62406103dda823ea2134e745478ca541a2d1f4b8a1aa.js",
+          "sha256": "84246ae57d48f5228f8c62406103dda823ea2134e745478ca541a2d1f4b8a1aa"
+        },
+        {
+          "path": "research/evidence/catalog-comparison/baccarat-frame-binding-v1/cdn/dd657dbe227ff57951ae3c627c020890c58f30305468297461f56f3f5cd26302.js",
+          "sha256": "dd657dbe227ff57951ae3c627c020890c58f30305468297461f56f3f5cd26302"
+        },
+        {
+          "path": "research/evidence/catalog-comparison/baccarat-frame-binding-v1/cdn/dcf06950f18076a871abbf3208db17be7b0db6260d52d8223f694cb57b2dbdfa.js",
+          "sha256": "dcf06950f18076a871abbf3208db17be7b0db6260d52d8223f694cb57b2dbdfa"
+        },
+        {
+          "path": "research/evidence/catalog-comparison/baccarat-frame-binding-v1/cdn/ff6feda2e792c6d0c73b6b47d6b955c7a497c26589e55d017582a80ad072fffa.js",
+          "sha256": "ff6feda2e792c6d0c73b6b47d6b955c7a497c26589e55d017582a80ad072fffa"
+        },
+        {
+          "path": "research/evidence/catalog-comparison/baccarat-frame-binding-v1/cdn/efd589d111554538af94736a63f1934ca1fb661534ca6cc006eaf7dbca918863.js",
+          "sha256": "efd589d111554538af94736a63f1934ca1fb661534ca6cc006eaf7dbca918863"
+        },
+        {
+          "path": "research/evidence/catalog-comparison/baccarat-frame-binding-v1/cdn/97fe44f0ac8f8d9c956da29cbce3f0451a9ee6904ab7d6b68d921aff23f3ab12.js",
+          "sha256": "97fe44f0ac8f8d9c956da29cbce3f0451a9ee6904ab7d6b68d921aff23f3ab12"
+        },
+        {
+          "path": "research/evidence/catalog-comparison/baccarat-frame-binding-v1/cdn/9d12635d3fb7850589d1b963422536b025d8a4eca141647e7fbf55749b3ba3ad.js",
+          "sha256": "9d12635d3fb7850589d1b963422536b025d8a4eca141647e7fbf55749b3ba3ad"
+        }
+      ],
+      "cleanup_sha256": "fd46142158292894b09eb1b7b2ba33da0fd31d15326ba0313a160e45f66ff417",
+      "closure": "No accepted paid-round closure; retained qualification failure"
+    },
+    {
+      "capture_id": "baccarat-cap-ordinary-v3",
+      "root": "research/evidence/catalog-comparison/baccarat-cap-ordinary-v3",
+      "observation_mode": "normal-demo",
+      "producer": "companion CDP browser driver; not REA browser scenario",
+      "recording_sha256": "184c449ec24148213d04a93e3467df311c8597a33a9cf7fc877a3f8cf2e44378",
+      "network_sha256": "323c6302911a9344284ed32dbdea043af69b7b0f8c40d8332e86b24d2b58c06e",
+      "driver_sha256": "8c01237a45d173683d275eabcb9a5c65edc7b911988910c9ce0423ff739833f7",
+      "all_frame_and_source_hashes_verified": true,
+      "frame_count": 202,
+      "network_events": 29,
+      "source_records": 21,
+      "unique_source_files": 18,
+      "messages": [
+        {
+          "index": 12,
+          "type": "GameSetup",
+          "received_at": "2026-10-13T14:59:08.089Z"
+        }
+      ],
+      "full_recording_sampling": {
+        "frames": 202,
+        "maximum_gap_ms": 1219.67,
+        "median_gap_ms": 52.82,
+        "gaps_above_250ms": 16
+      },
+      "normal_motion": "no-preference",
+      "instrumentation": "passive CDP Network/Runtime DOM read-only/screencast; no debugger/interception/timing/outcome patches",
+      "paid_rounds": 0,
+      "source_files": [
+        {
+          "path": "research/evidence/catalog-comparison/baccarat-cap-ordinary-v3/cdn/59b2406635e793f6af8b485ff4fe9965520ec6b533b5041a114ee459f06efccf.js",
+          "sha256": "59b2406635e793f6af8b485ff4fe9965520ec6b533b5041a114ee459f06efccf"
+        },
+        {
+          "path": "research/evidence/catalog-comparison/baccarat-cap-ordinary-v3/cdn/59b2406635e793f6af8b485ff4fe9965520ec6b533b5041a114ee459f06efccf.js",
+          "sha256": "59b2406635e793f6af8b485ff4fe9965520ec6b533b5041a114ee459f06efccf"
+        },
+        {
+          "path": "research/evidence/catalog-comparison/baccarat-cap-ordinary-v3/cdn/a57b74f55a170666160f3b7ae0dabebbed974a4420aeace9d5482b7690b5fd43.js",
+          "sha256": "a57b74f55a170666160f3b7ae0dabebbed974a4420aeace9d5482b7690b5fd43"
+        },
+        {
+          "path": "research/evidence/catalog-comparison/baccarat-cap-ordinary-v3/cdn/a57b74f55a170666160f3b7ae0dabebbed974a4420aeace9d5482b7690b5fd43.js",
+          "sha256": "a57b74f55a170666160f3b7ae0dabebbed974a4420aeace9d5482b7690b5fd43"
+        },
+        {
+          "path": "research/evidence/catalog-comparison/baccarat-cap-ordinary-v3/cdn/0542bf2c99ab5fd345c6ac886261f98dcbc5f05e78babbafff9b019ae05cf2a1.js",
+          "sha256": "0542bf2c99ab5fd345c6ac886261f98dcbc5f05e78babbafff9b019ae05cf2a1"
+        },
+        {
+          "path": "research/evidence/catalog-comparison/baccarat-cap-ordinary-v3/cdn/0542bf2c99ab5fd345c6ac886261f98dcbc5f05e78babbafff9b019ae05cf2a1.js",
+          "sha256": "0542bf2c99ab5fd345c6ac886261f98dcbc5f05e78babbafff9b019ae05cf2a1"
+        },
+        {
+          "path": "research/evidence/catalog-comparison/baccarat-cap-ordinary-v3/cdn/b186f40e14e24c30312ebe43bbdf1acea58c9e93a6370a00952bb36afde95dd1.js",
+          "sha256": "b186f40e14e24c30312ebe43bbdf1acea58c9e93a6370a00952bb36afde95dd1"
+        },
+        {
+          "path": "research/evidence/catalog-comparison/baccarat-cap-ordinary-v3/cdn/3746b8f0ddd6ee878d1855d2ac34d49d0cd39c52f86fcad89e74bc8b22863284.js",
+          "sha256": "3746b8f0ddd6ee878d1855d2ac34d49d0cd39c52f86fcad89e74bc8b22863284"
+        },
+        {
+          "path": "research/evidence/catalog-comparison/baccarat-cap-ordinary-v3/cdn/15044f6ee9b2f8d56db11fc868f69f76c5c340d88c4015800bb80a0ef33ac3f8.js",
+          "sha256": "15044f6ee9b2f8d56db11fc868f69f76c5c340d88c4015800bb80a0ef33ac3f8"
+        },
+        {
+          "path": "research/evidence/catalog-comparison/baccarat-cap-ordinary-v3/cdn/413c36669317949bab597dfa6635baa02a1b8ac2bfca1e1cc3515701e1baa29e.js",
+          "sha256": "413c36669317949bab597dfa6635baa02a1b8ac2bfca1e1cc3515701e1baa29e"
+        },
+        {
+          "path": "research/evidence/catalog-comparison/baccarat-cap-ordinary-v3/cdn/1402e93a8f697e6785b692ee2edbc88c20af1d5184b6dc583f12445c107dbbdb.js",
+          "sha256": "1402e93a8f697e6785b692ee2edbc88c20af1d5184b6dc583f12445c107dbbdb"
+        },
+        {
+          "path": "research/evidence/catalog-comparison/baccarat-cap-ordinary-v3/cdn/496ed07d44870b30aff48f7c3e50ff2f294053ab3f8ea71d7be6ff79a5737311.js",
+          "sha256": "496ed07d44870b30aff48f7c3e50ff2f294053ab3f8ea71d7be6ff79a5737311"
+        },
+        {
+          "path": "research/evidence/catalog-comparison/baccarat-cap-ordinary-v3/cdn/c915cd15bcf5b2479ec12de816616f96cc47a98d6fbfaea00f848f49aa3fade2.js",
+          "sha256": "c915cd15bcf5b2479ec12de816616f96cc47a98d6fbfaea00f848f49aa3fade2"
+        },
+        {
+          "path": "research/evidence/catalog-comparison/baccarat-cap-ordinary-v3/cdn/ecdefa3d4522e816fe17649999e41e027d538f7f13f7d7bdb196a81bbb0577a0.js",
+          "sha256": "ecdefa3d4522e816fe17649999e41e027d538f7f13f7d7bdb196a81bbb0577a0"
+        },
+        {
+          "path": "research/evidence/catalog-comparison/baccarat-cap-ordinary-v3/cdn/84246ae57d48f5228f8c62406103dda823ea2134e745478ca541a2d1f4b8a1aa.js",
+          "sha256": "84246ae57d48f5228f8c62406103dda823ea2134e745478ca541a2d1f4b8a1aa"
+        },
+        {
+          "path": "research/evidence/catalog-comparison/baccarat-cap-ordinary-v3/cdn/dcf06950f18076a871abbf3208db17be7b0db6260d52d8223f694cb57b2dbdfa.js",
+          "sha256": "dcf06950f18076a871abbf3208db17be7b0db6260d52d8223f694cb57b2dbdfa"
+        },
+        {
+          "path": "research/evidence/catalog-comparison/baccarat-cap-ordinary-v3/cdn/dd657dbe227ff57951ae3c627c020890c58f30305468297461f56f3f5cd26302.js",
+          "sha256": "dd657dbe227ff57951ae3c627c020890c58f30305468297461f56f3f5cd26302"
+        },
+        {
+          "path": "research/evidence/catalog-comparison/baccarat-cap-ordinary-v3/cdn/ff6feda2e792c6d0c73b6b47d6b955c7a497c26589e55d017582a80ad072fffa.js",
+          "sha256": "ff6feda2e792c6d0c73b6b47d6b955c7a497c26589e55d017582a80ad072fffa"
+        },
+        {
+          "path": "research/evidence/catalog-comparison/baccarat-cap-ordinary-v3/cdn/efd589d111554538af94736a63f1934ca1fb661534ca6cc006eaf7dbca918863.js",
+          "sha256": "efd589d111554538af94736a63f1934ca1fb661534ca6cc006eaf7dbca918863"
+        },
+        {
+          "path": "research/evidence/catalog-comparison/baccarat-cap-ordinary-v3/cdn/97fe44f0ac8f8d9c956da29cbce3f0451a9ee6904ab7d6b68d921aff23f3ab12.js",
+          "sha256": "97fe44f0ac8f8d9c956da29cbce3f0451a9ee6904ab7d6b68d921aff23f3ab12"
+        },
+        {
+          "path": "research/evidence/catalog-comparison/baccarat-cap-ordinary-v3/cdn/9d12635d3fb7850589d1b963422536b025d8a4eca141647e7fbf55749b3ba3ad.js",
+          "sha256": "9d12635d3fb7850589d1b963422536b025d8a4eca141647e7fbf55749b3ba3ad"
+        }
+      ],
+      "cleanup_sha256": "a327bb6e2ec4de4bf8f1c6bd68597d0ebed6b0fe4591c60d7f8498509b8b63c9",
+      "closure": "No accepted paid-round closure; retained qualification failure"
+    },
+    {
+      "capture_id": "baccarat-cap-ordinary-v4",
+      "root": "research/evidence/catalog-comparison/baccarat-cap-ordinary-v4",
+      "observation_mode": "normal-demo",
+      "producer": "companion CDP browser driver; not REA browser scenario",
+      "recording_sha256": "9074715c5a2427236dc7846bad7880b0d768c79bf543de8fb37c6319af91d13f",
+      "network_sha256": "0e2d68d15ea67541422c4d174b9ef1c8a3ba442169e110aad2201cc2dac195f1",
+      "driver_sha256": "fdde647e06c07870e03fbebf1c8ad71868089fea241d3a803860ad88718e11cb",
+      "all_frame_and_source_hashes_verified": true,
+      "frame_count": 279,
+      "network_events": 52,
+      "source_records": 21,
+      "unique_source_files": 18,
+      "messages": [
+        {
+          "index": 12,
+          "type": "GameSetup",
+          "received_at": "2026-10-13T15:03:43.803Z"
+        },
+        {
+          "index": 34,
+          "type": "PlayGame",
+          "received_at": "2026-10-13T15:04:02.539Z"
+        },
+        {
+          "index": 40,
+          "type": "GameResult",
+          "received_at": "2026-10-13T15:04:11.370Z"
+        }
+      ],
+      "full_recording_sampling": {
+        "frames": 279,
+        "maximum_gap_ms": 1030.496,
+        "median_gap_ms": 144.637,
+        "gaps_above_250ms": 72
+      },
+      "normal_motion": "no-preference",
+      "instrumentation": "passive CDP Network/Runtime DOM read-only/screencast; no debugger/interception/timing/outcome patches",
+      "paid_rounds": 1,
+      "source_files": [
+        {
+          "path": "research/evidence/catalog-comparison/baccarat-cap-ordinary-v4/cdn/59b2406635e793f6af8b485ff4fe9965520ec6b533b5041a114ee459f06efccf.js",
+          "sha256": "59b2406635e793f6af8b485ff4fe9965520ec6b533b5041a114ee459f06efccf"
+        },
+        {
+          "path": "research/evidence/catalog-comparison/baccarat-cap-ordinary-v4/cdn/59b2406635e793f6af8b485ff4fe9965520ec6b533b5041a114ee459f06efccf.js",
+          "sha256": "59b2406635e793f6af8b485ff4fe9965520ec6b533b5041a114ee459f06efccf"
+        },
+        {
+          "path": "research/evidence/catalog-comparison/baccarat-cap-ordinary-v4/cdn/a57b74f55a170666160f3b7ae0dabebbed974a4420aeace9d5482b7690b5fd43.js",
+          "sha256": "a57b74f55a170666160f3b7ae0dabebbed974a4420aeace9d5482b7690b5fd43"
+        },
+        {
+          "path": "research/evidence/catalog-comparison/baccarat-cap-ordinary-v4/cdn/a57b74f55a170666160f3b7ae0dabebbed974a4420aeace9d5482b7690b5fd43.js",
+          "sha256": "a57b74f55a170666160f3b7ae0dabebbed974a4420aeace9d5482b7690b5fd43"
+        },
+        {
+          "path": "research/evidence/catalog-comparison/baccarat-cap-ordinary-v4/cdn/0542bf2c99ab5fd345c6ac886261f98dcbc5f05e78babbafff9b019ae05cf2a1.js",
+          "sha256": "0542bf2c99ab5fd345c6ac886261f98dcbc5f05e78babbafff9b019ae05cf2a1"
+        },
+        {
+          "path": "research/evidence/catalog-comparison/baccarat-cap-ordinary-v4/cdn/0542bf2c99ab5fd345c6ac886261f98dcbc5f05e78babbafff9b019ae05cf2a1.js",
+          "sha256": "0542bf2c99ab5fd345c6ac886261f98dcbc5f05e78babbafff9b019ae05cf2a1"
+        },
+        {
+          "path": "research/evidence/catalog-comparison/baccarat-cap-ordinary-v4/cdn/3746b8f0ddd6ee878d1855d2ac34d49d0cd39c52f86fcad89e74bc8b22863284.js",
+          "sha256": "3746b8f0ddd6ee878d1855d2ac34d49d0cd39c52f86fcad89e74bc8b22863284"
+        },
+        {
+          "path": "research/evidence/catalog-comparison/baccarat-cap-ordinary-v4/cdn/b186f40e14e24c30312ebe43bbdf1acea58c9e93a6370a00952bb36afde95dd1.js",
+          "sha256": "b186f40e14e24c30312ebe43bbdf1acea58c9e93a6370a00952bb36afde95dd1"
+        },
+        {
+          "path": "research/evidence/catalog-comparison/baccarat-cap-ordinary-v4/cdn/15044f6ee9b2f8d56db11fc868f69f76c5c340d88c4015800bb80a0ef33ac3f8.js",
+          "sha256": "15044f6ee9b2f8d56db11fc868f69f76c5c340d88c4015800bb80a0ef33ac3f8"
+        },
+        {
+          "path": "research/evidence/catalog-comparison/baccarat-cap-ordinary-v4/cdn/413c36669317949bab597dfa6635baa02a1b8ac2bfca1e1cc3515701e1baa29e.js",
+          "sha256": "413c36669317949bab597dfa6635baa02a1b8ac2bfca1e1cc3515701e1baa29e"
+        },
+        {
+          "path": "research/evidence/catalog-comparison/baccarat-cap-ordinary-v4/cdn/496ed07d44870b30aff48f7c3e50ff2f294053ab3f8ea71d7be6ff79a5737311.js",
+          "sha256": "496ed07d44870b30aff48f7c3e50ff2f294053ab3f8ea71d7be6ff79a5737311"
+        },
+        {
+          "path": "research/evidence/catalog-comparison/baccarat-cap-ordinary-v4/cdn/1402e93a8f697e6785b692ee2edbc88c20af1d5184b6dc583f12445c107dbbdb.js",
+          "sha256": "1402e93a8f697e6785b692ee2edbc88c20af1d5184b6dc583f12445c107dbbdb"
+        },
+        {
+          "path": "research/evidence/catalog-comparison/baccarat-cap-ordinary-v4/cdn/c915cd15bcf5b2479ec12de816616f96cc47a98d6fbfaea00f848f49aa3fade2.js",
+          "sha256": "c915cd15bcf5b2479ec12de816616f96cc47a98d6fbfaea00f848f49aa3fade2"
+        },
+        {
+          "path": "research/evidence/catalog-comparison/baccarat-cap-ordinary-v4/cdn/ecdefa3d4522e816fe17649999e41e027d538f7f13f7d7bdb196a81bbb0577a0.js",
+          "sha256": "ecdefa3d4522e816fe17649999e41e027d538f7f13f7d7bdb196a81bbb0577a0"
+        },
+        {
+          "path": "research/evidence/catalog-comparison/baccarat-cap-ordinary-v4/cdn/84246ae57d48f5228f8c62406103dda823ea2134e745478ca541a2d1f4b8a1aa.js",
+          "sha256": "84246ae57d48f5228f8c62406103dda823ea2134e745478ca541a2d1f4b8a1aa"
+        },
+        {
+          "path": "research/evidence/catalog-comparison/baccarat-cap-ordinary-v4/cdn/dcf06950f18076a871abbf3208db17be7b0db6260d52d8223f694cb57b2dbdfa.js",
+          "sha256": "dcf06950f18076a871abbf3208db17be7b0db6260d52d8223f694cb57b2dbdfa"
+        },
+        {
+          "path": "research/evidence/catalog-comparison/baccarat-cap-ordinary-v4/cdn/dd657dbe227ff57951ae3c627c020890c58f30305468297461f56f3f5cd26302.js",
+          "sha256": "dd657dbe227ff57951ae3c627c020890c58f30305468297461f56f3f5cd26302"
+        },
+        {
+          "path": "research/evidence/catalog-comparison/baccarat-cap-ordinary-v4/cdn/ff6feda2e792c6d0c73b6b47d6b955c7a497c26589e55d017582a80ad072fffa.js",
+          "sha256": "ff6feda2e792c6d0c73b6b47d6b955c7a497c26589e55d017582a80ad072fffa"
+        },
+        {
+          "path": "research/evidence/catalog-comparison/baccarat-cap-ordinary-v4/cdn/efd589d111554538af94736a63f1934ca1fb661534ca6cc006eaf7dbca918863.js",
+          "sha256": "efd589d111554538af94736a63f1934ca1fb661534ca6cc006eaf7dbca918863"
+        },
+        {
+          "path": "research/evidence/catalog-comparison/baccarat-cap-ordinary-v4/cdn/97fe44f0ac8f8d9c956da29cbce3f0451a9ee6904ab7d6b68d921aff23f3ab12.js",
+          "sha256": "97fe44f0ac8f8d9c956da29cbce3f0451a9ee6904ab7d6b68d921aff23f3ab12"
+        },
+        {
+          "path": "research/evidence/catalog-comparison/baccarat-cap-ordinary-v4/cdn/9d12635d3fb7850589d1b963422536b025d8a4eca141647e7fbf55749b3ba3ad.js",
+          "sha256": "9d12635d3fb7850589d1b963422536b025d8a4eca141647e7fbf55749b3ba3ad"
+        }
+      ],
+      "cleanup_sha256": "ae118057fc217d8103e91bfae1ac601c99d68a85f31212a029e1d5220aed7888",
+      "journey_sha256": "2bca1bc1e4f3b86a8ca646c27036755baa10663f6bb5d4f6950edbb1df5fc593",
+      "duration_seconds": 46.279,
+      "betting_to_restored_sampling": {
+        "frames": 88,
+        "maximum_gap_ms": 585.338,
+        "median_gap_ms": 256.319,
+        "gaps_above_250ms": 51
+      },
+      "closure": "Named Player/PerfectPair half-cap mixed loss, Player-only third card, debit/submission/settlement/restored controls",
+      "visual_review_checkpoints": [
+        {
+          "file": "research/evidence/catalog-comparison/baccarat-cap-ordinary-v4/frames/00200.jpg",
+          "timestamp": 1791903842.493871,
+          "sha256": "8b5f4aa660cc812aa181b9063c27a6092f1d9d1815dd7bcf8573d2075f20cd88"
+        },
+        {
+          "file": "research/evidence/catalog-comparison/baccarat-cap-ordinary-v4/frames/00211.jpg",
+          "timestamp": 1791903845.009184,
+          "sha256": "197487abe80bf11237c1022df79267b7751a7ec8ca1005b626f81bf3001b408f"
+        },
+        {
+          "file": "research/evidence/catalog-comparison/baccarat-cap-ordinary-v4/frames/00224.jpg",
+          "timestamp": 1791903848.113122,
+          "sha256": "197487abe80bf11237c1022df79267b7751a7ec8ca1005b626f81bf3001b408f"
+        },
+        {
+          "file": "research/evidence/catalog-comparison/baccarat-cap-ordinary-v4/frames/00235.jpg",
+          "timestamp": 1791903850.948539,
+          "sha256": "197487abe80bf11237c1022df79267b7751a7ec8ca1005b626f81bf3001b408f"
+        },
+        {
+          "file": "research/evidence/catalog-comparison/baccarat-cap-ordinary-v4/frames/00249.jpg",
+          "timestamp": 1791903854.988621,
+          "sha256": "12bc2f93a6da5c550554bb02d15f756dff844cb7568d4d33fabf9f8d76856cc6"
+        },
+        {
+          "file": "research/evidence/catalog-comparison/baccarat-cap-ordinary-v4/frames/00275.jpg",
+          "timestamp": 1791903862.079238,
+          "sha256": "5bf05ebe6df350e3ef1024d2345f803028bd9c2d5afc88f831fd66b51149ebc7"
+        }
+      ],
+      "final_visible_restoration": {
+        "snapshot": "final-observed-state.json",
+        "snapshot_sha256": "840c063ca04b656fd772ad672bf5cf4913a9c2bc354ea6a5a05d19acf77ee52e",
+        "frame": "frames/00278.jpg",
+        "frame_sha256": "048a2cd1989a0bf966e5df64aa26fa31b487d77c37ebd47a44417418ec8ef893",
+        "control_box_y": [
+          752.75,
+          824.75
+        ],
+        "canvas_box_y": [
+          29,
+          839
+        ],
+        "enabled": true,
+        "label": "REBET",
+        "balance_cents": 99850,
+        "active_cents": 0,
+        "ordinary_repeat_clicked": false
+      }
+    }
+  ],
+  "fixture": {
+    "path": "games/baccarat/fixtures/ordinary-player-perfect-pair-clipped-loss.json",
+    "sha256": "8d9e1bad3ef7ab42e4e763208566c71acc632e314207f38003663a1739f6bb74"
+  },
+  "limitations": [
+    "Sampled frames with measured variable gaps; no constant-frame-rate or full timing-parity claim",
+    "Source bytes retained, not complete execution analysis or server RNG",
+    "Only Commission A fresh policy; no sibling-config coverage",
+    "No ordinary Repeat/Undo in this new round; terminal continuation separately synthetic"
+  ]
+}

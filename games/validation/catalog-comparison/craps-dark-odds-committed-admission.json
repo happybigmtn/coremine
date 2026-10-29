@@ -1,0 +1,26 @@
+{
+  "schema_version": 1,
+  "implementation_commit": "e3749b92cb4c8b271b362a434ea7faf761e44562",
+  "binary_sha256": "a6d74f7ef82938ea454802328b1c6279c0458711b8d6f9ce7c082a3f733806f9",
+  "source_and_tests_digest": "bb4d13e184d39443dd4c6aa8d7159e2bc18e3311b00148e3a9dbfacfe2fbcf28",
+  "guarded_input_count": 308,
+  "all_guarded_git_blobs_match": true,
+  "all_guarded_working_bytes_match": true,
+  "source_index": {
+    "path": "games/validation/catalog-comparison/craps-dark-odds-evidence.json",
+    "sha256": "fd2286ac0a8107609b31c5f893229cd2955790261a6caea8e0b3d932d4ea1652"
+  },
+  "admission": {
+    "path": "games/validation/catalog-comparison/craps-dark-odds-admission.json",
+    "sha256": "5dcccfb8cc85d881ce37e9df00c78a0425b096e0e231beb195f41006795b4e9e"
+  },
+  "stable_executable": "target/evolution-terminal-verified",
+  "previous_executable": "target/evolution-terminal-before-dark-odds-d306",
+  "validation": "273tests/strictClippy/build,32actualREAprocesses,295semanticchecks,43SGRreadbacks,48kernelTTYcases",
+  "completion_states": {
+    "capture": "Independent6bbff49941/1325verified;1284open",
+    "specification": "Named dark-side odds and motion slice mapped; full pack partial",
+    "terminal": "Named native slice qualified; full eleven-game fidelity open",
+    "engine_integration": "Deferred; no PaperRNG/EDGE/onchain changes"
+  }
+}

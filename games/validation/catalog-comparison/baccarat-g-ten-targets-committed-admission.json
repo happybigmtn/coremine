@@ -1,0 +1,24 @@
+{
+  "schema_version": 1,
+  "implementation_commit": "bbc0206158fd5bb52c284c8e12833f844091ffd6",
+  "implementation_tree": "0daeb391c9235d99e66458ab240827110df4a7ad",
+  "guarded_input_count": 345,
+  "source_and_tests_digest": "bf7a5ee1270441a7fa7cf2c387fff8750870da51c8ce4d754a8cf495bd1e32be",
+  "guarded_blob_verifier": {
+    "path": "research/evidence/terminal/baccarat-ten-targets-v1/committed-guard-blobs.json",
+    "sha256": "0477d48f879108c51400bf224738f5b77bf46edf0766add8e33bf1ae82688351",
+    "method": "Every git show COMMIT:path and working file SHA256 equals frozen candidate"
+  },
+  "binary_sha256": "5df18361f673d5b0544674c0ced1af02262cfdb7d6b1325ad1f06df51db0e0b9",
+  "stable_path": "target/evolution-terminal-verified",
+  "independent_inode": true,
+  "native_admission": {
+    "path": "games/validation/catalog-comparison/baccarat-g-ten-targets-admission.json",
+    "sha256": "c8ec3dda3afcde61ab716aeb74eb98b777f962b4bf76f5e6403d4a459f750acb"
+  },
+  "root_index": {
+    "path": "games/validation/index.json",
+    "sha256": "a1aebbdb3d2bed7ff69c13b9636d751bcf266f19ff6ce1905878e9e03f8e1072"
+  },
+  "completion": "Finite alltenG translation; all11fullfidelity and later stages remain open"
+}

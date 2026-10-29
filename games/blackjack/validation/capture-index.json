@@ -1,0 +1,359 @@
+{
+  "schema_version": 1,
+  "game_id": "blackjack",
+  "configuration_id": "standard-eight-deck-five-seat-demo-usd-2026-10-12",
+  "evidence_id": "BJ-NORMAL-001",
+  "mode": "normal-demo",
+  "capture_date": "2026-10-12",
+  "entry_url": "https://games.evolution.com/first-person/first-person-blackjack/",
+  "iframe_origin": "https://showcase.evo-games.com",
+  "iframe_path": "/frontend/evo/r2/",
+  "rea_installed": "6.2.0",
+  "rea_source_documentation": "6.4.0 bb266226707135ad9f181e6c3afd6af0ef62fb22, separate capability review",
+  "baseline": {
+    "reduced_motion": "no-preference",
+    "service_workers": "normal owned profile",
+    "passive_cdp": true,
+    "precise_v8": false,
+    "debugger_pause": false,
+    "native_inputs": true
+  },
+  "recording": {
+    "private_root": "research/evidence/blackjack/ordinary-complete-v1",
+    "index_sha256": "5810f34934d0007859a1f82776b36285b459c24b46423d50d40ca6efdc4b61f7",
+    "frame_count": 471,
+    "first_timestamp": 1791845851.142047,
+    "last_timestamp": 1791845934.336287,
+    "variable_cadence": true,
+    "recorder": "CDP screencast, variable cadence, everyNthFrame3"
+  },
+  "bindings": [
+    {
+      "event_index": 29,
+      "type": "PlaceBets",
+      "seat": 2,
+      "bet": "Main",
+      "amount_cents": 100
+    },
+    {
+      "event_index": 31,
+      "type": "balanceUpdated",
+      "balance_cents": 99900
+    },
+    {
+      "event_index": 32,
+      "type": "Game",
+      "fresh_round_binding": "Game.gameId equals State.currentGameId, differs State.nextGameId; private values excluded",
+      "accepted_bet": "seat2/Main/100c",
+      "public_cards": [
+        "KH",
+        "3H"
+      ],
+      "dealer_up": "QS",
+      "hole_card_before_decision": "empty",
+      "decision_offer": [
+        "Hit",
+        "Stand",
+        "Double",
+        "EarlyCashOut"
+      ],
+      "cash_out_offer_cents": 50
+    },
+    {
+      "event_index": 39,
+      "type": "MakeDecision",
+      "decision": "Stand"
+    },
+    {
+      "event_index": 41,
+      "type": "balanceUpdated",
+      "balance_cents": 99900
+    },
+    {
+      "event_index": 42,
+      "type": "Resolved",
+      "outcome": "Lose",
+      "dealer": [
+        "QS",
+        "QD"
+      ],
+      "gross_cents": 0,
+      "net_cents": -100
+    }
+  ],
+  "screenshots": [
+    {
+      "name": "entry",
+      "sha256": "1876c59f17bd756e6671d30f0b0afc5452f7cb9b79959c7e9a3b45593adb0d6f"
+    },
+    {
+      "name": "center-main-placed",
+      "sha256": "1c396637f0732f691a765dc05387dd8aa7604409b61347501691eb02f710b672"
+    },
+    {
+      "name": "opening-cards",
+      "sha256": "f095a8c1dfc97f12b9b3e2e6c422a22cf0528746d5a07693dede11f82ca7bd44"
+    },
+    {
+      "name": "stand-0",
+      "sha256": "7ca090907d9893bbba50e9bab749785d361f6bb9d27f5b47b35872e6b301a419"
+    },
+    {
+      "name": "settled-ready",
+      "sha256": "2540bdaabfdd8b81bcaf1f2e769026960be470f06bdce88d28f2667b77c924c0"
+    },
+    {
+      "name": "final",
+      "sha256": "2540bdaabfdd8b81bcaf1f2e769026960be470f06bdce88d28f2667b77c924c0"
+    }
+  ],
+  "sources": [
+    {
+      "url": {
+        "origin": "https://static.egcdn.com",
+        "path": "/frontend/evo/r2/js/promotions.5f601da3.js"
+      },
+      "file": "cdn/4774a132470cbe9b845d7daf8befe4b145ba0073b71e0a4185f1582736747599.js",
+      "sha256": "4774a132470cbe9b845d7daf8befe4b145ba0073b71e0a4185f1582736747599",
+      "bytes": 7789,
+      "producer": "passive Network.getResponseBody"
+    },
+    {
+      "url": {
+        "origin": "https://static.egcdn.com",
+        "path": "/frontend/evo/r2/js/vendor.96edc5b8.js"
+      },
+      "file": "cdn/f12e37714db70a0b5bdc1383096aa8520de94ed6308cc3834f205ff9584e705d.js",
+      "sha256": "f12e37714db70a0b5bdc1383096aa8520de94ed6308cc3834f205ff9584e705d",
+      "bytes": 407504,
+      "producer": "passive Network.getResponseBody"
+    },
+    {
+      "url": {
+        "origin": "https://static.egcdn.com",
+        "path": "/frontend/evo/r2/js/commons.10c9b41f.js"
+      },
+      "file": "cdn/6de9ab8cb7082d88b3ad950aa2de7151d364a9b7e7c68f56b7e359195bc42f3a.js",
+      "sha256": "6de9ab8cb7082d88b3ad950aa2de7151d364a9b7e7c68f56b7e359195bc42f3a",
+      "bytes": 2499414,
+      "producer": "passive Network.getResponseBody"
+    },
+    {
+      "url": {
+        "origin": "https://static.egcdn.com",
+        "path": "/frontend/evo/r2/js/vendor.96edc5b8.js"
+      },
+      "file": "cdn/f12e37714db70a0b5bdc1383096aa8520de94ed6308cc3834f205ff9584e705d.js",
+      "sha256": "f12e37714db70a0b5bdc1383096aa8520de94ed6308cc3834f205ff9584e705d",
+      "bytes": 407504,
+      "producer": "passive Network.getResponseBody"
+    },
+    {
+      "url": {
+        "origin": "https://static.egcdn.com",
+        "path": "/frontend/evo/r2/js/promotions.5f601da3.js"
+      },
+      "file": "cdn/4774a132470cbe9b845d7daf8befe4b145ba0073b71e0a4185f1582736747599.js",
+      "sha256": "4774a132470cbe9b845d7daf8befe4b145ba0073b71e0a4185f1582736747599",
+      "bytes": 7789,
+      "producer": "passive Network.getResponseBody"
+    },
+    {
+      "url": {
+        "origin": "https://static.egcdn.com",
+        "path": "/frontend/evo/r2/js/commons.10c9b41f.js"
+      },
+      "file": "cdn/6de9ab8cb7082d88b3ad950aa2de7151d364a9b7e7c68f56b7e359195bc42f3a.js",
+      "sha256": "6de9ab8cb7082d88b3ad950aa2de7151d364a9b7e7c68f56b7e359195bc42f3a",
+      "bytes": 2499414,
+      "producer": "passive Network.getResponseBody"
+    },
+    {
+      "url": {
+        "origin": "https://static.egcdn.com",
+        "path": "/frontend/evo/r2/js/rngblackja.horizon.24fe2bb4.js"
+      },
+      "file": "cdn/e3dbcbc63c110b6f003e9ff01c1f1586b55fe6a5fbb0e9d4449c7b4fe34a3819.js",
+      "sha256": "e3dbcbc63c110b6f003e9ff01c1f1586b55fe6a5fbb0e9d4449c7b4fe34a3819",
+      "bytes": 1060189,
+      "producer": "passive Network.getResponseBody"
+    },
+    {
+      "url": {
+        "origin": "https://static.egcdn.com",
+        "path": "/frontend/evo/r2/js/commons.rng.bafa111f.js"
+      },
+      "file": "cdn/6a7c0e2a7d50c3e96c3b0691abc0be612f1df34633e78227d06f64da33353143.js",
+      "sha256": "6a7c0e2a7d50c3e96c3b0691abc0be612f1df34633e78227d06f64da33353143",
+      "bytes": 2320170,
+      "producer": "passive Network.getResponseBody"
+    },
+    {
+      "url": {
+        "origin": "https://static.egcdn.com",
+        "path": "/frontend/sound-tech/ecas-distribution/provider.3746b8f0.js"
+      },
+      "file": "cdn/3746b8f0ddd6ee878d1855d2ac34d49d0cd39c52f86fcad89e74bc8b22863284.js",
+      "sha256": "3746b8f0ddd6ee878d1855d2ac34d49d0cd39c52f86fcad89e74bc8b22863284",
+      "bytes": 257415,
+      "producer": "passive Network.getResponseBody"
+    },
+    {
+      "url": {
+        "origin": "https://static.egcdn.com",
+        "path": "/frontend/evo/r2/js/532.517aec43.js"
+      },
+      "file": "cdn/3f5b1b43561b9800f7650bc6372d47d04cd29f49fa5ec4631646bc0571e793be.js",
+      "sha256": "3f5b1b43561b9800f7650bc6372d47d04cd29f49fa5ec4631646bc0571e793be",
+      "bytes": 7518,
+      "producer": "passive Network.getResponseBody"
+    },
+    {
+      "url": {
+        "origin": "https://static.egcdn.com",
+        "path": "/frontend/evo/r2/js/63.6f4ad399.js"
+      },
+      "file": "cdn/6b5f432acba40a728b23088fc63bb6ca9e3d18736a2ef1b4f7b89cfd9debc514.js",
+      "sha256": "6b5f432acba40a728b23088fc63bb6ca9e3d18736a2ef1b4f7b89cfd9debc514",
+      "bytes": 25569,
+      "producer": "passive Network.getResponseBody"
+    },
+    {
+      "url": {
+        "origin": "https://static.egcdn.com",
+        "path": "/frontend/evo/r2/js/725.d1d892f6.js"
+      },
+      "file": "cdn/3b800a8dabaa7a036bad714dab6a4e8e7540cf9e1cc139666e47e487c326cd01.js",
+      "sha256": "3b800a8dabaa7a036bad714dab6a4e8e7540cf9e1cc139666e47e487c326cd01",
+      "bytes": 113546,
+      "producer": "passive Network.getResponseBody"
+    },
+    {
+      "url": {
+        "origin": "https://static.egcdn.com",
+        "path": "/frontend/evo/r2/js/686.6edaee26.js"
+      },
+      "file": "cdn/273b5bce1d43edf423b457c761b9985ad03cfb01a5b6ab0f946c2ca76e4107c0.js",
+      "sha256": "273b5bce1d43edf423b457c761b9985ad03cfb01a5b6ab0f946c2ca76e4107c0",
+      "bytes": 48363,
+      "producer": "passive Network.getResponseBody"
+    },
+    {
+      "url": {
+        "origin": "https://static.egcdn.com",
+        "path": "/frontend/evo/r2/js/962.71a04934.js"
+      },
+      "file": "cdn/83932502af57693c2790ab31edcad497d7fe5e8f0a0043949197ac27e3fd7df1.js",
+      "sha256": "83932502af57693c2790ab31edcad497d7fe5e8f0a0043949197ac27e3fd7df1",
+      "bytes": 240946,
+      "producer": "passive Network.getResponseBody"
+    },
+    {
+      "url": {
+        "origin": "https://static.egcdn.com",
+        "path": "/frontend/evo/r2/js/229.c57e4783.js"
+      },
+      "file": "cdn/4d4e872ddf87c8147547c1d12c202f933bc7d514002fb351e9e4c754c7795dab.js",
+      "sha256": "4d4e872ddf87c8147547c1d12c202f933bc7d514002fb351e9e4c754c7795dab",
+      "bytes": 3448,
+      "producer": "passive Network.getResponseBody"
+    },
+    {
+      "url": {
+        "origin": "https://static.egcdn.com",
+        "path": "/frontend/evo/r2/js/760.ce198779.js"
+      },
+      "file": "cdn/2c9dda0753dd03911a20e9a182dcb549dbc7d88be79d503f6dc6a06ecd826561.js",
+      "sha256": "2c9dda0753dd03911a20e9a182dcb549dbc7d88be79d503f6dc6a06ecd826561",
+      "bytes": 12507,
+      "producer": "passive Network.getResponseBody"
+    },
+    {
+      "url": {
+        "origin": "https://static.egcdn.com",
+        "path": "/frontend/evo/r2/js/281.406255a9.js"
+      },
+      "file": "cdn/21705b42c77585df88307ef4ab133551d1c31843258aac8e77a4641850aa4492.js",
+      "sha256": "21705b42c77585df88307ef4ab133551d1c31843258aac8e77a4641850aa4492",
+      "bytes": 743,
+      "producer": "passive Network.getResponseBody"
+    },
+    {
+      "url": {
+        "origin": "https://static.egcdn.com",
+        "path": "/frontend/evo/r2/js/349.26655511.js"
+      },
+      "file": "cdn/f0f5d928732024a567d8e95330f5fa574daa48c795abdfb8d26fd527adeb50d0.js",
+      "sha256": "f0f5d928732024a567d8e95330f5fa574daa48c795abdfb8d26fd527adeb50d0",
+      "bytes": 577,
+      "producer": "passive Network.getResponseBody"
+    },
+    {
+      "url": {
+        "origin": "https://static.egcdn.com",
+        "path": "/frontend/evo/r2/js/502.fd1e5ccf.js"
+      },
+      "file": "cdn/113466e65dfd95cd9e6ac2220c4a38f39a7b55cb077c305b0ad4a582123861f9.js",
+      "sha256": "113466e65dfd95cd9e6ac2220c4a38f39a7b55cb077c305b0ad4a582123861f9",
+      "bytes": 9890,
+      "producer": "passive Network.getResponseBody"
+    },
+    {
+      "url": {
+        "origin": "https://static.egcdn.com",
+        "path": "/frontend/evo/r2/js/596.a9ac8bcf.js"
+      },
+      "file": "cdn/7cb4106eff5a1488f1116372d20bb25395d5ad1bf5a0bb0e3150245f7c4244e7.js",
+      "sha256": "7cb4106eff5a1488f1116372d20bb25395d5ad1bf5a0bb0e3150245f7c4244e7",
+      "bytes": 77092,
+      "producer": "passive Network.getResponseBody"
+    }
+  ],
+  "limitations": [
+    "One ordinary center-seat Main loss; other targets/outcomes not closed.",
+    "Variable-cadence screencast is continuous but not fixed-FPS video.",
+    "Exact opening reveal order and timing require frame review; terminal durations are adaptations.",
+    "DOM disabled flags can disagree with semantic decisionOffer; ordinary offer excludes Split.",
+    "Server RNG and actual shoe mechanics not reconstructed."
+  ],
+  "rea": {
+    "inspect_evidence_id": "ev_4cdc08c113f8ece88096cf7f07ca139c4fd2b9f21feb9af7c976d6344862d4c9",
+    "screenshot_evidence_id": "ev_3d0abb1c93c9d4403cc5bd5bfeca90f48c6b3abf4e79af28bb279aaedf9a8f7f",
+    "private_root": "research/evidence/blackjack/rea-ordinary-inspect",
+    "schema_check_sha256": "0ead7d8081ba48114c7943a220d6d73fab8ba3e8130e249f1061793fb1c20cf5",
+    "installed_actions": [
+      "goto",
+      "click",
+      "fill",
+      "press",
+      "select_option",
+      "check",
+      "uncheck",
+      "wait_for",
+      "wait_for_timeout"
+    ],
+    "schema_default_reduced_motion": "reduce",
+    "schema_default_service_workers": "block",
+    "companion_overrides": "no-preference/normal profile; capture baselines separate from passive REA inspection"
+  },
+  "followups": [
+    {
+      "evidence_id": "BJ-CASHOUT-NORMAL-001",
+      "mode": "normal-demo",
+      "report": "../../validation/catalog-comparison/blackjack-cashout-followup.json",
+      "fixture": "../fixtures/ordinary-cashout-acceptance-001.json",
+      "fixture_sha256": "7258752964116479eea53d004fceb6699b847cc55bf1872b5f758947a13304f0",
+      "scope": "Fixed163c Cash Out after declining insurance; original schema_status is frozen producer annotation, superseded by schema2 consumer"
+    },
+    {
+      "mode": "normal-demo",
+      "report": "../../validation/catalog-comparison/blackjack-decisions-followup.json",
+      "scope": "Double accepted and transport receipt obtained; restored UI balance discrepancy remains; Split not witnessed; no native integration claimed"
+    },
+    {
+      "mode": "normal-demo",
+      "report": "../../validation/catalog-comparison/blackjack-natural-push-evidence.json",
+      "scope": "Previously retainedv2 source round now translated and verified natively;341frames/20sources; literal natural250/push100; early wallet99850 reconciles; faileddriver annotations/readiness retained; no new source round"
+    }
+  ]
+}

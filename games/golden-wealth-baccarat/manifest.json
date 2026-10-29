@@ -1,0 +1,65 @@
+{
+  "schema_version": 1,
+  "game_id": "golden-wealth-baccarat",
+  "title": "First Person Golden Wealth Baccarat",
+  "entry_url": "https://games.evolution.com/first-person/first-person-golden-wealth-baccarat/",
+  "variant_id": "golden-wealth-baccarat.usd-commission-A",
+  "table_id": "rnggwbaccarat001",
+  "currency": "USD",
+  "locale": "en",
+  "server_build": "14.20260907.160426-98c165e0",
+  "primary_sha256": "2fdf74ce63c1b3a0ea841ddbe61e6624afc39f44c3aa319f743a643c9a6cc148",
+  "capture_date": "2026-10-12",
+  "initial_balance_cents": 100000,
+  "initial_shoe_round": 17,
+  "initial_cards_left": 323,
+  "bet_roster": [
+    "player",
+    "banker",
+    "tie",
+    "player_pair",
+    "banker_pair"
+  ],
+  "denominations_cents": [
+    100,
+    200,
+    500,
+    2500,
+    10000,
+    50000,
+    100000
+  ],
+  "denomination_evidence": "Own passive CLIENT_BET_CHIP roster in mixed-v3, not inherited",
+  "selection_count": 5,
+  "multiplier_values": [
+    2,
+    3,
+    5,
+    8
+  ],
+  "fee_percent": 20,
+  "coverage_inheritance": "none",
+  "states": {
+    "capture": "partial: correctedall5 normaljourney and winning/losingGoldenmatches; rare branchesopen",
+    "specification": "partial: linkedcore, explicitall-target ledger and exceptions",
+    "terminal": "playable independentpolicy on sharedmechanics;8Golden tests passed,parentfinalbinary/PTYpending",
+    "engine_integration": "deferred; no PaperRNG/economics/onchainchanges"
+  },
+  "adaptations": [
+    "Shared rawfixture fieldlightning storesGolden identities",
+    "Uniformlocal RNG distributionunrecovered",
+    "Compressed6200msreveal preservesobservedorder",
+    "Atomiclimitreject replacesunverifiedclipping"
+  ],
+  "omissions": [
+    "Fullroads/probes",
+    "Interactivecut/shuffle/skip",
+    "Batchfreehands",
+    "History/settings/recovery",
+    "Payoutcapallocation",
+    "OrdinaryPlayer/Tie/Pairwin and stackingwitnesses"
+  ],
+  "browser": "DedicatedheadlessChromium9332; normalmotion; passiveCDP; SwiftShader/concurrentloadtimingnotproductionclaim",
+  "rea_installed": "6.2.0",
+  "rea_source_docs": "6.4.0 bb266226707135ad9f181e6c3afd6af0ef62fb22"
+}

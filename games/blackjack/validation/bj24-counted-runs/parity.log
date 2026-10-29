@@ -1,0 +1,16 @@
+
+> edge-web@0.1.0 journeys
+> vitest run --project journeys journeys/blackjack/decisions.journey.ts -t gives equal canonical journals
+
+(!) Your Vite config uses features that are unsupported by `configLoader: 'native'`, which is planned to become the default in a future major version of Vite:
+  - import "./journeys/wait" without a file extension (vite.config.ts:2:25). Add the file extension
+Set `VITE_CONFIG_NATIVE_IGNORE_WARNING=true` to suppress this warning.
+
+ RUN  v5.0.5 /home/edgedev/Projects/edge-worktrees/codex-blackjack/web
+
+
+ Test Files  1 passed (1)
+      Tests  1 passed | 3 skipped (4)
+   Start at  22:27:02
+   Duration  46.80s (tests 96%, import 2%, transform 2%)
+

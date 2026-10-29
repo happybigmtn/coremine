@@ -1,0 +1,405 @@
+{
+  "schema_version": 1,
+  "campaign_id": "standard-blackjack-double-split-bounded-001",
+  "captured_at_utc": "2026-10-13T04:33:09.201446+00:00",
+  "bounds": {
+    "max_active_ms": 900000,
+    "actual_active_ms": 814708,
+    "max_fresh_profiles": 2,
+    "actual_profiles": 2,
+    "max_actual_hands": 8,
+    "actual_accepted_hands": 1,
+    "driver_attempt_counter_exception": "session2 counter increments before accepted Game; value1 is a failed no-stake Deal attempt, not an accepted hand."
+  },
+  "completion": {
+    "capture": "partial: ordinary Double win; Split acceptance absent; initial seat mismatch and final visible wallet discrepancy open",
+    "specification": "factual scoped decision addendum; unsupported Split branches remain open",
+    "terminal_validation": "not executed in this capture task; current loader Double support absent at inspection",
+    "engine_integration": "deferred; no economics or onchain changes"
+  },
+  "provenance": {
+    "installed_rea_version": "6.2.0",
+    "source_documentation_version": "6.4.0",
+    "installed_schema_validation": "research/evidence/catalog-comparison/blackjack-decisions/installed-schema-validation.json",
+    "installed_scenario_executed": false,
+    "executor": "native Playwright mouse/visible-role companion plus passive CDP collector",
+    "baseline_reduced_motion": "no-preference",
+    "service_workers": "allow",
+    "requested_device_scale_factor": 2,
+    "observed_device_scale_factor": 1,
+    "precise_v8": false,
+    "provider_request_outcome_timing_patches": false,
+    "recorder": "continuous variable-cadence CDP screencast everyNthFrame3; not constant60fps"
+  },
+  "sessions": [
+    {
+      "id": "session-1",
+      "active_ms": 219440,
+      "accepted_actual_hands": 1,
+      "driver_attempt_counter": 1,
+      "frames": 930,
+      "frame_start": 1791864904.159358,
+      "frame_end": 1791865122.344496,
+      "recording_sha256": "10e86400887045551062c0f17b00fb40528e94e274a59eceb1409309cc66b67a",
+      "network_sha256": "875c667ed63efca1d2ed76d8d7d50a1a783fdcdfd7ffa606122060db067ced6b",
+      "iframe_origin": "https://showcase.evo-games.com",
+      "iframe_path": "/frontend/evo/r2/",
+      "observed_viewport": {
+        "width": 742,
+        "height": 417,
+        "dpr": 1
+      },
+      "semantic_index": [
+        {
+          "index": 7,
+          "at": "2026-10-13T04:15:07.492Z",
+          "type": "balanceUpdated",
+          "balances": [
+            {
+              "version": 1,
+              "amount_cents": 100000
+            }
+          ]
+        },
+        {
+          "index": 28,
+          "at": "2026-10-13T04:15:39.977Z",
+          "type": "balanceUpdated",
+          "balances": [
+            {
+              "version": 1,
+              "amount_cents": 100000
+            }
+          ]
+        },
+        {
+          "index": 29,
+          "at": "2026-10-13T04:15:41.644Z",
+          "type": "PlaceBets"
+        },
+        {
+          "index": 32,
+          "at": "2026-10-13T04:15:42.020Z",
+          "type": "balanceUpdated",
+          "balances": [
+            {
+              "version": 2,
+              "amount_cents": 99900
+            }
+          ]
+        },
+        {
+          "index": 33,
+          "at": "2026-10-13T04:15:42.100Z",
+          "type": "Game"
+        },
+        {
+          "index": 59,
+          "at": "2026-10-13T04:16:34.271Z",
+          "type": "MakeDecision",
+          "decision": "Double"
+        },
+        {
+          "index": 61,
+          "at": "2026-10-13T04:16:34.622Z",
+          "type": "balanceUpdated",
+          "balances": [
+            {
+              "version": 3,
+              "amount_cents": 99800
+            }
+          ]
+        },
+        {
+          "index": 62,
+          "at": "2026-10-13T04:16:34.684Z",
+          "type": "balanceUpdated",
+          "balances": [
+            {
+              "version": 4,
+              "amount_cents": 100000
+            }
+          ]
+        },
+        {
+          "index": 63,
+          "at": "2026-10-13T04:16:34.748Z",
+          "type": "Resolved"
+        },
+        {
+          "index": 79,
+          "at": "2026-10-13T04:16:54.320Z",
+          "type": "balanceUpdated",
+          "balances": [
+            {
+              "version": 5,
+              "amount_cents": 100200
+            }
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "path": "/frontend/evo/r2/js/promotions.5f601da3.js",
+          "bytes": 7789,
+          "sha256": "4774a132470cbe9b845d7daf8befe4b145ba0073b71e0a4185f1582736747599"
+        },
+        {
+          "path": "/frontend/evo/r2/js/vendor.96edc5b8.js",
+          "bytes": 407504,
+          "sha256": "f12e37714db70a0b5bdc1383096aa8520de94ed6308cc3834f205ff9584e705d"
+        },
+        {
+          "path": "/frontend/evo/r2/js/commons.10c9b41f.js",
+          "bytes": 2499414,
+          "sha256": "6de9ab8cb7082d88b3ad950aa2de7151d364a9b7e7c68f56b7e359195bc42f3a"
+        },
+        {
+          "path": "/frontend/sound-tech/ecas-distribution/provider.3746b8f0.js",
+          "bytes": 257415,
+          "sha256": "3746b8f0ddd6ee878d1855d2ac34d49d0cd39c52f86fcad89e74bc8b22863284"
+        },
+        {
+          "path": "/frontend/evo/r2/js/rngblackja.horizon.24fe2bb4.js",
+          "bytes": 1060189,
+          "sha256": "e3dbcbc63c110b6f003e9ff01c1f1586b55fe6a5fbb0e9d4449c7b4fe34a3819"
+        },
+        {
+          "path": "/frontend/evo/r2/js/commons.rng.bafa111f.js",
+          "bytes": 2320170,
+          "sha256": "6a7c0e2a7d50c3e96c3b0691abc0be612f1df34633e78227d06f64da33353143"
+        },
+        {
+          "path": "/frontend/evo/r2/js/532.517aec43.js",
+          "bytes": 7518,
+          "sha256": "3f5b1b43561b9800f7650bc6372d47d04cd29f49fa5ec4631646bc0571e793be"
+        },
+        {
+          "path": "/frontend/evo/r2/js/63.6f4ad399.js",
+          "bytes": 25569,
+          "sha256": "6b5f432acba40a728b23088fc63bb6ca9e3d18736a2ef1b4f7b89cfd9debc514"
+        },
+        {
+          "path": "/frontend/evo/r2/js/725.d1d892f6.js",
+          "bytes": 113546,
+          "sha256": "3b800a8dabaa7a036bad714dab6a4e8e7540cf9e1cc139666e47e487c326cd01"
+        },
+        {
+          "path": "/frontend/evo/r2/js/686.6edaee26.js",
+          "bytes": 48363,
+          "sha256": "273b5bce1d43edf423b457c761b9985ad03cfb01a5b6ab0f946c2ca76e4107c0"
+        },
+        {
+          "path": "/frontend/evo/r2/js/962.71a04934.js",
+          "bytes": 240946,
+          "sha256": "83932502af57693c2790ab31edcad497d7fe5e8f0a0043949197ac27e3fd7df1"
+        },
+        {
+          "path": "/frontend/evo/r2/js/229.c57e4783.js",
+          "bytes": 3448,
+          "sha256": "4d4e872ddf87c8147547c1d12c202f933bc7d514002fb351e9e4c754c7795dab"
+        },
+        {
+          "path": "/frontend/evo/r2/js/281.406255a9.js",
+          "bytes": 743,
+          "sha256": "21705b42c77585df88307ef4ab133551d1c31843258aac8e77a4641850aa4492"
+        },
+        {
+          "path": "/frontend/evo/r2/js/760.ce198779.js",
+          "bytes": 12507,
+          "sha256": "2c9dda0753dd03911a20e9a182dcb549dbc7d88be79d503f6dc6a06ecd826561"
+        },
+        {
+          "path": "/frontend/evo/r2/js/349.26655511.js",
+          "bytes": 577,
+          "sha256": "f0f5d928732024a567d8e95330f5fa574daa48c795abdfb8d26fd527adeb50d0"
+        },
+        {
+          "path": "/frontend/evo/r2/js/502.fd1e5ccf.js",
+          "bytes": 9890,
+          "sha256": "113466e65dfd95cd9e6ac2220c4a38f39a7b55cb077c305b0ad4a582123861f9"
+        },
+        {
+          "path": "/frontend/evo/r2/js/596.a9ac8bcf.js",
+          "bytes": 77092,
+          "sha256": "7cb4106eff5a1488f1116372d20bb25395d5ad1bf5a0bb0e3150245f7c4244e7"
+        }
+      ],
+      "failure_messages": []
+    },
+    {
+      "id": "session-2",
+      "active_ms": 595268,
+      "accepted_actual_hands": 0,
+      "driver_attempt_counter": 1,
+      "frames": 777,
+      "frame_start": 1791865273.699763,
+      "frame_end": 1791865864.927194,
+      "recording_sha256": "3d606e0994e51b26dc761e97548354e6b97daa885c627ff058e4c26dc3efe062",
+      "network_sha256": "444b5d51401388420d0487d2e05e44f1fab6f4af8a33e8926674241afa430f55",
+      "iframe_origin": "https://showcase.evo-games.com",
+      "iframe_path": "/frontend/evo/r2/",
+      "observed_viewport": {
+        "width": 742,
+        "height": 417,
+        "dpr": 1
+      },
+      "semantic_index": [
+        {
+          "index": 5,
+          "at": "2026-10-13T04:21:24.396Z",
+          "type": "balanceUpdated",
+          "balances": [
+            {
+              "version": 1,
+              "amount_cents": 100000
+            }
+          ]
+        },
+        {
+          "index": 35,
+          "at": "2026-10-13T04:22:11.644Z",
+          "type": "balanceUpdated",
+          "balances": [
+            {
+              "version": 1,
+              "amount_cents": 100000
+            }
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "path": "/frontend/evo/r2/js/promotions.5f601da3.js",
+          "bytes": 7789,
+          "sha256": "4774a132470cbe9b845d7daf8befe4b145ba0073b71e0a4185f1582736747599"
+        },
+        {
+          "path": "/frontend/evo/r2/js/vendor.96edc5b8.js",
+          "bytes": 407504,
+          "sha256": "f12e37714db70a0b5bdc1383096aa8520de94ed6308cc3834f205ff9584e705d"
+        },
+        {
+          "path": "/frontend/evo/r2/js/commons.10c9b41f.js",
+          "bytes": 2499414,
+          "sha256": "6de9ab8cb7082d88b3ad950aa2de7151d364a9b7e7c68f56b7e359195bc42f3a"
+        },
+        {
+          "path": "/frontend/sound-tech/ecas-distribution/provider.3746b8f0.js",
+          "bytes": 257415,
+          "sha256": "3746b8f0ddd6ee878d1855d2ac34d49d0cd39c52f86fcad89e74bc8b22863284"
+        },
+        {
+          "path": "/frontend/evo/r2/js/rngblackja.horizon.24fe2bb4.js",
+          "bytes": 1060189,
+          "sha256": "e3dbcbc63c110b6f003e9ff01c1f1586b55fe6a5fbb0e9d4449c7b4fe34a3819"
+        },
+        {
+          "path": "/frontend/evo/r2/js/commons.rng.bafa111f.js",
+          "bytes": 2320170,
+          "sha256": "6a7c0e2a7d50c3e96c3b0691abc0be612f1df34633e78227d06f64da33353143"
+        },
+        {
+          "path": "/frontend/evo/r2/js/532.517aec43.js",
+          "bytes": 7518,
+          "sha256": "3f5b1b43561b9800f7650bc6372d47d04cd29f49fa5ec4631646bc0571e793be"
+        },
+        {
+          "path": "/frontend/evo/r2/js/63.6f4ad399.js",
+          "bytes": 25569,
+          "sha256": "6b5f432acba40a728b23088fc63bb6ca9e3d18736a2ef1b4f7b89cfd9debc514"
+        },
+        {
+          "path": "/frontend/evo/r2/js/725.d1d892f6.js",
+          "bytes": 113546,
+          "sha256": "3b800a8dabaa7a036bad714dab6a4e8e7540cf9e1cc139666e47e487c326cd01"
+        },
+        {
+          "path": "/frontend/evo/r2/js/686.6edaee26.js",
+          "bytes": 48363,
+          "sha256": "273b5bce1d43edf423b457c761b9985ad03cfb01a5b6ab0f946c2ca76e4107c0"
+        },
+        {
+          "path": "/frontend/evo/r2/js/962.71a04934.js",
+          "bytes": 240946,
+          "sha256": "83932502af57693c2790ab31edcad497d7fe5e8f0a0043949197ac27e3fd7df1"
+        },
+        {
+          "path": "/frontend/evo/r2/js/281.406255a9.js",
+          "bytes": 743,
+          "sha256": "21705b42c77585df88307ef4ab133551d1c31843258aac8e77a4641850aa4492"
+        },
+        {
+          "path": "/frontend/evo/r2/js/229.c57e4783.js",
+          "bytes": 3448,
+          "sha256": "4d4e872ddf87c8147547c1d12c202f933bc7d514002fb351e9e4c754c7795dab"
+        },
+        {
+          "path": "/frontend/evo/r2/js/760.ce198779.js",
+          "bytes": 12507,
+          "sha256": "2c9dda0753dd03911a20e9a182dcb549dbc7d88be79d503f6dc6a06ecd826561"
+        },
+        {
+          "path": "/frontend/evo/r2/js/349.26655511.js",
+          "bytes": 577,
+          "sha256": "f0f5d928732024a567d8e95330f5fa574daa48c795abdfb8d26fd527adeb50d0"
+        },
+        {
+          "path": "/frontend/evo/r2/js/502.fd1e5ccf.js",
+          "bytes": 9890,
+          "sha256": "113466e65dfd95cd9e6ac2220c4a38f39a7b55cb077c305b0ad4a582123861f9"
+        },
+        {
+          "path": "/frontend/evo/r2/js/596.a9ac8bcf.js",
+          "bytes": 77092,
+          "sha256": "7cb4106eff5a1488f1116372d20bb25395d5ad1bf5a0bb0e3150245f7c4244e7"
+        }
+      ],
+      "failure_messages": [
+        "frame.waitForFunction: Timeout 12000ms exceeded.",
+        "No fresh message Game",
+        "No fresh message Resolved"
+      ]
+    }
+  ],
+  "double": {
+    "fixture_path": "research/evidence/catalog-comparison/blackjack-decisions/ordinary-double-win-001.json",
+    "fixture_sha256": "6b222a5aecdb9a6e5e116f779bf97ced5ee0b160b8ed62242419c9e2388379be",
+    "intended_initial_seat": 2,
+    "accepted_actual_seat": 3,
+    "stake_debits_cents": [
+      100,
+      100
+    ],
+    "gross_cents": 400,
+    "net_cents": 200,
+    "final_transport_balance_cents": 100200,
+    "final_visible_balance_cents": 100000,
+    "restored_visible": [
+      "REBET"
+    ],
+    "restored_executed": [],
+    "observed_eligible": true,
+    "observed_split_disabled": true
+  },
+  "split": {
+    "state": "open: no semantically eligible pair observed; no acceptance or added principal receipt",
+    "noneligible_witness": "Double opening offers Hit/Stand/Double/EarlyCashOut, no Split; public Split data-disabled=true",
+    "general_rules": "not inferred from this witness"
+  },
+  "failed_journeys": [
+    "Session1 intended center-seat2 Main landed seat3 during moving camera; correct Main debit verified, accepted seat adopted before Double.",
+    "Session2 native canvas placements produced no stake/debit; readiness DOM existed while camera was idle/orbiting.",
+    "Session2 native Deal with no stake produced no fresh Game; campaign later produced no Resolved.",
+    "Session2 scene-specific visual clicks, hover and150ms press retries still no accepted bet.",
+    "Failure-final snapshot filenames overwrite earlier final images; timestamped error JSON, continuous frames and separate external-click snapshots preserved.",
+    "Both drivers hung after flushing evidence/closing browser; residual Node processes interrupted only after recordings/network were written."
+  ],
+  "unresolved": [
+    "Final DOM/frame visible balance100000 versus later wallet amount100200; do not claim visual final-balance parity.",
+    "No Split eligibility acceptance debit handidentity outcome or settlement.",
+    "No Double loss/push/insufficient-funds branch.",
+    "Initial exact-seat targeting failed; fix idle-camera readiness before further canvas campaigns.",
+    "Native Double replay schema not yet extended/tested against this witness."
+  ]
+}

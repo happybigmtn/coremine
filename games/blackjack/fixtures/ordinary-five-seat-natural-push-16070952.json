@@ -1,0 +1,419 @@
+{
+  "schema_version": 5,
+  "game_id": "blackjack",
+  "fixture_id": "ordinary-five-seat-natural-push-16070952",
+  "observation_mode": "normal-demo",
+  "seat": 0,
+  "initial_balance_cents": 100000,
+  "stake_cents": 500,
+  "after_place_balance_cents": 99500,
+  "player_cards": [],
+  "dealer_cards": [
+    "JC",
+    "TH"
+  ],
+  "decisions": [],
+  "draw_sequence": [
+    "9S",
+    "AC",
+    "TD",
+    "7S",
+    "JD",
+    "JC",
+    "4S",
+    "5S",
+    "AS",
+    "7D",
+    "QD",
+    "TH"
+  ],
+  "additional_stake_cents": 0,
+  "after_decision_balance_cents": 99500,
+  "gross_cents": 350,
+  "net_cents": -150,
+  "final_balance_cents": 99850,
+  "journey": {
+    "chip_cents": 100,
+    "seats": [
+      {
+        "seat": 0,
+        "stake_cents": 100,
+        "cards": [
+          "9S",
+          "4S"
+        ]
+      },
+      {
+        "seat": 1,
+        "stake_cents": 100,
+        "cards": [
+          "AC",
+          "5S"
+        ]
+      },
+      {
+        "seat": 2,
+        "stake_cents": 100,
+        "cards": [
+          "TD",
+          "AS"
+        ]
+      },
+      {
+        "seat": 3,
+        "stake_cents": 100,
+        "cards": [
+          "7S",
+          "7D"
+        ]
+      },
+      {
+        "seat": 4,
+        "stake_cents": 100,
+        "cards": [
+          "JD",
+          "QD"
+        ]
+      }
+    ],
+    "steps": [
+      {
+        "seat": 0,
+        "hand": 0,
+        "decision": "stand",
+        "public_cards": [
+          "9S",
+          "4S"
+        ],
+        "available_decisions": [
+          "Hit",
+          "Stand",
+          "Double",
+          "EarlyCashOut"
+        ],
+        "cash_out_gross_cents": 50,
+        "draws": [],
+        "after_hands": [
+          {
+            "seat": 0,
+            "hand": 0,
+            "cards": [
+              "9S",
+              "4S"
+            ]
+          },
+          {
+            "seat": 1,
+            "hand": 0,
+            "cards": [
+              "AC",
+              "5S"
+            ]
+          },
+          {
+            "seat": 2,
+            "hand": 0,
+            "cards": [
+              "TD",
+              "AS"
+            ]
+          },
+          {
+            "seat": 3,
+            "hand": 0,
+            "cards": [
+              "7S",
+              "7D"
+            ]
+          },
+          {
+            "seat": 4,
+            "hand": 0,
+            "cards": [
+              "JD",
+              "QD"
+            ]
+          }
+        ],
+        "after_decision_balance_cents": 99500,
+        "request_index": 35,
+        "response_index": 37
+      },
+      {
+        "seat": 1,
+        "hand": 0,
+        "decision": "stand",
+        "public_cards": [
+          "AC",
+          "5S"
+        ],
+        "available_decisions": [
+          "Hit",
+          "Stand",
+          "Double",
+          "EarlyCashOut"
+        ],
+        "cash_out_gross_cents": 71,
+        "draws": [],
+        "after_hands": [
+          {
+            "seat": 0,
+            "hand": 0,
+            "cards": [
+              "9S",
+              "4S"
+            ]
+          },
+          {
+            "seat": 1,
+            "hand": 0,
+            "cards": [
+              "AC",
+              "5S"
+            ]
+          },
+          {
+            "seat": 2,
+            "hand": 0,
+            "cards": [
+              "TD",
+              "AS"
+            ]
+          },
+          {
+            "seat": 3,
+            "hand": 0,
+            "cards": [
+              "7S",
+              "7D"
+            ]
+          },
+          {
+            "seat": 4,
+            "hand": 0,
+            "cards": [
+              "JD",
+              "QD"
+            ]
+          }
+        ],
+        "after_decision_balance_cents": 99500,
+        "request_index": 39,
+        "response_index": 41
+      },
+      {
+        "seat": 3,
+        "hand": 0,
+        "decision": "stand",
+        "public_cards": [
+          "7S",
+          "7D"
+        ],
+        "available_decisions": [
+          "Split",
+          "Hit",
+          "Stand",
+          "Double",
+          "EarlyCashOut"
+        ],
+        "cash_out_gross_cents": 46,
+        "draws": [],
+        "after_hands": [
+          {
+            "seat": 0,
+            "hand": 0,
+            "cards": [
+              "9S",
+              "4S"
+            ]
+          },
+          {
+            "seat": 1,
+            "hand": 0,
+            "cards": [
+              "AC",
+              "5S"
+            ]
+          },
+          {
+            "seat": 2,
+            "hand": 0,
+            "cards": [
+              "TD",
+              "AS"
+            ]
+          },
+          {
+            "seat": 3,
+            "hand": 0,
+            "cards": [
+              "7S",
+              "7D"
+            ]
+          },
+          {
+            "seat": 4,
+            "hand": 0,
+            "cards": [
+              "JD",
+              "QD"
+            ]
+          }
+        ],
+        "after_decision_balance_cents": 99500,
+        "request_index": 45,
+        "response_index": 47
+      },
+      {
+        "seat": 4,
+        "hand": 0,
+        "decision": "stand",
+        "public_cards": [
+          "JD",
+          "QD"
+        ],
+        "available_decisions": [
+          "Split",
+          "Hit",
+          "Stand",
+          "Double",
+          "EarlyCashOut"
+        ],
+        "cash_out_gross_cents": 141,
+        "draws": [],
+        "after_hands": [
+          {
+            "seat": 0,
+            "hand": 0,
+            "cards": [
+              "9S",
+              "4S"
+            ]
+          },
+          {
+            "seat": 1,
+            "hand": 0,
+            "cards": [
+              "AC",
+              "5S"
+            ]
+          },
+          {
+            "seat": 2,
+            "hand": 0,
+            "cards": [
+              "TD",
+              "AS"
+            ]
+          },
+          {
+            "seat": 3,
+            "hand": 0,
+            "cards": [
+              "7S",
+              "7D"
+            ]
+          },
+          {
+            "seat": 4,
+            "hand": 0,
+            "cards": [
+              "JD",
+              "QD"
+            ]
+          }
+        ],
+        "after_decision_balance_cents": 99500,
+        "request_index": 49,
+        "response_index": 51
+      }
+    ],
+    "receipts": [
+      {
+        "seat": 0,
+        "hand": 0,
+        "bet": "Main",
+        "stake_cents": 100,
+        "gross_cents": 0,
+        "multiplier": 0,
+        "status": "Lose",
+        "cards": [
+          "9S",
+          "4S"
+        ]
+      },
+      {
+        "seat": 1,
+        "hand": 0,
+        "bet": "Main",
+        "stake_cents": 100,
+        "gross_cents": 0,
+        "multiplier": 0,
+        "status": "Lose",
+        "cards": [
+          "AC",
+          "5S"
+        ]
+      },
+      {
+        "seat": 2,
+        "hand": 0,
+        "bet": "Main",
+        "stake_cents": 100,
+        "gross_cents": 250,
+        "multiplier": 2.5,
+        "status": "Blackjack",
+        "cards": [
+          "TD",
+          "AS"
+        ]
+      },
+      {
+        "seat": 3,
+        "hand": 0,
+        "bet": "Main",
+        "stake_cents": 100,
+        "gross_cents": 0,
+        "multiplier": 0,
+        "status": "Lose",
+        "cards": [
+          "7S",
+          "7D"
+        ]
+      },
+      {
+        "seat": 4,
+        "hand": 0,
+        "bet": "Main",
+        "stake_cents": 100,
+        "gross_cents": 100,
+        "multiplier": 1,
+        "status": "Push",
+        "cards": [
+          "JD",
+          "QD"
+        ]
+      }
+    ],
+    "restored_visible_balance_cents": 99850,
+    "restored_footer_label": "LAST WIN",
+    "restored_footer_cents": 350,
+    "accounting_adaptation": "No wallet adaptation in this trace; source receipt, transport and visible early restored balance reconcile; later stability not captured"
+  },
+  "provenance": {
+    "source_sha256": "005c511cb1fc6dfca0ba4063770b8fe72565524c3474b5ef43de1b81e035398f",
+    "network_sha256": "479a60110c9815ea4ddd73cef044d3e6bc96cb3b3ca34d06ad0bd91f99fdd51b",
+    "recording_sha256": "9e6cd137f0802b8965a333f3b3a5d5983ae2f792a4b734b4f17e6b3e16b29555",
+    "place_index": 23,
+    "opening_index": 26,
+    "resolved_index": 51,
+    "request_reply_and_original_main_identity_checked": true,
+    "ready_frame": "frames/00340.jpg",
+    "limitations": [
+      "Driver annotates every Stand as seat0 from stale initialGame; actual typed replies supply verified0/1/3/4 actors",
+      "Driver stops because it mistakes LAST WIN350c for active stake; normal frames independently show empty board, blueREBET and99850",
+      "No next source wager, long-term wallet stability or rare natural-vs-natural branch captured",
+      "Native public marker/cue/spotlight and compressed durations are deliberate translations; exact source camera/physics/audio/cadence open"
+    ]
+  }
+}

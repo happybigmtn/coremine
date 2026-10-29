@@ -1,0 +1,46 @@
+(!) Your Vite config uses features that are unsupported by `configLoader: 'native'`, which is planned to become the default in a future major version of Vite:
+  - import "./journeys/wait" without a file extension (vite.config.ts:2:25). Add the file extension
+Set `VITE_CONFIG_NATIVE_IGNORE_WARNING=true` to suppress this warning.
+
+ RUN  v5.0.5 /home/edgedev/Projects/edge-worktrees/codex-lightning-blackjack/web
+
+ ❯ |unit| src/games/lightning-blackjack/sound-lifecycle.test.ts (2 tests | 2 failed) 54ms
+   ❯ a decision sound on a zero-duration split stage (2)
+     × plays once even when the shell retires it before sound.tick (0 s later) 42ms
+     × plays once even when the shell retires it before sound.tick (0.008 s later) 8ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |unit| src/games/lightning-blackjack/sound-lifecycle.test.ts > a decision sound on a zero-duration split stage > plays once even when the shell retires it before sound.tick (0 s later)
+ FAIL  |unit| src/games/lightning-blackjack/sound-lifecycle.test.ts > a decision sound on a zero-duration split stage > plays once even when the shell retires it before sound.tick (0.008 s later)
+AssertionError: expected [] to deeply equal [ ObjectContaining{…} ]
+
+- Expected
++ Received
+
+- [
+-   ObjectContaining {
+-     "at": 0,
+-     "kind": "play",
+-     "sound": "decide_stand",
+-     "sounds": 50,
+-   },
+- ]
++ []
+
+ ❯ src/games/lightning-blackjack/sound-lifecycle.test.ts:94:25
+     92|
+     93|       const scheduled = scheduler.log.filter((entry) => entry.kind ===…
+     94|       expect(scheduled).toEqual([expect.objectContaining({ kind: 'play…
+       |                         ^
+     95|       // An engine play request handed ahead is insufficient: retireme…
+     96|       // Check actual playback after its due time, as well as the sche…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  2 failed (2)
+   Start at  17:43:29
+   Duration  1.14s (transform 62%, import 31%, tests 6%, worker 1%)
+

@@ -1,0 +1,259 @@
+{
+  "schema_version": 1,
+  "game_id": "craps",
+  "variant_id": "craps.usd.rngcraps-6bbff499",
+  "observation_mode": "normal-demo",
+  "source_sha256": "7978b174d8bd6140b020819de2e81ed880bd35c11f8fbd8b9d69ae205a28f458",
+  "scenario_id": "craps.core-mixed.normal-demo.20261013.v2",
+  "raw_prefix": "research/evidence/craps/rea-core-mixed-20261013-v2",
+  "captured_frames": 1061,
+  "captured_CDN_scripts": 26,
+  "network_events": 62,
+  "dropped_events": 0,
+  "all_frames_sources_rehashed": true,
+  "fresh_submitted_rounds": 1,
+  "fresh_identity_changed": true,
+  "initial_round_identity_sha256": "234076c16a4fe8e8a5ceeb79eb4dc6a16bfb17c8b40d9250cc87b6f3b9cf4483",
+  "final_round_identity_sha256": "2a5abd29fd65ecb2a9cabe3ef524c6b7d908c8e22c9651cd765200880c51f287",
+  "initial_wallet_cents": 100000,
+  "initial_table_point": 10,
+  "no_initial_owned_contract": true,
+  "placements": [
+    {
+      "target": "Seven",
+      "stake_cents": 50,
+      "wallet_before_cents": 100000,
+      "wallet_after_cents": 99950,
+      "outbound_receipt_index": 17,
+      "at_ms": 1791948273995
+    },
+    {
+      "target": "Craps",
+      "stake_cents": 50,
+      "wallet_before_cents": 99950,
+      "wallet_after_cents": 99900,
+      "outbound_receipt_index": 22,
+      "at_ms": 1791948275910
+    },
+    {
+      "target": "Field",
+      "stake_cents": 50,
+      "wallet_before_cents": 99900,
+      "wallet_after_cents": 99850,
+      "outbound_receipt_index": 27,
+      "at_ms": 1791948277838
+    }
+  ],
+  "outcome": {
+    "dice": [
+      5,
+      6
+    ],
+    "table_point": 10,
+    "submitted_stake_cents": 150,
+    "component_gross_returns_cents": {
+      "Field": 100,
+      "Seven": 0,
+      "Craps": 0
+    },
+    "wallet_cents": 99950,
+    "active_cents": 0,
+    "net_cents": -50,
+    "source_LAST_WIN_cents": 100
+  },
+  "empty_book_authority": "Native history[0] empty and visual empty board. LAST WIN is receipt, not active book.",
+  "restored_controls": {
+    "repeat_data_state": "Default",
+    "roll_data_state": "Disabled",
+    "roll_html_disabled": false,
+    "chip_rack": "visible",
+    "meaning": "Betting/Repeat restored; ROLL waits for new stake; data-state Disabled despite HTML disabled=false"
+  },
+  "motion_baseline": {
+    "reduced_motion": "no-preference",
+    "service_workers": "browser-default-allowed",
+    "recorder": "CDP everyNthFrame2 with timestamps; variable FPS",
+    "timing_patches": false
+  },
+  "raw_artifacts": [
+    {
+      "path": "research/evidence/craps/rea-core-mixed-20261013-v2/binding-probe-1.json",
+      "bytes": 56618,
+      "sha256": "2c5d49d8cd0046ffd3f58206781e541ca5eb770b9d571c00e376a7ed978cb922"
+    },
+    {
+      "path": "research/evidence/craps/rea-core-mixed-20261013-v2/browser-schema.json",
+      "bytes": 190,
+      "sha256": "6cc50d96c923c39c3101b1a68b932f4e215785334eeec8ceb39235defa8aaab3"
+    },
+    {
+      "path": "research/evidence/craps/rea-core-mixed-20261013-v2/close-table-ready.json",
+      "bytes": 162405,
+      "sha256": "5df554a48ab0de75edc02dcfa55ed0847a083f1320eb4afbbdd6f3d2194f93c0"
+    },
+    {
+      "path": "research/evidence/craps/rea-core-mixed-20261013-v2/contexts.json",
+      "bytes": 4014,
+      "sha256": "31e716e18b6e45a2ee7c96e2090b1eba18422b2b46e9e269edb1cc66b4a2956a"
+    },
+    {
+      "path": "research/evidence/craps/rea-core-mixed-20261013-v2/craps-half-accepted.json",
+      "bytes": 160139,
+      "sha256": "b9f7b6884568b329ee2c3ef84abe79ce1dc215ffe17c8925a18f755e005ece7a"
+    },
+    {
+      "path": "research/evidence/craps/rea-core-mixed-20261013-v2/environment.json",
+      "bytes": 1917,
+      "sha256": "fa8b0a85aaafa66e6d61ee785b8f700171583e1c3d5239914a4605716e5b753b"
+    },
+    {
+      "path": "research/evidence/craps/rea-core-mixed-20261013-v2/field-half-accepted.json",
+      "bytes": 160249,
+      "sha256": "c99cc965431a3d7f2979645cc5b412860a325226975155e8831382bb3c41ff93"
+    },
+    {
+      "path": "research/evidence/craps/rea-core-mixed-20261013-v2/final-observed-state.json",
+      "bytes": 163698,
+      "sha256": "d44e8c587bda9bdd0c4d535f98bebf612484c6713a1aec553cab597f4e952070"
+    },
+    {
+      "path": "research/evidence/craps/rea-core-mixed-20261013-v2/final-settlement-state.json",
+      "bytes": 802,
+      "sha256": "8b4eb2f01bc6bb7447ad073952d47d1c74ba89dbfbad1f3fa29ad857f1a67dac"
+    },
+    {
+      "path": "research/evidence/craps/rea-core-mixed-20261013-v2/inspect-schema.json",
+      "bytes": 1530,
+      "sha256": "59550145c0344af46a5b29a95db2c7690ed09ff50f995b7c4465f8d7d3fe297d"
+    },
+    {
+      "path": "research/evidence/craps/rea-core-mixed-20261013-v2/journey.json",
+      "bytes": 932,
+      "sha256": "7ceeb766310514c29d7755b22ee441680313ea34c2a84e6f33e19ab80960e9cb"
+    },
+    {
+      "path": "research/evidence/craps/rea-core-mixed-20261013-v2/mixed-before-roll.json",
+      "bytes": 160249,
+      "sha256": "3fe89969481d2666e5828c6450ccc47f7e1f5ce05c1f55115cacaa63cb1db903"
+    },
+    {
+      "path": "research/evidence/craps/rea-core-mixed-20261013-v2/mixed-one-roll-fresh-result.json",
+      "bytes": 161585,
+      "sha256": "ee9528d914f8a71c1832cacf42ed718c1356c027d3f7af2e946b54a15e6901a8"
+    },
+    {
+      "path": "research/evidence/craps/rea-core-mixed-20261013-v2/mixed-one-roll-late-restored.json",
+      "bytes": 163698,
+      "sha256": "4c1a29508e16381b1fab59bfcaee0382fdea90ba9d8417263c4472ab03632249"
+    },
+    {
+      "path": "research/evidence/craps/rea-core-mixed-20261013-v2/mixed-one-roll-restored.json",
+      "bytes": 162564,
+      "sha256": "cbd7c03d43c04305098245fe0ce7aad4c78972ac5cc2244980fc323d8fc82893"
+    },
+    {
+      "path": "research/evidence/craps/rea-core-mixed-20261013-v2/network.json",
+      "bytes": 112572,
+      "sha256": "4052710f8c5effc2df88cb726abd60107b7d9c6a3b014f1290d7418b14d375c6"
+    },
+    {
+      "path": "research/evidence/craps/rea-core-mixed-20261013-v2/ordinary-entry.json",
+      "bytes": 161206,
+      "sha256": "5faa80cf497bcc9a3d4ac7bc4a858e80bbd20b83c861c5ac43e69bbf63120dd1"
+    },
+    {
+      "path": "research/evidence/craps/rea-core-mixed-20261013-v2/ordinary-ready-rea-discovery.json",
+      "bytes": 1768,
+      "sha256": "3bd6dbf8e0fbcd0ec6133699c66fa6b57e21a4535ff9eea87cdaba501d6d2613"
+    },
+    {
+      "path": "research/evidence/craps/rea-core-mixed-20261013-v2/ordinary-ready-rea.json",
+      "bytes": 15418,
+      "sha256": "61f399098bae65148dc81919f3296718f54e84b56106c9a57f79a43cf79c45f2"
+    },
+    {
+      "path": "research/evidence/craps/rea-core-mixed-20261013-v2/ordinary-settled-rea-discovery.json",
+      "bytes": 1768,
+      "sha256": "d5c15587a836b4646b0f5f27f129b8fd4fe9235aa75b05cba26b541c5a579596"
+    },
+    {
+      "path": "research/evidence/craps/rea-core-mixed-20261013-v2/ordinary-settled-rea.json",
+      "bytes": 13997,
+      "sha256": "ee4962749ec28c3c525a199ae09f0c32a4a4bfc66669d04e37c5695568ad8d22"
+    },
+    {
+      "path": "research/evidence/craps/rea-core-mixed-20261013-v2/owned-browser-cleanup.json",
+      "bytes": 75,
+      "sha256": "3feb730dbc351a7151abc3cb01029a731d5317c4402f7cb4b3241ba4221417b8"
+    },
+    {
+      "path": "research/evidence/craps/rea-core-mixed-20261013-v2/ownership.json",
+      "bytes": 741,
+      "sha256": "de6894648e9548dcdf72b334217111d7168bf4f7deb6147bee4ef5849c414bcf"
+    },
+    {
+      "path": "research/evidence/craps/rea-core-mixed-20261013-v2/plan.json",
+      "bytes": 1548,
+      "sha256": "59cbe9da97899659491af1eaf6e032a4074383de800507a631cb7d390e869e4a"
+    },
+    {
+      "path": "research/evidence/craps/rea-core-mixed-20261013-v2/process-schema.json",
+      "bytes": 103,
+      "sha256": "2e16f2116e0f43bf59cda20478d594901c2348558ead4a52ec0c3d99a3d3eafc"
+    },
+    {
+      "path": "research/evidence/craps/rea-core-mixed-20261013-v2/recording.json",
+      "bytes": 281672,
+      "sha256": "9e114037171e374b4b7b6a4295f89b502fa9835bd924284328e9c6d8a71553d7"
+    },
+    {
+      "path": "research/evidence/craps/rea-core-mixed-20261013-v2/seven-half-accepted.json",
+      "bytes": 160274,
+      "sha256": "4042097547b8b76ae570de8a46fed75f3d1122e26a5c9b944acfa9f3dd19560b"
+    }
+  ],
+  "source_cases": [
+    "craps.seven.place.normal-demo",
+    "craps.seven.total-11.normal-demo",
+    "craps.craps.place.normal-demo",
+    "craps.craps.total-11.normal-demo",
+    "craps.field.place.normal-demo",
+    "craps.field.total-11.normal-demo"
+  ],
+  "predecessor": {
+    "path": "research/evidence/craps/rea-core-mixed-20261013-v1",
+    "failure": "Playwright auto-scroll intercepted ROLL; 3 placements, 0 rolls; no settlement claim"
+  },
+  "limitations": [
+    "One mixed total11 witness; other outcomes remain open",
+    "No normal-demo Rebet/Undo/Double operated",
+    "Physical dice/chip transport and full timing parity remain open",
+    "Primary verification only",
+    "Full source/specification/visual reconstruction remains partial",
+    "No PaperRNG or production integration"
+  ],
+  "installed_environment_review": {
+    "environment.json": {
+      "path": "research/evidence/craps/rea-core-mixed-20261013-v2/environment.json",
+      "sha256": "fa8b0a85aaafa66e6d61ee785b8f700171583e1c3d5239914a4605716e5b753b"
+    },
+    "installed-service-review.json": {
+      "path": "research/evidence/craps/rea-core-mixed-20261013-v2/installed-service-review.json",
+      "sha256": "55a54377cb0bdb896ded85566bf6e15b4bec3420b98d499b237038dd9fd3e8c8"
+    },
+    "browser-service-schema.json": {
+      "path": "research/evidence/craps/rea-core-mixed-20261013-v2/browser-service-schema.json",
+      "sha256": "be4a8e65cc843bcb0f936c0c1ee748d73c71726328f3157d3f341193c8439966"
+    },
+    "process-service-schema.json": {
+      "path": "research/evidence/craps/rea-core-mixed-20261013-v2/process-service-schema.json",
+      "sha256": "0af597c6366ba298f04ef460176685ff1a0ae4442aca097250066890ebb9ad9c"
+    }
+  },
+  "coordinates": "Source wrapper started 941x1063, actual launched game viewport1280x813 and canvas1280x720. Per-action geometry and scene ownership retained; no claim of fixed941 game viewport.",
+  "source_motion_contact": {
+    "path": "research/evidence/craps/rea-core-mixed-20261013-v2/source-roll-contact-index.json",
+    "sha256": "2677b1da64376701b151031c6e2c448f00f4fea3ac82ec09fb441b3b2c15dfc3",
+    "review": "Visible camera moves after ~2-3s; foreground YOU WIN $1 near+5s while aggregate net is -50c. These are observed sample offsets, not exact phase deadlines or FPS."
+  }
+}

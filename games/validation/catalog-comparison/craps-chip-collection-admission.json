@@ -1,0 +1,178 @@
+{
+  "schema_version": 1,
+  "game_id": "craps",
+  "scope": "Ordinary mixed Field11 collection translated into receipt-driven native motion; generic wager/odds projection and finite regressions",
+  "git_state": "Qualified candidate; committed binding follows separately",
+  "binary_sha256": "d3067728976cee1eff2da2b159fc20f42f8618f43473c7a1525bd51a6b6ef1d0",
+  "source_and_tests_digest": "d937d8d8f66d0ed9897b2292ec1ea897e68678d89a90ad737261a23af0174872",
+  "guarded_input_count": 297,
+  "all_guarded_inputs_match": true,
+  "source_build": "rngcraps.6bbff499",
+  "source_index": "games/validation/catalog-comparison/craps-core-mixed-11-evidence.json",
+  "source_index_sha256": "172c64083cc4ea9179546c6c2880f4c71e34f2a4cb78088ce74cd2add76185fd",
+  "new_browser_outcomes": 0,
+  "installed_REA": "6.2.0",
+  "source_documentation_REA": "6.4.0; not executable schema authority",
+  "tests": {
+    "named_passes": 268,
+    "strict_all_target_clippy": "pass",
+    "locked_offline_build": "pass"
+  },
+  "native": {
+    "actual_REA_processes": 48,
+    "focused_mixed_processes": 9,
+    "affected_regression_processes": 39,
+    "semantic_checks": 343,
+    "rendered_frames": 9737,
+    "actual_color_frame_readbacks": 35,
+    "kernel_TTY_cases": 48,
+    "companion_rendered_images": 4,
+    "excluded_snapshots": 790,
+    "excluded_snapshot_reasons": {
+      "partial native draw": 787,
+      "resize projection": 3
+    },
+    "REA_comparisons": {
+      "count": 2,
+      "status": "changed terminal output; equivalent finite input/exit/quiescence traces",
+      "baseline_binary_sha256": "20ce6b89796b70a413006772fd9b851a6eee7b5bff462af3929b90d13edde3c3",
+      "not_verified_by_REA_trace": "Payout/state semantics are separately checked by the project verifier; no cross-medium visual certification"
+    }
+  },
+  "obligations": [
+    {
+      "id": "NATIVE-CRAPS-MIXED-COLLECTION",
+      "observation_mode": "normal-demo plus terminal-design",
+      "source_cases": [
+        "craps.field.total-11.normal-demo",
+        "craps.seven.total-11.normal-demo",
+        "craps.craps.total-11.normal-demo"
+      ],
+      "owner": "src/app.rs / src/ui.rs",
+      "state": "verified-scoped-with-geometry-and-timing-adaptations",
+      "verifier": "focused-admission.json; source-motion-reference.json"
+    },
+    {
+      "id": "NATIVE-CRAPS-GENERIC-RECEIPT-MOTION",
+      "observation_mode": "synthetic-fixture",
+      "owner": "src/app.rs / src/ui.rs",
+      "state": "verified-local-projection; source branches remain open",
+      "verifier": "tests/craps_settlement_motion.rs:28base wagers and24odds parent/point combinations across36dice pairs; push/retention/cancellation probes"
+    },
+    {
+      "id": "NATIVE-CRAPS-COLLECTION-READABILITY",
+      "observation_mode": "terminal-design",
+      "owner": "src/ui.rs",
+      "state": "verified-scoped",
+      "verifier": "64/131/132/133normal/reduced and mid-collection resize/skip; actual cell images and35SGR readbacks"
+    }
+  ],
+  "adaptations": [
+    "240ms origin/loss fade,460ms smoothstep return,760ms batch expiry; normal native1s reveal/1.4s settlement/2.4s restore unchanged",
+    "Flat table border/compact own-point header replace source downward perspective flight; separate caption/chip lane avoids covering information",
+    "Returned principal plus profit travels as one gross receipt; losing principal and attached odds have separate origin sprites",
+    "Push/retention/other target motion uses local typed receipts; only mixed Field11 motion has this ordinary source reference",
+    "Wide rack is replaced during settled hold; compact keeps textual controls; busy input remains locked except skip/host controls",
+    "Winner caption persists with last result until next throw; full source Field flash/camera/dice motion remain open"
+  ],
+  "completion_states": {
+    "capture": "Existing ordinary source witness reused/rehashed; independent6bbff499 ledger28/1325,1297open; no new source closure",
+    "specification": "Named collection states, amounts, cancellation and visual adaptations mapped; full pack specification remains partial",
+    "terminal_validation": "268tests,48current REA processes and named visual slice pass; older145-process full campaign is historical; full eleven-game fidelity open",
+    "engine_integration": "Deferred; explicitly local simulator/replay; all11faithful clients precede EDGE/MonteCarlo, economics and onchain work"
+  },
+  "primary_review": {
+    "path": "craps-chip-collection-review.json",
+    "sha256": "155ba79a33bfdd9e41cf2b40c28e4f19f7a3d57a8e7eb58d4acf8e019640d95c"
+  },
+  "artifacts": [
+    {
+      "path": "research/evidence/terminal/craps-chip-collection-v5/candidate-before.json",
+      "sha256": "e9f060656ccbb743904ac6ff0ec6678083cb1f5ac6657d7fecbf95194565d79e"
+    },
+    {
+      "path": "research/evidence/terminal/craps-chip-collection-v5/commands.json",
+      "sha256": "6b5e121a58d0f4831395c8d77b4c73fd0d2819b66014bf6458a3193755d1da43"
+    },
+    {
+      "path": "research/evidence/terminal/craps-chip-collection-v5/focused-admission.json",
+      "sha256": "813501cd2612cf754654b6c7e8951cee52812d94337a14cd63f73d86e4685c62"
+    },
+    {
+      "path": "research/evidence/terminal/craps-chip-collection-v5/regression-admission.json",
+      "sha256": "0bd6d96287f995d8cb5a2ce2253a126a4257fac7557adc978a559aca3a80ce74"
+    },
+    {
+      "path": "research/evidence/terminal/craps-chip-collection-v5/source-motion-reference.json",
+      "sha256": "156bf1357a6d522fe20265b302eb460f13cab4ba887078c73d8d3ca4a171f7ef"
+    },
+    {
+      "path": "research/evidence/terminal/craps-chip-collection-v5/installed-rea-manifest.json",
+      "sha256": "4f9c7c63593f327ec9571a082d827108584b1cfce65efb252845bec4b5be2b27"
+    },
+    {
+      "path": "research/evidence/terminal/craps-chip-collection-v5/native-color-readback.json",
+      "sha256": "46aae4045f96eebe79ac975482587fd14a9b0ff72cb1a83fdf7591403d69678d"
+    },
+    {
+      "path": "research/evidence/terminal/craps-chip-collection-v5/verify-focused.py",
+      "sha256": "dc4ea6120364bcefbb08edb59450f344526829b6ad34dfe9308f8f7fba679c93"
+    },
+    {
+      "path": "research/evidence/terminal/craps-chip-collection-v5/verify-regressions.py",
+      "sha256": "b6705c2a69ccc4312aa68910313993c2219c426f629f81252a022035daf754e1"
+    },
+    {
+      "path": "research/evidence/terminal/craps-chip-collection-v5/draw_boundaries.py",
+      "sha256": "a46276ba4c7a7ee61de0b16f0c769a4aaaac9cff15ea24ddddc8641821527246"
+    },
+    {
+      "path": "research/evidence/terminal/craps-chip-collection-v5/read-colors.mjs",
+      "sha256": "6490415f010403c6f3fe8b2249f122544d25f60d1f09dd8f8a3edd7cd998aeb9"
+    },
+    {
+      "path": "research/evidence/terminal/craps-chip-collection-v5/comparison-trace-spec.json",
+      "sha256": "366882232b39a44f8ed49715cd22790df18413be7379ab0b29cb20baa063c667"
+    },
+    {
+      "path": "research/evidence/terminal/craps-chip-collection-v5/rea-process-comparison-64.json",
+      "sha256": "9a55a9ad5b05afd698efa35c0c8fe620f2faa5209c95a652c1701075861069c6"
+    },
+    {
+      "path": "research/evidence/terminal/craps-chip-collection-v5/rea-process-comparison-132.json",
+      "sha256": "a8d97c518922a60e51258d45cf9573ef8a19709e1a1b40379a1ce8428d38392f"
+    },
+    {
+      "path": "research/evidence/terminal/craps-chip-collection-v5/export-cells.mjs",
+      "sha256": "b2d823429183b0e7838563931d1f45f6382691c64f46dbb3aa9d9eda9a450709"
+    },
+    {
+      "path": "research/evidence/terminal/craps-chip-collection-v5/render-cells.py",
+      "sha256": "40afe9a7f8968a8a329890eac208224fd9fd0bc4f586867f3f241d6f39179034"
+    },
+    {
+      "path": "research/evidence/terminal/craps-chip-collection-v5/rendered-image-index.json",
+      "sha256": "c791fee75a200d1c0d5ae1211bace56bcf66639a0a0fa75d960fe4364a5285c4"
+    },
+    {
+      "path": "research/evidence/terminal/craps-chip-collection-v5/historical-full-index.json",
+      "sha256": "4a7dffaa54fa300ee68308ba35da174171086281d91bdfb10b3d3a6631981fd4"
+    },
+    {
+      "path": "research/evidence/terminal/craps-chip-collection-v5/actual-color-cells-64-origin.png",
+      "sha256": "1ba9e6c1b5f77c69745364e36bc15e45bb01a8bd0507fe6d7c8f49ccf5e10b7f"
+    },
+    {
+      "path": "research/evidence/terminal/craps-chip-collection-v5/actual-color-cells-64-moving.png",
+      "sha256": "a6905aef10550f55104b7487ba1af0ce42eaa3b499f7e5344c02b85e910ba655"
+    },
+    {
+      "path": "research/evidence/terminal/craps-chip-collection-v5/actual-color-cells-132-origin.png",
+      "sha256": "6ff990e305ee671ff5dff3962b023540837cf7101ee134d6d8549d6724292f05"
+    },
+    {
+      "path": "research/evidence/terminal/craps-chip-collection-v5/actual-color-cells-132-moving.png",
+      "sha256": "7306a6e3cc46337d786be0c9506dc2b0adfe9f55094c24ceeb2b360a4d78c6bc"
+    }
+  ]
+}

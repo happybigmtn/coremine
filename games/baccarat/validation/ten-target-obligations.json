@@ -1,0 +1,137 @@
+{
+  "schema_version": 1,
+  "schema_authority": "Project mapping; not installed REA input",
+  "source_reference": {
+    "path": "games/validation/catalog-comparison/baccarat-g-ten-targets-evidence.json",
+    "sha256": "184cdbc267270a3a179553df8ba7cdfac78bfce264d0ed9486ae1f5b0b5e44bb"
+  },
+  "implementation_owner": "src/baccarat/capture.rs;src/baccarat/ui.rs;sharedchips/results",
+  "implementation_digest": "bf7a5ee1270441a7fa7cf2c387fff8750870da51c8ce4d754a8cf495bd1e32be",
+  "binary_sha256": "5df18361f673d5b0544674c0ced1af02262cfdb7d6b1325ad1f06df51db0e0b9",
+  "source_coverage_delta": 18,
+  "requirements": [
+    {
+      "requirement_id": "BAC-G10-01",
+      "description": "Compose allten enabled targets",
+      "observation_mode": "normal-demo",
+      "closure": "verified",
+      "verification_scope": "finite keyboard/financial/public-chip translation",
+      "native_scenario_ids": [
+        "native-baccarat-g-ten-targets-64-normal",
+        "native-baccarat-g-ten-targets-64-reduced",
+        "native-baccarat-g-ten-targets-132-normal",
+        "native-baccarat-g-ten-targets-132-reduced"
+      ],
+      "verifier": "Primary project comparator; not independent certification"
+    },
+    {
+      "requirement_id": "BAC-G10-02",
+      "description": "Preserve literal freshshoe",
+      "observation_mode": "normal-demo",
+      "closure": "verified",
+      "verification_scope": "finite keyboard/financial/public-chip translation",
+      "native_scenario_ids": [
+        "native-baccarat-g-ten-targets-64-normal",
+        "native-baccarat-g-ten-targets-64-reduced",
+        "native-baccarat-g-ten-targets-132-normal",
+        "native-baccarat-g-ten-targets-132-reduced"
+      ],
+      "verifier": "Primary project comparator; not independent certification"
+    },
+    {
+      "requirement_id": "BAC-G10-03",
+      "description": "Ordered public reveal",
+      "observation_mode": "normal-demo",
+      "closure": "verified",
+      "verification_scope": "finite keyboard/financial/public-chip translation",
+      "native_scenario_ids": [
+        "native-baccarat-g-ten-targets-64-normal",
+        "native-baccarat-g-ten-targets-64-reduced",
+        "native-baccarat-g-ten-targets-132-normal",
+        "native-baccarat-g-ten-targets-132-reduced"
+      ],
+      "verifier": "Primary project comparator; not independent certification"
+    },
+    {
+      "requirement_id": "BAC-G10-04",
+      "description": "Two independent winner chip clusters",
+      "observation_mode": "normal-demo",
+      "closure": "verified",
+      "verification_scope": "finite keyboard/financial/public-chip translation",
+      "native_scenario_ids": [
+        "native-baccarat-g-ten-targets-64-normal",
+        "native-baccarat-g-ten-targets-64-reduced",
+        "native-baccarat-g-ten-targets-132-normal",
+        "native-baccarat-g-ten-targets-132-reduced"
+      ],
+      "verifier": "Primary project comparator; not independent certification"
+    },
+    {
+      "requirement_id": "BAC-G10-05",
+      "description": "Ten exact immutable receipts",
+      "observation_mode": "normal-demo",
+      "closure": "verified",
+      "verification_scope": "finite keyboard/financial/public-chip translation",
+      "native_scenario_ids": [
+        "native-baccarat-g-ten-targets-64-normal",
+        "native-baccarat-g-ten-targets-64-reduced",
+        "native-baccarat-g-ten-targets-132-normal",
+        "native-baccarat-g-ten-targets-132-reduced"
+      ],
+      "verifier": "Primary project comparator; not independent certification"
+    },
+    {
+      "requirement_id": "BAC-G10-06",
+      "description": "Fullbook Repeat/Undo",
+      "observation_mode": "normal-demo",
+      "closure": "verified",
+      "verification_scope": "finite keyboard/financial/public-chip translation",
+      "native_scenario_ids": [
+        "native-baccarat-g-ten-targets-64-normal",
+        "native-baccarat-g-ten-targets-64-reduced",
+        "native-baccarat-g-ten-targets-132-normal",
+        "native-baccarat-g-ten-targets-132-reduced"
+      ],
+      "verifier": "Primary project comparator; not independent certification"
+    },
+    {
+      "requirement_id": "BAC-G10-open.source-spatial-grid",
+      "observation_mode": "normal-demo",
+      "closure": "open",
+      "next_evidence": "Match upper/middle/lower side targets at compact/wide sizes"
+    },
+    {
+      "requirement_id": "BAC-G10-open.source-camera-cadence",
+      "observation_mode": "normal-demo",
+      "closure": "open",
+      "next_evidence": "Review finer continuous sourceframes and compare native motion timeline"
+    },
+    {
+      "requirement_id": "BAC-G10-open.source-burn-choreography",
+      "observation_mode": "normal-demo",
+      "closure": "open",
+      "next_evidence": "Observe actual preparation/burn sequence and rank"
+    },
+    {
+      "requirement_id": "BAC-G10-open.source-denomination",
+      "observation_mode": "normal-demo",
+      "closure": "open",
+      "next_evidence": "Resolve visual25/postwager1 selection behavior with ordinary controls"
+    },
+    {
+      "requirement_id": "BAC-G10-open.unseen-payouts",
+      "observation_mode": "normal-demo",
+      "closure": "open",
+      "next_evidence": "Pairwins, Bankerwin/6, Super6win, tiepush, nonnaturalBonus and H-L"
+    }
+  ],
+  "admission": {
+    "path": "games/validation/catalog-comparison/baccarat-g-ten-targets-admission.json",
+    "sha256": "c8ec3dda3afcde61ab716aeb74eb98b777f962b4bf76f5e6403d4a459f750acb"
+  },
+  "verifier": {
+    "independent_certification": false,
+    "REA_reconstruction_closure": "unknown"
+  },
+  "implementation_commit": "bbc0206158fd5bb52c284c8e12833f844091ffd6"
+}

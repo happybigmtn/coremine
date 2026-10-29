@@ -1,0 +1,105 @@
+   Compiling edge-math v0.1.0 (/home/r/Coding/Evolution-wt/t34/crates/edge-math)
+    Finished `test` profile [unoptimized] target(s) in 0.54s
+     Running unittests src/lib.rs (target-local/debug/deps/edge_math-5ff59e71bd29d6ff)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/certificate.rs (target-local/debug/deps/certificate-18ff1fbd2aa3a687)
+
+running 8 tests
+test a5_admits_exactly_up_to_c_times_k_times_mean ... ok
+test a5_handles_values_beyond_128_bits_exactly ... ok
+test a5_matches_two_over_l_on_an_even_money_bet ... ok
+test a5_refuses_negative_inputs_and_overflowing_capacity ... ok
+test a5_refuses_a_risky_draw_without_positive_mean ... ok
+test certificate_cumulant_is_zero_for_a_riskless_draw ... ok
+test fixture_sl1_admits_119_chip_and_refuses_120_chip_straight_up ... ok
+test fixture_sl1_rate_is_2_56e_minus_5_per_chip ... ok
+
+test result: ok. 8 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/fixed_point.rs (target-local/debug/deps/fixed_point-a9de3a737bd70fa4)
+
+running 4 tests
+test division_rounds_toward_the_requested_infinity ... ok
+test multiplication_rounds_toward_the_requested_infinity ... ok
+test overflow_and_division_by_zero_are_refused ... ok
+test the_most_negative_value_survives_a_round_trip ... ok
+
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/law.rs (target-local/debug/deps/law-9f5c55ef36316c2e)
+
+running 11 tests
+test a_law_needs_outcomes_a_denominator_and_weights_that_sum_to_it ... ok
+test aggregation_refuses_an_overflowing_weight ... ok
+test cumulant_refuses_an_overflowing_rate_times_gain ... ok
+test aggregation_merges_equal_nets_and_keeps_the_cumulant ... ok
+test two_point_bound_needs_a_mean_inside_its_range ... ok
+test fractional_gain_cumulant_preserves_sub_atomic_potential ... ok
+test two_point_variance_is_g_minus_c_times_c_plus_m ... ok
+test zero_weight_outcomes_do_not_move_the_cumulant ... ok
+test cumulant_is_zero_at_rate_zero_to_rounding ... ok
+test two_point_bound_covers_every_law_with_the_same_mean_and_range ... ok
+test cumulant_is_convex_in_the_rate ... ok
+
+test result: ok. 11 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.05s
+
+     Running tests/reference_vectors.rs (target-local/debug/deps/reference_vectors-8b3fa2503b711cd3)
+
+running 15 tests
+test exp_and_ln_refuse_out_of_domain_arguments ... ok
+test exp_far_below_the_scale_is_bracketed_by_zero_and_one_unit ... ok
+test root_grid_refuses_zero_scale_and_indices_above_80 ... ok
+test mul_div_by_zero_is_refused ... ok
+test a5_constant_is_two_over_l_within_one_unit ... ok
+test certificate_rate_is_the_exact_ceiling ... ok
+test two_point_bound_and_variance_bracket_the_reference ... ok
+test root_grid_points_are_exact_floors ... ok
+test mul_div_matches_exact_quotients ... ok
+test ln_brackets_the_reference_within_its_bound ... ok
+test cumulant_is_an_upper_bound_within_its_documented_error ... ok
+test exp_brackets_the_reference_within_its_bound ... ok
+test running_powers_stay_below_the_true_power_and_fall_monotonically ... ok
+test constants_equal_the_section_3_3_table_and_their_rounding ... ok
+test at_least_ten_thousand_vectors_are_committed ... ok
+
+test result: ok. 15 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.59s
+
+     Running tests/root_interpolation.rs (target-local/debug/deps/root_interpolation-8ab7275feeaa6012)
+
+running 7 tests
+test window_never_positive_has_root_r80 ... ok
+test crossing_is_interpolated_linearly_and_rounded_down ... ok
+test overflowing_cumulant_span_is_refused ... ok
+test window_already_positive_at_r0_has_root_zero ... ok
+test empty_window_has_root_zero ... ok
+test only_the_first_crossing_counts ... ok
+test root_reproduces_the_simulator_within_1e_minus_9_on_the_low_side ... ok
+
+test result: ok. 7 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 5.63s
+
+     Running tests/unit_value.rs (target-local/debug/deps/unit_value-dc453f1ddbcb72d4)
+
+running 10 tests
+test an_empty_supply_with_nothing_beside_it_is_unbounded ... ok
+test close_a_posts_one_with_the_farmer_cap ... ok
+test no_demand_values_a_unit_at_zero ... ok
+test t3_posted_path_grows_one_percent_a_day_past_the_stall_up_to_the_cap ... ok
+test negative_inputs_are_refused ... ok
+test the_farmer_cap_keeps_m_times_u_at_or_below_nine_tenths ... ok
+test the_pro_rata_fraction_is_one_unless_the_room_binds ... ok
+test t1_closed_form_cases_are_bounded_within_one_billionth ... ok
+test every_reference_point_is_bounded_within_one_billionth ... ok
+test the_bound_is_within_one_hundred_trillionth_in_practice ... ok
+
+test result: ok. 10 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.06s
+
+   Doc-tests edge_math
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+

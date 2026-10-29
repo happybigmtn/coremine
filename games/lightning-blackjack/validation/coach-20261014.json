@@ -1,0 +1,179 @@
+{
+  "schema_version": 1,
+  "game_id": "lightning-blackjack",
+  "delivery": "first-play worked coach",
+  "date": "2026-10-14",
+  "source_frozen": true,
+  "binary_sha256": "0245dc171dec88f8b5d430f38fadd65e1594805915f87ba85eb1dc72927ee5cc",
+  "private_root": "research/evidence/lightning-blackjack/parallel-20261014-coach",
+  "source_hashes": {
+    "src/lightning_blackjack/app.rs": "97f48657ee571e55847ef863616cf007864e41476f5a48e9b852faa620496d24",
+    "src/lightning_blackjack/capture.rs": "2db07dc5faeae3a87033bd689ba4e999fb09004247ba69591e5352095884999a",
+    "src/lightning_blackjack/mod.rs": "2d187a11d9cb5d9cab2decdc5c7b4cb6d73388d4278f86ddffa4cfe64143a37c",
+    "src/lightning_blackjack/tutorial.rs": "a78e02216904347585796f6633a98773d1de4c33fea964fadf2989e6c692fe02",
+    "src/lightning_blackjack/ui.rs": "558b9a3d65158d711baf321d3f25130c9e20ec35ad39169669699490bc603414",
+    "tests/lightning_blackjack.rs": "036a0acd00e0a36cb6a10afd891e03c8bc49a4abfe68ab7b1784eb0a8a9a91d9"
+  },
+  "fixture_hashes": {
+    "games/lightning-blackjack/fixtures/ordinary-earned-two-mixed-loss-journey-001.json": "e467fbae9bb31d771a4a0b988f95a0f3a08e0d571e53076773f6d2b98cd4c96f",
+    "games/lightning-blackjack/fixtures/ordinary-carried-two-win-001.json": "40e35488e9cc310af4dc39ad6321d2efa5160a3fe16b9785a15f10885326afb3"
+  },
+  "source_authority": {
+    "observed_build": "rngblackja.lightning.b946f860.js",
+    "sha256": "a626d25059f3adc0014f4128297db2a04729790d6c104541901df4a28f70f594",
+    "newer_build": "2c10175d startup only; no accepted wager",
+    "new_source_coverage": false,
+    "ledger": "16 verified / 96 cases unchanged"
+  },
+  "tool": {
+    "rea_version": "6.5.0",
+    "cli": "/home/r/.npm/_npx/ad9a3fdbcad992c6/node_modules/rea-agents/scripts/rea.mjs",
+    "runtime": "/usr/bin/node v26.7.0",
+    "schema": "installed-processScenario.js and capture-process-wrapper-schema.json"
+  },
+  "focused_checks": [
+    {
+      "command": "cargo test --locked --offline --test lightning_blackjack",
+      "result": "14 passed, 0 failed"
+    },
+    {
+      "command": "cargo clippy --locked --offline --test lightning_blackjack -- -D warnings",
+      "result": "passed"
+    },
+    {
+      "command": "git diff --check -- src/lightning_blackjack tests/lightning_blackjack.rs games/lightning-blackjack",
+      "result": "passed"
+    }
+  ],
+  "packaged_checks": {
+    "passed": 36,
+    "checks": [
+      "coach exact package and REA6.5",
+      "coach clean exit and complete bounded output",
+      "coach owned process cleanup",
+      "coach actual RGB terminal colors retained",
+      "replay exact package and REA6.5",
+      "replay clean exit and complete bounded output",
+      "replay owned process cleanup",
+      "replay actual RGB terminal colors retained",
+      "(64, 22) guide page1 complete",
+      "(64, 22) guide page1 no live balance",
+      "(64, 22) guide page2 complete",
+      "(64, 22) guide page2 no live balance",
+      "(64, 22) guide page3 complete",
+      "(64, 22) guide page3 no live balance",
+      "(64, 22) guide page4 complete",
+      "(64, 22) guide page4 no live balance",
+      "(132, 40) guide page1 complete",
+      "(132, 40) guide page1 no live balance",
+      "(132, 40) guide page2 complete",
+      "(132, 40) guide page2 no live balance",
+      "(132, 40) guide page3 complete",
+      "(132, 40) guide page3 no live balance",
+      "(132, 40) guide page4 complete",
+      "(132, 40) guide page4 no live balance",
+      "guide rejects b/m without debit",
+      "evidence source boundary readable at64",
+      "close and exact real cost",
+      "reopen guide pauses existing stake",
+      "second close preserves stake",
+      "replay table starts without automatic guide",
+      "guide explicitly accessible in replay",
+      "notes keep source gap",
+      "resumed opening still hides dealer after long overlay",
+      "producer earns next2x and reconciles",
+      "two separate accepted chips retained",
+      "mixed loss clears carry with exact fee-inclusive result"
+    ],
+    "records": {
+      "coach": {
+        "evidence_id": "ev_738f6080bfd8e1cc696c1605462cb78d6faa74a23b23ffb4983a9b6cb3f685ea",
+        "sha256": "698fb08e261ef6d70639fe3bf4954d9c87b59196ad66c22770ff2e3561b39689",
+        "frames": 494,
+        "exit": {
+          "code": 0,
+          "signal": 0,
+          "reason": "exited"
+        },
+        "cleanup": {
+          "owned_process_group": "verified",
+          "temporary_root": "removed"
+        }
+      },
+      "replay": {
+        "evidence_id": "ev_bd820967c8948e3d186ffe9ddb693f53e472e0093e5e410f0a76d4572931eb12",
+        "sha256": "dbddaec31edbb032b0f96f48a7ee4ac288466e71a39094d57b1b7dbedf342510",
+        "frames": 881,
+        "exit": {
+          "code": 0,
+          "signal": 0,
+          "reason": "exited"
+        },
+        "cleanup": {
+          "owned_process_group": "verified",
+          "temporary_root": "removed"
+        }
+      }
+    }
+  },
+  "mapping": [
+    {
+      "requirement": "LBJ.COACH.COST",
+      "example": "Main100 + mandatory fee100 = paid200",
+      "authority": "unchanged producer fixture",
+      "implementation": "tutorial.rs Page::Cost"
+    },
+    {
+      "requirement": "LBJ.COACH.NEXT",
+      "example": "soft17 win gross200/net0 -> next2x eligible100",
+      "authority": "ordinary-earned-two-mixed-loss-journey-001 producer",
+      "implementation": "tutorial.rs Page::Earn"
+    },
+    {
+      "requirement": "LBJ.COACH.QUALIFY",
+      "example": "200 Main split100 qualified/100 ordinary + fee200 -> paid400; loss0/net-400 clears carry",
+      "authority": "ordinary-earned-two-mixed-loss-journey-001 spend",
+      "implementation": "tutorial.rs Page::Qualify"
+    },
+    {
+      "requirement": "LBJ.COACH.RETURN",
+      "example": "separate qualified100 at2x -> gross300/net100 after100fee",
+      "authority": "ordinary-carried-two-win-001",
+      "implementation": "tutorial.rs Page::Spend"
+    },
+    {
+      "requirement": "LBJ.COACH.INERT",
+      "example": "four pages own only page/elapsed; tick and direct wager/deal/decision guards; replay explicitly opt-in",
+      "authority": "terminal design and focused/package tests",
+      "implementation": "app.rs and tutorial.rs"
+    }
+  ],
+  "visual_review": {
+    "artifacts": [
+      "guide-64-contact-sheet.png",
+      "guide-132-contact-sheet.png"
+    ],
+    "method": "Actual REA serialized xterm RGB state rendered using retained SGR colors; supplementary PNGs, not browser screenshots.",
+    "review": "Inspected actual colored compact pages1/3/4 and large pages2/3; all four semantic complete at both sizes; chip rings, white/gold distinction, values, next-hand beam, full copy and controls readable.",
+    "animation": "700ms original chip slide/beam; reduced-motion endpoint equivalence tested. Native camera/audio/timing not reproduced."
+  },
+  "retained_failures": {
+    "path": "before-scenario-readiness-fix",
+    "reason": "Enter correctly advanced guide during initial guard probe; subsequent timed pages missed. Replay next-hand Enter arrived during result hold and skipped it; one chip placed. Scenarios corrected only; same binary."
+  },
+  "completion": {
+    "capture": "existing ordinary source partial; no new web campaign",
+    "specification": "bounded coach mapped to independent observed receipts",
+    "terminal": "implemented; 14 tests, focused Clippy, 36 packaged checks across1375 actual frames",
+    "engine": "deferred"
+  },
+  "open": [
+    "Mixed winning/natural/push allocation",
+    "Fractional rounding",
+    "Split/double qualification",
+    "Carry cancellation/reload",
+    "Quote generation and server RNG",
+    "Full provider camera/audio/reveal timing",
+    "Newer2c10175d accepted wager evidence"
+  ]
+}

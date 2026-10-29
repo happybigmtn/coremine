@@ -1,0 +1,74 @@
+{
+  "schema": 1,
+  "game": "lightning-baccarat",
+  "name": "Baccarat with multiplier cards",
+  "source": "craps_terminal::boosted_baccarat::rules::{Bet::ALL, Rules}",
+  "table": {
+    "stake_quantum": 100,
+    "table_limit": 525000,
+    "chips": [
+      100,
+      200,
+      500,
+      2500,
+      10000,
+      50000,
+      100000
+    ],
+    "fee_divisor": 5,
+    "late_shoe_cards": 312,
+    "pair_share_divisor": 5
+  },
+  "targets": [
+    {
+      "id": "player",
+      "family": "Player",
+      "name": "Player",
+      "mnemonic": "p",
+      "printed": "1:1",
+      "payout_line": "1:1 × charge",
+      "limit": 200000,
+      "pair": false
+    },
+    {
+      "id": "banker",
+      "family": "Banker",
+      "name": "Banker",
+      "mnemonic": "b",
+      "printed": "0.95:1",
+      "payout_line": "0.95 + 1:1 × charge",
+      "limit": 200000,
+      "pair": false
+    },
+    {
+      "id": "tie",
+      "family": "Tie",
+      "name": "Tie",
+      "mnemonic": "t",
+      "printed": "5:1",
+      "payout_line": "5:1 × charge",
+      "limit": 25000,
+      "pair": false
+    },
+    {
+      "id": "player_pair",
+      "family": "PlayerPair",
+      "name": "Player Pair",
+      "mnemonic": "pp",
+      "printed": "9:1",
+      "payout_line": "9:1 × charge",
+      "limit": 50000,
+      "pair": true
+    },
+    {
+      "id": "banker_pair",
+      "family": "BankerPair",
+      "name": "Banker Pair",
+      "mnemonic": "bp",
+      "printed": "9:1",
+      "payout_line": "9:1 × charge",
+      "limit": 50000,
+      "pair": true
+    }
+  ]
+}

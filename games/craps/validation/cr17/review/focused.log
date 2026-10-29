@@ -1,0 +1,89 @@
+   Compiling craps-terminal v0.1.0 (/home/edgedev/Projects/edge-worktrees/craps-CR-17)
+warning: function `coremine` is never used
+  --> tests/economy_craps_cm80_review.rs:28:4
+   |
+28 | fn coremine(path: &std::path::Path, seed: u64) -> TestResult<CasinoApp> {
+   |    ^^^^^^^^
+   |
+   = note: `#[warn(dead_code)]` (part of `#[warn(unused)]`) on by default
+
+warning: `craps-terminal` (test "economy_craps_cm80_review") generated 1 warning
+    Finished `test` profile [unoptimized] target(s) in 2.92s
+     Running tests/economy_craps_cm80_review.rs (/home/edgedev/.cache/edge-craps/CR-17/target/debug/deps/economy_craps_cm80_review-51fddf46072173ef)
+
+running 6 tests
+test undo_after_an_undrawn_refusal_rolls_in_the_same_session ... ok
+test edge1_economy_places_rolls_and_reopens_a_pass_contract ... ok
+test default_edge2_economy_places_rolls_and_reopens_a_pass_contract ... ok
+test edge2_pre_resize_economy_places_rolls_and_reopens_a_pass_contract ... ok
+test an_active_run_on_a_shared_wallet_admits_affordable_craps_and_refuses_the_excess ... ok
+test undo_after_an_undrawn_refusal_keeps_identities_monotonic_and_rolls_after_recovery ... ok
+
+test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 4.16s
+
+     Running tests/economy_craps_retired_undo.rs (/home/edgedev/.cache/edge-craps/CR-17/target/debug/deps/economy_craps_retired_undo-98b93010c7866996)
+
+running 2 tests
+test stopped_re_admission_cannot_undo_a_retired_identity ... ok
+test reopened_stopped_re_admission_cannot_undo_a_retired_identity ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 4.88s
+
+   Compiling edge-table-server v0.1.0 (/home/edgedev/Projects/edge-worktrees/craps-CR-17/crates/edge-table-server)
+    Finished `test` profile [unoptimized] target(s) in 9.06s
+     Running tests/craps_admission.rs (/home/edgedev/.cache/edge-craps/CR-17/target/debug/deps/craps_admission-30dabf0f620bf82d)
+
+running 9 tests
+test quote_preflights_every_book_in_order_on_the_pending_contract_draw ... ok
+test mcp_refuses_a_three_book_roll_before_any_admission_when_one_budget_slot_remains ... ok
+test mcp_after_a_budget_refusal_the_one_book_that_fits_still_rolls ... ok
+test mcp_a_new_bet_refused_beside_a_locked_contract_leaves_the_contract_rolling ... ok
+test mcp_adding_a_second_book_invalidates_the_field_quote_without_charge ... ok
+test mcp_exhausted_book_budget_still_allows_a_locked_contract_to_resolve ... ok
+test mcp_editing_only_the_second_book_invalidates_the_roll_quote_without_charge ... ok
+test mcp_quote_totals_include_both_field_and_pass_books ... ok
+test mcp_editing_a_later_odds_book_invalidates_the_roll_quote_without_charge ... ok
+
+test result: ok. 9 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 3.77s
+
+     Running tests/craps_skeleton.rs (/home/edgedev/.cache/edge-craps/CR-17/target/debug/deps/craps_skeleton-ce7302143a4278d1)
+
+running 5 tests
+test the_probe_rejects_a_precommit_leak_even_when_the_faces_repeat - should panic ... ok
+test every_book_refused_returns_riding_principal_but_keeps_fresh_reservations ... ok
+test dark_contracts_are_locked_and_every_obligation_is_named_over_mcp ... ok
+test all_28_base_targets_settle_like_the_terminal_economy_over_mcp ... ok
+test two_seeded_mcp_servers_and_transcript_replay_have_identical_canonical_journals ... ok
+
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 40.84s
+
+     Running tests/craps_table.rs (/home/edgedev/.cache/edge-craps/CR-17/target/debug/deps/craps_table-41cb9f679cd247ea)
+
+running 7 tests
+test craps_is_listed_open_and_opens_with_its_chips_and_roster ... ok
+test a_roll_whose_every_book_is_refused_draws_nothing_and_reopens_bets ... ok
+test a_roll_admitting_three_books_emits_three_accepted_and_names_each_settlement ... ok
+test a_deposit_with_a_point_on_keeps_the_locked_stake_out_of_the_balance ... ok
+test double_and_clear_skip_the_locked_contract ... ok
+test stopped_riding_hard_eight_refreshes_game_state_without_drawing ... ok
+test a_pass_line_rides_through_its_point_locked_with_its_odds ... ok
+
+test result: ok. 7 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 2.40s
+
+     Running tests/craps_undo_funds.rs (/home/edgedev/.cache/edge-craps/CR-17/target/debug/deps/craps_undo_funds-e6bf5433d0e9dafa)
+
+running 2 tests
+test undo_after_withdrawing_all_funds_is_refused_atomically_and_can_be_retried ... ok
+test undo_cannot_spend_a_locked_contracts_principal_after_withdrawal ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.88s
+
+     Running tests/slot_boundary.rs (/home/edgedev/.cache/edge-craps/CR-17/target/debug/deps/slot_boundary-baf199d120443865)
+
+running 3 tests
+test the_boundary_check_finds_a_mention_and_spares_what_is_allowed ... ok
+test every_game_but_american_roulette_has_a_server_slot_directory ... ok
+test no_file_outside_a_games_slot_names_that_game ... ok
+
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.62s
+

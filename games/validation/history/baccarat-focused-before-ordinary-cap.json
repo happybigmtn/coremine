@@ -1,0 +1,66 @@
+{
+  "schema_version": 2,
+  "game_id": "baccarat",
+  "scope": "22namedBaccarat tests within retained167test full locked offline campaign; source/synthetic policy oracles separatefromordinary fixture",
+  "candidate_record": "research/evidence/terminal/baccarat-submission-v2/candidate-before.json",
+  "source_and_tests_digest": "9c7f0af6d04680a51bf6bf6d5760e6dae8d646af05a9b50e6a38e127c51ad95e",
+  "binary_sha256": "a7a453b2b3c5d48209e606f2b9d8710229e82e2afa7c290929f57973472ed110",
+  "commands": [
+    {
+      "command": "cargo test --locked --offline",
+      "exit_code": 0,
+      "retained_log": "research/evidence/terminal/baccarat-submission-v2/cargo-test.log",
+      "log_sha256": "60c7840bc5e77a9ccbd657828531b9819fcd1de5bd93feb5cfc37e5cbd42472e"
+    },
+    {
+      "command": "cargo clippy --locked --offline --all-targets -- -D warnings",
+      "exit_code": 0,
+      "retained_log": "research/evidence/terminal/baccarat-submission-v2/cargo-clippy.log",
+      "log_sha256": "2268687d8005446dfd418ae3f866cffcd864e1d0de916f6501d13bca2ffdcac0"
+    },
+    {
+      "command": "cargo build --locked --offline --bin evolution-terminal",
+      "exit_code": 0,
+      "retained_log": "research/evidence/terminal/baccarat-submission-v2/cargo-build.log",
+      "log_sha256": "99f71393b9903dca098310bb446022a4bdee195ea9996f351a787195555210a6"
+    }
+  ],
+  "named_tests": [
+    "banker_third_card_matrix_matches_captured_help",
+    "all_enabled_side_bet_economics_follow_help_matrix",
+    "bankroll_edit_controls_and_table_sessions_restore",
+    "empty_submission_keeps_preview_receipt_rng_and_controls_without_a_round",
+    "held_enter_does_not_duplicate_menu_confirmation_and_current_focus_restores",
+    "free_hand_preserves_paid_prefilter_repeat_book_and_zero_wager_receipt",
+    "configuration_switch_uses_separate_shoes_and_commission_focus_is_visible",
+    "natural_stops_both_hands_and_deal_order_is_player_banker",
+    "held_financial_shortcuts_cannot_mutate_preview_or_skip_multiple_hands",
+    "keyboard_menu_highlights_then_places_once_and_motion_locks_bets",
+    "reducing_main_wager_cannot_leave_an_illegal_side_book",
+    "partial_double_is_main_first_one_undo_and_repeat_keeps_original_preview_authority",
+    "supplied_limits_clamp_previews_and_unaffordable_double_is_atomic",
+    "main_commission_no_commission_and_tie_accounting",
+    "quote_truncation_wallet_gates_and_supplied_policy_do_not_infer_card_threshold",
+    "reduced_motion_and_normal_skip_use_same_seeded_outcome_once",
+    "compact_menu_exposes_effective_increment_before_confirming_and_keeps_book_controls",
+    "captured_flip_order_reveals_player_pair_before_banker_faces",
+    "ordinary_player_loss_capture_matches_native_keyboard_journey",
+    "capped_preview_keyboard_undo_submission_refund_and_receipt_are_separate",
+    "impact_reveal_has_backs_public_faces_result_hold_and_one_settlement",
+    "all_ten_targets_keyboard_reachable_and_layouts_render"
+  ],
+  "source_sha256": {
+    "src/baccarat/app.rs": "0b464356bf87e0ac5fffbe58bdb4cfee8122df5e86f4714d92e6c5f19e9486bb",
+    "src/baccarat/capture.rs": "ee475b466b62c76f2b452324d8165650a4009c343a89387d30284448efc73c10",
+    "src/baccarat/mod.rs": "26b6d8fe987b426184dd772a935e96a32f58b79d96e4a13a2e6de9a3a85db4f9",
+    "src/baccarat/rules.rs": "fbce2e0ee3038858eb8db6f503c002fffb09628795713135789e2c497692df59",
+    "src/baccarat/ui.rs": "3267130ba67651697246e125107b77c41fcdea5bd4bce75c793e56b90221e53b",
+    "tests/baccarat.rs": "23ffbfb4aa49d44147a898358d849835744aa09a641cee2ebe960c2b0a1c3199"
+  },
+  "limits": [
+    "No new ordinary cap or mixed settlement closure",
+    "Historical14test focused producer archived unchanged",
+    "Generated shoe uses suppliedfreshpolicy; dynamicprovider updates not inferred from dealtcount",
+    "Zeroeffectivefractionalroom/noop,globalhistory,preservedtable drafts,guardedmainremoval,undoableclear remainexplicitadaptations"
+  ]
+}

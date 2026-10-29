@@ -1,0 +1,879 @@
+{
+  "schema_version": 1,
+  "game_id": "craps",
+  "scope": "Focused primary REA verification of one new ordinary mixed fixture on unchanged admitted binary; not full visual reconstruction",
+  "application_commit": "f3d7e0a873c364224af76366f776cc166ad0fe64",
+  "binary_sha256": "8733f1ac03f430c752e3f4e3ad522853083cc4ecf9f57ddfb77c5b2fa46df444",
+  "guarded_inputs": 77,
+  "all_guarded_inputs_match": true,
+  "fixture_id": "ordinary-field11-seven-craps-mixed-6bbff499",
+  "fixture_sha256": "1a3f19bd4c712ef45b125a3a5d8b0e4f4299637b703dca12641aad1ba9d406b8",
+  "tests": {
+    "named_passes": 12,
+    "new_mixed_capture": 2,
+    "held_contract_regressions": 10,
+    "strict_all_target_clippy": "pass",
+    "source_application_changed": false
+  },
+  "actual_REA_processes": 4,
+  "rendered_frames": 688,
+  "semantic_checks": 36,
+  "processes": [
+    {
+      "scenario": "core-mixed-132-normal.json",
+      "parameters_sha256": "134c512dd14a46aac830e11795b9981212d73bd3f3ee04c48078c496dff8bb0f",
+      "evidence_id": "ev_37ed3ff0037e3592460d8eb7ee4b29b4973a4663075114cd6a52ef33ea1bd20c",
+      "evidence_sha256": "750ac21a934483cabfb5064f88e0335cb68f37ab6f3193547076567dfe64adfc",
+      "rendered_frames": 171,
+      "exit": {
+        "code": 0,
+        "signal": 0,
+        "reason": "exited"
+      },
+      "cleanup": {
+        "owned_process_group": "verified",
+        "temporary_root": "removed"
+      }
+    },
+    {
+      "scenario": "core-mixed-132-reduced.json",
+      "parameters_sha256": "93c9b239d85e42c04c04be5d1c39caaf815a69e1f45422cb1d8d4fe905591d87",
+      "evidence_id": "ev_f26593f005f705c26df3a59680d9a9930ebf513e5143c7d3043945e3e91782dd",
+      "evidence_sha256": "1b84235278eb755c1807e6dcceb4fdbb061cc73bad19b21a481432168a14ebea",
+      "rendered_frames": 172,
+      "exit": {
+        "code": 0,
+        "signal": 0,
+        "reason": "exited"
+      },
+      "cleanup": {
+        "owned_process_group": "verified",
+        "temporary_root": "removed"
+      }
+    },
+    {
+      "scenario": "core-mixed-64-normal.json",
+      "parameters_sha256": "4d06ff780276749edbe8d4f86abfda296d3d27857777936f8797548c1e4d1fa4",
+      "evidence_id": "ev_45c9c28bc9ad78a09f3090d9691aa5d98137ec747fecd1b2123ba763839323e4",
+      "evidence_sha256": "50823f96aaaf5da46d38d2e4f65363184ea7b467e73d422b931532e3c256d140",
+      "rendered_frames": 173,
+      "exit": {
+        "code": 0,
+        "signal": 0,
+        "reason": "exited"
+      },
+      "cleanup": {
+        "owned_process_group": "verified",
+        "temporary_root": "removed"
+      }
+    },
+    {
+      "scenario": "core-mixed-64-reduced.json",
+      "parameters_sha256": "25dc9b20cb3ee5cce9adb721c0e99937e8ce5f4d098c713297fee04bbf2428d1",
+      "evidence_id": "ev_d5742672df1b10ca549a01cbbac21e2394050c05e679956c947bd778d53253f2",
+      "evidence_sha256": "6f7e6f3ed4cbafad044acb7c52bed0592999f6574cae0900d6e44cd19539b2af",
+      "rendered_frames": 172,
+      "exit": {
+        "code": 0,
+        "signal": 0,
+        "reason": "exited"
+      },
+      "cleanup": {
+        "owned_process_group": "verified",
+        "temporary_root": "removed"
+      }
+    }
+  ],
+  "checks": [
+    {
+      "scenario": "core-mixed-132-normal.json",
+      "name": "Seven debit",
+      "from_ms": 330,
+      "until_ms": 490,
+      "witness_sequences": [
+        14,
+        15,
+        16,
+        17,
+        18
+      ],
+      "required_public_text": [
+        "$999.50",
+        "$0.50"
+      ]
+    },
+    {
+      "scenario": "core-mixed-132-normal.json",
+      "name": "Second distinct target debit",
+      "from_ms": 640,
+      "until_ms": 810,
+      "witness_sequences": [
+        23,
+        24,
+        25,
+        26,
+        27
+      ],
+      "required_public_text": [
+        "$999.00",
+        "$1.00"
+      ]
+    },
+    {
+      "scenario": "core-mixed-132-normal.json",
+      "name": "Three-target reserve",
+      "from_ms": 1010,
+      "until_ms": 1190,
+      "witness_sequences": [
+        34,
+        35,
+        36,
+        37,
+        38
+      ],
+      "required_public_text": [
+        "$998.50",
+        "$1.50",
+        "\u25cf$0.50"
+      ]
+    },
+    {
+      "scenario": "core-mixed-132-normal.json",
+      "name": "Locked public concealment",
+      "from_ms": 1300,
+      "until_ms": 1850,
+      "witness_sequences": [
+        42,
+        43,
+        44,
+        45,
+        46,
+        47,
+        48,
+        49,
+        50,
+        51,
+        52,
+        53,
+        54,
+        55,
+        56,
+        57,
+        58
+      ],
+      "required_public_text": [
+        "DICE IN MOTION",
+        "$998.50",
+        "$1.50"
+      ]
+    },
+    {
+      "scenario": "core-mixed-132-normal.json",
+      "name": "Public result before credit",
+      "from_ms": 2250,
+      "until_ms": 2560,
+      "witness_sequences": [
+        70,
+        71,
+        72,
+        73,
+        74,
+        75,
+        76,
+        77,
+        78
+      ],
+      "required_public_text": [
+        "5 + 6 = 11",
+        "$998.50",
+        "$1.50"
+      ]
+    },
+    {
+      "scenario": "core-mixed-132-normal.json",
+      "name": "Literal mixed credit",
+      "from_ms": 2780,
+      "until_ms": 3400,
+      "witness_sequences": [
+        86,
+        87,
+        88,
+        89,
+        90,
+        91,
+        92,
+        93,
+        94,
+        95,
+        96,
+        97,
+        98,
+        99,
+        100,
+        101,
+        102,
+        103
+      ],
+      "required_public_text": [
+        "$999.50",
+        "$0.00",
+        "Returned $1.00",
+        "-$0.50"
+      ]
+    },
+    {
+      "scenario": "core-mixed-132-normal.json",
+      "name": "Restored empty ticket",
+      "from_ms": 3690,
+      "until_ms": 3910,
+      "witness_sequences": [
+        112,
+        113,
+        114,
+        115,
+        116,
+        117
+      ],
+      "required_public_text": [
+        "$999.50",
+        "$0.00",
+        "POINT ROLL"
+      ]
+    },
+    {
+      "scenario": "core-mixed-132-normal.json",
+      "name": "Per-target gross and net receipt",
+      "from_ms": 4050,
+      "until_ms": 4480,
+      "witness_sequences": [
+        124,
+        125,
+        126,
+        127,
+        128,
+        129,
+        130,
+        131,
+        132,
+        133,
+        134,
+        135
+      ],
+      "required_public_text": [
+        "ROLL RESULTS",
+        "Returned $1.00",
+        "Net -$0.50",
+        "Seven Loss",
+        "Craps Loss",
+        "Field Win"
+      ]
+    },
+    {
+      "scenario": "core-mixed-132-normal.json",
+      "name": "Local Rebet reserve; browser action not witnessed",
+      "from_ms": 4900,
+      "until_ms": 5090,
+      "witness_sequences": [
+        152,
+        153,
+        154,
+        155,
+        156,
+        157
+      ],
+      "required_public_text": [
+        "$998.00",
+        "$1.50"
+      ]
+    },
+    {
+      "scenario": "core-mixed-132-normal.json",
+      "name": "Local undo refund; browser action not witnessed",
+      "from_ms": 5270,
+      "until_ms": 5440,
+      "witness_sequences": [
+        163,
+        164,
+        165,
+        166,
+        167
+      ],
+      "required_public_text": [
+        "$999.50",
+        "$0.00"
+      ]
+    },
+    {
+      "scenario": "core-mixed-132-reduced.json",
+      "name": "Seven debit",
+      "from_ms": 330,
+      "until_ms": 490,
+      "witness_sequences": [
+        14,
+        15,
+        16,
+        17,
+        18
+      ],
+      "required_public_text": [
+        "$999.50",
+        "$0.50"
+      ]
+    },
+    {
+      "scenario": "core-mixed-132-reduced.json",
+      "name": "Second distinct target debit",
+      "from_ms": 640,
+      "until_ms": 810,
+      "witness_sequences": [
+        23,
+        24,
+        25,
+        26,
+        27
+      ],
+      "required_public_text": [
+        "$999.00",
+        "$1.00"
+      ]
+    },
+    {
+      "scenario": "core-mixed-132-reduced.json",
+      "name": "Three-target reserve",
+      "from_ms": 1010,
+      "until_ms": 1190,
+      "witness_sequences": [
+        34,
+        35,
+        36,
+        37,
+        38
+      ],
+      "required_public_text": [
+        "$998.50",
+        "$1.50",
+        "\u25cf$0.50"
+      ]
+    },
+    {
+      "scenario": "core-mixed-132-reduced.json",
+      "name": "Literal mixed credit",
+      "from_ms": 2780,
+      "until_ms": 3400,
+      "witness_sequences": [
+        84,
+        85,
+        86,
+        87,
+        88,
+        89,
+        90,
+        91,
+        92,
+        93,
+        94,
+        95,
+        96,
+        97,
+        98,
+        99,
+        100,
+        101
+      ],
+      "required_public_text": [
+        "$999.50",
+        "$0.00",
+        "Returned $1.00",
+        "-$0.50"
+      ]
+    },
+    {
+      "scenario": "core-mixed-132-reduced.json",
+      "name": "Restored empty ticket",
+      "from_ms": 3690,
+      "until_ms": 3910,
+      "witness_sequences": [
+        110,
+        111,
+        112,
+        113,
+        114,
+        115,
+        116
+      ],
+      "required_public_text": [
+        "$999.50",
+        "$0.00",
+        "POINT ROLL"
+      ]
+    },
+    {
+      "scenario": "core-mixed-132-reduced.json",
+      "name": "Per-target gross and net receipt",
+      "from_ms": 4050,
+      "until_ms": 4480,
+      "witness_sequences": [
+        124,
+        125,
+        126,
+        127,
+        128,
+        129,
+        130,
+        131,
+        132,
+        133,
+        134,
+        135,
+        136
+      ],
+      "required_public_text": [
+        "ROLL RESULTS",
+        "Returned $1.00",
+        "Net -$0.50",
+        "Seven Loss",
+        "Craps Loss",
+        "Field Win"
+      ]
+    },
+    {
+      "scenario": "core-mixed-132-reduced.json",
+      "name": "Local Rebet reserve; browser action not witnessed",
+      "from_ms": 4900,
+      "until_ms": 5090,
+      "witness_sequences": [
+        153,
+        154,
+        155,
+        156,
+        157,
+        158
+      ],
+      "required_public_text": [
+        "$998.00",
+        "$1.50"
+      ]
+    },
+    {
+      "scenario": "core-mixed-132-reduced.json",
+      "name": "Local undo refund; browser action not witnessed",
+      "from_ms": 5270,
+      "until_ms": 5440,
+      "witness_sequences": [
+        164,
+        165,
+        166,
+        167,
+        168
+      ],
+      "required_public_text": [
+        "$999.50",
+        "$0.00"
+      ]
+    },
+    {
+      "scenario": "core-mixed-64-normal.json",
+      "name": "Seven debit",
+      "from_ms": 330,
+      "until_ms": 490,
+      "witness_sequences": [
+        12,
+        13,
+        14,
+        15,
+        16
+      ],
+      "required_public_text": [
+        "$999.50",
+        "$0.50"
+      ]
+    },
+    {
+      "scenario": "core-mixed-64-normal.json",
+      "name": "Second distinct target debit",
+      "from_ms": 640,
+      "until_ms": 810,
+      "witness_sequences": [
+        21,
+        22,
+        23,
+        24,
+        25,
+        26
+      ],
+      "required_public_text": [
+        "$999.00",
+        "$1.00"
+      ]
+    },
+    {
+      "scenario": "core-mixed-64-normal.json",
+      "name": "Three-target reserve",
+      "from_ms": 1010,
+      "until_ms": 1190,
+      "witness_sequences": [
+        33,
+        34,
+        35,
+        36,
+        37,
+        38
+      ],
+      "required_public_text": [
+        "$998.50",
+        "$1.50",
+        "\u25cf$0.50"
+      ]
+    },
+    {
+      "scenario": "core-mixed-64-normal.json",
+      "name": "Locked public concealment",
+      "from_ms": 1300,
+      "until_ms": 1850,
+      "witness_sequences": [
+        42,
+        43,
+        44,
+        45,
+        46,
+        47,
+        48,
+        49,
+        50,
+        51,
+        52,
+        53,
+        54,
+        55,
+        56,
+        57,
+        58
+      ],
+      "required_public_text": [
+        "DICE IN MOTION",
+        "$998.50",
+        "$1.50"
+      ]
+    },
+    {
+      "scenario": "core-mixed-64-normal.json",
+      "name": "Public result before credit",
+      "from_ms": 2250,
+      "until_ms": 2560,
+      "witness_sequences": [
+        70,
+        71,
+        72,
+        73,
+        74,
+        75,
+        76,
+        77,
+        78,
+        79
+      ],
+      "required_public_text": [
+        "5 + 6 = 11",
+        "$998.50",
+        "$1.50"
+      ]
+    },
+    {
+      "scenario": "core-mixed-64-normal.json",
+      "name": "Literal mixed credit",
+      "from_ms": 2780,
+      "until_ms": 3400,
+      "witness_sequences": [
+        86,
+        87,
+        88,
+        89,
+        90,
+        91,
+        92,
+        93,
+        94,
+        95,
+        96,
+        97,
+        98,
+        99,
+        100,
+        101,
+        102,
+        103,
+        104
+      ],
+      "required_public_text": [
+        "$999.50",
+        "$0.00",
+        "Returned $1.00",
+        "-$0.50"
+      ]
+    },
+    {
+      "scenario": "core-mixed-64-normal.json",
+      "name": "Restored empty ticket",
+      "from_ms": 3690,
+      "until_ms": 3910,
+      "witness_sequences": [
+        113,
+        114,
+        115,
+        116,
+        117,
+        118,
+        119
+      ],
+      "required_public_text": [
+        "$999.50",
+        "$0.00",
+        "POINT ROLL"
+      ]
+    },
+    {
+      "scenario": "core-mixed-64-normal.json",
+      "name": "Per-target gross and net receipt",
+      "from_ms": 4050,
+      "until_ms": 4480,
+      "witness_sequences": [
+        125,
+        126,
+        127,
+        128,
+        129,
+        130,
+        131,
+        132,
+        133,
+        134,
+        135,
+        136,
+        137
+      ],
+      "required_public_text": [
+        "ROLL RESULTS",
+        "Returned $1.00",
+        "Net -$0.50",
+        "Seven Loss",
+        "Craps Loss",
+        "Field Win"
+      ]
+    },
+    {
+      "scenario": "core-mixed-64-normal.json",
+      "name": "Local Rebet reserve; browser action not witnessed",
+      "from_ms": 4900,
+      "until_ms": 5090,
+      "witness_sequences": [
+        152,
+        153,
+        154,
+        155,
+        156,
+        157
+      ],
+      "required_public_text": [
+        "$998.00",
+        "$1.50"
+      ]
+    },
+    {
+      "scenario": "core-mixed-64-normal.json",
+      "name": "Local undo refund; browser action not witnessed",
+      "from_ms": 5270,
+      "until_ms": 5440,
+      "witness_sequences": [
+        164,
+        165,
+        166,
+        167,
+        168
+      ],
+      "required_public_text": [
+        "$999.50",
+        "$0.00"
+      ]
+    },
+    {
+      "scenario": "core-mixed-64-reduced.json",
+      "name": "Seven debit",
+      "from_ms": 330,
+      "until_ms": 490,
+      "witness_sequences": [
+        11,
+        12,
+        13,
+        14,
+        15,
+        16
+      ],
+      "required_public_text": [
+        "$999.50",
+        "$0.50"
+      ]
+    },
+    {
+      "scenario": "core-mixed-64-reduced.json",
+      "name": "Second distinct target debit",
+      "from_ms": 640,
+      "until_ms": 810,
+      "witness_sequences": [
+        21,
+        22,
+        23,
+        24,
+        25,
+        26
+      ],
+      "required_public_text": [
+        "$999.00",
+        "$1.00"
+      ]
+    },
+    {
+      "scenario": "core-mixed-64-reduced.json",
+      "name": "Three-target reserve",
+      "from_ms": 1010,
+      "until_ms": 1190,
+      "witness_sequences": [
+        33,
+        34,
+        35,
+        36,
+        37,
+        38
+      ],
+      "required_public_text": [
+        "$998.50",
+        "$1.50",
+        "\u25cf$0.50"
+      ]
+    },
+    {
+      "scenario": "core-mixed-64-reduced.json",
+      "name": "Literal mixed credit",
+      "from_ms": 2780,
+      "until_ms": 3400,
+      "witness_sequences": [
+        86,
+        87,
+        88,
+        89,
+        90,
+        91,
+        92,
+        93,
+        94,
+        95,
+        96,
+        97,
+        98,
+        99,
+        100,
+        101,
+        102,
+        103,
+        104
+      ],
+      "required_public_text": [
+        "$999.50",
+        "$0.00",
+        "Returned $1.00",
+        "-$0.50"
+      ]
+    },
+    {
+      "scenario": "core-mixed-64-reduced.json",
+      "name": "Restored empty ticket",
+      "from_ms": 3690,
+      "until_ms": 3910,
+      "witness_sequences": [
+        113,
+        114,
+        115,
+        116,
+        117,
+        118,
+        119
+      ],
+      "required_public_text": [
+        "$999.50",
+        "$0.00",
+        "POINT ROLL"
+      ]
+    },
+    {
+      "scenario": "core-mixed-64-reduced.json",
+      "name": "Per-target gross and net receipt",
+      "from_ms": 4050,
+      "until_ms": 4480,
+      "witness_sequences": [
+        125,
+        126,
+        127,
+        128,
+        129,
+        130,
+        131,
+        132,
+        133,
+        134,
+        135,
+        136,
+        137
+      ],
+      "required_public_text": [
+        "ROLL RESULTS",
+        "Returned $1.00",
+        "Net -$0.50",
+        "Seven Loss",
+        "Craps Loss",
+        "Field Win"
+      ]
+    },
+    {
+      "scenario": "core-mixed-64-reduced.json",
+      "name": "Local Rebet reserve; browser action not witnessed",
+      "from_ms": 4900,
+      "until_ms": 5090,
+      "witness_sequences": [
+        152,
+        153,
+        154,
+        155,
+        156,
+        157
+      ],
+      "required_public_text": [
+        "$998.00",
+        "$1.50"
+      ]
+    },
+    {
+      "scenario": "core-mixed-64-reduced.json",
+      "name": "Local undo refund; browser action not witnessed",
+      "from_ms": 5270,
+      "until_ms": 5440,
+      "witness_sequences": [
+        164,
+        165,
+        166,
+        167,
+        168
+      ],
+      "required_public_text": [
+        "$999.50",
+        "$0.00"
+      ]
+    }
+  ],
+  "limits": [
+    "Primary review only",
+    "Rebet/Undo are local control regression, not new ordinary browser evidence",
+    "No new full-catalog or kernel-PTY requalification; admitted unchanged executable retains prior bounded validation",
+    "Compact board paginates other targets",
+    "Physical motion and exact timing parity remain open",
+    "Wide two-row Field chip label may duplicate final zero; recorded visual issue remains open"
+  ]
+}

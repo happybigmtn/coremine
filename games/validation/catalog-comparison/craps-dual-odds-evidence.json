@@ -1,0 +1,2735 @@
+{
+  "schema_version": 1,
+  "game_id": "craps",
+  "date": "2026-10-13",
+  "observation_mode": "normal-demo",
+  "source_build": "rngcraps.6bbff499",
+  "source_sha256": "7978b174d8bd6140b020819de2e81ed880bd35c11f8fbd8b9d69ae205a28f458",
+  "variant_id": "craps.usd.rngcraps-6bbff499",
+  "campaign_id": "craps-dual-odds-v1",
+  "raw_prefix": "research/evidence/catalog-comparison/craps-dual-odds-v1",
+  "scope": "Five ordinary rounds: Come/DC50 travel5 with table5->OFF; independently attach both50 odds; tableOFF->9 then neutral11/4; ownpoint5 yields Come base100+odds125/DC loss100, empty book, server final100025; visible final wallet99900 remains stale",
+  "normal_motion": true,
+  "service_workers": "browser-default-allowed",
+  "instrumentation": "passive CDP Network/DOM/screencast; no timer, RNG, balance, response or debugger patches",
+  "frame_count": 777,
+  "all_frame_hashes_verified": true,
+  "source_record_count": 26,
+  "all_source_sizes_and_hashes_verified": true,
+  "network_event_count": 157,
+  "dropped_events": 0,
+  "submitted_rolls": 5,
+  "owned_port": 9368,
+  "owned_browser_closed": true,
+  "ordinary_messages": [
+    {
+      "network_index": 7,
+      "type": "balanceUpdated",
+      "direction": "Network.webSocketFrameReceived",
+      "received_at": "2026-10-13T17:27:49.459Z",
+      "balances": [
+        {
+          "wallet_identity_sha256": "0d1be1b40272d053dababd69a03ace6b3cfad2e38840d25ef242b9d0494831f9",
+          "version": 1,
+          "amount_cents": 100000
+        }
+      ]
+    },
+    {
+      "network_index": 10,
+      "type": "craps.state",
+      "direction": "Network.webSocketFrameReceived",
+      "received_at": "2026-10-13T17:27:50.085Z",
+      "state": {
+        "puck": 5,
+        "recentResult": "\u2682\u2684",
+        "history": [
+          {}
+        ],
+        "winningChips": {},
+        "losingBetSpots": [],
+        "lastSubmittedChips": {},
+        "turnOffBets": {
+          "onComeOutRollEnabled": false,
+          "temporaryEnabled": false,
+          "onComeOutRollActive": false,
+          "temporaryActive": false,
+          "temporaryAllowedTimes": 10,
+          "temporaryAllowedIn": null
+        }
+      },
+      "round_identity_sha256": "bac9a100458b58f155068c23f124fdd6dc762ea647349d997db1ff782e0b56ec"
+    },
+    {
+      "network_index": 18,
+      "type": "craps.betAction",
+      "direction": "Network.webSocketFrameSent",
+      "received_at": "2026-10-13T17:27:59.483Z",
+      "chips": {
+        "Come": 0.5
+      }
+    },
+    {
+      "network_index": 19,
+      "type": "balanceUpdated",
+      "direction": "Network.webSocketFrameReceived",
+      "received_at": "2026-10-13T17:27:59.536Z",
+      "balances": [
+        {
+          "wallet_identity_sha256": "0d1be1b40272d053dababd69a03ace6b3cfad2e38840d25ef242b9d0494831f9",
+          "version": 1,
+          "amount_cents": 100000
+        }
+      ]
+    },
+    {
+      "network_index": 22,
+      "type": "craps.betAction",
+      "direction": "Network.webSocketFrameSent",
+      "received_at": "2026-10-13T17:28:00.718Z",
+      "chips": {
+        "Come": 0.5,
+        "DontCome": 0.5
+      }
+    },
+    {
+      "network_index": 24,
+      "type": "craps.roll",
+      "direction": "Network.webSocketFrameSent",
+      "received_at": "2026-10-13T17:28:02.523Z"
+    },
+    {
+      "network_index": 26,
+      "type": "balanceUpdated",
+      "direction": "Network.webSocketFrameReceived",
+      "received_at": "2026-10-13T17:28:02.702Z",
+      "balances": [
+        {
+          "wallet_identity_sha256": "0d1be1b40272d053dababd69a03ace6b3cfad2e38840d25ef242b9d0494831f9",
+          "version": 2,
+          "amount_cents": 99950
+        }
+      ]
+    },
+    {
+      "network_index": 27,
+      "type": "balanceUpdated",
+      "direction": "Network.webSocketFrameReceived",
+      "received_at": "2026-10-13T17:28:02.721Z",
+      "balances": [
+        {
+          "wallet_identity_sha256": "0d1be1b40272d053dababd69a03ace6b3cfad2e38840d25ef242b9d0494831f9",
+          "version": 3,
+          "amount_cents": 99900
+        }
+      ]
+    },
+    {
+      "network_index": 28,
+      "type": "craps.state",
+      "direction": "Network.webSocketFrameReceived",
+      "received_at": "2026-10-13T17:28:02.837Z",
+      "state": {
+        "puck": "off",
+        "result": {
+          "value": "\u2680\u2683"
+        },
+        "recentResult": "\u2680\u2683",
+        "history": [
+          {
+            "DontCome5": 0.5,
+            "Come5": 0.5
+          }
+        ],
+        "winningChips": {},
+        "losingBetSpots": [],
+        "lastSubmittedChips": {
+          "Come": 0.5,
+          "DontCome": 0.5
+        },
+        "turnOffBets": {
+          "onComeOutRollEnabled": false,
+          "temporaryEnabled": false,
+          "onComeOutRollActive": false,
+          "temporaryActive": false,
+          "temporaryAllowedTimes": 10,
+          "temporaryAllowedIn": null
+        }
+      },
+      "round_identity_sha256": "b838747da2b27ebe1965620370970615dbaa3b3915ce6bccea1a4ceb942f7159"
+    },
+    {
+      "network_index": 53,
+      "type": "craps.betAction",
+      "direction": "Network.webSocketFrameSent",
+      "received_at": "2026-10-13T17:28:42.187Z",
+      "chips": {
+        "DontCome5": 0.5,
+        "Come5": 0.5,
+        "ComeOdds5": 0.5
+      }
+    },
+    {
+      "network_index": 56,
+      "type": "craps.betAction",
+      "direction": "Network.webSocketFrameSent",
+      "received_at": "2026-10-13T17:28:43.721Z",
+      "chips": {
+        "DontCome5": 0.5,
+        "Come5": 0.5,
+        "ComeOdds5": 0.5,
+        "DontComeOdds5": 0.5
+      }
+    },
+    {
+      "network_index": 60,
+      "type": "craps.roll",
+      "direction": "Network.webSocketFrameSent",
+      "received_at": "2026-10-13T17:28:45.276Z"
+    },
+    {
+      "network_index": 62,
+      "type": "balanceUpdated",
+      "direction": "Network.webSocketFrameReceived",
+      "received_at": "2026-10-13T17:28:45.445Z",
+      "balances": [
+        {
+          "wallet_identity_sha256": "0d1be1b40272d053dababd69a03ace6b3cfad2e38840d25ef242b9d0494831f9",
+          "version": 4,
+          "amount_cents": 99850
+        }
+      ]
+    },
+    {
+      "network_index": 63,
+      "type": "balanceUpdated",
+      "direction": "Network.webSocketFrameReceived",
+      "received_at": "2026-10-13T17:28:45.662Z",
+      "balances": [
+        {
+          "wallet_identity_sha256": "0d1be1b40272d053dababd69a03ace6b3cfad2e38840d25ef242b9d0494831f9",
+          "version": 5,
+          "amount_cents": 99800
+        }
+      ]
+    },
+    {
+      "network_index": 64,
+      "type": "craps.state",
+      "direction": "Network.webSocketFrameReceived",
+      "received_at": "2026-10-13T17:28:45.759Z",
+      "state": {
+        "puck": 9,
+        "result": {
+          "value": "\u2682\u2685"
+        },
+        "recentResult": "\u2682\u2685",
+        "history": [
+          {
+            "DontCome5": 0.5,
+            "DontComeOdds5": 0.5,
+            "Come5": 0.5,
+            "ComeOdds5": 0.5
+          }
+        ],
+        "winningChips": {},
+        "losingBetSpots": [],
+        "lastSubmittedChips": {
+          "DontCome5": 0.5,
+          "Come5": 0.5,
+          "ComeOdds5": 0.5,
+          "DontComeOdds5": 0.5
+        },
+        "turnOffBets": {
+          "onComeOutRollEnabled": false,
+          "temporaryEnabled": false,
+          "onComeOutRollActive": false,
+          "temporaryActive": false,
+          "temporaryAllowedTimes": 10,
+          "temporaryAllowedIn": null
+        }
+      },
+      "round_identity_sha256": "987a5abd8152d6cf572dde4c7f553fd355b340e754d044994eebd29bff88de0f"
+    },
+    {
+      "network_index": 86,
+      "type": "craps.roll",
+      "direction": "Network.webSocketFrameSent",
+      "received_at": "2026-10-13T17:29:25.942Z"
+    },
+    {
+      "network_index": 87,
+      "type": "craps.state",
+      "direction": "Network.webSocketFrameReceived",
+      "received_at": "2026-10-13T17:29:26.175Z",
+      "state": {
+        "puck": 9,
+        "result": {
+          "value": "\u2684\u2685"
+        },
+        "recentResult": "\u2684\u2685",
+        "history": [
+          {
+            "DontCome5": 0.5,
+            "DontComeOdds5": 0.5,
+            "Come5": 0.5,
+            "ComeOdds5": 0.5
+          }
+        ],
+        "winningChips": {},
+        "losingBetSpots": [],
+        "lastSubmittedChips": {
+          "DontCome5": 0.5,
+          "Come5": 0.5,
+          "ComeOdds5": 0.5,
+          "DontComeOdds5": 0.5
+        },
+        "turnOffBets": {
+          "onComeOutRollEnabled": false,
+          "temporaryEnabled": false,
+          "onComeOutRollActive": false,
+          "temporaryActive": false,
+          "temporaryAllowedTimes": 10,
+          "temporaryAllowedIn": null
+        }
+      },
+      "round_identity_sha256": "36a2aaff6d2dfd82f332fd7d6288b97c8c7752316c98361e0b49ffeda3bae456"
+    },
+    {
+      "network_index": 108,
+      "type": "craps.roll",
+      "direction": "Network.webSocketFrameSent",
+      "received_at": "2026-10-13T17:30:06.690Z"
+    },
+    {
+      "network_index": 109,
+      "type": "craps.state",
+      "direction": "Network.webSocketFrameReceived",
+      "received_at": "2026-10-13T17:30:06.895Z",
+      "state": {
+        "puck": 9,
+        "result": {
+          "value": "\u2680\u2682"
+        },
+        "recentResult": "\u2680\u2682",
+        "history": [
+          {
+            "DontCome5": 0.5,
+            "DontComeOdds5": 0.5,
+            "Come5": 0.5,
+            "ComeOdds5": 0.5
+          }
+        ],
+        "winningChips": {},
+        "losingBetSpots": [],
+        "lastSubmittedChips": {
+          "DontCome5": 0.5,
+          "Come5": 0.5,
+          "ComeOdds5": 0.5,
+          "DontComeOdds5": 0.5
+        },
+        "turnOffBets": {
+          "onComeOutRollEnabled": false,
+          "temporaryEnabled": false,
+          "onComeOutRollActive": false,
+          "temporaryActive": false,
+          "temporaryAllowedTimes": 10,
+          "temporaryAllowedIn": null
+        }
+      },
+      "round_identity_sha256": "9a43a206fa8845c358016bda909f9082e6367004a23b93a1015923e11c9d6938"
+    },
+    {
+      "network_index": 128,
+      "type": "craps.roll",
+      "direction": "Network.webSocketFrameSent",
+      "received_at": "2026-10-13T17:30:47.816Z"
+    },
+    {
+      "network_index": 129,
+      "type": "balanceUpdated",
+      "direction": "Network.webSocketFrameReceived",
+      "received_at": "2026-10-13T17:30:48.050Z",
+      "balances": [
+        {
+          "wallet_identity_sha256": "0d1be1b40272d053dababd69a03ace6b3cfad2e38840d25ef242b9d0494831f9",
+          "version": 6,
+          "amount_cents": 99900
+        }
+      ]
+    },
+    {
+      "network_index": 130,
+      "type": "balanceUpdated",
+      "direction": "Network.webSocketFrameReceived",
+      "received_at": "2026-10-13T17:30:48.057Z",
+      "balances": [
+        {
+          "wallet_identity_sha256": "0d1be1b40272d053dababd69a03ace6b3cfad2e38840d25ef242b9d0494831f9",
+          "version": 7,
+          "amount_cents": 99900
+        }
+      ]
+    },
+    {
+      "network_index": 131,
+      "type": "balanceUpdated",
+      "direction": "Network.webSocketFrameReceived",
+      "received_at": "2026-10-13T17:30:48.061Z",
+      "balances": [
+        {
+          "wallet_identity_sha256": "0d1be1b40272d053dababd69a03ace6b3cfad2e38840d25ef242b9d0494831f9",
+          "version": 8,
+          "amount_cents": 99900
+        }
+      ]
+    },
+    {
+      "network_index": 132,
+      "type": "craps.state",
+      "direction": "Network.webSocketFrameReceived",
+      "received_at": "2026-10-13T17:30:48.173Z",
+      "state": {
+        "puck": 9,
+        "result": {
+          "value": "\u2681\u2682"
+        },
+        "recentResult": "\u2681\u2682",
+        "history": [
+          {}
+        ],
+        "winningChips": {
+          "Come5": 1.0,
+          "ComeOdds5": 1.25
+        },
+        "losingBetSpots": [
+          "DontCome5",
+          "DontComeOdds5"
+        ],
+        "lastSubmittedChips": {
+          "DontCome5": 0.5,
+          "Come5": 0.5,
+          "ComeOdds5": 0.5,
+          "DontComeOdds5": 0.5
+        },
+        "turnOffBets": {
+          "onComeOutRollEnabled": false,
+          "temporaryEnabled": false,
+          "onComeOutRollActive": false,
+          "temporaryActive": false,
+          "temporaryAllowedTimes": 10,
+          "temporaryAllowedIn": null
+        }
+      },
+      "round_identity_sha256": "3f5dccd792aae0d47d555db165e86d95e176a182dd601af71333e3e8a2b243c1"
+    },
+    {
+      "network_index": 147,
+      "type": "balanceUpdated",
+      "direction": "Network.webSocketFrameReceived",
+      "received_at": "2026-10-13T17:31:07.296Z",
+      "balances": [
+        {
+          "wallet_identity_sha256": "0d1be1b40272d053dababd69a03ace6b3cfad2e38840d25ef242b9d0494831f9",
+          "version": 9,
+          "amount_cents": 100025
+        }
+      ]
+    }
+  ],
+  "actions": [
+    {
+      "name": "ordinary-entry",
+      "time_ms": 1791912471901,
+      "paid_rounds": 0
+    },
+    {
+      "kind": "native-touch",
+      "intended": "Wake idle scene with ordinary touch, no wager",
+      "scene": "actual close betting table after readiness",
+      "canvas": {
+        "x": 0,
+        "y": 200.84375,
+        "width": 941,
+        "height": 529.3125,
+        "top": 200.84375,
+        "right": 941,
+        "bottom": 730.15625,
+        "left": 0
+      },
+      "parent": {
+        "x": 0,
+        "y": 45,
+        "width": 941,
+        "height": 931
+      },
+      "fraction": [
+        0.5,
+        0.4
+      ],
+      "xy": [
+        470.5,
+        457.56875
+      ],
+      "time_ms": 1791912472581
+    },
+    {
+      "name": "close-table-ready",
+      "time_ms": 1791912479114,
+      "paid_rounds": 0
+    },
+    {
+      "kind": "observed-initial-point",
+      "point": 5,
+      "active": 0,
+      "balance": 1000,
+      "time_ms": 1791912479115,
+      "interpretation": "Ordinary source starts ON without a user line contract; no invented opening roll"
+    },
+    {
+      "kind": "native-touch",
+      "intended": "Place Come $0.50",
+      "scene": "actual close betting table after readiness",
+      "canvas": {
+        "x": 0,
+        "y": 200.84375,
+        "width": 941,
+        "height": 529.3125,
+        "top": 200.84375,
+        "right": 941,
+        "bottom": 730.15625,
+        "left": 0
+      },
+      "parent": {
+        "x": 0,
+        "y": 45,
+        "width": 941,
+        "height": 931
+      },
+      "fraction": [
+        0.46,
+        0.45
+      ],
+      "xy": [
+        432.86,
+        484.034375
+      ],
+      "time_ms": 1791912479142
+    },
+    {
+      "kind": "validated-bet",
+      "target": "Come",
+      "amount": 0.5,
+      "balance_before": 1000,
+      "balance_after": 999.5,
+      "receipt_index": 18,
+      "time_ms": 1791912479486
+    },
+    {
+      "name": "come-half-accepted",
+      "time_ms": 1791912480488,
+      "paid_rounds": 0
+    },
+    {
+      "kind": "native-touch",
+      "intended": "Place DontCome $0.50",
+      "scene": "actual close betting table after readiness",
+      "canvas": {
+        "x": 0,
+        "y": 200.84375,
+        "width": 941,
+        "height": 529.3125,
+        "top": 200.84375,
+        "right": 941,
+        "bottom": 730.15625,
+        "left": 0
+      },
+      "parent": {
+        "x": 0,
+        "y": 45,
+        "width": 941,
+        "height": 931
+      },
+      "fraction": [
+        0.285,
+        0.46
+      ],
+      "xy": [
+        268.185,
+        489.3275
+      ],
+      "time_ms": 1791912480527
+    },
+    {
+      "kind": "validated-bet",
+      "target": "DontCome",
+      "amount": 0.5,
+      "balance_before": 999.5,
+      "balance_after": 999,
+      "receipt_index": 22,
+      "time_ms": 1791912480720
+    },
+    {
+      "name": "dontcome-half-accepted",
+      "time_ms": 1791912481722,
+      "paid_rounds": 0
+    },
+    {
+      "kind": "native-dom-click",
+      "intended": "Ordinary ROLL",
+      "route": "Playwright locator click, real native mouse events, fresh actual game frame",
+      "box": {
+        "x": 592.890625,
+        "y": 717.78125,
+        "width": 47.046875,
+        "height": 47.046875
+      },
+      "time_ms": 1791912481842
+    },
+    {
+      "kind": "validated-roll-submission",
+      "receipt_index": 24,
+      "time_ms": 1791912482526
+    },
+    {
+      "name": "come-dontcome-opening-fresh-result",
+      "time_ms": 1791912483734,
+      "paid_rounds": 1
+    },
+    {
+      "name": "come-dontcome-opening-restored",
+      "time_ms": 1791912491305,
+      "paid_rounds": 1
+    },
+    {
+      "kind": "passive-late-wallet-observation",
+      "round": "come-dontcome-opening",
+      "balance": 999,
+      "active": 1,
+      "time_ms": 1791912491306
+    },
+    {
+      "kind": "native-touch",
+      "intended": "Wake idle scene with ordinary touch, no wager",
+      "scene": "actual close betting table after readiness",
+      "canvas": {
+        "x": 0,
+        "y": 200.84375,
+        "width": 941,
+        "height": 529.3125,
+        "top": 200.84375,
+        "right": 941,
+        "bottom": 730.15625,
+        "left": 0
+      },
+      "parent": {
+        "x": 0,
+        "y": 45,
+        "width": 941,
+        "height": 931
+      },
+      "fraction": [
+        0.5,
+        0.4
+      ],
+      "xy": [
+        470.5,
+        457.56875
+      ],
+      "time_ms": 1791912519440
+    },
+    {
+      "name": "come-dontcome-opening-late-restored",
+      "time_ms": 1791912521860,
+      "paid_rounds": 1
+    },
+    {
+      "kind": "ownpoint-odds-coordinate-hypothesis",
+      "own_point": 5,
+      "basis": "Current close-table geometry; prior independently identified6bbff499 restored table5 ratio badge, numbered-lane spacing. Must validate exact per-target receipt and debit; not assumed successful",
+      "time_ms": 1791912521861
+    },
+    {
+      "kind": "native-touch",
+      "intended": "Place ComeOdds5 $0.50",
+      "scene": "actual close betting table after readiness",
+      "canvas": {
+        "x": 0,
+        "y": 200.84375,
+        "width": 941,
+        "height": 529.3125,
+        "top": 200.84375,
+        "right": 941,
+        "bottom": 730.15625,
+        "left": 0
+      },
+      "parent": {
+        "x": 0,
+        "y": 45,
+        "width": 941,
+        "height": 931
+      },
+      "fraction": [
+        0.359,
+        0.326
+      ],
+      "xy": [
+        337.81899999999996,
+        418.399625
+      ],
+      "time_ms": 1791912521893
+    },
+    {
+      "kind": "validated-bet",
+      "target": "ComeOdds5",
+      "amount": 0.5,
+      "balance_before": 999,
+      "balance_after": 998.5,
+      "receipt_index": 53,
+      "time_ms": 1791912522192
+    },
+    {
+      "name": "come-odds-half-accepted",
+      "time_ms": 1791912523261,
+      "paid_rounds": 1
+    },
+    {
+      "kind": "native-touch",
+      "intended": "Place DontComeOdds5 $0.50",
+      "scene": "actual close betting table after readiness",
+      "canvas": {
+        "x": 0,
+        "y": 200.84375,
+        "width": 941,
+        "height": 529.3125,
+        "top": 200.84375,
+        "right": 941,
+        "bottom": 730.15625,
+        "left": 0
+      },
+      "parent": {
+        "x": 0,
+        "y": 45,
+        "width": 941,
+        "height": 931
+      },
+      "fraction": [
+        0.359,
+        0.279
+      ],
+      "xy": [
+        337.81899999999996,
+        393.52193750000004
+      ],
+      "time_ms": 1791912523288
+    },
+    {
+      "kind": "validated-bet",
+      "target": "DontComeOdds5",
+      "amount": 0.5,
+      "balance_before": 998.5,
+      "balance_after": 998,
+      "receipt_index": 56,
+      "time_ms": 1791912523725
+    },
+    {
+      "name": "dontcome-odds-half-accepted",
+      "time_ms": 1791912524542,
+      "paid_rounds": 1
+    },
+    {
+      "kind": "native-dom-click",
+      "intended": "Ordinary ROLL",
+      "route": "Playwright locator click, real native mouse events, fresh actual game frame",
+      "box": {
+        "x": 592.890625,
+        "y": 717.78125,
+        "width": 47.046875,
+        "height": 47.046875
+      },
+      "time_ms": 1791912524594
+    },
+    {
+      "kind": "validated-roll-submission",
+      "receipt_index": 60,
+      "time_ms": 1791912525280
+    },
+    {
+      "name": "ownpoint-odds-followup-1-fresh-result",
+      "time_ms": 1791912526712,
+      "paid_rounds": 2
+    },
+    {
+      "name": "ownpoint-odds-followup-1-restored",
+      "time_ms": 1791912534090,
+      "paid_rounds": 2
+    },
+    {
+      "kind": "passive-late-wallet-observation",
+      "round": "ownpoint-odds-followup-1",
+      "balance": 998,
+      "active": 2,
+      "time_ms": 1791912534092
+    },
+    {
+      "kind": "native-touch",
+      "intended": "Wake idle scene with ordinary touch, no wager",
+      "scene": "actual close betting table after readiness",
+      "canvas": {
+        "x": 0,
+        "y": 200.84375,
+        "width": 941,
+        "height": 529.3125,
+        "top": 200.84375,
+        "right": 941,
+        "bottom": 730.15625,
+        "left": 0
+      },
+      "parent": {
+        "x": 0,
+        "y": 45,
+        "width": 941,
+        "height": 931
+      },
+      "fraction": [
+        0.5,
+        0.4
+      ],
+      "xy": [
+        470.5,
+        457.56875
+      ],
+      "time_ms": 1791912562207
+    },
+    {
+      "name": "ownpoint-odds-followup-1-late-restored",
+      "time_ms": 1791912565031,
+      "paid_rounds": 2
+    },
+    {
+      "kind": "native-dom-click",
+      "intended": "Ordinary ROLL",
+      "route": "Playwright locator click, real native mouse events, fresh actual game frame",
+      "box": {
+        "x": 592.890625,
+        "y": 717.78125,
+        "width": 47.046875,
+        "height": 47.046875
+      },
+      "time_ms": 1791912565089
+    },
+    {
+      "kind": "validated-roll-submission",
+      "receipt_index": 86,
+      "time_ms": 1791912565944
+    },
+    {
+      "name": "ownpoint-odds-followup-2-fresh-result",
+      "time_ms": 1791912567221,
+      "paid_rounds": 3
+    },
+    {
+      "name": "ownpoint-odds-followup-2-restored",
+      "time_ms": 1791912574940,
+      "paid_rounds": 3
+    },
+    {
+      "kind": "passive-late-wallet-observation",
+      "round": "ownpoint-odds-followup-2",
+      "balance": 998,
+      "active": 2,
+      "time_ms": 1791912574942
+    },
+    {
+      "kind": "native-touch",
+      "intended": "Wake idle scene with ordinary touch, no wager",
+      "scene": "actual close betting table after readiness",
+      "canvas": {
+        "x": 0,
+        "y": 200.84375,
+        "width": 941,
+        "height": 529.3125,
+        "top": 200.84375,
+        "right": 941,
+        "bottom": 730.15625,
+        "left": 0
+      },
+      "parent": {
+        "x": 0,
+        "y": 45,
+        "width": 941,
+        "height": 931
+      },
+      "fraction": [
+        0.5,
+        0.4
+      ],
+      "xy": [
+        470.5,
+        457.56875
+      ],
+      "time_ms": 1791912603102
+    },
+    {
+      "name": "ownpoint-odds-followup-2-late-restored",
+      "time_ms": 1791912605928,
+      "paid_rounds": 3
+    },
+    {
+      "kind": "native-dom-click",
+      "intended": "Ordinary ROLL",
+      "route": "Playwright locator click, real native mouse events, fresh actual game frame",
+      "box": {
+        "x": 592.890625,
+        "y": 717.78125,
+        "width": 47.046875,
+        "height": 47.046875
+      },
+      "time_ms": 1791912605982
+    },
+    {
+      "kind": "validated-roll-submission",
+      "receipt_index": 108,
+      "time_ms": 1791912606702
+    },
+    {
+      "name": "ownpoint-odds-followup-3-fresh-result",
+      "time_ms": 1791912608214,
+      "paid_rounds": 4
+    },
+    {
+      "name": "ownpoint-odds-followup-3-restored",
+      "time_ms": 1791912615621,
+      "paid_rounds": 4
+    },
+    {
+      "kind": "passive-late-wallet-observation",
+      "round": "ownpoint-odds-followup-3",
+      "balance": 998,
+      "active": 2,
+      "time_ms": 1791912615622
+    },
+    {
+      "kind": "native-touch",
+      "intended": "Wake idle scene with ordinary touch, no wager",
+      "scene": "actual close betting table after readiness",
+      "canvas": {
+        "x": 0,
+        "y": 200.84375,
+        "width": 941,
+        "height": 529.3125,
+        "top": 200.84375,
+        "right": 941,
+        "bottom": 730.15625,
+        "left": 0
+      },
+      "parent": {
+        "x": 0,
+        "y": 45,
+        "width": 941,
+        "height": 931
+      },
+      "fraction": [
+        0.5,
+        0.4
+      ],
+      "xy": [
+        470.5,
+        457.56875
+      ],
+      "time_ms": 1791912643759
+    },
+    {
+      "name": "ownpoint-odds-followup-3-late-restored",
+      "time_ms": 1791912646976,
+      "paid_rounds": 4
+    },
+    {
+      "kind": "native-dom-click",
+      "intended": "Ordinary ROLL",
+      "route": "Playwright locator click, real native mouse events, fresh actual game frame",
+      "box": {
+        "x": 592.890625,
+        "y": 717.78125,
+        "width": 47.046875,
+        "height": 47.046875
+      },
+      "time_ms": 1791912647019
+    },
+    {
+      "kind": "validated-roll-submission",
+      "receipt_index": 128,
+      "time_ms": 1791912647827
+    },
+    {
+      "name": "ownpoint-odds-followup-4-fresh-result",
+      "time_ms": 1791912649400,
+      "paid_rounds": 5
+    },
+    {
+      "name": "ownpoint-odds-followup-4-restored",
+      "time_ms": 1791912656788,
+      "paid_rounds": 5
+    },
+    {
+      "kind": "passive-late-wallet-observation",
+      "round": "ownpoint-odds-followup-4",
+      "balance": 999,
+      "active": 2.25,
+      "time_ms": 1791912656790
+    },
+    {
+      "kind": "native-touch",
+      "intended": "Wake idle scene with ordinary touch, no wager",
+      "scene": "actual close betting table after readiness",
+      "canvas": {
+        "x": 0,
+        "y": 200.84375,
+        "width": 941,
+        "height": 529.3125,
+        "top": 200.84375,
+        "right": 941,
+        "bottom": 730.15625,
+        "left": 0
+      },
+      "parent": {
+        "x": 0,
+        "y": 45,
+        "width": 941,
+        "height": 931
+      },
+      "fraction": [
+        0.5,
+        0.4
+      ],
+      "xy": [
+        470.5,
+        457.56875
+      ],
+      "time_ms": 1791912684899
+    },
+    {
+      "name": "ownpoint-odds-followup-4-late-restored",
+      "time_ms": 1791912687908,
+      "paid_rounds": 5
+    },
+    {
+      "name": "final-observed-state",
+      "time_ms": 1791912688836,
+      "paid_rounds": 5
+    }
+  ],
+  "snapshots": [
+    {
+      "name": "close-table-ready",
+      "path": "research/evidence/catalog-comparison/craps-dual-odds-v1/close-table-ready.json",
+      "sha256": "bf72cea3e34b4f880818c00af43d60ed335a8324aa8a509209cbe6d8be39f50f",
+      "image_path": "research/evidence/catalog-comparison/craps-dual-odds-v1/close-table-ready.png",
+      "image_sha256": "12de59f0b29dbcc7112af2c151ebbae35fecfcd65746c1c6394b6adef5540a26",
+      "time_ms": 1791912478163,
+      "wallet_cents": 100000,
+      "footer_value_cents": 0,
+      "footer_semantics": "TOTAL BET",
+      "native_surviving_book": {},
+      "native_state": {
+        "puck": 5,
+        "recentResult": "\u2682\u2684",
+        "history": [
+          {}
+        ],
+        "winningChips": {},
+        "losingBetSpots": [],
+        "lastSubmittedChips": {},
+        "turnOffBets": {
+          "onComeOutRollEnabled": false,
+          "temporaryEnabled": false,
+          "onComeOutRollActive": false,
+          "temporaryActive": false,
+          "temporaryAllowedTimes": 10,
+          "temporaryAllowedIn": null
+        }
+      },
+      "roll_control": [
+        {
+          "role": "roll-history",
+          "text": "57810111096887899",
+          "disabled": false
+        },
+        {
+          "role": "craps-menu-turn-off-bets-on-come-out-roll",
+          "text": "During Come Out",
+          "disabled": false
+        }
+      ]
+    },
+    {
+      "name": "come-dontcome-opening-fresh-result",
+      "path": "research/evidence/catalog-comparison/craps-dual-odds-v1/come-dontcome-opening-fresh-result.json",
+      "sha256": "1dc9fe0ebbf43ca144557baef902175ddb8b6b18b302506e4e80fd5f5d301950",
+      "image_path": "research/evidence/catalog-comparison/craps-dual-odds-v1/come-dontcome-opening-fresh-result.png",
+      "image_sha256": "9ee9442a66cfef2d5ec85eb4fe516045fec8eea06cfca673a4c39739bd60d045",
+      "time_ms": 1791912482944,
+      "wallet_cents": 99900,
+      "footer_value_cents": 100,
+      "footer_semantics": "TOTAL BET",
+      "native_surviving_book": {
+        "DontCome5": 0.5,
+        "Come5": 0.5
+      },
+      "native_state": {
+        "puck": "off",
+        "result": {
+          "value": "\u2680\u2683"
+        },
+        "recentResult": "\u2680\u2683",
+        "history": [
+          {
+            "DontCome5": 0.5,
+            "Come5": 0.5
+          }
+        ],
+        "winningChips": {},
+        "losingBetSpots": [],
+        "lastSubmittedChips": {
+          "Come": 0.5,
+          "DontCome": 0.5
+        },
+        "turnOffBets": {
+          "onComeOutRollEnabled": false,
+          "temporaryEnabled": false,
+          "onComeOutRollActive": false,
+          "temporaryActive": false,
+          "temporaryAllowedTimes": 10,
+          "temporaryAllowedIn": null
+        }
+      },
+      "roll_control": [
+        {
+          "role": "roll-history",
+          "text": "57810111096887899",
+          "disabled": false
+        },
+        {
+          "role": "craps-menu-turn-off-bets-on-come-out-roll",
+          "text": "During Come Out",
+          "disabled": false
+        }
+      ]
+    },
+    {
+      "name": "come-dontcome-opening-late-restored",
+      "path": "research/evidence/catalog-comparison/craps-dual-odds-v1/come-dontcome-opening-late-restored.json",
+      "sha256": "57ba6f34124162fe267b15491948496743b8d3a8c1b34546220fe36b20b3f645",
+      "image_path": "research/evidence/catalog-comparison/craps-dual-odds-v1/come-dontcome-opening-late-restored.png",
+      "image_sha256": "730c447663b16e2d938a62830a8e7313efeff5111a01dc6f9b75d8122ba4a18e",
+      "time_ms": 1791912520923,
+      "wallet_cents": 99900,
+      "footer_value_cents": 100,
+      "footer_semantics": "TOTAL BET",
+      "native_surviving_book": {
+        "DontCome5": 0.5,
+        "Come5": 0.5
+      },
+      "native_state": {
+        "puck": "off",
+        "result": {
+          "value": "\u2680\u2683"
+        },
+        "recentResult": "\u2680\u2683",
+        "history": [
+          {
+            "DontCome5": 0.5,
+            "Come5": 0.5
+          }
+        ],
+        "winningChips": {},
+        "losingBetSpots": [],
+        "lastSubmittedChips": {
+          "Come": 0.5,
+          "DontCome": 0.5
+        },
+        "turnOffBets": {
+          "onComeOutRollEnabled": false,
+          "temporaryEnabled": false,
+          "onComeOutRollActive": false,
+          "temporaryActive": false,
+          "temporaryAllowedTimes": 10,
+          "temporaryAllowedIn": null
+        }
+      },
+      "roll_control": [
+        {
+          "role": "roll-history",
+          "text": "85781011109688789",
+          "disabled": false
+        },
+        {
+          "role": "craps-menu-turn-off-bets-on-come-out-roll",
+          "text": "During Come Out",
+          "disabled": false
+        }
+      ]
+    },
+    {
+      "name": "come-dontcome-opening-restored",
+      "path": "research/evidence/catalog-comparison/craps-dual-odds-v1/come-dontcome-opening-restored.json",
+      "sha256": "eeb7a0816ffcc3a807c3b704144b482936c691d52cbf39cee298e0111804f86e",
+      "image_path": "research/evidence/catalog-comparison/craps-dual-odds-v1/come-dontcome-opening-restored.png",
+      "image_sha256": "1ecbd298e57a2acc1de8b348e5a5aa8324e4416721f8cf1653c410830e74f70d",
+      "time_ms": 1791912490391,
+      "wallet_cents": 99900,
+      "footer_value_cents": 100,
+      "footer_semantics": "TOTAL BET",
+      "native_surviving_book": {
+        "DontCome5": 0.5,
+        "Come5": 0.5
+      },
+      "native_state": {
+        "puck": "off",
+        "result": {
+          "value": "\u2680\u2683"
+        },
+        "recentResult": "\u2680\u2683",
+        "history": [
+          {
+            "DontCome5": 0.5,
+            "Come5": 0.5
+          }
+        ],
+        "winningChips": {},
+        "losingBetSpots": [],
+        "lastSubmittedChips": {
+          "Come": 0.5,
+          "DontCome": 0.5
+        },
+        "turnOffBets": {
+          "onComeOutRollEnabled": false,
+          "temporaryEnabled": false,
+          "onComeOutRollActive": false,
+          "temporaryActive": false,
+          "temporaryAllowedTimes": 10,
+          "temporaryAllowedIn": null
+        }
+      },
+      "roll_control": [
+        {
+          "role": "roll-history",
+          "text": "85781011109688789",
+          "disabled": false
+        },
+        {
+          "role": "craps-menu-turn-off-bets-on-come-out-roll",
+          "text": "During Come Out",
+          "disabled": false
+        }
+      ]
+    },
+    {
+      "name": "come-half-accepted",
+      "path": "research/evidence/catalog-comparison/craps-dual-odds-v1/come-half-accepted.json",
+      "sha256": "b5ebf57d38de53ebd990b2d57b253e0279e5413935ad083cdb85e96889f60171",
+      "image_path": "research/evidence/catalog-comparison/craps-dual-odds-v1/come-half-accepted.png",
+      "image_sha256": "a16ade1a113ed329dafa0f2130bfa7066132480d4c0e9028c3e68824eacc8a71",
+      "time_ms": 1791912479508,
+      "wallet_cents": 99950,
+      "footer_value_cents": 50,
+      "footer_semantics": "TOTAL BET",
+      "native_surviving_book": {},
+      "native_state": {
+        "puck": 5,
+        "recentResult": "\u2682\u2684",
+        "history": [
+          {}
+        ],
+        "winningChips": {},
+        "losingBetSpots": [],
+        "lastSubmittedChips": {},
+        "turnOffBets": {
+          "onComeOutRollEnabled": false,
+          "temporaryEnabled": false,
+          "onComeOutRollActive": false,
+          "temporaryActive": false,
+          "temporaryAllowedTimes": 10,
+          "temporaryAllowedIn": null
+        }
+      },
+      "roll_control": [
+        {
+          "role": "roll-history",
+          "text": "57810111096887899",
+          "disabled": false
+        },
+        {
+          "role": "craps-menu-turn-off-bets-on-come-out-roll",
+          "text": "During Come Out",
+          "disabled": false
+        }
+      ]
+    },
+    {
+      "name": "come-odds-half-accepted",
+      "path": "research/evidence/catalog-comparison/craps-dual-odds-v1/come-odds-half-accepted.json",
+      "sha256": "bf47c899fa87be7ed138a652c80328f6c603762c9afd6c3c6f9263162167abb0",
+      "image_path": "research/evidence/catalog-comparison/craps-dual-odds-v1/come-odds-half-accepted.png",
+      "image_sha256": "0d32526dc3e312a818dd5a8692bf8ab79d81f535914ebb737d8e1e58edbcc236",
+      "time_ms": 1791912522221,
+      "wallet_cents": 99850,
+      "footer_value_cents": 150,
+      "footer_semantics": "TOTAL BET",
+      "native_surviving_book": {
+        "DontCome5": 0.5,
+        "Come5": 0.5
+      },
+      "native_state": {
+        "puck": "off",
+        "result": {
+          "value": "\u2680\u2683"
+        },
+        "recentResult": "\u2680\u2683",
+        "history": [
+          {
+            "DontCome5": 0.5,
+            "Come5": 0.5
+          }
+        ],
+        "winningChips": {},
+        "losingBetSpots": [],
+        "lastSubmittedChips": {
+          "Come": 0.5,
+          "DontCome": 0.5
+        },
+        "turnOffBets": {
+          "onComeOutRollEnabled": false,
+          "temporaryEnabled": false,
+          "onComeOutRollActive": false,
+          "temporaryActive": false,
+          "temporaryAllowedTimes": 10,
+          "temporaryAllowedIn": null
+        }
+      },
+      "roll_control": [
+        {
+          "role": "roll-history",
+          "text": "85781011109688789",
+          "disabled": false
+        },
+        {
+          "role": "craps-menu-turn-off-bets-on-come-out-roll",
+          "text": "During Come Out",
+          "disabled": false
+        }
+      ]
+    },
+    {
+      "name": "dontcome-half-accepted",
+      "path": "research/evidence/catalog-comparison/craps-dual-odds-v1/dontcome-half-accepted.json",
+      "sha256": "026f28ff83fd79b9df1f16135c5836f0bad33c272d4673bbff5dbd0c3080a0bc",
+      "image_path": "research/evidence/catalog-comparison/craps-dual-odds-v1/dontcome-half-accepted.png",
+      "image_sha256": "8969f76fa4341623906c985020748b1149bdda84d79e15c8f42b124ef4a37c55",
+      "time_ms": 1791912480738,
+      "wallet_cents": 99900,
+      "footer_value_cents": 100,
+      "footer_semantics": "TOTAL BET",
+      "native_surviving_book": {},
+      "native_state": {
+        "puck": 5,
+        "recentResult": "\u2682\u2684",
+        "history": [
+          {}
+        ],
+        "winningChips": {},
+        "losingBetSpots": [],
+        "lastSubmittedChips": {},
+        "turnOffBets": {
+          "onComeOutRollEnabled": false,
+          "temporaryEnabled": false,
+          "onComeOutRollActive": false,
+          "temporaryActive": false,
+          "temporaryAllowedTimes": 10,
+          "temporaryAllowedIn": null
+        }
+      },
+      "roll_control": [
+        {
+          "role": "roll-history",
+          "text": "57810111096887899",
+          "disabled": false
+        },
+        {
+          "role": "craps-menu-turn-off-bets-on-come-out-roll",
+          "text": "During Come Out",
+          "disabled": false
+        }
+      ]
+    },
+    {
+      "name": "dontcome-odds-half-accepted",
+      "path": "research/evidence/catalog-comparison/craps-dual-odds-v1/dontcome-odds-half-accepted.json",
+      "sha256": "b4036bcdc0d57ffe41204e7091f09aa78594a8b1686fb28da97219423e6efdec",
+      "image_path": "research/evidence/catalog-comparison/craps-dual-odds-v1/dontcome-odds-half-accepted.png",
+      "image_sha256": "bf7bc5e24da9ade54567a13236fda5aa561bd3dda2f38cc520eed2b34d8c1480",
+      "time_ms": 1791912523743,
+      "wallet_cents": 99800,
+      "footer_value_cents": 200,
+      "footer_semantics": "TOTAL BET",
+      "native_surviving_book": {
+        "DontCome5": 0.5,
+        "Come5": 0.5
+      },
+      "native_state": {
+        "puck": "off",
+        "result": {
+          "value": "\u2680\u2683"
+        },
+        "recentResult": "\u2680\u2683",
+        "history": [
+          {
+            "DontCome5": 0.5,
+            "Come5": 0.5
+          }
+        ],
+        "winningChips": {},
+        "losingBetSpots": [],
+        "lastSubmittedChips": {
+          "Come": 0.5,
+          "DontCome": 0.5
+        },
+        "turnOffBets": {
+          "onComeOutRollEnabled": false,
+          "temporaryEnabled": false,
+          "onComeOutRollActive": false,
+          "temporaryActive": false,
+          "temporaryAllowedTimes": 10,
+          "temporaryAllowedIn": null
+        }
+      },
+      "roll_control": [
+        {
+          "role": "roll-history",
+          "text": "85781011109688789",
+          "disabled": false
+        },
+        {
+          "role": "craps-menu-turn-off-bets-on-come-out-roll",
+          "text": "During Come Out",
+          "disabled": false
+        }
+      ]
+    },
+    {
+      "name": "final-observed-state",
+      "path": "research/evidence/catalog-comparison/craps-dual-odds-v1/final-observed-state.json",
+      "sha256": "b8cfbfe624d1f1b8948e35cf276c29e09116096dec7631634ea4249e6d02dcab",
+      "image_path": "research/evidence/catalog-comparison/craps-dual-odds-v1/final-observed-state.png",
+      "image_sha256": "36e0064dc327b792599c47c8d1ed7d98eadc98fc519e85dfeb4a23c50056c96f",
+      "time_ms": 1791912687931,
+      "wallet_cents": 99900,
+      "footer_value_cents": 225,
+      "footer_semantics": "LAST WIN",
+      "native_surviving_book": {},
+      "native_state": {
+        "puck": 9,
+        "result": {
+          "value": "\u2681\u2682"
+        },
+        "recentResult": "\u2681\u2682",
+        "history": [
+          {}
+        ],
+        "winningChips": {
+          "Come5": 1,
+          "ComeOdds5": 1.25
+        },
+        "losingBetSpots": [
+          "DontCome5",
+          "DontComeOdds5"
+        ],
+        "lastSubmittedChips": {
+          "DontCome5": 0.5,
+          "Come5": 0.5,
+          "ComeOdds5": 0.5,
+          "DontComeOdds5": 0.5
+        },
+        "turnOffBets": {
+          "onComeOutRollEnabled": false,
+          "temporaryEnabled": false,
+          "onComeOutRollActive": false,
+          "temporaryActive": false,
+          "temporaryAllowedTimes": 10,
+          "temporaryAllowedIn": null
+        }
+      },
+      "roll_control": [
+        {
+          "role": "roll-history",
+          "text": "411958578101110968",
+          "disabled": false
+        },
+        {
+          "role": "craps-menu-turn-off-bets-on-come-out-roll",
+          "text": "During Come Out",
+          "disabled": false
+        }
+      ]
+    },
+    {
+      "name": "ordinary-entry",
+      "path": "research/evidence/catalog-comparison/craps-dual-odds-v1/ordinary-entry.json",
+      "sha256": "368f36b748962d0b79f25d91c26e375471d40706b47c408cc6b2af6cab3d89c2",
+      "image_path": "research/evidence/catalog-comparison/craps-dual-odds-v1/ordinary-entry.png",
+      "image_sha256": "f592764ad8f30cdd7fd46ee44507c24d5386a99ce70fd5409e7719524cbf8503",
+      "time_ms": 1791912471150,
+      "wallet_cents": 100000,
+      "footer_value_cents": 0,
+      "footer_semantics": "TOTAL BET",
+      "native_surviving_book": {},
+      "native_state": {
+        "puck": 5,
+        "recentResult": "\u2682\u2684",
+        "history": [
+          {}
+        ],
+        "winningChips": {},
+        "losingBetSpots": [],
+        "lastSubmittedChips": {},
+        "turnOffBets": {
+          "onComeOutRollEnabled": false,
+          "temporaryEnabled": false,
+          "onComeOutRollActive": false,
+          "temporaryActive": false,
+          "temporaryAllowedTimes": 10,
+          "temporaryAllowedIn": null
+        }
+      },
+      "roll_control": [
+        {
+          "role": "roll-history",
+          "text": "57810111096887899",
+          "disabled": false
+        },
+        {
+          "role": "craps-menu-turn-off-bets-on-come-out-roll",
+          "text": "During Come Out",
+          "disabled": false
+        }
+      ]
+    },
+    {
+      "name": "ownpoint-odds-followup-1-fresh-result",
+      "path": "research/evidence/catalog-comparison/craps-dual-odds-v1/ownpoint-odds-followup-1-fresh-result.json",
+      "sha256": "4941864801addcf506ac8d4374acde306351bb709578e28a2f6513d35b898f91",
+      "image_path": "research/evidence/catalog-comparison/craps-dual-odds-v1/ownpoint-odds-followup-1-fresh-result.png",
+      "image_sha256": "2479574eadb9d4083e6969496a9b28a7ee13236dc8a486ba1e99fbca7aabfa02",
+      "time_ms": 1791912525811,
+      "wallet_cents": 99800,
+      "footer_value_cents": 200,
+      "footer_semantics": "TOTAL BET",
+      "native_surviving_book": {
+        "DontCome5": 0.5,
+        "DontComeOdds5": 0.5,
+        "Come5": 0.5,
+        "ComeOdds5": 0.5
+      },
+      "native_state": {
+        "puck": 9,
+        "result": {
+          "value": "\u2682\u2685"
+        },
+        "recentResult": "\u2682\u2685",
+        "history": [
+          {
+            "DontCome5": 0.5,
+            "DontComeOdds5": 0.5,
+            "Come5": 0.5,
+            "ComeOdds5": 0.5
+          }
+        ],
+        "winningChips": {},
+        "losingBetSpots": [],
+        "lastSubmittedChips": {
+          "DontCome5": 0.5,
+          "Come5": 0.5,
+          "ComeOdds5": 0.5,
+          "DontComeOdds5": 0.5
+        },
+        "turnOffBets": {
+          "onComeOutRollEnabled": false,
+          "temporaryEnabled": false,
+          "onComeOutRollActive": false,
+          "temporaryActive": false,
+          "temporaryAllowedTimes": 10,
+          "temporaryAllowedIn": null
+        }
+      },
+      "roll_control": [
+        {
+          "role": "roll-history",
+          "text": "85781011109688789",
+          "disabled": false
+        },
+        {
+          "role": "craps-menu-turn-off-bets-on-come-out-roll",
+          "text": "During Come Out",
+          "disabled": false
+        }
+      ]
+    },
+    {
+      "name": "ownpoint-odds-followup-1-late-restored",
+      "path": "research/evidence/catalog-comparison/craps-dual-odds-v1/ownpoint-odds-followup-1-late-restored.json",
+      "sha256": "cbba0cec917ede22eff5dcab563c05ba79a0800ffbefcc858b35bc2171ab7c0d",
+      "image_path": "research/evidence/catalog-comparison/craps-dual-odds-v1/ownpoint-odds-followup-1-late-restored.png",
+      "image_sha256": "b988bb07235001f31b4ec306f88ed216c7fc632c5accfd187d467f1d906fe435",
+      "time_ms": 1791912563942,
+      "wallet_cents": 99800,
+      "footer_value_cents": 200,
+      "footer_semantics": "TOTAL BET",
+      "native_surviving_book": {
+        "DontCome5": 0.5,
+        "DontComeOdds5": 0.5,
+        "Come5": 0.5,
+        "ComeOdds5": 0.5
+      },
+      "native_state": {
+        "puck": 9,
+        "result": {
+          "value": "\u2682\u2685"
+        },
+        "recentResult": "\u2682\u2685",
+        "history": [
+          {
+            "DontCome5": 0.5,
+            "DontComeOdds5": 0.5,
+            "Come5": 0.5,
+            "ComeOdds5": 0.5
+          }
+        ],
+        "winningChips": {},
+        "losingBetSpots": [],
+        "lastSubmittedChips": {
+          "DontCome5": 0.5,
+          "Come5": 0.5,
+          "ComeOdds5": 0.5,
+          "DontComeOdds5": 0.5
+        },
+        "turnOffBets": {
+          "onComeOutRollEnabled": false,
+          "temporaryEnabled": false,
+          "onComeOutRollActive": false,
+          "temporaryActive": false,
+          "temporaryAllowedTimes": 10,
+          "temporaryAllowedIn": null
+        }
+      },
+      "roll_control": [
+        {
+          "role": "roll-history",
+          "text": "58578101110968878",
+          "disabled": false
+        },
+        {
+          "role": "craps-menu-turn-off-bets-on-come-out-roll",
+          "text": "During Come Out",
+          "disabled": false
+        }
+      ]
+    },
+    {
+      "name": "ownpoint-odds-followup-1-restored",
+      "path": "research/evidence/catalog-comparison/craps-dual-odds-v1/ownpoint-odds-followup-1-restored.json",
+      "sha256": "5d7a865097c088b1b727d5ab8d10eacad1a118ec0c77e3398d2f571b23c8bfb0",
+      "image_path": "research/evidence/catalog-comparison/craps-dual-odds-v1/ownpoint-odds-followup-1-restored.png",
+      "image_sha256": "6c9275bb98d70939e6a5e38d1c4dfdc995412022d2599118e236ff5eec21849c",
+      "time_ms": 1791912533174,
+      "wallet_cents": 99800,
+      "footer_value_cents": 200,
+      "footer_semantics": "TOTAL BET",
+      "native_surviving_book": {
+        "DontCome5": 0.5,
+        "DontComeOdds5": 0.5,
+        "Come5": 0.5,
+        "ComeOdds5": 0.5
+      },
+      "native_state": {
+        "puck": 9,
+        "result": {
+          "value": "\u2682\u2685"
+        },
+        "recentResult": "\u2682\u2685",
+        "history": [
+          {
+            "DontCome5": 0.5,
+            "DontComeOdds5": 0.5,
+            "Come5": 0.5,
+            "ComeOdds5": 0.5
+          }
+        ],
+        "winningChips": {},
+        "losingBetSpots": [],
+        "lastSubmittedChips": {
+          "DontCome5": 0.5,
+          "Come5": 0.5,
+          "ComeOdds5": 0.5,
+          "DontComeOdds5": 0.5
+        },
+        "turnOffBets": {
+          "onComeOutRollEnabled": false,
+          "temporaryEnabled": false,
+          "onComeOutRollActive": false,
+          "temporaryActive": false,
+          "temporaryAllowedTimes": 10,
+          "temporaryAllowedIn": null
+        }
+      },
+      "roll_control": [
+        {
+          "role": "roll-history",
+          "text": "58578101110968878",
+          "disabled": false
+        },
+        {
+          "role": "craps-menu-turn-off-bets-on-come-out-roll",
+          "text": "During Come Out",
+          "disabled": false
+        }
+      ]
+    },
+    {
+      "name": "ownpoint-odds-followup-2-fresh-result",
+      "path": "research/evidence/catalog-comparison/craps-dual-odds-v1/ownpoint-odds-followup-2-fresh-result.json",
+      "sha256": "d9fa3cd573cf24101d1f0e4c6364ac916402da87c13cafb17326741aeff72cff",
+      "image_path": "research/evidence/catalog-comparison/craps-dual-odds-v1/ownpoint-odds-followup-2-fresh-result.png",
+      "image_sha256": "e324da296480671da77fced23d52821ccff4a9dc9bc215af0bc8a89ebff5413c",
+      "time_ms": 1791912566268,
+      "wallet_cents": 99800,
+      "footer_value_cents": 200,
+      "footer_semantics": "TOTAL BET",
+      "native_surviving_book": {
+        "DontCome5": 0.5,
+        "DontComeOdds5": 0.5,
+        "Come5": 0.5,
+        "ComeOdds5": 0.5
+      },
+      "native_state": {
+        "puck": 9,
+        "result": {
+          "value": "\u2684\u2685"
+        },
+        "recentResult": "\u2684\u2685",
+        "history": [
+          {
+            "DontCome5": 0.5,
+            "DontComeOdds5": 0.5,
+            "Come5": 0.5,
+            "ComeOdds5": 0.5
+          }
+        ],
+        "winningChips": {},
+        "losingBetSpots": [],
+        "lastSubmittedChips": {
+          "DontCome5": 0.5,
+          "Come5": 0.5,
+          "ComeOdds5": 0.5,
+          "DontComeOdds5": 0.5
+        },
+        "turnOffBets": {
+          "onComeOutRollEnabled": false,
+          "temporaryEnabled": false,
+          "onComeOutRollActive": false,
+          "temporaryActive": false,
+          "temporaryAllowedTimes": 10,
+          "temporaryAllowedIn": null
+        }
+      },
+      "roll_control": [
+        {
+          "role": "roll-history",
+          "text": "58578101110968878",
+          "disabled": false
+        },
+        {
+          "role": "craps-menu-turn-off-bets-on-come-out-roll",
+          "text": "During Come Out",
+          "disabled": false
+        }
+      ]
+    },
+    {
+      "name": "ownpoint-odds-followup-2-late-restored",
+      "path": "research/evidence/catalog-comparison/craps-dual-odds-v1/ownpoint-odds-followup-2-late-restored.json",
+      "sha256": "175184f282d80e6255c53dc4ba25de6fdbfa581b32258ade957c8456c40148a0",
+      "image_path": "research/evidence/catalog-comparison/craps-dual-odds-v1/ownpoint-odds-followup-2-late-restored.png",
+      "image_sha256": "b1b8a6eee4a254bfb3d1dfd5f103a180537107d724ae72896560d34bb524962f",
+      "time_ms": 1791912604843,
+      "wallet_cents": 99800,
+      "footer_value_cents": 200,
+      "footer_semantics": "TOTAL BET",
+      "native_surviving_book": {
+        "DontCome5": 0.5,
+        "DontComeOdds5": 0.5,
+        "Come5": 0.5,
+        "ComeOdds5": 0.5
+      },
+      "native_state": {
+        "puck": 9,
+        "result": {
+          "value": "\u2684\u2685"
+        },
+        "recentResult": "\u2684\u2685",
+        "history": [
+          {
+            "DontCome5": 0.5,
+            "DontComeOdds5": 0.5,
+            "Come5": 0.5,
+            "ComeOdds5": 0.5
+          }
+        ],
+        "winningChips": {},
+        "losingBetSpots": [],
+        "lastSubmittedChips": {
+          "DontCome5": 0.5,
+          "Come5": 0.5,
+          "ComeOdds5": 0.5,
+          "DontComeOdds5": 0.5
+        },
+        "turnOffBets": {
+          "onComeOutRollEnabled": false,
+          "temporaryEnabled": false,
+          "onComeOutRollActive": false,
+          "temporaryActive": false,
+          "temporaryAllowedTimes": 10,
+          "temporaryAllowedIn": null
+        }
+      },
+      "roll_control": [
+        {
+          "role": "roll-history",
+          "text": "95857810111096887",
+          "disabled": false
+        },
+        {
+          "role": "craps-menu-turn-off-bets-on-come-out-roll",
+          "text": "During Come Out",
+          "disabled": false
+        }
+      ]
+    },
+    {
+      "name": "ownpoint-odds-followup-2-restored",
+      "path": "research/evidence/catalog-comparison/craps-dual-odds-v1/ownpoint-odds-followup-2-restored.json",
+      "sha256": "88a4abe2194e87b2eec12ed008f8662cd6b0b9538e63161d81bf5057754e2858",
+      "image_path": "research/evidence/catalog-comparison/craps-dual-odds-v1/ownpoint-odds-followup-2-restored.png",
+      "image_sha256": "5240c97730bac874a7bb8edee39fa649860585fdccbf2104d217bde7f475d17f",
+      "time_ms": 1791912573815,
+      "wallet_cents": 99800,
+      "footer_value_cents": 200,
+      "footer_semantics": "TOTAL BET",
+      "native_surviving_book": {
+        "DontCome5": 0.5,
+        "DontComeOdds5": 0.5,
+        "Come5": 0.5,
+        "ComeOdds5": 0.5
+      },
+      "native_state": {
+        "puck": 9,
+        "result": {
+          "value": "\u2684\u2685"
+        },
+        "recentResult": "\u2684\u2685",
+        "history": [
+          {
+            "DontCome5": 0.5,
+            "DontComeOdds5": 0.5,
+            "Come5": 0.5,
+            "ComeOdds5": 0.5
+          }
+        ],
+        "winningChips": {},
+        "losingBetSpots": [],
+        "lastSubmittedChips": {
+          "DontCome5": 0.5,
+          "Come5": 0.5,
+          "ComeOdds5": 0.5,
+          "DontComeOdds5": 0.5
+        },
+        "turnOffBets": {
+          "onComeOutRollEnabled": false,
+          "temporaryEnabled": false,
+          "onComeOutRollActive": false,
+          "temporaryActive": false,
+          "temporaryAllowedTimes": 10,
+          "temporaryAllowedIn": null
+        }
+      },
+      "roll_control": [
+        {
+          "role": "roll-history",
+          "text": "95857810111096887",
+          "disabled": false
+        },
+        {
+          "role": "craps-menu-turn-off-bets-on-come-out-roll",
+          "text": "During Come Out",
+          "disabled": false
+        }
+      ]
+    },
+    {
+      "name": "ownpoint-odds-followup-3-fresh-result",
+      "path": "research/evidence/catalog-comparison/craps-dual-odds-v1/ownpoint-odds-followup-3-fresh-result.json",
+      "sha256": "5bf1d951e8cad33920468a69d5789a41fe39e40e33ff487be6c5e92647fb9460",
+      "image_path": "research/evidence/catalog-comparison/craps-dual-odds-v1/ownpoint-odds-followup-3-fresh-result.png",
+      "image_sha256": "1ba225f7aab606e28390fcdd15fc939f569e69b6297999d43d8df77106873424",
+      "time_ms": 1791912606930,
+      "wallet_cents": 99800,
+      "footer_value_cents": 200,
+      "footer_semantics": "TOTAL BET",
+      "native_surviving_book": {
+        "DontCome5": 0.5,
+        "DontComeOdds5": 0.5,
+        "Come5": 0.5,
+        "ComeOdds5": 0.5
+      },
+      "native_state": {
+        "puck": 9,
+        "result": {
+          "value": "\u2680\u2682"
+        },
+        "recentResult": "\u2680\u2682",
+        "history": [
+          {
+            "DontCome5": 0.5,
+            "DontComeOdds5": 0.5,
+            "Come5": 0.5,
+            "ComeOdds5": 0.5
+          }
+        ],
+        "winningChips": {},
+        "losingBetSpots": [],
+        "lastSubmittedChips": {
+          "DontCome5": 0.5,
+          "Come5": 0.5,
+          "ComeOdds5": 0.5,
+          "DontComeOdds5": 0.5
+        },
+        "turnOffBets": {
+          "onComeOutRollEnabled": false,
+          "temporaryEnabled": false,
+          "onComeOutRollActive": false,
+          "temporaryActive": false,
+          "temporaryAllowedTimes": 10,
+          "temporaryAllowedIn": null
+        }
+      },
+      "roll_control": [
+        {
+          "role": "roll-history",
+          "text": "95857810111096887",
+          "disabled": false
+        },
+        {
+          "role": "craps-menu-turn-off-bets-on-come-out-roll",
+          "text": "During Come Out",
+          "disabled": false
+        }
+      ]
+    },
+    {
+      "name": "ownpoint-odds-followup-3-late-restored",
+      "path": "research/evidence/catalog-comparison/craps-dual-odds-v1/ownpoint-odds-followup-3-late-restored.json",
+      "sha256": "e86490182440c58c4c80cdfde7f41689ef4689656ba6527414bf554a6054a628",
+      "image_path": "research/evidence/catalog-comparison/craps-dual-odds-v1/ownpoint-odds-followup-3-late-restored.png",
+      "image_sha256": "e0be65afabc66fc5990bf70b929e1997dedd67493e94c25f4030edd812394650",
+      "time_ms": 1791912645657,
+      "wallet_cents": 99800,
+      "footer_value_cents": 200,
+      "footer_semantics": "TOTAL BET",
+      "native_surviving_book": {
+        "DontCome5": 0.5,
+        "DontComeOdds5": 0.5,
+        "Come5": 0.5,
+        "ComeOdds5": 0.5
+      },
+      "native_state": {
+        "puck": 9,
+        "result": {
+          "value": "\u2680\u2682"
+        },
+        "recentResult": "\u2680\u2682",
+        "history": [
+          {
+            "DontCome5": 0.5,
+            "DontComeOdds5": 0.5,
+            "Come5": 0.5,
+            "ComeOdds5": 0.5
+          }
+        ],
+        "winningChips": {},
+        "losingBetSpots": [],
+        "lastSubmittedChips": {
+          "DontCome5": 0.5,
+          "Come5": 0.5,
+          "ComeOdds5": 0.5,
+          "DontComeOdds5": 0.5
+        },
+        "turnOffBets": {
+          "onComeOutRollEnabled": false,
+          "temporaryEnabled": false,
+          "onComeOutRollActive": false,
+          "temporaryActive": false,
+          "temporaryAllowedTimes": 10,
+          "temporaryAllowedIn": null
+        }
+      },
+      "roll_control": [
+        {
+          "role": "roll-history",
+          "text": "119585781011109688",
+          "disabled": false
+        },
+        {
+          "role": "craps-menu-turn-off-bets-on-come-out-roll",
+          "text": "During Come Out",
+          "disabled": false
+        }
+      ]
+    },
+    {
+      "name": "ownpoint-odds-followup-3-restored",
+      "path": "research/evidence/catalog-comparison/craps-dual-odds-v1/ownpoint-odds-followup-3-restored.json",
+      "sha256": "f263f9e6cb972658cf89d6b6fbbacca0d09142f8edbab107d2d5cc765f130d44",
+      "image_path": "research/evidence/catalog-comparison/craps-dual-odds-v1/ownpoint-odds-followup-3-restored.png",
+      "image_sha256": "4b26656a64e8aa9a7c9b7787b0d3464b329fa39c45cffd54f9b7a78d2f50e832",
+      "time_ms": 1791912614522,
+      "wallet_cents": 99800,
+      "footer_value_cents": 200,
+      "footer_semantics": "TOTAL BET",
+      "native_surviving_book": {
+        "DontCome5": 0.5,
+        "DontComeOdds5": 0.5,
+        "Come5": 0.5,
+        "ComeOdds5": 0.5
+      },
+      "native_state": {
+        "puck": 9,
+        "result": {
+          "value": "\u2680\u2682"
+        },
+        "recentResult": "\u2680\u2682",
+        "history": [
+          {
+            "DontCome5": 0.5,
+            "DontComeOdds5": 0.5,
+            "Come5": 0.5,
+            "ComeOdds5": 0.5
+          }
+        ],
+        "winningChips": {},
+        "losingBetSpots": [],
+        "lastSubmittedChips": {
+          "DontCome5": 0.5,
+          "Come5": 0.5,
+          "ComeOdds5": 0.5,
+          "DontComeOdds5": 0.5
+        },
+        "turnOffBets": {
+          "onComeOutRollEnabled": false,
+          "temporaryEnabled": false,
+          "onComeOutRollActive": false,
+          "temporaryActive": false,
+          "temporaryAllowedTimes": 10,
+          "temporaryAllowedIn": null
+        }
+      },
+      "roll_control": [
+        {
+          "role": "roll-history",
+          "text": "119585781011109688",
+          "disabled": false
+        },
+        {
+          "role": "craps-menu-turn-off-bets-on-come-out-roll",
+          "text": "During Come Out",
+          "disabled": false
+        }
+      ]
+    },
+    {
+      "name": "ownpoint-odds-followup-4-fresh-result",
+      "path": "research/evidence/catalog-comparison/craps-dual-odds-v1/ownpoint-odds-followup-4-fresh-result.json",
+      "sha256": "10f0b2eab8aca4f1d4a312e8ec8892a2da53a1b0dec4ed3be82558cf4c602fa6",
+      "image_path": "research/evidence/catalog-comparison/craps-dual-odds-v1/ownpoint-odds-followup-4-fresh-result.png",
+      "image_sha256": "2672e53033f1c315dbfb9d3fdc12fb1502f149db7840ecd6d76d86287e71eafd",
+      "time_ms": 1791912648258,
+      "wallet_cents": 99800,
+      "footer_value_cents": 200,
+      "footer_semantics": "TOTAL BET",
+      "native_surviving_book": {},
+      "native_state": {
+        "puck": 9,
+        "result": {
+          "value": "\u2681\u2682"
+        },
+        "recentResult": "\u2681\u2682",
+        "history": [
+          {}
+        ],
+        "winningChips": {
+          "Come5": 1,
+          "ComeOdds5": 1.25
+        },
+        "losingBetSpots": [
+          "DontCome5",
+          "DontComeOdds5"
+        ],
+        "lastSubmittedChips": {
+          "DontCome5": 0.5,
+          "Come5": 0.5,
+          "ComeOdds5": 0.5,
+          "DontComeOdds5": 0.5
+        },
+        "turnOffBets": {
+          "onComeOutRollEnabled": false,
+          "temporaryEnabled": false,
+          "onComeOutRollActive": false,
+          "temporaryActive": false,
+          "temporaryAllowedTimes": 10,
+          "temporaryAllowedIn": null
+        }
+      },
+      "roll_control": [
+        {
+          "role": "roll-history",
+          "text": "119585781011109688",
+          "disabled": false
+        },
+        {
+          "role": "craps-menu-turn-off-bets-on-come-out-roll",
+          "text": "During Come Out",
+          "disabled": false
+        }
+      ]
+    },
+    {
+      "name": "ownpoint-odds-followup-4-late-restored",
+      "path": "research/evidence/catalog-comparison/craps-dual-odds-v1/ownpoint-odds-followup-4-late-restored.json",
+      "sha256": "78fd3993816202f57c819f237fe5f17d80c6536f8e8a69d0eead51c7fd921818",
+      "image_path": "research/evidence/catalog-comparison/craps-dual-odds-v1/ownpoint-odds-followup-4-late-restored.png",
+      "image_sha256": "36e0064dc327b792599c47c8d1ed7d98eadc98fc519e85dfeb4a23c50056c96f",
+      "time_ms": 1791912686757,
+      "wallet_cents": 99900,
+      "footer_value_cents": 225,
+      "footer_semantics": "LAST WIN",
+      "native_surviving_book": {},
+      "native_state": {
+        "puck": 9,
+        "result": {
+          "value": "\u2681\u2682"
+        },
+        "recentResult": "\u2681\u2682",
+        "history": [
+          {}
+        ],
+        "winningChips": {
+          "Come5": 1,
+          "ComeOdds5": 1.25
+        },
+        "losingBetSpots": [
+          "DontCome5",
+          "DontComeOdds5"
+        ],
+        "lastSubmittedChips": {
+          "DontCome5": 0.5,
+          "Come5": 0.5,
+          "ComeOdds5": 0.5,
+          "DontComeOdds5": 0.5
+        },
+        "turnOffBets": {
+          "onComeOutRollEnabled": false,
+          "temporaryEnabled": false,
+          "onComeOutRollActive": false,
+          "temporaryActive": false,
+          "temporaryAllowedTimes": 10,
+          "temporaryAllowedIn": null
+        }
+      },
+      "roll_control": [
+        {
+          "role": "roll-history",
+          "text": "411958578101110968",
+          "disabled": false
+        },
+        {
+          "role": "craps-menu-turn-off-bets-on-come-out-roll",
+          "text": "During Come Out",
+          "disabled": false
+        }
+      ]
+    },
+    {
+      "name": "ownpoint-odds-followup-4-restored",
+      "path": "research/evidence/catalog-comparison/craps-dual-odds-v1/ownpoint-odds-followup-4-restored.json",
+      "sha256": "9ddb2f6b1fbafdeb46c658154aea9d121b715229099c66b95bcb23f840fe1c6e",
+      "image_path": "research/evidence/catalog-comparison/craps-dual-odds-v1/ownpoint-odds-followup-4-restored.png",
+      "image_sha256": "e46b7ddb9b267b5a290026b6dd70dae90ec5d55ab87ff05d62d1cd9b55e15f99",
+      "time_ms": 1791912655964,
+      "wallet_cents": 99900,
+      "footer_value_cents": 225,
+      "footer_semantics": "LAST WIN",
+      "native_surviving_book": {},
+      "native_state": {
+        "puck": 9,
+        "result": {
+          "value": "\u2681\u2682"
+        },
+        "recentResult": "\u2681\u2682",
+        "history": [
+          {}
+        ],
+        "winningChips": {
+          "Come5": 1,
+          "ComeOdds5": 1.25
+        },
+        "losingBetSpots": [
+          "DontCome5",
+          "DontComeOdds5"
+        ],
+        "lastSubmittedChips": {
+          "DontCome5": 0.5,
+          "Come5": 0.5,
+          "ComeOdds5": 0.5,
+          "DontComeOdds5": 0.5
+        },
+        "turnOffBets": {
+          "onComeOutRollEnabled": false,
+          "temporaryEnabled": false,
+          "onComeOutRollActive": false,
+          "temporaryActive": false,
+          "temporaryAllowedTimes": 10,
+          "temporaryAllowedIn": null
+        }
+      },
+      "roll_control": [
+        {
+          "role": "roll-history",
+          "text": "411958578101110968",
+          "disabled": false
+        },
+        {
+          "role": "craps-menu-turn-off-bets-on-come-out-roll",
+          "text": "During Come Out",
+          "disabled": false
+        }
+      ]
+    }
+  ],
+  "actual_loaded_sources": [
+    {
+      "status": 200,
+      "file": "cdn/59b2406635e793f6af8b485ff4fe9965520ec6b533b5041a114ee459f06efccf.js",
+      "bytes": 7785,
+      "sha256": "59b2406635e793f6af8b485ff4fe9965520ec6b533b5041a114ee459f06efccf",
+      "producer": "passive Network.getResponseBody",
+      "url": {
+        "origin": "https://static.egcdn.com",
+        "path": "/frontend/evo/r2/js/promotions.e30f678f.js"
+      }
+    },
+    {
+      "status": 200,
+      "file": "cdn/59b2406635e793f6af8b485ff4fe9965520ec6b533b5041a114ee459f06efccf.js",
+      "bytes": 7785,
+      "sha256": "59b2406635e793f6af8b485ff4fe9965520ec6b533b5041a114ee459f06efccf",
+      "producer": "passive Network.getResponseBody",
+      "url": {
+        "origin": "https://static.egcdn.com",
+        "path": "/frontend/evo/r2/js/promotions.e30f678f.js"
+      }
+    },
+    {
+      "status": 200,
+      "file": "cdn/a57b74f55a170666160f3b7ae0dabebbed974a4420aeace9d5482b7690b5fd43.js",
+      "bytes": 407535,
+      "sha256": "a57b74f55a170666160f3b7ae0dabebbed974a4420aeace9d5482b7690b5fd43",
+      "producer": "passive Network.getResponseBody",
+      "url": {
+        "origin": "https://static.egcdn.com",
+        "path": "/frontend/evo/r2/js/vendor.86bf9fe6.js"
+      }
+    },
+    {
+      "status": 200,
+      "file": "cdn/a57b74f55a170666160f3b7ae0dabebbed974a4420aeace9d5482b7690b5fd43.js",
+      "bytes": 407535,
+      "sha256": "a57b74f55a170666160f3b7ae0dabebbed974a4420aeace9d5482b7690b5fd43",
+      "producer": "passive Network.getResponseBody",
+      "url": {
+        "origin": "https://static.egcdn.com",
+        "path": "/frontend/evo/r2/js/vendor.86bf9fe6.js"
+      }
+    },
+    {
+      "status": 200,
+      "file": "cdn/0542bf2c99ab5fd345c6ac886261f98dcbc5f05e78babbafff9b019ae05cf2a1.js",
+      "bytes": 2518167,
+      "sha256": "0542bf2c99ab5fd345c6ac886261f98dcbc5f05e78babbafff9b019ae05cf2a1",
+      "producer": "passive Network.getResponseBody",
+      "url": {
+        "origin": "https://static.egcdn.com",
+        "path": "/frontend/evo/r2/js/commons.03ff498a.js"
+      }
+    },
+    {
+      "status": 200,
+      "file": "cdn/0542bf2c99ab5fd345c6ac886261f98dcbc5f05e78babbafff9b019ae05cf2a1.js",
+      "bytes": 2518167,
+      "sha256": "0542bf2c99ab5fd345c6ac886261f98dcbc5f05e78babbafff9b019ae05cf2a1",
+      "producer": "passive Network.getResponseBody",
+      "url": {
+        "origin": "https://static.egcdn.com",
+        "path": "/frontend/evo/r2/js/commons.03ff498a.js"
+      }
+    },
+    {
+      "status": 200,
+      "file": "cdn/3746b8f0ddd6ee878d1855d2ac34d49d0cd39c52f86fcad89e74bc8b22863284.js",
+      "bytes": 257415,
+      "sha256": "3746b8f0ddd6ee878d1855d2ac34d49d0cd39c52f86fcad89e74bc8b22863284",
+      "producer": "passive Network.getResponseBody",
+      "url": {
+        "origin": "https://static.egcdn.com",
+        "path": "/frontend/sound-tech/ecas-distribution/provider.3746b8f0.js"
+      }
+    },
+    {
+      "status": 200,
+      "file": "cdn/7978b174d8bd6140b020819de2e81ed880bd35c11f8fbd8b9d69ae205a28f458.js",
+      "bytes": 1408200,
+      "sha256": "7978b174d8bd6140b020819de2e81ed880bd35c11f8fbd8b9d69ae205a28f458",
+      "producer": "passive Network.getResponseBody",
+      "url": {
+        "origin": "https://static.egcdn.com",
+        "path": "/frontend/evo/r2/js/rngcraps.6bbff499.js"
+      }
+    },
+    {
+      "status": 200,
+      "file": "cdn/15044f6ee9b2f8d56db11fc868f69f76c5c340d88c4015800bb80a0ef33ac3f8.js",
+      "bytes": 2320216,
+      "sha256": "15044f6ee9b2f8d56db11fc868f69f76c5c340d88c4015800bb80a0ef33ac3f8",
+      "producer": "passive Network.getResponseBody",
+      "url": {
+        "origin": "https://static.egcdn.com",
+        "path": "/frontend/evo/r2/js/commons.rng.632c0937.js"
+      }
+    },
+    {
+      "status": 200,
+      "file": "cdn/dcf06950f18076a871abbf3208db17be7b0db6260d52d8223f694cb57b2dbdfa.js",
+      "bytes": 579,
+      "sha256": "dcf06950f18076a871abbf3208db17be7b0db6260d52d8223f694cb57b2dbdfa",
+      "producer": "passive Network.getResponseBody",
+      "url": {
+        "origin": "https://static.egcdn.com",
+        "path": "/frontend/evo/r2/js/484.ab189c7e.js"
+      }
+    },
+    {
+      "status": 200,
+      "file": "cdn/ff6feda2e792c6d0c73b6b47d6b955c7a497c26589e55d017582a80ad072fffa.js",
+      "bytes": 746,
+      "sha256": "ff6feda2e792c6d0c73b6b47d6b955c7a497c26589e55d017582a80ad072fffa",
+      "producer": "passive Network.getResponseBody",
+      "url": {
+        "origin": "https://static.egcdn.com",
+        "path": "/frontend/evo/r2/js/1107.06233d82.js"
+      }
+    },
+    {
+      "status": 200,
+      "file": "cdn/dd657dbe227ff57951ae3c627c020890c58f30305468297461f56f3f5cd26302.js",
+      "bytes": 3447,
+      "sha256": "dd657dbe227ff57951ae3c627c020890c58f30305468297461f56f3f5cd26302",
+      "producer": "passive Network.getResponseBody",
+      "url": {
+        "origin": "https://static.egcdn.com",
+        "path": "/frontend/evo/r2/js/380.d0ea07a0.js"
+      }
+    },
+    {
+      "status": 200,
+      "file": "cdn/efd589d111554538af94736a63f1934ca1fb661534ca6cc006eaf7dbca918863.js",
+      "bytes": 12515,
+      "sha256": "efd589d111554538af94736a63f1934ca1fb661534ca6cc006eaf7dbca918863",
+      "producer": "passive Network.getResponseBody",
+      "url": {
+        "origin": "https://static.egcdn.com",
+        "path": "/frontend/evo/r2/js/495.944ca6a6.js"
+      }
+    },
+    {
+      "status": 200,
+      "file": "cdn/c915cd15bcf5b2479ec12de816616f96cc47a98d6fbfaea00f848f49aa3fade2.js",
+      "bytes": 7520,
+      "sha256": "c915cd15bcf5b2479ec12de816616f96cc47a98d6fbfaea00f848f49aa3fade2",
+      "producer": "passive Network.getResponseBody",
+      "url": {
+        "origin": "https://static.egcdn.com",
+        "path": "/frontend/evo/r2/js/263.c844390d.js"
+      }
+    },
+    {
+      "status": 200,
+      "file": "cdn/ecdefa3d4522e816fe17649999e41e027d538f7f13f7d7bdb196a81bbb0577a0.js",
+      "bytes": 48410,
+      "sha256": "ecdefa3d4522e816fe17649999e41e027d538f7f13f7d7bdb196a81bbb0577a0",
+      "producer": "passive Network.getResponseBody",
+      "url": {
+        "origin": "https://static.egcdn.com",
+        "path": "/frontend/evo/r2/js/414.495378c5.js"
+      }
+    },
+    {
+      "status": 200,
+      "file": "cdn/97fe44f0ac8f8d9c956da29cbce3f0451a9ee6904ab7d6b68d921aff23f3ab12.js",
+      "bytes": 9903,
+      "sha256": "97fe44f0ac8f8d9c956da29cbce3f0451a9ee6904ab7d6b68d921aff23f3ab12",
+      "producer": "passive Network.getResponseBody",
+      "url": {
+        "origin": "https://static.egcdn.com",
+        "path": "/frontend/evo/r2/js/174.adf4241d.js"
+      }
+    },
+    {
+      "status": 200,
+      "file": "cdn/84246ae57d48f5228f8c62406103dda823ea2134e745478ca541a2d1f4b8a1aa.js",
+      "bytes": 241017,
+      "sha256": "84246ae57d48f5228f8c62406103dda823ea2134e745478ca541a2d1f4b8a1aa",
+      "producer": "passive Network.getResponseBody",
+      "url": {
+        "origin": "https://static.egcdn.com",
+        "path": "/frontend/evo/r2/js/671.903a66a4.js"
+      }
+    },
+    {
+      "status": 200,
+      "file": "cdn/9d12635d3fb7850589d1b963422536b025d8a4eca141647e7fbf55749b3ba3ad.js",
+      "bytes": 77110,
+      "sha256": "9d12635d3fb7850589d1b963422536b025d8a4eca141647e7fbf55749b3ba3ad",
+      "producer": "passive Network.getResponseBody",
+      "url": {
+        "origin": "https://static.egcdn.com",
+        "path": "/frontend/evo/r2/js/182.10784a39.js"
+      }
+    },
+    {
+      "status": 200,
+      "file": "cdn/a15176337883304c61a12dea05153d39ccdec18c75bfcd76923ff7d6f595f604.js",
+      "bytes": 135479,
+      "sha256": "a15176337883304c61a12dea05153d39ccdec18c75bfcd76923ff7d6f595f604",
+      "producer": "passive Network.getResponseBody",
+      "url": {
+        "origin": "https://static.egcdn.com",
+        "path": "/frontend/evo/r2/js/craps.DicePhysicsUtils.3cb0d876.js"
+      }
+    },
+    {
+      "status": 200,
+      "file": "cdn/1f93002d15a094f7c35e9f7de9dde7aab4ef73f8aceddb445678d2e1427bb4b3.js",
+      "bytes": 2486,
+      "sha256": "1f93002d15a094f7c35e9f7de9dde7aab4ef73f8aceddb445678d2e1427bb4b3",
+      "producer": "passive Network.getResponseBody",
+      "url": {
+        "origin": "https://static.egcdn.com",
+        "path": "/frontend/evo/r2/js/629.ee44791b.js"
+      }
+    },
+    {
+      "status": 200,
+      "file": "cdn/d19266f0488fab5638b101339353fa2195ed338ad60a11fcf40593eb58ffd597.js",
+      "bytes": 1097,
+      "sha256": "d19266f0488fab5638b101339353fa2195ed338ad60a11fcf40593eb58ffd597",
+      "producer": "passive Network.getResponseBody",
+      "url": {
+        "origin": "https://static.egcdn.com",
+        "path": "/frontend/evo/r2/js/1024.ce0ea1e6.js"
+      }
+    },
+    {
+      "status": 200,
+      "file": "cdn/7d14cb47cffc01a8af24144ba09380ac359a778eb6e1b33a965ca699cb10cd65.js",
+      "bytes": 1333,
+      "sha256": "7d14cb47cffc01a8af24144ba09380ac359a778eb6e1b33a965ca699cb10cd65",
+      "producer": "passive Network.getResponseBody",
+      "url": {
+        "origin": "https://static.egcdn.com",
+        "path": "/frontend/evo/r2/js/1132.3bf32205.js"
+      }
+    },
+    {
+      "status": 200,
+      "file": "cdn/43d0a9e033a320ee8edc0e94e91185724836668991c88bce9a0dc4a821047d87.js",
+      "bytes": 1032,
+      "sha256": "43d0a9e033a320ee8edc0e94e91185724836668991c88bce9a0dc4a821047d87",
+      "producer": "passive Network.getResponseBody",
+      "url": {
+        "origin": "https://static.egcdn.com",
+        "path": "/frontend/evo/r2/js/1151.c4326d9e.js"
+      }
+    },
+    {
+      "status": 200,
+      "file": "cdn/30a921f55dbfad3b9e9905ab1573af2596260bc9fb406aa5ad4bf0ed05fd30db.js",
+      "bytes": 647,
+      "sha256": "30a921f55dbfad3b9e9905ab1573af2596260bc9fb406aa5ad4bf0ed05fd30db",
+      "producer": "passive Network.getResponseBody",
+      "url": {
+        "origin": "https://static.egcdn.com",
+        "path": "/frontend/evo/r2/js/534.ae77a404.js"
+      }
+    },
+    {
+      "status": 200,
+      "file": "cdn/22fbc6e0dc238c3e97900c0de6198599f9580fa4f83e2f48cb621fafa566e9ab.js",
+      "bytes": 8901,
+      "sha256": "22fbc6e0dc238c3e97900c0de6198599f9580fa4f83e2f48cb621fafa566e9ab",
+      "producer": "passive Network.getResponseBody",
+      "url": {
+        "origin": "https://static.egcdn.com",
+        "path": "/frontend/evo/r2/js/624.5b2384db.js"
+      }
+    },
+    {
+      "status": 200,
+      "file": "cdn/6a1faeb8de99c76c6e9ab6197a7efdc7a203dc8b8ae4ae901ca3226645090e93.js",
+      "bytes": 2460,
+      "sha256": "6a1faeb8de99c76c6e9ab6197a7efdc7a203dc8b8ae4ae901ca3226645090e93",
+      "producer": "passive Network.getResponseBody",
+      "url": {
+        "origin": "https://static.egcdn.com",
+        "path": "/frontend/evo/r2/js/473.ea617176.js"
+      }
+    }
+  ],
+  "artifacts": [
+    {
+      "path": "research/evidence/catalog-comparison/craps-dual-odds-v1/binding-probe-1.json",
+      "sha256": "2ce1c822bf51c6f59ef18afd9e3e8cd9a6613a633a9a47bb6359dedc18738afa"
+    },
+    {
+      "path": "research/evidence/catalog-comparison/craps-dual-odds-v1/close-table-ready.json",
+      "sha256": "bf72cea3e34b4f880818c00af43d60ed335a8324aa8a509209cbe6d8be39f50f"
+    },
+    {
+      "path": "research/evidence/catalog-comparison/craps-dual-odds-v1/close-table-ready.png",
+      "sha256": "12de59f0b29dbcc7112af2c151ebbae35fecfcd65746c1c6394b6adef5540a26"
+    },
+    {
+      "path": "research/evidence/catalog-comparison/craps-dual-odds-v1/come-dontcome-opening-fresh-result.json",
+      "sha256": "1dc9fe0ebbf43ca144557baef902175ddb8b6b18b302506e4e80fd5f5d301950"
+    },
+    {
+      "path": "research/evidence/catalog-comparison/craps-dual-odds-v1/come-dontcome-opening-fresh-result.png",
+      "sha256": "9ee9442a66cfef2d5ec85eb4fe516045fec8eea06cfca673a4c39739bd60d045"
+    },
+    {
+      "path": "research/evidence/catalog-comparison/craps-dual-odds-v1/come-dontcome-opening-late-restored.json",
+      "sha256": "57ba6f34124162fe267b15491948496743b8d3a8c1b34546220fe36b20b3f645"
+    },
+    {
+      "path": "research/evidence/catalog-comparison/craps-dual-odds-v1/come-dontcome-opening-late-restored.png",
+      "sha256": "730c447663b16e2d938a62830a8e7313efeff5111a01dc6f9b75d8122ba4a18e"
+    },
+    {
+      "path": "research/evidence/catalog-comparison/craps-dual-odds-v1/come-dontcome-opening-restored.json",
+      "sha256": "eeb7a0816ffcc3a807c3b704144b482936c691d52cbf39cee298e0111804f86e"
+    },
+    {
+      "path": "research/evidence/catalog-comparison/craps-dual-odds-v1/come-dontcome-opening-restored.png",
+      "sha256": "1ecbd298e57a2acc1de8b348e5a5aa8324e4416721f8cf1653c410830e74f70d"
+    },
+    {
+      "path": "research/evidence/catalog-comparison/craps-dual-odds-v1/come-half-accepted.json",
+      "sha256": "b5ebf57d38de53ebd990b2d57b253e0279e5413935ad083cdb85e96889f60171"
+    },
+    {
+      "path": "research/evidence/catalog-comparison/craps-dual-odds-v1/come-half-accepted.png",
+      "sha256": "a16ade1a113ed329dafa0f2130bfa7066132480d4c0e9028c3e68824eacc8a71"
+    },
+    {
+      "path": "research/evidence/catalog-comparison/craps-dual-odds-v1/come-odds-half-accepted.json",
+      "sha256": "bf47c899fa87be7ed138a652c80328f6c603762c9afd6c3c6f9263162167abb0"
+    },
+    {
+      "path": "research/evidence/catalog-comparison/craps-dual-odds-v1/come-odds-half-accepted.png",
+      "sha256": "0d32526dc3e312a818dd5a8692bf8ab79d81f535914ebb737d8e1e58edbcc236"
+    },
+    {
+      "path": "research/evidence/catalog-comparison/craps-dual-odds-v1/contexts.json",
+      "sha256": "44b1ca0fe52d3e162766ce104331f66c0d5693f0f43bca38723b358c4116fc71"
+    },
+    {
+      "path": "research/evidence/catalog-comparison/craps-dual-odds-v1/dontcome-half-accepted.json",
+      "sha256": "026f28ff83fd79b9df1f16135c5836f0bad33c272d4673bbff5dbd0c3080a0bc"
+    },
+    {
+      "path": "research/evidence/catalog-comparison/craps-dual-odds-v1/dontcome-half-accepted.png",
+      "sha256": "8969f76fa4341623906c985020748b1149bdda84d79e15c8f42b124ef4a37c55"
+    },
+    {
+      "path": "research/evidence/catalog-comparison/craps-dual-odds-v1/dontcome-odds-half-accepted.json",
+      "sha256": "b4036bcdc0d57ffe41204e7091f09aa78594a8b1686fb28da97219423e6efdec"
+    },
+    {
+      "path": "research/evidence/catalog-comparison/craps-dual-odds-v1/dontcome-odds-half-accepted.png",
+      "sha256": "bf7bc5e24da9ade54567a13236fda5aa561bd3dda2f38cc520eed2b34d8c1480"
+    },
+    {
+      "path": "research/evidence/catalog-comparison/craps-dual-odds-v1/driver.mjs",
+      "sha256": "0d4dd54665b85677e88688c77dc0c6e96eb05712bd06d05ff5779d387ca4831f"
+    },
+    {
+      "path": "research/evidence/catalog-comparison/craps-dual-odds-v1/final-observed-state.json",
+      "sha256": "b8cfbfe624d1f1b8948e35cf276c29e09116096dec7631634ea4249e6d02dcab"
+    },
+    {
+      "path": "research/evidence/catalog-comparison/craps-dual-odds-v1/final-observed-state.png",
+      "sha256": "36e0064dc327b792599c47c8d1ed7d98eadc98fc519e85dfeb4a23c50056c96f"
+    },
+    {
+      "path": "research/evidence/catalog-comparison/craps-dual-odds-v1/journey.json",
+      "sha256": "448b6a25b356a51e723381f400102ba6a2e763110c262d2c4fce0121184bbe89"
+    },
+    {
+      "path": "research/evidence/catalog-comparison/craps-dual-odds-v1/network.json",
+      "sha256": "4a946abf2ce2f8d325c484ab3f03ddb71993f4763c7f6a0515c9c5ada1f1c1fa"
+    },
+    {
+      "path": "research/evidence/catalog-comparison/craps-dual-odds-v1/ordinary-entry.json",
+      "sha256": "368f36b748962d0b79f25d91c26e375471d40706b47c408cc6b2af6cab3d89c2"
+    },
+    {
+      "path": "research/evidence/catalog-comparison/craps-dual-odds-v1/ordinary-entry.png",
+      "sha256": "f592764ad8f30cdd7fd46ee44507c24d5386a99ce70fd5409e7719524cbf8503"
+    },
+    {
+      "path": "research/evidence/catalog-comparison/craps-dual-odds-v1/ownership.json",
+      "sha256": "97569c91b16f9e1b21f8dd14fdfe08594f01cba02d1f4856ca39d4a83d19d41d"
+    },
+    {
+      "path": "research/evidence/catalog-comparison/craps-dual-odds-v1/ownpoint-odds-followup-1-fresh-result.json",
+      "sha256": "4941864801addcf506ac8d4374acde306351bb709578e28a2f6513d35b898f91"
+    },
+    {
+      "path": "research/evidence/catalog-comparison/craps-dual-odds-v1/ownpoint-odds-followup-1-fresh-result.png",
+      "sha256": "2479574eadb9d4083e6969496a9b28a7ee13236dc8a486ba1e99fbca7aabfa02"
+    },
+    {
+      "path": "research/evidence/catalog-comparison/craps-dual-odds-v1/ownpoint-odds-followup-1-late-restored.json",
+      "sha256": "cbba0cec917ede22eff5dcab563c05ba79a0800ffbefcc858b35bc2171ab7c0d"
+    },
+    {
+      "path": "research/evidence/catalog-comparison/craps-dual-odds-v1/ownpoint-odds-followup-1-late-restored.png",
+      "sha256": "b988bb07235001f31b4ec306f88ed216c7fc632c5accfd187d467f1d906fe435"
+    },
+    {
+      "path": "research/evidence/catalog-comparison/craps-dual-odds-v1/ownpoint-odds-followup-1-restored.json",
+      "sha256": "5d7a865097c088b1b727d5ab8d10eacad1a118ec0c77e3398d2f571b23c8bfb0"
+    },
+    {
+      "path": "research/evidence/catalog-comparison/craps-dual-odds-v1/ownpoint-odds-followup-1-restored.png",
+      "sha256": "6c9275bb98d70939e6a5e38d1c4dfdc995412022d2599118e236ff5eec21849c"
+    },
+    {
+      "path": "research/evidence/catalog-comparison/craps-dual-odds-v1/ownpoint-odds-followup-2-fresh-result.json",
+      "sha256": "d9fa3cd573cf24101d1f0e4c6364ac916402da87c13cafb17326741aeff72cff"
+    },
+    {
+      "path": "research/evidence/catalog-comparison/craps-dual-odds-v1/ownpoint-odds-followup-2-fresh-result.png",
+      "sha256": "e324da296480671da77fced23d52821ccff4a9dc9bc215af0bc8a89ebff5413c"
+    },
+    {
+      "path": "research/evidence/catalog-comparison/craps-dual-odds-v1/ownpoint-odds-followup-2-late-restored.json",
+      "sha256": "175184f282d80e6255c53dc4ba25de6fdbfa581b32258ade957c8456c40148a0"
+    },
+    {
+      "path": "research/evidence/catalog-comparison/craps-dual-odds-v1/ownpoint-odds-followup-2-late-restored.png",
+      "sha256": "b1b8a6eee4a254bfb3d1dfd5f103a180537107d724ae72896560d34bb524962f"
+    },
+    {
+      "path": "research/evidence/catalog-comparison/craps-dual-odds-v1/ownpoint-odds-followup-2-restored.json",
+      "sha256": "88a4abe2194e87b2eec12ed008f8662cd6b0b9538e63161d81bf5057754e2858"
+    },
+    {
+      "path": "research/evidence/catalog-comparison/craps-dual-odds-v1/ownpoint-odds-followup-2-restored.png",
+      "sha256": "5240c97730bac874a7bb8edee39fa649860585fdccbf2104d217bde7f475d17f"
+    },
+    {
+      "path": "research/evidence/catalog-comparison/craps-dual-odds-v1/ownpoint-odds-followup-3-fresh-result.json",
+      "sha256": "5bf1d951e8cad33920468a69d5789a41fe39e40e33ff487be6c5e92647fb9460"
+    },
+    {
+      "path": "research/evidence/catalog-comparison/craps-dual-odds-v1/ownpoint-odds-followup-3-fresh-result.png",
+      "sha256": "1ba225f7aab606e28390fcdd15fc939f569e69b6297999d43d8df77106873424"
+    },
+    {
+      "path": "research/evidence/catalog-comparison/craps-dual-odds-v1/ownpoint-odds-followup-3-late-restored.json",
+      "sha256": "e86490182440c58c4c80cdfde7f41689ef4689656ba6527414bf554a6054a628"
+    },
+    {
+      "path": "research/evidence/catalog-comparison/craps-dual-odds-v1/ownpoint-odds-followup-3-late-restored.png",
+      "sha256": "e0be65afabc66fc5990bf70b929e1997dedd67493e94c25f4030edd812394650"
+    },
+    {
+      "path": "research/evidence/catalog-comparison/craps-dual-odds-v1/ownpoint-odds-followup-3-restored.json",
+      "sha256": "f263f9e6cb972658cf89d6b6fbbacca0d09142f8edbab107d2d5cc765f130d44"
+    },
+    {
+      "path": "research/evidence/catalog-comparison/craps-dual-odds-v1/ownpoint-odds-followup-3-restored.png",
+      "sha256": "4b26656a64e8aa9a7c9b7787b0d3464b329fa39c45cffd54f9b7a78d2f50e832"
+    },
+    {
+      "path": "research/evidence/catalog-comparison/craps-dual-odds-v1/ownpoint-odds-followup-4-fresh-result.json",
+      "sha256": "10f0b2eab8aca4f1d4a312e8ec8892a2da53a1b0dec4ed3be82558cf4c602fa6"
+    },
+    {
+      "path": "research/evidence/catalog-comparison/craps-dual-odds-v1/ownpoint-odds-followup-4-fresh-result.png",
+      "sha256": "2672e53033f1c315dbfb9d3fdc12fb1502f149db7840ecd6d76d86287e71eafd"
+    },
+    {
+      "path": "research/evidence/catalog-comparison/craps-dual-odds-v1/ownpoint-odds-followup-4-late-restored.json",
+      "sha256": "78fd3993816202f57c819f237fe5f17d80c6536f8e8a69d0eead51c7fd921818"
+    },
+    {
+      "path": "research/evidence/catalog-comparison/craps-dual-odds-v1/ownpoint-odds-followup-4-late-restored.png",
+      "sha256": "36e0064dc327b792599c47c8d1ed7d98eadc98fc519e85dfeb4a23c50056c96f"
+    },
+    {
+      "path": "research/evidence/catalog-comparison/craps-dual-odds-v1/ownpoint-odds-followup-4-restored.json",
+      "sha256": "9ddb2f6b1fbafdeb46c658154aea9d121b715229099c66b95bcb23f840fe1c6e"
+    },
+    {
+      "path": "research/evidence/catalog-comparison/craps-dual-odds-v1/ownpoint-odds-followup-4-restored.png",
+      "sha256": "e46b7ddb9b267b5a290026b6dd70dae90ec5d55ab87ff05d62d1cd9b55e15f99"
+    },
+    {
+      "path": "research/evidence/catalog-comparison/craps-dual-odds-v1/recording.json",
+      "sha256": "09229dd98c3a2aa71228293a41251689d88a8a013c59d0784df9f6c6430c2002"
+    },
+    {
+      "path": "research/evidence/catalog-comparison/craps-dual-odds-v1/run.py",
+      "sha256": "ce85eb6b1fae9d29ad3fe84b22c41bdb1e409d3eab48ca013c63f51960bce905"
+    },
+    {
+      "path": "research/evidence/catalog-comparison/craps-dual-odds-v1/runner-result.json",
+      "sha256": "4700799f0bb00336c071d37314e83f11af85dbdb0e4ef7290b55385cc4e06ab6"
+    }
+  ],
+  "limitations": [
+    "EveryNthFrame2 timestamped samples, not uninterrupted video or certified source cadence",
+    "Final server balance version9=100025 arrives19.123s after fresh result; final visible wallet remains99900 even after this update. Full visible restoration is unresolved",
+    "Only50c attached Come5/DC5 odds; no winning lay odds or fractional rounding witness",
+    "No DontPass/PassOdds canvas branch executed; manual shooting remains deferred",
+    "No inheritance from historical795c3bbe or other configs; historicalAUD-006 remains unresolved"
+  ]
+}

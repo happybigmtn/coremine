@@ -1,0 +1,13 @@
+# Builder slice, 2026-10-22, on the merged Codex source (before the fix in statistics.rs).
+# cargo test -p edge-table-server --test lightning_baccarat_statistics
+test the_shoe_counts_tally_the_roads_coups_by_side ... FAILED
+test roads_stop_at_a_reopened_table_whose_shoe_shares_the_number ... FAILED
+thread 'the_shoe_counts_tally_the_roads_coups_by_side' panicked at crates/edge-table-server/tests/lightning_baccarat_statistics.rs:117:5:
+assertion `left == right` failed
+  left: Null
+ right: Object {"banker": Number(1), "coups": Number(4), "player": Number(1), "tie": Number(2)}
+thread 'roads_stop_at_a_reopened_table_whose_shoe_shares_the_number' panicked at crates/edge-table-server/tests/lightning_baccarat_statistics.rs:109:5:
+assertion `left == right` failed
+  left: String("banker")
+ right: "player"
+test result: FAILED. 10 passed; 2 failed; 0 ignored; 0 measured; 0 filtered out

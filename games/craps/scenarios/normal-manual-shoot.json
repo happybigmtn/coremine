@@ -1,0 +1,32 @@
+{
+  "id": "normal-manual-shoot-v2",
+  "mode": "normal-demo",
+  "actions": [
+    {
+      "id": "table-hover",
+      "kind": "hover",
+      "x": 0.55,
+      "y": 0.92,
+      "ms": 3500
+    },
+    {
+      "id": "press-drag-release",
+      "kind": "drag",
+      "x": 0.735,
+      "y": 0.865,
+      "to_x": 0.62,
+      "to_y": 0.25,
+      "duration_ms": 750
+    },
+    {
+      "id": "manual-reveal",
+      "kind": "wait",
+      "ms": 5500
+    },
+    {
+      "id": "manual-final",
+      "kind": "wait",
+      "ms": 10000
+    }
+  ]
+}

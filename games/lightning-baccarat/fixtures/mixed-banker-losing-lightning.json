@@ -1,0 +1,68 @@
+{
+  "schema_version": 1,
+  "game_id": "lightning-baccarat",
+  "fixture_id": "mixed-banker-losing-lightning",
+  "observation_mode": "normal-demo",
+  "initial_balance_cents": 99890,
+  "initial_round": 24,
+  "book": {
+    "player": 100,
+    "banker": 100,
+    "tie": 100,
+    "player_pair": 100,
+    "banker_pair": 100
+  },
+  "round": {
+    "hand": {
+      "player": [
+        {
+          "rank": 1,
+          "suit": 0
+        },
+        {
+          "rank": 12,
+          "suit": 0
+        }
+      ],
+      "banker": [
+        {
+          "rank": 1,
+          "suit": 3
+        },
+        {
+          "rank": 7,
+          "suit": 2
+        }
+      ],
+      "winner": "Banker",
+      "natural": true
+    },
+    "lightning": [
+      {
+        "card": {
+          "rank": 12,
+          "suit": 0
+        },
+        "multiplier": 4
+      },
+      {
+        "card": {
+          "rank": 13,
+          "suit": 3
+        },
+        "multiplier": 3
+      },
+      {
+        "card": {
+          "rank": 1,
+          "suit": 0
+        },
+        "multiplier": 3
+      }
+    ]
+  },
+  "after_place_balance_cents": 99290,
+  "gross_cents": 195,
+  "settled_balance_cents": 99485,
+  "initial_cards_dealt": 128
+}

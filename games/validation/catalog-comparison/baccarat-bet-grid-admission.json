@@ -1,0 +1,1058 @@
+{
+  "schema_version": 1,
+  "game_id": "baccarat",
+  "git_state": "All347 guarded Git blobs and working bytes match implementation commit",
+  "binary_sha256": "fee70b0e959b6d50672ddbd970feb03e84a65de241f3f51663020bd46d3b1d42",
+  "predecessor_binary_sha256": "5df18361f673d5b0544674c0ced1af02262cfdb7d6b1325ad1f06df51db0e0b9",
+  "guarded_input_count": 347,
+  "source_and_tests_digest": "a17940e70aced6797b0ff384952fea11966400d3d3b535039dac5301bdca1157",
+  "tests": {
+    "named_passes": 297,
+    "commands": [
+      {
+        "command": "cargo test --locked --offline",
+        "exit_code": 0,
+        "retained_log": "research/evidence/terminal/baccarat-bet-grid-v2/cargo-test.log",
+        "log_sha256": "93c8c0a4f8d7e335e659f6e216549731529511239cbd9e38345f1b58955b679f"
+      },
+      {
+        "command": "cargo clippy --locked --offline --all-targets --all-features -- -D warnings",
+        "exit_code": 0,
+        "retained_log": "research/evidence/terminal/baccarat-bet-grid-v2/clippy.log",
+        "log_sha256": "f3a90048ba85a5e864f8a8073c8222b571ef54cd51b8b37b5a3d5e166a54ed4b"
+      },
+      {
+        "command": "cargo build --locked --offline",
+        "exit_code": 0,
+        "retained_log": "research/evidence/terminal/baccarat-bet-grid-v2/build.log",
+        "log_sha256": "a11a1de8037a032bda7e33f88e31dc898d0129cfe94956add639cd289d2ce985"
+      }
+    ]
+  },
+  "native": {
+    "fresh_REA_processes": 36,
+    "fresh_semantic_checkpoints": 243,
+    "actual_SGR_readbacks": 20,
+    "companion_PNGs": 20,
+    "fresh_kernel_TTY_cases": 48
+  },
+  "additional_comparisons": {
+    "fresh_current_captures": 4,
+    "REA_comparisons": 4,
+    "finite_money_checks": 18,
+    "result": "changed output; money checks pass",
+    "evidence": {
+      "path": "research/evidence/terminal/baccarat-bet-grid-v2/comparison-admission.json",
+      "sha256": "e02b9fbd1a562c01c57757bbac407c4098fc9c6049f148dd1e2e5c363639fb74"
+    }
+  },
+  "source_reference": {
+    "path": "games/validation/catalog-comparison/baccarat-g-ten-targets-evidence.json",
+    "sha256": "184cdbc267270a3a179553df8ba7cdfac78bfce264d0ed9486ae1f5b0b5e44bb"
+  },
+  "source_rounds_added": 0,
+  "source_cases_added": 0,
+  "completion_states": {
+    "capture": "Unchanged G52/214 independent source cases;162 open; no new source round",
+    "specification": "Source 4/3/3 topology mapped; perspective/camera/cadence/burn/denomination/unseen branches open",
+    "terminal_validation": "297 tests;36 fresh journeys/243 checkpoints/20 SGR/48 TTY;4 additional REA comparisons/18 money checks",
+    "engine_integration": "Deferred; all eleven full reference packs remain partial; no later economics/onchain changes"
+  },
+  "review": {
+    "path": "games/validation/catalog-comparison/baccarat-bet-grid-review.json",
+    "sha256": "bc09ec123803962db91371edb656a915080b56dee0e330da10d362a6fdc9b547"
+  },
+  "mapping": "../../../docs/baccarat-bet-grid.md",
+  "retained_artifacts": [
+    {
+      "path": "research/evidence/terminal/baccarat-bet-grid-v2/REA-comparison-132-normal.json",
+      "sha256": "7ad7e4aec3a40996598273fe94abbd79392a2b44cf1014bd364263f9817925b5"
+    },
+    {
+      "path": "research/evidence/terminal/baccarat-bet-grid-v2/REA-comparison-132-reduced.json",
+      "sha256": "bb54159136a108448b9b27584fed5a67c2703efa1d45c2f51d991d3f0c8b36b3"
+    },
+    {
+      "path": "research/evidence/terminal/baccarat-bet-grid-v2/REA-comparison-64-normal.json",
+      "sha256": "2ac1f9aa3b4188eec6563b001ec5c326a15bae0647fad2b6736c7b1fee0d52bd"
+    },
+    {
+      "path": "research/evidence/terminal/baccarat-bet-grid-v2/REA-comparison-64-reduced.json",
+      "sha256": "397ddb4968553264857f36c926c7faca00c0cd851fc22616d55260e78547993d"
+    },
+    {
+      "path": "research/evidence/terminal/baccarat-bet-grid-v2/REA-compatible-comparison-132-normal.json",
+      "sha256": "43052fd7677f142b96a3476c63e3d8fa9ae96647ca9ffa4aeb0ee7056a716eeb"
+    },
+    {
+      "path": "research/evidence/terminal/baccarat-bet-grid-v2/REA-compatible-comparison-132-reduced.json",
+      "sha256": "6155325d8168cfc9b2b5978495a81dee1e55091fab1a966328577c6822a957ed"
+    },
+    {
+      "path": "research/evidence/terminal/baccarat-bet-grid-v2/REA-compatible-comparison-64-normal.json",
+      "sha256": "3d9040fff4b181d876921ea740f01ff54088849fa241d4e7abafd01c25a5a82b"
+    },
+    {
+      "path": "research/evidence/terminal/baccarat-bet-grid-v2/REA-compatible-comparison-64-reduced.json",
+      "sha256": "b0b0c60faa8b9ab51225a9de4c0c1f42370c26a8ad794febc0bf8ed51bbf91ef"
+    },
+    {
+      "path": "research/evidence/terminal/baccarat-bet-grid-v2/actual-color-cells-132-normal-bonus-receipt.json",
+      "sha256": "d46695fc2969a74a64193b793f2171df256195bb6a7280a7a185715cd9e9e7aa"
+    },
+    {
+      "path": "research/evidence/terminal/baccarat-bet-grid-v2/actual-color-cells-132-normal-bonus-receipt.png",
+      "sha256": "920aa5a37fe8a53316e00a65c6da4283e991c9038229202e66013e9ee4762807"
+    },
+    {
+      "path": "research/evidence/terminal/baccarat-bet-grid-v2/actual-color-cells-132-normal-collecting.json",
+      "sha256": "a7faab5f588a5c088fb59abec3d45b2b7c2a4ff97ce9ca24a3bd43509d6d6732"
+    },
+    {
+      "path": "research/evidence/terminal/baccarat-bet-grid-v2/actual-color-cells-132-normal-collecting.png",
+      "sha256": "196ab9887b738b31e66f75ee1e2feeeaa4246392ec0fc3eccd8fc06081049771"
+    },
+    {
+      "path": "research/evidence/terminal/baccarat-bet-grid-v2/actual-color-cells-132-normal-public.json",
+      "sha256": "11b1acd961b9fddb61bc2e57f0a5d7ec0947a51ba5d05234eb526c584f27b12b"
+    },
+    {
+      "path": "research/evidence/terminal/baccarat-bet-grid-v2/actual-color-cells-132-normal-public.png",
+      "sha256": "22a15fd56ceee5124c3dcd9a82d85aa7dc8af06463194b2ddfb1d27eb3738600"
+    },
+    {
+      "path": "research/evidence/terminal/baccarat-bet-grid-v2/actual-color-cells-132-normal-receipt.json",
+      "sha256": "56a3f7b6ca4b4beb699a49c5bc07f3437b27c7ef54a8ccbdd0ca5660dad39877"
+    },
+    {
+      "path": "research/evidence/terminal/baccarat-bet-grid-v2/actual-color-cells-132-normal-receipt.png",
+      "sha256": "7dca4fe5f97b1e48e0e221dec3757eea5926aff7c65d98cb439c95b52d838f71"
+    },
+    {
+      "path": "research/evidence/terminal/baccarat-bet-grid-v2/actual-color-cells-132-normal-settled.json",
+      "sha256": "748152ca4ef2dcd0a78dda93e90dae8d69cfaca79b1171a98045d87bba6426c7"
+    },
+    {
+      "path": "research/evidence/terminal/baccarat-bet-grid-v2/actual-color-cells-132-normal-settled.png",
+      "sha256": "cafde7e15186aed33fde440fdfca5b2e9a20235731bfe795f9e5a267cd099af4"
+    },
+    {
+      "path": "research/evidence/terminal/baccarat-bet-grid-v2/actual-color-cells-132-normal-stake.json",
+      "sha256": "f7df0cf063da66d2c3c2a6148a293b800bccbf9a3083ee46636106b9a6919d26"
+    },
+    {
+      "path": "research/evidence/terminal/baccarat-bet-grid-v2/actual-color-cells-132-normal-stake.png",
+      "sha256": "c6b0a63867ae1259c78911b7af0b1640b2358030586d6d3bb4810caeea31ecf3"
+    },
+    {
+      "path": "research/evidence/terminal/baccarat-bet-grid-v2/actual-color-cells-132-reduced-bonus-receipt.json",
+      "sha256": "59fda4db8671bc88a75cf1986c6b684714d2ca9228a212390eda23444dd75e62"
+    },
+    {
+      "path": "research/evidence/terminal/baccarat-bet-grid-v2/actual-color-cells-132-reduced-bonus-receipt.png",
+      "sha256": "920aa5a37fe8a53316e00a65c6da4283e991c9038229202e66013e9ee4762807"
+    },
+    {
+      "path": "research/evidence/terminal/baccarat-bet-grid-v2/actual-color-cells-132-reduced-receipt.json",
+      "sha256": "e6b2f3ca44772da1d61d7b49cf129a7177cf8aaa42fceac369c679202b6db323"
+    },
+    {
+      "path": "research/evidence/terminal/baccarat-bet-grid-v2/actual-color-cells-132-reduced-receipt.png",
+      "sha256": "7dca4fe5f97b1e48e0e221dec3757eea5926aff7c65d98cb439c95b52d838f71"
+    },
+    {
+      "path": "research/evidence/terminal/baccarat-bet-grid-v2/actual-color-cells-132-reduced-settled.json",
+      "sha256": "3bb0a4dff7c6b4a43c8a9b686e899539a58100a36ba8af1e3693cc7dff54ed8f"
+    },
+    {
+      "path": "research/evidence/terminal/baccarat-bet-grid-v2/actual-color-cells-132-reduced-settled.png",
+      "sha256": "cafde7e15186aed33fde440fdfca5b2e9a20235731bfe795f9e5a267cd099af4"
+    },
+    {
+      "path": "research/evidence/terminal/baccarat-bet-grid-v2/actual-color-cells-132-reduced-stake.json",
+      "sha256": "66314fadcb3a31e44e1867defd3932b5fa088078974196dd3e8cc445841ee669"
+    },
+    {
+      "path": "research/evidence/terminal/baccarat-bet-grid-v2/actual-color-cells-132-reduced-stake.png",
+      "sha256": "c6b0a63867ae1259c78911b7af0b1640b2358030586d6d3bb4810caeea31ecf3"
+    },
+    {
+      "path": "research/evidence/terminal/baccarat-bet-grid-v2/actual-color-cells-64-normal-bonus-receipt.json",
+      "sha256": "ef376b9ef92426d1654ec3c639c5be5b317a9aef0f9bee4d62e2b50967d9f48a"
+    },
+    {
+      "path": "research/evidence/terminal/baccarat-bet-grid-v2/actual-color-cells-64-normal-bonus-receipt.png",
+      "sha256": "295be114b46524614dc78152c9b5941c1f594b5cc393fa7106f61280b45a325b"
+    },
+    {
+      "path": "research/evidence/terminal/baccarat-bet-grid-v2/actual-color-cells-64-normal-collecting.json",
+      "sha256": "45f9a7f2e492518a4b04b76b7cfbbbb1fb2d30ee4a2044902175e51d190bd49c"
+    },
+    {
+      "path": "research/evidence/terminal/baccarat-bet-grid-v2/actual-color-cells-64-normal-collecting.png",
+      "sha256": "3880532ff3ce3251b2dae77932f171e4c1ce13274b883d93d17d2b5bae854adb"
+    },
+    {
+      "path": "research/evidence/terminal/baccarat-bet-grid-v2/actual-color-cells-64-normal-public.json",
+      "sha256": "79be37b19827113fac7cb386f3df4691bc45789f1037bf8110427435b8e6d260"
+    },
+    {
+      "path": "research/evidence/terminal/baccarat-bet-grid-v2/actual-color-cells-64-normal-public.png",
+      "sha256": "69e2ceaeddefbea31db5d7a308c8d7410d23ca7b4572f11063d621b2c116124c"
+    },
+    {
+      "path": "research/evidence/terminal/baccarat-bet-grid-v2/actual-color-cells-64-normal-receipt.json",
+      "sha256": "af600e4479b8d8204a0d74e46679f53bc906f2019f40565a2a2462ecd56ecde9"
+    },
+    {
+      "path": "research/evidence/terminal/baccarat-bet-grid-v2/actual-color-cells-64-normal-receipt.png",
+      "sha256": "f3261341cb33b7de02beeb5645f5d249b6c7c1000d3d7beb9314e8e584a04f33"
+    },
+    {
+      "path": "research/evidence/terminal/baccarat-bet-grid-v2/actual-color-cells-64-normal-settled.json",
+      "sha256": "f0ed5dfdf6b5085b441de378d24e22e31a52a366a9823b75d623978f8b788342"
+    },
+    {
+      "path": "research/evidence/terminal/baccarat-bet-grid-v2/actual-color-cells-64-normal-settled.png",
+      "sha256": "0d17cac400e2a12246e4d77cd87a6a9f87c844c774302975e06c18e464efaba4"
+    },
+    {
+      "path": "research/evidence/terminal/baccarat-bet-grid-v2/actual-color-cells-64-normal-stake.json",
+      "sha256": "dd20287176c3d3dee08a6f7b9c70bc036696d74731e71eef921c4dbc1ea54c05"
+    },
+    {
+      "path": "research/evidence/terminal/baccarat-bet-grid-v2/actual-color-cells-64-normal-stake.png",
+      "sha256": "7af6bbeb957364e9882dccbfc7af5fe8d9b288773deea9c92f573ef604f7c926"
+    },
+    {
+      "path": "research/evidence/terminal/baccarat-bet-grid-v2/actual-color-cells-64-reduced-bonus-receipt.json",
+      "sha256": "15982d9352996b12fde976631a01013deeb69ed5e7c9ffd43f8ef4a33ff3684a"
+    },
+    {
+      "path": "research/evidence/terminal/baccarat-bet-grid-v2/actual-color-cells-64-reduced-bonus-receipt.png",
+      "sha256": "295be114b46524614dc78152c9b5941c1f594b5cc393fa7106f61280b45a325b"
+    },
+    {
+      "path": "research/evidence/terminal/baccarat-bet-grid-v2/actual-color-cells-64-reduced-receipt.json",
+      "sha256": "54dc2550906c6beef8513b4f0df926138fe6e79995b111d2b913b1b1293c1e29"
+    },
+    {
+      "path": "research/evidence/terminal/baccarat-bet-grid-v2/actual-color-cells-64-reduced-receipt.png",
+      "sha256": "f3261341cb33b7de02beeb5645f5d249b6c7c1000d3d7beb9314e8e584a04f33"
+    },
+    {
+      "path": "research/evidence/terminal/baccarat-bet-grid-v2/actual-color-cells-64-reduced-settled.json",
+      "sha256": "727bda2f3c83b7beb0fb423aaba26ae186007d7ca882559d977731e216893678"
+    },
+    {
+      "path": "research/evidence/terminal/baccarat-bet-grid-v2/actual-color-cells-64-reduced-settled.png",
+      "sha256": "0d17cac400e2a12246e4d77cd87a6a9f87c844c774302975e06c18e464efaba4"
+    },
+    {
+      "path": "research/evidence/terminal/baccarat-bet-grid-v2/actual-color-cells-64-reduced-stake.json",
+      "sha256": "29fe6bc3b5a719ea3d512a65ccb0b5a4390f714f504135a8ca4a9802d278a2cf"
+    },
+    {
+      "path": "research/evidence/terminal/baccarat-bet-grid-v2/actual-color-cells-64-reduced-stake.png",
+      "sha256": "7af6bbeb957364e9882dccbfc7af5fe8d9b288773deea9c92f573ef604f7c926"
+    },
+    {
+      "path": "research/evidence/terminal/baccarat-bet-grid-v2/baccarat-player-capture.command.log",
+      "sha256": "93fe47f8ff25aca90c60204c3686a945f32f49e410f598aa353ab64ee7fa8ae5"
+    },
+    {
+      "path": "research/evidence/terminal/baccarat-bet-grid-v2/baccarat-player-capture.json",
+      "sha256": "3998bd649ab03bde65aff194662aa2593d34e90eced0d675514987cd32fb37b7"
+    },
+    {
+      "path": "research/evidence/terminal/baccarat-bet-grid-v2/build.log",
+      "sha256": "a11a1de8037a032bda7e33f88e31dc898d0129cfe94956add639cd289d2ce985"
+    },
+    {
+      "path": "research/evidence/terminal/baccarat-bet-grid-v2/candidate-before.json",
+      "sha256": "2e96c61963704539d77b5e9de7104f67005b25af3a7afaf9043ff70cbbfbba0f"
+    },
+    {
+      "path": "research/evidence/terminal/baccarat-bet-grid-v2/capture.py",
+      "sha256": "a63f34729002cb67f93dd9cf9a9c91cf585d694a963ef6ae618480be868319d7"
+    },
+    {
+      "path": "research/evidence/terminal/baccarat-bet-grid-v2/cargo-test.log",
+      "sha256": "93c8c0a4f8d7e335e659f6e216549731529511239cbd9e38345f1b58955b679f"
+    },
+    {
+      "path": "research/evidence/terminal/baccarat-bet-grid-v2/clippy.log",
+      "sha256": "f3a90048ba85a5e864f8a8073c8222b571ef54cd51b8b37b5a3d5e166a54ed4b"
+    },
+    {
+      "path": "research/evidence/terminal/baccarat-bet-grid-v2/comparison-admission.json",
+      "sha256": "e02b9fbd1a562c01c57757bbac407c4098fc9c6049f148dd1e2e5c363639fb74"
+    },
+    {
+      "path": "research/evidence/terminal/baccarat-bet-grid-v2/comparison-capture-132-normal.log",
+      "sha256": "68ef73fb189827cae6457018663886708d8b79564151da9ecaf227215da42fd8"
+    },
+    {
+      "path": "research/evidence/terminal/baccarat-bet-grid-v2/comparison-capture-132-reduced.log",
+      "sha256": "2e6b86557521145aa60f6cc854b59699d493e3dd0ba66f81433ad8878f26b7ec"
+    },
+    {
+      "path": "research/evidence/terminal/baccarat-bet-grid-v2/comparison-capture-64-normal.log",
+      "sha256": "68099fb21e36d1d8fadd13bc0cb0155c96cebd74ca43b724164d6e4e3ff8f7bc"
+    },
+    {
+      "path": "research/evidence/terminal/baccarat-bet-grid-v2/comparison-capture-64-reduced.log",
+      "sha256": "0631a8a37d41b8b5d6a9d6ad0eee1c807ed8443ffdc929d3c30f128e83120a21"
+    },
+    {
+      "path": "research/evidence/terminal/baccarat-bet-grid-v2/draw_boundaries.py",
+      "sha256": "a46276ba4c7a7ee61de0b16f0c769a4aaaac9cff15ea24ddddc8641821527246"
+    },
+    {
+      "path": "research/evidence/terminal/baccarat-bet-grid-v2/four-target-admission.json",
+      "sha256": "65a87235d04b438df69042d47bb16808c7d6f28481eb69cb4438e9bd799ed7b7"
+    },
+    {
+      "path": "research/evidence/terminal/baccarat-bet-grid-v2/grid-readback.log",
+      "sha256": "8f2ffa9f477ef694de49f3d2b70e33c00acd0f47b08db9eee8265c5ebf48a155"
+    },
+    {
+      "path": "research/evidence/terminal/baccarat-bet-grid-v2/historical-full-index.json",
+      "sha256": "4a7dffaa54fa300ee68308ba35da174171086281d91bdfb10b3d3a6631981fd4"
+    },
+    {
+      "path": "research/evidence/terminal/baccarat-bet-grid-v2/independent-american-roulette-ctrl-c.ansi",
+      "sha256": "b80fea6d1c0dc1640a8b4d20d0ed82373444dde512fc63743761c8736cdec66c"
+    },
+    {
+      "path": "research/evidence/terminal/baccarat-bet-grid-v2/independent-american-roulette-quit.ansi",
+      "sha256": "3276b281cf471795d4266e18f784b2f3bbe709609edb5f92f0ce6d048736cf83"
+    },
+    {
+      "path": "research/evidence/terminal/baccarat-bet-grid-v2/independent-american-roulette-sigint.ansi",
+      "sha256": "17f9ae4144ed37106b3677e3eac7f1a4f4ea9ac84d252055f24055d2565a4f1e"
+    },
+    {
+      "path": "research/evidence/terminal/baccarat-bet-grid-v2/independent-american-roulette-sigterm.ansi",
+      "sha256": "3276b281cf471795d4266e18f784b2f3bbe709609edb5f92f0ce6d048736cf83"
+    },
+    {
+      "path": "research/evidence/terminal/baccarat-bet-grid-v2/independent-baccarat-ctrl-c.ansi",
+      "sha256": "6732f68454aabb1983f931d58087945da4cd7d2b1295d3a00f96b5bd0c8fc1c1"
+    },
+    {
+      "path": "research/evidence/terminal/baccarat-bet-grid-v2/independent-baccarat-quit.ansi",
+      "sha256": "10a1e988aef46a1267193f24697d17c69d25d1262c10c58323571a7b0057fea9"
+    },
+    {
+      "path": "research/evidence/terminal/baccarat-bet-grid-v2/independent-baccarat-sigint.ansi",
+      "sha256": "1f19bada51b539fd1874a24f674783fa30921c5d007c7902ed49cbc63862c762"
+    },
+    {
+      "path": "research/evidence/terminal/baccarat-bet-grid-v2/independent-baccarat-sigterm.ansi",
+      "sha256": "eebeb8d46fb4c8375276b993cb2472d11a9361fd300615ffe43793220656dfa0"
+    },
+    {
+      "path": "research/evidence/terminal/baccarat-bet-grid-v2/independent-blackjack-ctrl-c.ansi",
+      "sha256": "fc177813669afafcd0cb0af26931af95b920fa68f86fb6fc7c8171e30d3192c2"
+    },
+    {
+      "path": "research/evidence/terminal/baccarat-bet-grid-v2/independent-blackjack-quit.ansi",
+      "sha256": "fc177813669afafcd0cb0af26931af95b920fa68f86fb6fc7c8171e30d3192c2"
+    },
+    {
+      "path": "research/evidence/terminal/baccarat-bet-grid-v2/independent-blackjack-sigint.ansi",
+      "sha256": "fc177813669afafcd0cb0af26931af95b920fa68f86fb6fc7c8171e30d3192c2"
+    },
+    {
+      "path": "research/evidence/terminal/baccarat-bet-grid-v2/independent-blackjack-sigterm.ansi",
+      "sha256": "fa1ab04614065a801e1136ae9e7aa3f0dc3b30ee6aebc15b58d0a0826aa53492"
+    },
+    {
+      "path": "research/evidence/terminal/baccarat-bet-grid-v2/independent-craps-ctrl-c.ansi",
+      "sha256": "815670c7bb806f171d2f40f5a25b64cb49483e24a25a29afe104309186f8153f"
+    },
+    {
+      "path": "research/evidence/terminal/baccarat-bet-grid-v2/independent-craps-quit.ansi",
+      "sha256": "89347eed37b9e57827f35a7bd9c64fc91fb20625014e6e713fdeb3c88876de27"
+    },
+    {
+      "path": "research/evidence/terminal/baccarat-bet-grid-v2/independent-craps-sigint.ansi",
+      "sha256": "b4f2d904091797a1a8c4985c975eebe54b24501cc0fbdb5bbb931a58e9cbf265"
+    },
+    {
+      "path": "research/evidence/terminal/baccarat-bet-grid-v2/independent-craps-sigterm.ansi",
+      "sha256": "b4f2d904091797a1a8c4985c975eebe54b24501cc0fbdb5bbb931a58e9cbf265"
+    },
+    {
+      "path": "research/evidence/terminal/baccarat-bet-grid-v2/independent-dragon-tiger-ctrl-c.ansi",
+      "sha256": "c787884f7f33a7139fb4f7f8264805d86d39761d866bb290fefa16908f9c7160"
+    },
+    {
+      "path": "research/evidence/terminal/baccarat-bet-grid-v2/independent-dragon-tiger-quit.ansi",
+      "sha256": "b5e62580b50095796809f172325fcb882f0ec67a99bbd075d1f9e33e9f0712d7"
+    },
+    {
+      "path": "research/evidence/terminal/baccarat-bet-grid-v2/independent-dragon-tiger-sigint.ansi",
+      "sha256": "c787884f7f33a7139fb4f7f8264805d86d39761d866bb290fefa16908f9c7160"
+    },
+    {
+      "path": "research/evidence/terminal/baccarat-bet-grid-v2/independent-dragon-tiger-sigterm.ansi",
+      "sha256": "c787884f7f33a7139fb4f7f8264805d86d39761d866bb290fefa16908f9c7160"
+    },
+    {
+      "path": "research/evidence/terminal/baccarat-bet-grid-v2/independent-dream-catcher-ctrl-c.ansi",
+      "sha256": "8e65b7e590d1f265796c1e556914c24d90d6385429de746b349252ffa4963bd9"
+    },
+    {
+      "path": "research/evidence/terminal/baccarat-bet-grid-v2/independent-dream-catcher-quit.ansi",
+      "sha256": "d151d5bcc719bcab96ee51cc1816f468b07e69752f94513cd021a707fc7115d0"
+    },
+    {
+      "path": "research/evidence/terminal/baccarat-bet-grid-v2/independent-dream-catcher-sigint.ansi",
+      "sha256": "d151d5bcc719bcab96ee51cc1816f468b07e69752f94513cd021a707fc7115d0"
+    },
+    {
+      "path": "research/evidence/terminal/baccarat-bet-grid-v2/independent-dream-catcher-sigterm.ansi",
+      "sha256": "8e65b7e590d1f265796c1e556914c24d90d6385429de746b349252ffa4963bd9"
+    },
+    {
+      "path": "research/evidence/terminal/baccarat-bet-grid-v2/independent-golden-wealth-baccarat-ctrl-c.ansi",
+      "sha256": "207f0e9b1e6ea933bea9de70e123555b17e23a3c5731f80beb393824542b50ec"
+    },
+    {
+      "path": "research/evidence/terminal/baccarat-bet-grid-v2/independent-golden-wealth-baccarat-quit.ansi",
+      "sha256": "207f0e9b1e6ea933bea9de70e123555b17e23a3c5731f80beb393824542b50ec"
+    },
+    {
+      "path": "research/evidence/terminal/baccarat-bet-grid-v2/independent-golden-wealth-baccarat-sigint.ansi",
+      "sha256": "0b53a9586e6bb66c31acd3ae9f0baf0890004a8f521b4aee9a935567a377daf3"
+    },
+    {
+      "path": "research/evidence/terminal/baccarat-bet-grid-v2/independent-golden-wealth-baccarat-sigterm.ansi",
+      "sha256": "358cd3cddff46613406d7ba2c0eb9df5683464c87a07e15b668ba24d61962eb1"
+    },
+    {
+      "path": "research/evidence/terminal/baccarat-bet-grid-v2/independent-lightning-baccarat-ctrl-c.ansi",
+      "sha256": "529f0f092618ea49bd4a2a921e3dec44e027a97c4c956b0f1c9a82ab4fccb5ad"
+    },
+    {
+      "path": "research/evidence/terminal/baccarat-bet-grid-v2/independent-lightning-baccarat-quit.ansi",
+      "sha256": "d1a53a662c43b99106cf44a31b8917c5c6cd55f1acbb45a15b00ca9fc95eb433"
+    },
+    {
+      "path": "research/evidence/terminal/baccarat-bet-grid-v2/independent-lightning-baccarat-sigint.ansi",
+      "sha256": "d1a53a662c43b99106cf44a31b8917c5c6cd55f1acbb45a15b00ca9fc95eb433"
+    },
+    {
+      "path": "research/evidence/terminal/baccarat-bet-grid-v2/independent-lightning-baccarat-sigterm.ansi",
+      "sha256": "529f0f092618ea49bd4a2a921e3dec44e027a97c4c956b0f1c9a82ab4fccb5ad"
+    },
+    {
+      "path": "research/evidence/terminal/baccarat-bet-grid-v2/independent-lightning-blackjack-ctrl-c.ansi",
+      "sha256": "4ac3b96a3f8bf4056070ad0c95b1690f552660bc65d9a1d33a584819cdde9a89"
+    },
+    {
+      "path": "research/evidence/terminal/baccarat-bet-grid-v2/independent-lightning-blackjack-quit.ansi",
+      "sha256": "df72b82df24b988b0fecad2a6652e8ea98442120e56b30b46d2e2b1451e6959a"
+    },
+    {
+      "path": "research/evidence/terminal/baccarat-bet-grid-v2/independent-lightning-blackjack-sigint.ansi",
+      "sha256": "14a7aae578e75cc479b453a9ac18fd2f6fad5a8f4e26c467dad86b21eaedf88d"
+    },
+    {
+      "path": "research/evidence/terminal/baccarat-bet-grid-v2/independent-lightning-blackjack-sigterm.ansi",
+      "sha256": "4ac3b96a3f8bf4056070ad0c95b1690f552660bc65d9a1d33a584819cdde9a89"
+    },
+    {
+      "path": "research/evidence/terminal/baccarat-bet-grid-v2/independent-mega-ball-ctrl-c.ansi",
+      "sha256": "5700d587759fd88c46f175d232a10341ca59628d91f7082e94a8009ac6b8ac63"
+    },
+    {
+      "path": "research/evidence/terminal/baccarat-bet-grid-v2/independent-mega-ball-quit.ansi",
+      "sha256": "c066687492f48e6255d558b9d6b58675310a49059f7dabfeda4ec0322e02ba7d"
+    },
+    {
+      "path": "research/evidence/terminal/baccarat-bet-grid-v2/independent-mega-ball-sigint.ansi",
+      "sha256": "2875cb6e081f74a09a9f3066433c36b05f38606260d5780261ccfadc4a4da910"
+    },
+    {
+      "path": "research/evidence/terminal/baccarat-bet-grid-v2/independent-mega-ball-sigterm.ansi",
+      "sha256": "77cb9ec3922fec451521116321d858b4276f60e99f31bec5852a999e1cf1608f"
+    },
+    {
+      "path": "research/evidence/terminal/baccarat-bet-grid-v2/independent-selector-ctrl-c.ansi",
+      "sha256": "f0b0701da99b1db5d5616ab31e39696da119c52eccd4e7d8f89775b57060e4f2"
+    },
+    {
+      "path": "research/evidence/terminal/baccarat-bet-grid-v2/independent-selector-quit.ansi",
+      "sha256": "f0b0701da99b1db5d5616ab31e39696da119c52eccd4e7d8f89775b57060e4f2"
+    },
+    {
+      "path": "research/evidence/terminal/baccarat-bet-grid-v2/independent-selector-sigint.ansi",
+      "sha256": "f0b0701da99b1db5d5616ab31e39696da119c52eccd4e7d8f89775b57060e4f2"
+    },
+    {
+      "path": "research/evidence/terminal/baccarat-bet-grid-v2/independent-selector-sigterm.ansi",
+      "sha256": "f0b0701da99b1db5d5616ab31e39696da119c52eccd4e7d8f89775b57060e4f2"
+    },
+    {
+      "path": "research/evidence/terminal/baccarat-bet-grid-v2/independent-xxxtreme-lightning-roulette-ctrl-c.ansi",
+      "sha256": "2da6cb3373805eec5e439e5415de87f7f63f17a04161dbe73de37f8eed2c0ed8"
+    },
+    {
+      "path": "research/evidence/terminal/baccarat-bet-grid-v2/independent-xxxtreme-lightning-roulette-quit.ansi",
+      "sha256": "2da6cb3373805eec5e439e5415de87f7f63f17a04161dbe73de37f8eed2c0ed8"
+    },
+    {
+      "path": "research/evidence/terminal/baccarat-bet-grid-v2/independent-xxxtreme-lightning-roulette-sigint.ansi",
+      "sha256": "fe4403b2e5000c5ef91067e225ebd2316bcd521e17b5b847fb29e67499edb916"
+    },
+    {
+      "path": "research/evidence/terminal/baccarat-bet-grid-v2/independent-xxxtreme-lightning-roulette-sigterm.ansi",
+      "sha256": "fe4403b2e5000c5ef91067e225ebd2316bcd521e17b5b847fb29e67499edb916"
+    },
+    {
+      "path": "research/evidence/terminal/baccarat-bet-grid-v2/installed-capabilities.json",
+      "sha256": "33a07890b9f3a10630b3e614d263375310e1ee57ae85933fe00919f171a7b39d"
+    },
+    {
+      "path": "research/evidence/terminal/baccarat-bet-grid-v2/installed-comparison-wrapper-schema.json",
+      "sha256": "0dd76f5d5d125a5a3d6377521222f6f22c50147f6cf25910266b3be5b2389b6b"
+    },
+    {
+      "path": "research/evidence/terminal/baccarat-bet-grid-v2/installed-domain-processScenario.js",
+      "sha256": "9a97a7b24495ea1de9ef4b2532822b9ae670b5d7d8c1328d2a15a41fef126677"
+    },
+    {
+      "path": "research/evidence/terminal/baccarat-bet-grid-v2/installed-domain-schema.json",
+      "sha256": "d82b19f8b80b710d9d34375f6eed477e457bf97518b045086753a40c89224554"
+    },
+    {
+      "path": "research/evidence/terminal/baccarat-bet-grid-v2/installed-package.json",
+      "sha256": "6eb8d762ec057c872d33c6924ce04b13e4a059abd778f25f650eee51da12b1b4"
+    },
+    {
+      "path": "research/evidence/terminal/baccarat-bet-grid-v2/installed-wrapper-schema.json",
+      "sha256": "e1fcfda437031a4e574d43e5b5979dc504ba5c222be5aee39d80ced667849095"
+    },
+    {
+      "path": "research/evidence/terminal/baccarat-bet-grid-v2/kernel-tty.log",
+      "sha256": "dc3dc757f3a9a0a0c1636ad262ad59ef0ef5126ca494c9c48eace3fcf1e1f758"
+    },
+    {
+      "path": "research/evidence/terminal/baccarat-bet-grid-v2/native-baccarat-g-banker-placement-132-normal.command.log",
+      "sha256": "d4b20c005471159608eac9b2e26721be6d2ddfcb01c0413379f32fe1e8a6fc6f"
+    },
+    {
+      "path": "research/evidence/terminal/baccarat-bet-grid-v2/native-baccarat-g-banker-placement-132-normal.json",
+      "sha256": "b6b99f7ce1d3a74b07bd17b2f1d8b76df310b62cd4b088e6b255e37e56f98fca"
+    },
+    {
+      "path": "research/evidence/terminal/baccarat-bet-grid-v2/native-baccarat-g-banker-placement-132-reduced.command.log",
+      "sha256": "a0e17d81d5205b8f54de878821230645131876d7b5265275ab694adb69b7381b"
+    },
+    {
+      "path": "research/evidence/terminal/baccarat-bet-grid-v2/native-baccarat-g-banker-placement-132-reduced.json",
+      "sha256": "084903787964c12ecb2a63d2bc2186b7c9d06ab1429f15f773337a9f9b50e9f3"
+    },
+    {
+      "path": "research/evidence/terminal/baccarat-bet-grid-v2/native-baccarat-g-banker-placement-64-normal.command.log",
+      "sha256": "589f186e1fabb63cf3ebbd54ede94914a97aee2d03812b051531da6a862e7544"
+    },
+    {
+      "path": "research/evidence/terminal/baccarat-bet-grid-v2/native-baccarat-g-banker-placement-64-normal.json",
+      "sha256": "c52aaf99448b0e6437481fe6d6b2068b7bbbfa28dbb0ec957e13a624ec5dd171"
+    },
+    {
+      "path": "research/evidence/terminal/baccarat-bet-grid-v2/native-baccarat-g-banker-placement-64-reduced.command.log",
+      "sha256": "ad715b680b85c6b53d1c0f1851073030305b68442aa1536cd3e0ee8a2c85cd82"
+    },
+    {
+      "path": "research/evidence/terminal/baccarat-bet-grid-v2/native-baccarat-g-banker-placement-64-reduced.json",
+      "sha256": "718b104debaf23717f11d3e75a44785d9361a71d7cddde86fff75826e6078ef5"
+    },
+    {
+      "path": "research/evidence/terminal/baccarat-bet-grid-v2/native-baccarat-g-four-target-132-normal.command.log",
+      "sha256": "e63684073d752732fed403637e5cb0e73fbb539e472faf7d13f28c104ec79af4"
+    },
+    {
+      "path": "research/evidence/terminal/baccarat-bet-grid-v2/native-baccarat-g-four-target-132-normal.json",
+      "sha256": "7372a22fd518fd4a40b751d2b0d7b5ea7d73e72ad2c44c628009c47dc9f83f39"
+    },
+    {
+      "path": "research/evidence/terminal/baccarat-bet-grid-v2/native-baccarat-g-four-target-132-reduced.command.log",
+      "sha256": "014f53432a49ddf0907a5bfe4813a396b8303d9b61378ccbc486d67641f840aa"
+    },
+    {
+      "path": "research/evidence/terminal/baccarat-bet-grid-v2/native-baccarat-g-four-target-132-reduced.json",
+      "sha256": "8c1bd16889fd99742271b384610028ae5ea40b4dc9359ed006491a90ef383433"
+    },
+    {
+      "path": "research/evidence/terminal/baccarat-bet-grid-v2/native-baccarat-g-four-target-64-normal.command.log",
+      "sha256": "e20674eaa598d88aa7cb4a8e6b040b1863300d475c6b28a7612c5f72ce9bd39b"
+    },
+    {
+      "path": "research/evidence/terminal/baccarat-bet-grid-v2/native-baccarat-g-four-target-64-normal.json",
+      "sha256": "587afba00c0c72b9b3d396ef9bdc81cb83f460fa38e5074c5a989c1f4f0d9882"
+    },
+    {
+      "path": "research/evidence/terminal/baccarat-bet-grid-v2/native-baccarat-g-four-target-64-reduced.command.log",
+      "sha256": "5a1143db1579b50f0c35e2ca148b1c04bc98e97fadbbb19c847ecc0e18e6ac2b"
+    },
+    {
+      "path": "research/evidence/terminal/baccarat-bet-grid-v2/native-baccarat-g-four-target-64-reduced.json",
+      "sha256": "439527584faf2aed977dfae5e87ff5fdec8a06c1568407351ca0ffb5c50c8046"
+    },
+    {
+      "path": "research/evidence/terminal/baccarat-bet-grid-v2/native-baccarat-g-ten-targets-132-normal.command.log",
+      "sha256": "624fc67cc829fa16f62377ee3afad667d4396bf3ff1c1bfbca8264ec00f09c05"
+    },
+    {
+      "path": "research/evidence/terminal/baccarat-bet-grid-v2/native-baccarat-g-ten-targets-132-normal.json",
+      "sha256": "12484e416583335b05b6ebb833f40bb493678d7bf8bc84de5646febdf0afe858"
+    },
+    {
+      "path": "research/evidence/terminal/baccarat-bet-grid-v2/native-baccarat-g-ten-targets-132-reduced.command.log",
+      "sha256": "97200a6076290f609efe3a2bbb56feb8a4ea3d80a0866c10a67f9212b81e5c71"
+    },
+    {
+      "path": "research/evidence/terminal/baccarat-bet-grid-v2/native-baccarat-g-ten-targets-132-reduced.json",
+      "sha256": "4b24fdc8fad987f2098b31277b5dfbd6a97ed5753f3a4a1dacf96c50d7afd775"
+    },
+    {
+      "path": "research/evidence/terminal/baccarat-bet-grid-v2/native-baccarat-g-ten-targets-64-normal.command.log",
+      "sha256": "f033d46538e47ead34e73bb36fa24bcaf9e165ae1f9b71efb5fee151101113d3"
+    },
+    {
+      "path": "research/evidence/terminal/baccarat-bet-grid-v2/native-baccarat-g-ten-targets-64-normal.json",
+      "sha256": "677b0c1229ba7e25ff13826aeb69aa2dd390a1bc79a6486b9905ddef3857843a"
+    },
+    {
+      "path": "research/evidence/terminal/baccarat-bet-grid-v2/native-baccarat-g-ten-targets-64-reduced.command.log",
+      "sha256": "f3b0fe207a8dfd3a588e233b724b022fe0dfd94937bb3669000d59d04c31af28"
+    },
+    {
+      "path": "research/evidence/terminal/baccarat-bet-grid-v2/native-baccarat-g-ten-targets-64-reduced.json",
+      "sha256": "bb22b3431f5220ac3c7ac32e19bee4b3dd925a13152941050760df00a90f5016"
+    },
+    {
+      "path": "research/evidence/terminal/baccarat-bet-grid-v2/native-baccarat-mixed-banker-132-normal.command.log",
+      "sha256": "6b72cc4096ad649e4e135ecbe1395ca98560f1d919e53f29b8d2f4a5df87da77"
+    },
+    {
+      "path": "research/evidence/terminal/baccarat-bet-grid-v2/native-baccarat-mixed-banker-132-normal.json",
+      "sha256": "9d878c8ec9506f6ea40b706622287affa41129fbc2a6c4d0235be248e40819a0"
+    },
+    {
+      "path": "research/evidence/terminal/baccarat-bet-grid-v2/native-baccarat-mixed-banker-132-reduced.command.log",
+      "sha256": "dde78f23eab6ae2e88a77cdbbcaf1fcc2f7d81dec08d6e38616827ea43fe7f0e"
+    },
+    {
+      "path": "research/evidence/terminal/baccarat-bet-grid-v2/native-baccarat-mixed-banker-132-reduced.json",
+      "sha256": "adab0b47ca542d954c1dd8e268c32d4981cc0dfe4f5a80360211b0e42394ffff"
+    },
+    {
+      "path": "research/evidence/terminal/baccarat-bet-grid-v2/native-baccarat-mixed-banker-64-normal.command.log",
+      "sha256": "f16e2598600fb82a90454f90f6b38349e15d1817532582227343dc6f608813d1"
+    },
+    {
+      "path": "research/evidence/terminal/baccarat-bet-grid-v2/native-baccarat-mixed-banker-64-normal.json",
+      "sha256": "c6877ca0715b97cb5d31c0c474ee42942e80fb0bc83718322b167acea93837b8"
+    },
+    {
+      "path": "research/evidence/terminal/baccarat-bet-grid-v2/native-baccarat-mixed-banker-64-reduced.command.log",
+      "sha256": "e5033e6225c4ad3ca487f63650973ebf97a833ccf27acca910284b1a3cf232e7"
+    },
+    {
+      "path": "research/evidence/terminal/baccarat-bet-grid-v2/native-baccarat-mixed-banker-64-reduced.json",
+      "sha256": "21a3a1f2d35a81ec65d7b3bdab50ff22507f96f47890cb81df184feb44ebe7da"
+    },
+    {
+      "path": "research/evidence/terminal/baccarat-bet-grid-v2/native-baccarat-no-commission-132-normal.command.log",
+      "sha256": "6dbeb0252691c4980c12f71e07a958baf0170b7244d4854e4c4d73c043e03b04"
+    },
+    {
+      "path": "research/evidence/terminal/baccarat-bet-grid-v2/native-baccarat-no-commission-132-normal.json",
+      "sha256": "362c8c15b845241ff3d1abd3bef0373f48132a9999284f62cbae54ddd65c87f8"
+    },
+    {
+      "path": "research/evidence/terminal/baccarat-bet-grid-v2/native-baccarat-no-commission-132-reduced.command.log",
+      "sha256": "56cd4e25ad0c4f9ddd5a2d09016aa96ff68ecf9e338c90be09553092aef6466a"
+    },
+    {
+      "path": "research/evidence/terminal/baccarat-bet-grid-v2/native-baccarat-no-commission-132-reduced.json",
+      "sha256": "25410d596f1eb95a39b0402d5788cf1345f8cae203cbbbfb24cd8c6e22531912"
+    },
+    {
+      "path": "research/evidence/terminal/baccarat-bet-grid-v2/native-baccarat-no-commission-64-normal.command.log",
+      "sha256": "886c50ee166e23e5731488579f1ba1d23be0d6b777ccc8ccbbb321d8544c3662"
+    },
+    {
+      "path": "research/evidence/terminal/baccarat-bet-grid-v2/native-baccarat-no-commission-64-normal.json",
+      "sha256": "aa4c7be69efce4aa17601b289214605eb1d6d5f48c4aef378d51a802a9101e00"
+    },
+    {
+      "path": "research/evidence/terminal/baccarat-bet-grid-v2/native-baccarat-no-commission-64-reduced.command.log",
+      "sha256": "896cbc979c03b18434b00a170a9d83c99073f182e31047822b69746237099876"
+    },
+    {
+      "path": "research/evidence/terminal/baccarat-bet-grid-v2/native-baccarat-no-commission-64-reduced.json",
+      "sha256": "13829aa877d79aba873702a07047557212f2c90bb0709cf38e6041943fe130e6"
+    },
+    {
+      "path": "research/evidence/terminal/baccarat-bet-grid-v2/native-baccarat-ordinary-cap-132-normal.command.log",
+      "sha256": "6e7253649b86dc870a67d0440cabe93b158a29d8960b246bf268aa4e7ff9d265"
+    },
+    {
+      "path": "research/evidence/terminal/baccarat-bet-grid-v2/native-baccarat-ordinary-cap-132-normal.json",
+      "sha256": "3b722cf92bf6576fa38d88df387f3c1413ae8960dbb7a4d0129f1afc92aa1fca"
+    },
+    {
+      "path": "research/evidence/terminal/baccarat-bet-grid-v2/native-baccarat-ordinary-cap-132-reduced.command.log",
+      "sha256": "e0084ad812f5179706a0e0a31f639bf2fb7ad5e5a419d67906b61a20993cb80a"
+    },
+    {
+      "path": "research/evidence/terminal/baccarat-bet-grid-v2/native-baccarat-ordinary-cap-132-reduced.json",
+      "sha256": "bbbd76cca9e3cee8ba8d41f7a61b4c8f8ee1a6f755ab4f8aae05dd7222d10591"
+    },
+    {
+      "path": "research/evidence/terminal/baccarat-bet-grid-v2/native-baccarat-ordinary-cap-64-normal.command.log",
+      "sha256": "3223fff6969206bf54e8d06bf7ccecf16513c2c9071590d67def42c20e9eb07c"
+    },
+    {
+      "path": "research/evidence/terminal/baccarat-bet-grid-v2/native-baccarat-ordinary-cap-64-normal.json",
+      "sha256": "bd76a137894c5f6fc036c2367e5d1619a5f2091e46fcc135632a4a9a563ec1ba"
+    },
+    {
+      "path": "research/evidence/terminal/baccarat-bet-grid-v2/native-baccarat-ordinary-cap-64-reduced.command.log",
+      "sha256": "4f3a74db2d074ecf53329749f648bfd7f56bf7f58403e0a727e6d0cdadfead2c"
+    },
+    {
+      "path": "research/evidence/terminal/baccarat-bet-grid-v2/native-baccarat-ordinary-cap-64-reduced.json",
+      "sha256": "55247303557f48f9bce07506efbd21340134dbca63186459089ed3d59c675ec3"
+    },
+    {
+      "path": "research/evidence/terminal/baccarat-bet-grid-v2/native-color-readback.json",
+      "sha256": "d0c8bc0adc93e81314256688fa90f49a29b3d94a170e618d1942b8a8fd102294"
+    },
+    {
+      "path": "research/evidence/terminal/baccarat-bet-grid-v2/native-vim-american-roulette.command.log",
+      "sha256": "0d9e3eb3b531cb7b62eccc4e8075c0ed2bb3d85ed9dbd0692718e9c5f556855f"
+    },
+    {
+      "path": "research/evidence/terminal/baccarat-bet-grid-v2/native-vim-american-roulette.json",
+      "sha256": "022740a00df57a16ae8de633841f38fe9ded17c63910f5cd1c7da765275f0143"
+    },
+    {
+      "path": "research/evidence/terminal/baccarat-bet-grid-v2/native-vim-baccarat.command.log",
+      "sha256": "600aee7efb335da30538b8cb0fc0fe3e9434a2f4b164d664b9e0a9fbbc7c11e9"
+    },
+    {
+      "path": "research/evidence/terminal/baccarat-bet-grid-v2/native-vim-baccarat.json",
+      "sha256": "dc7b4592ed32cff3ef2c79a860f4e557842a04e7a5d579fa46faccd1007004df"
+    },
+    {
+      "path": "research/evidence/terminal/baccarat-bet-grid-v2/native-vim-blackjack.command.log",
+      "sha256": "df6175ddbec4284465c05f95e2cc3f09726a3bb44c3b32a713fc5e49d6b7fc46"
+    },
+    {
+      "path": "research/evidence/terminal/baccarat-bet-grid-v2/native-vim-blackjack.json",
+      "sha256": "9ad399667e2d1a9b0d085dcb77c0f596ada54eec3db5ae5c4f8d034525804c8a"
+    },
+    {
+      "path": "research/evidence/terminal/baccarat-bet-grid-v2/native-vim-craps.command.log",
+      "sha256": "b7821fac56e45637e2d05e3ac045e0f878c1f552f01d6f457d4077f78ba574fb"
+    },
+    {
+      "path": "research/evidence/terminal/baccarat-bet-grid-v2/native-vim-craps.json",
+      "sha256": "de06b8d733ad76266745730df5e3a503c910d9e9c12fea46c61faffb7bc6089f"
+    },
+    {
+      "path": "research/evidence/terminal/baccarat-bet-grid-v2/native-vim-dragon-tiger.command.log",
+      "sha256": "a7fc70bdef69a2d639f2dc7bb1822bad2370eff7629c8ee7518ea7f81e8d5f0d"
+    },
+    {
+      "path": "research/evidence/terminal/baccarat-bet-grid-v2/native-vim-dragon-tiger.json",
+      "sha256": "9c6677d5764a258fbd42fcf2da4b320ca84a98f7b518ef6f017704227e4971ec"
+    },
+    {
+      "path": "research/evidence/terminal/baccarat-bet-grid-v2/native-vim-dream-catcher.command.log",
+      "sha256": "adfb60572791e5980a197d6c9f05b08c99c71e8a0647159975dacef503b3c0f3"
+    },
+    {
+      "path": "research/evidence/terminal/baccarat-bet-grid-v2/native-vim-dream-catcher.json",
+      "sha256": "a2806d92fab353d38b4db851fff4510e74d46c8f1fdc7732afc134848c2fd981"
+    },
+    {
+      "path": "research/evidence/terminal/baccarat-bet-grid-v2/native-vim-golden-wealth-baccarat.command.log",
+      "sha256": "fb59a7f954528f4b7c0807283999d351ff16446a8523aa7113cc0cf6b339681b"
+    },
+    {
+      "path": "research/evidence/terminal/baccarat-bet-grid-v2/native-vim-golden-wealth-baccarat.json",
+      "sha256": "75329d566d9d60f76fe85bbaa6966043a827e08fd53920ce5d4c1eddf28acf53"
+    },
+    {
+      "path": "research/evidence/terminal/baccarat-bet-grid-v2/native-vim-lightning-baccarat.command.log",
+      "sha256": "0c439b8a7a36760b670b293219baac445b46f18e25d768b595df089a1bfe8753"
+    },
+    {
+      "path": "research/evidence/terminal/baccarat-bet-grid-v2/native-vim-lightning-baccarat.json",
+      "sha256": "c898311abdac8643fad684962850f99c266601ccc0de25b827ef49c6cf9528e1"
+    },
+    {
+      "path": "research/evidence/terminal/baccarat-bet-grid-v2/native-vim-lightning-blackjack.command.log",
+      "sha256": "79829df7a8469fd8c115154fd8db7eba813fef7ac4a28e353099866bf61a79a9"
+    },
+    {
+      "path": "research/evidence/terminal/baccarat-bet-grid-v2/native-vim-lightning-blackjack.json",
+      "sha256": "3fd40d00618a13607458627d31cf553cac3a0574773d21846c6f3e3f2222f7e9"
+    },
+    {
+      "path": "research/evidence/terminal/baccarat-bet-grid-v2/native-vim-mega-ball.command.log",
+      "sha256": "719b89613624531a0a5cbe691a31de41df9bfb8f457fecdbf59465027e9f8dad"
+    },
+    {
+      "path": "research/evidence/terminal/baccarat-bet-grid-v2/native-vim-mega-ball.json",
+      "sha256": "a79ed6fa6e779132e46255b3221a03a5e2850ebccacf825703d06c9cf573dfd9"
+    },
+    {
+      "path": "research/evidence/terminal/baccarat-bet-grid-v2/native-vim-xxxtreme-lightning-roulette.command.log",
+      "sha256": "e90c6ba7db66af82c783e4b26df33deff37f1c7c7ff044bda4a2e86cf1840471"
+    },
+    {
+      "path": "research/evidence/terminal/baccarat-bet-grid-v2/native-vim-xxxtreme-lightning-roulette.json",
+      "sha256": "b2910db9bcc390bf9ae5bf15c896f9d28ac733fa48a4c48de1554b1489ee378b"
+    },
+    {
+      "path": "research/evidence/terminal/baccarat-bet-grid-v2/process-commands.json",
+      "sha256": "ee4ee716de2196a742cb5ce75bf97bc41bfaca155855e97c1997ac8d948491d0"
+    },
+    {
+      "path": "research/evidence/terminal/baccarat-bet-grid-v2/publish-grid.py",
+      "sha256": "6d62ae6f812ae00120ba343299e4ddeeee599c5d3e59c27c513357b85405bbf4"
+    },
+    {
+      "path": "research/evidence/terminal/baccarat-bet-grid-v2/read-grid.mjs",
+      "sha256": "4f4999f6a58b4ff058f6f43fc6172bcd7cef8b5194963fc63a86a10dcbcbc1b4"
+    },
+    {
+      "path": "research/evidence/terminal/baccarat-bet-grid-v2/regression-admission.json",
+      "sha256": "1ca648f7d8da16a896f2ee70d62f1ab72574b35e4b9316e5979a4563e11ad8b6"
+    },
+    {
+      "path": "research/evidence/terminal/baccarat-bet-grid-v2/render-cells.py",
+      "sha256": "368725496b11496acec9beee0b4b956791fdba5403153f822207628cd05e7467"
+    },
+    {
+      "path": "research/evidence/terminal/baccarat-bet-grid-v2/rendered-image-index.json",
+      "sha256": "a54e7f48cf83dadf49507ef3731239ad0986a28b665a810ab3811d18f1940bfa"
+    },
+    {
+      "path": "research/evidence/terminal/baccarat-bet-grid-v2/scenarios/baccarat-player-capture.json",
+      "sha256": "cfb19904f4da790c229e2525ec74d4088dc7749e1a16c4a335b811cf237aee7a"
+    },
+    {
+      "path": "research/evidence/terminal/baccarat-bet-grid-v2/scenarios/native-baccarat-g-banker-placement-132-normal.json",
+      "sha256": "4f44e963568b3cdb068e7613f1bfb54f7c0f7564dce2f435fe53eb76ebd08238"
+    },
+    {
+      "path": "research/evidence/terminal/baccarat-bet-grid-v2/scenarios/native-baccarat-g-banker-placement-132-reduced.json",
+      "sha256": "0db05344b23b0760d967ff2407ec57ea70ebaa46a4ff8e2a224022c2bf243fdb"
+    },
+    {
+      "path": "research/evidence/terminal/baccarat-bet-grid-v2/scenarios/native-baccarat-g-banker-placement-64-normal.json",
+      "sha256": "1035d129d16217740fa8eedee1bf2a014ca2f305468266dd14c705bfdb6f2fb3"
+    },
+    {
+      "path": "research/evidence/terminal/baccarat-bet-grid-v2/scenarios/native-baccarat-g-banker-placement-64-reduced.json",
+      "sha256": "97299c89c2c7d6db9465cf96f639ddba804ee1cd234a6ece25c951e05ae8696e"
+    },
+    {
+      "path": "research/evidence/terminal/baccarat-bet-grid-v2/scenarios/native-baccarat-g-four-target-132-normal.json",
+      "sha256": "e00ad5df238bb0c63f351585e54aa32c8d21e18b8cca8ecfcc21f46eca915bfa"
+    },
+    {
+      "path": "research/evidence/terminal/baccarat-bet-grid-v2/scenarios/native-baccarat-g-four-target-132-reduced.json",
+      "sha256": "b5da8a81522d60e707adc38bcf053bbce954c2d3ce604c9ede12a68e0fe04334"
+    },
+    {
+      "path": "research/evidence/terminal/baccarat-bet-grid-v2/scenarios/native-baccarat-g-four-target-64-normal.json",
+      "sha256": "28e6a85006c2a4490e89761b9f4171c5a6a575569b7170c43a5472760248563e"
+    },
+    {
+      "path": "research/evidence/terminal/baccarat-bet-grid-v2/scenarios/native-baccarat-g-four-target-64-reduced.json",
+      "sha256": "8a09faeca01b42acadccd9400b797aaffc0e2f10cfc947b2ee3fac44b028d7cd"
+    },
+    {
+      "path": "research/evidence/terminal/baccarat-bet-grid-v2/scenarios/native-baccarat-g-ten-targets-132-normal.json",
+      "sha256": "5d3f3a40a55c1131fda87312a163940f2c3f929827c14633c3d9a275a0df7487"
+    },
+    {
+      "path": "research/evidence/terminal/baccarat-bet-grid-v2/scenarios/native-baccarat-g-ten-targets-132-reduced.json",
+      "sha256": "7466f502e02cf47f58f879cf44d7b9a721d77671ab408f9921780c9ee5f98d5b"
+    },
+    {
+      "path": "research/evidence/terminal/baccarat-bet-grid-v2/scenarios/native-baccarat-g-ten-targets-64-normal.json",
+      "sha256": "2e9dbdf27fa8f5df01fbd9cdca9f452f73f82ceef7b7eaefe554d0f755a7acad"
+    },
+    {
+      "path": "research/evidence/terminal/baccarat-bet-grid-v2/scenarios/native-baccarat-g-ten-targets-64-reduced.json",
+      "sha256": "203073f315aa61ea4731df1ba6353ebe6d8ac4febff6e63391f9840938bd25b8"
+    },
+    {
+      "path": "research/evidence/terminal/baccarat-bet-grid-v2/scenarios/native-baccarat-mixed-banker-132-normal.json",
+      "sha256": "67a7697cf89645174d9e06f26de3f1d7404aa5cba1575462531176896a021221"
+    },
+    {
+      "path": "research/evidence/terminal/baccarat-bet-grid-v2/scenarios/native-baccarat-mixed-banker-132-reduced.json",
+      "sha256": "518a660a400d1206340f60eb919d4f964f9ae072ea10d3c21780998aabb33f67"
+    },
+    {
+      "path": "research/evidence/terminal/baccarat-bet-grid-v2/scenarios/native-baccarat-mixed-banker-64-normal.json",
+      "sha256": "f386f7483230e46dc32df23be1ada522d02f00b84c8f3f09046eae1838ace1e5"
+    },
+    {
+      "path": "research/evidence/terminal/baccarat-bet-grid-v2/scenarios/native-baccarat-mixed-banker-64-reduced.json",
+      "sha256": "4e7569025f43ef431640b38395fdd650cd48b3437f1e7a4fe71bf2999e352333"
+    },
+    {
+      "path": "research/evidence/terminal/baccarat-bet-grid-v2/scenarios/native-baccarat-no-commission-132-normal.json",
+      "sha256": "21e9ff4b7ab14713dc04dd89acf4866a1cc866d4f91dc06a8092a2b8c22473a2"
+    },
+    {
+      "path": "research/evidence/terminal/baccarat-bet-grid-v2/scenarios/native-baccarat-no-commission-132-reduced.json",
+      "sha256": "03cd8fe7dd82f1fda94f54d9d5d61cf30ccccff49a3a1a3f58223d02fd11862e"
+    },
+    {
+      "path": "research/evidence/terminal/baccarat-bet-grid-v2/scenarios/native-baccarat-no-commission-64-normal.json",
+      "sha256": "604846fa4b879f9502c757c336c5329470debc5515739ba491bcc2574fd31a50"
+    },
+    {
+      "path": "research/evidence/terminal/baccarat-bet-grid-v2/scenarios/native-baccarat-no-commission-64-reduced.json",
+      "sha256": "b1d5666ded4832799947ee2fd0e68f10ca11ef549760c1bac431da832f96ebf4"
+    },
+    {
+      "path": "research/evidence/terminal/baccarat-bet-grid-v2/scenarios/native-baccarat-ordinary-cap-132-normal.json",
+      "sha256": "51e0e821769a483908fb1293dbc69234141081095d9b4a58715b62bf8382a821"
+    },
+    {
+      "path": "research/evidence/terminal/baccarat-bet-grid-v2/scenarios/native-baccarat-ordinary-cap-132-reduced.json",
+      "sha256": "5249d5402cf38f32e8105df1405306467ed3f3762ec8c28e3cdea6afd28f881b"
+    },
+    {
+      "path": "research/evidence/terminal/baccarat-bet-grid-v2/scenarios/native-baccarat-ordinary-cap-64-normal.json",
+      "sha256": "350186203f3d0d78abeeb6eed62a9fd8eb4d5d5412b3f6cad401c70675f99ebd"
+    },
+    {
+      "path": "research/evidence/terminal/baccarat-bet-grid-v2/scenarios/native-baccarat-ordinary-cap-64-reduced.json",
+      "sha256": "3f0f07d953984f3b8eaa44519bbeb0d4a8d25eff56d49d9f4cdcf9848f4babec"
+    },
+    {
+      "path": "research/evidence/terminal/baccarat-bet-grid-v2/scenarios/native-vim-american-roulette.json",
+      "sha256": "13e45e2974ed71396cb915e8a9b4037297c027e4b960e44857814923ad6c7187"
+    },
+    {
+      "path": "research/evidence/terminal/baccarat-bet-grid-v2/scenarios/native-vim-baccarat.json",
+      "sha256": "90413c0cb6321a066e89051caa389c2e8c25ff1d77694a14bb0761b35324e521"
+    },
+    {
+      "path": "research/evidence/terminal/baccarat-bet-grid-v2/scenarios/native-vim-blackjack.json",
+      "sha256": "6aa261bfbb5787ff2b9d8ad259cf210610b2a5e6b47e716481922a781981f3c3"
+    },
+    {
+      "path": "research/evidence/terminal/baccarat-bet-grid-v2/scenarios/native-vim-craps.json",
+      "sha256": "37ea58de426c34a26885c13f6a0dfcfd9a43185807fa09c31db0ac31c93fd79f"
+    },
+    {
+      "path": "research/evidence/terminal/baccarat-bet-grid-v2/scenarios/native-vim-dragon-tiger.json",
+      "sha256": "cfdf207e107e93ad954bb3f408cf121adae1216efa8ec00dc907a754036da0d4"
+    },
+    {
+      "path": "research/evidence/terminal/baccarat-bet-grid-v2/scenarios/native-vim-dream-catcher.json",
+      "sha256": "424e5b91695621ffa1eb21f79e9f4f330d9569128c904c0dbeb95f92ffc45f23"
+    },
+    {
+      "path": "research/evidence/terminal/baccarat-bet-grid-v2/scenarios/native-vim-golden-wealth-baccarat.json",
+      "sha256": "aa72158a27bcb41b27a88410b3e5de3071010881e6c181c7f1352b4643f39245"
+    },
+    {
+      "path": "research/evidence/terminal/baccarat-bet-grid-v2/scenarios/native-vim-lightning-baccarat.json",
+      "sha256": "3c3a27523ed7132fa4b1c67cd5573e7e4e183f33a53cb7c1c0e717a359c75076"
+    },
+    {
+      "path": "research/evidence/terminal/baccarat-bet-grid-v2/scenarios/native-vim-lightning-blackjack.json",
+      "sha256": "81d0bd50d4a76355886d88e0efafb6319e75c613323fe721b6524892e1804584"
+    },
+    {
+      "path": "research/evidence/terminal/baccarat-bet-grid-v2/scenarios/native-vim-mega-ball.json",
+      "sha256": "ec6034ff01a9f93c21e490ec3ecb8a4b453660c44db164650e0c8f361ed52b1e"
+    },
+    {
+      "path": "research/evidence/terminal/baccarat-bet-grid-v2/scenarios/native-vim-xxxtreme-lightning-roulette.json",
+      "sha256": "4ed3119d65f31b9f1210225e38f3a4f0396ffbbc4aa88937a83da074c453d895"
+    },
+    {
+      "path": "research/evidence/terminal/baccarat-bet-grid-v2/selected-regressions.json",
+      "sha256": "84b558eaa2dd2ed8d4ac3853c8923da13de5a2579cbb66c151c1c7789bff638e"
+    },
+    {
+      "path": "research/evidence/terminal/baccarat-bet-grid-v2/source-package.json",
+      "sha256": "d11b4d5e1dbfe90fe677fbad5d8c86f3c119f2829ae094574e6cd4d28513487e"
+    },
+    {
+      "path": "research/evidence/terminal/baccarat-bet-grid-v2/ten-target-admission.json",
+      "sha256": "77f0b3bf3c47537b80cd9d9ff5651b63ffe75f2b882791b4c03d86c4583a011e"
+    },
+    {
+      "path": "research/evidence/terminal/baccarat-bet-grid-v2/verify-comparisons.py",
+      "sha256": "5b6acc4ce782080365944df4b8b23226ff9f18f948b6bdc376b2b6b5b08e0bca"
+    },
+    {
+      "path": "research/evidence/terminal/baccarat-bet-grid-v2/verify-four.py",
+      "sha256": "04bff129841af69b6838c6cb2ce4526a1016907b87a5f4060c7e52bdc9d699aa"
+    },
+    {
+      "path": "research/evidence/terminal/baccarat-bet-grid-v2/verify-regressions.py",
+      "sha256": "81aa40f9a9352b6808f7c98696a246a72a20e64366e765dddbefc80bd0efe985"
+    },
+    {
+      "path": "research/evidence/terminal/baccarat-bet-grid-v2/verify-ten.py",
+      "sha256": "ed99ad1d1e17a3e4303d26a6c6ea794f9e286fbe3c61afd67e27b8baf8dcc61b"
+    },
+    {
+      "path": "research/evidence/terminal/baccarat-bet-grid-comparison-v1/native-baccarat-g-ten-targets-132-normal.json",
+      "sha256": "8b9e7da1ac7ca65180d0a7faf22f4499ed1d39da7e35b939319bb04c91ffa010"
+    },
+    {
+      "path": "research/evidence/terminal/baccarat-bet-grid-comparison-v1/native-baccarat-g-ten-targets-132-reduced.json",
+      "sha256": "27fa81f9bd9366e1470f4d5707722142353f5f81678abc31d4393ba45650c0f3"
+    },
+    {
+      "path": "research/evidence/terminal/baccarat-bet-grid-comparison-v1/native-baccarat-g-ten-targets-64-normal.json",
+      "sha256": "1eb628a341c5c95c8d5685726c358179d671d5e2bfb5dc2f3ced8e89e86af252"
+    },
+    {
+      "path": "research/evidence/terminal/baccarat-bet-grid-comparison-v1/native-baccarat-g-ten-targets-64-reduced.json",
+      "sha256": "6b4208090c99f2224fb4e674d4beb8ad92871000d9b584f7117d2806562925ca"
+    },
+    {
+      "path": "research/evidence/terminal/baccarat-bet-grid-v1/rejected-caption-review.json",
+      "sha256": "d4da2c6e379bff8dc8d1c04e8df3d16822d9a3d686d2beb0f3778df3bd7c4176"
+    },
+    {
+      "path": "research/evidence/terminal/baccarat-bet-grid-v1/candidate-before.json",
+      "sha256": "788186a67bd43b9c157f3d37e407ae524c4ee80987220a9458820f3c0210b0c0"
+    },
+    {
+      "path": "research/evidence/terminal/baccarat-bet-grid-v2/promotion.json",
+      "sha256": "6bfeb481d0d729bba637cf0e725795287cce8030c21b2ea31f7f319acf72f63f"
+    },
+    {
+      "path": "research/evidence/terminal/baccarat-bet-grid-v2/committed-guard-blobs.json",
+      "sha256": "4c69a206d4bc1c59efa20f300da99d4c38425374aa62ab3b79370e5ab9ee18ed"
+    }
+  ],
+  "REA_reconstruction_closure": "unknown; finite primary cross-medium project mapping only",
+  "implementation_commit": "0a5b2a86a1569b54e3ebb850179f4361f501f129"
+}

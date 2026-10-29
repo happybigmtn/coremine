@@ -1,0 +1,2441 @@
+{
+ "rounds": [
+  {
+   "started": 5.365900000035762,
+   "cues": {
+    "commit": 5.365900000035762,
+    "bets_closed": 5.393200000047684,
+    "charge": 5.5106000000238415,
+    "jar:0": 5.5106000000238415,
+    "jar:1": 5.567300000011921,
+    "jar:2": 5.649800000011921,
+    "jar:3": 6.246100000023842,
+    "jar:4": 6.246100000023842,
+    "jar:5": 6.246100000023842,
+    "charged": 6.701800000011921,
+    "card:hand-1/1:0": 6.701800000011921,
+    "walk:hand-1/1:1": 6.701800000011921,
+    "card:dealer:0": 7.071300000011921,
+    "card:hand-1/1:1": 7.3785,
+    "walk:hand-1/1:2": 7.3785,
+    "card:dealer:1": 7.853900000035763,
+    "seat": 7.853900000035763,
+    "seated": 8.6915,
+    "deciding": 8.6915
+   },
+   "before": {
+    "bets_closed": 5.365900000035762,
+    "charge": 5.425300000011921,
+    "jar:0": 5.425300000011921,
+    "jar:1": 5.5106000000238415,
+    "jar:2": 5.6342000000476835,
+    "jar:3": 5.671,
+    "jar:4": 5.671,
+    "jar:5": 5.671,
+    "charged": 6.246100000023842,
+    "card:hand-1/1:0": 6.246100000023842,
+    "walk:hand-1/1:1": 6.246100000023842,
+    "card:dealer:0": 7.039900000035763,
+    "card:hand-1/1:1": 7.342,
+    "walk:hand-1/1:2": 7.342,
+    "card:dealer:1": 7.513700000047684,
+    "seat": 7.513700000047684,
+    "seated": 8.626400000035762,
+    "deciding": 8.626400000035762
+   },
+   "stage": 0,
+   "final": false,
+   "rate": "normal",
+   "round": "1"
+  },
+  {
+   "started": 9.13730000001192,
+   "cues": {
+    "commit": 9.13730000001192,
+    "decided": 9.392600000023842,
+    "peek": 9.392600000023842,
+    "peek_done": 11.266800000011921,
+    "deciding": 11.266800000011921
+   },
+   "before": {
+    "decided": 9.167100000023842,
+    "peek": 9.167100000023842,
+    "peek_done": 11.2315,
+    "deciding": 11.2315
+   },
+   "stage": 1,
+   "final": false,
+   "rate": "normal",
+   "round": "1"
+  },
+  {
+   "started": 11.3575,
+   "cues": {
+    "commit": 11.3575,
+    "decided": 11.4765,
+    "card:hand-1/2:0": 11.668100000023841,
+    "walk:hand-1/2:1": 11.668100000023841,
+    "card:hand-1/1:1": 12.003700000047683,
+    "walk:hand-1/1:2": 12.003700000047683,
+    "card:hand-1/2:1": 12.299100000023842,
+    "walk:hand-1/2:2": 12.299100000023842,
+    "deciding": 12.299100000023842
+   },
+   "before": {
+    "decided": 11.440100000023842,
+    "card:hand-1/2:0": 11.6165,
+    "walk:hand-1/2:1": 11.6165,
+    "card:hand-1/1:1": 11.986600000023842,
+    "walk:hand-1/1:2": 11.986600000023842,
+    "card:hand-1/2:1": 12.285100000023842,
+    "walk:hand-1/2:2": 12.285100000023842,
+    "deciding": 12.285100000023842
+   },
+   "stage": 2,
+   "final": false,
+   "rate": "normal",
+   "round": "1"
+  },
+  {
+   "started": 12.728900000035763,
+   "cues": {
+    "commit": 12.728900000035763,
+    "decided": 12.87830000001192,
+    "card:hand-1/1:2": 13.185300000011921,
+    "walk:hand-1/1:3": 13.185300000011921,
+    "deciding": 13.185300000011921
+   },
+   "before": {
+    "decided": 12.82480000001192,
+    "card:hand-1/1:2": 13.11980000001192,
+    "walk:hand-1/1:3": 13.11980000001192,
+    "deciding": 13.11980000001192
+   },
+   "stage": 3,
+   "final": false,
+   "rate": "normal",
+   "round": "1"
+  },
+  {
+   "started": 13.52380000001192,
+   "revealAfter": 4.698,
+   "cues": {
+    "commit": 13.52380000001192,
+    "decided": 13.632,
+    "last_decision": 13.632,
+    "dealer_camera": 14.644,
+    "hole": 15.628200000047684,
+    "hole_shown": 16.099300000011922,
+    "dealer_draws": 16.48660000002384,
+    "card:dealer:2": 16.796700000047682,
+    "card:dealer:3": 17.099900000035763,
+    "dealer_done": 17.099900000035763,
+    "result": 18.33840000003576,
+    "credit": 18.33840000003576,
+    "payout_held": 19.147400000035763,
+    "discharge": 19.147400000035763,
+    "kept": 20.546,
+    "collect_wait": 20.546,
+    "collection": 21.60260000002384,
+    "collected": 23.636700000047682,
+    "rebet_window": 23.636700000047682,
+    "betting_camera": 24.12280000001192,
+    "bets_open": 25.37190000003576
+   },
+   "before": {
+    "decided": 13.6145,
+    "last_decision": 13.6145,
+    "dealer_camera": 14.6185,
+    "hole": 15.619100000023842,
+    "hole_shown": 15.889700000047684,
+    "dealer_draws": 16.471400000035764,
+    "card:dealer:2": 16.745100000023843,
+    "card:dealer:3": 16.796700000047682,
+    "dealer_done": 16.796700000047682,
+    "result": 18.318200000047685,
+    "credit": 18.318200000047685,
+    "payout_held": 18.939700000047683,
+    "discharge": 18.939700000047683,
+    "kept": 20.489900000035764,
+    "collect_wait": 20.489900000035764,
+    "collection": 21.467600000023843,
+    "collected": 23.609400000035762,
+    "rebet_window": 23.609400000035762,
+    "betting_camera": 24.10630000001192,
+    "bets_open": 25.280600000023842
+   },
+   "stage": 4,
+   "final": true,
+   "rate": "normal",
+   "round": "1"
+  },
+  {
+   "started": 25.822600000023844,
+   "cues": {
+    "commit": 25.822600000023844,
+    "bets_closed": 26.19430000001192,
+    "charge": 26.19430000001192,
+    "jar:0": 26.19430000001192,
+    "keeper_spend": 26.19430000001192,
+    "jar:1": 26.19430000001192,
+    "jar:2": 26.19430000001192,
+    "jar:3": 26.19430000001192,
+    "jar:4": 26.335900000035764,
+    "jar:5": 26.378400000035764,
+    "charged": 26.838900000035764,
+    "card:hand-1/1:0": 27.1695,
+    "walk:hand-1/1:1": 27.1695,
+    "card:dealer:0": 27.536400000035762,
+    "card:hand-1/1:1": 27.841600000023842,
+    "walk:hand-1/1:2": 27.841600000023842,
+    "card:dealer:1": 28.14430000001192,
+    "seat": 28.14430000001192,
+    "seated": 29.149200000047685,
+    "deciding": 29.149200000047685
+   },
+   "before": {
+    "bets_closed": 25.822600000023844,
+    "charge": 25.822600000023844,
+    "jar:0": 25.822600000023844,
+    "keeper_spend": 25.822600000023844,
+    "jar:1": 25.822600000023844,
+    "jar:2": 25.822600000023844,
+    "jar:3": 25.822600000023844,
+    "jar:4": 26.27080000001192,
+    "jar:5": 26.367700000047684,
+    "charged": 26.8115,
+    "card:hand-1/1:0": 27.147,
+    "walk:hand-1/1:1": 27.147,
+    "card:dealer:0": 27.1695,
+    "card:hand-1/1:1": 27.810400000035763,
+    "walk:hand-1/1:2": 27.810400000035763,
+    "card:dealer:1": 28.1285,
+    "seat": 28.1285,
+    "seated": 29.125900000035763,
+    "deciding": 29.125900000035763
+   },
+   "stage": 0,
+   "final": false,
+   "rate": "normal",
+   "round": "2"
+  },
+  {
+   "started": 29.320700000047683,
+   "revealAfter": 4.982,
+   "cues": {
+    "commit": 29.320700000047683,
+    "decided": 29.469600000023842,
+    "last_decision": 29.469600000023842,
+    "dealer_camera": 30.42610000002384,
+    "hole": 31.43680000001192,
+    "hole_shown": 31.778600000023843,
+    "dealer_draws": 32.27860000002384,
+    "card:dealer:2": 32.59890000003576,
+    "card:dealer:3": 32.893600000023845,
+    "card:dealer:4": 33.163,
+    "dealer_done": 33.163,
+    "result": 34.40770000004768,
+    "credit": 34.40770000004768,
+    "keeper_release": 34.40770000004768,
+    "payout_held": 35.11530000001192,
+    "discharge": 35.11530000001192,
+    "kept": 36.611400000035765,
+    "collect_wait": 36.611400000035765,
+    "collection": 37.61760000002384,
+    "collected": 39.7115,
+    "rebet_window": 39.7115,
+    "betting_camera": 40.2925,
+    "bets_open": 41.60570000004768
+   },
+   "before": {
+    "decided": 29.404,
+    "last_decision": 29.404,
+    "dealer_camera": 30.415400000035763,
+    "hole": 31.295400000035762,
+    "hole_shown": 31.75960000002384,
+    "dealer_draws": 32.2675,
+    "card:dealer:2": 32.41930000001192,
+    "card:dealer:3": 32.860600000023844,
+    "card:dealer:4": 33.09680000001192,
+    "dealer_done": 33.09680000001192,
+    "result": 34.39070000004769,
+    "credit": 34.39070000004769,
+    "keeper_release": 34.39070000004769,
+    "payout_held": 35.07090000003576,
+    "discharge": 35.07090000003576,
+    "kept": 36.38620000004769,
+    "collect_wait": 36.38620000004769,
+    "collection": 37.60260000002384,
+    "collected": 39.68990000003576,
+    "rebet_window": 39.68990000003576,
+    "betting_camera": 40.10360000002384,
+    "bets_open": 41.45260000002384
+   },
+   "stage": 1,
+   "final": true,
+   "rate": "normal",
+   "round": "2"
+  }
+ ],
+ "cadence": {
+  "fee_rate": "1",
+  "model_id": "lightning-blackjack-carry-v2-reshuffle",
+  "rates": {
+   "normal": {
+    "local": {
+     "anchors": "each stage from its anchor (committed.at for the deal, decided.at after a decision); a card's reveal_at is its landing; a turned card's is the start of its turn",
+     "basis": "code-derived, not observed",
+     "beats": {
+      "camera_betting_to_seat": {
+       "kind": "camera",
+       "ms": 1000,
+       "row": "camera_betting_to_seat"
+      },
+      "camera_dealer_to_payout": {
+       "kind": "camera",
+       "ms": 1250,
+       "row": "camera_dealer_to_payout"
+      },
+      "camera_payout_to_betting": {
+       "kind": "camera",
+       "ms": 1250,
+       "row": "camera_payout_to_betting"
+      },
+      "camera_seat_to_dealer": {
+       "kind": "camera",
+       "ms": 1000,
+       "row": "camera_seat_to_dealer"
+      },
+      "collect_cards": {
+       "edge": "the random start (0-500 ms at Normal) replaced by its median (Q166); the browser may jitter its own animation by 100 ms either way (F22)",
+       "kind": "scene",
+       "ms": 2100,
+       "row": "collect_cards"
+      },
+      "commit_camera_to_dealing": {
+       "kind": "camera",
+       "ms": 0,
+       "row": "commit_camera_to_dealing"
+      },
+      "dealer_peek_message": {
+       "kind": "dom",
+       "ms": 2000,
+       "row": "dealer_peek_message"
+      },
+      "hold_after_chip_payouts": {
+       "kind": "dom",
+       "ms": 700,
+       "row": "hold_after_chip_payouts"
+      },
+      "hole_card_reveal": {
+       "kind": "scene",
+       "ms": 350,
+       "row": "hole_card_reveal"
+      },
+      "lightning_strike": {
+       "edge": "the discharge, from the winning jar to the keeper: after the payout hold and before the collection (EDGE's order, an adaptation of the reference's inferred collect-then-strike, F6)",
+       "kind": "scene",
+       "ms": 1500,
+       "row": "lightning_strike"
+      },
+      "split_lift_and_place": {
+       "kind": "scene",
+       "ms": 190,
+       "row": "split_lift_and_place"
+      },
+      "wait_after_collect": {
+       "kind": "dom",
+       "ms": 500,
+       "row": "wait_after_collect"
+      },
+      "wait_after_hole_before_draws": {
+       "kind": "dom",
+       "ms": 500,
+       "row": "wait_after_hole_before_draws"
+      },
+      "wait_after_last_decision": {
+       "kind": "dom",
+       "ms": 1000,
+       "row": "wait_after_last_decision"
+      },
+      "wait_before_collect": {
+       "kind": "dom",
+       "ms": 1000,
+       "row": "wait_before_collect"
+      }
+     },
+     "charge": {
+      "fill_ms": 450,
+      "source": "EDGE: the reference's plaque rise was not recovered (grill log Q160)",
+      "stagger_ms": 90,
+      "total_ms": 900
+     },
+     "composites": {
+      "last_dealer_card_to_bets_open_loss": 6100,
+      "last_dealer_card_to_bets_open_win": 6800,
+      "last_dealer_card_to_bets_open_win_strike": 8300,
+      "last_decision_to_hole_revealed": 2350,
+      "note": "deterministic sums of the beats below (the collection's start fixed at its median)",
+      "stand_no_draw_round_tail_loss": 8450
+     },
+     "device": "desktop",
+     "flights": {
+      "dealer": [
+       346,
+       313,
+       304,
+       294,
+       284,
+       275,
+       265,
+       256,
+       247,
+       237,
+       228
+      ],
+      "dealer_factor": 1.2,
+      "geometry": "lightning-blackjack-geometry.json",
+      "hand": [
+       335,
+       323,
+       311,
+       300,
+       288,
+       276,
+       265,
+       253,
+       241,
+       230,
+       218
+      ],
+      "nudge_ms": 50,
+      "speed_m_per_s": 2.5,
+      "split": [
+       [
+        367,
+        356,
+        344,
+        332,
+        321,
+        309,
+        298,
+        287,
+        275,
+        264,
+        253
+       ],
+       [
+        304,
+        293,
+        281,
+        269,
+        257,
+        245,
+        234,
+        222,
+        210,
+        199,
+        187
+       ]
+      ]
+     },
+     "n": 0,
+     "profile": "normal",
+     "settlement": {
+      "anchor": "the dealer's last card landed (the hole card's turn when the dealer draws nothing)",
+      "bets_open": 4850,
+      "collect": 1000,
+      "collected": 3100,
+      "discharge": 1500,
+      "note": "result from the anchor; then the payout hold after a payout (wins and pushes), the discharge when a charge is earned (the earned state stamped at its end), and from there the collection's start, its end (the between-hands state's stamp) and bets open",
+      "payout_hold": 700,
+      "result": 1250
+     },
+     "source": "games/lightning-blackjack/validation/cadence-bands.json",
+     "units": "milliseconds"
+    }
+   },
+   "turbo": {
+    "local": {
+     "anchors": "each stage from its anchor (committed.at for the deal, decided.at after a decision); a card's reveal_at is its landing; a turned card's is the start of its turn",
+     "bands": "games/lightning-blackjack/validation/cadence-bands.json",
+     "basis": "code-derived, not observed",
+     "beats": {
+      "camera_betting_to_seat": {
+       "kind": "camera",
+       "ms": 500,
+       "row": "camera_betting_to_seat"
+      },
+      "camera_dealer_to_payout": {
+       "kind": "camera",
+       "ms": 625,
+       "row": "camera_dealer_to_payout"
+      },
+      "camera_payout_to_betting": {
+       "kind": "camera",
+       "ms": 625,
+       "row": "camera_payout_to_betting"
+      },
+      "camera_seat_to_dealer": {
+       "kind": "camera",
+       "ms": 500,
+       "row": "camera_seat_to_dealer"
+      },
+      "collect_cards": {
+       "edge": "the random start (0-500 ms at Normal) replaced by its median (Q166); the browser may jitter its own animation by 100 ms either way (F22)",
+       "kind": "scene",
+       "ms": 1050,
+       "row": "collect_cards"
+      },
+      "commit_camera_to_dealing": {
+       "kind": "camera",
+       "ms": 0,
+       "row": "commit_camera_to_dealing"
+      },
+      "dealer_peek_message": {
+       "kind": "dom",
+       "ms": 1000,
+       "row": "dealer_peek_message"
+      },
+      "hold_after_chip_payouts": {
+       "kind": "dom",
+       "ms": 60,
+       "row": "hold_after_chip_payouts"
+      },
+      "hole_card_reveal": {
+       "kind": "scene",
+       "ms": 175,
+       "row": "hole_card_reveal"
+      },
+      "lightning_strike": {
+       "edge": "the discharge, from the winning jar to the keeper: after the payout hold and before the collection (EDGE's order, an adaptation of the reference's inferred collect-then-strike, F6)",
+       "kind": "scene",
+       "ms": 750,
+       "row": "lightning_strike"
+      },
+      "split_lift_and_place": {
+       "kind": "scene",
+       "ms": 95,
+       "row": "split_lift_and_place"
+      },
+      "wait_after_collect": {
+       "kind": "dom",
+       "ms": 250,
+       "row": "wait_after_collect"
+      },
+      "wait_before_collect": {
+       "kind": "dom",
+       "ms": 500,
+       "row": "wait_before_collect"
+      }
+     },
+     "charge": {
+      "fill_ms": 225,
+      "source": "EDGE: the reference's plaque rise was not recovered (grill log Q160)",
+      "stagger_ms": 45,
+      "total_ms": 450
+     },
+     "composites": {
+      "last_dealer_card_to_bets_open_loss": 3050,
+      "last_dealer_card_to_bets_open_win": 3110,
+      "last_dealer_card_to_bets_open_win_strike": 3860,
+      "last_decision_to_hole_revealed": 675,
+      "note": "deterministic sums of the beats below (the collection's start fixed at its median)",
+      "stand_no_draw_round_tail_loss": 3725
+     },
+     "device": "desktop",
+     "flights": {
+      "dealer": [
+       173,
+       157,
+       152,
+       147,
+       142,
+       137,
+       133,
+       128,
+       123,
+       119,
+       114
+      ],
+      "dealer_factor": 1.2,
+      "geometry": "lightning-blackjack-geometry.json",
+      "hand": [
+       167,
+       161,
+       156,
+       150,
+       144,
+       138,
+       132,
+       126,
+       121,
+       115,
+       109
+      ],
+      "nudge_ms": 25,
+      "speed_m_per_s": 5,
+      "split": [
+       [
+        184,
+        178,
+        172,
+        166,
+        160,
+        155,
+        149,
+        143,
+        138,
+        132,
+        126
+       ],
+       [
+        152,
+        146,
+        140,
+        135,
+        129,
+        123,
+        117,
+        111,
+        105,
+        99,
+        93
+       ]
+      ]
+     },
+     "n": 0,
+     "profile": "fast",
+     "settlement": {
+      "anchor": "the dealer's last card landed (the hole card's turn when the dealer draws nothing)",
+      "bets_open": 2425,
+      "collect": 500,
+      "collected": 1550,
+      "discharge": 750,
+      "note": "result from the anchor; then the payout hold after a payout (wins and pushes), the discharge when a charge is earned (the earned state stamped at its end), and from there the collection's start, its end (the between-hands state's stamp) and bets open",
+      "payout_hold": 60,
+      "result": 625
+     },
+     "skipped": [
+      "wait_after_last_decision",
+      "wait_after_hole_before_draws"
+     ],
+     "source": "reference Fast profile (in code, not offered by the reference table)",
+     "units": "milliseconds"
+    }
+   },
+   "ultra": {
+    "unavailable": "Runs unavailable · decision or contract policy"
+   }
+  },
+  "source": "games/lightning-blackjack/validation/cadence-bands.json"
+ },
+ "visual": [
+  [
+   {
+    "name": "commit",
+    "at": 0
+   },
+   {
+    "name": "bets_closed",
+    "at": 0
+   },
+   {
+    "name": "charge",
+    "at": 0.1
+   },
+   {
+    "name": "jar:0",
+    "at": 0.1
+   },
+   {
+    "name": "jar:1",
+    "at": 0.19
+   },
+   {
+    "name": "jar:2",
+    "at": 0.28
+   },
+   {
+    "name": "jar:3",
+    "at": 0.37
+   },
+   {
+    "name": "jar:4",
+    "at": 0.45999999999999996
+   },
+   {
+    "name": "jar:5",
+    "at": 0.5499999999999999
+   },
+   {
+    "name": "charged",
+    "at": 0.9999999999999999
+   },
+   {
+    "name": "card:hand-1/1:0",
+    "at": 1.3350000000000002
+   },
+   {
+    "name": "walk:hand-1/1:1",
+    "at": 1.3350000000000002
+   },
+   {
+    "name": "card:dealer:0",
+    "at": 1.681
+   },
+   {
+    "name": "card:hand-1/1:1",
+    "at": 2.004
+   },
+   {
+    "name": "walk:hand-1/1:2",
+    "at": 2.004
+   },
+   {
+    "name": "card:dealer:1",
+    "at": 2.317
+   },
+   {
+    "name": "seat",
+    "at": 2.317
+   },
+   {
+    "name": "seated",
+    "at": 3.317
+   },
+   {
+    "name": "deciding",
+    "at": 3.317
+   }
+  ],
+  [
+   {
+    "name": "decided",
+    "at": 0.1
+   },
+   {
+    "name": "peek",
+    "at": 0.1
+   },
+   {
+    "name": "peek_done",
+    "at": 2.1
+   },
+   {
+    "name": "deciding",
+    "at": 2.1
+   }
+  ],
+  [
+   {
+    "name": "decided",
+    "at": 0.1
+   },
+   {
+    "name": "card:hand-1/2:0",
+    "at": 0.29000000000000004
+   },
+   {
+    "name": "walk:hand-1/2:1",
+    "at": 0.29000000000000004
+   },
+   {
+    "name": "card:hand-1/1:1",
+    "at": 0.646
+   },
+   {
+    "name": "walk:hand-1/1:2",
+    "at": 0.646
+   },
+   {
+    "name": "card:hand-1/2:1",
+    "at": 0.939
+   },
+   {
+    "name": "walk:hand-1/2:2",
+    "at": 0.939
+   },
+   {
+    "name": "deciding",
+    "at": 0.939
+   }
+  ],
+  [
+   {
+    "name": "decided",
+    "at": 0.1
+   },
+   {
+    "name": "card:hand-1/1:2",
+    "at": 0.44399999999999995
+   },
+   {
+    "name": "walk:hand-1/1:3",
+    "at": 0.44399999999999995
+   },
+   {
+    "name": "deciding",
+    "at": 0.44399999999999995
+   }
+  ],
+  [
+   {
+    "name": "decided",
+    "at": 0.1
+   },
+   {
+    "name": "last_decision",
+    "at": 0.1
+   },
+   {
+    "name": "dealer_camera",
+    "at": 1.1
+   },
+   {
+    "name": "hole",
+    "at": 2.1
+   },
+   {
+    "name": "hole_shown",
+    "at": 2.45
+   },
+   {
+    "name": "dealer_draws",
+    "at": 2.95
+   },
+   {
+    "name": "card:dealer:2",
+    "at": 3.254
+   },
+   {
+    "name": "card:dealer:3",
+    "at": 3.548
+   },
+   {
+    "name": "dealer_done",
+    "at": 3.548
+   },
+   {
+    "name": "result",
+    "at": 4.798
+   },
+   {
+    "name": "credit",
+    "at": 4.798
+   },
+   {
+    "name": "payout_held",
+    "at": 5.498
+   },
+   {
+    "name": "discharge",
+    "at": 5.498
+   },
+   {
+    "name": "kept",
+    "at": 6.998
+   },
+   {
+    "name": "collect_wait",
+    "at": 6.998
+   },
+   {
+    "name": "collection",
+    "at": 7.998
+   },
+   {
+    "name": "collected",
+    "at": 10.098
+   },
+   {
+    "name": "rebet_window",
+    "at": 10.098
+   },
+   {
+    "name": "betting_camera",
+    "at": 10.598
+   },
+   {
+    "name": "bets_open",
+    "at": 11.848
+   }
+  ],
+  [
+   {
+    "name": "commit",
+    "at": 0
+   },
+   {
+    "name": "bets_closed",
+    "at": 0
+   },
+   {
+    "name": "charge",
+    "at": 0.1
+   },
+   {
+    "name": "jar:0",
+    "at": 0.1
+   },
+   {
+    "name": "keeper_spend",
+    "at": 0.1
+   },
+   {
+    "name": "jar:1",
+    "at": 0.19
+   },
+   {
+    "name": "jar:2",
+    "at": 0.28
+   },
+   {
+    "name": "jar:3",
+    "at": 0.37
+   },
+   {
+    "name": "jar:4",
+    "at": 0.45999999999999996
+   },
+   {
+    "name": "jar:5",
+    "at": 0.5499999999999999
+   },
+   {
+    "name": "charged",
+    "at": 0.9999999999999999
+   },
+   {
+    "name": "card:hand-1/1:0",
+    "at": 1.3350000000000002
+   },
+   {
+    "name": "walk:hand-1/1:1",
+    "at": 1.3350000000000002
+   },
+   {
+    "name": "card:dealer:0",
+    "at": 1.681
+   },
+   {
+    "name": "card:hand-1/1:1",
+    "at": 2.004
+   },
+   {
+    "name": "walk:hand-1/1:2",
+    "at": 2.004
+   },
+   {
+    "name": "card:dealer:1",
+    "at": 2.317
+   },
+   {
+    "name": "seat",
+    "at": 2.317
+   },
+   {
+    "name": "seated",
+    "at": 3.317
+   },
+   {
+    "name": "deciding",
+    "at": 3.317
+   }
+  ],
+  [
+   {
+    "name": "decided",
+    "at": 0.1
+   },
+   {
+    "name": "last_decision",
+    "at": 0.1
+   },
+   {
+    "name": "dealer_camera",
+    "at": 1.1
+   },
+   {
+    "name": "hole",
+    "at": 2.1
+   },
+   {
+    "name": "hole_shown",
+    "at": 2.45
+   },
+   {
+    "name": "dealer_draws",
+    "at": 2.95
+   },
+   {
+    "name": "card:dealer:2",
+    "at": 3.254
+   },
+   {
+    "name": "card:dealer:3",
+    "at": 3.548
+   },
+   {
+    "name": "card:dealer:4",
+    "at": 3.8320000000000003
+   },
+   {
+    "name": "dealer_done",
+    "at": 3.8320000000000003
+   },
+   {
+    "name": "result",
+    "at": 5.082
+   },
+   {
+    "name": "credit",
+    "at": 5.082
+   },
+   {
+    "name": "keeper_release",
+    "at": 5.082
+   },
+   {
+    "name": "payout_held",
+    "at": 5.782
+   },
+   {
+    "name": "discharge",
+    "at": 5.782
+   },
+   {
+    "name": "kept",
+    "at": 7.282
+   },
+   {
+    "name": "collect_wait",
+    "at": 7.282
+   },
+   {
+    "name": "collection",
+    "at": 8.282
+   },
+   {
+    "name": "collected",
+    "at": 10.382
+   },
+   {
+    "name": "rebet_window",
+    "at": 10.382
+   },
+   {
+    "name": "betting_camera",
+    "at": 10.882
+   },
+   {
+    "name": "bets_open",
+    "at": 12.132
+   }
+  ]
+ ],
+ "timing": [
+  {
+   "sound": "jar_tick_0",
+   "round": 0,
+   "beat": "jar:0",
+   "expected": 5.465900000035762,
+   "error": 0
+  },
+  {
+   "sound": "jar_tick_2",
+   "round": 0,
+   "beat": "jar:1",
+   "expected": 5.555900000035763,
+   "error": 0
+  },
+  {
+   "sound": "jar_tick_3",
+   "round": 0,
+   "beat": "jar:2",
+   "expected": 5.645900000035763,
+   "error": 0
+  },
+  {
+   "sound": "jar_tick_3",
+   "round": 0,
+   "beat": "jar:3",
+   "expected": 5.7359000000357625,
+   "error": 0
+  },
+  {
+   "sound": "jar_tick_5",
+   "round": 0,
+   "beat": "jar:4",
+   "expected": 5.825900000035762,
+   "error": 0
+  },
+  {
+   "sound": "jar_tick_6",
+   "round": 0,
+   "beat": "jar:5",
+   "expected": 5.915900000035762,
+   "error": 0
+  },
+  {
+   "sound": "card_draw",
+   "round": 0,
+   "beat": "card:hand-1/1:0",
+   "expected": 6.4009000000357625,
+   "error": 0
+  },
+  {
+   "sound": "card_slide",
+   "round": 0,
+   "beat": "card:hand-1/1:0",
+   "expected": 6.4009000000357625,
+   "error": 0
+  },
+  {
+   "sound": "card_snap",
+   "round": 0,
+   "beat": "card:hand-1/1:0",
+   "expected": 6.700900000035762,
+   "error": 0.001000000000000334
+  },
+  {
+   "sound": "walk_ring",
+   "round": 0,
+   "beat": "walk:hand-1/1:1",
+   "expected": 6.700900000035762,
+   "error": 0.001000000000000334
+  },
+  {
+   "sound": "card_draw",
+   "round": 0,
+   "beat": "card:dealer:0",
+   "expected": 6.746900000035763,
+   "error": 0
+  },
+  {
+   "sound": "card_slide",
+   "round": 0,
+   "beat": "card:dealer:0",
+   "expected": 6.746900000035763,
+   "error": 0
+  },
+  {
+   "sound": "card_snap",
+   "round": 0,
+   "beat": "card:dealer:0",
+   "expected": 7.0469000000357624,
+   "error": 0
+  },
+  {
+   "sound": "card_draw",
+   "round": 0,
+   "beat": "card:hand-1/1:1",
+   "expected": 7.069900000035762,
+   "error": 0
+  },
+  {
+   "sound": "card_slide",
+   "round": 0,
+   "beat": "card:hand-1/1:1",
+   "expected": 7.069900000035762,
+   "error": 0
+  },
+  {
+   "sound": "card_snap",
+   "round": 0,
+   "beat": "card:hand-1/1:1",
+   "expected": 7.369900000035763,
+   "error": 0
+  },
+  {
+   "sound": "walk_ring",
+   "round": 0,
+   "beat": "walk:hand-1/1:2",
+   "expected": 7.369900000035763,
+   "error": 0
+  },
+  {
+   "sound": "card_draw",
+   "round": 0,
+   "beat": "card:dealer:1",
+   "expected": 7.382900000035763,
+   "error": 0
+  },
+  {
+   "sound": "card_slide",
+   "round": 0,
+   "beat": "card:dealer:1",
+   "expected": 7.382900000035763,
+   "error": 0
+  },
+  {
+   "sound": "decide_insure",
+   "round": 1,
+   "beat": "decided",
+   "expected": 9.23730000001192,
+   "error": 0
+  },
+  {
+   "sound": "card_draw",
+   "round": 2,
+   "beat": "card:hand-1/2:0",
+   "expected": 11.4575,
+   "error": 0
+  },
+  {
+   "sound": "card_slide",
+   "round": 2,
+   "beat": "card:hand-1/2:0",
+   "expected": 11.4575,
+   "error": 0
+  },
+  {
+   "sound": "decide_split",
+   "round": 2,
+   "beat": "decided",
+   "expected": 11.4575,
+   "error": 0
+  },
+  {
+   "sound": "card_snap",
+   "round": 2,
+   "beat": "card:hand-1/2:0",
+   "expected": 11.6475,
+   "error": 0
+  },
+  {
+   "sound": "card_draw",
+   "round": 2,
+   "beat": "card:hand-1/1:1",
+   "expected": 11.7035,
+   "error": 0
+  },
+  {
+   "sound": "card_slide",
+   "round": 2,
+   "beat": "card:hand-1/1:1",
+   "expected": 11.7035,
+   "error": 0
+  },
+  {
+   "sound": "card_draw",
+   "round": 2,
+   "beat": "card:hand-1/2:1",
+   "expected": 11.9965,
+   "error": 0
+  },
+  {
+   "sound": "card_slide",
+   "round": 2,
+   "beat": "card:hand-1/2:1",
+   "expected": 11.9965,
+   "error": 0
+  },
+  {
+   "sound": "card_snap",
+   "round": 2,
+   "beat": "card:hand-1/1:1",
+   "expected": 12.0035,
+   "error": 0
+  },
+  {
+   "sound": "card_snap",
+   "round": 2,
+   "beat": "card:hand-1/2:1",
+   "expected": 12.2965,
+   "error": 0
+  },
+  {
+   "sound": "walk_ring",
+   "round": 2,
+   "beat": "walk:hand-1/2:2",
+   "expected": 12.2965,
+   "error": 0
+  },
+  {
+   "sound": "decide_hit",
+   "round": 3,
+   "beat": "decided",
+   "expected": 12.828900000035762,
+   "error": 0
+  },
+  {
+   "sound": "card_draw",
+   "round": 3,
+   "beat": "card:hand-1/1:2",
+   "expected": 12.872900000035763,
+   "error": 0
+  },
+  {
+   "sound": "card_slide",
+   "round": 3,
+   "beat": "card:hand-1/1:2",
+   "expected": 12.872900000035763,
+   "error": 0
+  },
+  {
+   "sound": "card_snap",
+   "round": 3,
+   "beat": "card:hand-1/1:2",
+   "expected": 13.172900000035764,
+   "error": 0
+  },
+  {
+   "sound": "decide_stand",
+   "round": 4,
+   "beat": "decided",
+   "expected": 13.62380000001192,
+   "error": 0
+  },
+  {
+   "sound": "hole_turn",
+   "round": 4,
+   "beat": "hole",
+   "expected": 15.62380000001192,
+   "error": 0
+  },
+  {
+   "sound": "card_draw",
+   "round": 4,
+   "beat": "card:dealer:2",
+   "expected": 16.47780000001192,
+   "error": 0
+  },
+  {
+   "sound": "card_slide",
+   "round": 4,
+   "beat": "card:dealer:2",
+   "expected": 16.47780000001192,
+   "error": 0
+  },
+  {
+   "sound": "card_draw",
+   "round": 4,
+   "beat": "card:dealer:3",
+   "expected": 16.771800000011922,
+   "error": 0
+  },
+  {
+   "sound": "card_slide",
+   "round": 4,
+   "beat": "card:dealer:3",
+   "expected": 16.771800000011922,
+   "error": 0
+  },
+  {
+   "sound": "card_snap",
+   "round": 4,
+   "beat": "card:dealer:2",
+   "expected": 16.777800000011922,
+   "error": 0
+  },
+  {
+   "sound": "card_snap",
+   "round": 4,
+   "beat": "card:dealer:3",
+   "expected": 17.07180000001192,
+   "error": 0
+  },
+  {
+   "sound": "win",
+   "round": 4,
+   "beat": "result",
+   "expected": 18.64180000001192,
+   "error": 0
+  },
+  {
+   "sound": "discharge_hum",
+   "round": 4,
+   "beat": "discharge",
+   "expected": 19.021800000011922,
+   "error": 0
+  },
+  {
+   "sound": "discharge_chord",
+   "round": 4,
+   "beat": "kept",
+   "expected": 20.521800000011922,
+   "error": 0
+  },
+  {
+   "sound": "card_gather",
+   "round": 4,
+   "beat": "collection",
+   "expected": 21.521800000011922,
+   "error": 0
+  },
+  {
+   "sound": "bets_bell",
+   "round": 4,
+   "beat": "bets_open",
+   "expected": 25.371800000011923,
+   "error": 0
+  },
+  {
+   "sound": "jar_tick_3",
+   "round": 5,
+   "beat": "jar:3",
+   "expected": 26.192600000023845,
+   "error": 0.0019999999999988916
+  },
+  {
+   "sound": "jar_tick_4",
+   "round": 5,
+   "beat": "jar:4",
+   "expected": 26.282600000023844,
+   "error": 0
+  },
+  {
+   "sound": "jar_tick_5",
+   "round": 5,
+   "beat": "jar:5",
+   "expected": 26.372600000023844,
+   "error": 0
+  },
+  {
+   "sound": "card_draw",
+   "round": 5,
+   "beat": "card:hand-1/1:0",
+   "expected": 26.857600000023844,
+   "error": 0
+  },
+  {
+   "sound": "card_slide",
+   "round": 5,
+   "beat": "card:hand-1/1:0",
+   "expected": 26.857600000023844,
+   "error": 0
+  },
+  {
+   "sound": "card_snap",
+   "round": 5,
+   "beat": "card:hand-1/1:0",
+   "expected": 27.157600000023844,
+   "error": 0
+  },
+  {
+   "sound": "walk_ring",
+   "round": 5,
+   "beat": "walk:hand-1/1:1",
+   "expected": 27.157600000023844,
+   "error": 0
+  },
+  {
+   "sound": "card_draw",
+   "round": 5,
+   "beat": "card:dealer:0",
+   "expected": 27.203600000023844,
+   "error": 0
+  },
+  {
+   "sound": "card_slide",
+   "round": 5,
+   "beat": "card:dealer:0",
+   "expected": 27.203600000023844,
+   "error": 0
+  },
+  {
+   "sound": "card_draw",
+   "round": 5,
+   "beat": "card:hand-1/1:1",
+   "expected": 27.526600000023844,
+   "error": 0.009899999976155982
+  },
+  {
+   "sound": "card_slide",
+   "round": 5,
+   "beat": "card:hand-1/1:1",
+   "expected": 27.526600000023844,
+   "error": 0.009899999976155982
+  },
+  {
+   "sound": "card_snap",
+   "round": 5,
+   "beat": "card:hand-1/1:1",
+   "expected": 27.826600000023845,
+   "error": 0
+  },
+  {
+   "sound": "card_draw",
+   "round": 5,
+   "beat": "card:dealer:1",
+   "expected": 27.839600000023843,
+   "error": 0
+  },
+  {
+   "sound": "card_slide",
+   "round": 5,
+   "beat": "card:dealer:1",
+   "expected": 27.839600000023843,
+   "error": 0
+  },
+  {
+   "sound": "decide_stand",
+   "round": 6,
+   "beat": "decided",
+   "expected": 29.420700000047685,
+   "error": 0
+  },
+  {
+   "sound": "hole_turn",
+   "round": 6,
+   "beat": "hole",
+   "expected": 31.420700000047685,
+   "error": 0
+  },
+  {
+   "sound": "card_draw",
+   "round": 6,
+   "beat": "card:dealer:2",
+   "expected": 32.27470000004768,
+   "error": 0
+  },
+  {
+   "sound": "card_slide",
+   "round": 6,
+   "beat": "card:dealer:2",
+   "expected": 32.27470000004768,
+   "error": 0
+  },
+  {
+   "sound": "card_draw",
+   "round": 6,
+   "beat": "card:dealer:3",
+   "expected": 32.568700000047684,
+   "error": 0
+  },
+  {
+   "sound": "card_slide",
+   "round": 6,
+   "beat": "card:dealer:3",
+   "expected": 32.568700000047684,
+   "error": 0
+  },
+  {
+   "sound": "card_snap",
+   "round": 6,
+   "beat": "card:dealer:2",
+   "expected": 32.574700000047685,
+   "error": 0
+  },
+  {
+   "sound": "card_draw",
+   "round": 6,
+   "beat": "card:dealer:4",
+   "expected": 32.85270000004768,
+   "error": 0
+  },
+  {
+   "sound": "card_slide",
+   "round": 6,
+   "beat": "card:dealer:4",
+   "expected": 32.85270000004768,
+   "error": 0
+  },
+  {
+   "sound": "card_snap",
+   "round": 6,
+   "beat": "card:dealer:3",
+   "expected": 32.86870000004768,
+   "error": 0
+  },
+  {
+   "sound": "card_snap",
+   "round": 6,
+   "beat": "card:dealer:4",
+   "expected": 33.15270000004768,
+   "error": 0
+  },
+  {
+   "sound": "keeper_release",
+   "round": 6,
+   "beat": "keeper_release",
+   "expected": 34.40270000004768,
+   "error": 0
+  },
+  {
+   "sound": "win",
+   "round": 6,
+   "beat": "result",
+   "expected": 34.72270000004768,
+   "error": 0
+  },
+  {
+   "sound": "discharge_hum",
+   "round": 6,
+   "beat": "discharge",
+   "expected": 35.10270000004768,
+   "error": 0
+  },
+  {
+   "sound": "discharge_chord",
+   "round": 6,
+   "beat": "kept",
+   "expected": 36.60270000004768,
+   "error": 0
+  },
+  {
+   "sound": "card_gather",
+   "round": 6,
+   "beat": "collection",
+   "expected": 37.60270000004768,
+   "error": 0
+  },
+  {
+   "sound": "bets_bell",
+   "round": 6,
+   "beat": "bets_open",
+   "expected": 41.452700000047685,
+   "error": 0
+  }
+ ],
+ "settled": [
+  13.523700000047684,
+  29.320700000047683
+ ],
+ "log": [
+  {
+   "kind": "gesture",
+   "t": 4.159700000047684
+  },
+  {
+   "kind": "unlocked",
+   "t": 4.670800000011921
+  },
+  {
+   "kind": "play",
+   "t": 4.671,
+   "sound": "room",
+   "sounds": 4.671,
+   "bus": "ambience",
+   "offset": 0
+  },
+  {
+   "kind": "play",
+   "t": 4.761,
+   "sound": "chip_place",
+   "sounds": 4.761,
+   "bus": "effects",
+   "offset": 0
+  },
+  {
+   "kind": "play",
+   "t": 5.367900000035763,
+   "sound": "ui_tick",
+   "sounds": 5.367900000035763,
+   "bus": "effects",
+   "offset": 0
+  },
+  {
+   "kind": "play",
+   "t": 5.394400000035763,
+   "sound": "jar_tick_0",
+   "sounds": 5.465900000035762,
+   "at": 0.1,
+   "bus": "effects",
+   "offset": 0
+  },
+  {
+   "kind": "play",
+   "t": 5.394400000035763,
+   "sound": "jar_tick_2",
+   "sounds": 5.555900000035763,
+   "at": 0.19,
+   "bus": "effects",
+   "offset": 0
+  },
+  {
+   "kind": "play",
+   "t": 5.394400000035763,
+   "sound": "jar_tick_3",
+   "sounds": 5.645900000035763,
+   "at": 0.28,
+   "bus": "effects",
+   "offset": 0
+  },
+  {
+   "kind": "play",
+   "t": 5.510800000011921,
+   "sound": "jar_tick_3",
+   "sounds": 5.7359000000357625,
+   "at": 0.37,
+   "bus": "effects",
+   "offset": 0
+  },
+  {
+   "kind": "play",
+   "t": 5.5675,
+   "sound": "jar_tick_5",
+   "sounds": 5.825900000035762,
+   "at": 0.45999999999999996,
+   "bus": "effects",
+   "offset": 0
+  },
+  {
+   "kind": "play",
+   "t": 5.631300000011921,
+   "sound": "jar_tick_6",
+   "sounds": 5.915900000035762,
+   "at": 0.5499999999999999,
+   "bus": "effects",
+   "offset": 0
+  },
+  {
+   "kind": "play",
+   "t": 6.246300000011921,
+   "sound": "card_draw",
+   "sounds": 6.4009000000357625,
+   "at": 1.0350000000000001,
+   "bus": "effects",
+   "offset": 0
+  },
+  {
+   "kind": "play",
+   "t": 6.246300000011921,
+   "sound": "card_slide",
+   "sounds": 6.4009000000357625,
+   "at": 1.0350000000000001,
+   "bus": "effects",
+   "offset": 0
+  },
+  {
+   "kind": "play",
+   "t": 6.701900000035763,
+   "sound": "card_snap",
+   "sounds": 6.701900000035763,
+   "at": 1.3350000000000002,
+   "bus": "effects",
+   "offset": 0
+  },
+  {
+   "kind": "play",
+   "t": 6.701900000035763,
+   "sound": "walk_ring",
+   "sounds": 6.701900000035763,
+   "at": 1.3350000000000002,
+   "bus": "effects",
+   "offset": 0
+  },
+  {
+   "kind": "play",
+   "t": 6.701900000035763,
+   "sound": "card_draw",
+   "sounds": 6.746900000035763,
+   "at": 1.381,
+   "bus": "effects",
+   "offset": 0
+  },
+  {
+   "kind": "play",
+   "t": 6.701900000035763,
+   "sound": "card_slide",
+   "sounds": 6.746900000035763,
+   "at": 1.381,
+   "bus": "effects",
+   "offset": 0
+  },
+  {
+   "kind": "play",
+   "t": 6.752700000047684,
+   "sound": "card_snap",
+   "sounds": 7.0469000000357624,
+   "at": 1.681,
+   "bus": "effects",
+   "offset": 0
+  },
+  {
+   "kind": "play",
+   "t": 6.783300000011921,
+   "sound": "card_draw",
+   "sounds": 7.069900000035762,
+   "at": 1.704,
+   "bus": "effects",
+   "offset": 0
+  },
+  {
+   "kind": "play",
+   "t": 6.783300000011921,
+   "sound": "card_slide",
+   "sounds": 7.069900000035762,
+   "at": 1.704,
+   "bus": "effects",
+   "offset": 0
+  },
+  {
+   "kind": "play",
+   "t": 7.071400000035763,
+   "sound": "card_snap",
+   "sounds": 7.369900000035763,
+   "at": 2.004,
+   "bus": "effects",
+   "offset": 0
+  },
+  {
+   "kind": "play",
+   "t": 7.071400000035763,
+   "sound": "walk_ring",
+   "sounds": 7.369900000035763,
+   "at": 2.004,
+   "bus": "effects",
+   "offset": 0
+  },
+  {
+   "kind": "play",
+   "t": 7.087,
+   "sound": "card_draw",
+   "sounds": 7.382900000035763,
+   "at": 2.0170000000000003,
+   "bus": "effects",
+   "offset": 0
+  },
+  {
+   "kind": "play",
+   "t": 7.087,
+   "sound": "card_slide",
+   "sounds": 7.382900000035763,
+   "at": 2.0170000000000003,
+   "bus": "effects",
+   "offset": 0
+  },
+  {
+   "kind": "play",
+   "t": 9.139400000035764,
+   "sound": "ui_tick",
+   "sounds": 9.139400000035764,
+   "bus": "effects",
+   "offset": 0
+  },
+  {
+   "kind": "play",
+   "t": 9.157700000047683,
+   "sound": "decide_insure",
+   "sounds": 9.23730000001192,
+   "at": 0.1,
+   "bus": "effects",
+   "offset": 0
+  },
+  {
+   "kind": "play",
+   "t": 11.35780000001192,
+   "sound": "ui_tick",
+   "sounds": 11.35780000001192,
+   "bus": "effects",
+   "offset": 0
+  },
+  {
+   "kind": "play",
+   "t": 11.418900000035762,
+   "sound": "card_draw",
+   "sounds": 11.4575,
+   "at": 0.1,
+   "bus": "effects",
+   "offset": 0
+  },
+  {
+   "kind": "play",
+   "t": 11.418900000035762,
+   "sound": "card_slide",
+   "sounds": 11.4575,
+   "at": 0.1,
+   "bus": "effects",
+   "offset": 0
+  },
+  {
+   "kind": "play",
+   "t": 11.418900000035762,
+   "sound": "decide_split",
+   "sounds": 11.4575,
+   "at": 0.1,
+   "bus": "effects",
+   "offset": 0
+  },
+  {
+   "kind": "play",
+   "t": 11.418900000035762,
+   "sound": "card_snap",
+   "sounds": 11.6475,
+   "at": 0.29000000000000004,
+   "bus": "effects",
+   "offset": 0
+  },
+  {
+   "kind": "play",
+   "t": 11.418900000035762,
+   "sound": "card_draw",
+   "sounds": 11.7035,
+   "at": 0.34600000000000003,
+   "bus": "effects",
+   "offset": 0
+  },
+  {
+   "kind": "play",
+   "t": 11.418900000035762,
+   "sound": "card_slide",
+   "sounds": 11.7035,
+   "at": 0.34600000000000003,
+   "bus": "effects",
+   "offset": 0
+  },
+  {
+   "kind": "play",
+   "t": 11.7405,
+   "sound": "card_draw",
+   "sounds": 11.9965,
+   "at": 0.639,
+   "bus": "effects",
+   "offset": 0
+  },
+  {
+   "kind": "play",
+   "t": 11.7405,
+   "sound": "card_slide",
+   "sounds": 11.9965,
+   "at": 0.639,
+   "bus": "effects",
+   "offset": 0
+  },
+  {
+   "kind": "play",
+   "t": 11.7405,
+   "sound": "card_snap",
+   "sounds": 12.0035,
+   "at": 0.646,
+   "bus": "effects",
+   "offset": 0
+  },
+  {
+   "kind": "play",
+   "t": 12.003800000011921,
+   "sound": "card_snap",
+   "sounds": 12.2965,
+   "at": 0.939,
+   "bus": "effects",
+   "offset": 0
+  },
+  {
+   "kind": "play",
+   "t": 12.003800000011921,
+   "sound": "walk_ring",
+   "sounds": 12.2965,
+   "at": 0.939,
+   "bus": "effects",
+   "offset": 0
+  },
+  {
+   "kind": "play",
+   "t": 12.736400000035763,
+   "sound": "ui_tick",
+   "sounds": 12.736400000035763,
+   "bus": "effects",
+   "offset": 0
+  },
+  {
+   "kind": "play",
+   "t": 12.759700000047683,
+   "sound": "decide_hit",
+   "sounds": 12.828900000035762,
+   "at": 0.1,
+   "bus": "effects",
+   "offset": 0
+  },
+  {
+   "kind": "play",
+   "t": 12.759700000047683,
+   "sound": "card_draw",
+   "sounds": 12.872900000035763,
+   "at": 0.14399999999999996,
+   "bus": "effects",
+   "offset": 0
+  },
+  {
+   "kind": "play",
+   "t": 12.759700000047683,
+   "sound": "card_slide",
+   "sounds": 12.872900000035763,
+   "at": 0.14399999999999996,
+   "bus": "effects",
+   "offset": 0
+  },
+  {
+   "kind": "play",
+   "t": 12.878400000035763,
+   "sound": "card_snap",
+   "sounds": 13.172900000035764,
+   "at": 0.44399999999999995,
+   "bus": "effects",
+   "offset": 0
+  },
+  {
+   "kind": "play",
+   "t": 13.525,
+   "sound": "ui_tick",
+   "sounds": 13.525,
+   "bus": "effects",
+   "offset": 0
+  },
+  {
+   "kind": "play",
+   "t": 13.543200000047683,
+   "sound": "decide_stand",
+   "sounds": 13.62380000001192,
+   "at": 0.1,
+   "bus": "effects",
+   "offset": 0
+  },
+  {
+   "kind": "play",
+   "t": 15.339400000035763,
+   "sound": "hole_turn",
+   "sounds": 15.62380000001192,
+   "at": 2.1,
+   "bus": "effects",
+   "offset": 0
+  },
+  {
+   "kind": "play",
+   "t": 16.185,
+   "sound": "card_draw",
+   "sounds": 16.47780000001192,
+   "at": 2.954,
+   "bus": "effects",
+   "offset": 0
+  },
+  {
+   "kind": "play",
+   "t": 16.185,
+   "sound": "card_slide",
+   "sounds": 16.47780000001192,
+   "at": 2.954,
+   "bus": "effects",
+   "offset": 0
+  },
+  {
+   "kind": "play",
+   "t": 16.486700000047684,
+   "sound": "card_draw",
+   "sounds": 16.771800000011922,
+   "at": 3.248,
+   "bus": "effects",
+   "offset": 0
+  },
+  {
+   "kind": "play",
+   "t": 16.486700000047684,
+   "sound": "card_slide",
+   "sounds": 16.771800000011922,
+   "at": 3.248,
+   "bus": "effects",
+   "offset": 0
+  },
+  {
+   "kind": "play",
+   "t": 16.486700000047684,
+   "sound": "card_snap",
+   "sounds": 16.777800000011922,
+   "at": 3.254,
+   "bus": "effects",
+   "offset": 0
+  },
+  {
+   "kind": "play",
+   "t": 16.79680000001192,
+   "sound": "card_snap",
+   "sounds": 17.07180000001192,
+   "at": 3.548,
+   "bus": "effects",
+   "offset": 0
+  },
+  {
+   "kind": "play",
+   "t": 18.376900000035764,
+   "sound": "win",
+   "sounds": 18.64180000001192,
+   "at": 5.118,
+   "bus": "effects",
+   "offset": 0
+  },
+  {
+   "kind": "play",
+   "t": 18.72230000001192,
+   "sound": "discharge_hum",
+   "sounds": 19.021800000011922,
+   "at": 5.498,
+   "bus": "effects",
+   "offset": 0
+  },
+  {
+   "kind": "play",
+   "t": 20.222700000047684,
+   "sound": "discharge_chord",
+   "sounds": 20.521800000011922,
+   "at": 6.998,
+   "bus": "effects",
+   "offset": 0
+  },
+  {
+   "kind": "play",
+   "t": 21.222400000035762,
+   "sound": "card_gather",
+   "sounds": 21.521800000011922,
+   "at": 7.998,
+   "bus": "effects",
+   "offset": 0
+  },
+  {
+   "kind": "play",
+   "t": 25.0805,
+   "sound": "bets_bell",
+   "sounds": 25.371800000011923,
+   "at": 11.848,
+   "bus": "effects",
+   "offset": 0
+  },
+  {
+   "kind": "play",
+   "t": 25.372400000035764,
+   "sound": "ui_tick",
+   "sounds": 25.372400000035764,
+   "bus": "effects",
+   "offset": 0
+  },
+  {
+   "kind": "play",
+   "t": 25.63880000001192,
+   "sound": "chip_place",
+   "sounds": 25.63880000001192,
+   "bus": "effects",
+   "offset": 0
+  },
+  {
+   "kind": "play",
+   "t": 25.823100000023842,
+   "sound": "ui_tick",
+   "sounds": 25.823100000023842,
+   "bus": "effects",
+   "offset": 0
+  },
+  {
+   "kind": "drop",
+   "t": 26.194600000023843,
+   "sound": "jar_tick_0",
+   "at": 0.1,
+   "reason": "late"
+  },
+  {
+   "kind": "drop",
+   "t": 26.194600000023843,
+   "sound": "jar_tick_1",
+   "at": 0.19,
+   "reason": "late"
+  },
+  {
+   "kind": "drop",
+   "t": 26.194600000023843,
+   "sound": "jar_tick_2",
+   "at": 0.28,
+   "reason": "late"
+  },
+  {
+   "kind": "play",
+   "t": 26.194600000023843,
+   "sound": "jar_tick_3",
+   "sounds": 26.194600000023843,
+   "at": 0.37,
+   "bus": "effects",
+   "offset": 0
+  },
+  {
+   "kind": "play",
+   "t": 26.194600000023843,
+   "sound": "jar_tick_4",
+   "sounds": 26.282600000023844,
+   "at": 0.45999999999999996,
+   "bus": "effects",
+   "offset": 0
+  },
+  {
+   "kind": "play",
+   "t": 26.194600000023843,
+   "sound": "jar_tick_5",
+   "sounds": 26.372600000023844,
+   "at": 0.5499999999999999,
+   "bus": "effects",
+   "offset": 0
+  },
+  {
+   "kind": "play",
+   "t": 26.565800000011922,
+   "sound": "card_draw",
+   "sounds": 26.857600000023844,
+   "at": 1.0350000000000001,
+   "bus": "effects",
+   "offset": 0
+  },
+  {
+   "kind": "play",
+   "t": 26.565800000011922,
+   "sound": "card_slide",
+   "sounds": 26.857600000023844,
+   "at": 1.0350000000000001,
+   "bus": "effects",
+   "offset": 0
+  },
+  {
+   "kind": "play",
+   "t": 26.869700000047683,
+   "sound": "card_snap",
+   "sounds": 27.157600000023844,
+   "at": 1.3350000000000002,
+   "bus": "effects",
+   "offset": 0
+  },
+  {
+   "kind": "play",
+   "t": 26.869700000047683,
+   "sound": "walk_ring",
+   "sounds": 27.157600000023844,
+   "at": 1.3350000000000002,
+   "bus": "effects",
+   "offset": 0
+  },
+  {
+   "kind": "play",
+   "t": 26.94480000001192,
+   "sound": "card_draw",
+   "sounds": 27.203600000023844,
+   "at": 1.381,
+   "bus": "effects",
+   "offset": 0
+  },
+  {
+   "kind": "play",
+   "t": 26.94480000001192,
+   "sound": "card_slide",
+   "sounds": 27.203600000023844,
+   "at": 1.381,
+   "bus": "effects",
+   "offset": 0
+  },
+  {
+   "kind": "drop",
+   "t": 27.5365,
+   "sound": "card_snap",
+   "at": 1.681,
+   "reason": "late"
+  },
+  {
+   "kind": "play",
+   "t": 27.5365,
+   "sound": "card_draw",
+   "sounds": 27.5365,
+   "at": 1.704,
+   "bus": "effects",
+   "offset": 0
+  },
+  {
+   "kind": "play",
+   "t": 27.5365,
+   "sound": "card_slide",
+   "sounds": 27.5365,
+   "at": 1.704,
+   "bus": "effects",
+   "offset": 0
+  },
+  {
+   "kind": "play",
+   "t": 27.5365,
+   "sound": "card_snap",
+   "sounds": 27.826600000023845,
+   "at": 2.004,
+   "bus": "effects",
+   "offset": 0
+  },
+  {
+   "kind": "play",
+   "t": 27.58110000002384,
+   "sound": "card_draw",
+   "sounds": 27.839600000023843,
+   "at": 2.0170000000000003,
+   "bus": "effects",
+   "offset": 0
+  },
+  {
+   "kind": "play",
+   "t": 27.58110000002384,
+   "sound": "card_slide",
+   "sounds": 27.839600000023843,
+   "at": 2.0170000000000003,
+   "bus": "effects",
+   "offset": 0
+  },
+  {
+   "kind": "play",
+   "t": 29.32130000001192,
+   "sound": "ui_tick",
+   "sounds": 29.32130000001192,
+   "bus": "effects",
+   "offset": 0
+  },
+  {
+   "kind": "play",
+   "t": 29.350600000023842,
+   "sound": "decide_stand",
+   "sounds": 29.420700000047685,
+   "at": 0.1,
+   "bus": "effects",
+   "offset": 0
+  },
+  {
+   "kind": "play",
+   "t": 31.131300000011922,
+   "sound": "hole_turn",
+   "sounds": 31.420700000047685,
+   "at": 2.1,
+   "bus": "effects",
+   "offset": 0
+  },
+  {
+   "kind": "play",
+   "t": 31.991400000035764,
+   "sound": "card_draw",
+   "sounds": 32.27470000004768,
+   "at": 2.954,
+   "bus": "effects",
+   "offset": 0
+  },
+  {
+   "kind": "play",
+   "t": 31.991400000035764,
+   "sound": "card_slide",
+   "sounds": 32.27470000004768,
+   "at": 2.954,
+   "bus": "effects",
+   "offset": 0
+  },
+  {
+   "kind": "play",
+   "t": 32.281,
+   "sound": "card_draw",
+   "sounds": 32.568700000047684,
+   "at": 3.248,
+   "bus": "effects",
+   "offset": 0
+  },
+  {
+   "kind": "play",
+   "t": 32.281,
+   "sound": "card_slide",
+   "sounds": 32.568700000047684,
+   "at": 3.248,
+   "bus": "effects",
+   "offset": 0
+  },
+  {
+   "kind": "play",
+   "t": 32.281,
+   "sound": "card_snap",
+   "sounds": 32.574700000047685,
+   "at": 3.254,
+   "bus": "effects",
+   "offset": 0
+  },
+  {
+   "kind": "play",
+   "t": 32.59890000003576,
+   "sound": "card_draw",
+   "sounds": 32.85270000004768,
+   "at": 3.5320000000000005,
+   "bus": "effects",
+   "offset": 0
+  },
+  {
+   "kind": "play",
+   "t": 32.59890000003576,
+   "sound": "card_slide",
+   "sounds": 32.85270000004768,
+   "at": 3.5320000000000005,
+   "bus": "effects",
+   "offset": 0
+  },
+  {
+   "kind": "play",
+   "t": 32.59890000003576,
+   "sound": "card_snap",
+   "sounds": 32.86870000004768,
+   "at": 3.548,
+   "bus": "effects",
+   "offset": 0
+  },
+  {
+   "kind": "play",
+   "t": 32.860700000047686,
+   "sound": "card_snap",
+   "sounds": 33.15270000004768,
+   "at": 3.8320000000000003,
+   "bus": "effects",
+   "offset": 0
+  },
+  {
+   "kind": "play",
+   "t": 34.12460000002384,
+   "sound": "keeper_release",
+   "sounds": 34.40270000004768,
+   "at": 5.082,
+   "bus": "effects",
+   "offset": 0
+  },
+  {
+   "kind": "play",
+   "t": 34.66320000004768,
+   "sound": "win",
+   "sounds": 34.72270000004768,
+   "at": 5.402,
+   "bus": "effects",
+   "offset": 0
+  },
+  {
+   "kind": "play",
+   "t": 34.818300000011924,
+   "sound": "discharge_hum",
+   "sounds": 35.10270000004768,
+   "at": 5.782,
+   "bus": "effects",
+   "offset": 0
+  },
+  {
+   "kind": "play",
+   "t": 36.3075,
+   "sound": "discharge_chord",
+   "sounds": 36.60270000004768,
+   "at": 7.282,
+   "bus": "effects",
+   "offset": 0
+  },
+  {
+   "kind": "play",
+   "t": 37.310900000035765,
+   "sound": "card_gather",
+   "sounds": 37.60270000004768,
+   "at": 8.282,
+   "bus": "effects",
+   "offset": 0
+  },
+  {
+   "kind": "play",
+   "t": 41.16370000004768,
+   "sound": "bets_bell",
+   "sounds": 41.452700000047685,
+   "at": 12.132,
+   "bus": "effects",
+   "offset": 0
+  },
+  {
+   "kind": "play",
+   "t": 41.606,
+   "sound": "ui_tick",
+   "sounds": 41.606,
+   "bus": "effects",
+   "offset": 0
+  }
+ ]
+}

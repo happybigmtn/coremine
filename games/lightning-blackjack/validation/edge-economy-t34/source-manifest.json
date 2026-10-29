@@ -1,0 +1,241 @@
+{
+  "frozen_utc": "2026-10-17T21:11:53.772460+00:00",
+  "worktree": "/home/r/Coding/Evolution-wt/t34",
+  "branch": "edge/t34",
+  "base_head": "0dc69e966b3249726321cd770e959f99c6b7ac52",
+  "source_files": [
+    {
+      "path": ".scratch/edge-economy/issues/34-lbj-v2-rust.md",
+      "sha256": "fe6e54bac288c29b653f15be89240e830163dfb0be3f1b66cffbd007cb088b55",
+      "bytes": 8609
+    },
+    {
+      "path": "crates/edge-math/src/law.rs",
+      "sha256": "17e963231efcb85a1aef6199f3bd1066d1281a52e8b88d5b7ad50afc34a49b76",
+      "bytes": 8690
+    },
+    {
+      "path": "crates/edge-math/tests/law.rs",
+      "sha256": "78e4bd1dd8bd0d81ddd5bb1a8cda8f1f56ffee0d39fa5dec5ab664c99499bdf0",
+      "bytes": 9533
+    },
+    {
+      "path": "docs/ECONOMY.md",
+      "sha256": "a7cd1aaab3b54129984a3ec523fe40984bc37b004994bad5237b8201d0773f85",
+      "bytes": 255453
+    },
+    {
+      "path": "research/economics/model/inputs/build_params_v2.py",
+      "sha256": "3ea7614c21a59edf715ae65a9f2c34718bb3d6c5f5ededfdb00a469b0e661feb",
+      "bytes": 26489
+    },
+    {
+      "path": "research/economics/model/inputs/wager-params-v2.json",
+      "sha256": "217195c580ccf406b8827781f8902798b4d5506e10b5f94121adbce3c2fc1c9a",
+      "bytes": 313099
+    },
+    {
+      "path": "research/economics/par_sheets.py",
+      "sha256": "00d07cbccf90ae4f0d0fc222da2f69384ace9dd41234d2d7247cbf9a00090387",
+      "bytes": 32911
+    },
+    {
+      "path": "research/economics/verify_math.py",
+      "sha256": "4881c692b30d924e14df5d05165455bd1e9b008923d6b653117b4279ac720656",
+      "bytes": 20856
+    },
+    {
+      "path": "research/economics/wager-ledger.json",
+      "sha256": "561aedfaf7e895812bc410399c0c6fe754fb4c656d8533516de868dac5be6c08",
+      "bytes": 58998
+    },
+    {
+      "path": "src/blackjack/app.rs",
+      "sha256": "041a6671ef5d349f3efee9e5d7eb2dc1f6012c1e7d4f6a506fcc8cd4608ea9e7",
+      "bytes": 46907
+    },
+    {
+      "path": "src/blackjack/economy.rs",
+      "sha256": "ee6c2ad9e6969f40ed63a4f166814e29a6134f80e536e905462508ed5e987290",
+      "bytes": 10307
+    },
+    {
+      "path": "src/blackjack/rules.rs",
+      "sha256": "be06e14996237cee3a435d58216084d927f5dd59893ccd6b958eceb52bb2a33a",
+      "bytes": 29421
+    },
+    {
+      "path": "src/economy/adapter.rs",
+      "sha256": "a8024c8f1f01373521325616edb0f0972b2760ff6dab2585c7a9ad10e7b2bfef",
+      "bytes": 14292
+    },
+    {
+      "path": "src/economy/admission/carry.rs",
+      "sha256": "0f3eea8bcecf141b4bd4641b86b7fdb3bcb3fe6fc9655014ef5ae508ec1cbf3a",
+      "bytes": 3249
+    },
+    {
+      "path": "src/economy/admission/draw.rs",
+      "sha256": "95233602f9fcd92e4a927d2528f8fcaf3711e473b5b340e2e81ff8b7d374cd1c",
+      "bytes": 7601
+    },
+    {
+      "path": "src/economy/admission/mod.rs",
+      "sha256": "682da6800211bcf2b1ee6e9576b48901a46fc2dcc74f991e6121bd9d381aaeb1",
+      "bytes": 13631
+    },
+    {
+      "path": "src/economy/journal/books.rs",
+      "sha256": "e53b3fa5867689a7ce62119bb60cb989e2d2bf549ee2b106f5ad239a52414783",
+      "bytes": 13715
+    },
+    {
+      "path": "src/economy/journal/buffer.rs",
+      "sha256": "2d902bf74dd788cd370b556ffaf13f2a675d526b93002b1db579d38360a269b2",
+      "bytes": 26512
+    },
+    {
+      "path": "src/economy/journal/carries.rs",
+      "sha256": "cf4add715b7fd1a1e5a2c20df16901112083bf08132e5bc8bbcc6decf8469873",
+      "bytes": 5029
+    },
+    {
+      "path": "src/economy/journal/custody.rs",
+      "sha256": "58164db8fca87cdf8ab0ca0ac850272fa185158cd544d9265ce8624428fb7e1e",
+      "bytes": 23361
+    },
+    {
+      "path": "src/economy/journal/events.rs",
+      "sha256": "3f646c5718d7cc4303f1dc2cac749ac276d2e530f9356052b6fad700e15cf706",
+      "bytes": 16703
+    },
+    {
+      "path": "src/economy/journal/exposure.rs",
+      "sha256": "799af6d18e74c84d6ca18928d1135f152662a21a1cc81482d55dad3c3936e6bf",
+      "bytes": 12891
+    },
+    {
+      "path": "src/economy/journal/ledger.rs",
+      "sha256": "b80cfcc54b5788377ff865ae31a41553a77ed32459f0838e600efd5c55148e39",
+      "bytes": 21131
+    },
+    {
+      "path": "src/economy/journal/mod.rs",
+      "sha256": "b2b5cbf50edbb11e3b6f6abf0e623349806cd98c3cdc188a327aa427bc3fae9d",
+      "bytes": 13059
+    },
+    {
+      "path": "src/economy/journal/split.rs",
+      "sha256": "980c367ae01b9a3fd1b2471199bc64fe141c1d46d3653c578c3a9b29a9afaad7",
+      "bytes": 10499
+    },
+    {
+      "path": "src/economy/owner/books.rs",
+      "sha256": "8094b5a04576c646ffad6fc5bd5d47ad27fd080a3624c049dc35465ac4d36088",
+      "bytes": 15265
+    },
+    {
+      "path": "src/economy/owner/boundaries.rs",
+      "sha256": "c3f73baef86ca9a4adab9455178277e26bfc4d77e922736798927d82a8753801",
+      "bytes": 6750
+    },
+    {
+      "path": "src/economy/owner/mod.rs",
+      "sha256": "87d3f28e347674ad106a59995ba3f86b4d2fefee217975fcb938022a79ada7cb",
+      "bytes": 16063
+    },
+    {
+      "path": "src/economy/quote/book.rs",
+      "sha256": "eb7e5c2635326dda55de50afd0090dcb15777526523516b01a5cc11a496cd2a3",
+      "bytes": 10851
+    },
+    {
+      "path": "src/economy/quote/carry.rs",
+      "sha256": "5a71453b18d2cdf16b18273c7189c288207218388b6f163e1e6018ef2dbc6c36",
+      "bytes": 19185
+    },
+    {
+      "path": "src/economy/quote/games.rs",
+      "sha256": "45b37f432b9f4a7e5d5cd5682fd8a0d62e608ee92de592200b88c0aa59051c3e",
+      "bytes": 26052
+    },
+    {
+      "path": "src/economy/quote/mod.rs",
+      "sha256": "6ccf909b70cf1f1adb5847a96c11e88bfbc71a897a61ccab2d280dadec051baa",
+      "bytes": 7266
+    },
+    {
+      "path": "src/economy/quote/policy.rs",
+      "sha256": "f0e05843c38bf5d955bbe623f38f89b0e1a52e7922261b8d8c1d5252855ebf46",
+      "bytes": 1918
+    },
+    {
+      "path": "src/economy/quote/registry.rs",
+      "sha256": "31f4c215f22cd724979238910d71ef08178e92cb842e20193c8ed05f7ff1b5e4",
+      "bytes": 14020
+    },
+    {
+      "path": "src/economy/quote/types.rs",
+      "sha256": "6aba6e10a0a6e87beae3f0bde63ed805da0df784312596be33423bb002d6bb31",
+      "bytes": 19519
+    },
+    {
+      "path": "src/economy/units.rs",
+      "sha256": "304377c509c1b3d22f4cdf12a67ba25a9c6ff6bc15c1fe9de4942a6ab613e1c2",
+      "bytes": 10755
+    },
+    {
+      "path": "src/lightning_blackjack/app.rs",
+      "sha256": "ff257075ecc20c88e096dd4ffa6fe7a1ae2f7fecafb0a4e0af66958158131403",
+      "bytes": 22034
+    },
+    {
+      "path": "src/lightning_blackjack/board.rs",
+      "sha256": "8fd4378676f0dcdd4650d0163c1998919103fc0b42d6d955bb65b59314299332",
+      "bytes": 8551
+    },
+    {
+      "path": "src/lightning_blackjack/rules.rs",
+      "sha256": "532bb41ac008a230e519c815ddf9f081757f96ee82a8a9bd262e3b4ca8998eb7",
+      "bytes": 7294
+    },
+    {
+      "path": "src/lightning_blackjack/strategy.rs",
+      "sha256": "22de45c62d1c0ca7a8dd4bb9305a29f77690a091359a85a60d9a558bec7e6fc4",
+      "bytes": 10193
+    },
+    {
+      "path": "src/lightning_blackjack/ui.rs",
+      "sha256": "57d26e70d75c475781e3c5b6097b3d310d1cbe8eef9ab813bc30efdd24088590",
+      "bytes": 17056
+    },
+    {
+      "path": "tests/blackjack.rs",
+      "sha256": "ad86d210f090c0d59fb44b4cd948642ceae33442dad02943292d581dcb28ea4d",
+      "bytes": 83213
+    },
+    {
+      "path": "tests/economy_custody.rs",
+      "sha256": "6af2ac4030a3857b3fe7aa58f2f200ff4d06a49f7bf192641f2877920a1e9d01",
+      "bytes": 49801
+    },
+    {
+      "path": "tests/economy_quotes.rs",
+      "sha256": "36845afac36322efb3c3d365315fff5755d7fdb3d6c03cc6bf2feb50f27969e3",
+      "bytes": 48687
+    },
+    {
+      "path": "tests/lightning_blackjack.rs",
+      "sha256": "653b3466b34cc9be1bb4741f374d39cf8d61d8d6b73ac9b8e1368531c1bd16a4",
+      "bytes": 27631
+    },
+    {
+      "path": "tests/lightning_blackjack_economics.rs",
+      "sha256": "8107dba9ea50458db9dfb9fa6c6f216a454e28e993bb88dd0c749a1a9433d163",
+      "bytes": 82073
+    }
+  ],
+  "patch_sha256": "39d0503087bc2785c50ec62d1225bbb65c8ec32ebf59c8ce4c8cfa199b886450",
+  "archive_sha256": "97441c196ac36477ed41d7d7312e0090496e8cb4c6f10a2a3b046ad12a97556b",
+  "status": "source frozen; checkpoint/current-base integration and independent reviews pending; no worker jobs active"
+}

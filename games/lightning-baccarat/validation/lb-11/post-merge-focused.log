@@ -1,0 +1,157 @@
+   Compiling edge-table-server v0.1.0 (/home/edgedev/Projects/edge-worktrees/lb-LB-11/crates/edge-table-server)
+    Finished `test` profile [unoptimized] target(s) in 17.18s
+     Running tests/game_seam.rs (/home/edgedev/.cache/edge-targets/lb-LB-11/debug/deps/game_seam-080eee1e461192f3)
+
+running 4 tests
+test ultra_at_a_table_without_runs_names_the_economys_runs_reason ... ok
+test a_game_without_statistics_refuses_them_and_a_favourite_stays_with_its_game ... ok
+test statistics_and_favourite_edits_need_an_open_table_and_the_list_does_not ... ok
+test a_stub_game_registers_through_the_seam_and_plays_on_the_local_ledger ... ok
+
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.57s
+
+     Running tests/lightning_baccarat_coup.rs (/home/edgedev/.cache/edge-targets/lb-LB-11/debug/deps/lightning_baccarat_coup-9accc6ace2924eb9)
+
+running 5 tests
+test the_table_is_listed_open_with_the_shared_shoe_runs_line_and_opens_with_its_chips ... ok
+test a_tie_book_is_refused_as_a_value_and_the_book_stays ... ok
+test an_agent_places_quotes_and_deals_a_coup_and_reads_every_public_fact ... ok
+test one_seed_gives_two_servers_the_same_shoe_and_charges_and_the_rebuilt_table_deals_them ... ok
+test the_transcript_replays_to_the_same_snapshot_and_journal ... ok
+
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 27.97s
+
+     Running tests/lightning_baccarat_favourites.rs (/home/edgedev/.cache/edge-targets/lb-LB-11/debug/deps/lightning_baccarat_favourites-1308cd3ddf7f2f0e)
+
+running 4 tests
+test a_saved_current_book_lists_game_metadata_without_changing_the_felt ... ok
+test a_listed_saved_book_places_on_empty_or_occupied_felt_as_one_edit_and_preserves_rebet ... ok
+test an_early_saved_pair_book_is_rechecked_against_the_current_late_shoe ... ok
+test a_saved_book_that_exceeds_a_target_limit_or_fee_inclusive_balance_is_refused_whole ... ok
+
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/lightning_baccarat_roads.rs (/home/edgedev/.cache/edge-targets/lb-LB-11/debug/deps/lightning_baccarat_roads-c0e308831f333681)
+
+running 12 tests
+test a_tie_only_shoe_keeps_a_first_cell_mark_until_a_side_wins ... ok
+test colliding_with_a_previous_tail_turns_right_without_overwriting_it ... ok
+test big_road_starts_a_column_per_streak_without_counting_ties_as_a_streak ... ok
+test bead_road_keeps_every_coup_in_chronological_six_row_columns ... ok
+test a_tail_on_the_top_row_moves_the_next_streak_past_occupied_columns ... ok
+test once_a_tail_turns_it_stays_horizontal_even_when_the_row_below_is_free ... ok
+test empty_history_has_empty_roads ... ok
+test leading_ties_mark_the_first_winner_and_mid_streak_ties_mark_the_last_entry ... ok
+test serialized_cells_keep_the_public_winner_words_and_tie_count ... ok
+test dragon_tail_turns_right_at_row_six_and_the_next_streak_starts_at_the_top ... ok
+test roads_match_the_public_winner_fixtures ... ok
+test roads_retain_every_coup_for_all_short_public_winner_sequences ... ok
+
+test result: ok. 12 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.08s
+
+     Running tests/lightning_baccarat_roster.rs (/home/edgedev/.cache/edge-targets/lb-LB-11/debug/deps/lightning_baccarat_roster-820c5818798a1938)
+
+running 7 tests
+test lists_the_five_targets_with_names_payout_lines_and_limits ... ok
+test no_refusal_text_or_displayed_string_carries_a_mark ... ok
+test ids_round_trip_through_the_rules_roster ... ok
+test a_target_quote_names_the_spot_its_payout_and_limits ... ok
+test a_favourite_counts_the_fewest_chips_and_names_its_targets ... ok
+test the_table_rules_are_the_published_ones ... ok
+test the_checked_in_artifact_is_the_generated_one ... ok
+
+test result: ok. 7 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+
+     Running tests/lightning_baccarat_shoe_roads.rs (/home/edgedev/.cache/edge-targets/lb-LB-11/debug/deps/lightning_baccarat_shoe_roads-7f8587a93cf697c0)
+
+running 6 tests
+test a_new_shoe_clears_the_roads_when_it_is_shuffled ... ok
+test statistics_count_coups_for_the_shells_drawer_with_the_coups_note ... ok
+test an_opened_table_serves_empty_roads_in_its_game_state ... ok
+test a_reopened_table_serves_empty_roads_for_its_new_shoe_while_the_session_keeps_its_coups ... ok
+test forty_coups_leave_the_game_states_roads_equal_to_the_statistics_roads ... ok
+test an_automatic_reshuffle_clears_the_roads_before_the_new_shoes_first_coup has been running for over 60 seconds
+test an_automatic_reshuffle_clears_the_roads_before_the_new_shoes_first_coup ... ok
+
+test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 61.90s
+
+     Running tests/lightning_baccarat_statistics.rs (/home/edgedev/.cache/edge-targets/lb-LB-11/debug/deps/lightning_baccarat_statistics-fd888e9db0d97eee)
+
+running 15 tests
+test a_winning_pair_counts_even_when_its_side_loses ... ok
+test an_altered_winning_target_charge_is_refused_as_a_foreign_outcome ... ok
+test an_altered_losing_or_pushed_target_charge_is_refused_as_a_foreign_outcome ... ok
+test all_requested_session_metrics_count_public_coups ... ok
+test an_empty_session_has_zero_counts_and_empty_roads ... ok
+test highest_charge_excludes_losing_targets_and_pushed_main_bets ... ok
+test invalid_selection_refusals_do_not_expose_rule_crate_branding ... ok
+test an_unmatched_gallery_card_counts_as_seen_without_an_arc ... ok
+test unsupported_charges_are_refused_by_the_authored_rules_before_settlement ... ok
+test roads_use_only_the_newest_shoe_in_chronological_order ... ok
+test roads_stop_at_a_reopened_table_whose_shoe_shares_the_number ... ok
+test the_module_hook_matches_the_projection_and_keeps_the_composed_book ... ok
+test the_shoe_counts_tally_the_roads_coups_by_side ... ok
+test malformed_public_outcomes_are_refused_instead_of_silently_dropped ... ok
+test forty_real_rust_coups_project_to_the_same_public_counts ... ok
+
+test result: ok. 15 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.09s
+
+     Running tests/slot_boundary.rs (/home/edgedev/.cache/edge-targets/lb-LB-11/debug/deps/slot_boundary-baf199d120443865)
+
+running 3 tests
+test every_game_but_american_roulette_has_a_server_slot_directory ... ok
+test the_boundary_check_finds_a_mention_and_spares_what_is_allowed ... ok
+test no_file_outside_a_games_slot_names_that_game ... FAILED
+
+failures:
+
+---- no_file_outside_a_games_slot_names_that_game stdout ----
+
+thread 'no_file_outside_a_games_slot_names_that_game' (2052117) panicked at crates/edge-table-server/tests/slot_boundary.rs:270:5:
+files outside a game's slot name it:
+web/journeys/baccarat-3d.journey.ts:1: names baccarat ("Baccarat")
+web/journeys/baccarat-3d.journey.ts:15: names baccarat ("baccarat")
+web/journeys/baccarat-3d.journey.ts:28: names baccarat ("baccarat")
+web/journeys/baccarat-3d.journey.ts:94: names baccarat ("Baccarat")
+web/journeys/baccarat-3d.journey.ts:196: names baccarat ("baccarat")
+web/journeys/baccarat-3d.journey.ts:216: names baccarat ("Baccarat")
+web/src/kits/cards3d/harness/baccarat.tsx:11: names baccarat ("baccarat")
+web/src/kits/cards3d/harness/baccarat.tsx:11: names baccarat ("baccarat")
+web/src/kits/cards3d/harness/baccarat.tsx:12: names baccarat ("baccarat")
+web/src/kits/cards3d/harness/baccarat.tsx:13: names baccarat ("baccarat")
+web/src/kits/cards3d/harness/baccarat.tsx:13: names baccarat ("baccarat")
+web/src/kits/cards3d/harness/baccarat.tsx:60: names baccarat ("baccarat")
+web/src/kits/cards3d/harness/baccarat.tsx:99: names baccarat ("baccarat")
+web/src/kits/cards3d/harness/baccarat.html:6: names baccarat ("Baccarat")
+web/src/kits/cards3d/harness/baccarat.html:15: names baccarat ("baccarat")
+web/src/kits/cards3d/harness/shoot.ts:32: names baccarat ("baccarat")
+web/src/kits/cards3d/harness/shoot.ts:32: names baccarat ("baccarat")
+web/src/kits/cards3d/harness/shoot.ts:33: names baccarat ("baccarat")
+web/src/kits/cards3d/harness/shoot.ts:33: names baccarat ("baccarat")
+web/src/kits/cards3d/harness/shoot.ts:34: names baccarat ("baccarat")
+web/src/kits/cards3d/harness/shoot.ts:34: names baccarat ("baccarat")
+web/src/kits/cards3d/harness/shoot.ts:35: names baccarat ("baccarat")
+web/src/kits/cards3d/harness/shoot.ts:35: names baccarat ("baccarat")
+web/src/kits/cards3d/harness/shoot.ts:36: names baccarat ("baccarat")
+web/src/kits/cards3d/harness/shoot.ts:36: names baccarat ("baccarat")
+web/src/kits/cards3d/harness/shoot.ts:37: names baccarat ("baccarat")
+web/src/kits/cards3d/harness/shoot.ts:37: names baccarat ("baccarat")
+web/src/kits/cards3d/harness/shoot.ts:38: names baccarat ("baccarat")
+web/src/kits/cards3d/harness/shoot.ts:38: names baccarat ("baccarat")
+web/src/kits/cards3d/harness/shoot.ts:39: names baccarat ("baccarat")
+web/src/kits/cards3d/harness/shoot.ts:39: names baccarat ("baccarat")
+web/src/kits/cards3d/harness/shoot.ts:57: names baccarat ("baccarat")
+web/src/kits/cards3d/harness/shoot.ts:57: names baccarat ("baccarat")
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+
+failures:
+    no_file_outside_a_games_slot_names_that_game
+
+test result: FAILED. 2 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.58s
+
+error: test failed, to rerun pass `-p edge-table-server --test slot_boundary`
+
+real	1m48.577s
+user	2m21.588s
+sys	0m13.669s

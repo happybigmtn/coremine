@@ -1,0 +1,397 @@
+{
+  "schema_version": 1,
+  "game_id": "baccarat",
+  "variant_id": "baccarat.no-commission.rngbaccara-2a68c59a",
+  "source_build": "rngbaccara.regular.2a68c59a",
+  "source_sha256": "ac5702bb091187b9281c1e4d01a9d32f3d32e35a98a559483b25c29d5acf7b18",
+  "observation_mode": "normal-demo",
+  "scope": "One accepted G Banker placement; no submitted hand, outcome, payout or mixed-book closure",
+  "attempts": 1,
+  "driver_exit": 1,
+  "paid_rounds": 0,
+  "source_frames": 2804,
+  "actual_game_bundle": {
+    "url": {
+      "origin": "https://static.egcdn.com",
+      "path": "/frontend/evo/r3/js/rngbaccara.regular.2a68c59a.js"
+    },
+    "status": 200,
+    "target_id": "76DA6836357D79C8FA1875E45496775F",
+    "file": "cdn/ac5702bb091187b9281c1e4d01a9d32f3d32e35a98a559483b25c29d5acf7b18.js",
+    "bytes": 849203,
+    "sha256": "ac5702bb091187b9281c1e4d01a9d32f3d32e35a98a559483b25c29d5acf7b18",
+    "producer": "passive Network.getResponseBody"
+  },
+  "captured_script_records": 21,
+  "banker_placement": {
+    "intended": 25,
+    "chip_acknowledged": 25,
+    "native_book": {
+      "event_index": 73,
+      "amount": 25,
+      "book": {
+        "Banker": 25
+      },
+      "shoe": "G",
+      "game_cursor_sha256": "8d89c351029ce3619e26683dd090cdc33322a37d5a9430406de3d7d3b7cceccc"
+    },
+    "before_balance": 1000,
+    "after_balance": 975,
+    "active": 25,
+    "canvas_fraction": [
+      0.7,
+      0.67
+    ],
+    "actual_point": [
+      896,
+      551.4000000000001
+    ],
+    "scene": "Reviewed current close betting table",
+    "canvas_geometry": {
+      "x": 0,
+      "y": 24,
+      "width": 1280,
+      "height": 720,
+      "top": 24,
+      "right": 1280,
+      "bottom": 744,
+      "left": 0
+    },
+    "parent_geometry": {
+      "x": 0,
+      "y": 45,
+      "width": 1280,
+      "height": 768
+    },
+    "placement_proof": [
+      "Fresh native CLIENT_BET_CHIP identifies Banker25/G",
+      "Balance975/active25 and visible Banker chip in before/after snapshots"
+    ],
+    "stake_debit_cents": 2500
+  },
+  "failure": {
+    "intended_next_target": "Player25",
+    "expected_book": {
+      "Banker": 25,
+      "Player": 25
+    },
+    "actual_book": {
+      "Banker": 25
+    },
+    "cause": "No new native chip acknowledgement/debit; root cause unresolved",
+    "final_scene": "Close betting table, not evidence of a camera retreat",
+    "not_evidence_for": [
+      "Player unavailable",
+      "mixed settlement",
+      "Banker payout",
+      "SuperSix placement"
+    ]
+  },
+  "baseline": "No-preference, normal service workers; passive Network/DOM/screencast; no Debugger/precise coverage/interception/state/outcome/timer patches",
+  "REA": {
+    "installed": "6.2.0",
+    "source_docs": "6.4.0 separately; not assumed installed",
+    "baseline_target_discovery_evidence_id": "ev_aa2d138babe3a6b4361f0e27586a2d8a53518e1f4c22b2909eefd4b171e4c9a6",
+    "static_full_bundle": {
+      "evidence_id": "ev_e39b2e04c9f680361b4d717525a6ea0f096452747075a36ac145cc0a0adaded5",
+      "statistics": {
+        "relevant_files": 1,
+        "nested_asar_containers": 0,
+        "text_bytes_read": 849203,
+        "invalid_utf8_files": 0,
+        "parsed_javascript_files": 1,
+        "visited_ast_nodes": 238486,
+        "findings": 1868,
+        "modules": 368,
+        "parse_failures": 0,
+        "truncated_scopes": 0
+      },
+      "scope": "Full game bundle as one-file artifact; shared engine imports omitted; partial application graph",
+      "sha256": "fb8650950568c166e29cf85491f1c85ac107e87ed0509d3f0812944f23c58f12"
+    },
+    "betting_spot_incoming_trace": {
+      "evidence_id": "ev_7a39e23af1632ee83a51139c8c28ff96ebc30df8fd4fae2d2c586a9e2d0d0fd0",
+      "summary": {
+        "matched_seeds": 1,
+        "traced_nodes": 5,
+        "traced_edges": 5,
+        "terminal_paths": 0,
+        "native_handoffs": 0,
+        "observed_facts": 9,
+        "inferred_facts": 1,
+        "unknown_facts": 0,
+        "unavailable_facts": 0
+      },
+      "coverage": {
+        "status": "partial",
+        "source_graph_status": "partial",
+        "total_seed_matches": 1
+      },
+      "sha256": "68975bb610db276c024a1325a2ec5db9f67cdd0b29ea1c7415ff575e685c9dfc"
+    },
+    "identifier_string_seed_no_match": {
+      "evidence_id": "ev_4b121a6680e4a8cc0ff1c308ce9145adc3344e8829f8a926e57ecaa3cbc403f9",
+      "summary": {
+        "matched_seeds": 0,
+        "traced_nodes": 0,
+        "traced_edges": 0,
+        "terminal_paths": 0,
+        "native_handoffs": 0,
+        "observed_facts": 0,
+        "inferred_facts": 0,
+        "unknown_facts": 0,
+        "unavailable_facts": 0
+      },
+      "not_evidence_for": "Absence of pointer handler; corrected module-node seed found source relationships"
+    }
+  },
+  "static_findings": [
+    {
+      "requirement": "Canvas target input",
+      "observation_mode": "static-inference",
+      "parent_sha256": "ac5702bb091187b9281c1e4d01a9d32f3d32e35a98a559483b25c29d5acf7b18",
+      "module_key": "9528",
+      "semantic_function": "addTapAction",
+      "source_range": {
+        "line": 1,
+        "columns": [
+          376880,
+          377025
+        ]
+      },
+      "finding": "Registers OnPickUpTrigger which calls onTap with End; onTap calls the named spot callback",
+      "runtime_limit": "Does not establish why the second target received no acknowledgement or that every path executed"
+    }
+  ],
+  "next_question": "Observe actual DOM pointer events and scene pick/interaction readiness in a separate diagnostic profile before another mixed baseline",
+  "all_frame_and_source_hashes_verified": true,
+  "artifacts": [
+    {
+      "path": "research/evidence/baccarat/rea-no-commission-mixed-20261014-v1/REA-bet-module-trace.json",
+      "sha256": "68975bb610db276c024a1325a2ec5db9f67cdd0b29ea1c7415ff575e685c9dfc"
+    },
+    {
+      "path": "research/evidence/baccarat/rea-no-commission-mixed-20261014-v1/REA-bet-module-trace.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "research/evidence/baccarat/rea-no-commission-mixed-20261014-v1/REA-game-analysis.json",
+      "sha256": "fb8650950568c166e29cf85491f1c85ac107e87ed0509d3f0812944f23c58f12"
+    },
+    {
+      "path": "research/evidence/baccarat/rea-no-commission-mixed-20261014-v1/REA-game-analysis.stderr",
+      "sha256": "44e8f33597a769b14f5a46c86cfcc4aba80478e7dd7b2ecac6bd0b9a1e4406a1"
+    },
+    {
+      "path": "research/evidence/baccarat/rea-no-commission-mixed-20261014-v1/REA-pointer-feature-trace.json",
+      "sha256": "fa9a9eae97f467274cd2b60f45053ebab902011f5361370ea206892f17169475"
+    },
+    {
+      "path": "research/evidence/baccarat/rea-no-commission-mixed-20261014-v1/REA-pointer-feature-trace.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "research/evidence/baccarat/rea-no-commission-mixed-20261014-v1/analysis-scope.json",
+      "sha256": "fcada4a6624c376d5a38323a4c78afea8ccdea1b621b2133b5e1c2181b4f8adc"
+    },
+    {
+      "path": "research/evidence/baccarat/rea-no-commission-mixed-20261014-v1/baseline-REA-discovery.json",
+      "sha256": "629c610d03cddc835afbfc1d95602bad3dbdf60b640ce7e80305833e83b8862d"
+    },
+    {
+      "path": "research/evidence/baccarat/rea-no-commission-mixed-20261014-v1/binding-probe-1.json",
+      "sha256": "cbe17b52a482ffccf870c445dce22fc35c2e0f64b810ae578b8fc58fc4f13461"
+    },
+    {
+      "path": "research/evidence/baccarat/rea-no-commission-mixed-20261014-v1/browser.log",
+      "sha256": "cf4333c0954e426ea2cedf7e1c54bded9ac291b871346e5a16d06cd20eed1109"
+    },
+    {
+      "path": "research/evidence/baccarat/rea-no-commission-mixed-20261014-v1/card-position-privacy-test.log",
+      "sha256": "fd180f8f561de0b8022ef6bb2ab9cebb29d88ce034d2b6bfd794c6bd583843a5"
+    },
+    {
+      "path": "research/evidence/baccarat/rea-no-commission-mixed-20261014-v1/card-position-test.log",
+      "sha256": "e3ce814b1fa8e88f7179fdff204fa6571f28fbea68e1f63ec4b1f2bf024d96cd"
+    },
+    {
+      "path": "research/evidence/baccarat/rea-no-commission-mixed-20261014-v1/contexts.json",
+      "sha256": "ae46fdcf0bd644c099ffd791a410345eb397304b111bf711cf46d1b20d13a454"
+    },
+    {
+      "path": "research/evidence/baccarat/rea-no-commission-mixed-20261014-v1/demo-dismissed.json",
+      "sha256": "bfb9170e9fb02f4379cd2f16d0822e9c560b4613871a9bb4a6fee9b2856a3a77"
+    },
+    {
+      "path": "research/evidence/baccarat/rea-no-commission-mixed-20261014-v1/demo-dismissed.png",
+      "sha256": "400cad9e983fe41cd5ce2357342c8de3d23b33adf8c2d9ecdb241132648b741d"
+    },
+    {
+      "path": "research/evidence/baccarat/rea-no-commission-mixed-20261014-v1/driver.log",
+      "sha256": "594134517d58333dfb0dd4fbc5d2f39adf9619e03886f936644ed532c17d0563"
+    },
+    {
+      "path": "research/evidence/baccarat/rea-no-commission-mixed-20261014-v1/driver.mjs",
+      "sha256": "0933d7b50e5c29468bf74d63cbb74702d802f002410b15a6214a79744d467276"
+    },
+    {
+      "path": "research/evidence/baccarat/rea-no-commission-mixed-20261014-v1/environment.json",
+      "sha256": "d58955ca2e96d4b2b04788dd2a622851978cbfdc76a6bb551e133ea07f5decd1"
+    },
+    {
+      "path": "research/evidence/baccarat/rea-no-commission-mixed-20261014-v1/feature-trace-input.json",
+      "sha256": "d1a00b6a2ea170695491e719b5be0dc85e49027770577879829a2c3a462e7544"
+    },
+    {
+      "path": "research/evidence/baccarat/rea-no-commission-mixed-20261014-v1/final-observed-state.json",
+      "sha256": "a7a23eb9a12914f2714a34e35a12755dcd38d7dfc9421d1d6c2d27fb373fcd31"
+    },
+    {
+      "path": "research/evidence/baccarat/rea-no-commission-mixed-20261014-v1/final-observed-state.png",
+      "sha256": "a8193f8276bd18300ba80984c2bfc6f8fd2131dcabbf3657b1ef6abed5514bdf"
+    },
+    {
+      "path": "research/evidence/baccarat/rea-no-commission-mixed-20261014-v1/g-banker-debit.json",
+      "sha256": "6f0c31c2cab9a51ef832c23787bd58de9e4805dd9edbb836764953fdec22576b"
+    },
+    {
+      "path": "research/evidence/baccarat/rea-no-commission-mixed-20261014-v1/g-banker-debit.png",
+      "sha256": "15da1a9dab0594e09a47255542c8251a730f4ece5c94b49137ae8af0a39be89a"
+    },
+    {
+      "path": "research/evidence/baccarat/rea-no-commission-mixed-20261014-v1/g-banker-twenty-five.json",
+      "sha256": "cf9f15b1207259b98105061febb5c4af1925fad8601c52d6df2686f14bc10700"
+    },
+    {
+      "path": "research/evidence/baccarat/rea-no-commission-mixed-20261014-v1/g-banker-twenty-five.png",
+      "sha256": "bf8f93a3a17026779104ca7f80915610cc97e5029bfb31f2584e374fd0767a4c"
+    },
+    {
+      "path": "research/evidence/baccarat/rea-no-commission-mixed-20261014-v1/g-betting-controls-ready.json",
+      "sha256": "aeaa4ca5d5313527d51c84eec5697fbf650f6e3809975a28df7e09bf2055e001"
+    },
+    {
+      "path": "research/evidence/baccarat/rea-no-commission-mixed-20261014-v1/g-betting-controls-ready.png",
+      "sha256": "ff9c36001180bf51a498664706bac13d3486ad5dd4f62fafe4c5b3cb3c5b81df"
+    },
+    {
+      "path": "research/evidence/baccarat/rea-no-commission-mixed-20261014-v1/g-default-chip-ack.json",
+      "sha256": "c0f0eaf9006da6550091cf58ece7d6a53075f5be1697d5f9eed6f85626727c53"
+    },
+    {
+      "path": "research/evidence/baccarat/rea-no-commission-mixed-20261014-v1/g-default-chip-ack.png",
+      "sha256": "23d0ba998de28f3cccaa9f8d96ef6fbbfe121612cc172547aedc72a5e6bc8a53"
+    },
+    {
+      "path": "research/evidence/baccarat/rea-no-commission-mixed-20261014-v1/g-entry.json",
+      "sha256": "b4806093656c3b5161333930587b2f3b914ca47a4127542608ac12746f466ac8"
+    },
+    {
+      "path": "research/evidence/baccarat/rea-no-commission-mixed-20261014-v1/g-entry.png",
+      "sha256": "77805e076670e9452a3e3bd581a20952daee47599bcc7a0328631be14f6f59a3"
+    },
+    {
+      "path": "research/evidence/baccarat/rea-no-commission-mixed-20261014-v1/g-roster-ready.json",
+      "sha256": "0432593b7cd391ef4e96bf83a9fa2a32c6279fd65d882f93490d8d0a71c22b20"
+    },
+    {
+      "path": "research/evidence/baccarat/rea-no-commission-mixed-20261014-v1/g-roster-ready.png",
+      "sha256": "0c4d5561aa08ad32cca2c879c089906334d35d90715e381eb27a70e7781bfa1c"
+    },
+    {
+      "path": "research/evidence/baccarat/rea-no-commission-mixed-20261014-v1/hall-ready.json",
+      "sha256": "df671041b222d37130c56a2be021665ecef325e184da626efeeb9e2f10d1fc33"
+    },
+    {
+      "path": "research/evidence/baccarat/rea-no-commission-mixed-20261014-v1/hall-ready.png",
+      "sha256": "76ae989bfbc44ca57d5091776044eac352b5758b4fd6013c0127d0e7e5bebeb5"
+    },
+    {
+      "path": "research/evidence/baccarat/rea-no-commission-mixed-20261014-v1/installed-browser-domain-schema.json",
+      "sha256": "53d12a8e207b0567f5c7d216de9f6a444142f81fc5794a5f24ba03a006df2946"
+    },
+    {
+      "path": "research/evidence/baccarat/rea-no-commission-mixed-20261014-v1/installed-browser-wrapper-schema.txt",
+      "sha256": "6cc50d96c923c39c3101b1a68b932f4e215785334eeec8ceb39235defa8aaab3"
+    },
+    {
+      "path": "research/evidence/baccarat/rea-no-commission-mixed-20261014-v1/installed-feature-trace-wrapper-schema.txt",
+      "sha256": "0d8a88686b0e99a05bef6c7ddb80ea5d12f2368dd0a6ee3864980daa8611a644"
+    },
+    {
+      "path": "research/evidence/baccarat/rea-no-commission-mixed-20261014-v1/installed-inspection-domain-schema.json",
+      "sha256": "091b440e9c99c10253de2dcdad464b8025b0b6dd48cc5e3236b354e376c187e1"
+    },
+    {
+      "path": "research/evidence/baccarat/rea-no-commission-mixed-20261014-v1/installed-inspection-wrapper-schema.txt",
+      "sha256": "59550145c0344af46a5b29a95db2c7690ed09ff50f995b7c4465f8d7d3fe297d"
+    },
+    {
+      "path": "research/evidence/baccarat/rea-no-commission-mixed-20261014-v1/installed-javascript-analysis-wrapper-schema.txt",
+      "sha256": "27c1684514ce0d84c965d6e5dc0240d395a445c937dacae65aad7f0d4b74133d"
+    },
+    {
+      "path": "research/evidence/baccarat/rea-no-commission-mixed-20261014-v1/launch-failure.json",
+      "sha256": "4a44d2aa7236ee0235bc60608f02dcba6d3e0e9383d6e817eecd0c9769dadfba"
+    },
+    {
+      "path": "research/evidence/baccarat/rea-no-commission-mixed-20261014-v1/launch.py",
+      "sha256": "40459fed63d3dce417d113e7abef60c62457f73501da8541b3d47cae186ecd8e"
+    },
+    {
+      "path": "research/evidence/baccarat/rea-no-commission-mixed-20261014-v1/live-entry.json",
+      "sha256": "012795d35c2238c51f327280b4987e026b9dac54eb57b271a53aa739858018ee"
+    },
+    {
+      "path": "research/evidence/baccarat/rea-no-commission-mixed-20261014-v1/live-entry.png",
+      "sha256": "ae51de5986907f2841d972081feb32455650a429b66fd2c09ade14a600b0d33a"
+    },
+    {
+      "path": "research/evidence/baccarat/rea-no-commission-mixed-20261014-v1/module-trace-input.json",
+      "sha256": "078dc6099475376b1e7d3bad41ba1170d834d201146e2cd2be267da97145a43e"
+    },
+    {
+      "path": "research/evidence/baccarat/rea-no-commission-mixed-20261014-v1/network-live.json",
+      "sha256": "1f2c7f5dcf7202732cd37351de036ddd0a48523a3ce5ec97f068a5f661c92086"
+    },
+    {
+      "path": "research/evidence/baccarat/rea-no-commission-mixed-20261014-v1/network.json",
+      "sha256": "06b062a70f6ebda30767bdcae77b4ae75862aa6cd646dea090d82c0f724e2634"
+    },
+    {
+      "path": "research/evidence/baccarat/rea-no-commission-mixed-20261014-v1/no-commission-hall.json",
+      "sha256": "2609cbb4e36e2e0deca69da77e70537fcbc270c0c991213a48281004608c24bf"
+    },
+    {
+      "path": "research/evidence/baccarat/rea-no-commission-mixed-20261014-v1/no-commission-hall.png",
+      "sha256": "06b22360b31793a1579fb5fb41045eea467cb2fbedff4a03886cdabc9a595c5a"
+    },
+    {
+      "path": "research/evidence/baccarat/rea-no-commission-mixed-20261014-v1/owned-browser-cleanup.json",
+      "sha256": "e4494f6089b4234973a8367ba4f25218893f28b863bc040ffce18c6a3c360e7f"
+    },
+    {
+      "path": "research/evidence/baccarat/rea-no-commission-mixed-20261014-v1/ownership.json",
+      "sha256": "3a62cee613de83bdbbdcfe0d2a223efbe69ed57bc440762edd5a69752f4ddba4"
+    },
+    {
+      "path": "research/evidence/baccarat/rea-no-commission-mixed-20261014-v1/plan.json",
+      "sha256": "ec141c22004f4e496a01b9d7413c79973fd85e14bac513a028b614258ae9c1a7"
+    },
+    {
+      "path": "research/evidence/baccarat/rea-no-commission-mixed-20261014-v1/publish.py",
+      "sha256": "70f581e4a3c0c1742efdd8211b3cd0aa1d658939d0d67c895c77899bb25f5a68"
+    },
+    {
+      "path": "research/evidence/baccarat/rea-no-commission-mixed-20261014-v1/recording.json",
+      "sha256": "181e8b13f7785664f56733dd92a44e53895caa2dd6e6cdafe878e594ec3492ef"
+    }
+  ],
+  "terminal_translation": "Banker placement and source-derived Player third-card-left layout admission is separate",
+  "completion_states": {
+    "capture": "Partial placement only; mixed journey failed before submission",
+    "specification": "Input hypothesis/source ranges mapped; causal runtime question open",
+    "terminal_validation": "Pending separate exact candidate admission",
+    "engine_integration": "Deferred"
+  }
+}

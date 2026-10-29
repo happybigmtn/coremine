@@ -1,0 +1,1968 @@
+{
+ "method": "read-only DOM boxes (game-frame CSS px; add frameOffset for page coordinates) of the HUD roles on the betting view, from tools/layout.mjs; felt share from tools/felt.py on the betting-view stills (green-felt pixel classifier, robust 1-99 percentile bbox)",
+ "records": {
+  "desktop-1024x768": {
+   "viewport": [
+    1024,
+    636,
+    1
+   ],
+   "canvas": {
+    "box": [
+     0,
+     30,
+     1024,
+     576
+    ],
+    "backing": [
+     1280,
+     720
+    ]
+   },
+   "roles": [
+    {
+     "role": "game-3D-canvas",
+     "text": "",
+     "box": [
+      0,
+      30,
+      1024,
+      576
+     ],
+     "font": "6.4px 400",
+     "color": "rgb(255, 255, 255)"
+    },
+    {
+     "role": "roll-history",
+     "text": "7\n11\n10\n7\n4\n8\n9\n8\n4\n7\n7\n",
+     "box": [
+      0,
+      30,
+      1024,
+      22.7
+     ],
+     "font": "6.4px 400",
+     "color": "rgb(255, 255, 255)"
+    },
+    {
+     "role": "results",
+     "text": "7\n11\n10\n7\n4\n8\n9\n8\n4\n7\n7\n",
+     "box": [
+      356.6,
+      30,
+      362.9,
+      22.7
+     ],
+     "font": "25.9277px 400",
+     "color": "rgb(255, 255, 255)"
+    },
+    {
+     "role": "result-box",
+     "text": "7",
+     "box": [
+      356.6,
+      30,
+      25.9,
+      22.7
+     ],
+     "font": "9.0688px 400",
+     "color": "rgb(255, 255, 255)"
+    },
+    {
+     "role": "result-box",
+     "text": "11",
+     "box": [
+      382.5,
+      30,
+      25.9,
+      22.7
+     ],
+     "font": "9.0688px 400",
+     "color": "rgb(255, 255, 255)"
+    },
+    {
+     "role": "result-box",
+     "text": "10",
+     "box": [
+      408.4,
+      30,
+      25.9,
+      22.7
+     ],
+     "font": "9.0688px 400",
+     "color": "rgb(255, 255, 255)"
+    },
+    {
+     "role": "result-box",
+     "text": "7",
+     "box": [
+      434.3,
+      30,
+      25.9,
+      22.7
+     ],
+     "font": "9.0688px 400",
+     "color": "rgb(255, 255, 255)"
+    },
+    {
+     "role": "result-box",
+     "text": "4",
+     "box": [
+      460.2,
+      30,
+      25.9,
+      22.7
+     ],
+     "font": "9.0688px 400",
+     "color": "rgb(255, 255, 255)"
+    },
+    {
+     "role": "result-box",
+     "text": "8",
+     "box": [
+      486.2,
+      30,
+      25.9,
+      22.7
+     ],
+     "font": "9.0688px 400",
+     "color": "rgb(255, 255, 255)"
+    },
+    {
+     "role": "result-box",
+     "text": "9",
+     "box": [
+      512.1,
+      30,
+      25.9,
+      22.7
+     ],
+     "font": "9.0688px 400",
+     "color": "rgb(255, 255, 255)"
+    },
+    {
+     "role": "result-box",
+     "text": "8",
+     "box": [
+      538,
+      30,
+      25.9,
+      22.7
+     ],
+     "font": "9.0688px 400",
+     "color": "rgb(255, 255, 255)"
+    },
+    {
+     "role": "result-box",
+     "text": "4",
+     "box": [
+      563.9,
+      30,
+      25.9,
+      22.7
+     ],
+     "font": "9.0688px 400",
+     "color": "rgb(255, 255, 255)"
+    },
+    {
+     "role": "result-box",
+     "text": "7",
+     "box": [
+      589.8,
+      30,
+      25.9,
+      22.7
+     ],
+     "font": "9.0688px 400",
+     "color": "rgb(255, 255, 255)"
+    },
+    {
+     "role": "result-box",
+     "text": "7",
+     "box": [
+      615.8,
+      30,
+      25.9,
+      22.7
+     ],
+     "font": "9.0688px 400",
+     "color": "rgb(255, 255, 255)"
+    },
+    {
+     "role": "result-box",
+     "text": "6",
+     "box": [
+      641.7,
+      30,
+      25.9,
+      22.7
+     ],
+     "font": "9.0688px 400",
+     "color": "rgb(255, 255, 255)"
+    },
+    {
+     "role": "result-box",
+     "text": "7",
+     "box": [
+      667.6,
+      30,
+      25.9,
+      22.7
+     ],
+     "font": "9.0688px 400",
+     "color": "rgb(255, 255, 255)"
+    },
+    {
+     "role": "result-box",
+     "text": "8",
+     "box": [
+      693.5,
+      30,
+      25.9,
+      22.7
+     ],
+     "font": "9.0688px 400",
+     "color": "rgb(255, 255, 255)"
+    },
+    {
+     "role": "my-numbers",
+     "text": "2\n3\n4\n5\n6\n7\n8\n9\n10\n11\n12",
+     "box": [
+      993.2,
+      166,
+      24.4,
+      304.1
+     ],
+     "font": "8.96px 400",
+     "color": "rgb(255, 255, 255)"
+    },
+    {
+     "role": "my-number",
+     "text": "2",
+     "box": [
+      995,
+      167.7,
+      20.8,
+      20.8
+     ],
+     "font": "8.96px 400",
+     "color": "rgba(255, 255, 255, 0.8)"
+    },
+    {
+     "role": "my-number",
+     "text": "3",
+     "box": [
+      995,
+      195.7,
+      20.8,
+      20.8
+     ],
+     "font": "8.96px 400",
+     "color": "rgba(255, 255, 255, 0.8)"
+    },
+    {
+     "role": "my-number",
+     "text": "4",
+     "box": [
+      995,
+      223.7,
+      20.8,
+      20.8
+     ],
+     "font": "8.96px 400",
+     "color": "rgba(255, 255, 255, 0.8)"
+    },
+    {
+     "role": "my-number",
+     "text": "5",
+     "box": [
+      995,
+      251.7,
+      20.8,
+      20.8
+     ],
+     "font": "8.96px 400",
+     "color": "rgba(255, 255, 255, 0.8)"
+    },
+    {
+     "role": "my-number",
+     "text": "6",
+     "box": [
+      995,
+      279.6,
+      20.8,
+      20.8
+     ],
+     "font": "8.96px 400",
+     "color": "rgba(255, 255, 255, 0.8)"
+    },
+    {
+     "role": "my-number",
+     "text": "7",
+     "box": [
+      995,
+      307.6,
+      20.8,
+      20.8
+     ],
+     "font": "8.96px 400",
+     "color": "rgb(255, 255, 255)"
+    },
+    {
+     "role": "my-number",
+     "text": "8",
+     "box": [
+      995,
+      335.6,
+      20.8,
+      20.8
+     ],
+     "font": "8.96px 400",
+     "color": "rgba(255, 255, 255, 0.8)"
+    },
+    {
+     "role": "my-number",
+     "text": "9",
+     "box": [
+      995,
+      363.5,
+      20.8,
+      20.8
+     ],
+     "font": "8.96px 400",
+     "color": "rgba(255, 255, 255, 0.8)"
+    },
+    {
+     "role": "my-number",
+     "text": "10",
+     "box": [
+      995,
+      391.5,
+      20.8,
+      20.8
+     ],
+     "font": "8.96px 400",
+     "color": "rgba(255, 255, 255, 0.8)"
+    },
+    {
+     "role": "my-number",
+     "text": "11",
+     "box": [
+      995,
+      419.5,
+      20.8,
+      20.8
+     ],
+     "font": "8.96px 400",
+     "color": "rgba(255, 255, 255, 0.8)"
+    },
+    {
+     "role": "my-number",
+     "text": "12",
+     "box": [
+      995,
+      447.4,
+      20.8,
+      20.8
+     ],
+     "font": "8.96px 400",
+     "color": "rgba(255, 255, 255, 0.8)"
+    },
+    {
+     "role": "undo-button",
+     "text": "",
+     "box": [
+      329.4,
+      556.9,
+      28.8,
+      28.8
+     ],
+     "font": "13.3333px 500",
+     "color": "rgba(255, 255, 255, 0.4)"
+    },
+    {
+     "role": "chip-stack",
+     "text": "0.50\n1\n2\n5\n25\n100\n500",
+     "box": [
+      361.4,
+      553.9,
+      243.6,
+      34.8
+     ],
+     "font": "6.4px 400",
+     "color": "rgb(255, 255, 255)"
+    },
+    {
+     "role": "selected-chip",
+     "text": "0.50",
+     "box": [
+      360.4,
+      552.9,
+      36.8,
+      36.8
+     ],
+     "font": "6.4px 400",
+     "color": "rgb(255, 255, 255)"
+    },
+    {
+     "role": "chip",
+     "text": "0.50",
+     "box": [
+      364.4,
+      556.9,
+      28.8,
+      28.8
+     ],
+     "font": "6.4px 400",
+     "color": "rgb(255, 255, 255)"
+    },
+    {
+     "role": "chip",
+     "text": "1",
+     "box": [
+      399.2,
+      556.9,
+      28.8,
+      28.8
+     ],
+     "font": "6.4px 400",
+     "color": "rgb(255, 255, 255)"
+    },
+    {
+     "role": "chip",
+     "text": "2",
+     "box": [
+      434,
+      556.9,
+      28.8,
+      28.8
+     ],
+     "font": "6.4px 400",
+     "color": "rgb(255, 255, 255)"
+    },
+    {
+     "role": "chip",
+     "text": "5",
+     "box": [
+      468.8,
+      556.9,
+      28.8,
+      28.8
+     ],
+     "font": "6.4px 400",
+     "color": "rgb(255, 255, 255)"
+    },
+    {
+     "role": "chip",
+     "text": "25",
+     "box": [
+      503.6,
+      556.9,
+      28.8,
+      28.8
+     ],
+     "font": "6.4px 400",
+     "color": "rgb(255, 255, 255)"
+    },
+    {
+     "role": "chip",
+     "text": "100",
+     "box": [
+      538.4,
+      556.9,
+      28.8,
+      28.8
+     ],
+     "font": "6.4px 400",
+     "color": "rgb(255, 255, 255)"
+    },
+    {
+     "role": "chip",
+     "text": "500",
+     "box": [
+      573.2,
+      556.9,
+      28.8,
+      28.8
+     ],
+     "font": "6.4px 400",
+     "color": "rgb(255, 255, 255)"
+    },
+    {
+     "role": "double-button",
+     "text": "",
+     "box": [
+      608.2,
+      556.9,
+      28.8,
+      28.8
+     ],
+     "font": "13.3333px 500",
+     "color": "rgba(255, 255, 255, 0.4)"
+    },
+    {
+     "role": "spin-button",
+     "text": "ROLL",
+     "box": [
+      643.4,
+      543.7,
+      51.2,
+      51.2
+     ],
+     "font": "6.4px 400",
+     "color": "rgb(255, 255, 255)"
+    },
+    {
+     "role": "table-name",
+     "text": "First Person Craps",
+     "box": [
+      6.4,
+      38,
+      103.5,
+      14
+     ],
+     "font": "11.7312px 500",
+     "color": "rgb(255, 255, 255)"
+    },
+    {
+     "role": "table-limits",
+     "text": "$0.50\u202f\u2013\u202f5,000",
+     "box": [
+      113.1,
+      38,
+      75.5,
+      14
+     ],
+     "font": "11.7312px 500",
+     "color": "rgb(251, 220, 1)"
+    },
+    {
+     "role": "volume-button",
+     "text": "",
+     "box": [
+      907,
+      33.2,
+      25.6,
+      25.6
+     ],
+     "font": "13.3333px 500",
+     "color": "rgba(255, 255, 255, 0.9)"
+    },
+    {
+     "role": "settings-button",
+     "text": "",
+     "box": [
+      936.4,
+      33.2,
+      25.6,
+      25.6
+     ],
+     "font": "13.3333px 500",
+     "color": "rgba(255, 255, 255, 0.9)"
+    },
+    {
+     "role": "help-button",
+     "text": "",
+     "box": [
+      965.8,
+      33.2,
+      25.6,
+      25.6
+     ],
+     "font": "13.3333px 500",
+     "color": "rgba(255, 255, 255, 0.9)"
+    },
+    {
+     "role": "fullscreen-button",
+     "text": "",
+     "box": [
+      995.2,
+      33.2,
+      25.6,
+      25.6
+     ],
+     "font": "13.3333px 500",
+     "color": "rgba(255, 255, 255, 0.9)"
+    },
+    {
+     "role": "balance-label",
+     "text": "BALANCE\n$1,000",
+     "box": [
+      3.2,
+      574,
+      105.1,
+      28.8
+     ],
+     "font": "6.4px 500",
+     "color": "rgba(255, 255, 255, 0.9)"
+    },
+    {
+     "role": "balance-label-value",
+     "text": "$1,000",
+     "box": [
+      38.3,
+      585.5,
+      34.9,
+      13
+     ],
+     "font": "10.6667px 500",
+     "color": "rgb(251, 220, 1)"
+    },
+    {
+     "role": "total-bet-label",
+     "text": "TOTAL BET\n$0",
+     "box": [
+      112.1,
+      574,
+      99.6,
+      28.8
+     ],
+     "font": "6.4px 500",
+     "color": "rgba(255, 255, 255, 0.9)"
+    },
+    {
+     "role": "total-bet-label-value",
+     "text": "$0",
+     "box": [
+      155.1,
+      585.5,
+      13.8,
+      13
+     ],
+     "font": "10.6667px 500",
+     "color": "rgb(251, 220, 1)"
+    },
+    {
+     "role": "craps-menu-button",
+     "text": "",
+     "box": [
+      992,
+      574,
+      28.8,
+      28.8
+     ],
+     "font": "13.3333px 500",
+     "color": "rgba(255, 255, 255, 0.9)"
+    }
+   ],
+   "frameOffset": {
+    "x": 0,
+    "y": 45
+   }
+  },
+  "desktop-1440x900": {
+   "viewport": [
+    1440,
+    855,
+    1
+   ],
+   "canvas": {
+    "box": [
+     0,
+     22.5,
+     1440,
+     810
+    ],
+    "backing": [
+     1800,
+     1012
+    ]
+   },
+   "roles": [
+    {
+     "role": "game-3D-canvas",
+     "text": "",
+     "box": [
+      0,
+      22.5,
+      1440,
+      810
+     ],
+     "font": "9px 400",
+     "color": "rgb(255, 255, 255)"
+    },
+    {
+     "role": "roll-history",
+     "text": "7\n11\n10\n7\n4\n8\n9\n8\n4\n7\n7\n",
+     "box": [
+      0,
+      22.5,
+      1440,
+      31.9
+     ],
+     "font": "9px 400",
+     "color": "rgb(255, 255, 255)"
+    },
+    {
+     "role": "results",
+     "text": "7\n11\n10\n7\n4\n8\n9\n8\n4\n7\n7\n",
+     "box": [
+      501.4,
+      22.5,
+      509.9,
+      31.9
+     ],
+     "font": "36.4226px 400",
+     "color": "rgb(255, 255, 255)"
+    },
+    {
+     "role": "result-box",
+     "text": "7",
+     "box": [
+      501.4,
+      22.5,
+      36.4,
+      31.9
+     ],
+     "font": "12.753px 400",
+     "color": "rgb(255, 255, 255)"
+    },
+    {
+     "role": "result-box",
+     "text": "11",
+     "box": [
+      537.8,
+      22.5,
+      36.4,
+      31.9
+     ],
+     "font": "12.753px 400",
+     "color": "rgb(255, 255, 255)"
+    },
+    {
+     "role": "result-box",
+     "text": "10",
+     "box": [
+      574.2,
+      22.5,
+      36.4,
+      31.9
+     ],
+     "font": "12.753px 400",
+     "color": "rgb(255, 255, 255)"
+    },
+    {
+     "role": "result-box",
+     "text": "7",
+     "box": [
+      610.6,
+      22.5,
+      36.4,
+      31.9
+     ],
+     "font": "12.753px 400",
+     "color": "rgb(255, 255, 255)"
+    },
+    {
+     "role": "result-box",
+     "text": "4",
+     "box": [
+      647,
+      22.5,
+      36.4,
+      31.9
+     ],
+     "font": "12.753px 400",
+     "color": "rgb(255, 255, 255)"
+    },
+    {
+     "role": "result-box",
+     "text": "8",
+     "box": [
+      683.5,
+      22.5,
+      36.4,
+      31.9
+     ],
+     "font": "12.753px 400",
+     "color": "rgb(255, 255, 255)"
+    },
+    {
+     "role": "result-box",
+     "text": "9",
+     "box": [
+      719.9,
+      22.5,
+      36.4,
+      31.9
+     ],
+     "font": "12.753px 400",
+     "color": "rgb(255, 255, 255)"
+    },
+    {
+     "role": "result-box",
+     "text": "8",
+     "box": [
+      756.3,
+      22.5,
+      36.4,
+      31.9
+     ],
+     "font": "12.753px 400",
+     "color": "rgb(255, 255, 255)"
+    },
+    {
+     "role": "result-box",
+     "text": "4",
+     "box": [
+      792.7,
+      22.5,
+      36.4,
+      31.9
+     ],
+     "font": "12.753px 400",
+     "color": "rgb(255, 255, 255)"
+    },
+    {
+     "role": "result-box",
+     "text": "7",
+     "box": [
+      829.2,
+      22.5,
+      36.4,
+      31.9
+     ],
+     "font": "12.753px 400",
+     "color": "rgb(255, 255, 255)"
+    },
+    {
+     "role": "result-box",
+     "text": "7",
+     "box": [
+      865.6,
+      22.5,
+      36.4,
+      31.9
+     ],
+     "font": "12.753px 400",
+     "color": "rgb(255, 255, 255)"
+    },
+    {
+     "role": "result-box",
+     "text": "6",
+     "box": [
+      902,
+      22.5,
+      36.4,
+      31.9
+     ],
+     "font": "12.753px 400",
+     "color": "rgb(255, 255, 255)"
+    },
+    {
+     "role": "result-box",
+     "text": "7",
+     "box": [
+      938.4,
+      22.5,
+      36.4,
+      31.9
+     ],
+     "font": "12.753px 400",
+     "color": "rgb(255, 255, 255)"
+    },
+    {
+     "role": "result-box",
+     "text": "8",
+     "box": [
+      974.8,
+      22.5,
+      36.4,
+      31.9
+     ],
+     "font": "12.753px 400",
+     "color": "rgb(255, 255, 255)"
+    },
+    {
+     "role": "my-numbers",
+     "text": "2\n3\n4\n5\n6\n7\n8\n9\n10\n11\n12",
+     "box": [
+      1397.5,
+      218.1,
+      33.5,
+      418.8
+     ],
+     "font": "12.6px 400",
+     "color": "rgb(255, 255, 255)"
+    },
+    {
+     "role": "my-number",
+     "text": "2",
+     "box": [
+      1400,
+      220.6,
+      28.5,
+      28.5
+     ],
+     "font": "12.6px 400",
+     "color": "rgba(255, 255, 255, 0.8)"
+    },
+    {
+     "role": "my-number",
+     "text": "3",
+     "box": [
+      1400,
+      259.1,
+      28.5,
+      28.5
+     ],
+     "font": "12.6px 400",
+     "color": "rgba(255, 255, 255, 0.8)"
+    },
+    {
+     "role": "my-number",
+     "text": "4",
+     "box": [
+      1400,
+      297.7,
+      28.5,
+      28.5
+     ],
+     "font": "12.6px 400",
+     "color": "rgba(255, 255, 255, 0.8)"
+    },
+    {
+     "role": "my-number",
+     "text": "5",
+     "box": [
+      1400,
+      336.2,
+      28.5,
+      28.5
+     ],
+     "font": "12.6px 400",
+     "color": "rgba(255, 255, 255, 0.8)"
+    },
+    {
+     "role": "my-number",
+     "text": "6",
+     "box": [
+      1400,
+      374.7,
+      28.5,
+      28.5
+     ],
+     "font": "12.6px 400",
+     "color": "rgba(255, 255, 255, 0.8)"
+    },
+    {
+     "role": "my-number",
+     "text": "7",
+     "box": [
+      1400,
+      413.3,
+      28.5,
+      28.5
+     ],
+     "font": "12.6px 400",
+     "color": "rgba(255, 255, 255, 0.8)"
+    },
+    {
+     "role": "my-number",
+     "text": "8",
+     "box": [
+      1400,
+      451.8,
+      28.5,
+      28.5
+     ],
+     "font": "12.6px 400",
+     "color": "rgba(255, 255, 255, 0.8)"
+    },
+    {
+     "role": "my-number",
+     "text": "9",
+     "box": [
+      1400,
+      490.3,
+      28.5,
+      28.5
+     ],
+     "font": "12.6px 400",
+     "color": "rgba(255, 255, 255, 0.8)"
+    },
+    {
+     "role": "my-number",
+     "text": "10",
+     "box": [
+      1400,
+      528.9,
+      28.5,
+      28.5
+     ],
+     "font": "12.6px 400",
+     "color": "rgba(255, 255, 255, 0.8)"
+    },
+    {
+     "role": "my-number",
+     "text": "11",
+     "box": [
+      1400,
+      567.4,
+      28.5,
+      28.5
+     ],
+     "font": "12.6px 400",
+     "color": "rgba(255, 255, 255, 0.8)"
+    },
+    {
+     "role": "my-number",
+     "text": "12",
+     "box": [
+      1400,
+      605.9,
+      28.5,
+      28.5
+     ],
+     "font": "12.6px 400",
+     "color": "rgba(255, 255, 255, 0.8)"
+    },
+    {
+     "role": "undo-button",
+     "text": "",
+     "box": [
+      457.8,
+      763.5,
+      40.5,
+      40.5
+     ],
+     "font": "13.3333px 500",
+     "color": "rgba(255, 255, 255, 0.4)"
+    },
+    {
+     "role": "chip-stack",
+     "text": "0.50\n1\n2\n5\n25\n100\n500",
+     "box": [
+      502.8,
+      758.5,
+      353.5,
+      50.5
+     ],
+     "font": "9px 400",
+     "color": "rgb(255, 255, 255)"
+    },
+    {
+     "role": "selected-chip",
+     "text": "0.50",
+     "box": [
+      501.8,
+      757.5,
+      52.5,
+      52.5
+     ],
+     "font": "9px 400",
+     "color": "rgb(255, 255, 255)"
+    },
+    {
+     "role": "chip",
+     "text": "0.50",
+     "box": [
+      507.8,
+      763.5,
+      40.5,
+      40.5
+     ],
+     "font": "9px 400",
+     "color": "rgb(255, 255, 255)"
+    },
+    {
+     "role": "chip",
+     "text": "1",
+     "box": [
+      558.3,
+      763.5,
+      40.5,
+      40.5
+     ],
+     "font": "9px 400",
+     "color": "rgb(255, 255, 255)"
+    },
+    {
+     "role": "chip",
+     "text": "2",
+     "box": [
+      608.8,
+      763.5,
+      40.5,
+      40.5
+     ],
+     "font": "9px 400",
+     "color": "rgb(255, 255, 255)"
+    },
+    {
+     "role": "chip",
+     "text": "5",
+     "box": [
+      659.3,
+      763.5,
+      40.5,
+      40.5
+     ],
+     "font": "9px 400",
+     "color": "rgb(255, 255, 255)"
+    },
+    {
+     "role": "chip",
+     "text": "25",
+     "box": [
+      709.8,
+      763.5,
+      40.5,
+      40.5
+     ],
+     "font": "9px 400",
+     "color": "rgb(255, 255, 255)"
+    },
+    {
+     "role": "chip",
+     "text": "100",
+     "box": [
+      760.3,
+      763.5,
+      40.5,
+      40.5
+     ],
+     "font": "9px 400",
+     "color": "rgb(255, 255, 255)"
+    },
+    {
+     "role": "chip",
+     "text": "500",
+     "box": [
+      810.8,
+      763.5,
+      40.5,
+      40.5
+     ],
+     "font": "9px 400",
+     "color": "rgb(255, 255, 255)"
+    },
+    {
+     "role": "double-button",
+     "text": "",
+     "box": [
+      860.8,
+      763.5,
+      40.5,
+      40.5
+     ],
+     "font": "13.3333px 500",
+     "color": "rgba(255, 255, 255, 0.4)"
+    },
+    {
+     "role": "spin-button",
+     "text": "ROLL",
+     "box": [
+      910.3,
+      746.3,
+      72,
+      72
+     ],
+     "font": "9px 400",
+     "color": "rgb(255, 255, 255)"
+    },
+    {
+     "role": "table-name",
+     "text": "First Person Craps",
+     "box": [
+      9,
+      33.6,
+      145.6,
+      20
+     ],
+     "font": "16.497px 500",
+     "color": "rgb(255, 255, 255)"
+    },
+    {
+     "role": "table-limits",
+     "text": "$0.50\u202f\u2013\u202f5,000",
+     "box": [
+      159.1,
+      33.6,
+      106.1,
+      20
+     ],
+     "font": "16.497px 500",
+     "color": "rgb(251, 220, 1)"
+    },
+    {
+     "role": "volume-button",
+     "text": "",
+     "box": [
+      1275.3,
+      27,
+      36,
+      36
+     ],
+     "font": "13.3333px 500",
+     "color": "rgba(255, 255, 255, 0.9)"
+    },
+    {
+     "role": "settings-button",
+     "text": "",
+     "box": [
+      1316.7,
+      27,
+      36,
+      36
+     ],
+     "font": "13.3333px 500",
+     "color": "rgba(255, 255, 255, 0.9)"
+    },
+    {
+     "role": "help-button",
+     "text": "",
+     "box": [
+      1358.1,
+      27,
+      36,
+      36
+     ],
+     "font": "13.3333px 500",
+     "color": "rgba(255, 255, 255, 0.9)"
+    },
+    {
+     "role": "fullscreen-button",
+     "text": "",
+     "box": [
+      1399.5,
+      27,
+      36,
+      36
+     ],
+     "font": "13.3333px 500",
+     "color": "rgba(255, 255, 255, 0.9)"
+    },
+    {
+     "role": "balance-label",
+     "text": "BALANCE\n$1,000",
+     "box": [
+      4.5,
+      787.5,
+      147.8,
+      40.5
+     ],
+     "font": "9px 500",
+     "color": "rgba(255, 255, 255, 0.9)"
+    },
+    {
+     "role": "balance-label-value",
+     "text": "$1,000",
+     "box": [
+      53.8,
+      804.1,
+      49.1,
+      19
+     ],
+     "font": "15px 500",
+     "color": "rgb(251, 220, 1)"
+    },
+    {
+     "role": "total-bet-label",
+     "text": "TOTAL BET\n$0",
+     "box": [
+      157.7,
+      787.5,
+      140.1,
+      40.5
+     ],
+     "font": "9px 500",
+     "color": "rgba(255, 255, 255, 0.9)"
+    },
+    {
+     "role": "total-bet-label-value",
+     "text": "$0",
+     "box": [
+      218.1,
+      804.1,
+      19.3,
+      19
+     ],
+     "font": "15px 500",
+     "color": "rgb(251, 220, 1)"
+    },
+    {
+     "role": "craps-menu-button",
+     "text": "",
+     "box": [
+      1395,
+      787.5,
+      40.5,
+      40.5
+     ],
+     "font": "13.3333px 500",
+     "color": "rgba(255, 255, 255, 0.9)"
+    }
+   ],
+   "frameOffset": {
+    "x": 0,
+    "y": 45
+   }
+  },
+  "portrait-390x844": {
+   "viewport": [
+    390,
+    799,
+    3
+   ],
+   "canvas": {
+    "box": [
+     0,
+     0,
+     390,
+     799
+    ],
+    "backing": [
+     557,
+     1141
+    ]
+   },
+   "roles": [
+    {
+     "role": "game-3D-canvas",
+     "text": "",
+     "box": [
+      0,
+      0,
+      390,
+      799
+     ],
+     "font": "10px 400",
+     "color": "rgb(255, 255, 255)"
+    },
+    {
+     "role": "mobile-roll-history",
+     "text": "7\n10\n8\n10\n6\n8\n6\n3\n6\n5\n6\n",
+     "box": [
+      0,
+      0,
+      390,
+      21
+     ],
+     "font": "10px 400",
+     "color": "rgb(255, 255, 255)"
+    },
+    {
+     "role": "results",
+     "text": "7\n10\n8\n10\n6\n8\n6\n3\n6\n5\n6\n",
+     "box": [
+      40.8,
+      0,
+      369.9,
+      21
+     ],
+     "font": "30.83px 400",
+     "color": "rgb(255, 255, 255)"
+    },
+    {
+     "role": "result-box",
+     "text": "7",
+     "box": [
+      40.8,
+      0,
+      30.8,
+      21
+     ],
+     "font": "10px 400",
+     "color": "rgb(255, 255, 255)"
+    },
+    {
+     "role": "result-box",
+     "text": "10",
+     "box": [
+      71.7,
+      0,
+      30.8,
+      21
+     ],
+     "font": "10px 400",
+     "color": "rgb(255, 255, 255)"
+    },
+    {
+     "role": "result-box",
+     "text": "8",
+     "box": [
+      102.5,
+      0,
+      30.8,
+      21
+     ],
+     "font": "10px 400",
+     "color": "rgb(255, 255, 255)"
+    },
+    {
+     "role": "result-box",
+     "text": "10",
+     "box": [
+      133.3,
+      0,
+      30.8,
+      21
+     ],
+     "font": "10px 400",
+     "color": "rgb(255, 255, 255)"
+    },
+    {
+     "role": "result-box",
+     "text": "6",
+     "box": [
+      164.1,
+      0,
+      30.8,
+      21
+     ],
+     "font": "10px 400",
+     "color": "rgb(255, 255, 255)"
+    },
+    {
+     "role": "result-box",
+     "text": "8",
+     "box": [
+      195,
+      0,
+      30.8,
+      21
+     ],
+     "font": "10px 400",
+     "color": "rgb(255, 255, 255)"
+    },
+    {
+     "role": "result-box",
+     "text": "6",
+     "box": [
+      225.8,
+      0,
+      30.8,
+      21
+     ],
+     "font": "10px 400",
+     "color": "rgb(255, 255, 255)"
+    },
+    {
+     "role": "result-box",
+     "text": "3",
+     "box": [
+      256.6,
+      0,
+      30.8,
+      21
+     ],
+     "font": "10px 400",
+     "color": "rgb(255, 255, 255)"
+    },
+    {
+     "role": "result-box",
+     "text": "6",
+     "box": [
+      287.5,
+      0,
+      30.8,
+      21
+     ],
+     "font": "10px 400",
+     "color": "rgb(255, 255, 255)"
+    },
+    {
+     "role": "result-box",
+     "text": "5",
+     "box": [
+      318.3,
+      0,
+      30.8,
+      21
+     ],
+     "font": "10px 400",
+     "color": "rgb(255, 255, 255)"
+    },
+    {
+     "role": "result-box",
+     "text": "6",
+     "box": [
+      349.1,
+      0,
+      30.8,
+      21
+     ],
+     "font": "10px 400",
+     "color": "rgb(255, 255, 255)"
+    },
+    {
+     "role": "result-box",
+     "text": "8",
+     "box": [
+      379.9,
+      0,
+      30.8,
+      21
+     ],
+     "font": "10px 400",
+     "color": "rgb(255, 255, 255)"
+    },
+    {
+     "role": "craps-menu-button",
+     "text": "",
+     "box": [
+      5,
+      651,
+      44,
+      44
+     ],
+     "font": "13.3333px 500",
+     "color": "rgba(255, 255, 255, 0.9)"
+    },
+    {
+     "role": "bottom-right-button-container",
+     "text": "",
+     "box": [
+      341,
+      651,
+      44,
+      44
+     ],
+     "font": "10px 400",
+     "color": "rgb(255, 255, 255)"
+    },
+    {
+     "role": "menu-button",
+     "text": "",
+     "box": [
+      341,
+      651,
+      44,
+      44
+     ],
+     "font": "13.3333px 500",
+     "color": "rgba(255, 255, 255, 0.9)"
+    },
+    {
+     "role": "chip-stack",
+     "text": "0.50\n1\n2\n5\n25\n100\n500",
+     "box": [
+      13.5,
+      573.2,
+      363,
+      51.8
+     ],
+     "font": "10px 400",
+     "color": "rgb(255, 255, 255)"
+    },
+    {
+     "role": "selected-chip",
+     "text": "0.50",
+     "box": [
+      13.5,
+      573.2,
+      51.8,
+      51.8
+     ],
+     "font": "10px 400",
+     "color": "rgb(255, 255, 255)"
+    },
+    {
+     "role": "chip",
+     "text": "0.50",
+     "box": [
+      18.5,
+      578.2,
+      41.8,
+      41.8
+     ],
+     "font": "10px 400",
+     "color": "rgb(255, 255, 255)"
+    },
+    {
+     "role": "chip",
+     "text": "1",
+     "box": [
+      70.4,
+      578.2,
+      41.8,
+      41.8
+     ],
+     "font": "10px 400",
+     "color": "rgb(255, 255, 255)"
+    },
+    {
+     "role": "chip",
+     "text": "2",
+     "box": [
+      122.2,
+      578.2,
+      41.8,
+      41.8
+     ],
+     "font": "10px 400",
+     "color": "rgb(255, 255, 255)"
+    },
+    {
+     "role": "chip",
+     "text": "5",
+     "box": [
+      174.1,
+      578.2,
+      41.8,
+      41.8
+     ],
+     "font": "10px 400",
+     "color": "rgb(255, 255, 255)"
+    },
+    {
+     "role": "chip",
+     "text": "25",
+     "box": [
+      226,
+      578.2,
+      41.8,
+      41.8
+     ],
+     "font": "10px 400",
+     "color": "rgb(255, 255, 255)"
+    },
+    {
+     "role": "chip",
+     "text": "100",
+     "box": [
+      277.8,
+      578.2,
+      41.8,
+      41.8
+     ],
+     "font": "10px 400",
+     "color": "rgb(255, 255, 255)"
+    },
+    {
+     "role": "chip",
+     "text": "500",
+     "box": [
+      329.7,
+      578.2,
+      41.8,
+      41.8
+     ],
+     "font": "10px 400",
+     "color": "rgb(255, 255, 255)"
+    },
+    {
+     "role": "undo-button",
+     "text": "",
+     "box": [
+      94.5,
+      650.5,
+      44,
+      44
+     ],
+     "font": "13.3333px 500",
+     "color": "rgba(255, 255, 255, 0.4)"
+    },
+    {
+     "role": "spin-button",
+     "text": "ROLL",
+     "box": [
+      159,
+      635,
+      72,
+      72
+     ],
+     "font": "9px 400",
+     "color": "rgb(255, 255, 255)"
+    },
+    {
+     "role": "double-button",
+     "text": "",
+     "box": [
+      251.5,
+      650.5,
+      44,
+      44
+     ],
+     "font": "13.3333px 500",
+     "color": "rgba(255, 255, 255, 0.4)"
+    },
+    {
+     "role": "total-bet-title",
+     "text": "Total Bet",
+     "box": [
+      5,
+      737.7,
+      50.9,
+      14.7
+     ],
+     "font": "12px 500",
+     "color": "rgb(255, 255, 255)"
+    },
+    {
+     "role": "total-bet-value",
+     "text": "$0",
+     "box": [
+      60.2,
+      737.7,
+      15.5,
+      14.7
+     ],
+     "font": "12px 500",
+     "color": "rgb(255, 220, 0)"
+    },
+    {
+     "role": "balance-label-one-line",
+     "text": "Balance\n$1,000",
+     "box": [
+      5,
+      753,
+      89.1,
+      16
+     ],
+     "font": "12px 500",
+     "color": "rgb(255, 255, 255)"
+    },
+    {
+     "role": "balance-value",
+     "text": "$1,000",
+     "box": [
+      54.8,
+      753.7,
+      39.3,
+      14.7
+     ],
+     "font": "12px 500",
+     "color": "rgb(255, 220, 0)"
+    },
+    {
+     "role": "table-name",
+     "text": "First Person Craps",
+     "box": [
+      196.7,
+      753,
+      106,
+      16
+     ],
+     "font": "12px 500",
+     "color": "rgb(255, 255, 255)"
+    },
+    {
+     "role": "table-limits",
+     "text": "$0.50\u202f\u2013\u202f5,000",
+     "box": [
+      307.7,
+      753,
+      77.3,
+      16
+     ],
+     "font": "12px 500",
+     "color": "rgb(251, 220, 1)"
+    }
+   ],
+   "frameOffset": {
+    "x": 0,
+    "y": 45
+   }
+  }
+ },
+ "felt": {
+  "layout/desktop-1440x900.png": {
+   "canvas_css": [
+    0.0,
+    67.5,
+    1425.0,
+    810.0
+   ],
+   "felt_share_of_canvas": 0.601,
+   "rail_share": 0.099,
+   "dark_share": 0.067,
+   "felt_bbox_css_p1_p99": [
+    130.0,
+    191.5,
+    1389.0,
+    760.5
+   ],
+   "felt_median_srgb": [
+    38,
+    116,
+    94
+   ],
+   "rail_median_srgb": [
+    120,
+    75,
+    59
+   ]
+  },
+  "launch-small/betting2.png": {
+   "canvas_css": [
+    0.0,
+    74.0,
+    1009.0,
+    576.0
+   ],
+   "felt_share_of_canvas": 0.596,
+   "rail_share": 0.095,
+   "dark_share": 0.113,
+   "felt_bbox_css_p1_p99": [
+    93.0,
+    207.0,
+    986.0,
+    610.0
+   ],
+   "felt_median_srgb": [
+    37,
+    99,
+    83
+   ],
+   "rail_median_srgb": [
+    120,
+    76,
+    60
+   ]
+  },
+  "layout/portrait-390x844.png": {
+   "canvas_css": [
+    0.0,
+    0.0,
+    390.0,
+    799.0
+   ],
+   "felt_share_of_canvas": 0.48,
+   "rail_share": 0.083,
+   "dark_share": 0.086,
+   "felt_bbox_css_p1_p99": [
+    3.7,
+    215.7,
+    385.3,
+    612.7
+   ],
+   "felt_median_srgb": [
+    38,
+    98,
+    82
+   ],
+   "rail_median_srgb": [
+    159,
+    104,
+    85
+   ]
+  },
+  "launch-landscape/betting2.png": {
+   "canvas_css": [
+    0.0,
+    45.0,
+    844.0,
+    345.0
+   ],
+   "felt_share_of_canvas": 0.242,
+   "rail_share": 0.071,
+   "dark_share": 0.329,
+   "felt_bbox_css_p1_p99": [
+    491.7,
+    88.3,
+    840.7,
+    309.7
+   ],
+   "felt_median_srgb": [
+    39,
+    99,
+    84
+   ],
+   "rail_median_srgb": [
+    141,
+    85,
+    64
+   ]
+  },
+  "shoot2/aim.png": {
+   "canvas_css": [
+    0.0,
+    67.5,
+    1425.0,
+    810.0
+   ],
+   "felt_share_of_canvas": 0.566,
+   "rail_share": 0.093,
+   "dark_share": 0.117,
+   "felt_bbox_css_p1_p99": [
+    78.0,
+    125.5,
+    1406.0,
+    781.5
+   ],
+   "felt_median_srgb": [
+    39,
+    118,
+    96
+   ],
+   "rail_median_srgb": [
+    138,
+    87,
+    69
+   ]
+  },
+  "r1/s005.png": {
+   "canvas_css": [
+    0.0,
+    67.5,
+    1425.0,
+    810.0
+   ],
+   "felt_share_of_canvas": 0.614,
+   "rail_share": 0.079,
+   "dark_share": 0.071,
+   "felt_bbox_css_p1_p99": [
+    60.0,
+    100.5,
+    1390.0,
+    779.5
+   ],
+   "felt_median_srgb": [
+    33,
+    98,
+    83
+   ],
+   "rail_median_srgb": [
+    135,
+    84,
+    66
+   ]
+  }
+ },
+ "notes": [
+  "desktop 1440x900: the game frame is 1440x855 under the 45 px CLOSE GAME wrapper bar; the canvas is 16:9 (1440x810 at y 22.5 in the frame) and the renderer draws at hardware scaling 0.8 (backing 1800x1012)",
+  "desktop 1024x768 (fresh launch): canvas 1024x576 letterboxed at y 74 (black above and below); HUD scales to about 0.71 (chips 29 px vs 41 px); the 1024 layout record above was taken after a live window resize and has a 636 px frame height, so the chip and ROLL boxes of the fresh launch are recorded separately here",
+  "phone portrait 390x844 DPR 3: canvas fills the frame (390x799 under the bar, 390x844 without it); the board is wider than the screen and pans horizontally; ROLL is centred under the chip rail and stays visible during the roll (only the chip rail fades)",
+  "phone landscape 844x390: betting view still only (timed rolls aborted: the headless window cannot hold a landscape emulation); the table sits right of centre with the chip rail across the bottom and ROLL bottom-right"
+ ],
+ "desktop_1024_fresh_launch_roles": [
+  [
+   "game-3D-canvas",
+   [
+    0,
+    74,
+    1024,
+    576
+   ]
+  ],
+  [
+   "chip 0.50",
+   [
+    364,
+    645,
+    29,
+    29
+   ]
+  ],
+  [
+   "chip 500",
+   [
+    573,
+    645,
+    29,
+    29
+   ]
+  ],
+  [
+   "spin-button",
+   [
+    643,
+    632,
+    51,
+    51
+   ]
+  ]
+ ]
+}

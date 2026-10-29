@@ -1,0 +1,50 @@
+    Finished `test` profile [unoptimized] target(s) in 0.12s
+     Running tests/blackjack_book_edits.rs (/home/edgedev/.cache/edge-targets/codex-blackjack/debug/deps/blackjack_book_edits-9d964b164a9630d4)
+
+running 4 tests
+test remove_after_a_mixed_chip_double_takes_the_last_repeated_chip_and_undo_keeps_edit_boundaries ... FAILED
+test remove_after_a_favourite_takes_one_chip_and_undo_restores_the_whole_favourite ... FAILED
+test remove_after_a_capped_double_takes_the_last_chip_of_its_largest_first_decomposition ... FAILED
+test remove_after_a_rebet_takes_one_chip_and_undo_restores_the_whole_rebet ... FAILED
+
+failures:
+
+---- remove_after_a_mixed_chip_double_takes_the_last_repeated_chip_and_undo_keeps_edit_boundaries stdout ----
+
+thread 'remove_after_a_mixed_chip_double_takes_the_last_repeated_chip_and_undo_keeps_edit_boundaries' (3984725) panicked at crates/edge-table-server/tests/blackjack_book_edits.rs:94:5:
+assertion `left == right` failed
+  left: Object {"hand-1.main": Number(150)}
+ right: Object {"hand-1.main": Number(250)}
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+---- remove_after_a_favourite_takes_one_chip_and_undo_restores_the_whole_favourite stdout ----
+
+thread 'remove_after_a_favourite_takes_one_chip_and_undo_restores_the_whole_favourite' (3984724) panicked at crates/edge-table-server/tests/blackjack_book_edits.rs:144:5:
+assertion `left == right` failed
+  left: Object {"hand-3.main": Number(50)}
+ right: Object {"hand-1.main": Number(100), "hand-3.main": Number(50)}
+
+---- remove_after_a_capped_double_takes_the_last_chip_of_its_largest_first_decomposition stdout ----
+
+thread 'remove_after_a_capped_double_takes_the_last_chip_of_its_largest_first_decomposition' (3984723) panicked at crates/edge-table-server/tests/blackjack_book_edits.rs:118:5:
+assertion `left == right` failed
+  left: Object {"hand-1.main": Number(200), "hand-1.perfect-pairs": Number(30100)}
+ right: Object {"hand-1.main": Number(200), "hand-1.perfect-pairs": Number(49800)}
+
+---- remove_after_a_rebet_takes_one_chip_and_undo_restores_the_whole_rebet stdout ----
+
+thread 'remove_after_a_rebet_takes_one_chip_and_undo_restores_the_whole_rebet' (3984726) panicked at crates/edge-table-server/tests/blackjack_book_edits.rs:171:5:
+assertion `left == right` failed
+  left: Object {"hand-1.main": Number(50)}
+ right: Object {"hand-1.main": Number(100)}
+
+
+failures:
+    remove_after_a_capped_double_takes_the_last_chip_of_its_largest_first_decomposition
+    remove_after_a_favourite_takes_one_chip_and_undo_restores_the_whole_favourite
+    remove_after_a_mixed_chip_double_takes_the_last_repeated_chip_and_undo_keeps_edit_boundaries
+    remove_after_a_rebet_takes_one_chip_and_undo_restores_the_whole_rebet
+
+test result: FAILED. 0 passed; 4 failed; 0 ignored; 0 measured; 4 filtered out; finished in 1.21s
+
+error: test failed, to rerun pass `-p edge-table-server --test blackjack_book_edits`

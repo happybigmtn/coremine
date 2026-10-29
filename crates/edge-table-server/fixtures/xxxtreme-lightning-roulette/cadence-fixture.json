@@ -1,0 +1,262 @@
+{
+ "source": {
+  "campaign": "games-local REA deconstruction 2026-10-21",
+  "table": "games/xxxtreme-lightning-roulette/validation/rea-baseline/cadence-bands.json configured.xxxtreme_lightning_timeline_ms",
+  "fitted": "grill-log Q58 (origin), Q62/Q63 (holds, floor), Q72 (flap)",
+  "note": "a test fixture shaped as the served table (spec \"Cadence and the Result stamp\"); one timeline at every rate"
+ },
+ "rates": {
+  "normal": {
+   "local": {
+    "timeline": {
+     "rule": "each event starts at the previous event's end plus its delay (tools/analyse.py planned)",
+     "origin_ms": 1780,
+     "strike": [
+      {
+       "event": "camera_focus",
+       "duration_ms": 0,
+       "delay_ms": 0
+      },
+      {
+       "event": "charge",
+       "duration_ms": 1500,
+       "delay_ms": 0
+      },
+      {
+       "event": "strike",
+       "duration_ms": 500,
+       "delay_ms": -250
+      },
+      {
+       "event": "cells",
+       "duration_ms": 0,
+       "delay_ms": -400
+      },
+      {
+       "event": "tags",
+       "duration_ms": 1,
+       "delay_ms": 50
+      }
+     ],
+     "forks": {
+      "before": [
+       {
+        "event": "fork_pause",
+        "duration_ms": 1500,
+        "delay_ms": 0
+       },
+       {
+        "event": "fork_warning",
+        "duration_ms": 0,
+        "delay_ms": -500
+       }
+      ],
+      "first": [
+       {
+        "event": "fork",
+        "duration_ms": 400,
+        "delay_ms": 0
+       },
+       {
+        "event": "fork_tag",
+        "duration_ms": 0,
+        "delay_ms": -50
+       },
+       {
+        "event": "fork_cell",
+        "duration_ms": 400,
+        "delay_ms": -300
+       }
+      ],
+      "next": [
+       {
+        "event": "fork",
+        "duration_ms": 400,
+        "delay_ms": -100
+       },
+       {
+        "event": "fork_tag",
+        "duration_ms": 0,
+        "delay_ms": -50
+       },
+       {
+        "event": "fork_cell",
+        "duration_ms": 400,
+        "delay_ms": -300
+       }
+      ]
+     },
+     "restrike": [
+      {
+       "event": "restrike_dim",
+       "duration_ms": 0,
+       "delay_ms": 1500
+      },
+      {
+       "event": "restrike_charge",
+       "duration_ms": 1500,
+       "delay_ms": 0
+      },
+      {
+       "event": "restrike_strike",
+       "duration_ms": 500,
+       "delay_ms": 250
+      },
+      {
+       "event": "restrike_cells",
+       "duration_ms": 0,
+       "delay_ms": -300
+      },
+      {
+       "event": "restrike_tags",
+       "duration_ms": 1,
+       "delay_ms": 50
+      }
+     ],
+     "board": {
+      "duration_ms": 1,
+      "delay_ms": 2000,
+      "delay_after_restrike_ms": 200
+     },
+     "holds": {
+      "after_forks_ms": 1620,
+      "after_restrike_ms": 1200
+     },
+     "fork_board_floor_ms": 8600,
+     "flap": {
+      "ms": 1100,
+      "modules": 3,
+      "per_module_ms": 90,
+      "max_ms": 1750
+     }
+    }
+   }
+  },
+  "turbo": {
+   "local": {
+    "timeline": {
+     "rule": "each event starts at the previous event's end plus its delay (tools/analyse.py planned)",
+     "origin_ms": 1780,
+     "strike": [
+      {
+       "event": "camera_focus",
+       "duration_ms": 0,
+       "delay_ms": 0
+      },
+      {
+       "event": "charge",
+       "duration_ms": 1500,
+       "delay_ms": 0
+      },
+      {
+       "event": "strike",
+       "duration_ms": 500,
+       "delay_ms": -250
+      },
+      {
+       "event": "cells",
+       "duration_ms": 0,
+       "delay_ms": -400
+      },
+      {
+       "event": "tags",
+       "duration_ms": 1,
+       "delay_ms": 50
+      }
+     ],
+     "forks": {
+      "before": [
+       {
+        "event": "fork_pause",
+        "duration_ms": 1500,
+        "delay_ms": 0
+       },
+       {
+        "event": "fork_warning",
+        "duration_ms": 0,
+        "delay_ms": -500
+       }
+      ],
+      "first": [
+       {
+        "event": "fork",
+        "duration_ms": 400,
+        "delay_ms": 0
+       },
+       {
+        "event": "fork_tag",
+        "duration_ms": 0,
+        "delay_ms": -50
+       },
+       {
+        "event": "fork_cell",
+        "duration_ms": 400,
+        "delay_ms": -300
+       }
+      ],
+      "next": [
+       {
+        "event": "fork",
+        "duration_ms": 400,
+        "delay_ms": -100
+       },
+       {
+        "event": "fork_tag",
+        "duration_ms": 0,
+        "delay_ms": -50
+       },
+       {
+        "event": "fork_cell",
+        "duration_ms": 400,
+        "delay_ms": -300
+       }
+      ]
+     },
+     "restrike": [
+      {
+       "event": "restrike_dim",
+       "duration_ms": 0,
+       "delay_ms": 1500
+      },
+      {
+       "event": "restrike_charge",
+       "duration_ms": 1500,
+       "delay_ms": 0
+      },
+      {
+       "event": "restrike_strike",
+       "duration_ms": 500,
+       "delay_ms": 250
+      },
+      {
+       "event": "restrike_cells",
+       "duration_ms": 0,
+       "delay_ms": -300
+      },
+      {
+       "event": "restrike_tags",
+       "duration_ms": 1,
+       "delay_ms": 50
+      }
+     ],
+     "board": {
+      "duration_ms": 1,
+      "delay_ms": 2000,
+      "delay_after_restrike_ms": 200
+     },
+     "holds": {
+      "after_forks_ms": 1620,
+      "after_restrike_ms": 1200
+     },
+     "fork_board_floor_ms": 8600,
+     "flap": {
+      "ms": 1100,
+      "modules": 3,
+      "per_module_ms": 90,
+      "max_ms": 1750
+     }
+    }
+   }
+  }
+ }
+}

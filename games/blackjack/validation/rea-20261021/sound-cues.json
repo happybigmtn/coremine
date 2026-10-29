@@ -1,0 +1,80 @@
+{
+ "source": {
+  "file": "rngblackja.horizon.24fe2bb4.js",
+  "sha256": "e3dbcbc63c110b6f003e9ff01c1f1586b55fe6a5fbb0e9d4449c7b4fe34a3819",
+  "origin": "https://static.egcdn.com/frontend/evo/r2/js/",
+  "matches_capture": "BJ-NORMAL-001 (2026-10-12) loaded this exact client",
+  "commons": {
+   "commons.rng.bafa111f.js": "6a7c0e2a7d50...",
+   "commons.10c9b41f.js": "6de9ab8cb708..."
+  }
+ },
+ "module": "11866 (sound cue functions) + ECAS sound provider (static.egcdn.com/frontend/sound-tech/ecas-distribution/provider.3746b8f0.js)",
+ "cues": [
+  {
+   "id": "moveCardToHand",
+   "when": "start of every animated card flight (player and dealer), before the 50 ms shoe nudge"
+  },
+  {
+   "id": "cardFlip",
+   "when": "card lands face up (end of flight); hole-card turn starts; card collection starts (playCollectCardsSound also maps to cardFlip)"
+  },
+  {
+   "id": "chipWin",
+   "when": "each payout chip stack animates to the hand (playChipWinSound)"
+  },
+  {
+   "id": "Chipstack (I.Wo.Chipstack)",
+   "when": "a hand loses at settlement or busts/surrenders during decisions (chips swept)"
+  },
+  {
+   "id": "PlaceChip",
+   "when": "an accepted chip placement"
+  },
+  {
+   "id": "ClickingFail",
+   "when": "refused action: chip over limit / not enough balance, Undo or Double-bet with nothing to undo/double"
+  },
+  {
+   "id": "ClickUIButton",
+   "when": "double-bet button press when enabled"
+  },
+  {
+   "id": "RepeatDouble",
+   "when": "rebet / double-bet applied"
+  },
+  {
+   "id": "Undo",
+   "when": "undo accepted"
+  },
+  {
+   "id": "hit / stand / double / split",
+   "when": "the matching decision button press (also insurance yes=hit cue, no=stand cue)"
+  },
+  {
+   "id": "placeBetsVoice",
+   "when": "bets open after the round is cleared (\"Place your bets\")"
+  },
+  {
+   "id": "betsRejectedVoice",
+   "when": "bet placement error while bets open"
+  },
+  {
+   "id": "youWinVoice",
+   "when": "total win > 0 with a Win/Blackjack result"
+  },
+  {
+   "id": "youWin",
+   "when": "same moment, when the no-voice-over flag is set"
+  },
+  {
+   "id": "language_<lang>",
+   "when": "greeting voice on load unless no_voice_over"
+  },
+  {
+   "id": "lightningMultiplierSound",
+   "when": "Lightning variant only"
+  }
+ ],
+ "timing": "cue times follow the beats in cadence-bands.json; no audio was recorded, so gains, durations and onset offsets are unknown"
+}

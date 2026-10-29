@@ -1,0 +1,129 @@
+{
+  "schema_version": 1,
+  "game_id": "lightning-blackjack",
+  "projections": {
+    "ordinary-earned-two-mixed-loss-journey-001": {
+      "capture_evidence": "../validation/catalog-comparison/lightning-partial-followup.json",
+      "standalone_spend_fixture": "fixtures/ordinary-above-limit-mixed-loss-001.json",
+      "standalone_spend_sha256": "7b71f27e342cfef83d31f1376248ae062857300f1d5a426731ba9ac2157bc6e9",
+      "fixture": "fixtures/ordinary-earned-two-mixed-loss-journey-001.json",
+      "fixture_sha256": "e467fbae9bb31d771a4a0b988f95a0f3a08e0d571e53076773f6d2b98cd4c96f",
+      "native_test": {
+        "path": "../../tests/lightning_blackjack.rs",
+        "test": "ordinary_two_round_keyboard_journey_earns_carry_then_separates_each_chip_and_loss",
+        "fixture": "fixtures/ordinary-earned-two-mixed-loss-journey-001.json",
+        "scope": "Two ordinary Stand hands in one keyboard session; earned2x/$1 limit, two independently checked$1 debits, distinct qualified/ordinary chip regions, consumed-vs-next carry, loss credit/restored controls. Both sizes and normal/reduced. Local rebet/undo is a separate synthetic follow-on."
+      },
+      "keyboard_process_scenarios": [
+        "../validation/scenarios/native-lbj-partial-journey-64-normal.json",
+        "../validation/scenarios/native-lbj-partial-journey-64-reduced.json",
+        "../validation/scenarios/native-lbj-partial-journey-132-normal.json",
+        "../validation/scenarios/native-lbj-partial-journey-132-reduced.json"
+      ],
+      "expected_projection": {
+        "schema_version": 2,
+        "game_id": "lightning-blackjack",
+        "fixture_id": "ordinary-earned-two-mixed-loss-journey-001",
+        "observation_mode": "normal-demo",
+        "initial_balance_cents": 100000,
+        "stake_cents": 200,
+        "fee_cents": 200,
+        "after_place_balance_cents": 99600,
+        "player_cards": [
+          "2C",
+          "8D"
+        ],
+        "dealer_cards": [
+          "KC",
+          "2H",
+          "3C",
+          "6H"
+        ],
+        "decisions": [
+          "stand"
+        ],
+        "current_multiplier": 2,
+        "initial_eligible_cents": 100,
+        "next_quotes": [
+          2,
+          2,
+          3,
+          4,
+          5,
+          6
+        ],
+        "next_multiplier": null,
+        "next_eligible_cents": 0,
+        "gross_cents": 0,
+        "net_cents": -400,
+        "final_balance_cents": 99600,
+        "preceding_rounds": [
+          {
+            "schema_version": 1,
+            "game_id": "lightning-blackjack",
+            "fixture_id": "ordinary-soft17-win-carry2-001",
+            "observation_mode": "normal-demo",
+            "initial_balance_cents": 100000,
+            "stake_cents": 100,
+            "fee_cents": 100,
+            "after_place_balance_cents": 99800,
+            "player_cards": [
+              "AC",
+              "6C"
+            ],
+            "dealer_cards": [
+              "2S",
+              "4H",
+              "7D",
+              "2D",
+              "KD"
+            ],
+            "decisions": [
+              "stand"
+            ],
+            "current_multiplier": null,
+            "initial_eligible_cents": 0,
+            "next_quotes": [
+              2,
+              3,
+              4,
+              5,
+              6,
+              8
+            ],
+            "next_multiplier": 2,
+            "next_eligible_cents": 100,
+            "gross_cents": 200,
+            "net_cents": 0,
+            "final_balance_cents": 100000
+          }
+        ],
+        "projection_provenance": {
+          "observation_mode": "normal-demo",
+          "source": "games/validation/catalog-comparison/lightning-partial-followup.json",
+          "network_sha256": "0bc95a3883d84f3596d60d3af8a6d470417ffa835f6677704597bd6bb93db6c1",
+          "producer_events": [
+            24,
+            35
+          ],
+          "spend_events": [
+            55,
+            63
+          ],
+          "standalone_spend_sha256": "7b71f27e342cfef83d31f1376248ae062857300f1d5a426731ba9ac2157bc6e9",
+          "limits": [
+            "Owned semantic projection; no raw transport/session identities",
+            "Exactly two observed Stand rounds; no winning partial-book inference"
+          ]
+        }
+      },
+      "limits": [
+        "Version2 is an owned semantic projection; original standalone captured bytes remain unchanged",
+        "Never assign earned carry between rounds; quotes are recorded server inputs, not a recovered generation distribution",
+        "Adjacent one-row allocation targets and220ms accepted-only fades translate provider ring/chip geometry; source pixel/physics/cadence parity remains open",
+        "Last-book consumed multiplier stays distinct from next carry; rebet/undo after captured journey is local synthetic follow-on",
+        "Mixed positive/natural/push/split/double/rounding policies remain unqualified"
+      ]
+    }
+  }
+}

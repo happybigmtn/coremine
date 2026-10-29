@@ -1,0 +1,139 @@
+   Compiling craps-terminal v0.1.0 (/home/r/Coding/Evolution-wt/t34)
+warning: corrupt incremental compilation artifact found at `/home/r/Coding/Evolution-wt/t34/target-local/debug/incremental/evolution_terminal-06kjkzeajhdsq/s-hnb0umzhcs-1h83c4p-working/dep-graph.bin`. This file will automatically be ignored and deleted. If you see this message repeatedly or can provoke it without manually manipulating the compiler's artifacts, please file an issue. The incremental compilation system relies on hardlinks and filesystem locks behaving correctly, and may not deal well with OS crashes, so whatever information you can provide about your filesystem or other state may be very relevant.
+
+warning: corrupt incremental compilation artifact found at `/home/r/Coding/Evolution-wt/t34/target-local/debug/incremental/lightning_blackjack_economics-3q6jlj2x8e9kp/s-hnb0un58rr-1p2vgj1-working/dep-graph.bin`. This file will automatically be ignored and deleted. If you see this message repeatedly or can provoke it without manually manipulating the compiler's artifacts, please file an issue. The incremental compilation system relies on hardlinks and filesystem locks behaving correctly, and may not deal well with OS crashes, so whatever information you can provide about your filesystem or other state may be very relevant.
+
+warning: `craps-terminal` (test "lightning_blackjack_economics") generated 1 warning
+warning: `craps-terminal` (bin "evolution-terminal") generated 1 warning
+    Finished `test` profile [unoptimized] target(s) in 4.81s
+     Running tests/economy_custody.rs (target-local/debug/deps/economy_custody-2e0c11549a10682e)
+
+running 22 tests
+test a_separate_cashed_out_event_does_not_exist ... ok
+test a_daily_close_must_be_the_one_the_ledger_derives ... ok
+test coupons_issue_only_on_known_notes_and_refusals_count ... ok
+test finalization_before_acceptance_is_refused ... ok
+test capital_events_move_cash_between_the_counterparty_and_their_bucket ... ok
+test hour_ends_follow_in_order_and_state_the_ledgers_queue ... ok
+test a_claim_cannot_pull_more_than_the_account_was_queued ... ok
+test queue_payments_are_bounded_by_house_cash_and_the_unpaid_tranche ... ok
+test acceptance_checks_the_table_funds_and_the_quote_seal ... ok
+test the_treasury_pays_chips_costs_and_sweeps_from_its_own_balance ... ok
+test withdrawals_and_deposits_move_cash_across_the_custody_boundary ... ok
+test a_void_refunds_the_whole_locked_principal_including_added_stake ... ok
+test queued_principal_is_refused_with_the_state_byte_identical ... ok
+test a_queued_win_walks_through_settlement_queue_payment_and_a_tranche_claim ... ok
+test the_open_epoch_and_posted_multiplier_bind_acceptance_and_finalization ... ok
+test halts_block_acceptance_until_the_matching_resume ... ok
+test a_contract_advances_only_while_open_and_only_through_valid_craps_states ... ok
+test added_stake_stays_within_the_priced_contingent_stake_and_the_available_balance ... ok
+test a_tranche_claim_draws_only_on_the_claimants_own_entry_in_that_tranche ... ok
+test the_generator_reaches_every_event_kind ... ok
+test conservation_holds_after_every_event ... ok
+test an_invalid_field_is_quarantined_without_effect ... ok
+
+test result: ok. 22 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 2.83s
+
+     Running tests/economy_quotes.rs (target-local/debug/deps/economy_quotes-adbb5ee55eee7bb7)
+
+running 26 tests
+test books_failing_the_game_rules_are_refused_as_invalid_books ... ok
+test craps_odds_earn_only_where_cent_truncation_makes_c_positive ... ok
+test a_single_one_cent_mega_ball_card_has_a_tight_variance_bound_that_passes_a5 ... ok
+test arithmetic_overflow_refuses_the_quote ... ok
+test dragon_tiger_mains_are_priced_on_the_remaining_shoe ... ok
+test a_book_holds_one_horizon ... ok
+test craps_contracts_are_priced_once_over_their_lifecycle ... ok
+test baccarat_mains_are_priced_on_the_remaining_shoe ... ok
+test mega_ball_cap_and_round_limits ... ok
+test native_rosters_match_the_ledger_in_both_directions ... ok
+test one_roll_craps_books_have_an_exact_joint_law ... ok
+test multi_card_mega_ball_books_have_no_exact_joint_law ... ok
+test removable_craps_bets_cost_one_roll_and_never_flip_sign ... ok
+test verify_refuses_a_resealed_quote_whose_terms_were_changed ... ok
+test stale_quotes_are_refused_when_the_shoe_or_a_model_weight_changes ... ok
+test par_sheet_witnesses ... ok
+test xxxtreme_books_have_an_exact_joint_law ... ok
+test every_row_a_quote_uses_is_in_its_law_hash ... ok
+test american_coverage_equals_native_settlement ... ok
+test shoe_side_bets_and_lightning_blackjack_are_testnet_only ... ok
+test every_active_law_row_is_reached_by_some_enabled_wager ... ok
+test quotes_equal_the_exact_law_rows_and_floor_only_in_the_house_favour ... ok
+test every_enabled_wager_maps_to_a_quote_or_an_explicit_no_edge_reason ... ok
+test boosted_round_cap_binds_on_the_capped_profit_not_the_net ... ok
+test every_quote_reverifies_from_its_own_terms ... ok
+test american_books_are_additive_and_jointly_exact ... ok
+
+test result: ok. 26 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 25.02s
+
+     Running tests/lightning_blackjack.rs (target-local/debug/deps/lightning_blackjack-4c8a9a16a2a9afc5)
+
+running 14 tests
+test keyboard_one_seat_menu_confirms_both_costs_once_and_chips_are_variant_specific ... ok
+test ordinary_fee_win_receipt_reconciles_and_awards_future_six_times ... ok
+test captured_journey_rejects_broken_money_and_carry_handoffs ... ok
+test malformed_fixture_cannot_claim_fee_or_next_round_award ... ok
+test guide_worked_amounts_are_bound_to_independent_ordinary_receipts ... ok
+test ordinary_carried_loss_and_win_match_each_spend_receipt ... ok
+test ordinary_normal_motion_and_reduced_motion_have_same_fee_and_carry_result ... ok
+test synthetic_uncommitted_undo_clear_and_clear_undo_preserve_fee_inclusive_balance ... ok
+test ordinary_earned_carry_flows_into_next_hand_in_one_keyboard_session ... ok
+test first_play_guide_completes_skips_reopens_and_never_places_a_live_bet ... ok
+test replay_guide_and_evidence_notes_pause_actual_cards_and_keep_hidden_identity_private ... ok
+test hidden_dealer_identity_and_color_never_change_variant_render ... ok
+test four_illustrated_examples_fit_compact_and_normal_motion_converges_to_reduced_endpoints ... ok
+test ordinary_two_round_keyboard_journey_earns_carry_then_separates_each_chip_and_loss ... ok
+
+test result: ok. 14 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.12s
+
+     Running tests/lightning_blackjack_economics.rs (target-local/debug/deps/lightning_blackjack_economics-cf37fb209c48ae83)
+
+running 30 tests
+test classic_blackjack_keeps_resplits_and_double_after_split ... ok
+test earned_carry_is_retained_and_disclosed_until_the_next_main ... ok
+test carry::only_an_offered_carry_of_a_lightning_round_is_booked ... ok
+test carry::a_main_above_the_carry_limit_goes_through_admission ... ok
+test carry::a_void_gives_back_the_carry_its_main_redeemed ... ok
+test carry::a_carry_redeemed_in_its_last_epoch_is_pre_admitted_after_k_shrinks ... ok
+test economy::a_carry_left_seven_closes_is_forfeited_and_leaves_the_table ... ok
+test every_round_is_dealt_from_a_fresh_eight_deck_shoe ... ok
+test carry::a_carry_holds_its_payable_back_from_x_and_is_forfeited_once_at_the_7th_close ... ok
+test hint_boost_ignores_the_eligible_fraction ... ok
+test hint_continuation_values_match_the_model ... ok
+test hint_doubles_more_under_a_large_boost ... ok
+test carry::the_ledger_books_a_carry_once_and_forfeits_it_only_at_its_last_close ... ok
+test lightning_splits_once_and_split_hands_cannot_double ... ok
+test local_deal_draws_one_offer_set_after_bets_lock ... ok
+test offer_tickets_walk_cumulative_integer_weights ... ok
+test carry::stop_and_hold_carries_count_in_a3_and_a4_until_a3_refuses ... FAILED
+test economy::a_clock_behind_a_closed_boundary_shows_between_rounds ... ok
+test retained_model_output_matches_rust_constants ... ok
+test carry::a_quote_must_name_the_accounts_open_carry ... ok
+test pending_carry_is_shown_and_reserved_until_the_next_round ... ok
+test economy::a_won_round_books_its_carry_and_the_next_main_redeems_it ... ok
+test economy::a_payable_books_its_earned_carry_when_space_settles_it ... ok
+test strategy_hint_is_off_by_default_and_toggles_with_t ... ok
+test economy::main_and_fee_are_one_book_and_a_split_adds_its_stake ... ok
+test economy::lightning_blackjack_earns_no_edge_locally_and_is_refused_a8_on_mainnet ... ok
+test hint_reproduces_the_model_basic_strategy_chart ... ok
+test carry::a6_prices_each_round_on_its_potential_adjusted_gain ... ok
+test fixed_seed_basic_strategy_session_matches_exact_steady_state_rtp ... ok
+test fixed_seed_hinted_session_matches_the_reference_gain ... ok
+
+failures:
+
+---- carry::stop_and_hold_carries_count_in_a3_and_a4_until_a3_refuses stdout ----
+
+thread 'carry::stop_and_hold_carries_count_in_a3_and_a4_until_a3_refuses' (34424) panicked at tests/lightning_blackjack_economics.rs:1091:21:
+assertion `left == right` failed: A3 counts 1 open carries of 2·25·L
+  left: Cents(Cents(4951000))
+ right: Cents(Cents(4901000))
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+
+failures:
+    carry::stop_and_hold_carries_count_in_a3_and_a4_until_a3_refuses
+
+test result: FAILED. 29 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 44.82s
+
+error: test failed, to rerun pass `--test lightning_blackjack_economics`

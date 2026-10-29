@@ -1,0 +1,53 @@
+{
+  "version": 1,
+  "repository": "https://github.com/happybigmtn/coremine",
+  "tag": "solana-devnet-r2",
+  "tagObject": "c77b7c8048c1fb231bcd2403588cd8d2af31c514",
+  "commit": "637394830ae17973780ff1adb0c8cf91fd06e717",
+  "build": {
+    "command": "cargo build-sbf --arch v2",
+    "cargoBuildSbf": "4.4.0",
+    "platformTools": "v1.57",
+    "rustc": "1.95.0",
+    "workspace": "solana"
+  },
+  "programs": {
+    "mining": {
+      "file": "programs/solana.so",
+      "sha256": "f869c1ddcd17619502fefbaa50f1c63127c65cfbb0d6601ddd537ff9da0ec483",
+      "bytes": 672000,
+      "devnetId": "268W6TkyreGKyVjEzk4K5DuTCkHa6LuFwP5i1UFgxDNm",
+      "devnetProgramData": "4PVePNTJRcXrE38pghsgo8cfqtYug89BLxqNUr7EUHwF"
+    },
+    "gate": {
+      "file": "programs/coremine_token_gate.so",
+      "sha256": "474cdff0b119f80f709b80b365b72698d80588731b4ce1236f1fd4365862e70c",
+      "bytes": 127264,
+      "devnetId": "B1kRq3cphfz2eBeBkDQoyUy6m2EBjzuTjnGeEk2tHZqU",
+      "devnetProgramData": "BAvqsJzcZVTdDtt8ZbvWzFNzdwJo8nS25x8bgjApRcQY"
+    }
+  },
+  "idls": {
+    "mining": {
+      "file": "idl/coremine.json",
+      "source": "solana/idl/coremine.json",
+      "sha256": "1028e7b3782c0f2d2b2e0dc76733179d4026a6395dd13915a3378dbd41ed1406",
+      "bytes": 90384
+    },
+    "gate": {
+      "file": "idl/token-gate.json",
+      "source": "solana/idl/token-gate.json",
+      "sha256": "f1d0b90fe8d2e7a1e7cd9a9b84845062d99e2508a40606bf04d55e8ca1e94438",
+      "bytes": 24541
+    }
+  },
+  "worker": {
+    "directory": "solana",
+    "command": ["node", "--import", "tsx", "client/worker.ts"],
+    "actions": ["start", "resume", "status", "stop"],
+    "configFlag": "--config",
+    "output": "one JSON status document (NativeWorkerStatusV1) on stdout; exit code 0, 1 or 2",
+    "nativeMiner": { "directory": "perp_miner", "build": ["make", "-C", "perp_miner"] },
+    "install": "solana/tools/install-worker-host.sh"
+  }
+}

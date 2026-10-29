@@ -1,0 +1,160 @@
+{
+  "schema_version": 1,
+  "game_id": "american-roulette",
+  "variant": "american-double-zero.USD.14.20260930.071017-2fbb562b",
+  "observation_mode": "normal-demo",
+  "status": "bounded-attempt-failed-no-fresh-accepted-round",
+  "completion": {
+    "capture": "Partial launcher/actual iframe/CDN/local edits only; zero accepted fresh ordinary rounds",
+    "specification": "Failure/provenance addendum complete; no payout requirement closure",
+    "terminal_validation": "Not run; no new admitted CaptureFixture",
+    "engine_integration": "Deferred"
+  },
+  "bound": {
+    "active_started_at": "2026-10-13T05:40:54.925Z",
+    "active_elapsed_ms": 623233.89297,
+    "max_active_ms": 600000,
+    "max_rounds": 4,
+    "profiles": 1,
+    "actual_round_requests_observed": 0,
+    "completed_rounds": 0,
+    "deviation": "Readline timeout stopped further waits but drained queued commands. Final snapshot/cleanup ended23.234s after600s cap. Queued post-bound canvas attempts and expired spin are excluded from ordinary coverage."
+  },
+  "tool_boundary": {
+    "installed_REA": "6.2.0",
+    "newer_source_docs": "6.4.0",
+    "installed_schema_path": "research/evidence/catalog-comparison/american-overlap/installed-6.2-browserScenarioValues.js",
+    "installed_schema_sha256": "8b76f72390bb37a93d604d1a444da7dc739d1a62838918d9c1e90327606f2ea9",
+    "actions": "DOM locator actions; no explicit coordinate/drag/video; native companion used",
+    "companion": "research/evidence/catalog-comparison/american-overlap/capture.mjs",
+    "companion_sha256": "072a15fc91f4d1806d31e602f50e9b00d8c4e63d3e50e9892a808c860f89a71b",
+    "precise_v8": false,
+    "outcome_replacement": false,
+    "reduced_motion": "no-preference",
+    "service_workers": "allow"
+  },
+  "discovery": {
+    "entry": "https://games.evolution.com/first-person/first-person-american-roulette/",
+    "actual_game_origin": "https://showcase.evo-games.com",
+    "actual_game_path": "/frontend/evo/r2/",
+    "game_setup_event": 11,
+    "configuration_version": "14.20260930.071017-2fbb562b",
+    "currency": "USD",
+    "chip_amounts": [
+      0.1,
+      0.5,
+      1,
+      5,
+      25,
+      100,
+      500
+    ],
+    "source": {
+      "url": {
+        "origin": "https://static.egcdn.com",
+        "path": "/frontend/evo/r2/js/rngroulett.horizon.preview.a6accfb7.js"
+      },
+      "status": 200,
+      "file": "cdn/5ccf529ae129df76a9c49b2ffa4c06254b15928c3ab299df690dacd5b077a10b.js",
+      "bytes": 1469866,
+      "sha256": "5ccf529ae129df76a9c49b2ffa4c06254b15928c3ab299df690dacd5b077a10b",
+      "producer": "passive Network.getResponseBody"
+    },
+    "source_identity": "Actual captured HTTP200 original bytes independently hashed; shared bundle identical to earlier XXXtreme is independently acquired here, with American GameSetup. No inherited target coverage."
+  },
+  "recording": {
+    "artifact": "research/evidence/catalog-comparison/american-overlap/session-1/recording.json",
+    "sha256": "981ce3d46b955ed04187797d5b670ff2021d84e179b6336092285c8ecf966654",
+    "frames": 1359,
+    "all_frame_hashes_verified": true,
+    "duration_ms": 621461.217363,
+    "max_frame_gap_ms": 3808.2837930000387,
+    "limits": "Variable cadence; captures loading, camera zoom, local chip edits and expiry. No spin/reveal/settlement timeline established."
+  },
+  "traffic": {
+    "artifact": "research/evidence/catalog-comparison/american-overlap/session-1/network-private.json",
+    "sha256": "3b0c65384b7c07a79c6d71b0fb16af004f12b8725bd8fb5cafa7c643fe5dcfc9",
+    "events": 301,
+    "dropped": 0,
+    "fresh_PlayGame_count": 0,
+    "fresh_GameResult_count": 0,
+    "kickout_events": [
+      299,
+      300
+    ],
+    "kickout_reason": "inactivity",
+    "old_history_is_not_fresh_outcome": true
+  },
+  "placement_boundary": {
+    "initial_visible_balance_cents": 100000,
+    "last_visible_balance_cents": 99860,
+    "last_visible_total_cents": 140,
+    "final_settled_balance_cents": null,
+    "admitted_accepted_bet_ids": [],
+    "early_failed_routes": [
+      {
+        "action": "five-attempt",
+        "intended": "Five0/00/1/2/3",
+        "observed": "Chip on11; debit10; intended topology contradicted by screenshot",
+        "evidence": "research/evidence/catalog-comparison/american-overlap/session-1/five-attempt.png"
+      },
+      {
+        "action": "split-1-2",
+        "intended": "Split1/2",
+        "observed": "Debit10 alone insufficient to establish target; subsequently undone",
+        "evidence": "research/evidence/catalog-comparison/american-overlap/session-1/split-1-2.png"
+      }
+    ],
+    "external_route_diagnostics": [
+      {
+        "action": "undo-wrong2",
+        "result": "No debit/refund change"
+      },
+      {
+        "action": "undo-wrong1",
+        "result": "Visible refund10"
+      },
+      {
+        "action": "actual-five",
+        "result": "Visible debit10/chip at Five-region; no server acceptance receipt"
+      },
+      {
+        "action": "book-01 Low",
+        "result": "No debit change; stopped external batch"
+      }
+    ],
+    "native_page_click_debits": {
+      "red": "10",
+      "native-book-1-through-11": "Each visible balance\u221210 and total+10; intended outside/dozen/column labels remain unadmitted until acceptance",
+      "native-book-12-through-38": "Readiness failures, later expired attempts; zero enabled-target closure"
+    }
+  },
+  "coverage_delta": {
+    "new_verified_case_ids": [],
+    "new_winning_payout_classes": [],
+    "qualified_fixtures": [],
+    "planned_but_unresolved": [
+      "AmericanFive/0/00 topology",
+      "split",
+      "street",
+      "corner",
+      "line",
+      "column",
+      "dozen",
+      "even-money",
+      "overlapping winners/losers",
+      "fresh outcome/late balance/restored controls"
+    ]
+  },
+  "next_decisive_capture": "One fresh profile; native page coordinates in current zoomed canvas; immediately place a small all-three-dozen or all-three-column book plus Five, validate region/debit, spin within60s after loaded; accept only exact PlayGame/GameResult book and stable public balance/restoration. Expand geometries after one completed chain. Hard stop checks before every action, discard queued commands at timeout and flush passive artifacts in finally.",
+  "raw_artifact_hashes": {
+    "sources.json": "24948ece77f5d14f75618f31ef7bd5a6b620bb181e267dc1ec5cf8a45baad991",
+    "bound.json": "2501e55e5bd23b3fe114235cfc17a50fe67d98f403ad89fa26c9b713aa2086a2",
+    "game-config-summary.json": "db18faf51e668d429d9e0af9e62532ddaf4694b0af5e0256706d64f06fabcf6c",
+    "complete.state.json": "096ddc7cf8d1fda02d2c2bb655d4a0eb4201da13e5430de72fd492c415980873",
+    "complete.rea.json": "dcde705f98e401539fc369179a65c67e6c524eb2615503b7c32a72745c9c7449"
+  },
+  "fixture_policy": "No sanitized winning or losing settlement fixture emitted: missing accepted fresh request/outcome/settlement would make it synthetic. Failure report is the deliverable.",
+  "issue_reference": ".scratch/edge-suite/issues/09-american-roulette.md",
+  "mutations": "Only owned raw/private files and these new sanitized followup reports; no source/ledger/Cargo/Git edits"
+}

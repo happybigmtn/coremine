@@ -1,0 +1,482 @@
+{
+  "schema_version": 1,
+  "game_id": "baccarat",
+  "variant_id": "baccarat.no-commission.rngbaccara-2a68c59a",
+  "observation_mode": "normal-demo",
+  "source_build": "rngbaccara.regular.2a68c59a",
+  "source_sha256": "ac5702bb091187b9281c1e4d01a9d32f3d32e35a98a559483b25c29d5acf7b18",
+  "scope": "Ten independently acknowledged wagers, one fresh hand, ten literal payouts, wallet credit, actual full Repeat/Undo",
+  "new_paid_rounds": 1,
+  "enabled_targets": [
+    "Banker",
+    "Player",
+    "PlayerPair",
+    "BankerPair",
+    "PerfectPair",
+    "EitherPair",
+    "PlayerBonus",
+    "BankerBonus",
+    "SuperSix",
+    "Tie"
+  ],
+  "round": {
+    "initial": 0,
+    "final": 1
+  },
+  "cards": {
+    "player": [
+      {
+        "rank": 9,
+        "suit": 3
+      },
+      {
+        "rank": 13,
+        "suit": 1
+      }
+    ],
+    "banker": [
+      {
+        "rank": 6,
+        "suit": 1
+      },
+      {
+        "rank": 2,
+        "suit": 3
+      }
+    ],
+    "winner": "Player",
+    "natural": true
+  },
+  "shoe_counts": {
+    "observed_before": 0,
+    "observed_after": 401,
+    "initial_state": "Finished",
+    "final_state": "Burned",
+    "inferred_deck_cards": 416,
+    "inferred_burned_cards": 11,
+    "inference_mode": "static-inference",
+    "burn_rank": "unknown"
+  },
+  "accounting": {
+    "initial_balance_cents": 100000,
+    "submitted_stakes_cents": 3400,
+    "before_credit_cents": 96600,
+    "gross_return_cents": 400,
+    "net_cents": -3000,
+    "after_credit_cents": 97000,
+    "repeat_balance_cents": 93600,
+    "undo_balance_cents": 97000
+  },
+  "literal_payouts": [
+    {
+      "spot": "EitherPair",
+      "amount": 0.0
+    },
+    {
+      "spot": "Player",
+      "amount": 2.0
+    },
+    {
+      "spot": "PerfectPair",
+      "amount": 0.0
+    },
+    {
+      "spot": "BankerBonus",
+      "amount": 0.0
+    },
+    {
+      "spot": "PlayerPair",
+      "amount": 0.0
+    },
+    {
+      "spot": "BankerPair",
+      "amount": 0.0
+    },
+    {
+      "spot": "SuperSix",
+      "amount": 0.0
+    },
+    {
+      "spot": "PlayerBonus",
+      "amount": 2.0
+    },
+    {
+      "spot": "Banker",
+      "amount": 0.0
+    },
+    {
+      "spot": "Tie",
+      "amount": 0.0
+    }
+  ],
+  "request_reply_join": true,
+  "fresh_reply_identity_sha256": "cbf90c0fa58512b38d948cf835f4d35ea93a486b7eaacfd8d6fd8b9328bcdfab",
+  "placements": [
+    {
+      "kind": "verified-wager-book",
+      "time_ms": 1791978291184,
+      "network_event_index": 96,
+      "expected_book": {
+        "Banker": 25
+      },
+      "literal_increment": 25,
+      "balance_cents": 97500
+    },
+    {
+      "kind": "verified-wager-book",
+      "time_ms": 1791978294621,
+      "network_event_index": 100,
+      "expected_book": {
+        "Banker": 25,
+        "Player": 1
+      },
+      "literal_increment": 1,
+      "balance_cents": 97400
+    },
+    {
+      "kind": "verified-wager-book",
+      "time_ms": 1791978335689,
+      "network_event_index": 120,
+      "expected_book": {
+        "Banker": 25,
+        "Player": 1,
+        "PlayerPair": 1
+      },
+      "literal_increment": 1,
+      "balance_cents": 97300
+    },
+    {
+      "kind": "verified-wager-book",
+      "time_ms": 1791978381539,
+      "network_event_index": 143,
+      "expected_book": {
+        "Banker": 25,
+        "Player": 1,
+        "PlayerPair": 1,
+        "BankerPair": 1
+      },
+      "literal_increment": 1,
+      "balance_cents": 97200
+    },
+    {
+      "kind": "verified-wager-book",
+      "time_ms": 1791978384418,
+      "network_event_index": 146,
+      "expected_book": {
+        "Banker": 25,
+        "Player": 1,
+        "PlayerPair": 1,
+        "BankerPair": 1,
+        "PerfectPair": 1
+      },
+      "literal_increment": 1,
+      "balance_cents": 97100
+    },
+    {
+      "kind": "verified-wager-book",
+      "time_ms": 1791978387986,
+      "network_event_index": 150,
+      "expected_book": {
+        "Banker": 25,
+        "Player": 1,
+        "PlayerPair": 1,
+        "BankerPair": 1,
+        "PerfectPair": 1,
+        "EitherPair": 1
+      },
+      "literal_increment": 1,
+      "balance_cents": 97000
+    },
+    {
+      "kind": "verified-wager-book",
+      "time_ms": 1791978445478,
+      "network_event_index": 176,
+      "expected_book": {
+        "Banker": 25,
+        "Player": 1,
+        "PlayerPair": 1,
+        "BankerPair": 1,
+        "PerfectPair": 1,
+        "EitherPair": 1,
+        "PlayerBonus": 1
+      },
+      "literal_increment": 1,
+      "balance_cents": 96900
+    },
+    {
+      "kind": "verified-wager-book",
+      "time_ms": 1791978448818,
+      "network_event_index": 180,
+      "expected_book": {
+        "Banker": 25,
+        "Player": 1,
+        "PlayerPair": 1,
+        "BankerPair": 1,
+        "PerfectPair": 1,
+        "EitherPair": 1,
+        "PlayerBonus": 1,
+        "BankerBonus": 1
+      },
+      "literal_increment": 1,
+      "balance_cents": 96800
+    },
+    {
+      "kind": "verified-wager-book",
+      "time_ms": 1791978451958,
+      "network_event_index": 184,
+      "expected_book": {
+        "Banker": 25,
+        "Player": 1,
+        "PlayerPair": 1,
+        "BankerPair": 1,
+        "PerfectPair": 1,
+        "EitherPair": 1,
+        "PlayerBonus": 1,
+        "BankerBonus": 1,
+        "SuperSix": 1
+      },
+      "literal_increment": 1,
+      "balance_cents": 96700
+    },
+    {
+      "kind": "verified-wager-book",
+      "time_ms": 1791978455458,
+      "network_event_index": 186,
+      "expected_book": {
+        "Banker": 25,
+        "Player": 1,
+        "PlayerPair": 1,
+        "BankerPair": 1,
+        "PerfectPair": 1,
+        "EitherPair": 1,
+        "PlayerBonus": 1,
+        "BankerBonus": 1,
+        "SuperSix": 1,
+        "Tie": 1
+      },
+      "literal_increment": 1,
+      "balance_cents": 96600
+    }
+  ],
+  "restored_footer": {
+    "label": "LAST WIN",
+    "value": 4,
+    "meaning": "Gross return; active book is empty"
+  },
+  "actual_game_artifact": {
+    "url": {
+      "origin": "https://static.egcdn.com",
+      "path": "/frontend/evo/r3/js/rngbaccara.regular.2a68c59a.js"
+    },
+    "status": 200,
+    "target_id": "CBE09C1A10A70CEA71D11DFCE65183CA",
+    "file": "cdn/ac5702bb091187b9281c1e4d01a9d32f3d32e35a98a559483b25c29d5acf7b18.js",
+    "bytes": 849203,
+    "sha256": "ac5702bb091187b9281c1e4d01a9d32f3d32e35a98a559483b25c29d5acf7b18",
+    "producer": "passive Network.getResponseBody"
+  },
+  "source_frames": 3321,
+  "game_popup_frames": 3315,
+  "frame_scope": "Parent popup screencast containing actual nested game iframe; iframe-specific network and DOM",
+  "frame_parent_target": "18D49BD020EA54ED0407BE14F828D23F",
+  "script_records": 21,
+  "dropped_network_records": 0,
+  "motion": {
+    "reduced_motion": "no-preference",
+    "service_workers": "browser-default-allowed",
+    "instrumentation": "passive CDP Network/Runtime DOM read-only/screencast; no debugger/interception/timing/outcome patches",
+    "REA_inspector": false,
+    "median_arrival_gap_ms": 87.0,
+    "max_arrival_gap_ms": 989,
+    "exact_render_cadence_claim": false
+  },
+  "companion_readiness": {
+    "scope": "Actual game two-frame/observed pointer safeguard",
+    "nearby_hover_passes_max": 3,
+    "scene_coordinates_reacquired": true,
+    "causality_of_predecessor_failure": "unresolved"
+  },
+  "REA": {
+    "installed_version": "6.2.0",
+    "source_docs_version": "6.4.0",
+    "target_discovery": {
+      "path": "research/evidence/baccarat/rea-side-targets-20261014-v2/baseline-REA-discovery.json",
+      "sha256": "be8071d86ab5367abe4595cd86b81f4e3e28d7b2bad48a2153d08601d8ef8b8b"
+    },
+    "static_analysis_reuse": {
+      "path": "research/evidence/baccarat/rea-no-commission-mixed-20261014-v1/REA-game-analysis.json",
+      "sha256": "fb8650950568c166e29cf85491f1c85ac107e87ed0509d3f0812944f23c58f12",
+      "scope": "Byte-identical full game bundle analysis; shared imports omitted, partial application graph"
+    }
+  },
+  "fixture": {
+    "path": "games/baccarat/fixtures/ordinary-no-commission-ten-targets-player-bonus-2a68c59a.json",
+    "sha256": "2fddc3769f810eabbaf6d158d88930ac64b3d83578ca608155ed258b67058368"
+  },
+  "failed_predecessor": {
+    "path": "research/evidence/baccarat/rea-side-targets-20261014-v1",
+    "paid_rounds": 0,
+    "wager_acknowledgements": 0,
+    "frames": 1037,
+    "failure": {
+      "error": "Intended wager not acknowledged: G Banker25 from inspected close scene",
+      "time_ms": 1791978019098
+    },
+    "recording": {
+      "path": "research/evidence/baccarat/rea-side-targets-20261014-v1/recording.json",
+      "sha256": "2d9b040ab71b52208f0869ad661a40cd3b45a542359f21b8aef014b95071382d"
+    },
+    "network": {
+      "path": "research/evidence/baccarat/rea-side-targets-20261014-v1/network.json",
+      "sha256": "bd4efe0315de819c200f66bd0db46dff6274b9cfe6f5ec937fd9da588120067f"
+    },
+    "cleanup": {
+      "browser_pid": 981384,
+      "browser_exit": 0,
+      "owned_process_terminal": true
+    },
+    "readiness_readback": "Later misresolved frame enumeration was empty; not positive evidence"
+  },
+  "owned_cleanup": {
+    "browser_pid": 983040,
+    "browser_exit": 0,
+    "owned_process_terminal": true
+  },
+  "frame_review": {
+    "path": "research/evidence/baccarat/rea-side-targets-20261014-v2/ordinary-mixed-review.json",
+    "sha256": "bb5f010bbe9115aa3b024cf4f7307a64015858b8e718f94382551261ffdb3b2b",
+    "frame_files": [
+      "frames/03074.jpg",
+      "frames/03100.jpg",
+      "frames/03107.jpg",
+      "frames/03123.jpg",
+      "frames/03156.jpg",
+      "frames/03191.jpg",
+      "frames/03218.jpg",
+      "frames/03227.jpg",
+      "frames/03233.jpg",
+      "frames/03239.jpg",
+      "frames/03246.jpg",
+      "frames/03253.jpg"
+    ]
+  },
+  "limitations": [
+    "Only G; H-L and other builds remain independent",
+    "No Banker win/Banker6 half-pay/Super6 win, pair win, nonnatural bonus or tie push",
+    "Small is a result classification absent from enabled bet policy; no wager invented",
+    "Source denomination behavior unresolved; native explicitly selects1",
+    "Burn rank/shuffle/cut choreography and exact cadence remain unknown",
+    "Native shared Perfect/Either Pair panel and vertical side labels differ from captured source upper/middle/lower bet grid; full spatial parity remains required",
+    "No server RNG or production authority recovered"
+  ],
+  "private_records": [
+    {
+      "path": "research/evidence/baccarat/rea-side-targets-20261014-v2/recording.json",
+      "sha256": "ba20db02dde35af6a4c8df6edabc50e899bf400bdd57afc05ea81276afa47e85"
+    },
+    {
+      "path": "research/evidence/baccarat/rea-side-targets-20261014-v2/network.json",
+      "sha256": "42191c9f0b1d73ae6b4906f0b6278a93547e4abe6fca5326ddcc127aa6da2d02"
+    },
+    {
+      "path": "research/evidence/baccarat/rea-side-targets-20261014-v2/network-live.json",
+      "sha256": "80f7042dfd2e687a0012fdda5fc64901c26f940643b389ed4d477ea164bed8ca"
+    },
+    {
+      "path": "research/evidence/baccarat/rea-side-targets-20261014-v2/contexts.json",
+      "sha256": "b1dbba82acac3ffd8ce77484ac23e912dd6061c3321e3e07f61c225109b6d889"
+    },
+    {
+      "path": "research/evidence/baccarat/rea-side-targets-20261014-v2/driver.mjs",
+      "sha256": "61a8752277dda54f9eaa0f44463b393aec4ccc3219505d9d18dfb2b9ad704a2e"
+    },
+    {
+      "path": "research/evidence/baccarat/rea-side-targets-20261014-v2/driver.log",
+      "sha256": "1d69f748b6ce79761d0e87e0be7659a50b6606ab5b4ab8903a042921269f10c5"
+    },
+    {
+      "path": "research/evidence/baccarat/rea-side-targets-20261014-v2/launch.py",
+      "sha256": "97742922e888afaf6771b4918f440cc3f93b157e516f09bfdf493feaf3d6c5c7"
+    },
+    {
+      "path": "research/evidence/baccarat/rea-side-targets-20261014-v2/campaign-plan.json",
+      "sha256": "07729ddf6b37aedb322ede00c6fa2ccea6c74443b4629f7394548712d2290340"
+    },
+    {
+      "path": "research/evidence/baccarat/rea-side-targets-20261014-v2/ownership.json",
+      "sha256": "0ec673d9a4ff0abe27d4bd88c16eaf3f216ac42127504af7dc17caf9335759cb"
+    },
+    {
+      "path": "research/evidence/baccarat/rea-side-targets-20261014-v2/baseline-REA-discovery.json",
+      "sha256": "be8071d86ab5367abe4595cd86b81f4e3e28d7b2bad48a2153d08601d8ef8b8b"
+    },
+    {
+      "path": "research/evidence/baccarat/rea-side-targets-20261014-v2/installed-capabilities.json",
+      "sha256": "33317e95129ab5a833ec48e279e4e9c9256ba305e41c5e2187b24e9d87752e9e"
+    },
+    {
+      "path": "research/evidence/baccarat/rea-side-targets-20261014-v2/installed-package.json",
+      "sha256": "6eb8d762ec057c872d33c6924ce04b13e4a059abd778f25f650eee51da12b1b4"
+    },
+    {
+      "path": "research/evidence/baccarat/rea-side-targets-20261014-v2/source-package.json",
+      "sha256": "d11b4d5e1dbfe90fe677fbad5d8c86f3c119f2829ae094574e6cd4d28513487e"
+    },
+    {
+      "path": "research/evidence/baccarat/rea-side-targets-20261014-v2/installed-browser-wrapper-schema.json",
+      "sha256": "6cc50d96c923c39c3101b1a68b932f4e215785334eeec8ceb39235defa8aaab3"
+    },
+    {
+      "path": "research/evidence/baccarat/rea-side-targets-20261014-v2/installed-browser-domain-schema.json",
+      "sha256": "be4a8e65cc843bcb0f936c0c1ee748d73c71726328f3157d3f341193c8439966"
+    },
+    {
+      "path": "research/evidence/baccarat/rea-side-targets-20261014-v2/installed-browser-domain.js",
+      "sha256": "3a9058807797950ed3d5a7d95387690edf5d1fee01ed9f9722b1c2d31122179d"
+    },
+    {
+      "path": "research/evidence/baccarat/rea-side-targets-20261014-v2/installed-observation-domain.js",
+      "sha256": "805d672627ee558be27752fd4bd1c404ccc07d81aa05324c38683613ef31b6ea"
+    },
+    {
+      "path": "research/evidence/baccarat/rea-side-targets-20261014-v2/g-ten-target-book.json",
+      "sha256": "cd69b0a7c30afd0b4d99a30012f8146d431317010082e43672c9353c7eb88737"
+    },
+    {
+      "path": "research/evidence/baccarat/rea-side-targets-20261014-v2/g-ten-target-book.png",
+      "sha256": "e0ff4015d2a40d6a8188be40e21acc042700fb44d83eb9527907cede25cfb090"
+    },
+    {
+      "path": "research/evidence/baccarat/rea-side-targets-20261014-v2/g-ten-target-hand-protocol.json",
+      "sha256": "31f6fbbfd3fb7fc6ce6e6b85f2d6a66abb448fe27dabb6bdd0561ba614cb03a0"
+    },
+    {
+      "path": "research/evidence/baccarat/rea-side-targets-20261014-v2/g-restored970.json",
+      "sha256": "17172cd71ddf2f975b585fcd7f97ed83d4cc93b84141db1b4fcd6c95c3ceee03"
+    },
+    {
+      "path": "research/evidence/baccarat/rea-side-targets-20261014-v2/g-restored970.png",
+      "sha256": "1d4b7e6853608b7ee56d52a5d0c607294f9456a83402d103fd7065a70b4a53fa"
+    },
+    {
+      "path": "research/evidence/baccarat/rea-side-targets-20261014-v2/g-repeat-debit.json",
+      "sha256": "dea14a556ca9dcb7c14d0751dcaa5cce5fc4039ea3475375babe94557a9bc667"
+    },
+    {
+      "path": "research/evidence/baccarat/rea-side-targets-20261014-v2/g-undo-refund.json",
+      "sha256": "1a4f1e221582736fb15fa3992fda994dd67166423694fd7144c7ef4d55e7f2b5"
+    },
+    {
+      "path": "research/evidence/baccarat/rea-side-targets-20261014-v2/ordinary-mixed-review.json",
+      "sha256": "bb5f010bbe9115aa3b024cf4f7307a64015858b8e718f94382551261ffdb3b2b"
+    },
+    {
+      "path": "research/evidence/baccarat/rea-side-targets-20261014-v2/ordinary-mixed-review.png",
+      "sha256": "680d5b2e98a8b233c96878d35e10c4f14355cf35593dd787600cca419b6c0bf5"
+    },
+    {
+      "path": "research/evidence/baccarat/rea-side-targets-20261014-v2/owned-browser-cleanup.json",
+      "sha256": "c8991de495acadec7b573ea5b41490ce9d279be0ee0e629a945e724923aa0aaa"
+    }
+  ]
+}

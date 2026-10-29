@@ -1,0 +1,28 @@
+{
+  "schema_version": 1,
+  "implementation_commit": "0efd27b610d76a6cbb43fefe41b5221fe2c07ab1",
+  "binary_sha256": "c0870e71f3f8d0979d56930783a0ab9f3d63a6e5c22510900991eadc6190cfe9",
+  "source_and_tests_digest": "24349ba2714529ecd5f977fca176681eede78f7bfe07ed82a85766e7afdee16e",
+  "digest_algorithm": "SHA256 of sorted file-to-SHA256 map serialized as compact canonical JSON",
+  "guarded_input_count": 320,
+  "all_guarded_git_blobs_match": true,
+  "all_guarded_working_bytes_match": true,
+  "source_index": {
+    "path": "games/validation/catalog-comparison/craps-working-mixed-evidence.json",
+    "sha256": "7eaf32db9c727856fcd5e8a6a2bd62286a915f73e41bbd850b8f498b722abfff"
+  },
+  "admission": {
+    "path": "games/validation/catalog-comparison/craps-working-mixed-admission.json",
+    "sha256": "d41d7167e7ff95bcd4f3befe8faafc9391394d487604942645d43217621698b5"
+  },
+  "stable_executable": "target/evolution-terminal-verified",
+  "previous_executable": "target/evolution-terminal-before-working-mixed-bf5c91b2",
+  "independent_copy_verified": true,
+  "validation": "279tests/strictClippy/build,40freshactualREAprocesses,417semanticchecks,43SGRreadbacks,48kernelTTYcases",
+  "completion_states": {
+    "capture": "Independent6bbff49963/1325verified,1262open; named five-wager ticket completely resolved",
+    "specification": "Named working switch, point9, fractional credits and mixed losses mapped; full pack partial",
+    "terminal": "Named slice qualified; cadence/camera/compact origins and full eleven-game fidelity open",
+    "engine_integration": "Deferred; no PaperRNG/EDGE/onchain changes"
+  }
+}

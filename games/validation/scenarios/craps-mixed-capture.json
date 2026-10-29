@@ -1,0 +1,180 @@
+{
+  "executable": "/home/r/Coding/Evolution/target/debug/evolution-terminal",
+  "arguments": [
+    "--replay",
+    "games/craps/fixtures/ordinary-mixed-off-26-total-5.json"
+  ],
+  "working_directory": "/home/r/Coding/Evolution",
+  "environment": {
+    "TERM": "xterm-256color",
+    "COLORTERM": "truecolor",
+    "XDG_CONFIG_HOME": "/home/r/Coding/Evolution/research/evidence/terminal/suite-catalog-v6/config"
+  },
+  "terminal": {
+    "columns": 132,
+    "rows": 40,
+    "scrollback": 100
+  },
+  "events": [
+    {
+      "at_ms": 250,
+      "type": "input",
+      "data": "sb\u001b"
+    },
+    {
+      "at_ms": 600,
+      "type": "input",
+      "data": "bw4\r"
+    },
+    {
+      "at_ms": 850,
+      "type": "input",
+      "data": "bw5\r"
+    },
+    {
+      "at_ms": 1100,
+      "type": "input",
+      "data": "bw6\r"
+    },
+    {
+      "at_ms": 1350,
+      "type": "input",
+      "data": "bw8\r"
+    },
+    {
+      "at_ms": 1600,
+      "type": "input",
+      "data": "bw9\r"
+    },
+    {
+      "at_ms": 1850,
+      "type": "input",
+      "data": "bw10\r"
+    },
+    {
+      "at_ms": 2100,
+      "type": "input",
+      "data": "bl4\r"
+    },
+    {
+      "at_ms": 2350,
+      "type": "input",
+      "data": "bl5\r"
+    },
+    {
+      "at_ms": 2600,
+      "type": "input",
+      "data": "bl6\r"
+    },
+    {
+      "at_ms": 2850,
+      "type": "input",
+      "data": "bl8\r"
+    },
+    {
+      "at_ms": 3100,
+      "type": "input",
+      "data": "bl9\r"
+    },
+    {
+      "at_ms": 3350,
+      "type": "input",
+      "data": "bl10\r"
+    },
+    {
+      "at_ms": 3600,
+      "type": "input",
+      "data": "bh4\r"
+    },
+    {
+      "at_ms": 3850,
+      "type": "input",
+      "data": "bh6\r"
+    },
+    {
+      "at_ms": 4100,
+      "type": "input",
+      "data": "bh8\r"
+    },
+    {
+      "at_ms": 4350,
+      "type": "input",
+      "data": "bh10\r"
+    },
+    {
+      "at_ms": 4600,
+      "type": "input",
+      "data": "bp\r"
+    },
+    {
+      "at_ms": 4850,
+      "type": "input",
+      "data": "bdp\r"
+    },
+    {
+      "at_ms": 5100,
+      "type": "input",
+      "data": "bf\r"
+    },
+    {
+      "at_ms": 5350,
+      "type": "input",
+      "data": "b7\r"
+    },
+    {
+      "at_ms": 5600,
+      "type": "input",
+      "data": "bx\r"
+    },
+    {
+      "at_ms": 5850,
+      "type": "input",
+      "data": "b2\r"
+    },
+    {
+      "at_ms": 6100,
+      "type": "input",
+      "data": "b3\r"
+    },
+    {
+      "at_ms": 6350,
+      "type": "input",
+      "data": "b11\r"
+    },
+    {
+      "at_ms": 6600,
+      "type": "input",
+      "data": "b12\r"
+    },
+    {
+      "at_ms": 6850,
+      "type": "input",
+      "data": "be\r"
+    },
+    {
+      "at_ms": 7450,
+      "type": "input",
+      "data": " "
+    },
+    {
+      "at_ms": 10500,
+      "type": "input",
+      "data": "v"
+    },
+    {
+      "at_ms": 11100,
+      "type": "input",
+      "data": "q"
+    }
+  ],
+  "timeout_ms": 16000,
+  "idle_timeout_ms": 16000,
+  "settle_ms": 150,
+  "limits": {
+    "output_bytes": 15000000,
+    "files": 100,
+    "file_bytes": 1000000,
+    "processes": 100,
+    "filesystem_depth": 2
+  }
+}

@@ -1,0 +1,854 @@
+{
+ "source": "rngcraps.5312a8ba.js (SHA-256 189a27396113f3793f8981e9b31f70f9ac2b14588cf56d7f38fcfb1dfb6363e3), webpack module 21618 (camera targets), easing class kc = SineEase (commons.rng.c32885cc.js module 880); camera controller flow in the same bundle (handleRollDice / handleStartNewRound / handleUserIsIdle)",
+ "rea": {
+  "analysis_evidence": "ev_6e5d6d77336a4caa4f040224cbccba3a2276baf2261b548034970ec4dd952418",
+  "trace_evidence": "ev_ad1ce2474fb6f2a826c76710c74333d0b0820146dce8fba47c2faf38bcd9a66c",
+  "importers_of_21618": [
+   "5527",
+   "12843",
+   "14886",
+   "19377",
+   "21767",
+   "25562",
+   "32744"
+  ]
+ },
+ "conventions": "Babylon ArcRotateCamera: alpha around +Y (270 deg = looking along +Z from -Z), beta from +Y (0 = straight down), radius in metres; table surface at y = 0.995 m; fov vertical. \"animate_from.X\" is the move used when flying INTO this pose from pose X.",
+ "poses": {
+  "intro": {
+   "target_m": [
+    0,
+    1.4,
+    -1
+   ],
+   "fov_vertical_deg": 30.0,
+   "radius_m": 5,
+   "alpha_deg": 270.0,
+   "beta_deg_from_vertical": 80.0,
+   "elevation_deg_above_table": 10.0,
+   "animate_from": {}
+  },
+  "betting": {
+   "target_m": [
+    -0.6,
+    1,
+    -0.02
+   ],
+   "fov_vertical_deg": 45.0,
+   "radius_m": 1.85,
+   "alpha_deg": 270.0,
+   "beta_deg_from_vertical": 13.85,
+   "elevation_deg_above_table": 76.15,
+   "animate_from": {
+    "rollResult": {
+     "duration_s": 1.5,
+     "easing": "SineEase in-out"
+    },
+    "rollResultImmersive": {
+     "duration_s": 1.5,
+     "easing": "SineEase in-out"
+    },
+    "intro": {
+     "duration_s": 3,
+     "easing": "SineEase in-out",
+     "delay_s": 1
+    },
+    "idle": {
+     "duration_s": 1,
+     "easing": "SineEase in-out"
+    },
+    "bettingZoomedOutOffCenter": {
+     "duration_s": 0.5,
+     "easing": "SineEase in-out"
+    },
+    "bettingZoomedOutCentered": {
+     "duration_s": 0.5,
+     "easing": "SineEase in-out"
+    },
+    "bettingTutorial": {
+     "duration_s": 0.5,
+     "easing": "SineEase in-out"
+    },
+    "immersiveAiming": {
+     "duration_s": 1,
+     "easing": "SineEase in-out"
+    },
+    "betting": {
+     "duration_s": 0,
+     "easing": "cut"
+    },
+    "rollResultZoom": {
+     "duration_s": 1.5,
+     "easing": "SineEase in-out"
+    }
+   }
+  },
+  "betting_portrait": {
+   "target_m": [
+    -0.74,
+    0.984,
+    -0.41
+   ],
+   "fov_vertical_deg": 45.0,
+   "radius_m": 1.85,
+   "alpha_deg": 270.0,
+   "beta_deg_from_vertical": 13.85,
+   "elevation_deg_above_table": 76.15,
+   "animate_from": {
+    "rollResult": {
+     "duration_s": 1.5,
+     "easing": "SineEase in-out"
+    },
+    "rollResultImmersive": {
+     "duration_s": 1.5,
+     "easing": "SineEase in-out"
+    },
+    "intro": {
+     "duration_s": 3,
+     "easing": "SineEase in-out",
+     "delay_s": 1
+    },
+    "idle": {
+     "duration_s": 1,
+     "easing": "SineEase in-out"
+    },
+    "bettingZoomedOutOffCenter": {
+     "duration_s": 0.5,
+     "easing": "SineEase in-out"
+    },
+    "bettingZoomedOutCentered": {
+     "duration_s": 0.5,
+     "easing": "SineEase in-out"
+    },
+    "bettingTutorial": {
+     "duration_s": 0.5,
+     "easing": "SineEase in-out"
+    },
+    "immersiveAiming": {
+     "duration_s": 1,
+     "easing": "SineEase in-out"
+    },
+    "betting": {
+     "duration_s": 0,
+     "easing": "cut"
+    },
+    "rollResultZoom": {
+     "duration_s": 1.5,
+     "easing": "SineEase in-out"
+    }
+   },
+   "note": "phone portrait betting: betting with the target moved; the portrait board pans horizontally (touch pan, auto-swipe hint)"
+  },
+  "bettingTutorial_portrait": {
+   "target_m": [
+    -0.74,
+    0.984,
+    0.2
+   ],
+   "fov_vertical_deg": 45.0,
+   "radius_m": 1.85,
+   "alpha_deg": 270.0,
+   "beta_deg_from_vertical": 13.85,
+   "elevation_deg_above_table": 76.15,
+   "animate_from": {
+    "rollResult": {
+     "duration_s": 1.5,
+     "easing": "SineEase in-out"
+    },
+    "rollResultImmersive": {
+     "duration_s": 1.5,
+     "easing": "SineEase in-out"
+    },
+    "intro": {
+     "duration_s": 3,
+     "easing": "SineEase in-out",
+     "delay_s": 1
+    },
+    "idle": {
+     "duration_s": 1,
+     "easing": "SineEase in-out"
+    },
+    "bettingZoomedOutOffCenter": {
+     "duration_s": 0.5,
+     "easing": "SineEase in-out"
+    },
+    "bettingZoomedOutCentered": {
+     "duration_s": 0.5,
+     "easing": "SineEase in-out"
+    },
+    "bettingTutorial": {
+     "duration_s": 0.5,
+     "easing": "SineEase in-out"
+    },
+    "immersiveAiming": {
+     "duration_s": 1,
+     "easing": "SineEase in-out"
+    },
+    "betting": {
+     "duration_s": 0,
+     "easing": "cut"
+    },
+    "rollResultZoom": {
+     "duration_s": 1.5,
+     "easing": "SineEase in-out"
+    }
+   }
+  },
+  "bettingTutorial_phone_landscape": {
+   "target_m": [
+    0,
+    1.8,
+    0.15
+   ],
+   "fov_vertical_deg": 45.0,
+   "radius_m": 1.85,
+   "alpha_deg": 270.0,
+   "beta_deg_from_vertical": 13.85,
+   "elevation_deg_above_table": 76.15,
+   "animate_from": {
+    "rollResult": {
+     "duration_s": 1.5,
+     "easing": "SineEase in-out"
+    },
+    "rollResultImmersive": {
+     "duration_s": 1.5,
+     "easing": "SineEase in-out"
+    },
+    "intro": {
+     "duration_s": 3,
+     "easing": "SineEase in-out",
+     "delay_s": 1
+    },
+    "idle": {
+     "duration_s": 1,
+     "easing": "SineEase in-out"
+    },
+    "bettingZoomedOutOffCenter": {
+     "duration_s": 0.5,
+     "easing": "SineEase in-out"
+    },
+    "bettingZoomedOutCentered": {
+     "duration_s": 0.5,
+     "easing": "SineEase in-out"
+    },
+    "bettingTutorial": {
+     "duration_s": 0.5,
+     "easing": "SineEase in-out"
+    },
+    "immersiveAiming": {
+     "duration_s": 1,
+     "easing": "SineEase in-out"
+    },
+    "betting": {
+     "duration_s": 0,
+     "easing": "cut"
+    },
+    "rollResultZoom": {
+     "duration_s": 1.5,
+     "easing": "SineEase in-out"
+    }
+   }
+  },
+  "bettingZoomedOut": {
+   "target_m": [
+    -0.6,
+    1,
+    -0.02
+   ],
+   "fov_vertical_deg": 45.0,
+   "radius_m": 1.85,
+   "alpha_deg": 270.0,
+   "beta_deg_from_vertical": 13.85,
+   "elevation_deg_above_table": 76.15,
+   "animate_from": {
+    "rollResult": {
+     "duration_s": 1.5,
+     "easing": "SineEase in-out"
+    },
+    "rollResultImmersive": {
+     "duration_s": 1.5,
+     "easing": "SineEase in-out"
+    },
+    "intro": {
+     "duration_s": 3,
+     "easing": "SineEase in-out",
+     "delay_s": 1
+    },
+    "idle": {
+     "duration_s": 1,
+     "easing": "SineEase in-out"
+    },
+    "bettingZoomedOutOffCenter": {
+     "duration_s": 0.5,
+     "easing": "SineEase in-out"
+    },
+    "bettingZoomedOutCentered": {
+     "duration_s": 0.5,
+     "easing": "SineEase in-out"
+    },
+    "bettingTutorial": {
+     "duration_s": 0.5,
+     "easing": "SineEase in-out"
+    },
+    "immersiveAiming": {
+     "duration_s": 1,
+     "easing": "SineEase in-out"
+    },
+    "betting": {
+     "duration_s": 0.5,
+     "easing": "SineEase in-out"
+    },
+    "rollResultZoom": {
+     "duration_s": 1.5,
+     "easing": "SineEase in-out"
+    }
+   }
+  },
+  "bettingZoomedOut_portrait": {
+   "target_m": [
+    -0.74,
+    0.984,
+    -0.41
+   ],
+   "fov_vertical_deg": 45.0,
+   "radius_m": 1.85,
+   "alpha_deg": 270.0,
+   "beta_deg_from_vertical": 13.85,
+   "elevation_deg_above_table": 76.15,
+   "animate_from": {
+    "rollResult": {
+     "duration_s": 1.5,
+     "easing": "SineEase in-out"
+    },
+    "rollResultImmersive": {
+     "duration_s": 1.5,
+     "easing": "SineEase in-out"
+    },
+    "intro": {
+     "duration_s": 3,
+     "easing": "SineEase in-out",
+     "delay_s": 1
+    },
+    "idle": {
+     "duration_s": 1,
+     "easing": "SineEase in-out"
+    },
+    "bettingZoomedOutOffCenter": {
+     "duration_s": 0.5,
+     "easing": "SineEase in-out"
+    },
+    "bettingZoomedOutCentered": {
+     "duration_s": 0.5,
+     "easing": "SineEase in-out"
+    },
+    "bettingTutorial": {
+     "duration_s": 0.5,
+     "easing": "SineEase in-out"
+    },
+    "immersiveAiming": {
+     "duration_s": 1,
+     "easing": "SineEase in-out"
+    },
+    "betting": {
+     "duration_s": 0.5,
+     "easing": "SineEase in-out"
+    },
+    "rollResultZoom": {
+     "duration_s": 1.5,
+     "easing": "SineEase in-out"
+    }
+   }
+  },
+  "rollResult": {
+   "target_m": [
+    -0.6,
+    1,
+    -0.1
+   ],
+   "fov_vertical_deg": 45.0,
+   "radius_m": 1.6,
+   "alpha_deg": 285.0,
+   "beta_deg_from_vertical": 20.0,
+   "elevation_deg_above_table": 70.0,
+   "animate_from": {
+    "betting": {
+     "duration_s": 1.2,
+     "easing": "SineEase in-out"
+    },
+    "immersiveAiming": {
+     "duration_s": 1.2,
+     "easing": "SineEase in-out"
+    },
+    "rollResult": {
+     "duration_s": 1,
+     "easing": "SineEase in-out"
+    },
+    "bettingZoomedOutCentered": {
+     "duration_s": 1,
+     "easing": "SineEase in-out"
+    },
+    "rollResultImmersive": {
+     "duration_s": 0,
+     "easing": "cut"
+    },
+    "rollResultZoom": {
+     "duration_s": 0,
+     "easing": "cut"
+    }
+   }
+  },
+  "rollResult_tablet": {
+   "target_m": [
+    -0.6,
+    1,
+    -0.1
+   ],
+   "fov_vertical_deg": 45.0,
+   "radius_m": 1.6,
+   "alpha_deg": 285.0,
+   "beta_deg_from_vertical": 20.0,
+   "elevation_deg_above_table": 70.0,
+   "animate_from": {
+    "betting": {
+     "duration_s": 1.2,
+     "easing": "SineEase in-out",
+     "delay_s": 0.5
+    },
+    "immersiveAiming": {
+     "duration_s": 1.2,
+     "easing": "SineEase in-out"
+    },
+    "rollResult": {
+     "duration_s": 1,
+     "easing": "SineEase in-out"
+    },
+    "bettingZoomedOutCentered": {
+     "duration_s": 1,
+     "easing": "SineEase in-out"
+    },
+    "rollResultImmersive": {
+     "duration_s": 0,
+     "easing": "cut"
+    },
+    "rollResultZoom": {
+     "duration_s": 0,
+     "easing": "cut"
+    }
+   }
+  },
+  "rollResult_portrait": {
+   "target_m": [
+    -0.94,
+    0.5,
+    0.3
+   ],
+   "fov_vertical_deg": 45.0,
+   "radius_m": 4.1,
+   "alpha_deg": 334.0,
+   "beta_deg_from_vertical": 50.0,
+   "elevation_deg_above_table": 40.0,
+   "animate_from": {
+    "betting": {
+     "duration_s": 1.2,
+     "easing": "SineEase in-out"
+    },
+    "immersiveAiming": {
+     "duration_s": 1.2,
+     "easing": "SineEase in-out",
+     "delay_s": 1.5
+    },
+    "rollResult": {
+     "duration_s": 1,
+     "easing": "SineEase in-out"
+    },
+    "bettingZoomedOutCentered": {
+     "duration_s": 1,
+     "easing": "SineEase in-out"
+    },
+    "rollResultImmersive": {
+     "duration_s": 0,
+     "easing": "cut"
+    },
+    "rollResultZoom": {
+     "duration_s": 1,
+     "easing": "SineEase in-out",
+     "delay_s": 1
+    }
+   }
+  },
+  "rollResultZoom_portrait": {
+   "target_m": [
+    -0.83,
+    1,
+    -0.14
+   ],
+   "fov_vertical_deg": 45.0,
+   "radius_m": 2.3,
+   "alpha_deg": 334.0,
+   "beta_deg_from_vertical": 40.0,
+   "elevation_deg_above_table": 50.0,
+   "animate_from": {
+    "betting": {
+     "duration_s": 0.8,
+     "easing": "SineEase in-out"
+    },
+    "immersiveAiming": {
+     "duration_s": 1.2,
+     "easing": "SineEase in-out"
+    },
+    "rollResult": {
+     "duration_s": 1,
+     "easing": "SineEase in-out"
+    },
+    "bettingZoomedOutCentered": {
+     "duration_s": 1,
+     "easing": "SineEase in-out"
+    },
+    "rollResultImmersive": {
+     "duration_s": 1,
+     "easing": "SineEase in-out",
+     "delay_s": 2.5
+    },
+    "rollResultZoom": {
+     "duration_s": 0,
+     "easing": "cut"
+    }
+   },
+   "note": "the phone-portrait auto roll flies here (handleRollDice: portrait and not aiming -> RollResultZoom)"
+  },
+  "rollResultImmersive": {
+   "target_m": [
+    -0.6,
+    1,
+    0
+   ],
+   "fov_vertical_deg": 45.0,
+   "radius_m": 1.6,
+   "alpha_deg": 285.0,
+   "beta_deg_from_vertical": 20.0,
+   "elevation_deg_above_table": 70.0,
+   "animate_from": {
+    "betting": {
+     "duration_s": 1.2,
+     "easing": "SineEase in-out"
+    },
+    "immersiveAiming": {
+     "duration_s": 1.2,
+     "easing": "SineEase in-out"
+    },
+    "rollResult": {
+     "duration_s": 1,
+     "easing": "SineEase in-out"
+    },
+    "bettingZoomedOutCentered": {
+     "duration_s": 1,
+     "easing": "SineEase in-out"
+    },
+    "rollResultImmersive": {
+     "duration_s": 0,
+     "easing": "cut"
+    },
+    "rollResultZoom": {
+     "duration_s": 0,
+     "easing": "cut"
+    }
+   }
+  },
+  "rollResultImmersive_tablet": {
+   "target_m": [
+    -0.6,
+    1,
+    0
+   ],
+   "fov_vertical_deg": 45.0,
+   "radius_m": 2.1,
+   "alpha_deg": 285.0,
+   "beta_deg_from_vertical": 20.0,
+   "elevation_deg_above_table": 70.0,
+   "animate_from": {
+    "betting": {
+     "duration_s": 1.2,
+     "easing": "SineEase in-out"
+    },
+    "immersiveAiming": {
+     "duration_s": 1.2,
+     "easing": "SineEase in-out"
+    },
+    "rollResult": {
+     "duration_s": 1,
+     "easing": "SineEase in-out"
+    },
+    "bettingZoomedOutCentered": {
+     "duration_s": 1,
+     "easing": "SineEase in-out"
+    },
+    "rollResultImmersive": {
+     "duration_s": 0,
+     "easing": "cut"
+    },
+    "rollResultZoom": {
+     "duration_s": 0,
+     "easing": "cut"
+    }
+   }
+  },
+  "immersiveAiming": {
+   "target_m": [
+    -0.4,
+    1,
+    -0.1
+   ],
+   "fov_vertical_deg": 45.0,
+   "radius_m": 1.9,
+   "alpha_deg": 285.0,
+   "beta_deg_from_vertical": 20.0,
+   "elevation_deg_above_table": 70.0,
+   "animate_from": {
+    "betting": {
+     "duration_s": 1.2,
+     "easing": "SineEase in-out"
+    },
+    "rollResult": {
+     "duration_s": 1,
+     "easing": "SineEase in-out"
+    },
+    "rollResultImmersive": {
+     "duration_s": 1,
+     "easing": "SineEase in-out"
+    },
+    "immersiveAiming": {
+     "duration_s": 0,
+     "easing": "cut"
+    }
+   }
+  },
+  "immersiveAiming_tablet": {
+   "target_m": [
+    -0.4,
+    1,
+    -0.1
+   ],
+   "fov_vertical_deg": 45.0,
+   "radius_m": 2.2,
+   "alpha_deg": 285.0,
+   "beta_deg_from_vertical": 20.0,
+   "elevation_deg_above_table": 70.0,
+   "animate_from": {
+    "betting": {
+     "duration_s": 1.2,
+     "easing": "SineEase in-out"
+    },
+    "rollResult": {
+     "duration_s": 1,
+     "easing": "SineEase in-out"
+    },
+    "rollResultImmersive": {
+     "duration_s": 1,
+     "easing": "SineEase in-out"
+    },
+    "immersiveAiming": {
+     "duration_s": 0,
+     "easing": "cut"
+    }
+   }
+  },
+  "immersiveAiming_portrait": {
+   "target_m": [
+    -0.1,
+    1,
+    0
+   ],
+   "fov_vertical_deg": 45.0,
+   "radius_m": 2,
+   "alpha_deg": 0.0,
+   "beta_deg_from_vertical": 57.3,
+   "elevation_deg_above_table": 32.7,
+   "animate_from": {
+    "betting": {
+     "duration_s": 1.2,
+     "easing": "SineEase in-out"
+    },
+    "rollResult": {
+     "duration_s": 1,
+     "easing": "SineEase in-out"
+    },
+    "rollResultImmersive": {
+     "duration_s": 1,
+     "easing": "SineEase in-out"
+    },
+    "immersiveAiming": {
+     "duration_s": 0,
+     "easing": "cut"
+    }
+   }
+  }
+ },
+ "idle_tour": [
+  {
+   "target_m": [
+    0,
+    1.8,
+    -1
+   ],
+   "fov_vertical_deg": 30.0,
+   "radius_m": 4,
+   "alpha_deg": 270.0,
+   "beta_deg_from_vertical": 80.0,
+   "elevation_deg_above_table": 10.0,
+   "animate_from": {
+    "betting": {
+     "duration_s": 6,
+     "easing": "SineEase in-out"
+    },
+    "idle": {
+     "duration_s": 8,
+     "easing": "SineEase in-out",
+     "delay_s": 1
+    }
+   }
+  },
+  {
+   "target_m": [
+    -0.2,
+    1.6,
+    -0.4
+   ],
+   "fov_vertical_deg": 30.0,
+   "radius_m": 3.5,
+   "alpha_deg": 225.0,
+   "beta_deg_from_vertical": 70.0,
+   "elevation_deg_above_table": 20.0,
+   "animate_from": {
+    "idle": {
+     "duration_s": 12,
+     "easing": "SineEase in-out",
+     "delay_s": 1
+    }
+   }
+  },
+  {
+   "target_m": [
+    0.2,
+    1.6,
+    -0.4
+   ],
+   "fov_vertical_deg": 30.0,
+   "radius_m": 3.5,
+   "alpha_deg": 315.0,
+   "beta_deg_from_vertical": 70.0,
+   "elevation_deg_above_table": 20.0,
+   "animate_from": {
+    "idle": {
+     "duration_s": 20,
+     "easing": "SineEase in-out"
+    }
+   }
+  },
+  {
+   "target_m": [
+    0.6,
+    1,
+    -0.1
+   ],
+   "fov_vertical_deg": 30.0,
+   "radius_m": 2.1,
+   "alpha_deg": 292.5,
+   "beta_deg_from_vertical": 30.0,
+   "elevation_deg_above_table": 60.0,
+   "animate_from": {
+    "idle": {
+     "duration_s": 8,
+     "easing": "SineEase in-out"
+    }
+   }
+  },
+  {
+   "target_m": [
+    -0.6,
+    1,
+    -0.1
+   ],
+   "fov_vertical_deg": 30.0,
+   "radius_m": 2.1,
+   "alpha_deg": 292.5,
+   "beta_deg_from_vertical": 30.0,
+   "elevation_deg_above_table": 60.0,
+   "animate_from": {
+    "idle": {
+     "duration_s": 15,
+     "easing": "SineEase in-out",
+     "delay_s": 1
+    }
+   }
+  }
+ ],
+ "device_tables": {
+  "desktop (both orientations)": {
+   "betting": "betting",
+   "bettingZoomedOut*": "bettingZoomedOut",
+   "rollResult": "rollResult",
+   "rollResultZoom": "rollResult",
+   "rollResultImmersive": "rollResultImmersive",
+   "intro": "intro",
+   "immersiveAiming": "immersiveAiming",
+   "idle": "idle_tour[0]",
+   "bettingTutorial": "betting"
+  },
+  "tablet": {
+   "betting": "betting",
+   "bettingZoomedOut*": "bettingZoomedOut",
+   "rollResult": "rollResult_tablet",
+   "rollResultZoom": "rollResult_tablet",
+   "rollResultImmersive": "rollResultImmersive_tablet",
+   "intro": "intro",
+   "immersiveAiming": "immersiveAiming_tablet",
+   "idle": "idle_tour[0]",
+   "bettingTutorial": "betting"
+  },
+  "phone landscape": {
+   "betting": "betting",
+   "bettingZoomedOut*": "bettingZoomedOut",
+   "rollResult": "rollResult",
+   "rollResultZoom": "rollResult",
+   "rollResultImmersive": "rollResultImmersive",
+   "intro": "intro",
+   "immersiveAiming": "immersiveAiming",
+   "idle": "idle_tour[0]",
+   "bettingTutorial": "bettingTutorial_phone_landscape"
+  },
+  "phone portrait": {
+   "betting": "betting_portrait",
+   "bettingZoomedOut*": "bettingZoomedOut_portrait",
+   "rollResult": "rollResult_portrait",
+   "rollResultZoom": "rollResultZoom_portrait",
+   "rollResultImmersive": "rollResult_portrait",
+   "intro": "intro",
+   "immersiveAiming": "immersiveAiming_portrait",
+   "idle": "idle_tour[0]",
+   "bettingTutorial": "bettingTutorial_portrait"
+  }
+ },
+ "round_path": {
+  "start_game": "focusOn(intro) then flyTo(betting): 3 s SineEase after 1 s delay (observed: intro pose on first frame, betting about 4 s later)",
+  "roll (auto, desktop/landscape/tablet)": "RollDice -> flyToTarget(rollResult): 1.2 s from betting",
+  "roll (auto, phone portrait)": "RollDice -> flyToTargetAsync(rollResultZoom) (0.8 s ... per its animate_from table), falling back to focusOn(rollResult)",
+  "roll (Shoot dice)": "ShowShootButton/StartImmersiveModeAiming -> immersiveAiming (1.2 s from betting); after the sling release -> rollResultImmersive (desktop); phone portrait: a computed fly (1 s) around the aiming pose, then rollResultImmersive",
+  "new round": "StartNewRound -> flyToTargetAsync(betting): 1.5 s from rollResult; sent after the ResolveGame animations (winning highlights, chip animations, Come/Don't Come travel, puck move) complete",
+  "idle": "UserIsIdle (screenSaverTimeout 10 000 ms in the served config) -> idle tour: idle_tour[0] then 1..4 in a loop (8, 12, 20, 8, 15 s legs); any input -> back to betting in 1 s"
+ },
+ "puck": {
+  "drop_s": 1.5,
+  "drop_ease": "BounceEase (ND, 2 bounces)",
+  "drop_sounds": [
+   "puckDrop at key 1",
+   "puckDropWeak at key 2"
+  ],
+  "flip_s": 0.3,
+  "flip_jump_m": 0.1,
+  "flip_sound": "puckFlip at the end of the jump",
+  "slide_s": 0.6,
+  "slide_ease": "SineEase in-out",
+  "to_off": "slide then flip",
+  "to_on": "flip then slide"
+ }
+}

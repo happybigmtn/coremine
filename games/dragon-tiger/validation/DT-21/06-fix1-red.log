@@ -1,0 +1,32 @@
+    Finished `test` profile [unoptimized] target(s) in 4.27s
+     Running tests/dragon_tiger_checkpoint_recovery.rs (/home/edgedev/.cache/edge-targets/dragon-tiger-DT-21/debug/deps/dragon_tiger_checkpoint_recovery-1434803f83078872)
+
+running 10 tests
+test an_opaque_unresolved_right_refuses_commit_without_touching_its_stake ... ok
+test admission_warning_allows_placement_but_refuses_before_dealing_and_writes_nothing ... ok
+test a_refused_recovery_retry_keeps_every_placement_undoable ... ok
+test a_stale_staged_deal_reports_economy_error_then_restores_the_accepted_chain ... ok
+test an_empty_commit_during_recovery_neither_hides_the_shoe_nor_refuses_a_requoted_hand ... FAILED
+test recovery_never_accepts_a_quote_bound_to_the_stale_shoe ... ok
+test reopening_twice_continues_the_identity_shoe_and_restores_rebet ... ok
+test an_unsettled_hand_does_not_claim_financial_completion ... ok
+test an_incompatible_unit_never_resumes_or_settles_a_recovery_right_on_open ... ok
+test pending_payment_refuses_the_next_commit_until_resume_succeeds ... ok
+
+failures:
+
+---- an_empty_commit_during_recovery_neither_hides_the_shoe_nor_refuses_a_requoted_hand stdout ----
+
+thread 'an_empty_commit_during_recovery_neither_hides_the_shoe_nor_refuses_a_requoted_hand' (2824163) panicked at crates/edge-table-server/tests/dragon_tiger_checkpoint_recovery.rs:628:5:
+assertion `left == right` failed: quotes stay on the published shoe
+  left: String("159650/85491")
+ right: String("155/83")
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+
+failures:
+    an_empty_commit_during_recovery_neither_hides_the_shoe_nor_refuses_a_requoted_hand
+
+test result: FAILED. 9 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.03s
+
+error: test failed, to rerun pass `--test dragon_tiger_checkpoint_recovery`

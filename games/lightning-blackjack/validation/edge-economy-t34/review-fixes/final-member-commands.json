@@ -1,0 +1,34 @@
+[
+  [
+    "final-edge-math-green",
+    [
+      "cargo",
+      "test",
+      "-p",
+      "edge-math"
+    ]
+  ],
+  [
+    "final-member-clippy-green",
+    [
+      "cargo",
+      "clippy",
+      "-p",
+      "edge-math",
+      "--all-targets",
+      "--",
+      "-D",
+      "warnings"
+    ]
+  ],
+  [
+    "final-fmt-check",
+    [
+      "cargo",
+      "fmt",
+      "--all",
+      "--",
+      "--check"
+    ]
+  ]
+]

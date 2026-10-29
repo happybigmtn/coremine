@@ -1,0 +1,12 @@
+Diff in /home/edgedev/Projects/edge-worktrees/codex-craps/crates/edge-table-server/tests/slot_boundary.rs:49:
+
+ /// The marks tests: each lists the reference's marks (some of which read as a game's
+ /// working name) to prove no displayed string carries them, so they name no game.
+-const MARKS_TESTS: [&str; 2] = ["web/src/lobby/lobby.test.tsx", "web/journeys/lobby.journey.ts"];
++const MARKS_TESTS: [&str; 2] = [
++    "web/src/lobby/lobby.test.tsx",
++    "web/journeys/lobby.journey.ts",
++];
+
+ /// Kit directories: a kit may name the games that consume it, in comments.
+ const KITS: [&str; 2] = ["web/src/kits/", "crates/edge-table-server/src/kits/"];

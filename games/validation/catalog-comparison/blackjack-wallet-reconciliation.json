@@ -1,0 +1,32 @@
+{
+  "scope": "Ordinary Standard Blackjack16070952 five-seat Split/safeHit retained-data reconciliation only",
+  "source_type": "ordinary gameplay; retrospective transport/receipt audit, not new capture or native acceptance",
+  "financial_state": "reconciled to99500c",
+  "frontend_state": "restored99400c visible divergence remains unresolved",
+  "ledger_cents": {
+    "initial": 100000,
+    "five_main": 500,
+    "additional_split": 100,
+    "gross_push": 100,
+    "net": -500,
+    "latest_wallet": 99500,
+    "restored_frontend": 99400,
+    "financial_residual": 0
+  },
+  "network_event_indexes": {
+    "PlaceBets": 23,
+    "opening_reply": 26,
+    "Split": 35,
+    "split_debit_wallet": 37,
+    "Resolved": 73,
+    "latest_same_wallet_v5": 85
+  },
+  "evidence": {
+    "research/evidence/catalog-comparison/blackjack-multiseat-ordinary-v3/network.json": "043ac690ce15fed89554b9a41e587f57a046eec9eefabf63aada5f74fdc3bee0",
+    "games/blackjack/fixtures/ordinary-five-seat-split-safe-hit-16070952.json": "9b19b69b83980a16589afdd025a293ce21d9dbd6ddab0f4b7aaafde67f48ba41",
+    "research/evidence/orchestration/catalog-visual-candidate-v9/reviews/blackjack-cash-reconciliation/report.json": "d72634efb3cc313cbcd6d64f1db4b741725a9c1a5586289d2b111450a5d72a81",
+    "research/evidence/orchestration/catalog-visual-candidate-v9/reviews/blackjack-cash-reconciliation/root-verification.json": "2321a809f84c444e4195f65b141fa70282dcf80ba3a9efa5a43e4e1b0b5aaebe"
+  },
+  "no_pricing_or_native_balance_change": true,
+  "coverage_change": "none; does not establish additional bets, source rounds or whole-game parity"
+}

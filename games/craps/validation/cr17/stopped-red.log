@@ -1,0 +1,19 @@
+   Compiling edge-table-server v0.1.0 (/home/edgedev/Projects/edge-worktrees/codex-craps/crates/edge-table-server)
+    Finished `test` profile [unoptimized] target(s) in 1.92s
+     Running tests/craps_table.rs (/home/edgedev/.cache/edge-targets/codex-craps/debug/deps/craps_table-41cb9f679cd247ea)
+
+running 1 test
+
+thread 'stopped_riding_hard_eight_refreshes_game_state_without_drawing' (1596257) panicked at crates/edge-table-server/tests/craps_table.rs:477:5:
+stale exposure: {"10": Number(0), "11": Number(0), "12": Number(0), "2": Number(0), "3": Number(0), "4": Number(0), "5": Number(0), "6": Number(0), "7": Number(-100000), "8": Number(-100000), "9": Number(0)}
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+test stopped_riding_hard_eight_refreshes_game_state_without_drawing ... FAILED
+
+failures:
+
+failures:
+    stopped_riding_hard_eight_refreshes_game_state_without_drawing
+
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 6 filtered out; finished in 0.65s
+
+error: test failed, to rerun pass `-p edge-table-server --test craps_table`

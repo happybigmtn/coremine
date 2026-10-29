@@ -1,0 +1,162 @@
+{
+  "schema_version": 1,
+  "game_id": "blackjack",
+  "title": "First Person Blackjack",
+  "variant_id": "standard",
+  "entry_url": "https://games.evolution.com/first-person/first-person-blackjack/",
+  "rules_configuration": {
+    "deck_count": 8,
+    "seats": 5,
+    "currency": "USD",
+    "money_scale": 100,
+    "main_limits_cents": [
+      50,
+      500000
+    ],
+    "side_limits_cents": [
+      50,
+      50000
+    ],
+    "visible_chip_cents": [
+      50,
+      100,
+      200,
+      500,
+      2500,
+      10000
+    ],
+    "dealer": "stands on all17 andabove; table inscription"
+  },
+  "roster": [
+    {
+      "bet_id": "blackjack.hand-1.main",
+      "seat": 0,
+      "kind": "main",
+      "placement_capture": "open"
+    },
+    {
+      "bet_id": "blackjack.hand-1.perfect-pairs",
+      "seat": 0,
+      "kind": "perfect-pairs",
+      "placement_capture": "open"
+    },
+    {
+      "bet_id": "blackjack.hand-1.21-plus-3",
+      "seat": 0,
+      "kind": "21-plus-3",
+      "placement_capture": "open"
+    },
+    {
+      "bet_id": "blackjack.hand-2.main",
+      "seat": 1,
+      "kind": "main",
+      "placement_capture": "open"
+    },
+    {
+      "bet_id": "blackjack.hand-2.perfect-pairs",
+      "seat": 1,
+      "kind": "perfect-pairs",
+      "placement_capture": "open"
+    },
+    {
+      "bet_id": "blackjack.hand-2.21-plus-3",
+      "seat": 1,
+      "kind": "21-plus-3",
+      "placement_capture": "open"
+    },
+    {
+      "bet_id": "blackjack.hand-3.main",
+      "seat": 2,
+      "kind": "main",
+      "placement_capture": "verified"
+    },
+    {
+      "bet_id": "blackjack.hand-3.perfect-pairs",
+      "seat": 2,
+      "kind": "perfect-pairs",
+      "placement_capture": "open"
+    },
+    {
+      "bet_id": "blackjack.hand-3.21-plus-3",
+      "seat": 2,
+      "kind": "21-plus-3",
+      "placement_capture": "open"
+    },
+    {
+      "bet_id": "blackjack.hand-4.main",
+      "seat": 3,
+      "kind": "main",
+      "placement_capture": "verified-actual-target; intended-seat-mapping-open",
+      "evidence_id": "BJ-DOUBLE-NORMAL-001"
+    },
+    {
+      "bet_id": "blackjack.hand-4.perfect-pairs",
+      "seat": 3,
+      "kind": "perfect-pairs",
+      "placement_capture": "open"
+    },
+    {
+      "bet_id": "blackjack.hand-4.21-plus-3",
+      "seat": 3,
+      "kind": "21-plus-3",
+      "placement_capture": "open"
+    },
+    {
+      "bet_id": "blackjack.hand-5.main",
+      "seat": 4,
+      "kind": "main",
+      "placement_capture": "open"
+    },
+    {
+      "bet_id": "blackjack.hand-5.perfect-pairs",
+      "seat": 4,
+      "kind": "perfect-pairs",
+      "placement_capture": "open"
+    },
+    {
+      "bet_id": "blackjack.hand-5.21-plus-3",
+      "seat": 4,
+      "kind": "21-plus-3",
+      "placement_capture": "open"
+    }
+  ],
+  "source_build": "rngblackja.horizon.24fe2bb4.js",
+  "source_sha256": "e3dbcbc63c110b6f003e9ff01c1f1586b55fe6a5fbb0e9d4449c7b4fe34a3819",
+  "locale": "English UI; USD demo; US-NY product footer is not jurisdiction proof",
+  "rea_installed": "6.2.0",
+  "source_docs": "6.4.0 separate from installed schemas",
+  "dependencies": "shared Cargo.lock exact Ratatui0.30.2/TachyonFX0.25.2; no game-owned dependency additions",
+  "modes": [
+    "normal-demo",
+    "local-demo",
+    "ordinary-capture-replay"
+  ],
+  "engine_adapter": false,
+  "unresolved": [
+    "Side-only legal eligibility",
+    "Cash-out general pricing/rounding and other eligibility",
+    "Split/re-split/aces/DAS limits",
+    "Insurance per-seat/even-money",
+    "Dealer-hole peek exact timing",
+    "Actual shoe/cut/shuffle strategy",
+    "Every remaining board target and payout category",
+    "Double ready/final wallet reversion"
+  ],
+  "variants": [
+    {
+      "variant_id": "standard.24fe2bb4",
+      "source_build": "rngblackja.horizon.24fe2bb4.js",
+      "source_sha256": "e3dbcbc63c110b6f003e9ff01c1f1586b55fe6a5fbb0e9d4449c7b4fe34a3819",
+      "coverage": "coverage.json",
+      "capture": "Historical15/266; independent original source; complete fidelity open"
+    },
+    {
+      "variant_id": "standard.16070952",
+      "source_build": "rngblackja.horizon.16070952.js",
+      "source_sha256": "005c511cb1fc6dfca0ba4063770b8fe72565524c3474b5ef43de1b81e035398f",
+      "coverage": "coverage-16070952.json",
+      "capture": "33/270 scoped cases,237open; two scoped reconciled ordinary sequences: priorHit-bust and five-Main natural/push through early restored controls; Split/safeHit visible-wallet discrepancy remains open",
+      "terminal": "Scoped natural/push, Hit-bust and five-seat Split/safeHit admitted:202tests/104actualREAprocesses/828renderedchecks/48PTY;12actualSGRreadbacks; full fidelity open"
+    }
+  ]
+}

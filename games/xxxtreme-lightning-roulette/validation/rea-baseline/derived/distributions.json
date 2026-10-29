@@ -1,0 +1,1582 @@
+{
+ "fast/desktop/gather_visible/all": {
+  "n": 20,
+  "min": 580.0,
+  "p10": 712.9,
+  "median": 938.1,
+  "p90": 1152.5,
+  "max": 1366.5,
+  "mean": 938.3,
+  "sd": 183.9
+ },
+ "fast/desktop/cam_out_start/all": {
+  "n": 20,
+  "min": 549.0,
+  "p10": 623.9,
+  "median": 823.1,
+  "p90": 1052.4,
+  "max": 1312.7,
+  "mean": 838.5,
+  "sd": 190.8
+ },
+ "fast/desktop/cam_out_end/all": {
+  "n": 20,
+  "min": 2589.2,
+  "p10": 2681.9,
+  "median": 2802.1,
+  "p90": 3246.7,
+  "max": 3377.8,
+  "mean": 2887.3,
+  "sd": 214.9
+ },
+ "fast/desktop/cam_out_duration/all": {
+  "n": 20,
+  "min": 1785.5,
+  "p10": 1920.7,
+  "median": 2032.8,
+  "p90": 2230.9,
+  "max": 2298.7,
+  "mean": 2048.8,
+  "sd": 137.4
+ },
+ "fast/desktop/tombstones_rise_start/base": {
+  "n": 10,
+  "min": 4755.3,
+  "p10": 4890.8,
+  "median": 5146.7,
+  "p90": 5468.3,
+  "max": 5584.9,
+  "mean": 5164.9,
+  "sd": 249.1
+ },
+ "fast/desktop/tombstones_rise_start/chain": {
+  "n": 3,
+  "min": 8594.1,
+  "p10": 8823.5,
+  "median": 9741.1,
+  "p90": 9822.9,
+  "max": 9843.4,
+  "mean": 9392.9,
+  "sd": 566.4
+ },
+ "fast/desktop/tombstones_rise_start/double": {
+  "n": 7,
+  "min": 7614.6,
+  "p10": 8008.1,
+  "median": 11111.5,
+  "p90": 12718.4,
+  "max": 12815.7,
+  "mean": 10488.9,
+  "sd": 1943.7
+ },
+ "fast/desktop/tombstones_rise_end/base": {
+  "n": 10,
+  "min": 5608.2,
+  "p10": 5723.5,
+  "median": 5915.2,
+  "p90": 6223.3,
+  "max": 6292.9,
+  "mean": 5940.6,
+  "sd": 224.4
+ },
+ "fast/desktop/tombstones_rise_end/chain": {
+  "n": 3,
+  "min": 9883.4,
+  "p10": 10180.5,
+  "median": 11368.9,
+  "p90": 11448.4,
+  "max": 11468.3,
+  "mean": 10906.9,
+  "sd": 724.8
+ },
+ "fast/desktop/tombstones_rise_end/double": {
+  "n": 7,
+  "min": 8610.6,
+  "p10": 9172.4,
+  "median": 12582.4,
+  "p90": 14275.3,
+  "max": 14540.3,
+  "mean": 11820.0,
+  "sd": 2185.6
+ },
+ "fast/desktop/result/base": {
+  "n": 10,
+  "min": 10285.8,
+  "p10": 10582.5,
+  "median": 11847.2,
+  "p90": 12633.2,
+  "max": 13193.5,
+  "mean": 11788.9,
+  "sd": 859.8
+ },
+ "fast/desktop/result/chain": {
+  "n": 3,
+  "min": 14508.0,
+  "p10": 14527.7,
+  "median": 14606.7,
+  "p90": 15878.1,
+  "max": 16195.9,
+  "mean": 15103.5,
+  "sd": 773.5
+ },
+ "fast/desktop/result/double": {
+  "n": 7,
+  "min": 14294.7,
+  "p10": 14443.3,
+  "median": 15036.9,
+  "p90": 16493.6,
+  "max": 17256.1,
+  "mean": 15297.5,
+  "sd": 943.0
+ },
+ "fast/desktop/result/all": {
+  "n": 20,
+  "min": 10285.8,
+  "p10": 11225.1,
+  "median": 13744.1,
+  "p90": 16006.3,
+  "max": 17256.1,
+  "mean": 13514.1,
+  "sd": 1936.7
+ },
+ "fast/desktop/credit/all": {
+  "n": 13,
+  "min": -628.3,
+  "p10": -288.1,
+  "median": -220.3,
+  "p90": -137.9,
+  "max": -113.9,
+  "mean": -232.9,
+  "sd": 125.5
+ },
+ "fast/desktop/rebet_in_start/all": {
+  "n": 20,
+  "min": 45.1,
+  "p10": 62.4,
+  "median": 95.1,
+  "p90": 272.6,
+  "max": 521.2,
+  "mean": 136.4,
+  "sd": 108.8
+ },
+ "fast/desktop/rebet_in_duration/all": {
+  "n": 20,
+  "min": 0.0,
+  "p10": 105.0,
+  "median": 286.2,
+  "p90": 391.7,
+  "max": 430.1,
+  "mean": 269.6,
+  "sd": 116.9
+ },
+ "fast/desktop/rebet_hold/all": {
+  "n": 20,
+  "min": 2148.3,
+  "p10": 2602.2,
+  "median": 2786.4,
+  "p90": 2953.3,
+  "max": 3458.6,
+  "mean": 2791.5,
+  "sd": 236.3
+ },
+ "fast/desktop/rebet_out_start/all": {
+  "n": 20,
+  "min": 2669.5,
+  "p10": 2989.9,
+  "median": 3223.4,
+  "p90": 3402.0,
+  "max": 3627.0,
+  "mean": 3197.4,
+  "sd": 197.0
+ },
+ "fast/desktop/rebet_out_end/all": {
+  "n": 20,
+  "min": 3072.3,
+  "p10": 3384.6,
+  "median": 3544.1,
+  "p90": 3737.0,
+  "max": 4139.8,
+  "mean": 3556.4,
+  "sd": 205.6
+ },
+ "fast/desktop/cam_back_start/win": {
+  "n": 9,
+  "min": 3916.1,
+  "p10": 3951.8,
+  "median": 4003.8,
+  "p90": 4227.7,
+  "max": 4340.0,
+  "mean": 4067.1,
+  "sd": 134.5
+ },
+ "fast/desktop/cam_back_start/loss": {
+  "n": 3,
+  "min": 3173.1,
+  "p10": 3187.3,
+  "median": 3243.9,
+  "p90": 3290.1,
+  "max": 3301.6,
+  "mean": 3239.5,
+  "sd": 52.6
+ },
+ "fast/desktop/cam_back_duration/win": {
+  "n": 9,
+  "min": 157.9,
+  "p10": 158.7,
+  "median": 276.8,
+  "p90": 513.6,
+  "max": 655.0,
+  "mean": 323.4,
+  "sd": 154.7
+ },
+ "fast/desktop/cam_back_duration/loss": {
+  "n": 3,
+  "min": 246.2,
+  "p10": 287.0,
+  "median": 450.1,
+  "p90": 495.5,
+  "max": 506.9,
+  "mean": 401.1,
+  "sd": 111.9
+ },
+ "fast/desktop/bets_open/win": {
+  "n": 13,
+  "min": 4100.2,
+  "p10": 4181.0,
+  "median": 4417.8,
+  "p90": 4620.9,
+  "max": 4634.3,
+  "mean": 4407.1,
+  "sd": 187.5
+ },
+ "fast/desktop/bets_open/loss": {
+  "n": 7,
+  "min": 4613.2,
+  "p10": 4742.7,
+  "median": 4862.7,
+  "p90": 5167.8,
+  "max": 5468.3,
+  "mean": 4923.3,
+  "sd": 243.7
+ },
+ "fast/desktop/spin_tooltip/all": {
+  "n": 18,
+  "min": 5060.4,
+  "p10": 6548.8,
+  "median": 7070.6,
+  "p90": 7524.3,
+  "max": 8344.1,
+  "mean": 7057.1,
+  "sd": 628.2
+ },
+ "fast/desktop/spin_click_sound/all": {
+  "n": 19,
+  "min": 189.0,
+  "p10": 217.4,
+  "median": 275.0,
+  "p90": 431.3,
+  "max": 435.8,
+  "mean": 303.8,
+  "sd": 81.9
+ },
+ "fast/desktop/lightning_charging_sound/all": {
+  "n": 20,
+  "min": 503.0,
+  "p10": 542.0,
+  "median": 692.5,
+  "p90": 894.1,
+  "max": 1134.0,
+  "mean": 723.8,
+  "sd": 166.0
+ },
+ "fast/desktop/first_ball_impact_sound/base": {
+  "n": 10,
+  "min": 5879.4,
+  "p10": 6861.8,
+  "median": 8597.0,
+  "p90": 8936.5,
+  "max": 8968.0,
+  "mean": 8085.9,
+  "sd": 969.1
+ },
+ "fast/desktop/first_ball_impact_sound/chain": {
+  "n": 3,
+  "min": 10978.0,
+  "p10": 11185.2,
+  "median": 12014.0,
+  "p90": 12171.0,
+  "max": 12210.3,
+  "mean": 11734.1,
+  "sd": 540.6
+ },
+ "fast/desktop/first_ball_impact_sound/double": {
+  "n": 7,
+  "min": 10229.0,
+  "p10": 10737.2,
+  "median": 11278.5,
+  "p90": 13798.4,
+  "max": 14024.0,
+  "mean": 12113.7,
+  "sd": 1386.5
+ },
+ "fast/desktop/last_ball_impact_rel_result/all": {
+  "n": 20,
+  "min": -1155.9,
+  "p10": -923.0,
+  "median": -581.5,
+  "p90": -421.3,
+  "max": -350.6,
+  "mean": -656.5,
+  "sd": 216.7
+ },
+ "fast/desktop/result_sound_rel_result/all": {
+  "n": 17,
+  "min": -223.3,
+  "p10": -191.7,
+  "median": -85.9,
+  "p90": 211.2,
+  "max": 218.4,
+  "mean": -23.0,
+  "sd": 158.2
+ },
+ "fast/desktop/win_chip_sound_rel_result/all": {
+  "n": 13,
+  "min": 1323.3,
+  "p10": 1371.6,
+  "median": 1445.7,
+  "p90": 3219.3,
+  "max": 3369.8,
+  "mean": 2183.0,
+  "sd": 862.1
+ },
+ "fast/portrait/gather_visible/all": {
+  "n": 15,
+  "min": 801.7,
+  "p10": 906.0,
+  "median": 1195.0,
+  "p90": 1347.1,
+  "max": 1386.7,
+  "mean": 1148.5,
+  "sd": 172.9
+ },
+ "fast/portrait/cam_out_start/all": {
+  "n": 16,
+  "min": 4788.5,
+  "p10": 5096.4,
+  "median": 7996.9,
+  "p90": 11584.0,
+  "max": 12845.6,
+  "mean": 8124.0,
+  "sd": 2447.7
+ },
+ "fast/portrait/cam_out_end/all": {
+  "n": 16,
+  "min": 6130.3,
+  "p10": 6447.6,
+  "median": 9230.7,
+  "p90": 13097.0,
+  "max": 13975.8,
+  "mean": 9519.6,
+  "sd": 2419.6
+ },
+ "fast/portrait/cam_out_duration/all": {
+  "n": 16,
+  "min": 1069.6,
+  "p10": 1092.6,
+  "median": 1366.1,
+  "p90": 1809.2,
+  "max": 1940.6,
+  "mean": 1395.5,
+  "sd": 262.6
+ },
+ "fast/portrait/result/base": {
+  "n": 4,
+  "min": 11502.0,
+  "p10": 11728.6,
+  "median": 13201.3,
+  "p90": 14318.6,
+  "max": 14392.9,
+  "mean": 13074.4,
+  "sd": 1227.3
+ },
+ "fast/portrait/result/chain": {
+  "n": 4,
+  "min": 14507.1,
+  "p10": 15125.6,
+  "median": 16957.2,
+  "p90": 17712.8,
+  "max": 17870.2,
+  "mean": 16572.9,
+  "sd": 1279.4
+ },
+ "fast/portrait/result/double": {
+  "n": 8,
+  "min": 14587.4,
+  "p10": 14863.8,
+  "median": 16748.2,
+  "p90": 19306.1,
+  "max": 19387.5,
+  "mean": 16959.4,
+  "sd": 1895.7
+ },
+ "fast/portrait/result/all": {
+  "n": 16,
+  "min": 11502.0,
+  "p10": 13201.3,
+  "median": 15494.9,
+  "p90": 18967.2,
+  "max": 19387.5,
+  "mean": 15891.5,
+  "sd": 2292.0
+ },
+ "fast/portrait/credit/all": {
+  "n": 11,
+  "min": 0.0,
+  "p10": 0.0,
+  "median": 0.0,
+  "p90": 0.0,
+  "max": 0.0,
+  "mean": 0.0,
+  "sd": 0.0
+ },
+ "fast/portrait/rebet_in_start/all": {
+  "n": 16,
+  "min": 24.5,
+  "p10": 112.6,
+  "median": 238.6,
+  "p90": 445.7,
+  "max": 464.5,
+  "mean": 245.5,
+  "sd": 127.2
+ },
+ "fast/portrait/rebet_in_duration/all": {
+  "n": 16,
+  "min": 0.0,
+  "p10": 0.0,
+  "median": 270.5,
+  "p90": 440.0,
+  "max": 671.6,
+  "mean": 259.7,
+  "sd": 171.1
+ },
+ "fast/portrait/rebet_hold/all": {
+  "n": 16,
+  "min": 2551.0,
+  "p10": 2594.8,
+  "median": 2893.8,
+  "p90": 3124.3,
+  "max": 3288.8,
+  "mean": 2871.4,
+  "sd": 205.2
+ },
+ "fast/portrait/rebet_out_start/all": {
+  "n": 16,
+  "min": 3088.7,
+  "p10": 3124.3,
+  "median": 3384.6,
+  "p90": 3611.4,
+  "max": 3697.5,
+  "mean": 3376.6,
+  "sd": 186.7
+ },
+ "fast/portrait/rebet_out_end/all": {
+  "n": 16,
+  "min": 3457.2,
+  "p10": 3534.7,
+  "median": 3680.1,
+  "p90": 3831.9,
+  "max": 3907.9,
+  "mean": 3674.0,
+  "sd": 120.3
+ },
+ "fast/portrait/cam_payout_start/win": {
+  "n": 8,
+  "min": 2955.6,
+  "p10": 3060.5,
+  "median": 3564.8,
+  "p90": 3872.0,
+  "max": 4060.4,
+  "mean": 3527.4,
+  "sd": 335.6
+ },
+ "fast/portrait/cam_payout_start/loss": {
+  "n": 1,
+  "min": 840.6,
+  "p10": 840.6,
+  "median": 840.6,
+  "p90": 840.6,
+  "max": 840.6,
+  "mean": 840.6,
+  "sd": 0.0
+ },
+ "fast/portrait/cam_payout_duration/win": {
+  "n": 8,
+  "min": 520.2,
+  "p10": 576.4,
+  "median": 808.9,
+  "p90": 1439.0,
+  "max": 1600.3,
+  "mean": 926.3,
+  "sd": 362.0
+ },
+ "fast/portrait/cam_payout_duration/loss": {
+  "n": 1,
+  "min": 498.2,
+  "p10": 498.2,
+  "median": 498.2,
+  "p90": 498.2,
+  "max": 498.2,
+  "mean": 498.2,
+  "sd": 0.0
+ },
+ "fast/portrait/cam_back_start/win": {
+  "n": 11,
+  "min": 3082.4,
+  "p10": 3686.3,
+  "median": 5406.6,
+  "p90": 5690.7,
+  "max": 5793.4,
+  "mean": 4961.1,
+  "sd": 920.1
+ },
+ "fast/portrait/cam_back_start/loss": {
+  "n": 5,
+  "min": 3000.4,
+  "p10": 3065.8,
+  "median": 3351.4,
+  "p90": 3595.9,
+  "max": 3747.2,
+  "mean": 3326.4,
+  "sd": 249.9
+ },
+ "fast/portrait/cam_back_duration/win": {
+  "n": 11,
+  "min": 330.9,
+  "p10": 337.6,
+  "median": 689.7,
+  "p90": 921.6,
+  "max": 999.0,
+  "mean": 657.2,
+  "sd": 217.3
+ },
+ "fast/portrait/cam_back_duration/loss": {
+  "n": 5,
+  "min": 463.8,
+  "p10": 556.8,
+  "median": 782.4,
+  "p90": 882.7,
+  "max": 941.1,
+  "mean": 735.7,
+  "sd": 157.1
+ },
+ "fast/portrait/bets_open/win": {
+  "n": 11,
+  "min": 5549.1,
+  "p10": 5633.5,
+  "median": 5828.1,
+  "p90": 6097.9,
+  "max": 6337.0,
+  "mean": 5873.0,
+  "sd": 216.5
+ },
+ "fast/portrait/bets_open/loss": {
+  "n": 5,
+  "min": 6080.2,
+  "p10": 6082.5,
+  "median": 6226.1,
+  "p90": 6532.8,
+  "max": 6587.5,
+  "mean": 6286.1,
+  "sd": 202.0
+ },
+ "fast/portrait/spin_click_sound/all": {
+  "n": 16,
+  "min": 189.9,
+  "p10": 223.5,
+  "median": 269.5,
+  "p90": 363.7,
+  "max": 405.9,
+  "mean": 279.9,
+  "sd": 57.1
+ },
+ "fast/portrait/lightning_charging_sound/all": {
+  "n": 15,
+  "min": 540.0,
+  "p10": 564.4,
+  "median": 654.0,
+  "p90": 762.1,
+  "max": 800.0,
+  "mean": 655.7,
+  "sd": 78.2
+ },
+ "fast/portrait/first_ball_impact_sound/base": {
+  "n": 4,
+  "min": 9209.9,
+  "p10": 9316.7,
+  "median": 10292.5,
+  "p90": 11201.0,
+  "max": 11279.0,
+  "mean": 10268.5,
+  "sd": 894.2
+ },
+ "fast/portrait/first_ball_impact_sound/chain": {
+  "n": 4,
+  "min": 12475.0,
+  "p10": 12680.2,
+  "median": 13576.5,
+  "p90": 14166.5,
+  "max": 14240.4,
+  "mean": 13467.1,
+  "sd": 699.1
+ },
+ "fast/portrait/first_ball_impact_sound/double": {
+  "n": 8,
+  "min": 11216.0,
+  "p10": 12224.7,
+  "median": 14070.5,
+  "p90": 15791.6,
+  "max": 15999.0,
+  "mean": 14015.6,
+  "sd": 1716.6
+ },
+ "fast/portrait/last_ball_impact_rel_result/all": {
+  "n": 16,
+  "min": -932.2,
+  "p10": -742.4,
+  "median": -529.4,
+  "p90": -379.7,
+  "max": -291.3,
+  "mean": -553.4,
+  "sd": 158.2
+ },
+ "fast/portrait/result_sound_rel_result/all": {
+  "n": 15,
+  "min": -202.8,
+  "p10": -184.3,
+  "median": -5.8,
+  "p90": 47.2,
+  "max": 123.7,
+  "mean": -36.3,
+  "sd": 95.6
+ },
+ "fast/portrait/win_chip_sound_rel_result/all": {
+  "n": 11,
+  "min": 1062.0,
+  "p10": 1373.5,
+  "median": 1501.0,
+  "p90": 4555.6,
+  "max": 4562.9,
+  "mean": 2072.9,
+  "sd": 1211.7
+ },
+ "normal/desktop/gather_visible/all": {
+  "n": 30,
+  "min": 629.1,
+  "p10": 735.4,
+  "median": 869.8,
+  "p90": 1093.2,
+  "max": 1674.4,
+  "mean": 902.7,
+  "sd": 197.5
+ },
+ "normal/desktop/cam_out_start/all": {
+  "n": 30,
+  "min": 532.8,
+  "p10": 589.8,
+  "median": 759.8,
+  "p90": 915.0,
+  "max": 1505.0,
+  "mean": 784.0,
+  "sd": 184.0
+ },
+ "normal/desktop/cam_out_end/all": {
+  "n": 30,
+  "min": 2413.0,
+  "p10": 2564.2,
+  "median": 2826.2,
+  "p90": 3149.1,
+  "max": 3817.4,
+  "mean": 2892.2,
+  "sd": 325.2
+ },
+ "normal/desktop/cam_out_duration/all": {
+  "n": 30,
+  "min": 1803.1,
+  "p10": 1868.6,
+  "median": 2047.3,
+  "p90": 2329.9,
+  "max": 2992.7,
+  "mean": 2108.2,
+  "sd": 250.2
+ },
+ "normal/desktop/tombstones_rise_start/base": {
+  "n": 15,
+  "min": 4952.0,
+  "p10": 5004.7,
+  "median": 5185.3,
+  "p90": 5499.3,
+  "max": 6106.6,
+  "mean": 5288.4,
+  "sd": 284.5
+ },
+ "normal/desktop/tombstones_rise_start/chain": {
+  "n": 6,
+  "min": 8603.8,
+  "p10": 8670.6,
+  "median": 9133.0,
+  "p90": 11298.0,
+  "max": 12542.6,
+  "mean": 9700.5,
+  "sd": 1365.3
+ },
+ "normal/desktop/tombstones_rise_start/double": {
+  "n": 9,
+  "min": 7029.6,
+  "p10": 7250.8,
+  "median": 8082.9,
+  "p90": 12464.3,
+  "max": 13448.1,
+  "mean": 9280.1,
+  "sd": 2264.4
+ },
+ "normal/desktop/tombstones_rise_end/base": {
+  "n": 15,
+  "min": 5567.8,
+  "p10": 5739.9,
+  "median": 6321.9,
+  "p90": 6782.8,
+  "max": 7372.0,
+  "mean": 6273.9,
+  "sd": 467.1
+ },
+ "normal/desktop/tombstones_rise_end/chain": {
+  "n": 6,
+  "min": 9861.8,
+  "p10": 9943.8,
+  "median": 10557.0,
+  "p90": 12608.6,
+  "max": 13492.5,
+  "mean": 11036.4,
+  "sd": 1273.0
+ },
+ "normal/desktop/tombstones_rise_end/double": {
+  "n": 9,
+  "min": 8314.7,
+  "p10": 8416.4,
+  "median": 9248.5,
+  "p90": 14225.2,
+  "max": 15390.1,
+  "mean": 10578.0,
+  "sd": 2530.8
+ },
+ "normal/desktop/result/base": {
+  "n": 15,
+  "min": 14122.6,
+  "p10": 15051.5,
+  "median": 15992.2,
+  "p90": 16873.8,
+  "max": 16971.6,
+  "mean": 15995.2,
+  "sd": 775.5
+ },
+ "normal/desktop/result/chain": {
+  "n": 6,
+  "min": 16827.0,
+  "p10": 17987.6,
+  "median": 19429.9,
+  "p90": 20615.8,
+  "max": 21347.0,
+  "mean": 19344.5,
+  "sd": 1338.4
+ },
+ "normal/desktop/result/double": {
+  "n": 9,
+  "min": 15726.7,
+  "p10": 17201.3,
+  "median": 18052.1,
+  "p90": 21774.4,
+  "max": 21885.8,
+  "mean": 18860.2,
+  "sd": 1899.5
+ },
+ "normal/desktop/result/all": {
+  "n": 30,
+  "min": 14122.6,
+  "p10": 15510.6,
+  "median": 16866.7,
+  "p90": 20030.9,
+  "max": 21885.8,
+  "mean": 17524.5,
+  "sd": 2026.9
+ },
+ "normal/desktop/credit/all": {
+  "n": 17,
+  "min": -329.4,
+  "p10": -239.4,
+  "median": -144.7,
+  "p90": -93.1,
+  "max": -76.6,
+  "mean": -157.7,
+  "sd": 67.0
+ },
+ "normal/desktop/rebet_in_start/all": {
+  "n": 30,
+  "min": 47.8,
+  "p10": 56.8,
+  "median": 96.4,
+  "p90": 222.8,
+  "max": 353.1,
+  "mean": 120.0,
+  "sd": 75.2
+ },
+ "normal/desktop/rebet_in_duration/all": {
+  "n": 30,
+  "min": 63.3,
+  "p10": 149.9,
+  "median": 275.8,
+  "p90": 418.3,
+  "max": 530.7,
+  "mean": 282.1,
+  "sd": 113.7
+ },
+ "normal/desktop/rebet_hold/all": {
+  "n": 30,
+  "min": 3544.5,
+  "p10": 3622.3,
+  "median": 3709.3,
+  "p90": 3944.2,
+  "max": 4192.6,
+  "mean": 3764.8,
+  "sd": 156.3
+ },
+ "normal/desktop/rebet_out_start/all": {
+  "n": 30,
+  "min": 3892.4,
+  "p10": 3989.8,
+  "median": 4159.8,
+  "p90": 4396.9,
+  "max": 4707.2,
+  "mean": 4166.9,
+  "sd": 170.5
+ },
+ "normal/desktop/rebet_out_end/all": {
+  "n": 30,
+  "min": 4286.2,
+  "p10": 4376.2,
+  "median": 4466.8,
+  "p90": 4740.1,
+  "max": 5153.7,
+  "mean": 4541.8,
+  "sd": 193.7
+ },
+ "normal/desktop/cam_payout_start/win": {
+  "n": 1,
+  "min": 137.3,
+  "p10": 137.3,
+  "median": 137.3,
+  "p90": 137.3,
+  "max": 137.3,
+  "mean": 137.3,
+  "sd": 0.0
+ },
+ "normal/desktop/cam_payout_duration/win": {
+  "n": 1,
+  "min": 895.7,
+  "p10": 895.7,
+  "median": 895.7,
+  "p90": 895.7,
+  "max": 895.7,
+  "mean": 895.7,
+  "sd": 0.0
+ },
+ "normal/desktop/cam_back_start/win": {
+  "n": 14,
+  "min": 7875.2,
+  "p10": 7936.3,
+  "median": 8073.7,
+  "p90": 8516.0,
+  "max": 8730.8,
+  "mean": 8160.3,
+  "sd": 241.3
+ },
+ "normal/desktop/cam_back_start/loss": {
+  "n": 12,
+  "min": 1026.2,
+  "p10": 3792.1,
+  "median": 4034.5,
+  "p90": 4303.4,
+  "max": 4560.6,
+  "mean": 3860.7,
+  "sd": 880.8
+ },
+ "normal/desktop/cam_back_duration/win": {
+  "n": 14,
+  "min": 204.7,
+  "p10": 308.3,
+  "median": 565.5,
+  "p90": 617.4,
+  "max": 700.8,
+  "mean": 512.2,
+  "sd": 135.5
+ },
+ "normal/desktop/cam_back_duration/loss": {
+  "n": 12,
+  "min": 109.9,
+  "p10": 286.7,
+  "median": 448.7,
+  "p90": 622.8,
+  "max": 641.2,
+  "mean": 441.2,
+  "sd": 146.8
+ },
+ "normal/desktop/bets_open/win": {
+  "n": 17,
+  "min": 8294.2,
+  "p10": 8322.1,
+  "median": 8529.6,
+  "p90": 8849.0,
+  "max": 9182.2,
+  "mean": 8594.6,
+  "sd": 231.7
+ },
+ "normal/desktop/bets_open/loss": {
+  "n": 13,
+  "min": 5647.7,
+  "p10": 5666.0,
+  "median": 5970.3,
+  "p90": 6251.5,
+  "max": 6356.4,
+  "mean": 5956.7,
+  "sd": 215.7
+ },
+ "normal/desktop/spin_tooltip/all": {
+  "n": 27,
+  "min": 7990.0,
+  "p10": 8221.1,
+  "median": 10718.5,
+  "p90": 11531.0,
+  "max": 11603.9,
+  "mean": 9940.3,
+  "sd": 1338.9
+ },
+ "normal/desktop/spin_click_sound/all": {
+  "n": 29,
+  "min": 225.0,
+  "p10": 238.0,
+  "median": 275.0,
+  "p90": 377.4,
+  "max": 468.0,
+  "mean": 298.7,
+  "sd": 62.0
+ },
+ "normal/desktop/lightning_charging_sound/all": {
+  "n": 30,
+  "min": 541.0,
+  "p10": 572.3,
+  "median": 709.5,
+  "p90": 890.6,
+  "max": 1033.0,
+  "mean": 727.4,
+  "sd": 128.6
+ },
+ "normal/desktop/first_ball_impact_sound/base": {
+  "n": 15,
+  "min": 9441.0,
+  "p10": 10860.8,
+  "median": 12373.0,
+  "p90": 13318.0,
+  "max": 13606.0,
+  "mean": 12215.5,
+  "sd": 1075.2
+ },
+ "normal/desktop/first_ball_impact_sound/chain": {
+  "n": 6,
+  "min": 14867.3,
+  "p10": 15223.1,
+  "median": 15689.5,
+  "p90": 17144.5,
+  "max": 18395.0,
+  "mean": 16019.0,
+  "sd": 1111.9
+ },
+ "normal/desktop/first_ball_impact_sound/double": {
+  "n": 9,
+  "min": 13750.0,
+  "p10": 13991.6,
+  "median": 14839.0,
+  "p90": 18334.2,
+  "max": 19043.0,
+  "mean": 15747.4,
+  "sd": 1833.0
+ },
+ "normal/desktop/last_ball_impact_rel_result/all": {
+  "n": 30,
+  "min": -881.6,
+  "p10": -762.7,
+  "median": -571.2,
+  "p90": -296.0,
+  "max": -269.0,
+  "mean": -551.7,
+  "sd": 166.1
+ },
+ "normal/desktop/result_sound_rel_result/all": {
+  "n": 28,
+  "min": -214.7,
+  "p10": -165.2,
+  "median": -45.6,
+  "p90": 102.2,
+  "max": 151.4,
+  "mean": -42.7,
+  "sd": 95.8
+ },
+ "normal/desktop/win_chip_sound_rel_result/all": {
+  "n": 17,
+  "min": 1313.2,
+  "p10": 1398.1,
+  "median": 2144.0,
+  "p90": 4404.2,
+  "max": 4703.5,
+  "mean": 2797.8,
+  "sd": 1378.0
+ },
+ "normal/landscape/gather_visible/all": {
+  "n": 4,
+  "min": 689.2,
+  "p10": 696.9,
+  "median": 789.2,
+  "p90": 958.8,
+  "max": 999.6,
+  "mean": 816.8,
+  "sd": 124.8
+ },
+ "normal/landscape/cam_out_start/all": {
+  "n": 4,
+  "min": 4596.4,
+  "p10": 5557.5,
+  "median": 7866.6,
+  "p90": 9265.0,
+  "max": 9835.8,
+  "mean": 7541.3,
+  "sd": 1881.3
+ },
+ "normal/landscape/cam_out_end/all": {
+  "n": 4,
+  "min": 8591.3,
+  "p10": 9044.7,
+  "median": 10961.2,
+  "p90": 15131.8,
+  "max": 16551.3,
+  "mean": 11766.2,
+  "sd": 2989.5
+ },
+ "normal/landscape/cam_out_duration/all": {
+  "n": 4,
+  "min": 1983.9,
+  "p10": 2079.5,
+  "median": 3148.8,
+  "p90": 7231.2,
+  "max": 8618.2,
+  "mean": 4224.9,
+  "sd": 2649.1
+ },
+ "normal/landscape/result/base": {
+  "n": 1,
+  "min": 17734.9,
+  "p10": 17734.9,
+  "median": 17734.9,
+  "p90": 17734.9,
+  "max": 17734.9,
+  "mean": 17734.9,
+  "sd": 0.0
+ },
+ "normal/landscape/result/chain": {
+  "n": 2,
+  "min": 19683.8,
+  "p10": 19796.7,
+  "median": 20248.2,
+  "p90": 20699.6,
+  "max": 20812.5,
+  "mean": 20248.2,
+  "sd": 564.4
+ },
+ "normal/landscape/result/double": {
+  "n": 1,
+  "min": 22246.0,
+  "p10": 22246.0,
+  "median": 22246.0,
+  "p90": 22246.0,
+  "max": 22246.0,
+  "mean": 22246.0,
+  "sd": 0.0
+ },
+ "normal/landscape/result/all": {
+  "n": 4,
+  "min": 17734.9,
+  "p10": 18319.6,
+  "median": 20248.2,
+  "p90": 21816.0,
+  "max": 22246.0,
+  "mean": 20119.3,
+  "sd": 1649.1
+ },
+ "normal/landscape/credit/all": {
+  "n": 2,
+  "min": 0.0,
+  "p10": 0.0,
+  "median": 0.0,
+  "p90": 0.0,
+  "max": 0.0,
+  "mean": 0.0,
+  "sd": 0.0
+ },
+ "normal/landscape/rebet_in_start/all": {
+  "n": 4,
+  "min": 62.0,
+  "p10": 79.1,
+  "median": 142.8,
+  "p90": 302.4,
+  "max": 360.6,
+  "mean": 177.1,
+  "sd": 112.2
+ },
+ "normal/landscape/rebet_in_duration/all": {
+  "n": 4,
+  "min": 238.3,
+  "p10": 260.7,
+  "median": 333.1,
+  "p90": 353.5,
+  "max": 353.6,
+  "mean": 314.5,
+  "sd": 47.0
+ },
+ "normal/landscape/rebet_hold/all": {
+  "n": 4,
+  "min": 3463.1,
+  "p10": 3521.5,
+  "median": 3699.8,
+  "p90": 3749.8,
+  "max": 3753.3,
+  "mean": 3654.0,
+  "sd": 116.2
+ },
+ "normal/landscape/rebet_out_start/all": {
+  "n": 4,
+  "min": 4062.0,
+  "p10": 4065.3,
+  "median": 4129.2,
+  "p90": 4239.0,
+  "max": 4261.9,
+  "mean": 4145.6,
+  "sd": 82.7
+ },
+ "normal/landscape/rebet_out_end/all": {
+  "n": 4,
+  "min": 4468.5,
+  "p10": 4473.1,
+  "median": 4563.3,
+  "p90": 4651.9,
+  "max": 4655.8,
+  "mean": 4562.7,
+  "sd": 86.8
+ },
+ "normal/landscape/cam_payout_start/win": {
+  "n": 2,
+  "min": 1551.1,
+  "p10": 1802.5,
+  "median": 2808.3,
+  "p90": 3814.1,
+  "max": 4065.5,
+  "mean": 2808.3,
+  "sd": 1257.2
+ },
+ "normal/landscape/cam_payout_duration/win": {
+  "n": 2,
+  "min": 1463.9,
+  "p10": 1720.3,
+  "median": 2746.1,
+  "p90": 3771.9,
+  "max": 4028.3,
+  "mean": 2746.1,
+  "sd": 1282.2
+ },
+ "normal/landscape/cam_back_start/win": {
+  "n": 2,
+  "min": 9704.8,
+  "p10": 9713.2,
+  "median": 9746.8,
+  "p90": 9780.3,
+  "max": 9788.7,
+  "mean": 9746.8,
+  "sd": 42.0
+ },
+ "normal/landscape/cam_back_start/loss": {
+  "n": 2,
+  "min": 4128.9,
+  "p10": 4133.0,
+  "median": 4149.5,
+  "p90": 4166.1,
+  "max": 4170.2,
+  "mean": 4149.5,
+  "sd": 20.7
+ },
+ "normal/landscape/cam_back_duration/win": {
+  "n": 2,
+  "min": 786.5,
+  "p10": 794.0,
+  "median": 823.8,
+  "p90": 853.6,
+  "max": 861.0,
+  "mean": 823.8,
+  "sd": 37.3
+ },
+ "normal/landscape/cam_back_duration/loss": {
+  "n": 2,
+  "min": 979.0,
+  "p10": 980.4,
+  "median": 986.1,
+  "p90": 991.7,
+  "max": 993.1,
+  "mean": 986.1,
+  "sd": 7.1
+ },
+ "normal/landscape/bets_open/win": {
+  "n": 2,
+  "min": 10105.2,
+  "p10": 10109.1,
+  "median": 10124.7,
+  "p90": 10140.2,
+  "max": 10144.1,
+  "mean": 10124.7,
+  "sd": 19.5
+ },
+ "normal/landscape/bets_open/loss": {
+  "n": 2,
+  "min": 6982.1,
+  "p10": 6995.3,
+  "median": 7048.1,
+  "p90": 7101.0,
+  "max": 7114.2,
+  "mean": 7048.1,
+  "sd": 66.1
+ },
+ "normal/portrait/gather_visible/all": {
+  "n": 16,
+  "min": 862.9,
+  "p10": 932.0,
+  "median": 1124.3,
+  "p90": 1315.7,
+  "max": 1546.7,
+  "mean": 1136.5,
+  "sd": 166.9
+ },
+ "normal/portrait/cam_out_start/all": {
+  "n": 16,
+  "min": 5016.1,
+  "p10": 5080.3,
+  "median": 6359.6,
+  "p90": 8555.7,
+  "max": 11042.6,
+  "mean": 6679.7,
+  "sd": 1687.7
+ },
+ "normal/portrait/cam_out_end/all": {
+  "n": 16,
+  "min": 6284.5,
+  "p10": 6591.0,
+  "median": 7818.6,
+  "p90": 9989.6,
+  "max": 12569.7,
+  "mean": 8178.2,
+  "sd": 1692.7
+ },
+ "normal/portrait/cam_out_duration/all": {
+  "n": 16,
+  "min": 1268.4,
+  "p10": 1383.9,
+  "median": 1462.0,
+  "p90": 1669.0,
+  "max": 1730.4,
+  "mean": 1498.5,
+  "sd": 123.0
+ },
+ "normal/portrait/result/base": {
+  "n": 8,
+  "min": 16040.9,
+  "p10": 16058.8,
+  "median": 17584.6,
+  "p90": 18342.5,
+  "max": 18389.3,
+  "mean": 17408.2,
+  "sd": 864.1
+ },
+ "normal/portrait/result/chain": {
+  "n": 3,
+  "min": 18312.0,
+  "p10": 18720.3,
+  "median": 20353.4,
+  "p90": 21418.2,
+  "max": 21684.4,
+  "mean": 20116.6,
+  "sd": 1386.9
+ },
+ "normal/portrait/result/double": {
+  "n": 5,
+  "min": 17487.0,
+  "p10": 17509.8,
+  "median": 19024.6,
+  "p90": 21588.4,
+  "max": 22592.8,
+  "mean": 19346.0,
+  "sd": 1891.6
+ },
+ "normal/portrait/result/all": {
+  "n": 16,
+  "min": 16040.9,
+  "p10": 16668.5,
+  "median": 18159.3,
+  "p90": 21018.9,
+  "max": 22592.8,
+  "mean": 18521.6,
+  "sd": 1778.0
+ },
+ "normal/portrait/credit/all": {
+  "n": 7,
+  "min": 0.0,
+  "p10": 0.0,
+  "median": 0.0,
+  "p90": 0.0,
+  "max": 0.0,
+  "mean": 0.0,
+  "sd": 0.0
+ },
+ "normal/portrait/rebet_in_start/all": {
+  "n": 16,
+  "min": 30.4,
+  "p10": 70.0,
+  "median": 200.4,
+  "p90": 455.8,
+  "max": 823.5,
+  "mean": 237.5,
+  "sd": 199.0
+ },
+ "normal/portrait/rebet_in_duration/all": {
+  "n": 16,
+  "min": 0.0,
+  "p10": 87.4,
+  "median": 309.1,
+  "p90": 451.6,
+  "max": 529.4,
+  "mean": 288.3,
+  "sd": 141.4
+ },
+ "normal/portrait/rebet_hold/all": {
+  "n": 16,
+  "min": 3231.4,
+  "p10": 3453.6,
+  "median": 3706.8,
+  "p90": 3947.9,
+  "max": 4068.2,
+  "mean": 3703.8,
+  "sd": 215.9
+ },
+ "normal/portrait/rebet_out_start/all": {
+  "n": 16,
+  "min": 4037.4,
+  "p10": 4060.2,
+  "median": 4192.1,
+  "p90": 4430.4,
+  "max": 4500.6,
+  "mean": 4229.7,
+  "sd": 143.1
+ },
+ "normal/portrait/rebet_out_end/all": {
+  "n": 16,
+  "min": 4305.9,
+  "p10": 4366.7,
+  "median": 4556.5,
+  "p90": 4897.5,
+  "max": 5023.0,
+  "mean": 4604.0,
+  "sd": 205.2
+ },
+ "normal/portrait/cam_payout_start/win": {
+  "n": 7,
+  "min": 1105.2,
+  "p10": 2642.4,
+  "median": 4277.9,
+  "p90": 4677.1,
+  "max": 4820.2,
+  "mean": 3826.1,
+  "sd": 1165.7
+ },
+ "normal/portrait/cam_payout_start/loss": {
+  "n": 1,
+  "min": 3841.3,
+  "p10": 3841.3,
+  "median": 3841.3,
+  "p90": 3841.3,
+  "max": 3841.3,
+  "mean": 3841.3,
+  "sd": 0.0
+ },
+ "normal/portrait/cam_payout_duration/win": {
+  "n": 7,
+  "min": 494.1,
+  "p10": 715.3,
+  "median": 1354.0,
+  "p90": 1627.7,
+  "max": 1706.2,
+  "mean": 1247.6,
+  "sd": 402.2
+ },
+ "normal/portrait/cam_payout_duration/loss": {
+  "n": 1,
+  "min": 606.7,
+  "p10": 606.7,
+  "median": 606.7,
+  "p90": 606.7,
+  "max": 606.7,
+  "mean": 606.7,
+  "sd": 0.0
+ },
+ "normal/portrait/cam_back_start/win": {
+  "n": 7,
+  "min": 9851.8,
+  "p10": 9895.9,
+  "median": 10126.8,
+  "p90": 10774.3,
+  "max": 10799.6,
+  "mean": 10281.3,
+  "sd": 360.3
+ },
+ "normal/portrait/cam_back_start/loss": {
+  "n": 7,
+  "min": 2651.7,
+  "p10": 3489.5,
+  "median": 4630.5,
+  "p90": 4774.6,
+  "max": 4854.8,
+  "mean": 4234.6,
+  "sd": 711.1
+ },
+ "normal/portrait/cam_back_duration/win": {
+  "n": 7,
+  "min": 425.7,
+  "p10": 523.1,
+  "median": 708.4,
+  "p90": 923.5,
+  "max": 943.3,
+  "mean": 726.0,
+  "sd": 168.9
+ },
+ "normal/portrait/cam_back_duration/loss": {
+  "n": 7,
+  "min": 367.0,
+  "p10": 398.4,
+  "median": 570.4,
+  "p90": 1599.5,
+  "max": 2619.7,
+  "mean": 882.9,
+  "sd": 735.2
+ },
+ "normal/portrait/bets_open/win": {
+  "n": 7,
+  "min": 10227.5,
+  "p10": 10303.9,
+  "median": 10425.1,
+  "p90": 10912.9,
+  "max": 11084.1,
+  "mean": 10570.9,
+  "sd": 283.2
+ },
+ "normal/portrait/bets_open/loss": {
+  "n": 9,
+  "min": 7025.8,
+  "p10": 7066.0,
+  "median": 7157.4,
+  "p90": 7285.1,
+  "max": 7400.9,
+  "mean": 7182.9,
+  "sd": 103.7
+ },
+ "normal/portrait/spin_click_sound/all": {
+  "n": 16,
+  "min": 194.0,
+  "p10": 246.2,
+  "median": 295.5,
+  "p90": 384.9,
+  "max": 470.0,
+  "mean": 306.8,
+  "sd": 65.8
+ },
+ "normal/portrait/lightning_charging_sound/all": {
+  "n": 15,
+  "min": 529.0,
+  "p10": 570.4,
+  "median": 649.5,
+  "p90": 758.4,
+  "max": 926.9,
+  "mean": 667.2,
+  "sd": 96.7
+ },
+ "normal/portrait/first_ball_impact_sound/base": {
+  "n": 8,
+  "min": 11449.1,
+  "p10": 11557.5,
+  "median": 13587.0,
+  "p90": 14855.2,
+  "max": 15217.7,
+  "mean": 13446.1,
+  "sd": 1281.5
+ },
+ "normal/portrait/first_ball_impact_sound/chain": {
+  "n": 3,
+  "min": 12491.2,
+  "p10": 13405.0,
+  "median": 17060.2,
+  "p90": 17544.8,
+  "max": 17666.0,
+  "mean": 15739.1,
+  "sd": 2309.9
+ },
+ "normal/portrait/first_ball_impact_sound/double": {
+  "n": 5,
+  "min": 15559.0,
+  "p10": 15579.0,
+  "median": 16355.7,
+  "p90": 18557.0,
+  "max": 19979.0,
+  "mean": 16785.3,
+  "sd": 1637.2
+ },
+ "normal/portrait/last_ball_impact_rel_result/all": {
+  "n": 16,
+  "min": -812.5,
+  "p10": -738.7,
+  "median": -513.1,
+  "p90": -375.0,
+  "max": -308.0,
+  "mean": -533.7,
+  "sd": 141.1
+ },
+ "normal/portrait/result_sound_rel_result/all": {
+  "n": 16,
+  "min": -206.6,
+  "p10": -140.9,
+  "median": -27.2,
+  "p90": 62.5,
+  "max": 121.6,
+  "mean": -29.7,
+  "sd": 86.9
+ },
+ "normal/portrait/win_chip_sound_rel_result/all": {
+  "n": 6,
+  "min": 1102.2,
+  "p10": 1242.0,
+  "median": 1447.4,
+  "p90": 1566.5,
+  "max": 1576.1,
+  "mean": 1418.6,
+  "sd": 156.6
+ }
+}

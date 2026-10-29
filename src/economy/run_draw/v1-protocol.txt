@@ -1,0 +1,11 @@
+EDGE pure local native demo resolver v1, pre-adoption compatibility boundary.
+Schema1; algorithm fresh-native-demo-sha256-json-v1; no owner/financial/entropy authority.
+Platform x86_64, 64-bit usize, little endian; no cross-platform replay qualification.
+RNG rand0.9.2 StdRng, ChaCha12 backend; rand_core SeedableRng::seed_from_u64.
+Native integer random_range rejection, chain/modifier and cap semantics are unchanged.
+Each book creates one fresh engine; Mega cards are ordered external inputs, not RNG draws.
+Hash resources have u64 little-endian byte-length framing and SHA256, in declared order.
+Binding is SHA256 serde_json tuple [schema,algorithm,model,fingerprint,request,seed,inputs].
+Native sampler mapping and each selected game's exact rules/economy source are frozen.
+Meaningful sampler/dependency changes require v2 and retained v1; no aliases/whitelists.
+Finite golden vectors are regression gates, not universal proof or authentication.

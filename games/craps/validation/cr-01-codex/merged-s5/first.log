@@ -1,0 +1,96 @@
+   Compiling edge-math v0.1.0 (/home/edgedev/Projects/edge-worktrees/codex-craps/crates/edge-math)
+   Compiling craps-terminal v0.1.0 (/home/edgedev/Projects/edge-worktrees/codex-craps)
+   Compiling edge-table-server v0.1.0 (/home/edgedev/Projects/edge-worktrees/codex-craps/crates/edge-table-server)
+warning: unused imports: `DemoTable`, `Economy`, `QualificationSeed`, `Roll`, `ScriptedClock`, `Seat`, `UnixTime`, `adapter::Wallet`, `journal::events::EconomicEvent`, `quote::policy::PolicyVersion`, `units::Cents`, and `view::ResultKind`
+  --> crates/edge-table-server/tests/craps_skeleton.rs:8:21
+   |
+ 8 |         demo::{Bet, DemoTable},
+   |                     ^^^^^^^^^
+ 9 |         economy::{Roll, Seat},
+   |                   ^^^^  ^^^^
+10 |         view::ResultKind,
+   |         ^^^^^^^^^^^^^^^^
+...
+13 |         adapter::Wallet,
+   |         ^^^^^^^^^^^^^^^
+14 |         clock::{ScriptedClock, UnixTime},
+   |                 ^^^^^^^^^^^^^  ^^^^^^^^
+15 |         journal::events::EconomicEvent,
+   |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+16 |         owner::{Economy, QualificationSeed},
+   |                 ^^^^^^^  ^^^^^^^^^^^^^^^^^
+17 |         quote::policy::PolicyVersion,
+   |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+18 |         units::Cents,
+   |         ^^^^^^^^^^^^
+   |
+   = note: `#[warn(unused_imports)]` (part of `#[warn(unused)]`) on by default
+
+warning: unused imports: `Identity`, `LocalLedger`, `TableServer`, `game::GameRegistry`, `games::craps::contracts`, and `transcript`
+  --> crates/edge-table-server/tests/craps_skeleton.rs:22:22
+   |
+22 |     backend::local::{LocalLedger, DEVELOPMENT},
+   |                      ^^^^^^^^^^^
+23 |     game::GameRegistry,
+   |     ^^^^^^^^^^^^^^^^^^
+24 |     games::craps::contracts,
+   |     ^^^^^^^^^^^^^^^^^^^^^^^
+...
+27 |     server::{Identity, TableServer},
+   |              ^^^^^^^^  ^^^^^^^^^^^
+28 |     transcript,
+   |     ^^^^^^^^^^
+
+warning: unused import: `journal`
+  --> crates/edge-table-server/tests/craps_skeleton.rs:33:15
+   |
+33 | use support::{journal, journal_available, serve_with, state_dir, Client, Server};
+   |               ^^^^^^^
+
+warning: fields `server` and `seed` are never read
+  --> crates/edge-table-server/tests/craps_skeleton.rs:46:5
+   |
+44 | struct Table {
+   |        ----- fields in this struct
+45 |     client: Client,
+46 |     server: Server,
+   |     ^^^^^^
+47 |     dir: PathBuf,
+48 |     seed: [u8; 32],
+   |     ^^^^
+   |
+   = note: `#[warn(dead_code)]` (part of `#[warn(unused)]`) on by default
+
+warning: `edge-table-server` (test "craps_skeleton") generated 4 warnings (run `cargo fix --test "craps_skeleton" -p edge-table-server` to apply 3 suggestions)
+    Finished `test` profile [unoptimized] target(s) in 57.53s
+     Running tests/craps_skeleton.rs (/home/edgedev/.cache/edge-targets/codex-craps/debug/deps/craps_skeleton-ce7302143a4278d1)
+
+running 2 tests
+test dark_contracts_are_locked_and_every_obligation_is_named_over_mcp ... FAILED
+test every_book_refused_returns_riding_principal_but_keeps_fresh_reservations ... FAILED
+
+failures:
+
+---- dark_contracts_are_locked_and_every_obligation_is_named_over_mcp stdout ----
+
+thread 'dark_contracts_are_locked_and_every_obligation_is_named_over_mcp' (1433000) panicked at crates/edge-table-server/tests/craps_skeleton.rs:111:9:
+assertion `left == right` failed: snapshot history after commit
+  left: Array [Object {"dice": Array [Number(6), Number(1)], "kind": String("natural"), "point": Null, "returns": Array [Object {"gross_return": Number(0), "kind": String("loss"), "net": Number(-100), "odds": Number(0), "stake": Number(100), "target": String("craps.dont-pass")}], "total": Number(7)}]
+ right: Array [Array [Number(6), Number(1)]]
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+---- every_book_refused_returns_riding_principal_but_keeps_fresh_reservations stdout ----
+
+thread 'every_book_refused_returns_riding_principal_but_keeps_fresh_reservations' (1433019) panicked at crates/edge-table-server/tests/craps_skeleton.rs:111:9:
+assertion `left == right` failed: snapshot history after commit
+  left: Array [Object {"dice": Array [Number(6), Number(1)], "kind": String("natural"), "point": Null, "returns": Array [Object {"gross_return": Number(0), "kind": String("loss"), "net": Number(-600), "odds": Number(0), "stake": Number(600), "target": String("craps.win.6")}], "total": Number(7)}]
+ right: Array [Array [Number(6), Number(1)]]
+
+
+failures:
+    dark_contracts_are_locked_and_every_obligation_is_named_over_mcp
+    every_book_refused_returns_riding_principal_but_keeps_fresh_reservations
+
+test result: FAILED. 0 passed; 2 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.60s
+
+error: test failed, to rerun pass `-p edge-table-server --test craps_skeleton`

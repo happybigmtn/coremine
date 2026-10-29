@@ -1,0 +1,1747 @@
+{
+  "changed_functions": [
+    {
+      "path": "crates/edge-math/src/law.rs",
+      "name": "cumulant_up",
+      "line": 99,
+      "end": 106,
+      "physical_lines": 8,
+      "nloc": 8,
+      "complexity": 1
+    },
+    {
+      "path": "crates/edge-math/src/law.rs",
+      "name": "cumulant_fixed_up",
+      "line": 114,
+      "end": 121,
+      "physical_lines": 8,
+      "nloc": 8,
+      "complexity": 2
+    },
+    {
+      "path": "crates/edge-math/src/law.rs",
+      "name": "cumulant_with",
+      "line": 123,
+      "end": 147,
+      "physical_lines": 25,
+      "nloc": 25,
+      "complexity": 11
+    },
+    {
+      "path": "crates/edge-math/tests/law.rs",
+      "name": "fractional_gain_cumulant_preserves_sub_atomic_potential",
+      "line": 91,
+      "end": 110,
+      "physical_lines": 20,
+      "nloc": 19,
+      "complexity": 2
+    },
+    {
+      "path": "src/blackjack/app.rs",
+      "name": "wallet",
+      "line": 146,
+      "end": 148,
+      "physical_lines": 3,
+      "nloc": 3,
+      "complexity": 1
+    },
+    {
+      "path": "src/blackjack/app.rs",
+      "name": "settle_if_final",
+      "line": 446,
+      "end": 480,
+      "physical_lines": 35,
+      "nloc": 35,
+      "complexity": 4
+    },
+    {
+      "path": "src/blackjack/economy.rs",
+      "name": "category",
+      "line": 34,
+      "end": 51,
+      "physical_lines": 18,
+      "nloc": 18,
+      "complexity": 11
+    },
+    {
+      "path": "src/blackjack/economy.rs",
+      "name": "winning_category",
+      "line": 55,
+      "end": 60,
+      "physical_lines": 6,
+      "nloc": 6,
+      "complexity": 1
+    },
+    {
+      "path": "src/blackjack/economy.rs",
+      "name": "carry",
+      "line": 81,
+      "end": 91,
+      "physical_lines": 11,
+      "nloc": 11,
+      "complexity": 2
+    },
+    {
+      "path": "src/blackjack/economy.rs",
+      "name": "earned",
+      "line": 95,
+      "end": 98,
+      "physical_lines": 4,
+      "nloc": 4,
+      "complexity": 2
+    },
+    {
+      "path": "src/blackjack/economy.rs",
+      "name": "request",
+      "line": 121,
+      "end": 144,
+      "physical_lines": 24,
+      "nloc": 24,
+      "complexity": 5
+    },
+    {
+      "path": "src/blackjack/economy.rs",
+      "name": "earned",
+      "line": 148,
+      "end": 153,
+      "physical_lines": 6,
+      "nloc": 6,
+      "complexity": 2
+    },
+    {
+      "path": "src/blackjack/rules.rs",
+      "name": "new",
+      "line": 214,
+      "end": 238,
+      "physical_lines": 25,
+      "nloc": 25,
+      "complexity": 1
+    },
+    {
+      "path": "src/blackjack/rules.rs",
+      "name": "deal",
+      "line": 393,
+      "end": 433,
+      "physical_lines": 41,
+      "nloc": 41,
+      "complexity": 12
+    },
+    {
+      "path": "src/economy/adapter.rs",
+      "name": "play",
+      "line": 160,
+      "end": 189,
+      "physical_lines": 30,
+      "nloc": 30,
+      "complexity": 4
+    },
+    {
+      "path": "src/economy/adapter.rs",
+      "name": "settle_carrying",
+      "line": 250,
+      "end": 257,
+      "physical_lines": 8,
+      "nloc": 8,
+      "complexity": 1
+    },
+    {
+      "path": "src/economy/adapter.rs",
+      "name": "tick",
+      "line": 266,
+      "end": 268,
+      "physical_lines": 3,
+      "nloc": 3,
+      "complexity": 1
+    },
+    {
+      "path": "src/economy/adapter.rs",
+      "name": "open_carry",
+      "line": 273,
+      "end": 283,
+      "physical_lines": 11,
+      "nloc": 11,
+      "complexity": 2
+    },
+    {
+      "path": "src/economy/adapter.rs",
+      "name": "settle_payable",
+      "line": 290,
+      "end": 293,
+      "physical_lines": 4,
+      "nloc": 4,
+      "complexity": 1
+    },
+    {
+      "path": "src/economy/admission/carry.rs",
+      "name": "open_carry",
+      "line": 22,
+      "end": 28,
+      "physical_lines": 7,
+      "nloc": 7,
+      "complexity": 1
+    },
+    {
+      "path": "src/economy/admission/carry.rs",
+      "name": "names_open_carry",
+      "line": 31,
+      "end": 36,
+      "physical_lines": 6,
+      "nloc": 6,
+      "complexity": 1
+    },
+    {
+      "path": "src/economy/admission/carry.rs",
+      "name": "pre_admitted",
+      "line": 39,
+      "end": 44,
+      "physical_lines": 6,
+      "nloc": 6,
+      "complexity": 3
+    },
+    {
+      "path": "src/economy/admission/carry.rs",
+      "name": "risk",
+      "line": 48,
+      "end": 69,
+      "physical_lines": 22,
+      "nloc": 19,
+      "complexity": 6
+    },
+    {
+      "path": "src/economy/admission/carry.rs",
+      "name": "round_risk",
+      "line": 71,
+      "end": 83,
+      "physical_lines": 13,
+      "nloc": 13,
+      "complexity": 3
+    },
+    {
+      "path": "src/economy/admission/draw.rs",
+      "name": "range",
+      "line": 93,
+      "end": 106,
+      "physical_lines": 14,
+      "nloc": 14,
+      "complexity": 5
+    },
+    {
+      "path": "src/economy/admission/draw.rs",
+      "name": "carry_range",
+      "line": 110,
+      "end": 129,
+      "physical_lines": 20,
+      "nloc": 20,
+      "complexity": 10
+    },
+    {
+      "path": "src/economy/admission/draw.rs",
+      "name": "draw_risk",
+      "line": 184,
+      "end": 218,
+      "physical_lines": 35,
+      "nloc": 35,
+      "complexity": 8
+    },
+    {
+      "path": "src/economy/admission/mod.rs",
+      "name": "decide",
+      "line": 120,
+      "end": 132,
+      "physical_lines": 13,
+      "nloc": 13,
+      "complexity": 6
+    },
+    {
+      "path": "src/economy/admission/mod.rs",
+      "name": "precheck",
+      "line": 140,
+      "end": 185,
+      "physical_lines": 46,
+      "nloc": 46,
+      "complexity": 9
+    },
+    {
+      "path": "src/economy/admission/mod.rs",
+      "name": "size_rooms",
+      "line": 210,
+      "end": 235,
+      "physical_lines": 26,
+      "nloc": 26,
+      "complexity": 7
+    },
+    {
+      "path": "src/economy/admission/mod.rs",
+      "name": "admit",
+      "line": 284,
+      "end": 323,
+      "physical_lines": 40,
+      "nloc": 40,
+      "complexity": 12
+    },
+    {
+      "path": "src/economy/admission/mod.rs",
+      "name": "offered_for_value",
+      "line": 326,
+      "end": 339,
+      "physical_lines": 14,
+      "nloc": 14,
+      "complexity": 2
+    },
+    {
+      "path": "src/economy/journal/books.rs",
+      "name": "accept",
+      "line": 130,
+      "end": 184,
+      "physical_lines": 55,
+      "nloc": 55,
+      "complexity": 13
+    },
+    {
+      "path": "src/economy/journal/books.rs",
+      "name": "void",
+      "line": 303,
+      "end": 337,
+      "physical_lines": 35,
+      "nloc": 35,
+      "complexity": 12
+    },
+    {
+      "path": "src/economy/journal/buffer.rs",
+      "name": "carry_law",
+      "line": 59,
+      "end": 67,
+      "physical_lines": 9,
+      "nloc": 9,
+      "complexity": 3
+    },
+    {
+      "path": "src/economy/journal/buffer.rs",
+      "name": "of_terms",
+      "line": 126,
+      "end": 144,
+      "physical_lines": 19,
+      "nloc": 19,
+      "complexity": 10
+    },
+    {
+      "path": "src/economy/journal/buffer.rs",
+      "name": "of_terms",
+      "line": 170,
+      "end": 213,
+      "physical_lines": 44,
+      "nloc": 44,
+      "complexity": 11
+    },
+    {
+      "path": "src/economy/journal/carries.rs",
+      "name": "fault",
+      "line": 18,
+      "end": 20,
+      "physical_lines": 3,
+      "nloc": 3,
+      "complexity": 1
+    },
+    {
+      "path": "src/economy/journal/carries.rs",
+      "name": "carry_forfeit_epoch",
+      "line": 29,
+      "end": 36,
+      "physical_lines": 8,
+      "nloc": 8,
+      "complexity": 1
+    },
+    {
+      "path": "src/economy/journal/carries.rs",
+      "name": "check_fee_round",
+      "line": 40,
+      "end": 71,
+      "physical_lines": 32,
+      "nloc": 32,
+      "complexity": 9
+    },
+    {
+      "path": "src/economy/journal/carries.rs",
+      "name": "book_carry",
+      "line": 73,
+      "end": 113,
+      "physical_lines": 41,
+      "nloc": 41,
+      "complexity": 13
+    },
+    {
+      "path": "src/economy/journal/carries.rs",
+      "name": "closing",
+      "line": 116,
+      "end": 121,
+      "physical_lines": 6,
+      "nloc": 6,
+      "complexity": 2
+    },
+    {
+      "path": "src/economy/journal/carries.rs",
+      "name": "forfeit_carry",
+      "line": 123,
+      "end": 136,
+      "physical_lines": 14,
+      "nloc": 14,
+      "complexity": 5
+    },
+    {
+      "path": "src/economy/journal/custody.rs",
+      "name": "check_close",
+      "line": 464,
+      "end": 493,
+      "physical_lines": 30,
+      "nloc": 30,
+      "complexity": 13
+    },
+    {
+      "path": "src/economy/journal/events.rs",
+      "name": "kind",
+      "line": 466,
+      "end": 491,
+      "physical_lines": 26,
+      "nloc": 26,
+      "complexity": 22
+    },
+    {
+      "path": "src/economy/journal/exposure.rs",
+      "name": "carry_fault",
+      "line": 99,
+      "end": 101,
+      "physical_lines": 3,
+      "nloc": 3,
+      "complexity": 1
+    },
+    {
+      "path": "src/economy/journal/exposure.rs",
+      "name": "book_reserve",
+      "line": 105,
+      "end": 114,
+      "physical_lines": 10,
+      "nloc": 10,
+      "complexity": 3
+    },
+    {
+      "path": "src/economy/journal/exposure.rs",
+      "name": "check_draw",
+      "line": 117,
+      "end": 124,
+      "physical_lines": 8,
+      "nloc": 8,
+      "complexity": 4
+    },
+    {
+      "path": "src/economy/journal/exposure.rs",
+      "name": "table_open",
+      "line": 137,
+      "end": 150,
+      "physical_lines": 14,
+      "nloc": 14,
+      "complexity": 5
+    },
+    {
+      "path": "src/economy/journal/exposure.rs",
+      "name": "open_total",
+      "line": 157,
+      "end": 163,
+      "physical_lines": 7,
+      "nloc": 7,
+      "complexity": 3
+    },
+    {
+      "path": "src/economy/journal/exposure.rs",
+      "name": "carry_exposure",
+      "line": 170,
+      "end": 176,
+      "physical_lines": 7,
+      "nloc": 7,
+      "complexity": 2
+    },
+    {
+      "path": "src/economy/journal/exposure.rs",
+      "name": "carry_payables",
+      "line": 185,
+      "end": 190,
+      "physical_lines": 6,
+      "nloc": 6,
+      "complexity": 1
+    },
+    {
+      "path": "src/economy/journal/exposure.rs",
+      "name": "redeemed",
+      "line": 195,
+      "end": 216,
+      "physical_lines": 22,
+      "nloc": 22,
+      "complexity": 5
+    },
+    {
+      "path": "src/economy/journal/exposure.rs",
+      "name": "booked",
+      "line": 219,
+      "end": 226,
+      "physical_lines": 8,
+      "nloc": 8,
+      "complexity": 2
+    },
+    {
+      "path": "src/economy/journal/exposure.rs",
+      "name": "forfeited",
+      "line": 229,
+      "end": 239,
+      "physical_lines": 11,
+      "nloc": 11,
+      "complexity": 3
+    },
+    {
+      "path": "src/economy/journal/exposure.rs",
+      "name": "accepted",
+      "line": 248,
+      "end": 259,
+      "physical_lines": 12,
+      "nloc": 12,
+      "complexity": 4
+    },
+    {
+      "path": "src/economy/journal/exposure.rs",
+      "name": "settled",
+      "line": 262,
+      "end": 267,
+      "physical_lines": 6,
+      "nloc": 6,
+      "complexity": 1
+    },
+    {
+      "path": "src/economy/journal/exposure.rs",
+      "name": "voided",
+      "line": 273,
+      "end": 296,
+      "physical_lines": 24,
+      "nloc": 24,
+      "complexity": 5
+    },
+    {
+      "path": "src/economy/journal/ledger.rs",
+      "name": "apply",
+      "line": 448,
+      "end": 473,
+      "physical_lines": 26,
+      "nloc": 26,
+      "complexity": 22
+    },
+    {
+      "path": "src/economy/journal/split.rs",
+      "name": "close_inputs",
+      "line": 261,
+      "end": 284,
+      "physical_lines": 24,
+      "nloc": 24,
+      "complexity": 5
+    },
+    {
+      "path": "src/economy/owner/books.rs",
+      "name": "commit_as",
+      "line": 137,
+      "end": 183,
+      "physical_lines": 47,
+      "nloc": 47,
+      "complexity": 8
+    },
+    {
+      "path": "src/economy/owner/books.rs",
+      "name": "settle",
+      "line": 263,
+      "end": 265,
+      "physical_lines": 3,
+      "nloc": 3,
+      "complexity": 1
+    },
+    {
+      "path": "src/economy/owner/books.rs",
+      "name": "settle_carrying",
+      "line": 276,
+      "end": 309,
+      "physical_lines": 34,
+      "nloc": 34,
+      "complexity": 14
+    },
+    {
+      "path": "src/economy/owner/books.rs",
+      "name": "earned_carry",
+      "line": 312,
+      "end": 337,
+      "physical_lines": 26,
+      "nloc": 26,
+      "complexity": 7
+    },
+    {
+      "path": "src/economy/owner/boundaries.rs",
+      "name": "close_epoch",
+      "line": 128,
+      "end": 148,
+      "physical_lines": 21,
+      "nloc": 21,
+      "complexity": 8
+    },
+    {
+      "path": "src/economy/owner/boundaries.rs",
+      "name": "forfeit_carries",
+      "line": 152,
+      "end": 170,
+      "physical_lines": 19,
+      "nloc": 19,
+      "complexity": 3
+    },
+    {
+      "path": "src/economy/quote/book.rs",
+      "name": "information",
+      "line": 185,
+      "end": 194,
+      "physical_lines": 10,
+      "nloc": 10,
+      "complexity": 4
+    },
+    {
+      "path": "src/economy/quote/book.rs",
+      "name": "assemble",
+      "line": 230,
+      "end": 302,
+      "physical_lines": 73,
+      "nloc": 73,
+      "complexity": 22
+    },
+    {
+      "path": "src/economy/quote/carry.rs",
+      "name": "low",
+      "line": 70,
+      "end": 72,
+      "physical_lines": 3,
+      "nloc": 3,
+      "complexity": 1
+    },
+    {
+      "path": "src/economy/quote/carry.rs",
+      "name": "parse",
+      "line": 79,
+      "end": 88,
+      "physical_lines": 10,
+      "nloc": 10,
+      "complexity": 4
+    },
+    {
+      "path": "src/economy/quote/carry.rs",
+      "name": "mul_add",
+      "line": 90,
+      "end": 100,
+      "physical_lines": 11,
+      "nloc": 11,
+      "complexity": 3
+    },
+    {
+      "path": "src/economy/quote/carry.rs",
+      "name": "times",
+      "line": 102,
+      "end": 124,
+      "physical_lines": 23,
+      "nloc": 23,
+      "complexity": 4
+    },
+    {
+      "path": "src/economy/quote/carry.rs",
+      "name": "compare",
+      "line": 126,
+      "end": 140,
+      "physical_lines": 15,
+      "nloc": 15,
+      "complexity": 2
+    },
+    {
+      "path": "src/economy/quote/carry.rs",
+      "name": "scaled_floor",
+      "line": 145,
+      "end": 164,
+      "physical_lines": 20,
+      "nloc": 20,
+      "complexity": 7
+    },
+    {
+      "path": "src/economy/quote/carry.rs",
+      "name": "malformed",
+      "line": 166,
+      "end": 171,
+      "physical_lines": 6,
+      "nloc": 6,
+      "complexity": 1
+    },
+    {
+      "path": "src/economy/quote/carry.rs",
+      "name": "exact_text",
+      "line": 173,
+      "end": 178,
+      "physical_lines": 6,
+      "nloc": 6,
+      "complexity": 2
+    },
+    {
+      "path": "src/economy/quote/carry.rs",
+      "name": "multiplier",
+      "line": 180,
+      "end": 184,
+      "physical_lines": 5,
+      "nloc": 5,
+      "complexity": 1
+    },
+    {
+      "path": "src/economy/quote/carry.rs",
+      "name": "parse_potentials",
+      "line": 186,
+      "end": 200,
+      "physical_lines": 15,
+      "nloc": 15,
+      "complexity": 9
+    },
+    {
+      "path": "src/economy/quote/carry.rs",
+      "name": "parse_row",
+      "line": 202,
+      "end": 212,
+      "physical_lines": 11,
+      "nloc": 11,
+      "complexity": 9
+    },
+    {
+      "path": "src/economy/quote/carry.rs",
+      "name": "parse_laws",
+      "line": 214,
+      "end": 234,
+      "physical_lines": 21,
+      "nloc": 21,
+      "complexity": 9
+    },
+    {
+      "path": "src/economy/quote/carry.rs",
+      "name": "embedded",
+      "line": 239,
+      "end": 250,
+      "physical_lines": 12,
+      "nloc": 12,
+      "complexity": 3
+    },
+    {
+      "path": "src/economy/quote/carry.rs",
+      "name": "parse",
+      "line": 258,
+      "end": 279,
+      "physical_lines": 22,
+      "nloc": 22,
+      "complexity": 12
+    },
+    {
+      "path": "src/economy/quote/carry.rs",
+      "name": "digest",
+      "line": 283,
+      "end": 285,
+      "physical_lines": 3,
+      "nloc": 3,
+      "complexity": 1
+    },
+    {
+      "path": "src/economy/quote/carry.rs",
+      "name": "offers",
+      "line": 289,
+      "end": 291,
+      "physical_lines": 3,
+      "nloc": 3,
+      "complexity": 2
+    },
+    {
+      "path": "src/economy/quote/carry.rs",
+      "name": "potential",
+      "line": 293,
+      "end": 298,
+      "physical_lines": 6,
+      "nloc": 6,
+      "complexity": 1
+    },
+    {
+      "path": "src/economy/quote/carry.rs",
+      "name": "payable",
+      "line": 305,
+      "end": 313,
+      "physical_lines": 9,
+      "nloc": 9,
+      "complexity": 4
+    },
+    {
+      "path": "src/economy/quote/carry.rs",
+      "name": "exposure",
+      "line": 320,
+      "end": 330,
+      "physical_lines": 11,
+      "nloc": 11,
+      "complexity": 2
+    },
+    {
+      "path": "src/economy/quote/carry.rs",
+      "name": "chain_reserve",
+      "line": 339,
+      "end": 345,
+      "physical_lines": 7,
+      "nloc": 7,
+      "complexity": 1
+    },
+    {
+      "path": "src/economy/quote/carry.rs",
+      "name": "multipliers",
+      "line": 348,
+      "end": 350,
+      "physical_lines": 3,
+      "nloc": 3,
+      "complexity": 1
+    },
+    {
+      "path": "src/economy/quote/carry.rs",
+      "name": "risk_law",
+      "line": 353,
+      "end": 380,
+      "physical_lines": 28,
+      "nloc": 24,
+      "complexity": 11
+    },
+    {
+      "path": "src/economy/quote/carry.rs",
+      "name": "house_law",
+      "line": 388,
+      "end": 394,
+      "physical_lines": 7,
+      "nloc": 7,
+      "complexity": 3
+    },
+    {
+      "path": "src/economy/quote/carry.rs",
+      "name": "house_law_fixed",
+      "line": 402,
+      "end": 435,
+      "physical_lines": 34,
+      "nloc": 34,
+      "complexity": 9
+    },
+    {
+      "path": "src/economy/quote/carry.rs",
+      "name": "second_moment_up",
+      "line": 441,
+      "end": 462,
+      "physical_lines": 22,
+      "nloc": 22,
+      "complexity": 12
+    },
+    {
+      "path": "src/economy/quote/carry.rs",
+      "name": "cumulant_up",
+      "line": 472,
+      "end": 474,
+      "physical_lines": 3,
+      "nloc": 3,
+      "complexity": 2
+    },
+    {
+      "path": "src/economy/quote/carry.rs",
+      "name": "house_gain",
+      "line": 489,
+      "end": 507,
+      "physical_lines": 19,
+      "nloc": 19,
+      "complexity": 12
+    },
+    {
+      "path": "src/economy/quote/games.rs",
+      "name": "model_id",
+      "line": 42,
+      "end": 56,
+      "physical_lines": 15,
+      "nloc": 15,
+      "complexity": 11
+    },
+    {
+      "path": "src/economy/quote/games.rs",
+      "name": "lightning_blackjack_leg",
+      "line": 639,
+      "end": 657,
+      "physical_lines": 19,
+      "nloc": 19,
+      "complexity": 7
+    },
+    {
+      "path": "src/economy/quote/policy.rs",
+      "name": "edge1",
+      "line": 35,
+      "end": 44,
+      "physical_lines": 10,
+      "nloc": 10,
+      "complexity": 1
+    },
+    {
+      "path": "src/economy/quote/registry.rs",
+      "name": "from_sources",
+      "line": 354,
+      "end": 372,
+      "physical_lines": 19,
+      "nloc": 19,
+      "complexity": 10
+    },
+    {
+      "path": "src/economy/quote/registry.rs",
+      "name": "lightning_carry",
+      "line": 408,
+      "end": 410,
+      "physical_lines": 3,
+      "nloc": 3,
+      "complexity": 1
+    },
+    {
+      "path": "src/economy/quote/types.rs",
+      "name": "is_held",
+      "line": 193,
+      "end": 195,
+      "physical_lines": 3,
+      "nloc": 3,
+      "complexity": 2
+    },
+    {
+      "path": "src/economy/quote/types.rs",
+      "name": "from_terms",
+      "line": 238,
+      "end": 270,
+      "physical_lines": 33,
+      "nloc": 33,
+      "complexity": 6
+    },
+    {
+      "path": "src/economy/quote/types.rs",
+      "name": "redeemed_carry",
+      "line": 541,
+      "end": 553,
+      "physical_lines": 13,
+      "nloc": 13,
+      "complexity": 2
+    },
+    {
+      "path": "src/lightning_blackjack/app.rs",
+      "name": "new",
+      "line": 55,
+      "end": 82,
+      "physical_lines": 28,
+      "nloc": 28,
+      "complexity": 1
+    },
+    {
+      "path": "src/lightning_blackjack/app.rs",
+      "name": "with_wallet",
+      "line": 87,
+      "end": 91,
+      "physical_lines": 5,
+      "nloc": 5,
+      "complexity": 1
+    },
+    {
+      "path": "src/lightning_blackjack/app.rs",
+      "name": "start_deal",
+      "line": 246,
+      "end": 272,
+      "physical_lines": 27,
+      "nloc": 27,
+      "complexity": 5
+    },
+    {
+      "path": "src/lightning_blackjack/app.rs",
+      "name": "handle_key",
+      "line": 346,
+      "end": 351,
+      "physical_lines": 6,
+      "nloc": 6,
+      "complexity": 1
+    },
+    {
+      "path": "src/lightning_blackjack/app.rs",
+      "name": "sync_carry",
+      "line": 355,
+      "end": 384,
+      "physical_lines": 30,
+      "nloc": 30,
+      "complexity": 9
+    },
+    {
+      "path": "src/lightning_blackjack/app.rs",
+      "name": "tick",
+      "line": 527,
+      "end": 546,
+      "physical_lines": 20,
+      "nloc": 20,
+      "complexity": 5
+    },
+    {
+      "path": "src/lightning_blackjack/app.rs",
+      "name": "render",
+      "line": 547,
+      "end": 562,
+      "physical_lines": 16,
+      "nloc": 16,
+      "complexity": 3
+    },
+    {
+      "path": "src/lightning_blackjack/board.rs",
+      "name": "offers",
+      "line": 15,
+      "end": 81,
+      "physical_lines": 67,
+      "nloc": 67,
+      "complexity": 11
+    },
+    {
+      "path": "src/lightning_blackjack/rules.rs",
+      "name": "new",
+      "line": 77,
+      "end": 95,
+      "physical_lines": 19,
+      "nloc": 19,
+      "complexity": 1
+    },
+    {
+      "path": "src/lightning_blackjack/rules.rs",
+      "name": "pending_offer",
+      "line": 108,
+      "end": 118,
+      "physical_lines": 11,
+      "nloc": 11,
+      "complexity": 3
+    },
+    {
+      "path": "src/lightning_blackjack/rules.rs",
+      "name": "publish_offer",
+      "line": 120,
+      "end": 123,
+      "physical_lines": 4,
+      "nloc": 4,
+      "complexity": 1
+    },
+    {
+      "path": "src/lightning_blackjack/rules.rs",
+      "name": "freeze",
+      "line": 125,
+      "end": 132,
+      "physical_lines": 8,
+      "nloc": 8,
+      "complexity": 1
+    },
+    {
+      "path": "src/lightning_blackjack/rules.rs",
+      "name": "forfeit",
+      "line": 134,
+      "end": 138,
+      "physical_lines": 5,
+      "nloc": 5,
+      "complexity": 1
+    },
+    {
+      "path": "src/lightning_blackjack/rules.rs",
+      "name": "boost",
+      "line": 142,
+      "end": 150,
+      "physical_lines": 9,
+      "nloc": 9,
+      "complexity": 1
+    },
+    {
+      "path": "src/lightning_blackjack/rules.rs",
+      "name": "settle",
+      "line": 154,
+      "end": 193,
+      "physical_lines": 40,
+      "nloc": 40,
+      "complexity": 6
+    },
+    {
+      "path": "src/lightning_blackjack/strategy.rs",
+      "name": "advise",
+      "line": 270,
+      "end": 306,
+      "physical_lines": 37,
+      "nloc": 37,
+      "complexity": 11
+    },
+    {
+      "path": "src/lightning_blackjack/ui.rs",
+      "name": "overlays",
+      "line": 480,
+      "end": 527,
+      "physical_lines": 48,
+      "nloc": 48,
+      "complexity": 5
+    },
+    {
+      "path": "tests/blackjack.rs",
+      "name": "quote_ceiling",
+      "line": 1534,
+      "end": 1558,
+      "physical_lines": 25,
+      "nloc": 25,
+      "complexity": 2
+    },
+    {
+      "path": "tests/economy_custody.rs",
+      "name": "mutate",
+      "line": 1365,
+      "end": 1395,
+      "physical_lines": 31,
+      "nloc": 31,
+      "complexity": 21
+    },
+    {
+      "path": "tests/economy_quotes.rs",
+      "name": "table_for",
+      "line": 38,
+      "end": 54,
+      "physical_lines": 17,
+      "nloc": 17,
+      "complexity": 5
+    },
+    {
+      "path": "tests/economy_quotes.rs",
+      "name": "every_active_law_row_is_reached_by_some_enabled_wager",
+      "line": 125,
+      "end": 157,
+      "physical_lines": 33,
+      "nloc": 33,
+      "complexity": 9
+    },
+    {
+      "path": "tests/lightning_blackjack.rs",
+      "name": "first_play_guide_completes_skips_reopens_and_never_places_a_live_bet",
+      "line": 30,
+      "end": 671,
+      "physical_lines": 642,
+      "nloc": 642,
+      "complexity": 5
+    },
+    {
+      "path": "tests/lightning_blackjack_economics.rs",
+      "name": "v1_model",
+      "line": 30,
+      "end": 32,
+      "physical_lines": 3,
+      "nloc": 3,
+      "complexity": 1
+    },
+    {
+      "path": "tests/lightning_blackjack_economics.rs",
+      "name": "retained_model_output_matches_rust_constants",
+      "line": 68,
+      "end": 111,
+      "physical_lines": 44,
+      "nloc": 44,
+      "complexity": 2
+    },
+    {
+      "path": "tests/lightning_blackjack_economics.rs",
+      "name": "hint_continuation_values_match_the_model",
+      "line": 304,
+      "end": 317,
+      "physical_lines": 14,
+      "nloc": 14,
+      "complexity": 2
+    },
+    {
+      "path": "tests/lightning_blackjack_economics.rs",
+      "name": "cards_in_play",
+      "line": 319,
+      "end": 327,
+      "physical_lines": 9,
+      "nloc": 9,
+      "complexity": 1
+    },
+    {
+      "path": "tests/lightning_blackjack_economics.rs",
+      "name": "every_round_is_dealt_from_a_fresh_eight_deck_shoe",
+      "line": 332,
+      "end": 356,
+      "physical_lines": 25,
+      "nloc": 25,
+      "complexity": 4
+    },
+    {
+      "path": "tests/lightning_blackjack_economics.rs",
+      "name": "certificate_room",
+      "line": 1157,
+      "end": 1182,
+      "physical_lines": 26,
+      "nloc": 26,
+      "complexity": 4
+    },
+    {
+      "path": "tests/lightning_blackjack_economics.rs",
+      "name": "chain_room",
+      "line": 1184,
+      "end": 1189,
+      "physical_lines": 6,
+      "nloc": 6,
+      "complexity": 2
+    },
+    {
+      "path": "tests/lightning_blackjack_economics.rs",
+      "name": "potential_moments",
+      "line": 1192,
+      "end": 1223,
+      "physical_lines": 32,
+      "nloc": 32,
+      "complexity": 2
+    },
+    {
+      "path": "tests/lightning_blackjack_economics.rs",
+      "name": "a5_variance_bounds_rational_gain_rounding_with_partial_eligibility",
+      "line": 1226,
+      "end": 1294,
+      "physical_lines": 69,
+      "nloc": 63,
+      "complexity": 2
+    },
+    {
+      "path": "tests/lightning_blackjack_economics.rs",
+      "name": "a5_variance_reserves_probability_residual_at_the_largest_squared_endpoint",
+      "line": 1297,
+      "end": 1349,
+      "physical_lines": 53,
+      "nloc": 50,
+      "complexity": 1
+    },
+    {
+      "path": "tests/lightning_blackjack_economics.rs",
+      "name": "hourly_buffer_uses_the_drawn_carrys_potential_adjusted_law",
+      "line": 1352,
+      "end": 1430,
+      "physical_lines": 79,
+      "nloc": 77,
+      "complexity": 5
+    },
+    {
+      "path": "tests/lightning_blackjack_economics.rs",
+      "name": "assert_room",
+      "line": 1434,
+      "end": 1440,
+      "physical_lines": 7,
+      "nloc": 7,
+      "complexity": 2
+    },
+    {
+      "path": "tests/lightning_blackjack_economics.rs",
+      "name": "a6_room",
+      "line": 1442,
+      "end": 1447,
+      "physical_lines": 6,
+      "nloc": 6,
+      "complexity": 2
+    },
+    {
+      "path": "tests/lightning_blackjack_economics.rs",
+      "name": "fee_round_certifies_every_reachable_successor_before_selling_the_chain",
+      "line": 1450,
+      "end": 1463,
+      "physical_lines": 14,
+      "nloc": 14,
+      "complexity": 1
+    },
+    {
+      "path": "tests/lightning_blackjack_economics.rs",
+      "name": "many_identities_cannot_grow_reserved_exposure_through_paid_successors_after_shrink",
+      "line": 1466,
+      "end": 1539,
+      "physical_lines": 74,
+      "nloc": 74,
+      "complexity": 4
+    },
+    {
+      "path": "tests/lightning_blackjack_economics.rs",
+      "name": "duplicate_draw_cannot_consume_a_fresh_fee_or_a_paid_carry",
+      "line": 1542,
+      "end": 1612,
+      "physical_lines": 71,
+      "nloc": 71,
+      "complexity": 2
+    },
+    {
+      "path": "tests/lightning_blackjack_economics.rs",
+      "name": "lightning_draw_identity_cannot_be_shared_with_another_game_in_either_order",
+      "line": 1615,
+      "end": 1673,
+      "physical_lines": 59,
+      "nloc": 59,
+      "complexity": 1
+    },
+    {
+      "path": "tests/lightning_blackjack_economics.rs",
+      "name": "a6_prices_each_round_on_its_potential_adjusted_gain",
+      "line": 1676,
+      "end": 1703,
+      "physical_lines": 28,
+      "nloc": 28,
+      "complexity": 1
+    },
+    {
+      "path": "tests/lightning_blackjack_economics.rs",
+      "name": "a_carry_redeemed_in_its_last_epoch_is_pre_admitted_after_k_shrinks",
+      "line": 1706,
+      "end": 1768,
+      "physical_lines": 63,
+      "nloc": 63,
+      "complexity": 1
+    },
+    {
+      "path": "tests/lightning_blackjack_economics.rs",
+      "name": "a_main_above_the_carry_limit_goes_through_admission",
+      "line": 1771,
+      "end": 1783,
+      "physical_lines": 13,
+      "nloc": 13,
+      "complexity": 1
+    },
+    {
+      "path": "tests/lightning_blackjack_economics.rs",
+      "name": "a_quote_must_name_the_accounts_open_carry",
+      "line": 1786,
+      "end": 1807,
+      "physical_lines": 22,
+      "nloc": 22,
+      "complexity": 2
+    },
+    {
+      "path": "tests/lightning_blackjack_economics.rs",
+      "name": "only_an_offered_carry_of_a_lightning_round_is_booked",
+      "line": 1810,
+      "end": 1822,
+      "physical_lines": 13,
+      "nloc": 13,
+      "complexity": 1
+    },
+    {
+      "path": "tests/lightning_blackjack_economics.rs",
+      "name": "one_account_cannot_overlap_fresh_or_paid_lightning_rounds",
+      "line": 1825,
+      "end": 1850,
+      "physical_lines": 26,
+      "nloc": 26,
+      "complexity": 3
+    },
+    {
+      "path": "tests/lightning_blackjack_economics.rs",
+      "name": "replay_rejects_overlapping_main_before_it_can_create_an_overwriting_carry",
+      "line": 1853,
+      "end": 1873,
+      "physical_lines": 21,
+      "nloc": 21,
+      "complexity": 1
+    },
+    {
+      "path": "tests/lightning_blackjack_economics.rs",
+      "name": "pending_redemption_holds_payable_through_healthy_close_and_void",
+      "line": 1876,
+      "end": 1901,
+      "physical_lines": 26,
+      "nloc": 26,
+      "complexity": 1
+    },
+    {
+      "path": "tests/lightning_blackjack_economics.rs",
+      "name": "pending_redemption_past_expiry_releases_exactly_once_on_settle_or_void",
+      "line": 1904,
+      "end": 1944,
+      "physical_lines": 41,
+      "nloc": 41,
+      "complexity": 4
+    },
+    {
+      "path": "tests/lightning_blackjack_economics.rs",
+      "name": "voiding_after_the_carrys_life_cannot_reopen_an_expired_liability",
+      "line": 1947,
+      "end": 1958,
+      "physical_lines": 12,
+      "nloc": 12,
+      "complexity": 1
+    },
+    {
+      "path": "tests/lightning_blackjack_economics.rs",
+      "name": "a_void_gives_back_the_carry_its_main_redeemed",
+      "line": 1961,
+      "end": 1971,
+      "physical_lines": 11,
+      "nloc": 11,
+      "complexity": 1
+    },
+    {
+      "path": "tests/lightning_blackjack_economics.rs",
+      "name": "replay",
+      "line": 1973,
+      "end": 1982,
+      "physical_lines": 10,
+      "nloc": 10,
+      "complexity": 2
+    },
+    {
+      "path": "tests/lightning_blackjack_economics.rs",
+      "name": "refusal",
+      "line": 1985,
+      "end": 1997,
+      "physical_lines": 13,
+      "nloc": 13,
+      "complexity": 2
+    },
+    {
+      "path": "tests/lightning_blackjack_economics.rs",
+      "name": "journal_refuses_an_understated_or_unknown_carry_liability",
+      "line": 2000,
+      "end": 2017,
+      "physical_lines": 18,
+      "nloc": 18,
+      "complexity": 2
+    },
+    {
+      "path": "tests/lightning_blackjack_economics.rs",
+      "name": "the_ledger_books_a_carry_once_and_forfeits_it_only_at_its_last_close",
+      "line": 2020,
+      "end": 2063,
+      "physical_lines": 44,
+      "nloc": 44,
+      "complexity": 1
+    },
+    {
+      "path": "tests/lightning_blackjack_economics.rs",
+      "name": "a_won_round_books_its_carry_and_the_next_main_redeems_it",
+      "line": 670,
+      "end": 2064,
+      "physical_lines": 1395,
+      "nloc": 534,
+      "complexity": 1
+    }
+  ],
+  "over_limit": [
+    {
+      "path": "crates/edge-math/src/law.rs",
+      "name": "cumulant_with",
+      "line": 123,
+      "end": 147,
+      "physical_lines": 25,
+      "nloc": 25,
+      "complexity": 11
+    },
+    {
+      "path": "src/blackjack/economy.rs",
+      "name": "category",
+      "line": 34,
+      "end": 51,
+      "physical_lines": 18,
+      "nloc": 18,
+      "complexity": 11
+    },
+    {
+      "path": "src/blackjack/rules.rs",
+      "name": "deal",
+      "line": 393,
+      "end": 433,
+      "physical_lines": 41,
+      "nloc": 41,
+      "complexity": 12
+    },
+    {
+      "path": "src/economy/admission/draw.rs",
+      "name": "carry_range",
+      "line": 110,
+      "end": 129,
+      "physical_lines": 20,
+      "nloc": 20,
+      "complexity": 10
+    },
+    {
+      "path": "src/economy/admission/mod.rs",
+      "name": "precheck",
+      "line": 140,
+      "end": 185,
+      "physical_lines": 46,
+      "nloc": 46,
+      "complexity": 9
+    },
+    {
+      "path": "src/economy/admission/mod.rs",
+      "name": "admit",
+      "line": 284,
+      "end": 323,
+      "physical_lines": 40,
+      "nloc": 40,
+      "complexity": 12
+    },
+    {
+      "path": "src/economy/journal/books.rs",
+      "name": "accept",
+      "line": 130,
+      "end": 184,
+      "physical_lines": 55,
+      "nloc": 55,
+      "complexity": 13
+    },
+    {
+      "path": "src/economy/journal/books.rs",
+      "name": "void",
+      "line": 303,
+      "end": 337,
+      "physical_lines": 35,
+      "nloc": 35,
+      "complexity": 12
+    },
+    {
+      "path": "src/economy/journal/buffer.rs",
+      "name": "of_terms",
+      "line": 126,
+      "end": 144,
+      "physical_lines": 19,
+      "nloc": 19,
+      "complexity": 10
+    },
+    {
+      "path": "src/economy/journal/buffer.rs",
+      "name": "of_terms",
+      "line": 170,
+      "end": 213,
+      "physical_lines": 44,
+      "nloc": 44,
+      "complexity": 11
+    },
+    {
+      "path": "src/economy/journal/carries.rs",
+      "name": "check_fee_round",
+      "line": 40,
+      "end": 71,
+      "physical_lines": 32,
+      "nloc": 32,
+      "complexity": 9
+    },
+    {
+      "path": "src/economy/journal/carries.rs",
+      "name": "book_carry",
+      "line": 73,
+      "end": 113,
+      "physical_lines": 41,
+      "nloc": 41,
+      "complexity": 13
+    },
+    {
+      "path": "src/economy/journal/custody.rs",
+      "name": "check_close",
+      "line": 464,
+      "end": 493,
+      "physical_lines": 30,
+      "nloc": 30,
+      "complexity": 13
+    },
+    {
+      "path": "src/economy/journal/events.rs",
+      "name": "kind",
+      "line": 466,
+      "end": 491,
+      "physical_lines": 26,
+      "nloc": 26,
+      "complexity": 22
+    },
+    {
+      "path": "src/economy/journal/ledger.rs",
+      "name": "apply",
+      "line": 448,
+      "end": 473,
+      "physical_lines": 26,
+      "nloc": 26,
+      "complexity": 22
+    },
+    {
+      "path": "src/economy/owner/books.rs",
+      "name": "settle_carrying",
+      "line": 276,
+      "end": 309,
+      "physical_lines": 34,
+      "nloc": 34,
+      "complexity": 14
+    },
+    {
+      "path": "src/economy/quote/book.rs",
+      "name": "assemble",
+      "line": 230,
+      "end": 302,
+      "physical_lines": 73,
+      "nloc": 73,
+      "complexity": 22
+    },
+    {
+      "path": "src/economy/quote/carry.rs",
+      "name": "parse_potentials",
+      "line": 186,
+      "end": 200,
+      "physical_lines": 15,
+      "nloc": 15,
+      "complexity": 9
+    },
+    {
+      "path": "src/economy/quote/carry.rs",
+      "name": "parse_row",
+      "line": 202,
+      "end": 212,
+      "physical_lines": 11,
+      "nloc": 11,
+      "complexity": 9
+    },
+    {
+      "path": "src/economy/quote/carry.rs",
+      "name": "parse_laws",
+      "line": 214,
+      "end": 234,
+      "physical_lines": 21,
+      "nloc": 21,
+      "complexity": 9
+    },
+    {
+      "path": "src/economy/quote/carry.rs",
+      "name": "parse",
+      "line": 258,
+      "end": 279,
+      "physical_lines": 22,
+      "nloc": 22,
+      "complexity": 12
+    },
+    {
+      "path": "src/economy/quote/carry.rs",
+      "name": "risk_law",
+      "line": 353,
+      "end": 380,
+      "physical_lines": 28,
+      "nloc": 24,
+      "complexity": 11
+    },
+    {
+      "path": "src/economy/quote/carry.rs",
+      "name": "house_law_fixed",
+      "line": 402,
+      "end": 435,
+      "physical_lines": 34,
+      "nloc": 34,
+      "complexity": 9
+    },
+    {
+      "path": "src/economy/quote/carry.rs",
+      "name": "second_moment_up",
+      "line": 441,
+      "end": 462,
+      "physical_lines": 22,
+      "nloc": 22,
+      "complexity": 12
+    },
+    {
+      "path": "src/economy/quote/carry.rs",
+      "name": "house_gain",
+      "line": 489,
+      "end": 507,
+      "physical_lines": 19,
+      "nloc": 19,
+      "complexity": 12
+    },
+    {
+      "path": "src/economy/quote/games.rs",
+      "name": "model_id",
+      "line": 42,
+      "end": 56,
+      "physical_lines": 15,
+      "nloc": 15,
+      "complexity": 11
+    },
+    {
+      "path": "src/economy/quote/registry.rs",
+      "name": "from_sources",
+      "line": 354,
+      "end": 372,
+      "physical_lines": 19,
+      "nloc": 19,
+      "complexity": 10
+    },
+    {
+      "path": "src/lightning_blackjack/app.rs",
+      "name": "sync_carry",
+      "line": 355,
+      "end": 384,
+      "physical_lines": 30,
+      "nloc": 30,
+      "complexity": 9
+    },
+    {
+      "path": "src/lightning_blackjack/board.rs",
+      "name": "offers",
+      "line": 15,
+      "end": 81,
+      "physical_lines": 67,
+      "nloc": 67,
+      "complexity": 11
+    },
+    {
+      "path": "src/lightning_blackjack/strategy.rs",
+      "name": "advise",
+      "line": 270,
+      "end": 306,
+      "physical_lines": 37,
+      "nloc": 37,
+      "complexity": 11
+    },
+    {
+      "path": "tests/economy_custody.rs",
+      "name": "mutate",
+      "line": 1365,
+      "end": 1395,
+      "physical_lines": 31,
+      "nloc": 31,
+      "complexity": 21
+    },
+    {
+      "path": "tests/economy_quotes.rs",
+      "name": "every_active_law_row_is_reached_by_some_enabled_wager",
+      "line": 125,
+      "end": 157,
+      "physical_lines": 33,
+      "nloc": 33,
+      "complexity": 9
+    },
+    {
+      "path": "tests/lightning_blackjack.rs",
+      "name": "first_play_guide_completes_skips_reopens_and_never_places_a_live_bet",
+      "line": 30,
+      "end": 671,
+      "physical_lines": 642,
+      "nloc": 642,
+      "complexity": 5
+    },
+    {
+      "path": "tests/lightning_blackjack_economics.rs",
+      "name": "a_won_round_books_its_carry_and_the_next_main_redeems_it",
+      "line": 670,
+      "end": 2064,
+      "physical_lines": 1395,
+      "nloc": 534,
+      "complexity": 1
+    }
+  ],
+  "new_wide_lines": [
+    {
+      "path": "src/economy/owner/mod.rs",
+      "line": 132,
+      "length": 126
+    },
+    {
+      "path": "tests/lightning_blackjack_economics.rs",
+      "line": 1292,
+      "length": 129
+    }
+  ],
+  "tool": "lizard1.24.1; changed functions intersecting git diff HEAD additions"
+}

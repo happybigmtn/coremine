@@ -1,0 +1,57 @@
+{
+  "schema_version": 1,
+  "game_id": "mega-ball",
+  "suite": "tests/mega_ball.rs",
+  "named_test_count": 10,
+  "named_tests": [
+    "ordinary_capture_reconciles_cards_and_loss",
+    "malformed_capture_cannot_claim_replay",
+    "grid_patterns_free_center_and_columns",
+    "contextual_mnemonic_highlights_then_commits",
+    "maximum_book_each_card_accessible_refund_conserved",
+    "normal_and_reduced_final_parity_and_public_prefix",
+    "independent_normal_and_boosted_card_returns_are_not_merged",
+    "unresolved_two_mega_and_boosted_multiple_lines_refuse_settlement",
+    "render_keeps_future_bonus_and_return_private_at_supported_sizes",
+    "delayed_tick_catches_up_and_skip_settles_once"
+  ],
+  "result": "passed-root-reported",
+  "report_provenance": "Root integrator reported all 10 focused Mega Ball tests passing and the final 129-test candidate admitted; child did not run Cargo",
+  "packaged_validation_status": "passed-named-capture-linked-local-slices; full-reference-parity-open",
+  "claim_boundary": "Focused tests and named packaged/process/PTY local slices pass; ordinary browser coverage, full reference parity and engine integration remain partial or deferred",
+  "source_sha256": {
+    "src/mega_ball/app.rs": "64950daf09a577c9ac0e38519e92eb24f45598767655ef57455891a50cd4b138",
+    "src/mega_ball/capture.rs": "07867c0425426e87bd5fe96d9339c7c419d51cd7a2daf682fac8fa0885df78a5",
+    "src/mega_ball/mod.rs": "8dc104011879893720825a7aa4a2dd57212aad32c4dee0f66963d364d24fcc2d",
+    "src/mega_ball/rules.rs": "a6593b86605c637c542e0f9d7d6748c2b85bfd6dc8c1098a5df85fcdd7b73718",
+    "src/mega_ball/ui.rs": "ec0268a696ec135ec838a7c23bb03c557d844c828881f2909aaca2bd87f55a3c"
+  },
+  "test_source_sha256": "7e84ac956dc4355c6385198c118fa0f92e4f78febc58fb40aa728547e3c1de0c",
+  "compact_visual_preview": {
+    "status": "passed-cards-money-impact-hold-and-single-line-keyboard-footer-readable",
+    "evidence_class": "synthetic-local-built-binary-preview",
+    "size": "64x22",
+    "theme": "retro",
+    "seed": 42,
+    "times_ms": [
+      11250,
+      11850
+    ],
+    "binary_sha256": "32cda6a4508dc4665038c07e67d25f352760ca3b8308bb258f0bdd4fd5982825",
+    "artifacts": [
+      {
+        "path": "/tmp/mega-final.svg",
+        "sha256": "8ba4b4c859b04b04a5b1e649e9fba80c86542510693be19a5d33997666d7384a"
+      },
+      {
+        "path": "/tmp/mega-final-settled.svg",
+        "sha256": "1297c733922fd54a9d35b36bc667d3594fadb62929bf813aaaa23cdd7d430512"
+      }
+    ],
+    "review": "/tmp/mega-final-visual-review.md",
+    "boundary": "Two deterministic local snapshot frames; packaged admission is separately recorded in games/validation/index.json; no ordinary-capture or full-parity closure",
+    "binary_hash_before_after_identical": true
+  },
+  "packaged_validation_index": "games/validation/index.json",
+  "candidate_binary_sha256": "32cda6a4508dc4665038c07e67d25f352760ca3b8308bb258f0bdd4fd5982825"
+}

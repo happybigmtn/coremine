@@ -1,0 +1,273 @@
+{
+  "schema_version": 1,
+  "game_id": "baccarat",
+  "git_state": "Qualified additional fixture; committed input binding follows",
+  "binary_sha256": "7ce25bc9ad88d5254a4b64de647b7fc7e5bec7733f154a8b68bc38b62cd6f628",
+  "source_and_tests_digest": "22c55823753971d59fe473e39e0a4cfcc9e7fc8ccf1c23f3416c0684d0b7bbad",
+  "guarded_input_count": 337,
+  "production_code_changed": false,
+  "predecessor_331_guarded_files_unchanged": true,
+  "same_executable_as_predecessor": true,
+  "source_index": {
+    "path": "games/validation/catalog-comparison/baccarat-g-four-target-evidence.json",
+    "sha256": "cafae408fec9b8d6f6441efa4ee89fc0d492ec38106a20d19c9a8cce32245a23"
+  },
+  "fixture": {
+    "path": "games/baccarat/fixtures/ordinary-no-commission-four-target-2a68c59a.json",
+    "sha256": "1682b159bdfde704219ceab09f871050bb90f6cf6c18bfe06571ac37f6f5138c"
+  },
+  "tests": {
+    "named_passes": 290,
+    "strict_all_target_clippy": "pass",
+    "locked_offline_build": "pass"
+  },
+  "native": {
+    "new_REA_processes": 4,
+    "new_semantic_checks": 26,
+    "new_SGR_readbacks": 14,
+    "unchanged_binary_predecessor_REA_processes": 28,
+    "unchanged_binary_predecessor_checks": 149,
+    "same_binary_kernel_TTY_cases": 48
+  },
+  "completion_states": {
+    "capture": "Independent G34/214 source cases verified,180open; new four-wager fresh hand and actual full Repeat/Undo. Other variants remain independent.",
+    "specification": "Four-wager journey/receipts and observed collection mapped; denomination selection, source timing/camera/collection and other branches open.",
+    "terminal_validation": "290tests,4newREAprocesses/26checks/14SGR plus28retained unchanged-binary journeys/149checks and48same-binary kernelTTY cases; full fidelity open.",
+    "engine_integration": "Deferred; no PaperRNG, EDGE or production/onchain changes."
+  },
+  "mapping": "../../../docs/baccarat-four-target.md",
+  "review": {
+    "path": "games/validation/catalog-comparison/baccarat-g-four-target-review.json",
+    "sha256": "b011187ac9c732f3b530a1c0e7c43dd561f0cf51c9601bf9b46eaa47e44520d3"
+  },
+  "retained_artifacts": [
+    {
+      "path": "research/evidence/terminal/baccarat-four-target-v1/actual-color-cells-132-normal-public.json",
+      "sha256": "5e5e3fc69377368b08885ee572735deae7cf6b855fb747da6c998d684b89a992"
+    },
+    {
+      "path": "research/evidence/terminal/baccarat-four-target-v1/actual-color-cells-132-normal-public.png",
+      "sha256": "a57dbb13fed9bba235286a0fa4a3e6f440b1deb68b3db40506618b5692388c71"
+    },
+    {
+      "path": "research/evidence/terminal/baccarat-four-target-v1/actual-color-cells-132-normal-receipt.json",
+      "sha256": "0ac646e0b49ed48e3160904e7f1131fa2e7fd5403fad139d1673cf628b8059b6"
+    },
+    {
+      "path": "research/evidence/terminal/baccarat-four-target-v1/actual-color-cells-132-normal-receipt.png",
+      "sha256": "78d68d78b08fc6235489a1aa6acf8333251ebec7fdd89dfc9794a6e60af0951f"
+    },
+    {
+      "path": "research/evidence/terminal/baccarat-four-target-v1/actual-color-cells-132-normal-settled.json",
+      "sha256": "7d8418856b73884577221e552ba24ca0565379ce8cf611c06bc57e3149bb9add"
+    },
+    {
+      "path": "research/evidence/terminal/baccarat-four-target-v1/actual-color-cells-132-normal-settled.png",
+      "sha256": "c2fbfd72293943e0485dcceff9f30851b9193f1e299f9a99cef74d82680515c8"
+    },
+    {
+      "path": "research/evidence/terminal/baccarat-four-target-v1/actual-color-cells-132-normal-stake.json",
+      "sha256": "f3bb51da8595a2cecb0708730e39d82086caa6e0772a6ba239920a21fcc8bfb9"
+    },
+    {
+      "path": "research/evidence/terminal/baccarat-four-target-v1/actual-color-cells-132-normal-stake.png",
+      "sha256": "8f36eefcff115c4aace1aa8ad8ef3377dc5886d33ef5eac7f7c26a1883bcf2c1"
+    },
+    {
+      "path": "research/evidence/terminal/baccarat-four-target-v1/actual-color-cells-132-reduced-receipt.json",
+      "sha256": "479981360bdcffb1792213f49397982b011e4799067b87817dc9aec2aa43d638"
+    },
+    {
+      "path": "research/evidence/terminal/baccarat-four-target-v1/actual-color-cells-132-reduced-receipt.png",
+      "sha256": "78d68d78b08fc6235489a1aa6acf8333251ebec7fdd89dfc9794a6e60af0951f"
+    },
+    {
+      "path": "research/evidence/terminal/baccarat-four-target-v1/actual-color-cells-132-reduced-settled.json",
+      "sha256": "caf434997697b82bbc3230c88419dfd12bc8b1e9fed3e15a44ba0b7f8552bdbf"
+    },
+    {
+      "path": "research/evidence/terminal/baccarat-four-target-v1/actual-color-cells-132-reduced-settled.png",
+      "sha256": "c2fbfd72293943e0485dcceff9f30851b9193f1e299f9a99cef74d82680515c8"
+    },
+    {
+      "path": "research/evidence/terminal/baccarat-four-target-v1/actual-color-cells-132-reduced-stake.json",
+      "sha256": "8ed91d61ba7c01b56055909fe9804653470bb13d0a674da98c9230f8547ea821"
+    },
+    {
+      "path": "research/evidence/terminal/baccarat-four-target-v1/actual-color-cells-132-reduced-stake.png",
+      "sha256": "8f36eefcff115c4aace1aa8ad8ef3377dc5886d33ef5eac7f7c26a1883bcf2c1"
+    },
+    {
+      "path": "research/evidence/terminal/baccarat-four-target-v1/actual-color-cells-64-normal-public.json",
+      "sha256": "020178bffe393db9d70ea7b8f91ba55933de9d0f4baf04b3e798d2aa28202d23"
+    },
+    {
+      "path": "research/evidence/terminal/baccarat-four-target-v1/actual-color-cells-64-normal-public.png",
+      "sha256": "9299022685eb480e6c4a701e7d6c7634758963aeb8c136799bebbe4cd96b6314"
+    },
+    {
+      "path": "research/evidence/terminal/baccarat-four-target-v1/actual-color-cells-64-normal-receipt.json",
+      "sha256": "75835a52f4758b8bc35329448b9290f6828b530e02f20651ab769632af922054"
+    },
+    {
+      "path": "research/evidence/terminal/baccarat-four-target-v1/actual-color-cells-64-normal-receipt.png",
+      "sha256": "6ecac6c4a36183d177565218c35a61a5fff03c90a839005a4f3d28ab6b352128"
+    },
+    {
+      "path": "research/evidence/terminal/baccarat-four-target-v1/actual-color-cells-64-normal-settled.json",
+      "sha256": "81ceea8f9cd62679c4ccc20a3e855bffff849f2bacd0424f92d3a81ea1dcf28f"
+    },
+    {
+      "path": "research/evidence/terminal/baccarat-four-target-v1/actual-color-cells-64-normal-settled.png",
+      "sha256": "13c6358858486cd86f0abee3ef2d720163d8d10293f6c05558a8dcb9a84ec661"
+    },
+    {
+      "path": "research/evidence/terminal/baccarat-four-target-v1/actual-color-cells-64-normal-stake.json",
+      "sha256": "46c64ae7e7c7bd0f151f49a889f6abd70794774b782c851e0c88405a5f90e3fe"
+    },
+    {
+      "path": "research/evidence/terminal/baccarat-four-target-v1/actual-color-cells-64-normal-stake.png",
+      "sha256": "0f8d8f237b6b1641bebd6328174a8c31e3897e1d307c31d9e324bc14c5a35d20"
+    },
+    {
+      "path": "research/evidence/terminal/baccarat-four-target-v1/actual-color-cells-64-reduced-receipt.json",
+      "sha256": "4371050d1a787e9d3b101e0ef36b73717c27bb54352ba9c5a6d7c5fdf4b1a96a"
+    },
+    {
+      "path": "research/evidence/terminal/baccarat-four-target-v1/actual-color-cells-64-reduced-receipt.png",
+      "sha256": "6ecac6c4a36183d177565218c35a61a5fff03c90a839005a4f3d28ab6b352128"
+    },
+    {
+      "path": "research/evidence/terminal/baccarat-four-target-v1/actual-color-cells-64-reduced-settled.json",
+      "sha256": "b8cd2455ed39993a9cdf05fb03aa36056e6e720e4bbedaa945cc634f32db5c06"
+    },
+    {
+      "path": "research/evidence/terminal/baccarat-four-target-v1/actual-color-cells-64-reduced-settled.png",
+      "sha256": "13c6358858486cd86f0abee3ef2d720163d8d10293f6c05558a8dcb9a84ec661"
+    },
+    {
+      "path": "research/evidence/terminal/baccarat-four-target-v1/actual-color-cells-64-reduced-stake.json",
+      "sha256": "69d1e03a7a39f78ed4fc8bd9c05db52fdccdcc9675a812e3b76e28476e8987ab"
+    },
+    {
+      "path": "research/evidence/terminal/baccarat-four-target-v1/actual-color-cells-64-reduced-stake.png",
+      "sha256": "0f8d8f237b6b1641bebd6328174a8c31e3897e1d307c31d9e324bc14c5a35d20"
+    },
+    {
+      "path": "research/evidence/terminal/baccarat-four-target-v1/candidate-before.json",
+      "sha256": "fcb3b90e5ad4e055707e14a00bafcbf3cf27c94da90805333e9e5d4132719129"
+    },
+    {
+      "path": "research/evidence/terminal/baccarat-four-target-v1/capture.py",
+      "sha256": "90562780ef9d6dbed17b26404fdf6f6aaa2a6ae679dd1c2e6ae3c51edf0d5103"
+    },
+    {
+      "path": "research/evidence/terminal/baccarat-four-target-v1/cargo-build.log",
+      "sha256": "a11a1de8037a032bda7e33f88e31dc898d0129cfe94956add639cd289d2ce985"
+    },
+    {
+      "path": "research/evidence/terminal/baccarat-four-target-v1/cargo-clippy.log",
+      "sha256": "7f8f5a8fb43e41ab85319eb86f16817519b430e09e18940a530c998778938553"
+    },
+    {
+      "path": "research/evidence/terminal/baccarat-four-target-v1/cargo-test.log",
+      "sha256": "82595530bcc6fa8d9cafdce7938a5dfdac8dfc7fc8e57096e8704a2d05b5e67e"
+    },
+    {
+      "path": "research/evidence/terminal/baccarat-four-target-v1/color-verifier.log",
+      "sha256": "cfaee9d68345d543bc425f97c226ce8d41f7d6e3e6b248be9ba4965d5856f16a"
+    },
+    {
+      "path": "research/evidence/terminal/baccarat-four-target-v1/commands.json",
+      "sha256": "7d84507d506f3dd86f561713f2145610c399141a91982d3f7bfe811c4f085293"
+    },
+    {
+      "path": "research/evidence/terminal/baccarat-four-target-v1/draw_boundaries.py",
+      "sha256": "a46276ba4c7a7ee61de0b16f0c769a4aaaac9cff15ea24ddddc8641821527246"
+    },
+    {
+      "path": "research/evidence/terminal/baccarat-four-target-v1/failed-chip-mnemonic-test.log",
+      "sha256": "edd6ad41b2602248eb792aff453829a012d756ef16965f15fc00fb6dbc71f793"
+    },
+    {
+      "path": "research/evidence/terminal/baccarat-four-target-v1/first-color-verifier.log",
+      "sha256": "2b4ae3018e5f288a5ee2fe0c0f7e12bbbbbcd61e22a884a9d37d732ca04f7c39"
+    },
+    {
+      "path": "research/evidence/terminal/baccarat-four-target-v1/focused-test.log",
+      "sha256": "46264caad2ba1c0617462989541e4cd1c0d7d16ffaf205970dacb1bb595a5b3e"
+    },
+    {
+      "path": "research/evidence/terminal/baccarat-four-target-v1/historical-current-index.json",
+      "sha256": "8e9d5adac8e1f00bed740cc1aad9c51a744f53994dc85971f81fa2100ee9f05a"
+    },
+    {
+      "path": "research/evidence/terminal/baccarat-four-target-v1/inputs-before.json",
+      "sha256": "db84a1cf33793462f774d48e91db4df328c7c95ecd0e6fb71c298a12efee5773"
+    },
+    {
+      "path": "research/evidence/terminal/baccarat-four-target-v1/native-baccarat-g-four-target-132-normal.command.log",
+      "sha256": "66bd9bbc88ec22e61d7e7742282e0a8b5f7e298f2a018402bfa6a688de02b01a"
+    },
+    {
+      "path": "research/evidence/terminal/baccarat-four-target-v1/native-baccarat-g-four-target-132-normal.json",
+      "sha256": "1a9c0c90a14981cc78e37fc0904153f50fb2ad7cda1f7f912197f04f57b26047"
+    },
+    {
+      "path": "research/evidence/terminal/baccarat-four-target-v1/native-baccarat-g-four-target-132-reduced.command.log",
+      "sha256": "d766ac56ce78bc1076c26e06358be4b661ee22ae2ff77c6201fb214079265799"
+    },
+    {
+      "path": "research/evidence/terminal/baccarat-four-target-v1/native-baccarat-g-four-target-132-reduced.json",
+      "sha256": "e3849ddb35d379e887a219277cce5e2be6e1fc8493da074a6eaa01811a233b31"
+    },
+    {
+      "path": "research/evidence/terminal/baccarat-four-target-v1/native-baccarat-g-four-target-64-normal.command.log",
+      "sha256": "e6e9740e02fa8f7c59d9f28b04a47bb9644498d6b502ea55b4e190346aef247c"
+    },
+    {
+      "path": "research/evidence/terminal/baccarat-four-target-v1/native-baccarat-g-four-target-64-normal.json",
+      "sha256": "ad7659dbacf92712badcd6728ecf2377a8363398aa4e9c49f05962eee35c54aa"
+    },
+    {
+      "path": "research/evidence/terminal/baccarat-four-target-v1/native-baccarat-g-four-target-64-reduced.command.log",
+      "sha256": "178385b90a0c48d527827865b42178942f2da2bf1d8c8f0eff3d28aee3af5cb0"
+    },
+    {
+      "path": "research/evidence/terminal/baccarat-four-target-v1/native-baccarat-g-four-target-64-reduced.json",
+      "sha256": "9e0ed720b496805dcb50de12c75b7129df22085b6ee68d5b6ade59b6d896c63a"
+    },
+    {
+      "path": "research/evidence/terminal/baccarat-four-target-v1/native-color-readback.json",
+      "sha256": "6864deb90590566973f645b588aea990dcb03cdf3bc067492b511efdb7691f09"
+    },
+    {
+      "path": "research/evidence/terminal/baccarat-four-target-v1/process-commands.json",
+      "sha256": "1f69fa4babee17e8261331ce84088ab7b7dcd6581391cbfb2bfff6a7e786c2d0"
+    },
+    {
+      "path": "research/evidence/terminal/baccarat-four-target-v1/publish.py",
+      "sha256": "f1c7adf197c1675830427ed65bd8842c5e839c6e32ca0e40c33ccf4b406fe73a"
+    },
+    {
+      "path": "research/evidence/terminal/baccarat-four-target-v1/read-colors.mjs",
+      "sha256": "aeac76170908b3da9de78c672c9881247779885b5dcb1789b558676dcd621384"
+    },
+    {
+      "path": "research/evidence/terminal/baccarat-four-target-v1/regression-admission.json",
+      "sha256": "bb63bd064b4291437903f92cc3bd14e35d4fef0d055e3720fb3d32b7d71c833d"
+    },
+    {
+      "path": "research/evidence/terminal/baccarat-four-target-v1/render-cells.py",
+      "sha256": "7406d3cf0a1c9197ecbfd1cb79c896aac76203a09d3da520e9a642b7ad0355f4"
+    },
+    {
+      "path": "research/evidence/terminal/baccarat-four-target-v1/rendered-image-index.json",
+      "sha256": "5f6f0f0bb48acd633285119fd363ea5ba771d5f57e863a1e89ca1c3dcad251f4"
+    },
+    {
+      "path": "research/evidence/terminal/baccarat-four-target-v1/verify.py",
+      "sha256": "9ea2c0f1ae1b155d2dc48c0c84f146fe06e05c880c7a6c0f0bb308e8476f19d7"
+    }
+  ]
+}

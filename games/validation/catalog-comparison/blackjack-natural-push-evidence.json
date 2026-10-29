@@ -1,0 +1,517 @@
+{
+  "schema_version": 1,
+  "evidence_id": "BJ-FIVE-NATURAL-PUSH-16070952-001",
+  "observation_mode": "normal-demo",
+  "source_sha256": "005c511cb1fc6dfca0ba4063770b8fe72565524c3474b5ef43de1b81e035398f",
+  "actual_game_iframe_and_loaded_cdn": true,
+  "attempts": [
+    {
+      "attempt": "blackjack-multiseat-ordinary-v2",
+      "port": 9378,
+      "owned_port_closed": true,
+      "frames_count": 341,
+      "sources_count": 20,
+      "paid_rounds": 1,
+      "driver_exit": 1,
+      "network_dropped": 0,
+      "motion": "no-preference",
+      "frame_sequence_sha256": "5538b9b11e08bfc53dd376046d01a08b52fafbd187bbae34c18b053e86ba5d04",
+      "source_originals": [
+        {
+          "path": "/frontend/evo/r2/js/promotions.e30f678f.js",
+          "sha256": "59b2406635e793f6af8b485ff4fe9965520ec6b533b5041a114ee459f06efccf",
+          "private_file": "research/evidence/catalog-comparison/blackjack-multiseat-ordinary-v2/cdn/59b2406635e793f6af8b485ff4fe9965520ec6b533b5041a114ee459f06efccf.js"
+        },
+        {
+          "path": "/frontend/evo/r2/js/promotions.e30f678f.js",
+          "sha256": "59b2406635e793f6af8b485ff4fe9965520ec6b533b5041a114ee459f06efccf",
+          "private_file": "research/evidence/catalog-comparison/blackjack-multiseat-ordinary-v2/cdn/59b2406635e793f6af8b485ff4fe9965520ec6b533b5041a114ee459f06efccf.js"
+        },
+        {
+          "path": "/frontend/evo/r2/js/vendor.86bf9fe6.js",
+          "sha256": "a57b74f55a170666160f3b7ae0dabebbed974a4420aeace9d5482b7690b5fd43",
+          "private_file": "research/evidence/catalog-comparison/blackjack-multiseat-ordinary-v2/cdn/a57b74f55a170666160f3b7ae0dabebbed974a4420aeace9d5482b7690b5fd43.js"
+        },
+        {
+          "path": "/frontend/evo/r2/js/vendor.86bf9fe6.js",
+          "sha256": "a57b74f55a170666160f3b7ae0dabebbed974a4420aeace9d5482b7690b5fd43",
+          "private_file": "research/evidence/catalog-comparison/blackjack-multiseat-ordinary-v2/cdn/a57b74f55a170666160f3b7ae0dabebbed974a4420aeace9d5482b7690b5fd43.js"
+        },
+        {
+          "path": "/frontend/evo/r2/js/commons.03ff498a.js",
+          "sha256": "0542bf2c99ab5fd345c6ac886261f98dcbc5f05e78babbafff9b019ae05cf2a1",
+          "private_file": "research/evidence/catalog-comparison/blackjack-multiseat-ordinary-v2/cdn/0542bf2c99ab5fd345c6ac886261f98dcbc5f05e78babbafff9b019ae05cf2a1.js"
+        },
+        {
+          "path": "/frontend/evo/r2/js/commons.03ff498a.js",
+          "sha256": "0542bf2c99ab5fd345c6ac886261f98dcbc5f05e78babbafff9b019ae05cf2a1",
+          "private_file": "research/evidence/catalog-comparison/blackjack-multiseat-ordinary-v2/cdn/0542bf2c99ab5fd345c6ac886261f98dcbc5f05e78babbafff9b019ae05cf2a1.js"
+        },
+        {
+          "path": "/frontend/sound-tech/ecas-distribution/provider.3746b8f0.js",
+          "sha256": "3746b8f0ddd6ee878d1855d2ac34d49d0cd39c52f86fcad89e74bc8b22863284",
+          "private_file": "research/evidence/catalog-comparison/blackjack-multiseat-ordinary-v2/cdn/3746b8f0ddd6ee878d1855d2ac34d49d0cd39c52f86fcad89e74bc8b22863284.js"
+        },
+        {
+          "path": "/frontend/evo/r2/js/rngblackja.horizon.16070952.js",
+          "sha256": "005c511cb1fc6dfca0ba4063770b8fe72565524c3474b5ef43de1b81e035398f",
+          "private_file": "research/evidence/catalog-comparison/blackjack-multiseat-ordinary-v2/cdn/005c511cb1fc6dfca0ba4063770b8fe72565524c3474b5ef43de1b81e035398f.js"
+        },
+        {
+          "path": "/frontend/evo/r2/js/commons.rng.632c0937.js",
+          "sha256": "15044f6ee9b2f8d56db11fc868f69f76c5c340d88c4015800bb80a0ef33ac3f8",
+          "private_file": "research/evidence/catalog-comparison/blackjack-multiseat-ordinary-v2/cdn/15044f6ee9b2f8d56db11fc868f69f76c5c340d88c4015800bb80a0ef33ac3f8.js"
+        },
+        {
+          "path": "/frontend/evo/r2/js/263.c844390d.js",
+          "sha256": "c915cd15bcf5b2479ec12de816616f96cc47a98d6fbfaea00f848f49aa3fade2",
+          "private_file": "research/evidence/catalog-comparison/blackjack-multiseat-ordinary-v2/cdn/c915cd15bcf5b2479ec12de816616f96cc47a98d6fbfaea00f848f49aa3fade2.js"
+        },
+        {
+          "path": "/frontend/evo/r2/js/1096.4d4585d1.js",
+          "sha256": "496ed07d44870b30aff48f7c3e50ff2f294053ab3f8ea71d7be6ff79a5737311",
+          "private_file": "research/evidence/catalog-comparison/blackjack-multiseat-ordinary-v2/cdn/496ed07d44870b30aff48f7c3e50ff2f294053ab3f8ea71d7be6ff79a5737311.js"
+        },
+        {
+          "path": "/frontend/evo/r2/js/901.8fae6cd4.js",
+          "sha256": "1402e93a8f697e6785b692ee2edbc88c20af1d5184b6dc583f12445c107dbbdb",
+          "private_file": "research/evidence/catalog-comparison/blackjack-multiseat-ordinary-v2/cdn/1402e93a8f697e6785b692ee2edbc88c20af1d5184b6dc583f12445c107dbbdb.js"
+        },
+        {
+          "path": "/frontend/evo/r2/js/414.495378c5.js",
+          "sha256": "ecdefa3d4522e816fe17649999e41e027d538f7f13f7d7bdb196a81bbb0577a0",
+          "private_file": "research/evidence/catalog-comparison/blackjack-multiseat-ordinary-v2/cdn/ecdefa3d4522e816fe17649999e41e027d538f7f13f7d7bdb196a81bbb0577a0.js"
+        },
+        {
+          "path": "/frontend/evo/r2/js/671.903a66a4.js",
+          "sha256": "84246ae57d48f5228f8c62406103dda823ea2134e745478ca541a2d1f4b8a1aa",
+          "private_file": "research/evidence/catalog-comparison/blackjack-multiseat-ordinary-v2/cdn/84246ae57d48f5228f8c62406103dda823ea2134e745478ca541a2d1f4b8a1aa.js"
+        },
+        {
+          "path": "/frontend/evo/r2/js/484.ab189c7e.js",
+          "sha256": "dcf06950f18076a871abbf3208db17be7b0db6260d52d8223f694cb57b2dbdfa",
+          "private_file": "research/evidence/catalog-comparison/blackjack-multiseat-ordinary-v2/cdn/dcf06950f18076a871abbf3208db17be7b0db6260d52d8223f694cb57b2dbdfa.js"
+        },
+        {
+          "path": "/frontend/evo/r2/js/1107.06233d82.js",
+          "sha256": "ff6feda2e792c6d0c73b6b47d6b955c7a497c26589e55d017582a80ad072fffa",
+          "private_file": "research/evidence/catalog-comparison/blackjack-multiseat-ordinary-v2/cdn/ff6feda2e792c6d0c73b6b47d6b955c7a497c26589e55d017582a80ad072fffa.js"
+        },
+        {
+          "path": "/frontend/evo/r2/js/380.d0ea07a0.js",
+          "sha256": "dd657dbe227ff57951ae3c627c020890c58f30305468297461f56f3f5cd26302",
+          "private_file": "research/evidence/catalog-comparison/blackjack-multiseat-ordinary-v2/cdn/dd657dbe227ff57951ae3c627c020890c58f30305468297461f56f3f5cd26302.js"
+        },
+        {
+          "path": "/frontend/evo/r2/js/495.944ca6a6.js",
+          "sha256": "efd589d111554538af94736a63f1934ca1fb661534ca6cc006eaf7dbca918863",
+          "private_file": "research/evidence/catalog-comparison/blackjack-multiseat-ordinary-v2/cdn/efd589d111554538af94736a63f1934ca1fb661534ca6cc006eaf7dbca918863.js"
+        },
+        {
+          "path": "/frontend/evo/r2/js/174.adf4241d.js",
+          "sha256": "97fe44f0ac8f8d9c956da29cbce3f0451a9ee6904ab7d6b68d921aff23f3ab12",
+          "private_file": "research/evidence/catalog-comparison/blackjack-multiseat-ordinary-v2/cdn/97fe44f0ac8f8d9c956da29cbce3f0451a9ee6904ab7d6b68d921aff23f3ab12.js"
+        },
+        {
+          "path": "/frontend/evo/r2/js/182.10784a39.js",
+          "sha256": "9d12635d3fb7850589d1b963422536b025d8a4eca141647e7fbf55749b3ba3ad",
+          "private_file": "research/evidence/catalog-comparison/blackjack-multiseat-ordinary-v2/cdn/9d12635d3fb7850589d1b963422536b025d8a4eca141647e7fbf55749b3ba3ad.js"
+        }
+      ],
+      "artifacts": [
+        {
+          "private_path": "research/evidence/catalog-comparison/blackjack-multiseat-ordinary-v2/capture-failure.json",
+          "bytes": 56,
+          "sha256": "8e2dc5854c3a07f04ff071b9a179b70d48bbe4d7c3e36c099e8df8260d39d939"
+        },
+        {
+          "private_path": "research/evidence/catalog-comparison/blackjack-multiseat-ordinary-v2/contexts.json",
+          "bytes": 4017,
+          "sha256": "95a461373751e553b37ac2859d0108ba619bb1158692d1b1c08da78670aafa22"
+        },
+        {
+          "private_path": "research/evidence/catalog-comparison/blackjack-multiseat-ordinary-v2/decision-0-1-stand.json",
+          "bytes": 70012,
+          "sha256": "55d85df391447f77d438577fb9542396ba07ca9efd65cefd343881cea91c5825"
+        },
+        {
+          "private_path": "research/evidence/catalog-comparison/blackjack-multiseat-ordinary-v2/decision-0-1-stand.png",
+          "bytes": 649450,
+          "sha256": "3be41f990eecd627723d1a4af67542338ecf3b3dff01c389f1e09d612911c85e"
+        },
+        {
+          "private_path": "research/evidence/catalog-comparison/blackjack-multiseat-ordinary-v2/decision-0-2-stand.json",
+          "bytes": 69923,
+          "sha256": "b734f42f3a84cea40e6c459b8c478c9fe20a571b3b62c0e2cdac65cf6c848fb7"
+        },
+        {
+          "private_path": "research/evidence/catalog-comparison/blackjack-multiseat-ordinary-v2/decision-0-2-stand.png",
+          "bytes": 652486,
+          "sha256": "b54be3517d21b99303b60f96b19949f1c1b346943eb4b41e9f9a734d00d567fd"
+        },
+        {
+          "private_path": "research/evidence/catalog-comparison/blackjack-multiseat-ordinary-v2/decision-0-3-stand.json",
+          "bytes": 69911,
+          "sha256": "30df448eca80d66e3768a9ba03c2b04442b1824d957107d4805c0122aabea94b"
+        },
+        {
+          "private_path": "research/evidence/catalog-comparison/blackjack-multiseat-ordinary-v2/decision-0-3-stand.png",
+          "bytes": 642099,
+          "sha256": "1e98f85c8184c5417f6ea13ac7b91bbb19c4c6374a34379343dc7262574a64af"
+        },
+        {
+          "private_path": "research/evidence/catalog-comparison/blackjack-multiseat-ordinary-v2/decision-0-4-stand.json",
+          "bytes": 69873,
+          "sha256": "0e0184b1d69b5836f93ef350e09220757be8e18b2ddb31a013977292542667f3"
+        },
+        {
+          "private_path": "research/evidence/catalog-comparison/blackjack-multiseat-ordinary-v2/decision-0-4-stand.png",
+          "bytes": 649719,
+          "sha256": "d94a29901aa5a58c44871d79e05495c9666b2d82cb52a8a7a0ca09a636bb1a8f"
+        },
+        {
+          "private_path": "research/evidence/catalog-comparison/blackjack-multiseat-ordinary-v2/driver.mjs",
+          "bytes": 19709,
+          "sha256": "bb79b3b776cf267f82edb05832c9c85fc78b55353058fbda6c6bade7ab7b301e"
+        },
+        {
+          "private_path": "research/evidence/catalog-comparison/blackjack-multiseat-ordinary-v2/installed-schema-check.json",
+          "bytes": 598,
+          "sha256": "e0958949db6ff29d6f4e44fe01d716be0fb11f4eeccc2ebce6f66be365752dc6"
+        },
+        {
+          "private_path": "research/evidence/catalog-comparison/blackjack-multiseat-ordinary-v2/journey.json",
+          "bytes": 8155,
+          "sha256": "4715cb6d425c2756ff836ea6906171b64daf41c28fc74a585a4660e113a5007b"
+        },
+        {
+          "private_path": "research/evidence/catalog-comparison/blackjack-multiseat-ordinary-v2/network-live.json",
+          "bytes": 116030,
+          "sha256": "6cc79eee065dcf7ab98a3ce6289f1413a1557a3a22e27b4cdadaf82eade50233"
+        },
+        {
+          "private_path": "research/evidence/catalog-comparison/blackjack-multiseat-ordinary-v2/network.json",
+          "bytes": 118886,
+          "sha256": "479a60110c9815ea4ddd73cef044d3e6bc96cb3b3ca34d06ad0bd91f99fdd51b"
+        },
+        {
+          "private_path": "research/evidence/catalog-comparison/blackjack-multiseat-ordinary-v2/opening-0.json",
+          "bytes": 60609,
+          "sha256": "5eb62ad9d54d04699aecd2db619cdd82bd6c4dbb7598ca9df1771ba562d0c7f8"
+        },
+        {
+          "private_path": "research/evidence/catalog-comparison/blackjack-multiseat-ordinary-v2/opening-0.png",
+          "bytes": 635902,
+          "sha256": "e445c3c86e4fcec5c02d6ce7c2aeee4bbeb7400daf883c67441add05c7915bef"
+        },
+        {
+          "private_path": "research/evidence/catalog-comparison/blackjack-multiseat-ordinary-v2/ordinary-entry.json",
+          "bytes": 62655,
+          "sha256": "82057eb8ae8d417bf555970d96ea733b0ae1e92108019962ebb366c1f54a3c98"
+        },
+        {
+          "private_path": "research/evidence/catalog-comparison/blackjack-multiseat-ordinary-v2/ordinary-entry.png",
+          "bytes": 630612,
+          "sha256": "e43389eab372ec200a04467b5bf6115f50e713ccf809999543a9a4ce8d2efafd"
+        },
+        {
+          "private_path": "research/evidence/catalog-comparison/blackjack-multiseat-ordinary-v2/ownership.json",
+          "bytes": 1027,
+          "sha256": "ce9d4af95fc44b9fc610cddcbca67d8f0d694f4b067c306129d4d87d5a1896b4"
+        },
+        {
+          "private_path": "research/evidence/catalog-comparison/blackjack-multiseat-ordinary-v2/placed-five-0.json",
+          "bytes": 71477,
+          "sha256": "26ca845c5e8ad37bfca857cac85a864f98420196c6e8e20e1dde6fe06082fe2b"
+        },
+        {
+          "private_path": "research/evidence/catalog-comparison/blackjack-multiseat-ordinary-v2/placed-five-0.png",
+          "bytes": 661936,
+          "sha256": "25a6f617758f1f371e3469daf6a8a903102372002602a124ec249198171e010a"
+        },
+        {
+          "private_path": "research/evidence/catalog-comparison/blackjack-multiseat-ordinary-v2/recording.json",
+          "bytes": 106232,
+          "sha256": "9e6cd137f0802b8965a333f3b3a5d5983ae2f792a4b734b4f17e6b3e16b29555"
+        },
+        {
+          "private_path": "research/evidence/catalog-comparison/blackjack-multiseat-ordinary-v2/run.py",
+          "bytes": 2429,
+          "sha256": "9dfc1dede05753ea8b93144eb4350eeeeaf4e69197d66167d6c2713e5f0eb1e1"
+        },
+        {
+          "private_path": "research/evidence/catalog-comparison/blackjack-multiseat-ordinary-v2/runner-result.json",
+          "bytes": 86,
+          "sha256": "b24a2086b24cb3a57120e705640f42b60a45be7a4122f530a61987a3ce70c80d"
+        },
+        {
+          "private_path": "research/evidence/catalog-comparison/blackjack-multiseat-ordinary-v2/scene-check.py",
+          "bytes": 680,
+          "sha256": "fa6cc3c63c6a1bd3ca60dd1ed0fc1487e40d8aa0033a1988733634464e8a87ac"
+        },
+        {
+          "private_path": "research/evidence/catalog-comparison/blackjack-multiseat-ordinary-v2/scene-probe-1791923513331.png",
+          "bytes": 653412,
+          "sha256": "327f1d8fdc83c4230338dafd2387243f9dcea32c19248ca27cb167764bb540bb"
+        },
+        {
+          "private_path": "research/evidence/catalog-comparison/blackjack-multiseat-ordinary-v2/scene-probe-1791923514692.png",
+          "bytes": 657978,
+          "sha256": "ed1e357fbce4f49927cd9e73057669e945ddd1d47858a1358321905703cf18c6"
+        },
+        {
+          "private_path": "research/evidence/catalog-comparison/blackjack-multiseat-ordinary-v2/scene-probe-1791923515731.png",
+          "bytes": 656357,
+          "sha256": "7e61db3691196401534a6f13a7c6fb8c34b7f3a60a6ec66be9a37f0bbac7cbcb"
+        },
+        {
+          "private_path": "research/evidence/catalog-comparison/blackjack-multiseat-ordinary-v2/scene-probe-1791923516745.png",
+          "bytes": 661446,
+          "sha256": "a24464c2312a5522b4bd1994d432b2336f9bd8ba75e8d504ab3c186923947f45"
+        },
+        {
+          "private_path": "research/evidence/catalog-comparison/blackjack-multiseat-ordinary-v2/scene-probe-1791923517788.png",
+          "bytes": 655603,
+          "sha256": "a2f09c744869cf881cc11ae18dc81be7c21b693b5afe88644716a689cae29fb4"
+        },
+        {
+          "private_path": "research/evidence/catalog-comparison/blackjack-multiseat-ordinary-v2/settled-ready-1791923544029.json",
+          "bytes": 78230,
+          "sha256": "1b1764ec899319957797a32a5e47599efc9c4e694b4b3e4038a79c5c43f62323"
+        },
+        {
+          "private_path": "research/evidence/catalog-comparison/blackjack-multiseat-ordinary-v2/settled-ready-1791923544029.png",
+          "bytes": 653053,
+          "sha256": "ec2c175b8f805a0f2e1d170def594fc7b161003efef883c05341c0b6e346abc1"
+        }
+      ]
+    }
+  ],
+  "fixture": "games/blackjack/fixtures/ordinary-five-seat-natural-push-16070952.json",
+  "fixture_sha256": "780d58c05b99f74acf089f985aefb0ee938d4856eb1de7bc54c82f4a514b21ba",
+  "baseline": {
+    "mode": "normal-demo",
+    "motion": "no-preference",
+    "service_workers": "allow by default",
+    "instrumentation": "passive CDP Network/DOM/screencast; no timing/RNG/response/balance/debugger patches",
+    "submitted_hands": 1
+  },
+  "fresh_round_checks": {
+    "own_place_reply": true,
+    "same_observed_game_websocket": true,
+    "no_earlier_game_or_resolved": true,
+    "preallocated_current_game_matched": true,
+    "original_five_main_identities_preserved_privately": true,
+    "owned_decision_reply_chain": true
+  },
+  "witness": {
+    "intended_and_accepted_seats": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ],
+    "per_click_reservation_debits": [
+      100,
+      100,
+      100,
+      100,
+      100
+    ],
+    "stake_cents": 500,
+    "opening_balance_cents": 99500,
+    "natural_actor": [
+      2,
+      0
+    ],
+    "natural_cards": [
+      "TD",
+      "AS"
+    ],
+    "natural_decision_offer": [],
+    "natural_auto_skipped": true,
+    "decision_bindings": [
+      {
+        "seat": 0,
+        "hand": 0,
+        "decision": "Stand",
+        "request_index": 35,
+        "response_index": 37,
+        "cash_out_cents": 50
+      },
+      {
+        "seat": 1,
+        "hand": 0,
+        "decision": "Stand",
+        "request_index": 39,
+        "response_index": 41,
+        "cash_out_cents": 71
+      },
+      {
+        "seat": 3,
+        "hand": 0,
+        "decision": "Stand",
+        "request_index": 45,
+        "response_index": 47,
+        "cash_out_cents": 46
+      },
+      {
+        "seat": 4,
+        "hand": 0,
+        "decision": "Stand",
+        "request_index": 49,
+        "response_index": 51,
+        "cash_out_cents": 141
+      }
+    ],
+    "dealer_cards": [
+      "JC",
+      "TH"
+    ],
+    "dealer_draws": [],
+    "literal_receipts": [
+      {
+        "seat": 0,
+        "hand": 0,
+        "bet": "Main",
+        "stake_cents": 100,
+        "gross_cents": 0,
+        "multiplier": 0,
+        "status": "Lose",
+        "cards": [
+          "9S",
+          "4S"
+        ]
+      },
+      {
+        "seat": 1,
+        "hand": 0,
+        "bet": "Main",
+        "stake_cents": 100,
+        "gross_cents": 0,
+        "multiplier": 0,
+        "status": "Lose",
+        "cards": [
+          "AC",
+          "5S"
+        ]
+      },
+      {
+        "seat": 2,
+        "hand": 0,
+        "bet": "Main",
+        "stake_cents": 100,
+        "gross_cents": 250,
+        "multiplier": 2.5,
+        "status": "Blackjack",
+        "cards": [
+          "TD",
+          "AS"
+        ]
+      },
+      {
+        "seat": 3,
+        "hand": 0,
+        "bet": "Main",
+        "stake_cents": 100,
+        "gross_cents": 0,
+        "multiplier": 0,
+        "status": "Lose",
+        "cards": [
+          "7S",
+          "7D"
+        ]
+      },
+      {
+        "seat": 4,
+        "hand": 0,
+        "bet": "Main",
+        "stake_cents": 100,
+        "gross_cents": 100,
+        "multiplier": 1,
+        "status": "Push",
+        "cards": [
+          "JD",
+          "QD"
+        ]
+      }
+    ],
+    "gross_cents": 350,
+    "net_cents": -150,
+    "accounting_balance_cents": 99850,
+    "source_ready_visible_balance_cents": 99850,
+    "restored_footer_label": "LAST WIN",
+    "restored_footer_cents": 350,
+    "source_ready_frame": "research/evidence/catalog-comparison/blackjack-multiseat-ordinary-v2/frames/00340.jpg",
+    "source_ready_frame_sha256": "395904df2f614b616691c9d0458ca2e1ccf89c4b3d04fef9af16f7b6ead76397",
+    "visual_frame_review": "Primary inspected00340: empty board, PLACE YOUR BETS, blue REBET, BALANCE998.50 and LAST WIN3.50; no next source action tested"
+  },
+  "source_public_natural_frame": {
+    "path": "research/evidence/catalog-comparison/blackjack-multiseat-ordinary-v2/frames/00238.jpg",
+    "sha256": "370644005e07a59051a2477b3021213af7efbb8cf8159d8ccedc28083bd821dd",
+    "primary_review": "Five public player hands, yellow21 at centre TD/AS, dealerJC plus anonymous hole, visible995.00/TOTAL BET5.00"
+  },
+  "wallet_transport": [
+    {
+      "index": 7,
+      "version": 1,
+      "amount_cents": 100000,
+      "received_at": "2026-10-13T20:31:45.417Z"
+    },
+    {
+      "index": 13,
+      "version": 1,
+      "amount_cents": 100000,
+      "received_at": "2026-10-13T20:31:49.534Z"
+    },
+    {
+      "index": 25,
+      "version": 2,
+      "amount_cents": 99500,
+      "received_at": "2026-10-13T20:31:59.575Z"
+    },
+    {
+      "index": 52,
+      "version": 3,
+      "amount_cents": 99850,
+      "received_at": "2026-10-13T20:32:12.832Z"
+    }
+  ],
+  "wallet_transport_all_updates_same_account": true,
+  "completion": {
+    "capture": "Scoped ordinary financially reconciled journey through early restored controls; automatic driver failed",
+    "specification": "Scoped mapping; full rules/configurations open",
+    "terminal": "Scoped natural/push, Hit-bust and five-seat Split/safeHit admitted:202tests/104actualREAprocesses/828renderedchecks/48PTY;12actualSGRreadbacks; full fidelity open",
+    "engine_integration": "deferred"
+  },
+  "limitations": [
+    "Driver annotates every Stand as seat0 from stale initialGame; actual typed replies supply verified0/1/3/4 actors",
+    "Driver stops because it mistakes LAST WIN350c for active stake; normal frames independently show empty board, blueREBET and99850",
+    "No next source wager, long-term wallet stability or rare natural-vs-natural branch captured",
+    "Native public marker/cue/spotlight and compressed durations are deliberate translations; exact source camera/physics/audio/cadence open",
+    "No source Rebet operated or long-term wallet stability observed",
+    "Installed6.2 schemas independently rehashed;6.4 source documentation remains separate",
+    "Baseline passive observation and native coordinate driver; no response/RNG/timer/balance patches",
+    "Primary evidence review is not independent full-fidelity qualification"
+  ],
+  "terminal_validation": {
+    "candidate": "../index.json",
+    "input_digest": "8124bde144500a03ccdc3306f2bc805680dfe5e044d59a0ff44b65259d24cac7",
+    "binary_sha256": "100d5023a6a71471cae5935cc265d13c5a0da765c3a0232f2c7933427373fd50",
+    "named_tests": 202,
+    "actual_processes": 104,
+    "rendered_checks": 828,
+    "kernel_pty": 48,
+    "natural_color_readback": {
+      "path": "research/evidence/terminal/blackjack-natural-v3/native-natural-color-readback.json",
+      "sha256": "369e488fe163d75038023a0628eef64cf45b1321b086b99307214e7207f3ead8",
+      "witnesses": 4
+    }
+  },
+  "derivation": {
+    "private_verifier": "research/evidence/catalog-comparison/blackjack-multiseat-ordinary-v2/verify-natural.py",
+    "sha256": "a00e19e2c05a5230c7a02e98c527baea9d0402aebfb1ac8101a078331ef7b522",
+    "source_frame_review": "Primary visual review; no independent full-fidelity claim"
+  }
+}

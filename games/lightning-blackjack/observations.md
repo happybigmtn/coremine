@@ -1,0 +1,22 @@
+# Independent Lightning Blackjack capture
+
+2026-10-14: [new-build discovery](../validation/catalog-comparison/lightning-blackjack-new-build-discovery.md)
+captures `2c10175d` independently. Seven attempts retained startup, actual CDN
+scripts and timestamped frames, but produced no accepted wager or fresh hand.
+Double and its fee/qualification/payout journey remain open. The ledger stays
+16/96 verified; the receipts below retain their earlier `b946f860` authority.
+No new terminal or engine parity is claimed.
+
+`LBJ-NORMAL-001` is the clean `ordinary-v2` ordinary first-round Main win. It binds scene-specific center Main $1 plus automatic LightningFee $1; UI debit $1000→$998/total2; accepted Main/LightningFee receipts in a fresh Game; player TC/TC20 and public dealer QS with empty hidden field; native Stand; dealer QS/6S/QC bust26; Main gross2/fee gross0; balance1000/total0 and restored Rebet controls. Game advertises upcoming quotes `[2,4,5,6,10,15]`. Resolved awards multiplier6 and paidFee1; the final board visibly shows6×. That award is not a witness of a subsequent multiplied payout.
+
+Private baseline `research/evidence/lightning-blackjack/ordinary-v2/` contains 407 variable-cadence timestamped frames, screenshots/DOM and actual iframe network/CDN data. Normal service workers, `reduced_motion=no-preference`, native inputs and passive capture; no debugger pausing, precise V8 or synthesized requests. [capture-index.json](validation/capture-index.json) binds hashes and event indices; session/transaction IDs remain private. Canvas coordinates use the current canvas box and DPR-aware scene, with total/debit validation before commit and accepted target validation afterward.
+
+Independent State/configuration: one seat, eight decks, no side-bet features, Main $1–$5000, insurance2:1, displayed Main payout1:1–25:1/natural3:2–25:1. Visible chips $1/$2/$5/$25/$100/$500; individual enabled-state testing is open. Table inscription says100% fee, no fee on split/double, dealer stands on all17 and above, multiplier up to25× for next round. These are independently discovered configuration facts, never inherited five-seat/perfect-pair/21+3 coverage.
+
+Actual game client `rngblackja.lightning.b946f860.js`, SHA256 `a626d25059f3adc0014f4128297db2a04729790d6c104541901df4a28f70f594`, is retained privately. Source inference shows typed Main/LightningMain/LightningFee portions, automatic equal fee, qualification bounded by prior paidFee, mixed amount routing and selected score/highest winning-hand tombstone logic. This is static inference until each ordinary transition is witnessed. The native quote generator/server distribution and RNG are not reconstructed.
+
+Installed REA6.2 inspection/screenshot runs separately after baseline through its parsed installed service schemas. Newer6.4 source documentation is not installed capability evidence. Companion `scripts/lightning-blackjack-capture.mjs` owns native canvas actions and continuous frames. It now waits for fresh Game/Resolved after a native decision, honors custom `data-disabled` flags, and uses public-decision/returned-control readiness rather than an arbitrary opening-card wait. Installed scenario reduce/block defaults are overridden for ordinary baselines; the schema check retained in the standard Blackjack lane refers to the same installed package, not transferred gameplay coverage.
+
+Failed attempts remain visible: ordinary-v1 accepted a Main/fee Stand loss but attempted Stand again during disabling, so its driver run failed; loss evidence remains a failed attempt, distinct from the clean win. carry6-v1 could not reconstruct the existing OOP iframe on a new CDP connection; carry6-v2 records an owned iframe reload attempt and still failed reacquisition. two-rounds-v1 missed the scene-specific wager target without debit. Carry investigation is bounded; no subsequent qualified receipt, carry persistence or multiplied payout is claimed. No tutorial observations are claimed.
+
+The 96-case ledger has11 evidence-bound behaviors sharing one unique clean ordinary journey. Quote generation, next-round accepted LightningMain, stake above/below qualified limit, mixed Main/LightningMain, double/split/insurance, naturals, pushes, carry cancellation/reset/reload and rare multiplier values remain open. The local demo uses the captured quote array and explicit conventional hypotheses; it is not full reference parity.

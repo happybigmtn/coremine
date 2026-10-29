@@ -1,0 +1,186 @@
+{
+  "schema_version": 1,
+  "game_id": "blackjack",
+  "projections": {
+    "ordinary-cashout-acceptance-001": {
+      "capture_evidence": "../validation/catalog-comparison/blackjack-cashout-followup.json",
+      "fixture": "fixtures/ordinary-cashout-acceptance-001.json",
+      "fixture_sha256": "7258752964116479eea53d004fceb6699b847cc55bf1872b5f758947a13304f0",
+      "native_test": {
+        "path": "../../tests/blackjack.rs",
+        "test": "ordinary_cash_out_keyboard_offer_acceptance_and_later_reveal_match_receipt",
+        "fixture": "fixtures/ordinary-cashout-acceptance-001.json",
+        "scope": "Captured seat2/Main100c; decline insurance; supplied163c quote; once credit; closed active hand; later dealer8H reveal; restored controls. Local repeat/undo and normal/reduced pacing are terminal adaptations."
+      },
+      "keyboard_process_scenarios": [
+        "../validation/scenarios/native-blackjack-cashout-64-normal.json",
+        "../validation/scenarios/native-blackjack-cashout-64-reduced.json",
+        "../validation/scenarios/native-blackjack-cashout-132-normal.json",
+        "../validation/scenarios/native-blackjack-cashout-132-reduced.json"
+      ],
+      "expected_projection": {
+        "seat": 2,
+        "principal_cents": 100,
+        "initial_balance_cents": 100000,
+        "after_place_balance_cents": 99900,
+        "public_player_cards": [
+          "JS",
+          "QS"
+        ],
+        "public_dealer_upcard": "AS",
+        "hidden_hole_before_acceptance": null,
+        "insurance_debit_cents": 0,
+        "quote_gross_cents": 163,
+        "accepted_result": "CASH OUT",
+        "gross_cents": 163,
+        "net_cents": 63,
+        "final_balance_cents": 100063,
+        "active_stake_after_acceptance_cents": 0,
+        "later_dealer_cards": [
+          "AS",
+          "8H"
+        ],
+        "restored_controls": true
+      },
+      "limits": [
+        "Fixture producer schema_status/limitations are frozen historical annotations; the current schema2 consumer supports this exact trace",
+        "Public-state-bound supplied quote, no recovered pricing algorithm or server authentication",
+        "550ms reveal/1200ms hold and reduced motion are terminal pacing adaptations",
+        "Mixed hands/sides, stale/overflow/hidden-hole and invalidation checks are synthetic validation, not additional ordinary captures",
+        "Lightning Blackjack opts out pending independent quote/fee/carry evidence"
+      ]
+    },
+    "ordinary-double-win-001": {
+      "capture_evidence": "../validation/catalog-comparison/blackjack-double-integration-plan.md",
+      "fixture": "fixtures/ordinary-double-win-001.json",
+      "fixture_sha256": "224292ee225dcbfbc7956540a25e056540408e782875a3104d072a2bb9266d52",
+      "native_test": {
+        "path": "../../tests/blackjack.rs",
+        "test": "ordinary_double_keyboard_debit_draw_privacy_and_transport_settlement",
+        "fixture": "fixtures/ordinary-double-win-001.json",
+        "scope": "Actual accepted seat3 Main100c; Double additional100c; explicit9C draw; player20/dealer18; gross400/net200/transport balance100200. Native summed receipt/reveal pacing/retained balance/repeat/undo are adaptations; source restored wallet100000 remains disputed."
+      },
+      "keyboard_process_scenarios": [
+        "../validation/scenarios/native-blackjack-double-64-normal.json",
+        "../validation/scenarios/native-blackjack-double-64-reduced.json",
+        "../validation/scenarios/native-blackjack-double-132-normal.json",
+        "../validation/scenarios/native-blackjack-double-132-reduced.json"
+      ],
+      "expected_projection": {
+        "seat": 3,
+        "initial_principal_cents": 100,
+        "additional_principal_cents": 100,
+        "initial_balance_cents": 100000,
+        "after_place_balance_cents": 99900,
+        "after_decision_balance_cents": 99800,
+        "opening_player_cards": [
+          "2H",
+          "9D"
+        ],
+        "player_draw_cards": [
+          "9C"
+        ],
+        "dealer_upcard": "6S",
+        "hole_before_decision_draw": null,
+        "later_dealer_cards": [
+          "6S",
+          "3S",
+          "9S"
+        ],
+        "gross_cents": 400,
+        "net_cents": 200,
+        "accounting_final_balance_cents": 100200,
+        "active_stake_after_settlement_cents": 0,
+        "native_controls_restored": true
+      },
+      "source_wallet_reversion": {
+        "transient_result_balance_cents": 100200,
+        "result_frame": "session-1/frames/00574.jpg",
+        "result_frame_sha256": "7620a675d4e2f3b1aa19f0a817f9c5089b0b5bbe26d16209f7a2cffbd9253ec5",
+        "restored_balance_cents": 100000,
+        "reversion_unresolved": true,
+        "terminal_adaptation": "Retain receipt-consistent100200; do not reproduce unexplained browser ready-wallet reversion.",
+        "result_timestamp": 1791865002.034054,
+        "restored_frame": "session-1/frames/00595.jpg",
+        "restored_frame_sha256": "2c2ce04c66dbd1908e8d22b9419efb80f69a20d27ce487316776367e801db869",
+        "restored_timestamp": 1791865006.042848
+      },
+      "limits": [
+        "Four allowlisted transaction/outcome cases only; complete first-win and restored-wallet journey remain open",
+        "Native queue preserves actor-bound cards, not recovered server RNG chronology",
+        "450ms player/550ms dealer gates and1200ms hold are native timings; partial provider credits are summed once",
+        "Local repeat restores original Main only; browser REBET not executed",
+        "Split and other Double outcomes/limits/mixed side books not captured"
+      ]
+    },
+    "ordinary-hit-bust-16070952": {
+      "capture_evidence": "../validation/catalog-comparison/blackjack-hit-bust-evidence.json",
+      "fixture": "fixtures/ordinary-hit-bust-16070952.json",
+      "native_test": {
+        "path": "../../tests/blackjack.rs",
+        "test": "ordinary_hit_bust_keyboard_public_order_and_exact_zero_return",
+        "scope": "Centre Main100c; fixed46c opening quote shown and unaccepted; HitKS24/BUST before dealer3H13; no dealer draw; gross0/net-100/99900/restored controls"
+      },
+      "keyboard_process_scenarios": [
+        "../validation/scenarios/native-blackjack-hit-bust-64-normal.json",
+        "../validation/scenarios/native-blackjack-hit-bust-64-reduced.json",
+        "../validation/scenarios/native-blackjack-hit-bust-132-normal.json",
+        "../validation/scenarios/native-blackjack-hit-bust-132-reduced.json"
+      ],
+      "limits": [
+        "One source build/seat/book/outcome; no inheritance from historical15/266",
+        "Native explicit actor queue and450/550/1200ms timing are deliberate translations",
+        "Cash Out quote shown but alternate capture acceptance refused; general pricing unknown",
+        "Local repeat/undo/fresh-round refusal are native verification, not new source control operation"
+      ],
+      "fixture_sha256": "9aaee034b19651f6b8bfffc07aeb56e7137759f2edb7fca83d2ca1ed3430796f",
+      "candidate_validation": "../validation/index.json"
+    },
+    "ordinary-five-seat-split-safe-hit-16070952": {
+      "capture_evidence": "../validation/catalog-comparison/blackjack-multiseat-evidence.json",
+      "fixture": "fixtures/ordinary-five-seat-split-safe-hit-16070952.json",
+      "native_test": {
+        "path": "../../tests/blackjack.rs",
+        "test": "ordinary_five_seat_split_safe_hit_keyboard_actor_cards_and_receipts",
+        "scope": "Five Main100c, Split+100c/two19 hands, safeHit soft20, six own receipts, shared dealer, read-only persisted receipt, wallet adaptation"
+      },
+      "keyboard_process_scenarios": [
+        "../validation/scenarios/native-blackjack-multiseat-64-normal.json",
+        "../validation/scenarios/native-blackjack-multiseat-64-reduced.json",
+        "../validation/scenarios/native-blackjack-multiseat-132-normal.json",
+        "../validation/scenarios/native-blackjack-multiseat-132-reduced.json"
+      ],
+      "limits": [
+        "Only this finite correlated source book; source ready-wallet reversion unresolved",
+        "Observed quotes replayed; general pricing unavailable",
+        "Local Repeat/Undo/receipt navigation are native adaptations, not operated source controls",
+        "Native timings/camera/card physics/audio/cadence fidelity open"
+      ]
+    },
+    "ordinary-five-seat-natural-push-16070952": {
+      "capture_evidence": "../validation/catalog-comparison/blackjack-natural-push-evidence.json",
+      "fixture": "fixtures/ordinary-five-seat-natural-push-16070952.json",
+      "native_test": {
+        "path": "../../tests/blackjack.rs",
+        "test": "ordinary_five_seat_natural_push_public_reveal_exact_return_and_inspection",
+        "scope": "Five Main100c; natural public gate/auto-skip; own natural250/push100/loss0 receipts; shared dealer; exact99850; actor-safe inspection; read-only receipts/repeat/undo; finite replay"
+      },
+      "keyboard_process_scenarios": [
+        "../validation/scenarios/native-blackjack-natural-64-normal.json",
+        "../validation/scenarios/native-blackjack-natural-64-reduced.json",
+        "../validation/scenarios/native-blackjack-natural-132-normal.json",
+        "../validation/scenarios/native-blackjack-natural-132-reduced.json"
+      ],
+      "limits": [
+        "Driver annotates every Stand as seat0 from stale initialGame; actual typed replies supply verified0/1/3/4 actors",
+        "Driver stops because it mistakes LAST WIN350c for active stake; normal frames independently show empty board, blueREBET and99850",
+        "No next source wager, long-term wallet stability or rare natural-vs-natural branch captured",
+        "Native public marker/cue/spotlight and compressed durations are deliberate translations; exact source camera/physics/audio/cadence open",
+        "No source Rebet operated or long-term wallet stability observed",
+        "Installed6.2 schemas independently rehashed;6.4 source documentation remains separate",
+        "Baseline passive observation and native coordinate driver; no response/RNG/timer/balance patches",
+        "Primary evidence review is not independent full-fidelity qualification"
+      ]
+    }
+  }
+}

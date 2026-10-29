@@ -1,0 +1,410 @@
+{
+  "schema_version": 1,
+  "game_id": "xxxtreme-lightning-roulette",
+  "observation_mode": "terminal-replay-of-normal-demo",
+  "candidate_validation_index": "../validation/index.json",
+  "status": "Native replay tests exist and parent reported passing; the root index alone binds an admitted exact source/binary candidate. Scenario definitions are not execution evidence.",
+  "limits": [
+    "These projections verify the captured ordinary fixture only; capture closure is unchanged.",
+    "No tutorial, help, static inference or synthetic fixture becomes ordinary coverage.",
+    "The focused App replay tests exercise typed placement and finish; keyboard process journeys, reveal pacing, rendered controls and cleanup require root candidate process/semantic-frame evidence.",
+    "Fixture digests bind public fixture content; they do not authenticate private browser evidence or prove full Evolution parity."
+  ],
+  "projections": {
+    "straight-17-loss": {
+      "capture_evidence": "evidence.json#ordinary-v4",
+      "fixture": "fixtures/straight-17-loss.json",
+      "fixture_sha256": "9a90941a530b8cdd7fcab6907946d584522d10d51a4ddd9fecc28e343e7c1665",
+      "native_test": {
+        "path": "../../tests/xxxtreme_lightning_roulette.rs",
+        "test": "captured_loss_reconciles_exact_debit_and_settlement",
+        "fixture": "fixtures/straight-17-loss.json",
+        "scope": "USD 1000.00 -> 999.90 -> 999.90; Straight17 loses on fresh4 despite a public chain boost; book empty; repeated finish cannot duplicate history"
+      },
+      "expected_projection": {
+        "initial_balance_cents": 100000,
+        "book": [
+          {
+            "bet": {
+              "kind": "straight",
+              "value": 17
+            },
+            "stake_cents": 10
+          }
+        ],
+        "after_place_balance_cents": 99990,
+        "fresh_round": {
+          "number": 4,
+          "lightning": [
+            {
+              "number": 12,
+              "multiplier": 50
+            },
+            {
+              "number": 5,
+              "multiplier": 50
+            },
+            {
+              "number": 32,
+              "multiplier": 500
+            },
+            {
+              "number": 17,
+              "multiplier": 100
+            },
+            {
+              "number": 2,
+              "multiplier": 100
+            },
+            {
+              "number": 18,
+              "multiplier": 50
+            }
+          ],
+          "chains": [
+            {
+              "from": 5,
+              "to": 2
+            },
+            {
+              "from": 5,
+              "to": 18
+            },
+            {
+              "from": 32,
+              "to": 17
+            }
+          ],
+          "doubles": []
+        },
+        "gross_return_cents": 0,
+        "net_cents": -10,
+        "final_balance_cents": 99990
+      },
+      "candidate_validation_index": "../validation/index.json",
+      "keyboard_process_scenario": "../validation/scenarios/native-xxxtreme-lightning-roulette-capture.json"
+    },
+    "ordinary-full-straights-600x-win-001": {
+      "capture_evidence": "../validation/catalog-comparison/xxxtreme-win-followup.json#ordinary_round",
+      "fixture": "fixtures/ordinary-full-straights-600x-win-001.json",
+      "fixture_sha256": "ae8c2b98815f954c3e96dd2d6d712e3e309267594caf2e220bc910957141c92c",
+      "native_test": {
+        "path": "../../tests/xxxtreme_lightning_roulette.rs",
+        "test": "ordinary_full_straights_win_keyboard_reveal_and_receipts_match_capture",
+        "fixture": "fixtures/ordinary-full-straights-600x-win-001.json",
+        "scope": "Full37 keyboard debits/spatial chips, public100->600 gate, hidden future1, gross6000/net5630/final105630, normal/reduced and64x22/132x40. Local repeat/undo is separate from source recovery."
+      },
+      "expected_projection": {
+        "schema_version": 1,
+        "game_id": "xxxtreme-lightning-roulette",
+        "observation_mode": "normal-demo",
+        "configuration": "xxxtreme-lightning-roulette.USD.14.20260930.071017-2fbb562b",
+        "initial_balance_cents": 100000,
+        "after_place_balance_cents": 99630,
+        "final_balance_cents": 105630,
+        "gross_return_cents": 6000,
+        "net_cents": 5630,
+        "bets": [
+          {
+            "bet": {
+              "kind": "straight",
+              "value": 0
+            },
+            "stake_cents": 10
+          },
+          {
+            "bet": {
+              "kind": "straight",
+              "value": 1
+            },
+            "stake_cents": 10
+          },
+          {
+            "bet": {
+              "kind": "straight",
+              "value": 2
+            },
+            "stake_cents": 10
+          },
+          {
+            "bet": {
+              "kind": "straight",
+              "value": 3
+            },
+            "stake_cents": 10
+          },
+          {
+            "bet": {
+              "kind": "straight",
+              "value": 4
+            },
+            "stake_cents": 10
+          },
+          {
+            "bet": {
+              "kind": "straight",
+              "value": 5
+            },
+            "stake_cents": 10
+          },
+          {
+            "bet": {
+              "kind": "straight",
+              "value": 6
+            },
+            "stake_cents": 10
+          },
+          {
+            "bet": {
+              "kind": "straight",
+              "value": 7
+            },
+            "stake_cents": 10
+          },
+          {
+            "bet": {
+              "kind": "straight",
+              "value": 8
+            },
+            "stake_cents": 10
+          },
+          {
+            "bet": {
+              "kind": "straight",
+              "value": 9
+            },
+            "stake_cents": 10
+          },
+          {
+            "bet": {
+              "kind": "straight",
+              "value": 10
+            },
+            "stake_cents": 10
+          },
+          {
+            "bet": {
+              "kind": "straight",
+              "value": 11
+            },
+            "stake_cents": 10
+          },
+          {
+            "bet": {
+              "kind": "straight",
+              "value": 12
+            },
+            "stake_cents": 10
+          },
+          {
+            "bet": {
+              "kind": "straight",
+              "value": 13
+            },
+            "stake_cents": 10
+          },
+          {
+            "bet": {
+              "kind": "straight",
+              "value": 14
+            },
+            "stake_cents": 10
+          },
+          {
+            "bet": {
+              "kind": "straight",
+              "value": 15
+            },
+            "stake_cents": 10
+          },
+          {
+            "bet": {
+              "kind": "straight",
+              "value": 16
+            },
+            "stake_cents": 10
+          },
+          {
+            "bet": {
+              "kind": "straight",
+              "value": 17
+            },
+            "stake_cents": 10
+          },
+          {
+            "bet": {
+              "kind": "straight",
+              "value": 18
+            },
+            "stake_cents": 10
+          },
+          {
+            "bet": {
+              "kind": "straight",
+              "value": 19
+            },
+            "stake_cents": 10
+          },
+          {
+            "bet": {
+              "kind": "straight",
+              "value": 20
+            },
+            "stake_cents": 10
+          },
+          {
+            "bet": {
+              "kind": "straight",
+              "value": 21
+            },
+            "stake_cents": 10
+          },
+          {
+            "bet": {
+              "kind": "straight",
+              "value": 22
+            },
+            "stake_cents": 10
+          },
+          {
+            "bet": {
+              "kind": "straight",
+              "value": 23
+            },
+            "stake_cents": 10
+          },
+          {
+            "bet": {
+              "kind": "straight",
+              "value": 24
+            },
+            "stake_cents": 10
+          },
+          {
+            "bet": {
+              "kind": "straight",
+              "value": 25
+            },
+            "stake_cents": 10
+          },
+          {
+            "bet": {
+              "kind": "straight",
+              "value": 26
+            },
+            "stake_cents": 10
+          },
+          {
+            "bet": {
+              "kind": "straight",
+              "value": 27
+            },
+            "stake_cents": 10
+          },
+          {
+            "bet": {
+              "kind": "straight",
+              "value": 28
+            },
+            "stake_cents": 10
+          },
+          {
+            "bet": {
+              "kind": "straight",
+              "value": 29
+            },
+            "stake_cents": 10
+          },
+          {
+            "bet": {
+              "kind": "straight",
+              "value": 30
+            },
+            "stake_cents": 10
+          },
+          {
+            "bet": {
+              "kind": "straight",
+              "value": 31
+            },
+            "stake_cents": 10
+          },
+          {
+            "bet": {
+              "kind": "straight",
+              "value": 32
+            },
+            "stake_cents": 10
+          },
+          {
+            "bet": {
+              "kind": "straight",
+              "value": 33
+            },
+            "stake_cents": 10
+          },
+          {
+            "bet": {
+              "kind": "straight",
+              "value": 34
+            },
+            "stake_cents": 10
+          },
+          {
+            "bet": {
+              "kind": "straight",
+              "value": 35
+            },
+            "stake_cents": 10
+          },
+          {
+            "bet": {
+              "kind": "straight",
+              "value": 36
+            },
+            "stake_cents": 10
+          }
+        ],
+        "round": {
+          "number": 1,
+          "lightning": [
+            {
+              "number": 22,
+              "multiplier": 100
+            },
+            {
+              "number": 1,
+              "multiplier": 600
+            },
+            {
+              "number": 33,
+              "multiplier": 100
+            }
+          ],
+          "chains": [],
+          "doubles": [
+            {
+              "number": 1,
+              "first": 100,
+              "second": 500
+            }
+          ]
+        },
+        "evidence": [
+          "games/validation/catalog-comparison/xxxtreme-win-followup.json#ordinary_round",
+          "research/evidence/catalog-comparison/xxxtreme-win/session-1/straight36-place.state.json",
+          "research/evidence/catalog-comparison/xxxtreme-win/session-1/r1-visible-restored.state.json"
+        ]
+      },
+      "keyboard_process_scenarios": [
+        "../validation/scenarios/native-xxxtreme-full-straights-win-64.json",
+        "../validation/scenarios/native-xxxtreme-full-straights-win-132.json"
+      ],
+      "limits": [
+        "Captured receipts establish additive600x payout, not sampled visual100->600 cadence",
+        "Native4.6s pacing is compressed adaptation",
+        "Browser rebet execution/session recovery remains open"
+      ]
+    }
+  }
+}

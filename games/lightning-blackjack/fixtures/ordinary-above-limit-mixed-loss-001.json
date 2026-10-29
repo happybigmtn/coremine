@@ -1,0 +1,38 @@
+{
+  "schema_version": 1,
+  "game_id": "lightning-blackjack",
+  "fixture_id": "ordinary-above-limit-mixed-loss-001",
+  "observation_mode": "normal-demo",
+  "initial_balance_cents": 100000,
+  "stake_cents": 200,
+  "fee_cents": 200,
+  "after_place_balance_cents": 99600,
+  "player_cards": [
+    "2C",
+    "8D"
+  ],
+  "dealer_cards": [
+    "KC",
+    "2H",
+    "3C",
+    "6H"
+  ],
+  "decisions": [
+    "stand"
+  ],
+  "current_multiplier": 2,
+  "initial_eligible_cents": 100,
+  "next_quotes": [
+    2,
+    2,
+    3,
+    4,
+    5,
+    6
+  ],
+  "next_multiplier": null,
+  "next_eligible_cents": 0,
+  "gross_cents": 0,
+  "net_cents": -400,
+  "final_balance_cents": 99600
+}

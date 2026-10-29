@@ -1,0 +1,422 @@
+{
+  "schema_version": 1,
+  "game_id": "baccarat",
+  "git_state": "All339 guarded input Git blobs and working bytes match implementation commit",
+  "binary_sha256": "b8e64c0a26ea84567c9f0d8f94e11c7b26ab8ab968fc7811ab06401e376be6a5",
+  "predecessor_binary_sha256": "7ce25bc9ad88d5254a4b64de647b7fc7e5bec7733f154a8b68bc38b62cd6f628",
+  "guarded_input_count": 339,
+  "source_and_tests_digest": "f4d380853ef4ab5378812d1f8b591080acdeecb4e1ff2a4cfc4f456c2ba86605",
+  "tests": {
+    "named_passes": 293,
+    "commands": [
+      {
+        "command": "cargo test --locked --offline",
+        "exit_code": 0,
+        "retained_log": "research/evidence/terminal/baccarat-chip-collection-v1/cargo-test.log",
+        "log_sha256": "ee927e349a563c12f8b7a952e4b777396680ea4225fda0cf6a071c057db59f7a"
+      },
+      {
+        "command": "cargo clippy --locked --offline --all-targets --all-features -- -D warnings",
+        "exit_code": 0,
+        "retained_log": "research/evidence/terminal/baccarat-chip-collection-v1/clippy.log",
+        "log_sha256": "9792cec89d309fec4d79eb625e4341c59beb8547f17eb1691755d52298f92349"
+      },
+      {
+        "command": "cargo build --locked --offline",
+        "exit_code": 0,
+        "retained_log": "research/evidence/terminal/baccarat-chip-collection-v1/build.log",
+        "log_sha256": "848f043447bdafd85183be09bb3f74bdfabbac84bcc610f7e92f771267c295bf"
+      }
+    ]
+  },
+  "native": {
+    "fresh_REA_processes": 32,
+    "fresh_semantic_checkpoints": 175,
+    "actual_SGR_readbacks": 16,
+    "companion_PNGs": 16,
+    "fresh_kernel_TTY_cases": 48
+  },
+  "source_reference": {
+    "path": "games/validation/catalog-comparison/baccarat-g-four-target-evidence.json",
+    "sha256": "cafae408fec9b8d6f6441efa4ee89fc0d492ec38106a20d19c9a8cce32245a23",
+    "source_sha256": "ac5702bb091187b9281c1e4d01a9d32f3d32e35a98a559483b25c29d5acf7b18",
+    "source_cases": [
+      "baccarat.no-commission.player.win.normal-demo",
+      "baccarat.no-commission.banker.loss.normal-demo",
+      "baccarat.no-commission.tie.loss.normal-demo",
+      "baccarat.no-commission.super-six.loss.normal-demo",
+      "baccarat.discovery.mixed-winner-loser-accounting.normal-demo"
+    ],
+    "frame_review": {
+      "path": "research/evidence/baccarat/rea-no-commission-mixed-20261014-v3/ordinary-mixed-review.json",
+      "sha256": "7ba419f086cb5bf756366153372a8c784172b3563e03b83851a51493ce61c65a",
+      "frame_files": [
+        "frames/00914.jpg",
+        "frames/00964.jpg",
+        "frames/00997.jpg",
+        "frames/01033.jpg"
+      ]
+    }
+  },
+  "source_rounds_added": 0,
+  "source_cases_added": 0,
+  "completion_states": {
+    "capture": "Unchanged independent G34/214,180open; other configurations independent",
+    "specification": "Observed chip ordering mapped; cadence/camera/denomination/unseen branches open",
+    "terminal_validation": "Collection/profit slice and32finite journeys qualified; full11-game fidelity incomplete",
+    "engine_integration": "Deferred; economics/PaperRNG/production/onchain unchanged"
+  },
+  "review": {
+    "path": "games/validation/catalog-comparison/baccarat-chip-collection-review.json",
+    "sha256": "ad28a7d4ccd747862665e7e4b330e8b8dc3fcba32a5aec8dc61bfeaec470f545"
+  },
+  "mapping": "../../../docs/baccarat-chip-collection.md",
+  "retained_artifacts": [
+    {
+      "path": "research/evidence/terminal/baccarat-chip-collection-v1/actual-color-cells-132-normal-collecting.json",
+      "sha256": "aac5f2ea1fcc806c0996e577a436bb77b6c3fe20adafcc56e77c077c6717e770"
+    },
+    {
+      "path": "research/evidence/terminal/baccarat-chip-collection-v1/actual-color-cells-132-normal-collecting.png",
+      "sha256": "4fe29d63053736c44dffa2e5765da92e33fd68f78f659dbac1ff21a9c6712c55"
+    },
+    {
+      "path": "research/evidence/terminal/baccarat-chip-collection-v1/actual-color-cells-132-normal-public.json",
+      "sha256": "e429fb44d78f5499c89373dc42aafcaee5492255482c6646363030360f62cdb5"
+    },
+    {
+      "path": "research/evidence/terminal/baccarat-chip-collection-v1/actual-color-cells-132-normal-public.png",
+      "sha256": "ed36d202adf5ab2a7c1d8766dfe0e82b997a2835002692f2b6f54d02c15894fe"
+    },
+    {
+      "path": "research/evidence/terminal/baccarat-chip-collection-v1/actual-color-cells-132-normal-receipt.json",
+      "sha256": "a2c35164d5e0e65372e684e250b4c63e7ddef36a4a3807f106e927b7dc1afa26"
+    },
+    {
+      "path": "research/evidence/terminal/baccarat-chip-collection-v1/actual-color-cells-132-normal-receipt.png",
+      "sha256": "78d68d78b08fc6235489a1aa6acf8333251ebec7fdd89dfc9794a6e60af0951f"
+    },
+    {
+      "path": "research/evidence/terminal/baccarat-chip-collection-v1/actual-color-cells-132-normal-settled.json",
+      "sha256": "0f09c916fcc178e98401b88e5b137bc6314b54d366db3a92adc2993a30048803"
+    },
+    {
+      "path": "research/evidence/terminal/baccarat-chip-collection-v1/actual-color-cells-132-normal-settled.png",
+      "sha256": "c2fbfd72293943e0485dcceff9f30851b9193f1e299f9a99cef74d82680515c8"
+    },
+    {
+      "path": "research/evidence/terminal/baccarat-chip-collection-v1/actual-color-cells-132-normal-stake.json",
+      "sha256": "5ba3d3d2e57652ee9d0fe99d54aa5cc7817afdacdd29f8b6e7ceb8226f3e0471"
+    },
+    {
+      "path": "research/evidence/terminal/baccarat-chip-collection-v1/actual-color-cells-132-normal-stake.png",
+      "sha256": "2c8dd2d004f82eee7c13ca7fd8951e2fbe52bfc9391d3d0ccdc2186fb0c20faf"
+    },
+    {
+      "path": "research/evidence/terminal/baccarat-chip-collection-v1/actual-color-cells-132-reduced-receipt.json",
+      "sha256": "837b7257b4373047bf5186f5078c1296dd86bff49b7309e1125167d81954bb09"
+    },
+    {
+      "path": "research/evidence/terminal/baccarat-chip-collection-v1/actual-color-cells-132-reduced-receipt.png",
+      "sha256": "78d68d78b08fc6235489a1aa6acf8333251ebec7fdd89dfc9794a6e60af0951f"
+    },
+    {
+      "path": "research/evidence/terminal/baccarat-chip-collection-v1/actual-color-cells-132-reduced-settled.json",
+      "sha256": "3832ca7461689965c7b095204ee78878a8c662c70a19d3493635f43ea2d17b20"
+    },
+    {
+      "path": "research/evidence/terminal/baccarat-chip-collection-v1/actual-color-cells-132-reduced-settled.png",
+      "sha256": "c2fbfd72293943e0485dcceff9f30851b9193f1e299f9a99cef74d82680515c8"
+    },
+    {
+      "path": "research/evidence/terminal/baccarat-chip-collection-v1/actual-color-cells-132-reduced-stake.json",
+      "sha256": "f275f111a7dda21aef9045e40f33b24d6cd2e3ec5960ab567b42bfe1d736bb6e"
+    },
+    {
+      "path": "research/evidence/terminal/baccarat-chip-collection-v1/actual-color-cells-132-reduced-stake.png",
+      "sha256": "2c8dd2d004f82eee7c13ca7fd8951e2fbe52bfc9391d3d0ccdc2186fb0c20faf"
+    },
+    {
+      "path": "research/evidence/terminal/baccarat-chip-collection-v1/actual-color-cells-64-normal-collecting.json",
+      "sha256": "c3d71f9a1b600db24d3b2b4649a611540d01736c1503ae83ace0d5c0fa23b766"
+    },
+    {
+      "path": "research/evidence/terminal/baccarat-chip-collection-v1/actual-color-cells-64-normal-collecting.png",
+      "sha256": "da6318897c2c4f4e3d0fef92c66bf87a9f5c34d093f4db460bc8be6e8c76d709"
+    },
+    {
+      "path": "research/evidence/terminal/baccarat-chip-collection-v1/actual-color-cells-64-normal-public.json",
+      "sha256": "722405d6eaea54935ba4d4bc0685921aad84c2dd7dac452b17bf540ed8ee8b64"
+    },
+    {
+      "path": "research/evidence/terminal/baccarat-chip-collection-v1/actual-color-cells-64-normal-public.png",
+      "sha256": "ac1044091f2b6318e3b1677d136f67000a73fcc5b6a99bdecd7f4191f745a349"
+    },
+    {
+      "path": "research/evidence/terminal/baccarat-chip-collection-v1/actual-color-cells-64-normal-receipt.json",
+      "sha256": "6e92fb71e8f8727ae6a8bba8dea76da81d5e8f97b398a3cb90c8dc9e1a1afdd7"
+    },
+    {
+      "path": "research/evidence/terminal/baccarat-chip-collection-v1/actual-color-cells-64-normal-receipt.png",
+      "sha256": "6ecac6c4a36183d177565218c35a61a5fff03c90a839005a4f3d28ab6b352128"
+    },
+    {
+      "path": "research/evidence/terminal/baccarat-chip-collection-v1/actual-color-cells-64-normal-settled.json",
+      "sha256": "0d040ec97a2329e42723b6067c0a1aeb8048772212bd010aa9d3ad9df4c24b2a"
+    },
+    {
+      "path": "research/evidence/terminal/baccarat-chip-collection-v1/actual-color-cells-64-normal-settled.png",
+      "sha256": "13c6358858486cd86f0abee3ef2d720163d8d10293f6c05558a8dcb9a84ec661"
+    },
+    {
+      "path": "research/evidence/terminal/baccarat-chip-collection-v1/actual-color-cells-64-normal-stake.json",
+      "sha256": "77449f354c54db2326c62a900e1ed142b61d92db4c3df3ebd5f448be3faf61e9"
+    },
+    {
+      "path": "research/evidence/terminal/baccarat-chip-collection-v1/actual-color-cells-64-normal-stake.png",
+      "sha256": "549e822324ec4d3af406d0e9e017615149e5fa579234663a0baa264c8a998403"
+    },
+    {
+      "path": "research/evidence/terminal/baccarat-chip-collection-v1/actual-color-cells-64-reduced-receipt.json",
+      "sha256": "20f56b3c87ee6fd33abad1d3bc9d22d119718dd945ed81050596a8838ce4e4ff"
+    },
+    {
+      "path": "research/evidence/terminal/baccarat-chip-collection-v1/actual-color-cells-64-reduced-receipt.png",
+      "sha256": "6ecac6c4a36183d177565218c35a61a5fff03c90a839005a4f3d28ab6b352128"
+    },
+    {
+      "path": "research/evidence/terminal/baccarat-chip-collection-v1/actual-color-cells-64-reduced-settled.json",
+      "sha256": "cef4a139ce22f96f0de05e76d7cd9b3c3f21b6c4403c3ee3ea58397472aaa3b1"
+    },
+    {
+      "path": "research/evidence/terminal/baccarat-chip-collection-v1/actual-color-cells-64-reduced-settled.png",
+      "sha256": "13c6358858486cd86f0abee3ef2d720163d8d10293f6c05558a8dcb9a84ec661"
+    },
+    {
+      "path": "research/evidence/terminal/baccarat-chip-collection-v1/actual-color-cells-64-reduced-stake.json",
+      "sha256": "51a50f3eebae22f4b47ea0977c7f2e7dc318124f513e1d253a9035f7c2d3b4a9"
+    },
+    {
+      "path": "research/evidence/terminal/baccarat-chip-collection-v1/actual-color-cells-64-reduced-stake.png",
+      "sha256": "549e822324ec4d3af406d0e9e017615149e5fa579234663a0baa264c8a998403"
+    },
+    {
+      "path": "research/evidence/terminal/baccarat-chip-collection-v1/baccarat-player-capture.json",
+      "sha256": "63ddfe8d2f85431d4af0adb119f86bbe51740220197343959b0c82bd11e80f56"
+    },
+    {
+      "path": "research/evidence/terminal/baccarat-chip-collection-v1/build.log",
+      "sha256": "848f043447bdafd85183be09bb3f74bdfabbac84bcc610f7e92f771267c295bf"
+    },
+    {
+      "path": "research/evidence/terminal/baccarat-chip-collection-v1/candidate-before.json",
+      "sha256": "f0422a5c08d748e80ad5c926f8b1b3efd37db939f9dab5da928ccfd202ecc580"
+    },
+    {
+      "path": "research/evidence/terminal/baccarat-chip-collection-v1/capture.py",
+      "sha256": "a22182a4a2819c9b16658a48bf91d9bdcfa1effb6898a61818c20bdb8cfa9860"
+    },
+    {
+      "path": "research/evidence/terminal/baccarat-chip-collection-v1/cargo-test.log",
+      "sha256": "ee927e349a563c12f8b7a952e4b777396680ea4225fda0cf6a071c057db59f7a"
+    },
+    {
+      "path": "research/evidence/terminal/baccarat-chip-collection-v1/clippy-first-failed.log",
+      "sha256": "4785624064b2f66b4e43b8efe5e83cf286b5732fb0c083a796fad50ac656493a"
+    },
+    {
+      "path": "research/evidence/terminal/baccarat-chip-collection-v1/clippy.log",
+      "sha256": "9792cec89d309fec4d79eb625e4341c59beb8547f17eb1691755d52298f92349"
+    },
+    {
+      "path": "research/evidence/terminal/baccarat-chip-collection-v1/draw_boundaries.py",
+      "sha256": "a46276ba4c7a7ee61de0b16f0c769a4aaaac9cff15ea24ddddc8641821527246"
+    },
+    {
+      "path": "research/evidence/terminal/baccarat-chip-collection-v1/four-target-admission.json",
+      "sha256": "1bf181027d6af00a443904acbdb0ef68063df2e7963194bf149ff909330879f4"
+    },
+    {
+      "path": "research/evidence/terminal/baccarat-chip-collection-v1/installed-capabilities.json",
+      "sha256": "33317e95129ab5a833ec48e279e4e9c9256ba305e41c5e2187b24e9d87752e9e"
+    },
+    {
+      "path": "research/evidence/terminal/baccarat-chip-collection-v1/installed-domain-processScenario.js",
+      "sha256": "9a97a7b24495ea1de9ef4b2532822b9ae670b5d7d8c1328d2a15a41fef126677"
+    },
+    {
+      "path": "research/evidence/terminal/baccarat-chip-collection-v1/installed-package.json",
+      "sha256": "6eb8d762ec057c872d33c6924ce04b13e4a059abd778f25f650eee51da12b1b4"
+    },
+    {
+      "path": "research/evidence/terminal/baccarat-chip-collection-v1/installed-wrapper-schema.json",
+      "sha256": "e1fcfda437031a4e574d43e5b5979dc504ba5c222be5aee39d80ced667849095"
+    },
+    {
+      "path": "research/evidence/terminal/baccarat-chip-collection-v1/kernel-tty.log",
+      "sha256": "ece985dfe0a6e26191886424e59ccb8c8a651411dd1e7efc419207e37f13eec2"
+    },
+    {
+      "path": "research/evidence/terminal/baccarat-chip-collection-v1/native-baccarat-g-banker-placement-132-normal.json",
+      "sha256": "43bd6806ac9be9912673b3b186a8a33616b5ae8ab4f24bdb03efea9f1c5cc80e"
+    },
+    {
+      "path": "research/evidence/terminal/baccarat-chip-collection-v1/native-baccarat-g-banker-placement-132-reduced.json",
+      "sha256": "a2130cca3b16c21fa70aa6fb28f26809c799a206607b3010e261cab556463c57"
+    },
+    {
+      "path": "research/evidence/terminal/baccarat-chip-collection-v1/native-baccarat-g-banker-placement-64-normal.json",
+      "sha256": "76d9d1f71e3668d914ed9df8ea8206eacbfc24bc2189ca721caf14167d1329ed"
+    },
+    {
+      "path": "research/evidence/terminal/baccarat-chip-collection-v1/native-baccarat-g-banker-placement-64-reduced.json",
+      "sha256": "fcd6efc57fd0362894da987de0712bc186b24e6d3032f7aa112efc15049a7ee1"
+    },
+    {
+      "path": "research/evidence/terminal/baccarat-chip-collection-v1/native-baccarat-g-four-target-132-normal.json",
+      "sha256": "8192e8f43e8828f105cc009423dd0a0c6b82de230db3498e5322f257863f15de"
+    },
+    {
+      "path": "research/evidence/terminal/baccarat-chip-collection-v1/native-baccarat-g-four-target-132-reduced.json",
+      "sha256": "a73de4d1cc85d3ef616da4cf5eff9c1d8d7813a18cb2a9a7ab733356ab6186ca"
+    },
+    {
+      "path": "research/evidence/terminal/baccarat-chip-collection-v1/native-baccarat-g-four-target-64-normal.json",
+      "sha256": "e8b9d93b3cb97ee1da73c4988be0849ca3ea8a7e090f97f3370f4ffefa7b1e7b"
+    },
+    {
+      "path": "research/evidence/terminal/baccarat-chip-collection-v1/native-baccarat-g-four-target-64-reduced.json",
+      "sha256": "561bf0a1950e57f2030615db59bfa0fb72fa89a1103e2d458d52e20e5eae561d"
+    },
+    {
+      "path": "research/evidence/terminal/baccarat-chip-collection-v1/native-baccarat-mixed-banker-132-normal.json",
+      "sha256": "0abb2edc1c34ebf3cb6fec8054c3ece3b6b40e4198a6e41f348c3a6f747fc10a"
+    },
+    {
+      "path": "research/evidence/terminal/baccarat-chip-collection-v1/native-baccarat-mixed-banker-132-reduced.json",
+      "sha256": "1bc5b80a9ceb4b8750258f9a15b6f8bf1f68898abca8010265ae117ee9403cb6"
+    },
+    {
+      "path": "research/evidence/terminal/baccarat-chip-collection-v1/native-baccarat-mixed-banker-64-normal.json",
+      "sha256": "93b72bf1fea10328510e23024e6c34edba8fc25caf21897c2791a9987c154cc9"
+    },
+    {
+      "path": "research/evidence/terminal/baccarat-chip-collection-v1/native-baccarat-mixed-banker-64-reduced.json",
+      "sha256": "dac37625a5095d88ef45fd3e2cca68dc6481391fcb8acf606fff81733361ad92"
+    },
+    {
+      "path": "research/evidence/terminal/baccarat-chip-collection-v1/native-baccarat-no-commission-132-normal.json",
+      "sha256": "c535e412f14371ed26766ed92cfd1a94078d88301eebd2d5ca2b849da3d045fd"
+    },
+    {
+      "path": "research/evidence/terminal/baccarat-chip-collection-v1/native-baccarat-no-commission-132-reduced.json",
+      "sha256": "05f4dbee50c647bd85b6a7e2ce5951344208ed04df060125ecf5375469444bac"
+    },
+    {
+      "path": "research/evidence/terminal/baccarat-chip-collection-v1/native-baccarat-no-commission-64-normal.json",
+      "sha256": "f8abf3f7fc222745f67d0765e22d5bde6a0f10ffc540dad19e01e93073878f4e"
+    },
+    {
+      "path": "research/evidence/terminal/baccarat-chip-collection-v1/native-baccarat-no-commission-64-reduced.json",
+      "sha256": "24d39c9bfe0ff499fd54628e541e464e247946370efe6b64e6e3272c6be06e2c"
+    },
+    {
+      "path": "research/evidence/terminal/baccarat-chip-collection-v1/native-baccarat-ordinary-cap-132-normal.json",
+      "sha256": "f4d5c65cc14cafc195b7e1697027d65561be213e28006637f3718a071c707d6d"
+    },
+    {
+      "path": "research/evidence/terminal/baccarat-chip-collection-v1/native-baccarat-ordinary-cap-132-reduced.json",
+      "sha256": "d13d3eda62058e8087552bedf71cb5f6543fdd6570080286708f9fe576df8bc0"
+    },
+    {
+      "path": "research/evidence/terminal/baccarat-chip-collection-v1/native-baccarat-ordinary-cap-64-normal.json",
+      "sha256": "a2733df7c1c078ce1eab125c9101786da31e170daedf5e80789dddcc31d5bd0b"
+    },
+    {
+      "path": "research/evidence/terminal/baccarat-chip-collection-v1/native-baccarat-ordinary-cap-64-reduced.json",
+      "sha256": "20d38385c204f0865d71172f917bf107e6f53d5ef7b31128aab612385bdba270"
+    },
+    {
+      "path": "research/evidence/terminal/baccarat-chip-collection-v1/native-color-readback.json",
+      "sha256": "7837f5f6cf39266fc89bcff414f5c8409199eabd2ed238b1cdca6d60d6b91bb1"
+    },
+    {
+      "path": "research/evidence/terminal/baccarat-chip-collection-v1/native-vim-american-roulette.json",
+      "sha256": "4c70164447d17152e230e0ec179a26af9599b789fc67952f6b396403b7cfaab4"
+    },
+    {
+      "path": "research/evidence/terminal/baccarat-chip-collection-v1/native-vim-baccarat.json",
+      "sha256": "72fff9dd89510be3d9fb694ddd4cbf4e8739dff0d78fb70945eeb68e5f7f9d61"
+    },
+    {
+      "path": "research/evidence/terminal/baccarat-chip-collection-v1/native-vim-blackjack.json",
+      "sha256": "e76a1a8177df2db884499879075cd5355d8961296219eb25693dd581dfa65faf"
+    },
+    {
+      "path": "research/evidence/terminal/baccarat-chip-collection-v1/native-vim-craps.json",
+      "sha256": "4b8e805476ca0c3fe8c76e36c43c9c48c6a98b8d737aff5cf55df97f1d9310b6"
+    },
+    {
+      "path": "research/evidence/terminal/baccarat-chip-collection-v1/native-vim-dragon-tiger.json",
+      "sha256": "dcc898ad5c3eae0a88c202755071a64792e5b32a691eb7ddb5519746b107a44b"
+    },
+    {
+      "path": "research/evidence/terminal/baccarat-chip-collection-v1/native-vim-dream-catcher.json",
+      "sha256": "aded01d31671ad8011d55cde3921b10515d4f239c702c3eff847aeed0a9ec453"
+    },
+    {
+      "path": "research/evidence/terminal/baccarat-chip-collection-v1/native-vim-golden-wealth-baccarat.json",
+      "sha256": "b742e533a4417e6037dd32c18b863cf3423586ad107a6613e4a42beb3b7265db"
+    },
+    {
+      "path": "research/evidence/terminal/baccarat-chip-collection-v1/native-vim-lightning-baccarat.json",
+      "sha256": "a7f80cd7bdb3b8d0532b6d78e6d5e25f5e57b115e8ee2a150cb4e312aca58c6c"
+    },
+    {
+      "path": "research/evidence/terminal/baccarat-chip-collection-v1/native-vim-lightning-blackjack.json",
+      "sha256": "f323e0c0677b180ebd03932e1818a7f5db2047127246ddd0a6fff1ca8e11c400"
+    },
+    {
+      "path": "research/evidence/terminal/baccarat-chip-collection-v1/native-vim-mega-ball.json",
+      "sha256": "4a55706ec4b8b1e91aafde067c4a42cb4385a5f5148dd16b81793f67cbc6a828"
+    },
+    {
+      "path": "research/evidence/terminal/baccarat-chip-collection-v1/native-vim-xxxtreme-lightning-roulette.json",
+      "sha256": "14965011ff5420299ed3d0b5ef3d7b22228248b94796e663a602053d42c0620e"
+    },
+    {
+      "path": "research/evidence/terminal/baccarat-chip-collection-v1/read-colors.mjs",
+      "sha256": "5c6989a01bc1f298f33fdcad4a788c23c063ed2b25a248139ab37599fc0c77f7"
+    },
+    {
+      "path": "research/evidence/terminal/baccarat-chip-collection-v1/regression-admission.json",
+      "sha256": "675fe7a3d9246f4dda6ee4ad3e20498e5ca11a5254e5ed44964e22dc3bcfb5dd"
+    },
+    {
+      "path": "research/evidence/terminal/baccarat-chip-collection-v1/rendered-image-index.json",
+      "sha256": "eef5ad82f60d8bb41bbfb0038b3b0caaf25bf81d39a17bbeee1c5852c5348039"
+    },
+    {
+      "path": "research/evidence/terminal/baccarat-chip-collection-v1/source-package.json",
+      "sha256": "d11b4d5e1dbfe90fe677fbad5d8c86f3c119f2829ae094574e6cd4d28513487e"
+    },
+    {
+      "path": "research/evidence/terminal/baccarat-chip-collection-v1/verify-four.py",
+      "sha256": "8304b86ec591fce59431a6d171833d4f1cce381e7c3866e1536cc1a316502ba9"
+    },
+    {
+      "path": "research/evidence/terminal/baccarat-chip-collection-v1/verify-regressions.py",
+      "sha256": "6ef7a3be1b55a111808ad43be52ff3f81cf4511d3ac043c706900e8e87c5ab4e"
+    },
+    {
+      "path": "research/evidence/terminal/baccarat-chip-collection-v1/promotion.json",
+      "sha256": "ef8cb9327eca123ef5b5c430daf9bd2321cde9866b8275cb15a50eddfc132e35"
+    },
+    {
+      "path": "research/evidence/terminal/baccarat-chip-collection-v1/cargo-test-before-lint-fix.log",
+      "sha256": "db4958e1a17dd6cfeddceb627777a7a2a5ea812af11da7da17e6d4968278680f"
+    }
+  ],
+  "REA_reconstruction_closure": "unknown; primary cross-medium project verifier is not an authenticated full reconstruction authority",
+  "implementation_commit": "08f438629e532bf5d49c62e329a3dcc57c4c423f"
+}

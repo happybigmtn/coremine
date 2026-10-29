@@ -1,0 +1,27 @@
+{
+  "cases": [
+    {
+      "name": "dark-lock",
+      "path": "crates/edge-table-server/src/games/craps/book.rs",
+      "before": "if self.seat.is_locked(id) {",
+      "after": "if self.seat.is_locked(id) && self.wager_bet(id).is_some_and(|bet| !bet.dark()) {",
+      "test": "dark_contracts_are_locked_and_every_obligation_is_named_over_mcp"
+    },
+    {
+      "name": "dice-stream",
+      "path": "crates/edge-table-server/src/games/craps/module.rs",
+      "before": "dice.random_range(1..=6), dice.random_range(1..=6)",
+      "after": "dice.random_range(2..=6), dice.random_range(2..=6)",
+      "test": "two_seeded_mcp_servers_and_transcript_replay_have_identical_canonical_journals"
+    },
+    {
+      "name": "settlement",
+      "path": "crates/edge-table-server/src/games/craps/module.rs",
+      "before": "gross,\n                    paid_now,\n                    queued,\n                }),",
+      "after": "gross: gross + 1,\n                    paid_now,\n                    queued,\n                }),",
+      "test": "all_28_base_targets_settle_like_the_terminal_economy_over_mcp"
+    }
+  ],
+  "method": "For each case replace exact text, run cargo test -p edge-table-server --test craps_skeleton <test> -- --exact with the recorded priority/environment, require exit 101 with a failed test assertion, restore original bytes in finally.",
+  "result": "All three mutations rejected; original production files restored."
+}

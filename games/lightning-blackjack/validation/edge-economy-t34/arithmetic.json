@@ -1,0 +1,458 @@
+{
+  "model_id": "lightning-blackjack-carry-v2-reshuffle",
+  "payables_cents_at_main_1000": {
+    "1": 0,
+    "2": 478,
+    "3": 1059,
+    "4": 1706,
+    "5": 2377,
+    "6": 3054,
+    "8": 4415,
+    "10": 5780,
+    "12": 7148,
+    "15": 9201,
+    "20": 12627,
+    "25": 16055
+  },
+  "stop_hold": {
+    "capacity_cents": 50000000,
+    "a3_limit_cents": 5000000,
+    "exposure_per_max_carry_at_main_100_cents": 5000,
+    "admitted_identities_at_main_100": 1000
+  },
+  "historical_hypothetical_shared_10_chip_mains_not_supported": {
+    "low_cents": -33110,
+    "high_cents": 6000,
+    "mean_cents": 15.006811340489424,
+    "variance_bound_cents_squared": 198252940.14017272,
+    "a5_allowance_cents_squared": 129328036.9902044,
+    "verdict": "A5 refusal"
+  },
+  "life": {
+    "fee_epoch": 0,
+    "sixth_close_opens_epoch": 6,
+    "forfeit_close_epoch": 6,
+    "seventh_close_opens_epoch": 7
+  },
+  "payables_cents_at_main_100": {
+    "1": 0,
+    "2": 48,
+    "3": 106,
+    "4": 171,
+    "5": 238,
+    "6": 306,
+    "8": 442,
+    "10": 578,
+    "12": 715,
+    "15": 921,
+    "20": 1263,
+    "25": 1606
+  },
+  "successor_chain": {
+    "rate_per_cent": 2.5615305265129256e-07,
+    "at_stake_cents": {
+      "100": {
+        "1": {
+          "mean_cents": 0.7781123396049852,
+          "variance_cents_squared": 67009.39875180642,
+          "cumulant": -1.971173936286601e-07
+        },
+        "2": {
+          "mean_cents": 0.7781123396049852,
+          "variance_cents_squared": 105018.656848235,
+          "cumulant": -1.9587039832086842e-07
+        },
+        "3": {
+          "mean_cents": 0.7781123396049852,
+          "variance_cents_squared": 176891.4030759524,
+          "cumulant": -1.9351239939863248e-07
+        },
+        "4": {
+          "mean_cents": 0.7781123396049852,
+          "variance_cents_squared": 275069.0874710773,
+          "cumulant": -1.9029136645076258e-07
+        },
+        "5": {
+          "mean_cents": 0.7781123396049852,
+          "variance_cents_squared": 374820.67732520873,
+          "cumulant": -1.8701866760981843e-07
+        },
+        "6": {
+          "mean_cents": 0.7781123396049852,
+          "variance_cents_squared": 489628.624614675,
+          "cumulant": -1.8325196729359024e-07
+        },
+        "8": {
+          "mean_cents": 0.7781123396049852,
+          "variance_cents_squared": 762069.1624778422,
+          "cumulant": -1.7431344887993366e-07
+        },
+        "10": {
+          "mean_cents": 0.7781123396049852,
+          "variance_cents_squared": 1096715.8391368806,
+          "cumulant": -1.6333384735242926e-07
+        },
+        "12": {
+          "mean_cents": 0.7781123396049852,
+          "variance_cents_squared": 1494504.4642166672,
+          "cumulant": -1.5028239804958243e-07
+        },
+        "15": {
+          "mean_cents": 0.7781123396049852,
+          "variance_cents_squared": 2205652.080183909,
+          "cumulant": -1.2694920787708786e-07
+        },
+        "20": {
+          "mean_cents": 0.7781123396049852,
+          "variance_cents_squared": 3699348.0792149366,
+          "cumulant": -7.793866500591937e-08
+        },
+        "25": {
+          "mean_cents": 0.7781123396049852,
+          "variance_cents_squared": 5583786.972210738,
+          "cumulant": -1.610496782246102e-08
+        }
+      },
+      "1000": {
+        "1": {
+          "mean_cents": 7.781123396049852,
+          "variance_cents_squared": 6700939.875180642,
+          "cumulant": -1.7732522510601022e-06
+        },
+        "2": {
+          "mean_cents": 7.781123396049852,
+          "variance_cents_squared": 10501865.6848235,
+          "cumulant": -1.6485363021678366e-06
+        },
+        "3": {
+          "mean_cents": 7.781123396049852,
+          "variance_cents_squared": 17689140.30759524,
+          "cumulant": -1.4126862831477113e-06
+        },
+        "4": {
+          "mean_cents": 7.781123396049852,
+          "variance_cents_squared": 27506908.74710773,
+          "cumulant": -1.0904942387510976e-06
+        },
+        "5": {
+          "mean_cents": 7.781123396049852,
+          "variance_cents_squared": 37482067.73252087,
+          "cumulant": -7.631081718305496e-07
+        },
+        "6": {
+          "mean_cents": 7.781123396049852,
+          "variance_cents_squared": 48962862.461467505,
+          "cumulant": -3.862820081578324e-07
+        },
+        "8": {
+          "mean_cents": 7.781123396049852,
+          "variance_cents_squared": 76206916.24778423,
+          "cumulant": 5.080270259648861e-07
+        },
+        "10": {
+          "mean_cents": 7.781123396049852,
+          "variance_cents_squared": 109671583.91368805,
+          "cumulant": 1.6066908830216026e-06
+        },
+        "12": {
+          "mean_cents": 7.781123396049852,
+          "variance_cents_squared": 149450446.42166674,
+          "cumulant": 2.912842183288932e-06
+        },
+        "15": {
+          "mean_cents": 7.781123396049852,
+          "variance_cents_squared": 220565208.0183909,
+          "cumulant": 5.248344744976848e-06
+        },
+        "20": {
+          "mean_cents": 7.781123396049852,
+          "variance_cents_squared": 369934807.92149365,
+          "cumulant": 1.0155290940671583e-05
+        },
+        "25": {
+          "mean_cents": 7.781123396049852,
+          "variance_cents_squared": 558378697.2210737,
+          "cumulant": 1.6348111631759768e-05
+        }
+      }
+    },
+    "reservation_cents_at_limit_100": 5000,
+    "current_exposure_m2_cents": 400,
+    "successor_exposure_m25_cents": 5000,
+    "many_identity_chain_growth": {
+      "identities": 32,
+      "initial_current_exposure_cents": 12800,
+      "reserved_cents_before_and_after_growth": 160000,
+      "shrunken_capacity_cents": 2750000
+    }
+  },
+  "actual_drawn_buffer_law_at_main_100": {
+    "2": {
+      "variance_cents_squared": 105018.656848235,
+      "selected_cumulants": {
+        "0": -7.781220112720609e-12,
+        "40": -7.728613559139905e-08,
+        "80": 0.05694511534492604
+      }
+    },
+    "25": {
+      "variance_cents_squared": 5583786.972210738,
+      "selected_cumulants": {
+        "0": -7.780776023510754e-12,
+        "40": -4.989095983120529e-08,
+        "80": 2.257803719415186
+      }
+    }
+  },
+  "directed_variance_interval_audit": {
+    "m1:Main100:L0": {
+      "exact_variance_cents_squared": 67009.39875180642,
+      "variance_upper_raw_subcent_squared": "67009398751806463268882",
+      "upper_minus_exact_cents_squared": 4.320500166167756e-11,
+      "probability_residual_raw": 18,
+      "gain_interval_width_raw": 101
+    },
+    "m1:Main200:L0": {
+      "exact_variance_cents_squared": 268037.5950072257,
+      "variance_upper_raw_subcent_squared": "268037595007225853074977",
+      "upper_minus_exact_cents_squared": 1.7281945564671026e-10,
+      "probability_residual_raw": 18,
+      "gain_interval_width_raw": 201
+    },
+    "m2:Main100:L100": {
+      "exact_variance_cents_squared": 105018.656848235,
+      "variance_upper_raw_subcent_squared": "105018656848235042331690",
+      "upper_minus_exact_cents_squared": 4.2782799286259894e-11,
+      "probability_residual_raw": 18,
+      "gain_interval_width_raw": 201
+    },
+    "m2:Main200:L100": {
+      "exact_variance_cents_squared": 352408.684283442,
+      "variance_upper_raw_subcent_squared": "352408684283442153550835",
+      "upper_minus_exact_cents_squared": 1.7364570584086297e-10,
+      "probability_residual_raw": 18,
+      "gain_interval_width_raw": 301
+    },
+    "m2:Main100:L10000": {
+      "exact_variance_cents_squared": 105018.656848235,
+      "variance_upper_raw_subcent_squared": "105018656848235431505414",
+      "upper_minus_exact_cents_squared": 4.319565232862599e-10,
+      "probability_residual_raw": 18,
+      "gain_interval_width_raw": 10101
+    },
+    "m3:Main100:L100": {
+      "exact_variance_cents_squared": 176891.4030759524,
+      "variance_upper_raw_subcent_squared": "176891403075952440732978",
+      "upper_minus_exact_cents_squared": 4.118193811164926e-11,
+      "probability_residual_raw": 17,
+      "gain_interval_width_raw": 201
+    },
+    "m3:Main200:L100": {
+      "exact_variance_cents_squared": 494089.7914140785,
+      "variance_upper_raw_subcent_squared": "494089791414078694471360",
+      "upper_minus_exact_cents_squared": 1.6574376242984373e-10,
+      "probability_residual_raw": 17,
+      "gain_interval_width_raw": 301
+    },
+    "m3:Main100:L10000": {
+      "exact_variance_cents_squared": 176891.4030759524,
+      "variance_upper_raw_subcent_squared": "176891403075953356548725",
+      "upper_minus_exact_cents_squared": 9.569976851116494e-10,
+      "probability_residual_raw": 17,
+      "gain_interval_width_raw": 10101
+    },
+    "m4:Main100:L100": {
+      "exact_variance_cents_squared": 275069.0874710773,
+      "variance_upper_raw_subcent_squared": "275069087471077318168772",
+      "upper_minus_exact_cents_squared": 4.131886372895832e-11,
+      "probability_residual_raw": 17,
+      "gain_interval_width_raw": 201
+    },
+    "m4:Main200:L100": {
+      "exact_variance_cents_squared": 666196.9761893349,
+      "variance_upper_raw_subcent_squared": "666196976189335097897909",
+      "upper_minus_exact_cents_squared": 1.6751508732373698e-10,
+      "probability_residual_raw": 17,
+      "gain_interval_width_raw": 301
+    },
+    "m4:Main100:L10000": {
+      "exact_variance_cents_squared": 275069.0874710773,
+      "variance_upper_raw_subcent_squared": "275069087471078878283930",
+      "upper_minus_exact_cents_squared": 1.6014340217289583e-09,
+      "probability_residual_raw": 17,
+      "gain_interval_width_raw": 10101
+    },
+    "m5:Main100:L100": {
+      "exact_variance_cents_squared": 374820.67732520873,
+      "variance_upper_raw_subcent_squared": "374820677325208769647507",
+      "upper_minus_exact_cents_squared": 4.767074037241627e-11,
+      "probability_residual_raw": 19,
+      "gain_interval_width_raw": 201
+    },
+    "m5:Main200:L100": {
+      "exact_variance_cents_squared": 815474.7702083578,
+      "variance_upper_raw_subcent_squared": "815474770208357982335091",
+      "upper_minus_exact_cents_squared": 1.919106972186179e-10,
+      "probability_residual_raw": 19,
+      "gain_interval_width_raw": 301
+    },
+    "m5:Main100:L10000": {
+      "exact_variance_cents_squared": 374820.67732520873,
+      "variance_upper_raw_subcent_squared": "374820677325211253042343",
+      "upper_minus_exact_cents_squared": 2.531065576372416e-09,
+      "probability_residual_raw": 19,
+      "gain_interval_width_raw": 10101
+    },
+    "m6:Main100:L100": {
+      "exact_variance_cents_squared": 489628.624614675,
+      "variance_upper_raw_subcent_squared": "489628624614675052756152",
+      "upper_minus_exact_cents_squared": 4.44825768377557e-11,
+      "probability_residual_raw": 18,
+      "gain_interval_width_raw": 201
+    },
+    "m6:Main200:L100": {
+      "exact_variance_cents_squared": 978134.370180326,
+      "variance_upper_raw_subcent_squared": "978134370180326212936510",
+      "upper_minus_exact_cents_squared": 1.8102240678906327e-10,
+      "probability_residual_raw": 18,
+      "gain_interval_width_raw": 301
+    },
+    "m6:Main100:L10000": {
+      "exact_variance_cents_squared": 489628.624614675,
+      "variance_upper_raw_subcent_squared": "489628624614678230535393",
+      "upper_minus_exact_cents_squared": 3.2222618178377555e-09,
+      "probability_residual_raw": 18,
+      "gain_interval_width_raw": 10101
+    },
+    "m8:Main100:L100": {
+      "exact_variance_cents_squared": 762069.1624778422,
+      "variance_upper_raw_subcent_squared": "762069162477842268466246",
+      "upper_minus_exact_cents_squared": 4.408743410510833e-11,
+      "probability_residual_raw": 16,
+      "gain_interval_width_raw": 201
+    },
+    "m8:Main200:L100": {
+      "exact_variance_cents_squared": 1341510.0039667245,
+      "variance_upper_raw_subcent_squared": "1341510003966724715549993",
+      "upper_minus_exact_cents_squared": 1.5628384116198095e-10,
+      "probability_residual_raw": 16,
+      "gain_interval_width_raw": 301
+    },
+    "m8:Main100:L10000": {
+      "exact_variance_cents_squared": 762069.1624778422,
+      "variance_upper_raw_subcent_squared": "762069162477846902764131",
+      "upper_minus_exact_cents_squared": 4.678385319105109e-09,
+      "probability_residual_raw": 16,
+      "gain_interval_width_raw": 10101
+    },
+    "m10:Main100:L100": {
+      "exact_variance_cents_squared": 1096715.8391368806,
+      "variance_upper_raw_subcent_squared": "1096715839136880543376899",
+      "upper_minus_exact_cents_squared": 6.7317498189747e-11,
+      "probability_residual_raw": 17,
+      "gain_interval_width_raw": 201
+    },
+    "m10:Main200:L100": {
+      "exact_variance_cents_squared": 1766388.1957144944,
+      "variance_upper_raw_subcent_squared": "1766388195714494636509408",
+      "upper_minus_exact_cents_squared": 1.799770256057603e-10,
+      "probability_residual_raw": 17,
+      "gain_interval_width_raw": 301
+    },
+    "m10:Main100:L10000": {
+      "exact_variance_cents_squared": 1096715.8391368806,
+      "variance_upper_raw_subcent_squared": "1096715839136887698944411",
+      "upper_minus_exact_cents_squared": 7.222885010189747e-09,
+      "probability_residual_raw": 17,
+      "gain_interval_width_raw": 10101
+    },
+    "m12:Main100:L100": {
+      "exact_variance_cents_squared": 1494504.4642166672,
+      "variance_upper_raw_subcent_squared": "1494504464216667382990453",
+      "upper_minus_exact_cents_squared": 7.239362820720353e-11,
+      "probability_residual_raw": 16,
+      "gain_interval_width_raw": 201
+    },
+    "m12:Main200:L100": {
+      "exact_variance_cents_squared": 2254784.8996283477,
+      "variance_upper_raw_subcent_squared": "2254784899628347888890334",
+      "upper_minus_exact_cents_squared": 1.6098686593318518e-10,
+      "probability_residual_raw": 16,
+      "gain_interval_width_raw": 301
+    },
+    "m12:Main100:L10000": {
+      "exact_variance_cents_squared": 1494504.4642166672,
+      "variance_upper_raw_subcent_squared": "1494504464216676700899678",
+      "upper_minus_exact_cents_squared": 9.390302853207204e-09,
+      "probability_residual_raw": 16,
+      "gain_interval_width_raw": 10101
+    },
+    "m15:Main100:L100": {
+      "exact_variance_cents_squared": 2205652.080183909,
+      "variance_upper_raw_subcent_squared": "2205652080183908943800284",
+      "upper_minus_exact_cents_squared": 1.032579726783085e-10,
+      "probability_residual_raw": 17,
+      "gain_interval_width_raw": 201
+    },
+    "m15:Main200:L100": {
+      "exact_variance_cents_squared": 3100800.797341932,
+      "variance_upper_raw_subcent_squared": "3100800797341932491225009",
+      "upper_minus_exact_cents_squared": 1.9294917865462902e-10,
+      "probability_residual_raw": 17,
+      "gain_interval_width_raw": 301
+    },
+    "m15:Main100:L10000": {
+      "exact_variance_cents_squared": 2205652.080183909,
+      "variance_upper_raw_subcent_squared": "2205652080183923429626633",
+      "upper_minus_exact_cents_squared": 1.4589084321678309e-08,
+      "probability_residual_raw": 17,
+      "gain_interval_width_raw": 10101
+    },
+    "m20:Main100:L100": {
+      "exact_variance_cents_squared": 3699348.0792149366,
+      "variance_upper_raw_subcent_squared": "3699348079214936812795423",
+      "upper_minus_exact_cents_squared": 1.4302277990665152e-10,
+      "probability_residual_raw": 16,
+      "gain_interval_width_raw": 201
+    },
+    "m20:Main200:L100": {
+      "exact_variance_cents_squared": 4818884.635574414,
+      "variance_upper_raw_subcent_squared": "4818884635574414248099799",
+      "upper_minus_exact_cents_squared": 2.4516523470700933e-10,
+      "probability_residual_raw": 16,
+      "gain_interval_width_raw": 301
+    },
+    "m20:Main100:L10000": {
+      "exact_variance_cents_squared": 3699348.0792149366,
+      "variance_upper_raw_subcent_squared": "3699348079214959659158155",
+      "upper_minus_exact_cents_squared": 2.298938551190665e-08,
+      "probability_residual_raw": 16,
+      "gain_interval_width_raw": 10101
+    },
+    "m25:Main100:L100": {
+      "exact_variance_cents_squared": 5583786.972210738,
+      "variance_upper_raw_subcent_squared": "5583786972210737835016156",
+      "upper_minus_exact_cents_squared": 1.9583408096575003e-10,
+      "probability_residual_raw": 16,
+      "gain_interval_width_raw": 201
+    },
+    "m25:Main200:L100": {
+      "exact_variance_cents_squared": 6928184.331805258,
+      "variance_upper_raw_subcent_squared": "6928184331805258743321071",
+      "upper_minus_exact_cents_squared": 3.1062914868559504e-10,
+      "probability_residual_raw": 16,
+      "gain_interval_width_raw": 301
+    },
+    "m25:Main100:L10000": {
+      "exact_variance_cents_squared": 5583786.972210738,
+      "variance_upper_raw_subcent_squared": "5583786972210771951056941",
+      "upper_minus_exact_cents_squared": 3.431187486596575e-08,
+      "probability_residual_raw": 16,
+      "gain_interval_width_raw": 10101
+    }
+  },
+  "synthetic_variance_oracles": {
+    "half_100_half_500_over_3": "10000/9",
+    "two_thirds_100_one_third_10100": "200000000/9"
+  }
+}

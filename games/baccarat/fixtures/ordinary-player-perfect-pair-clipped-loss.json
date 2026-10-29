@@ -1,0 +1,198 @@
+{
+  "schema_version": 2,
+  "game_id": "baccarat",
+  "fixture_id": "baccarat.commission.player-perfect-pair-half-cap-banker-six.normal-demo",
+  "observation_mode": "normal-demo",
+  "configuration": "commission",
+  "initial_balance_cents": 100000,
+  "initial_round_number": 9,
+  "shoe_cards_before": 357,
+  "shoe_cards_after": 352,
+  "betting_policy": {
+    "limits": {
+      "EitherPair": [
+        100,
+        250000
+      ],
+      "Player": [
+        100,
+        1000000
+      ],
+      "PerfectPair": [
+        50,
+        10000
+      ],
+      "BankerBonus": [
+        50,
+        50000
+      ],
+      "PlayerPair": [
+        100,
+        250000
+      ],
+      "BankerPair": [
+        100,
+        250000
+      ],
+      "PlayerBonus": [
+        50,
+        50000
+      ],
+      "Banker": [
+        100,
+        1000000
+      ],
+      "Tie": [
+        100,
+        250000
+      ]
+    },
+    "coefficients": {
+      "PerfectPair": [
+        1,
+        2
+      ],
+      "BankerBonus": [
+        1,
+        2
+      ],
+      "SuperSix": [
+        1,
+        2
+      ],
+      "PlayerBonus": [
+        1,
+        2
+      ]
+    }
+  },
+  "placements": [
+    {
+      "target_id": "player",
+      "requested_cents": 100,
+      "effective_cents": 100,
+      "balance_cents": 99900,
+      "active_cents": 100
+    },
+    {
+      "target_id": "perfect-pair",
+      "requested_cents": 100,
+      "effective_cents": 50,
+      "balance_cents": 99850,
+      "active_cents": 150
+    }
+  ],
+  "after_place": {
+    "balance_cents": 99850,
+    "active_cents": 150
+  },
+  "after_submit": {
+    "balance_cents": 99850,
+    "active_cents": 150
+  },
+  "submitted_bets": [
+    {
+      "target_id": "player",
+      "stake_cents": 100
+    },
+    {
+      "target_id": "perfect-pair",
+      "stake_cents": 50
+    }
+  ],
+  "hand": {
+    "player": [
+      {
+        "rank": 7,
+        "suit": 3
+      },
+      {
+        "rank": 5,
+        "suit": 3
+      },
+      {
+        "rank": 11,
+        "suit": 2
+      }
+    ],
+    "banker": [
+      {
+        "rank": 9,
+        "suit": 2
+      },
+      {
+        "rank": 7,
+        "suit": 0
+      }
+    ],
+    "winner": "Banker",
+    "natural": false
+  },
+  "scores": {
+    "player": 2,
+    "banker": 6
+  },
+  "wager_settlements": [
+    {
+      "target_id": "player",
+      "stake_cents": 100,
+      "gross_cents": 0,
+      "net_cents": -100
+    },
+    {
+      "target_id": "perfect-pair",
+      "stake_cents": 50,
+      "gross_cents": 0,
+      "net_cents": -50
+    }
+  ],
+  "settlement": {
+    "gross_cents": 0,
+    "net_cents": -150,
+    "balance_cents": 99850,
+    "active_cents": 0
+  },
+  "fresh_round": {
+    "initial": 9,
+    "final": 10
+  },
+  "restored_controls": {
+    "role": "spin-button",
+    "label": "REBET",
+    "total_bet_cents": 0,
+    "balance_cents": 99850,
+    "repeat_clicked": false,
+    "undo_clicked": false
+  },
+  "evidence": {
+    "root": "research/evidence/catalog-comparison/baccarat-cap-ordinary-v4",
+    "network_sha256": "0e2d68d15ea67541422c4d174b9ef1c8a3ba442169e110aad2201cc2dac195f1",
+    "recording_sha256": "9074715c5a2427236dc7846bad7880b0d768c79bf543de8fb37c6319af91d13f",
+    "frames": 279,
+    "message_indices": {
+      "GameSetup": 12,
+      "PlayGame": 34,
+      "GameResult": 40
+    },
+    "snapshots": [
+      "before-main",
+      "chip-one-selected",
+      "player-one-accepted",
+      "perfect-pair-half-clipped",
+      "fresh-result-received",
+      "settled-controls-restored"
+    ],
+    "source_sha256": "b186f40e14e24c30312ebe43bbdf1acea58c9e93a6370a00952bb36afde95dd1",
+    "observed_shader_renderer": "SwiftShader",
+    "reduced_motion": "no-preference"
+  },
+  "limitations": [
+    "Only Commission shoe A and this supplied policy are witnessed; no sibling or No Commission inheritance",
+    "Both submitted bets lose; clipping is witnessed, submission refund/filtering is not",
+    "Restored REBET is visible; repeat and undo were not clicked in this ordinary round",
+    "Sampled timestamped frames, not constant-frame-rate video; timing gaps are measured separately",
+    "Preceding nine historical hands and exact prior dealt-card/burn sequence are not reconstructed",
+    "Native replay is labeled and refuses a second hand; normal seeded local outcomes remain separate"
+  ],
+  "shoe_name": "A"
+}

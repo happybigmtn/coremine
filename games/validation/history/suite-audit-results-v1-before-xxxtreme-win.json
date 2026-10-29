@@ -1,0 +1,1962 @@
+{
+  "schema_version": 1,
+  "candidate": {
+    "binary_sha256": "3e39f3fee99b52d1bdbf1c19e24bdef78c83c42de8d1e08855f300f72fe602c9",
+    "source_and_tests_digest": "882dc2d971cfe063b07bf2100ac2ef522770126e37013ffdeeda87c7d1d1fe64",
+    "files": {
+      "Cargo.lock": "8ec640d3698f1e550e0d4f090644a97fdb60f7361d24ae4d943bf833f3aa64bf",
+      "Cargo.toml": "c31516354c2650abd4e5cd6eb19fcf5d8f391908da2e085a3b793dce9e80e984",
+      "games/american-roulette/fixtures/double-zero-loss.json": "cce38934c7ace8b44c1e5ea729ffd7a768e7c64cd764d053c8e77a13a071d65f",
+      "games/american-roulette/fixtures/mixed-loss.json": "cd44ba9f8cc2fbbe9203ed0aaa0f2ef65e6c39d4d67f3a29ffbec12c239d8736",
+      "games/american-roulette/fixtures/red-black-win.json": "d3c00872b5069096d0ce6a55374061be4d1eb0023c251a80ea601edd7406f339",
+      "games/baccarat/fixtures/configuration.json": "7d86bf472b138e3043cdc67429bc636559243fc7ba4a6f06fbcaa787dedd095d",
+      "games/baccarat/fixtures/player-loss-natural-nine.json": "ea68e42f7534fb423b399e7b85391251f1c7f6e01d5282620b04b44464e97c18",
+      "games/blackjack/fixtures/ordinary-stand-loss-001.json": "769b8db564badc2042e4a7da98fbf04d7fdae7c21e1995cf865b465952efd127",
+      "games/catalog.json": "d0b7aa3920663e56cb4ce0c55a24de0e54c07c7be0fde38da2c92402cf2053c3",
+      "games/craps/fixtures/ordinary-come11-dontcome-loss-pass8-held.json": "7f3fe68cc31f15f3b18efc21d343396e5c4b8c7475355633e77b61b416a19a44",
+      "games/craps/fixtures/ordinary-mixed-off-26-total-5.json": "7e7ea51fa8bdf73d914ae8eaea2d2aa8f7ddf59e9f42ecf68ac6253b1df107a2",
+      "games/craps/fixtures/ordinary-seven-loss-5.json": "1cb3e19eb6b5f13f03378ef54bdf616e6eab28e199600b6621fd165e0ca489d3",
+      "games/dragon-tiger/fixtures/mixed-dragon-eight.json": "ab0ea2d48f775b482bbeb35393d5ddb434328fb55496065579c7600b112b40e9",
+      "games/dragon-tiger/fixtures/mixed-rank-tie-three.json": "2fcca07c59809d76620107da4e6a891fc9db97847c08193e46ce5a2f9120d477",
+      "games/dream-catcher/fixtures/all-six-number2.json": "3820bc1c58f8e508a6ea3760b13d47db3a9e246af3db46843c07af02486f256a",
+      "games/golden-wealth-baccarat/fixtures/mixed-banker-golden-three.json": "8a900bd14f797f97e0c3a5ac52242bfe699a4512a478b9d9451c57e879f5b3ce",
+      "games/golden-wealth-baccarat/fixtures/ordinary-three-target-unmatched.json": "70a388fe257cc1674e36fad5d3d154de3620f87c2b1e120a9e5a86aebf465eea",
+      "games/lightning-baccarat/fixtures/mixed-banker-boost-eight.json": "ec982b8de3ce6fa2668626c58824386e9e07e4d479993e8c145c97bc1e8f480e",
+      "games/lightning-baccarat/fixtures/mixed-banker-losing-lightning.json": "770c8147d2cbd0b9a7e5252a945f68f9f65fd7c05c7e1e68dfda0c714c527ecc",
+      "games/lightning-baccarat/fixtures/mixed-banker-natural-eight.json": "ca883eff0908b684a9b5e582b37964db8ecd57150baac1b1cbde6170a0f86619",
+      "games/lightning-blackjack/fixtures/ordinary-carried-five-loss-001.json": "294c84a204af6ca330cad694a8a0618f2224952b0cd653229ec693cfd10d7057",
+      "games/lightning-blackjack/fixtures/ordinary-carried-two-win-001.json": "40e35488e9cc310af4dc39ad6321d2efa5160a3fe16b9785a15f10885326afb3",
+      "games/lightning-blackjack/fixtures/ordinary-main-win-carry6-001.json": "bfaf0b44f9c27e752d83da702b4f7344607421dcc2a3cb84e627a616f8b18f63",
+      "games/mega-ball/fixtures/ordinary-one-card-loss-001.json": "2bd1afe2675929ffdc05e22a9cf1d0728900d22a690517c30a218601ed0c7f66",
+      "games/mega-ball/fixtures/ordinary-ten-card-win-001.json": "95835b114d759de09522c1d24c199456651e72bc8e08fbb163abadef12673019",
+      "games/validation/scenarios/baccarat-player-capture.json": "7d48cc88f1a99e7f22768ffea8d760ba8227003587308fe58a609cea81e77867",
+      "games/validation/scenarios/compact-reduced-controls.json": "08b8af76f9d2a66b5681de1d550331cc948a76bc07cc49b55fcae6b98ebed265",
+      "games/validation/scenarios/craps-mixed-capture.json": "27fa4636e21d8132c8a75a98ee739eacd97790a77a85fe4915e053552120d832",
+      "games/validation/scenarios/native-american-roulette-capture.json": "a023cf32602c669d2add76a8b9b6a2fafc10c0550303738390faae667a7015cd",
+      "games/validation/scenarios/native-american-roulette-winning-capture.json": "2ce71d453e0b6acc3adec7229e6789bb0aa31bd4ff38cd0d0a586a012d2d7453",
+      "games/validation/scenarios/native-blackjack-capture.json": "0f01ba5911028aab545a450bae1cbab07779756e19b0fcb43c64ebd5c4225102",
+      "games/validation/scenarios/native-craps-held-pass-come11.json": "c69c660368006e58feb3e148bb7fa45d9fec103a301a3e575bf5f0c98d21b126",
+      "games/validation/scenarios/native-dragon-tiger-mixed-dragon-eight.json": "d49db0f5dabd1af849c3db141f335ea1e4a7b1d34c86009dcb116c798d4a77e1",
+      "games/validation/scenarios/native-dragon-tiger-mixed-rank-tie-three.json": "e1481d780fc764bee5238bd0956331a57994c1408a4f5a8b944be548093ff17e",
+      "games/validation/scenarios/native-dream-catcher-capture.json": "05cb33d7d7de1eb70c8ef44578728d784fb630cd09e77f064262e3be9572512a",
+      "games/validation/scenarios/native-golden-wealth-baccarat-capture.json": "3ec2659ba58522deb4d61ac3b5d76d136eca3e05231256c81c02b4349af056f5",
+      "games/validation/scenarios/native-lightning-baccarat-capture.json": "710be81725bef34594956bf022691b859e66821660a8d3de305fca4a0c57c7a1",
+      "games/validation/scenarios/native-lightning-blackjack-capture.json": "0f26ec668a65caa7275a11d37c00a2fed3fa4276d26ea88cf565dab7c4e96749",
+      "games/validation/scenarios/native-mega-ball-ordinary-one-card-loss-001.json": "539e3d5f6a74145d8ecfabeca00e12d6de3a140c5ab7c0e01cd0679870e749c0",
+      "games/validation/scenarios/native-mega-ball-ordinary-ten-card-win-001.json": "a14405790c9a9f3450ca6230aa84ad14353fa25c479151f96a7a4dcac6890b17",
+      "games/validation/scenarios/native-xxxtreme-lightning-roulette-capture.json": "16b63d5777fdff7c77732903eb2789d8eda4f2bf7cc916c72f8f38f88cd36a03",
+      "games/validation/scenarios/ordinary-seven-loss-5.json": "148b026e9109dc3ea232e5e6353e50878c7ac90d06c298798fa502b164d4ab19",
+      "games/validation/scenarios/receipt-baccarat-132x40.json": "0471a435199d1dffd78c7b04d7dc1cf16e8883c15b2685f18f567ecbb5687371",
+      "games/validation/scenarios/receipt-baccarat-64x22.json": "384a4de2b6aa8099481d9211b75d9909d3e883c98ec970a47862d12cafa3be3c",
+      "games/validation/scenarios/receipt-dragon-tiger-132x40.json": "727961b6c0ff66eed217ae9a02f7c1306f6ea2c3f6179951af5c987b34a0e62d",
+      "games/validation/scenarios/receipt-dragon-tiger-64x22.json": "a995ceedabe17d436c0a3ce3a3a799a1f94df812ba60602eca18e1e35a86195c",
+      "games/validation/scenarios/receipt-golden-wealth-baccarat-132x40.json": "1a12c572cba72a77ff8fef21fffbbabe410c578ff4941d8ef6ca59ab760becc0",
+      "games/validation/scenarios/receipt-golden-wealth-baccarat-64x22.json": "3b9d7d7795423ca5e301c3dfcb753bdabf0cab3efbc7fb1affaf70c6ea2e2a38",
+      "games/validation/scenarios/receipt-lightning-baccarat-132x40.json": "f91f17d93a21631bd5bf52930574bcdc151aca64f36d1f895f9e1e3e7b44c9c3",
+      "games/validation/scenarios/receipt-lightning-baccarat-64x22.json": "c423fb3d891269ceb2becba5b9bf45f46e63da20f43b4574dfac64a7cda6487d",
+      "games/validation/scenarios/small-interrupt.json": "491fe9328ebf83763d75f3239bc433c3b5a1c49c74d1a77ff68e69328417d8a8",
+      "games/validation/scenarios/suite-baccarat-mixed.json": "14d35049d2496e609a4f968862230141e60e8d78292928b1fbde828f2a0175bf",
+      "games/validation/scenarios/suite-keyboard-menus.json": "1751c2a6a752d67694c7db84c74b21f68d5c74f110fca88965cd1f37357c05a1",
+      "games/validation/scenarios/suite-theme-cli-confirm.json": "0d69b85a66a0e2905ad4978b5c67c1360873899846cbcf97e9f47a7fed749a6d",
+      "games/validation/scenarios/suite-theme-persists.json": "cae7bfb1229619bb86b33399170ca2bc563e1e02c0fd86348da6e7be90839ea8",
+      "games/validation/scenarios/wide-mouse-ctrlc.json": "8b9d8699f6b2cff28eb8671f86700be4a67d4005f3f6c6fd4f97456df6232514",
+      "games/validation/scenarios/wide-play-resize-quit-complete.json": "ad792b12c09533efbe952ea826050c8431dee5573eeaa8fc5075ed4893a50db7",
+      "games/xxxtreme-lightning-roulette/fixtures/straight-17-loss.json": "9a90941a530b8cdd7fcab6907946d584522d10d51a4ddd9fecc28e343e7c1665",
+      "rust-toolchain.toml": "f53198ae4fdecfd87da36fe431c771b54c51e975d01c0e99f653bc14d5d48211",
+      "scripts/index-terminal-validation.py": "0108e10231f0125b984aaeb5f97b1faa8b48dbc1795dd75211d2a4c86880bbda",
+      "scripts/rea-terminal-capture.mjs": "9466d9c08d925b43b818f919e24c7505bd98856a98c33ab826600bf2c3decaf3",
+      "scripts/validate-candidate.py": "b5f04495f7c6568f7e59765abf5cf050c76ff2dd5bcfed20060841d6bb05e573",
+      "src/american_roulette/app.rs": "70ed6acdbe52f52d512267fb1e8a2636e2a8810bf4f1c8ec51dc7d813a48bd98",
+      "src/american_roulette/capture.rs": "a9bd7ba411d1e33e8d9962b432c8b3a15d4f96722557d75e7b166e25a20f1899",
+      "src/american_roulette/mod.rs": "0fb2f2b6ad2fd6d27f9bcb58582006fc0992028146c95acf86904e6097dfab57",
+      "src/american_roulette/rules.rs": "d4695577c1757ac2678087670b38d1b38ab0899071539b19861dd27696b4066c",
+      "src/american_roulette/ui.rs": "28e8090774f10f255cecf35c9991cf997418b63c3dc01e880d78183b2d305028",
+      "src/app.rs": "b56e33ce574679dfeb000d344feb81351b4cf1e85e1c5c414c2d3c9f7a0d414b",
+      "src/baccarat/app.rs": "9404b5351f994b0d22ee7fd7cdf79af447f41e079c1cabe257a9306995f71572",
+      "src/baccarat/capture.rs": "ee475b466b62c76f2b452324d8165650a4009c343a89387d30284448efc73c10",
+      "src/baccarat/mod.rs": "26b6d8fe987b426184dd772a935e96a32f58b79d96e4a13a2e6de9a3a85db4f9",
+      "src/baccarat/rules.rs": "711f6a24e9895d52fc102a5d6b3db51be23437d589ff83399bbe8c2ef751e45e",
+      "src/baccarat/ui.rs": "08051b28dfd833685a502cf1ae754b9120ada83b3141ba6ada421de1d9712257",
+      "src/blackjack/app.rs": "6924feb32a56fed1a7d698739295a3f9f169a1c2ce5a76f904b987c67a44edb3",
+      "src/blackjack/capture.rs": "0e3c75fd7135d6fd76c1bca58448b5b5f0c08f72a5b062a1f4c6f96a6a29041d",
+      "src/blackjack/mod.rs": "22304b5940ce4ffe03aef7e20bf67160617237d324c01b2da16998d3385358a2",
+      "src/blackjack/rules.rs": "d28653cb69a193448e96bc0ddf5e3fd3f312ac95b2a8ff1ebce3f8d1d9955ea3",
+      "src/blackjack/ui.rs": "a89f77f66e02e00ec2fadfdbc8c78f4de22853b3de93d67aa881a7d5044df1e7",
+      "src/boosted_baccarat/app.rs": "af21ed47a560cb18c00ea7d220de503aba6453a7f1ba7ddfa8825437355e8cfa",
+      "src/boosted_baccarat/mod.rs": "b6e5fa1d0992cc9346c4ee98f89987b30442b44769c95dcdb32991cee921a2be",
+      "src/boosted_baccarat/rules.rs": "b29c405b1de9047d1ac6c2de7c74df960e7b0d5f138a1237a8b433a3399451d6",
+      "src/boosted_baccarat/ui.rs": "44ac58c31a4d0990c2b8318a20c15338a709c368a1f7d0f5302f652ebb330c78",
+      "src/capture.rs": "3709f375a51c5e9d0ddabe7b3c18b876d1b49436d9021ec3413a2bf8248c2994",
+      "src/casino.rs": "39978e711bb3c48e434b7ed63fa61482c724380852adde34645a3e435c6e8308",
+      "src/demo.rs": "86372b7a117c817daf78010504fb8385a976d4dc52cd0f4372f45bf721e9a675",
+      "src/dragon_tiger/app.rs": "6549ddb81da4058826f2c5300bec62a85ca269b9089fe124603754605784e521",
+      "src/dragon_tiger/mod.rs": "1ed77042a7fbf518837e1da4abb678ad6c4be26eb105ba65c29c9062f47f5ee8",
+      "src/dragon_tiger/rules.rs": "7e6e6c498815e3f976c91676261f252fcc731226baa73ad406bfc9c633259c41",
+      "src/dragon_tiger/ui.rs": "577f1bf298842dfe604862ef0a5fb833d1c9099c6d474e09a42e9a3e6e9352ef",
+      "src/dream_catcher/app.rs": "d3d8ef6eef2bee316cf06af30b57b93c7b7f34af09d1ab8fd775e5e7d9796a58",
+      "src/dream_catcher/capture.rs": "733850621d0aebae9c7545fffbf02b675e3667dbb6510b6af6d5d5fce2dedd92",
+      "src/dream_catcher/mod.rs": "74d638e789415330e9ce47652477e6bd22080ba5a6b02afbe94bb868ba0f1422",
+      "src/dream_catcher/rules.rs": "a2fb2845d9c22d9f08ff1b2c6bd44293ad83f6bcc1579e7a5e388bbc7bbe8766",
+      "src/dream_catcher/ui.rs": "38fa1e665d2703562b919b9e0eeb44b11bae0a7d06218de4bfed73cb191e1e90",
+      "src/golden_wealth_baccarat/app.rs": "dc41224fd16aeb51dcc023b046c3eeee7a4abd2b11f2058f64dfd6621d51ed15",
+      "src/golden_wealth_baccarat/mod.rs": "98a80186b0d568de0b832d9c531f1670fb5caaf4b4c58a3e476156df2d56024d",
+      "src/golden_wealth_baccarat/rules.rs": "2c8fb9d4d3d1be68d3241b044c073409247493d7092a6d3f1153fd6aafac1d0d",
+      "src/golden_wealth_baccarat/ui.rs": "c3e4bb91cebe2bafc855c6903468f6e88ad9d39183e4f048836197e79ff2a798",
+      "src/lib.rs": "68fbc4cb1fd6f130d5d5f70317f8bace57f66271f3a041e47e9d3cb7d5d2d9dc",
+      "src/lightning_baccarat/app.rs": "85e672d722094748a0fe4275b554ad94562117413a5fd1b835600dffc403aabf",
+      "src/lightning_baccarat/mod.rs": "50ef5c47070a93ee3cc7ce8202435ecd517ed467e54461060fedcdfc2438c8c0",
+      "src/lightning_baccarat/rules.rs": "bdba50906e633f6c7794a8ce064eb6a2c87f1cdcbad7ca9d14d42617e215b070",
+      "src/lightning_baccarat/ui.rs": "cd69c50392aaa59f096b8b2a7bbd2d5866b7e0fdba1145fcc6f65795270812d8",
+      "src/lightning_blackjack/app.rs": "4f8947bb47e6260fc1d444ea7b6f92abf78ddc70a05973cbb9b382f79f1a529d",
+      "src/lightning_blackjack/capture.rs": "7ac83036b0d96c207c583dbf23958ac0ebe264443b16f793808e854076a65f55",
+      "src/lightning_blackjack/mod.rs": "4d6c15c9386f05109445c1593fb2412ac7112309bd12240895b41de02dd04d56",
+      "src/lightning_blackjack/rules.rs": "15ebc05a5b058c8f1a812ba1549105ab9b000475b050d8e91eb6766448c2ec96",
+      "src/lightning_blackjack/ui.rs": "39dc7c66b837dbb971d3c5ca3a92644cf6ac1e9b8d77fbd422a061500a3b9adc",
+      "src/main.rs": "57cde2cfb22d67bd5cc96c6fb759770c67ec5543226e2f88094a8361a7c88c00",
+      "src/mega_ball/app.rs": "64950daf09a577c9ac0e38519e92eb24f45598767655ef57455891a50cd4b138",
+      "src/mega_ball/capture.rs": "07867c0425426e87bd5fe96d9339c7c419d51cd7a2daf682fac8fa0885df78a5",
+      "src/mega_ball/mod.rs": "8dc104011879893720825a7aa4a2dd57212aad32c4dee0f66963d364d24fcc2d",
+      "src/mega_ball/rules.rs": "a6593b86605c637c542e0f9d7d6748c2b85bfd6dc8c1098a5df85fcdd7b73718",
+      "src/mega_ball/ui.rs": "ec0268a696ec135ec838a7c23bb03c557d844c828881f2909aaca2bd87f55a3c",
+      "src/navigation.rs": "e0958af43103a5c8c4aae875e7d53024dd2ce7324e2e1be606f3ad5a10ef6ec0",
+      "src/preferences.rs": "459f9a63e05144b88266285b9fef73010a757fd9a924c9fa4a8b25e56dbc016a",
+      "src/presentation.rs": "9d0d10faeef1abc5fd3bea83e1b373decf9ce80ea2b8412179b4dbb3e819ddcb",
+      "src/results.rs": "931bd9810adcf7649a4f1354684675916fad4115e56da0c98398f8cbd6614a88",
+      "src/shell.rs": "22acfe349ba8ec726e0d12cf3c6967f33d5370024e177eaa58dbbedf33e34b3d",
+      "src/ui.rs": "1aada2b4abf87e9b4f8dbd765f4d898787443d37883d4dc368b16216ac310540",
+      "src/view.rs": "4076ffe182eccecd4f3e93c45a1c55e1dbc574f9ad30776b7fadb2eda231ccca",
+      "src/xxxtreme_lightning_roulette/app.rs": "9fad85b449dbd0844b1d686288f12bcf08b80e81e661fc7b8a75f045b9017ee3",
+      "src/xxxtreme_lightning_roulette/capture.rs": "0678632d2a6b0e1717f56533d24bf4227bb8a52894794660666556a4b44a4ffb",
+      "src/xxxtreme_lightning_roulette/mod.rs": "0b7a1457a60a68bed36b891c1ccf4ef2c3248d3c38f5e03d1c98572b4e415f22",
+      "src/xxxtreme_lightning_roulette/rules.rs": "d136adbb2b3535bcdd95e76d55cbe7c336981236df07a6ac82d53a422ad24a8b",
+      "src/xxxtreme_lightning_roulette/ui.rs": "6f75fa11376e36544935ff618bd41e3880b3e6c80dfc610e2c6903903cddd2cb",
+      "tests/american_roulette.rs": "f0e411c32c445498d6a4325ec9925058c5bbfa22e520734b588da498090b8f3c",
+      "tests/baccarat.rs": "cc15afbc52326f9c8d1e7fb9bb5c5548e989d20a9bca1524d4227357b6235215",
+      "tests/blackjack.rs": "6aa053797b394dc94382134ba858614b5065fa948d8962d5b27b018f86a20845",
+      "tests/boosted_presentation.rs": "23d1282f59fc8463f78272c43e218e767133f1662e0dc13699adc1c63685bf4b",
+      "tests/casino.rs": "0beb9b3e4ccd01e9f097f636acccb5623b7af7a0ec8fb447f84b96da1506a7c3",
+      "tests/craps_spatial.rs": "7ff0a0b2266212923e79b524645f4163886be682cf2c9b44958e1d665cb09b52",
+      "tests/dragon_tiger.rs": "511b9e6633186c0bfb9745d13ad0688ef5d6ceccd5cc7b08660dc6fff7ca1911",
+      "tests/dream_catcher.rs": "f909b5ac16632ee60ca7ed369a8b0278e532230ee2d151c70a94e799ae21b8a4",
+      "tests/golden_wealth_baccarat.rs": "0a0796c128f2c1e704918c8462e4b37816899a21f99e7e881da175e37ba0b18c",
+      "tests/journeys.rs": "eb33ac94e14402db66fac8a97c2e46362840703c9bad1857a32a3542dc75f923",
+      "tests/lightning_baccarat.rs": "bec601254ee4e77fb2163c18fe770e851a9c2fa448c4565fe2cb4d4690eb4da5",
+      "tests/lightning_blackjack.rs": "5d20c07db64c494aeb8a5a8461d6ecdc950d0e77377c6ff481914353e1052eb4",
+      "tests/mega_ball.rs": "7e84ac956dc4355c6385198c118fa0f92e4f78febc58fb40aa728547e3c1de0c",
+      "tests/navigation.rs": "bd7fb5f036009123d449b6b51dd28e9eee48fbeefef5e682f1e744a51dd14493",
+      "tests/settled_results.rs": "8e632864550330ab37ec3ea03c02cd37091bc628f80770aae01a0e90b715ae16",
+      "tests/xxxtreme_lightning_roulette.rs": "7505f9ff4b0c144390fab72a154a7b0b0fb9697c88708fde7eb5ba8d4e7afe92"
+    },
+    "implemented_game_ids": [
+      "craps",
+      "baccarat",
+      "lightning-baccarat",
+      "blackjack",
+      "xxxtreme-lightning-roulette",
+      "american-roulette",
+      "golden-wealth-baccarat",
+      "lightning-blackjack",
+      "dream-catcher",
+      "dragon-tiger",
+      "mega-ball"
+    ],
+    "named_tests": 144,
+    "commands": [
+      {
+        "command": "cargo test --locked --offline",
+        "exit_code": 0,
+        "retained_log": "research/evidence/terminal/audit-results-v1/cargo-test.log",
+        "log_sha256": "06451f3e1c82b27296d3b8689b8a44e0446491a6cb92d6a9688d4f1d06d69734"
+      },
+      {
+        "command": "cargo clippy --locked --offline --all-targets -- -D warnings",
+        "exit_code": 0,
+        "retained_log": "research/evidence/terminal/audit-results-v1/cargo-clippy.log",
+        "log_sha256": "8950be1e8f4499f41b8e38ef15f09a0e2671be53a43aa5dec4d794320908881d"
+      },
+      {
+        "command": "cargo build --locked --offline --bin evolution-terminal",
+        "exit_code": 0,
+        "retained_log": "research/evidence/terminal/audit-results-v1/cargo-build.log",
+        "log_sha256": "2461b00c8697c4189b2de92ca6fb05b5d72273c78a0a47b1ce4e83ccca077b70"
+      }
+    ],
+    "git_state": "Committed source; guarded Git blobs independently matched exact validated inputs",
+    "compiled_data": {
+      "games/american-roulette/fixtures/double-zero-loss.json": "cce38934c7ace8b44c1e5ea729ffd7a768e7c64cd764d053c8e77a13a071d65f",
+      "games/american-roulette/fixtures/mixed-loss.json": "cd44ba9f8cc2fbbe9203ed0aaa0f2ef65e6c39d4d67f3a29ffbec12c239d8736",
+      "games/american-roulette/fixtures/red-black-win.json": "d3c00872b5069096d0ce6a55374061be4d1eb0023c251a80ea601edd7406f339",
+      "games/baccarat/fixtures/configuration.json": "7d86bf472b138e3043cdc67429bc636559243fc7ba4a6f06fbcaa787dedd095d",
+      "games/baccarat/fixtures/player-loss-natural-nine.json": "ea68e42f7534fb423b399e7b85391251f1c7f6e01d5282620b04b44464e97c18",
+      "games/blackjack/fixtures/ordinary-stand-loss-001.json": "769b8db564badc2042e4a7da98fbf04d7fdae7c21e1995cf865b465952efd127",
+      "games/catalog.json": "d0b7aa3920663e56cb4ce0c55a24de0e54c07c7be0fde38da2c92402cf2053c3",
+      "games/craps/fixtures/ordinary-come11-dontcome-loss-pass8-held.json": "7f3fe68cc31f15f3b18efc21d343396e5c4b8c7475355633e77b61b416a19a44",
+      "games/craps/fixtures/ordinary-mixed-off-26-total-5.json": "7e7ea51fa8bdf73d914ae8eaea2d2aa8f7ddf59e9f42ecf68ac6253b1df107a2",
+      "games/craps/fixtures/ordinary-seven-loss-5.json": "1cb3e19eb6b5f13f03378ef54bdf616e6eab28e199600b6621fd165e0ca489d3",
+      "games/dragon-tiger/fixtures/mixed-dragon-eight.json": "ab0ea2d48f775b482bbeb35393d5ddb434328fb55496065579c7600b112b40e9",
+      "games/dragon-tiger/fixtures/mixed-rank-tie-three.json": "2fcca07c59809d76620107da4e6a891fc9db97847c08193e46ce5a2f9120d477",
+      "games/dream-catcher/fixtures/all-six-number2.json": "3820bc1c58f8e508a6ea3760b13d47db3a9e246af3db46843c07af02486f256a",
+      "games/golden-wealth-baccarat/fixtures/mixed-banker-golden-three.json": "8a900bd14f797f97e0c3a5ac52242bfe699a4512a478b9d9451c57e879f5b3ce",
+      "games/golden-wealth-baccarat/fixtures/ordinary-three-target-unmatched.json": "70a388fe257cc1674e36fad5d3d154de3620f87c2b1e120a9e5a86aebf465eea",
+      "games/lightning-baccarat/fixtures/mixed-banker-boost-eight.json": "ec982b8de3ce6fa2668626c58824386e9e07e4d479993e8c145c97bc1e8f480e",
+      "games/lightning-baccarat/fixtures/mixed-banker-losing-lightning.json": "770c8147d2cbd0b9a7e5252a945f68f9f65fd7c05c7e1e68dfda0c714c527ecc",
+      "games/lightning-baccarat/fixtures/mixed-banker-natural-eight.json": "ca883eff0908b684a9b5e582b37964db8ecd57150baac1b1cbde6170a0f86619",
+      "games/lightning-blackjack/fixtures/ordinary-carried-five-loss-001.json": "294c84a204af6ca330cad694a8a0618f2224952b0cd653229ec693cfd10d7057",
+      "games/lightning-blackjack/fixtures/ordinary-carried-two-win-001.json": "40e35488e9cc310af4dc39ad6321d2efa5160a3fe16b9785a15f10885326afb3",
+      "games/lightning-blackjack/fixtures/ordinary-main-win-carry6-001.json": "bfaf0b44f9c27e752d83da702b4f7344607421dcc2a3cb84e627a616f8b18f63",
+      "games/mega-ball/fixtures/ordinary-one-card-loss-001.json": "2bd1afe2675929ffdc05e22a9cf1d0728900d22a690517c30a218601ed0c7f66",
+      "games/mega-ball/fixtures/ordinary-ten-card-win-001.json": "95835b114d759de09522c1d24c199456651e72bc8e08fbb163abadef12673019",
+      "games/xxxtreme-lightning-roulette/fixtures/straight-17-loss.json": "9a90941a530b8cdd7fcab6907946d584522d10d51a4ddd9fecc28e343e7c1665"
+    },
+    "source_git_sha": "63df659ae525c6379d7283742f83a692e43eac0a"
+  },
+  "commands": [
+    {
+      "command": "cargo test --locked --offline",
+      "exit_code": 0,
+      "retained_log": "research/evidence/terminal/audit-results-v1/cargo-test.log",
+      "log_sha256": "06451f3e1c82b27296d3b8689b8a44e0446491a6cb92d6a9688d4f1d06d69734"
+    },
+    {
+      "command": "cargo clippy --locked --offline --all-targets -- -D warnings",
+      "exit_code": 0,
+      "retained_log": "research/evidence/terminal/audit-results-v1/cargo-clippy.log",
+      "log_sha256": "8950be1e8f4499f41b8e38ef15f09a0e2671be53a43aa5dec4d794320908881d"
+    },
+    {
+      "command": "cargo build --locked --offline --bin evolution-terminal",
+      "exit_code": 0,
+      "retained_log": "research/evidence/terminal/audit-results-v1/cargo-build.log",
+      "log_sha256": "2461b00c8697c4189b2de92ca6fb05b5d72273c78a0a47b1ce4e83ccca077b70"
+    }
+  ],
+  "named_tests": 144,
+  "process_scenarios": [
+    {
+      "scenario_id": "baccarat-player-capture",
+      "evidence_id": "ev_7135ef27c864371f948d749b5c73fa57d985adbbdcdee126af61532cc09cf485",
+      "path": "../../research/evidence/terminal/audit-results-v1/baccarat-player-capture.json",
+      "sha256": "9c24983878c59bb319abe5127eb668246e890dbe68ed4e0ce1cc2ddf9d9f5671",
+      "exit": {
+        "code": 0,
+        "signal": 0,
+        "reason": "exited"
+      },
+      "truncated": false,
+      "rendered_frames": 120,
+      "dimensions": [
+        [
+          132,
+          40
+        ]
+      ],
+      "owned_process_cleanup": "verified",
+      "temporary_root_cleanup": "removed",
+      "limitations": [
+        "Private record retains exact parameters and provider/environment limits; this is terminal evidence, not a new browser witness"
+      ]
+    },
+    {
+      "scenario_id": "compact-reduced-controls",
+      "evidence_id": "ev_acc9d9533c600df5faa975c4463fc5f55fc7bb514874dd8bf082afd4b80f374d",
+      "path": "../../research/evidence/terminal/audit-results-v1/compact-reduced-controls.json",
+      "sha256": "f247836ef95d692e7779f7c1ee328ac5202fd41a7ed1f81a1670fce8673ab647",
+      "exit": {
+        "code": 0,
+        "signal": 0,
+        "reason": "exited"
+      },
+      "truncated": false,
+      "rendered_frames": 77,
+      "dimensions": [
+        [
+          64,
+          22
+        ]
+      ],
+      "owned_process_cleanup": "verified",
+      "temporary_root_cleanup": "removed",
+      "limitations": [
+        "Private record retains exact parameters and provider/environment limits; this is terminal evidence, not a new browser witness"
+      ]
+    },
+    {
+      "scenario_id": "craps-mixed-capture",
+      "evidence_id": "ev_568905c7e1ff6c1c146a40893e3331506bba8ee8e300043ba4bebd94a22814ea",
+      "path": "../../research/evidence/terminal/audit-results-v1/craps-mixed-capture.json",
+      "sha256": "905c29d7e48c3462e5113837334b0408d87102ee1c6a0dac79f46e51f64dbb5f",
+      "exit": {
+        "code": 0,
+        "signal": 0,
+        "reason": "exited"
+      },
+      "truncated": false,
+      "rendered_frames": 352,
+      "dimensions": [
+        [
+          132,
+          40
+        ]
+      ],
+      "owned_process_cleanup": "verified",
+      "temporary_root_cleanup": "removed",
+      "limitations": [
+        "Private record retains exact parameters and provider/environment limits; this is terminal evidence, not a new browser witness"
+      ]
+    },
+    {
+      "scenario_id": "native-american-roulette-capture",
+      "evidence_id": "ev_d4ca5ff0a1ffbbd4567f0bbf6578be627302b324418d683a9143be5091b59d2a",
+      "path": "../../research/evidence/terminal/audit-results-v1/native-american-roulette-capture.json",
+      "sha256": "b11286321389c56d23835a525405939cca99930a8995a637389f27c76781d61b",
+      "exit": {
+        "code": 0,
+        "signal": 0,
+        "reason": "exited"
+      },
+      "truncated": false,
+      "rendered_frames": 116,
+      "dimensions": [
+        [
+          132,
+          40
+        ]
+      ],
+      "owned_process_cleanup": "verified",
+      "temporary_root_cleanup": "removed",
+      "limitations": [
+        "Private record retains exact parameters and provider/environment limits; this is terminal evidence, not a new browser witness"
+      ]
+    },
+    {
+      "scenario_id": "native-american-roulette-winning-capture",
+      "evidence_id": "ev_23253407a156c6e4a025c25b6ba2f7a7c36e1780f247773fcf2ef0eccbc7d9e6",
+      "path": "../../research/evidence/terminal/audit-results-v1/native-american-roulette-winning-capture.json",
+      "sha256": "cb4c9d1398d1b2c508473f53d2638a1fcc33371914c68bdd8109b76f621709f4",
+      "exit": {
+        "code": 0,
+        "signal": 0,
+        "reason": "exited"
+      },
+      "truncated": false,
+      "rendered_frames": 108,
+      "dimensions": [
+        [
+          132,
+          40
+        ]
+      ],
+      "owned_process_cleanup": "verified",
+      "temporary_root_cleanup": "removed",
+      "limitations": [
+        "Private record retains exact parameters and provider/environment limits; this is terminal evidence, not a new browser witness"
+      ]
+    },
+    {
+      "scenario_id": "native-blackjack-capture",
+      "evidence_id": "ev_d3752b1962f92cc0b15e847980d18c48937dff240b7067f8734f13d0fad21071",
+      "path": "../../research/evidence/terminal/audit-results-v1/native-blackjack-capture.json",
+      "sha256": "0596ecc87bcd857a3cce82c606b4c288ad57d92f50be92414f6ba299074d9954",
+      "exit": {
+        "code": 0,
+        "signal": 0,
+        "reason": "exited"
+      },
+      "truncated": false,
+      "rendered_frames": 129,
+      "dimensions": [
+        [
+          132,
+          40
+        ]
+      ],
+      "owned_process_cleanup": "verified",
+      "temporary_root_cleanup": "removed",
+      "limitations": [
+        "Private record retains exact parameters and provider/environment limits; this is terminal evidence, not a new browser witness"
+      ]
+    },
+    {
+      "scenario_id": "native-craps-held-pass-come11",
+      "evidence_id": "ev_220e59361c31fca356bed2073e0c1bc9ac25741b44abbfeef231c2afdce092a6",
+      "path": "../../research/evidence/terminal/audit-results-v1/native-craps-held-pass-come11.json",
+      "sha256": "55223540f305328ed11c95a067cfe7f9faacbd3989e0ae4543b948170d195200",
+      "exit": {
+        "code": 0,
+        "signal": 0,
+        "reason": "exited"
+      },
+      "truncated": false,
+      "rendered_frames": 95,
+      "dimensions": [
+        [
+          132,
+          40
+        ]
+      ],
+      "owned_process_cleanup": "verified",
+      "temporary_root_cleanup": "removed",
+      "limitations": [
+        "Private record retains exact parameters and provider/environment limits; this is terminal evidence, not a new browser witness"
+      ]
+    },
+    {
+      "scenario_id": "native-dragon-tiger-mixed-dragon-eight",
+      "evidence_id": "ev_f498e9fce52003e9bfaca949885df73aaca8bc0a4213b881e5372652daeacfae",
+      "path": "../../research/evidence/terminal/audit-results-v1/native-dragon-tiger-mixed-dragon-eight.json",
+      "sha256": "cbfd24c8e5ffa235137df5780ec3696a8f75947dc4c34e00966e719fe7157d8a",
+      "exit": {
+        "code": 0,
+        "signal": 0,
+        "reason": "exited"
+      },
+      "truncated": false,
+      "rendered_frames": 110,
+      "dimensions": [
+        [
+          132,
+          40
+        ]
+      ],
+      "owned_process_cleanup": "verified",
+      "temporary_root_cleanup": "removed",
+      "limitations": [
+        "Private record retains exact parameters and provider/environment limits; this is terminal evidence, not a new browser witness"
+      ]
+    },
+    {
+      "scenario_id": "native-dragon-tiger-mixed-rank-tie-three",
+      "evidence_id": "ev_c3d14a977f373e36b1e94dc782ced0f55ecc1774399eeaea1fe725e4410c3691",
+      "path": "../../research/evidence/terminal/audit-results-v1/native-dragon-tiger-mixed-rank-tie-three.json",
+      "sha256": "59fc52b41b43e606b09dc9f4557edc0ea1bad774cbaef173e7a325b59792c8e4",
+      "exit": {
+        "code": 0,
+        "signal": 0,
+        "reason": "exited"
+      },
+      "truncated": false,
+      "rendered_frames": 104,
+      "dimensions": [
+        [
+          132,
+          40
+        ]
+      ],
+      "owned_process_cleanup": "verified",
+      "temporary_root_cleanup": "removed",
+      "limitations": [
+        "Private record retains exact parameters and provider/environment limits; this is terminal evidence, not a new browser witness"
+      ]
+    },
+    {
+      "scenario_id": "native-dream-catcher-capture",
+      "evidence_id": "ev_5dcba9d49c5f52e39720203f000a983e1433ff8f644b2a7e28e279e59211d79a",
+      "path": "../../research/evidence/terminal/audit-results-v1/native-dream-catcher-capture.json",
+      "sha256": "efc9a341f502483d5ee094dfd4d31b1a06fc9d486d70856f548c33931255155d",
+      "exit": {
+        "code": 0,
+        "signal": 0,
+        "reason": "exited"
+      },
+      "truncated": false,
+      "rendered_frames": 150,
+      "dimensions": [
+        [
+          132,
+          40
+        ]
+      ],
+      "owned_process_cleanup": "verified",
+      "temporary_root_cleanup": "removed",
+      "limitations": [
+        "Private record retains exact parameters and provider/environment limits; this is terminal evidence, not a new browser witness"
+      ]
+    },
+    {
+      "scenario_id": "native-golden-wealth-baccarat-capture",
+      "evidence_id": "ev_972861df84446d5519c4d06723c5df1c57ae82f59ca7a8abc57ecb3c19d97378",
+      "path": "../../research/evidence/terminal/audit-results-v1/native-golden-wealth-baccarat-capture.json",
+      "sha256": "2b2ae09b23af3d9997ed555898fe0fa68b9f05573c8a4116b0d6995a07c45c50",
+      "exit": {
+        "code": 0,
+        "signal": 0,
+        "reason": "exited"
+      },
+      "truncated": false,
+      "rendered_frames": 200,
+      "dimensions": [
+        [
+          132,
+          40
+        ]
+      ],
+      "owned_process_cleanup": "verified",
+      "temporary_root_cleanup": "removed",
+      "limitations": [
+        "Private record retains exact parameters and provider/environment limits; this is terminal evidence, not a new browser witness"
+      ]
+    },
+    {
+      "scenario_id": "native-lightning-baccarat-capture",
+      "evidence_id": "ev_98f31b920670e63a5b00ab765de8070318fbd330ad6bd6726adc840c7db8207b",
+      "path": "../../research/evidence/terminal/audit-results-v1/native-lightning-baccarat-capture.json",
+      "sha256": "f9ade2887190a0237222c69a707f7e84e34397a817c09aa4a7c196488c80405b",
+      "exit": {
+        "code": 0,
+        "signal": 0,
+        "reason": "exited"
+      },
+      "truncated": false,
+      "rendered_frames": 204,
+      "dimensions": [
+        [
+          132,
+          40
+        ]
+      ],
+      "owned_process_cleanup": "verified",
+      "temporary_root_cleanup": "removed",
+      "limitations": [
+        "Private record retains exact parameters and provider/environment limits; this is terminal evidence, not a new browser witness"
+      ]
+    },
+    {
+      "scenario_id": "native-lightning-blackjack-capture",
+      "evidence_id": "ev_fdf77562af9be913b2f11fba9434d5efb51aa126eb935ea9b8343aaacfb6526b",
+      "path": "../../research/evidence/terminal/audit-results-v1/native-lightning-blackjack-capture.json",
+      "sha256": "a67ea2b9b2888d82091a56170f8c216a971c4f6fc1a5fa4a12c1aaff006552ff",
+      "exit": {
+        "code": 0,
+        "signal": 0,
+        "reason": "exited"
+      },
+      "truncated": false,
+      "rendered_frames": 187,
+      "dimensions": [
+        [
+          132,
+          40
+        ]
+      ],
+      "owned_process_cleanup": "verified",
+      "temporary_root_cleanup": "removed",
+      "limitations": [
+        "Private record retains exact parameters and provider/environment limits; this is terminal evidence, not a new browser witness"
+      ]
+    },
+    {
+      "scenario_id": "native-mega-ball-ordinary-one-card-loss-001",
+      "evidence_id": "ev_d5b3941e2f2220d7dda1e121466db2f1e2649705da478b5b392c7b4a3be1c2ae",
+      "path": "../../research/evidence/terminal/audit-results-v1/native-mega-ball-ordinary-one-card-loss-001.json",
+      "sha256": "1b16416410ffe9a34366620b6c23c9e5fdb6ab363e1e5e01ff2f2ec6ddbb0518",
+      "exit": {
+        "code": 0,
+        "signal": 0,
+        "reason": "exited"
+      },
+      "truncated": false,
+      "rendered_frames": 276,
+      "dimensions": [
+        [
+          132,
+          40
+        ]
+      ],
+      "owned_process_cleanup": "verified",
+      "temporary_root_cleanup": "removed",
+      "limitations": [
+        "Private record retains exact parameters and provider/environment limits; this is terminal evidence, not a new browser witness"
+      ]
+    },
+    {
+      "scenario_id": "native-mega-ball-ordinary-ten-card-win-001",
+      "evidence_id": "ev_190f20d69a21641b0c44ce281223d60a23ab0c46bf447827654c20b82c7447a0",
+      "path": "../../research/evidence/terminal/audit-results-v1/native-mega-ball-ordinary-ten-card-win-001.json",
+      "sha256": "586c471c8a71f874eb457297596b7dc1f9ed241e9a13ce962b45bd227071b0c2",
+      "exit": {
+        "code": 0,
+        "signal": 0,
+        "reason": "exited"
+      },
+      "truncated": false,
+      "rendered_frames": 276,
+      "dimensions": [
+        [
+          132,
+          40
+        ]
+      ],
+      "owned_process_cleanup": "verified",
+      "temporary_root_cleanup": "removed",
+      "limitations": [
+        "Private record retains exact parameters and provider/environment limits; this is terminal evidence, not a new browser witness"
+      ]
+    },
+    {
+      "scenario_id": "native-xxxtreme-lightning-roulette-capture",
+      "evidence_id": "ev_4031a241721339a6fda59c48ece4661c818418a3b15a07a374b206fe9f0a7fdf",
+      "path": "../../research/evidence/terminal/audit-results-v1/native-xxxtreme-lightning-roulette-capture.json",
+      "sha256": "0eca6493adf7bc3abdc789c7614a075298b9ed1a5f79263c8c6c7388ea96d29a",
+      "exit": {
+        "code": 0,
+        "signal": 0,
+        "reason": "exited"
+      },
+      "truncated": false,
+      "rendered_frames": 129,
+      "dimensions": [
+        [
+          132,
+          40
+        ]
+      ],
+      "owned_process_cleanup": "verified",
+      "temporary_root_cleanup": "removed",
+      "limitations": [
+        "Private record retains exact parameters and provider/environment limits; this is terminal evidence, not a new browser witness"
+      ]
+    },
+    {
+      "scenario_id": "ordinary-seven-loss-5",
+      "evidence_id": "ev_cecbfcab779f75885c198c0a22419c5aed4292122ebc7fe9397bb7ef41428689",
+      "path": "../../research/evidence/terminal/audit-results-v1/ordinary-seven-loss-5.json",
+      "sha256": "8041d43b6c92476dfb0c4b957a0e8ea63ef7132aa6c068d2b2237b8b10194b26",
+      "exit": {
+        "code": 0,
+        "signal": 0,
+        "reason": "exited"
+      },
+      "truncated": false,
+      "rendered_frames": 66,
+      "dimensions": [
+        [
+          132,
+          40
+        ]
+      ],
+      "owned_process_cleanup": "verified",
+      "temporary_root_cleanup": "removed",
+      "limitations": [
+        "Private record retains exact parameters and provider/environment limits; this is terminal evidence, not a new browser witness"
+      ]
+    },
+    {
+      "scenario_id": "receipt-baccarat-132x40",
+      "evidence_id": "ev_8cf50b18387e30a33c0a0dfb633c3c87c9b6a4e719d742b4ef1c4339c49fa123",
+      "path": "../../research/evidence/terminal/audit-results-v1/receipt-baccarat-132x40.json",
+      "sha256": "a9f563bf5815c4c1ac764059b9f151fd3c5e51e602bb377b1d58d39c9789283f",
+      "exit": {
+        "code": 0,
+        "signal": 0,
+        "reason": "exited"
+      },
+      "truncated": false,
+      "rendered_frames": 155,
+      "dimensions": [
+        [
+          132,
+          40
+        ]
+      ],
+      "owned_process_cleanup": "verified",
+      "temporary_root_cleanup": "removed",
+      "limitations": [
+        "Private record retains exact parameters and provider/environment limits; this is terminal evidence, not a new browser witness"
+      ]
+    },
+    {
+      "scenario_id": "receipt-baccarat-64x22",
+      "evidence_id": "ev_b90449f261f04f9800cc9871c5f2a089cad1391d3c4b81a4271c1ea6634bcf0f",
+      "path": "../../research/evidence/terminal/audit-results-v1/receipt-baccarat-64x22.json",
+      "sha256": "3130334124bdf6be8814fd7fe4d2d09c639e3c2ed79b10c3daddfbae03d5732b",
+      "exit": {
+        "code": 0,
+        "signal": 0,
+        "reason": "exited"
+      },
+      "truncated": false,
+      "rendered_frames": 163,
+      "dimensions": [
+        [
+          64,
+          22
+        ]
+      ],
+      "owned_process_cleanup": "verified",
+      "temporary_root_cleanup": "removed",
+      "limitations": [
+        "Private record retains exact parameters and provider/environment limits; this is terminal evidence, not a new browser witness"
+      ]
+    },
+    {
+      "scenario_id": "receipt-dragon-tiger-132x40",
+      "evidence_id": "ev_20156f90e1483fa8a4b84d9569dcb9be1ebae18646e5f4cd293ad0050dfaaeb6",
+      "path": "../../research/evidence/terminal/audit-results-v1/receipt-dragon-tiger-132x40.json",
+      "sha256": "eeda91fda9cb25e6c2d0b897cfce94652b5119209f44f91309c01f00e1ca790e",
+      "exit": {
+        "code": 0,
+        "signal": 0,
+        "reason": "exited"
+      },
+      "truncated": false,
+      "rendered_frames": 151,
+      "dimensions": [
+        [
+          132,
+          40
+        ]
+      ],
+      "owned_process_cleanup": "verified",
+      "temporary_root_cleanup": "removed",
+      "limitations": [
+        "Private record retains exact parameters and provider/environment limits; this is terminal evidence, not a new browser witness"
+      ]
+    },
+    {
+      "scenario_id": "receipt-dragon-tiger-64x22",
+      "evidence_id": "ev_176cc04d5f9e35326d39d1c14356151fc9c302ff6e54fb2727b5c0450ee83e77",
+      "path": "../../research/evidence/terminal/audit-results-v1/receipt-dragon-tiger-64x22.json",
+      "sha256": "d16c559d3126e7fb840d134915fbb6fb2ca882a2321db95a2b8548329f250908",
+      "exit": {
+        "code": 0,
+        "signal": 0,
+        "reason": "exited"
+      },
+      "truncated": false,
+      "rendered_frames": 167,
+      "dimensions": [
+        [
+          64,
+          22
+        ]
+      ],
+      "owned_process_cleanup": "verified",
+      "temporary_root_cleanup": "removed",
+      "limitations": [
+        "Private record retains exact parameters and provider/environment limits; this is terminal evidence, not a new browser witness"
+      ]
+    },
+    {
+      "scenario_id": "receipt-golden-wealth-baccarat-132x40",
+      "evidence_id": "ev_03cf6b03637f7d5413a6947228c7f1e159bf497d2865f61d49157245d3f3708c",
+      "path": "../../research/evidence/terminal/audit-results-v1/receipt-golden-wealth-baccarat-132x40.json",
+      "sha256": "a9be2905a19ad57a4f3aff0897602d2e997a0fa6e96a3c52d5aee82fe2a0d5b6",
+      "exit": {
+        "code": 0,
+        "signal": 0,
+        "reason": "exited"
+      },
+      "truncated": false,
+      "rendered_frames": 254,
+      "dimensions": [
+        [
+          132,
+          40
+        ]
+      ],
+      "owned_process_cleanup": "verified",
+      "temporary_root_cleanup": "removed",
+      "limitations": [
+        "Private record retains exact parameters and provider/environment limits; this is terminal evidence, not a new browser witness"
+      ]
+    },
+    {
+      "scenario_id": "receipt-golden-wealth-baccarat-64x22",
+      "evidence_id": "ev_8113a05fe26b786cd68ad23a9d3e03c503beabb7f3949119d5638ffa5d4590e1",
+      "path": "../../research/evidence/terminal/audit-results-v1/receipt-golden-wealth-baccarat-64x22.json",
+      "sha256": "124d146ee678ca1d85573e9ce7e9c6f7236637b1b9a6a8dea2c604a6f90d0283",
+      "exit": {
+        "code": 0,
+        "signal": 0,
+        "reason": "exited"
+      },
+      "truncated": false,
+      "rendered_frames": 279,
+      "dimensions": [
+        [
+          64,
+          22
+        ]
+      ],
+      "owned_process_cleanup": "verified",
+      "temporary_root_cleanup": "removed",
+      "limitations": [
+        "Private record retains exact parameters and provider/environment limits; this is terminal evidence, not a new browser witness"
+      ]
+    },
+    {
+      "scenario_id": "receipt-lightning-baccarat-132x40",
+      "evidence_id": "ev_0b05a2ac3abba27ed409ab374c7bf695259276292668fc0de54481da44c4bd67",
+      "path": "../../research/evidence/terminal/audit-results-v1/receipt-lightning-baccarat-132x40.json",
+      "sha256": "dac484c4b97f2a791cc07ac87797f66e7328de40d7b816240e645ba1ef711776",
+      "exit": {
+        "code": 0,
+        "signal": 0,
+        "reason": "exited"
+      },
+      "truncated": false,
+      "rendered_frames": 249,
+      "dimensions": [
+        [
+          132,
+          40
+        ]
+      ],
+      "owned_process_cleanup": "verified",
+      "temporary_root_cleanup": "removed",
+      "limitations": [
+        "Private record retains exact parameters and provider/environment limits; this is terminal evidence, not a new browser witness"
+      ]
+    },
+    {
+      "scenario_id": "receipt-lightning-baccarat-64x22",
+      "evidence_id": "ev_250db8fac1583d5e7451d13bcb2626581192d94a3b457971da0ec0e0abecb041",
+      "path": "../../research/evidence/terminal/audit-results-v1/receipt-lightning-baccarat-64x22.json",
+      "sha256": "819893cda0d5f41afb9c1791ee5c787989fc31985565ab7f54c44aa24139a792",
+      "exit": {
+        "code": 0,
+        "signal": 0,
+        "reason": "exited"
+      },
+      "truncated": false,
+      "rendered_frames": 275,
+      "dimensions": [
+        [
+          64,
+          22
+        ]
+      ],
+      "owned_process_cleanup": "verified",
+      "temporary_root_cleanup": "removed",
+      "limitations": [
+        "Private record retains exact parameters and provider/environment limits; this is terminal evidence, not a new browser witness"
+      ]
+    },
+    {
+      "scenario_id": "small-interrupt",
+      "evidence_id": "ev_63bf76236171c8e110c0345bb545b6b6ebf63a6a518f4c5b0e6e9e275bc20f1e",
+      "path": "../../research/evidence/terminal/audit-results-v1/small-interrupt.json",
+      "sha256": "22a2f80aad4ed221b831fb0be684bf1298d11cb036454dd5621e7d5894e7955a",
+      "exit": {
+        "code": 0,
+        "signal": 0,
+        "reason": "exited"
+      },
+      "truncated": false,
+      "rendered_frames": 23,
+      "dimensions": [
+        [
+          40,
+          12
+        ]
+      ],
+      "owned_process_cleanup": "verified",
+      "temporary_root_cleanup": "removed",
+      "limitations": [
+        "Private record retains exact parameters and provider/environment limits; this is terminal evidence, not a new browser witness"
+      ]
+    },
+    {
+      "scenario_id": "suite-baccarat-mixed",
+      "evidence_id": "ev_a390969a422e6629485154582eebcfefa97b4481e418382dc60be83680b25857",
+      "path": "../../research/evidence/terminal/audit-results-v1/suite-baccarat-mixed.json",
+      "sha256": "99897a9adcfbe3e98bf0cbec285f069b52753e966cc7b86e022bf5eb9ccc4abd",
+      "exit": {
+        "code": 0,
+        "signal": 0,
+        "reason": "exited"
+      },
+      "truncated": false,
+      "rendered_frames": 164,
+      "dimensions": [
+        [
+          132,
+          40
+        ]
+      ],
+      "owned_process_cleanup": "verified",
+      "temporary_root_cleanup": "removed",
+      "limitations": [
+        "Private record retains exact parameters and provider/environment limits; this is terminal evidence, not a new browser witness"
+      ]
+    },
+    {
+      "scenario_id": "suite-keyboard-menus",
+      "evidence_id": "ev_a09f6124773c606b19735e6983867a0cf0b14c11d11915473724f32c748244d9",
+      "path": "../../research/evidence/terminal/audit-results-v1/suite-keyboard-menus.json",
+      "sha256": "aae594607670b9176c0d5418ed6efeb0a1e2b2bb539d302bd0769b401ff8dc8f",
+      "exit": {
+        "code": 0,
+        "signal": 0,
+        "reason": "exited"
+      },
+      "truncated": false,
+      "rendered_frames": 88,
+      "dimensions": [
+        [
+          132,
+          40
+        ]
+      ],
+      "owned_process_cleanup": "verified",
+      "temporary_root_cleanup": "removed",
+      "limitations": [
+        "Private record retains exact parameters and provider/environment limits; this is terminal evidence, not a new browser witness"
+      ]
+    },
+    {
+      "scenario_id": "suite-theme-cli-confirm",
+      "evidence_id": "ev_56ec63e0a44605778d129a496643fb5ecb6f470eff1b928b208a994a10ca62c0",
+      "path": "../../research/evidence/terminal/audit-results-v1/suite-theme-cli-confirm.json",
+      "sha256": "36cfadf5090fd323e4edd4b81bd2d895096e47d36e837f2ad488bd08e149bcc1",
+      "exit": {
+        "code": 0,
+        "signal": 0,
+        "reason": "exited"
+      },
+      "truncated": false,
+      "rendered_frames": 25,
+      "dimensions": [
+        [
+          132,
+          40
+        ]
+      ],
+      "owned_process_cleanup": "verified",
+      "temporary_root_cleanup": "removed",
+      "limitations": [
+        "Private record retains exact parameters and provider/environment limits; this is terminal evidence, not a new browser witness"
+      ]
+    },
+    {
+      "scenario_id": "suite-theme-persists",
+      "evidence_id": "ev_cbf7a3b83b7d9b7f40bdb362c916773c78d5129448de7f59c1a470ca0f73b9c5",
+      "path": "../../research/evidence/terminal/audit-results-v1/suite-theme-persists.json",
+      "sha256": "a0e76bc209cb23fa860d433d039eff4530c50da7de3d0623b3168368a6fe712c",
+      "exit": {
+        "code": 0,
+        "signal": 0,
+        "reason": "exited"
+      },
+      "truncated": false,
+      "rendered_frames": 100,
+      "dimensions": [
+        [
+          132,
+          40
+        ]
+      ],
+      "owned_process_cleanup": "verified",
+      "temporary_root_cleanup": "removed",
+      "limitations": [
+        "Private record retains exact parameters and provider/environment limits; this is terminal evidence, not a new browser witness"
+      ]
+    },
+    {
+      "scenario_id": "wide-mouse-ctrlc",
+      "evidence_id": "ev_6085572d6d9fc4dc61f7fc5c9a02e9352cd876ca9d5114b597d17ac8ac2e940a",
+      "path": "../../research/evidence/terminal/audit-results-v1/wide-mouse-ctrlc.json",
+      "sha256": "36bc620ecfbbdeb20d48c62fc6d7e390fb63fceb8118d493d89f5630d4b67fde",
+      "exit": {
+        "code": 0,
+        "signal": 0,
+        "reason": "exited"
+      },
+      "truncated": false,
+      "rendered_frames": 18,
+      "dimensions": [
+        [
+          132,
+          40
+        ]
+      ],
+      "owned_process_cleanup": "verified",
+      "temporary_root_cleanup": "removed",
+      "limitations": [
+        "Private record retains exact parameters and provider/environment limits; this is terminal evidence, not a new browser witness"
+      ]
+    },
+    {
+      "scenario_id": "wide-play-resize-quit-complete",
+      "evidence_id": "ev_2f00a1131bf480fb64a25406afecc3ded5b212f909bc22161e2aa84314ac2d86",
+      "path": "../../research/evidence/terminal/audit-results-v1/wide-play-resize-quit-complete.json",
+      "sha256": "324c77b482ab24c0f1291e405700856763bb9856c38f36952b2a59908f3ab49a",
+      "exit": {
+        "code": 0,
+        "signal": 0,
+        "reason": "exited"
+      },
+      "truncated": false,
+      "rendered_frames": 88,
+      "dimensions": [
+        [
+          80,
+          24
+        ],
+        [
+          132,
+          40
+        ],
+        [
+          180,
+          50
+        ]
+      ],
+      "owned_process_cleanup": "verified",
+      "temporary_root_cleanup": "removed",
+      "limitations": [
+        "Private record retains exact parameters and provider/environment limits; this is terminal evidence, not a new browser witness"
+      ]
+    }
+  ],
+  "semantic_frame_checks": [
+    {
+      "check": "Craps bet popup",
+      "scenario_id": "suite-keyboard-menus",
+      "witness_at_ms": 540,
+      "passed": true
+    },
+    {
+      "check": "Craps confirmed debit",
+      "scenario_id": "suite-keyboard-menus",
+      "witness_at_ms": 790,
+      "passed": true
+    },
+    {
+      "check": "Shared Craps chip popup",
+      "scenario_id": "suite-keyboard-menus",
+      "witness_at_ms": 1040,
+      "passed": true
+    },
+    {
+      "check": "Baccarat bet popup",
+      "scenario_id": "suite-keyboard-menus",
+      "witness_at_ms": 2020,
+      "passed": true
+    },
+    {
+      "check": "Baccarat confirmed debit",
+      "scenario_id": "suite-keyboard-menus",
+      "witness_at_ms": 2520,
+      "passed": true
+    },
+    {
+      "check": "Shared Baccarat chip popup",
+      "scenario_id": "suite-keyboard-menus",
+      "witness_at_ms": 2820,
+      "passed": true
+    },
+    {
+      "check": "Persistent capture identity and debit",
+      "scenario_id": "baccarat-player-capture",
+      "witness_at_ms": 430,
+      "passed": true
+    },
+    {
+      "check": "Baccarat restored settlement",
+      "scenario_id": "baccarat-player-capture",
+      "witness_at_ms": 3630,
+      "passed": true
+    },
+    {
+      "check": "Baccarat repeat debit",
+      "scenario_id": "baccarat-player-capture",
+      "witness_at_ms": 3870,
+      "passed": true
+    },
+    {
+      "check": "Baccarat undo refund",
+      "scenario_id": "baccarat-player-capture",
+      "witness_at_ms": 4170,
+      "passed": true
+    },
+    {
+      "check": "Craps captured locked roll",
+      "scenario_id": "ordinary-seven-loss-5",
+      "witness_at_ms": 900,
+      "passed": true
+    },
+    {
+      "check": "Craps captured loss and restored phase",
+      "scenario_id": "ordinary-seven-loss-5",
+      "witness_at_ms": 3020,
+      "passed": true
+    },
+    {
+      "check": "Craps complete mixed debit",
+      "scenario_id": "craps-mixed-capture",
+      "witness_at_ms": 7340,
+      "passed": true
+    },
+    {
+      "check": "Craps restored mixed book",
+      "scenario_id": "craps-mixed-capture",
+      "witness_at_ms": 10010,
+      "passed": true
+    },
+    {
+      "check": "Craps per-contract results",
+      "scenario_id": "craps-mixed-capture",
+      "witness_at_ms": 10650,
+      "passed": true
+    },
+    {
+      "check": "Baccarat five-target mixed debit",
+      "scenario_id": "suite-baccarat-mixed",
+      "witness_at_ms": 1300,
+      "passed": true
+    },
+    {
+      "check": "Baccarat mixed settlement",
+      "scenario_id": "suite-baccarat-mixed",
+      "witness_at_ms": 4600,
+      "passed": true
+    },
+    {
+      "check": "Baccarat whole mixed rebet",
+      "scenario_id": "suite-baccarat-mixed",
+      "witness_at_ms": 4970,
+      "passed": true
+    },
+    {
+      "check": "Baccarat mixed undo",
+      "scenario_id": "suite-baccarat-mixed",
+      "witness_at_ms": 5280,
+      "passed": true
+    },
+    {
+      "check": "Blackjack captured decision",
+      "scenario_id": "native-blackjack-capture",
+      "witness_at_ms": 2890,
+      "passed": true
+    },
+    {
+      "check": "Blackjack restored loss",
+      "scenario_id": "native-blackjack-capture",
+      "witness_at_ms": 5780,
+      "passed": true
+    },
+    {
+      "check": "XXXtreme captured loss",
+      "scenario_id": "native-xxxtreme-lightning-roulette-capture",
+      "witness_at_ms": 4820,
+      "passed": true
+    },
+    {
+      "check": "XXXtreme restored repeat",
+      "scenario_id": "native-xxxtreme-lightning-roulette-capture",
+      "witness_at_ms": 5720,
+      "passed": true
+    },
+    {
+      "check": "XXXtreme repeat undo",
+      "scenario_id": "native-xxxtreme-lightning-roulette-capture",
+      "witness_at_ms": 6010,
+      "passed": true
+    },
+    {
+      "check": "American mixed debit",
+      "scenario_id": "native-american-roulette-capture",
+      "witness_at_ms": 650,
+      "passed": true
+    },
+    {
+      "check": "American restored mixed loss",
+      "scenario_id": "native-american-roulette-capture",
+      "witness_at_ms": 4460,
+      "passed": true
+    },
+    {
+      "check": "American mixed repeat",
+      "scenario_id": "native-american-roulette-capture",
+      "witness_at_ms": 4720,
+      "passed": true
+    },
+    {
+      "check": "American mixed undo",
+      "scenario_id": "native-american-roulette-capture",
+      "witness_at_ms": 5020,
+      "passed": true
+    },
+    {
+      "check": "Lightning full fee-inclusive debit",
+      "scenario_id": "native-lightning-baccarat-capture",
+      "witness_at_ms": 810,
+      "passed": true
+    },
+    {
+      "check": "Lightning captured winning boost settlement",
+      "scenario_id": "native-lightning-baccarat-capture",
+      "witness_at_ms": 7670,
+      "passed": true
+    },
+    {
+      "check": "Lightning full-book repeat",
+      "scenario_id": "native-lightning-baccarat-capture",
+      "witness_at_ms": 8030,
+      "passed": true
+    },
+    {
+      "check": "Lightning fee-inclusive undo",
+      "scenario_id": "native-lightning-baccarat-capture",
+      "witness_at_ms": 8420,
+      "passed": true
+    },
+    {
+      "check": "Golden independently captured full debit",
+      "scenario_id": "native-golden-wealth-baccarat-capture",
+      "witness_at_ms": 750,
+      "passed": true
+    },
+    {
+      "check": "Golden captured multiplier settlement",
+      "scenario_id": "native-golden-wealth-baccarat-capture",
+      "witness_at_ms": 7660,
+      "passed": true
+    },
+    {
+      "check": "Golden full-book repeat",
+      "scenario_id": "native-golden-wealth-baccarat-capture",
+      "witness_at_ms": 8010,
+      "passed": true
+    },
+    {
+      "check": "Golden full-book undo",
+      "scenario_id": "native-golden-wealth-baccarat-capture",
+      "witness_at_ms": 8420,
+      "passed": true
+    },
+    {
+      "check": "American mixed red-black debit",
+      "scenario_id": "native-american-roulette-winning-capture",
+      "witness_at_ms": 470,
+      "passed": true
+    },
+    {
+      "check": "American winning balance credit",
+      "scenario_id": "native-american-roulette-winning-capture",
+      "witness_at_ms": 4520,
+      "passed": true
+    },
+    {
+      "check": "American winning repeat",
+      "scenario_id": "native-american-roulette-winning-capture",
+      "witness_at_ms": 4730,
+      "passed": true
+    },
+    {
+      "check": "American winning undo",
+      "scenario_id": "native-american-roulette-winning-capture",
+      "witness_at_ms": 5030,
+      "passed": true
+    },
+    {
+      "check": "Dream six-target debit",
+      "scenario_id": "native-dream-catcher-capture",
+      "witness_at_ms": 680,
+      "passed": true
+    },
+    {
+      "check": "Dream fresh number and settlement",
+      "scenario_id": "native-dream-catcher-capture",
+      "witness_at_ms": 4200,
+      "passed": true
+    },
+    {
+      "check": "Dream full-book repeat",
+      "scenario_id": "native-dream-catcher-capture",
+      "witness_at_ms": 4600,
+      "passed": true
+    },
+    {
+      "check": "Dream full-book undo",
+      "scenario_id": "native-dream-catcher-capture",
+      "witness_at_ms": 4940,
+      "passed": true
+    },
+    {
+      "check": "Lightning Blackjack fee-inclusive debit",
+      "scenario_id": "native-lightning-blackjack-capture",
+      "witness_at_ms": 490,
+      "passed": true
+    },
+    {
+      "check": "Lightning Blackjack carry six after settlement",
+      "scenario_id": "native-lightning-blackjack-capture",
+      "witness_at_ms": 6940,
+      "passed": true
+    },
+    {
+      "check": "Dragon four-target debit",
+      "scenario_id": "native-dragon-tiger-mixed-dragon-eight",
+      "witness_at_ms": 530,
+      "passed": true
+    },
+    {
+      "check": "Dragon winning exact credit",
+      "scenario_id": "native-dragon-tiger-mixed-dragon-eight",
+      "witness_at_ms": 3750,
+      "passed": true
+    },
+    {
+      "check": "Dragon half-return tie and tie credit",
+      "scenario_id": "native-dragon-tiger-mixed-rank-tie-three",
+      "witness_at_ms": 3710,
+      "passed": true
+    },
+    {
+      "check": "Mega purchase debit",
+      "scenario_id": "native-mega-ball-ordinary-one-card-loss-001",
+      "witness_at_ms": 410,
+      "passed": true
+    },
+    {
+      "check": "Mega twentieth numbered ball",
+      "scenario_id": "native-mega-ball-ordinary-one-card-loss-001",
+      "witness_at_ms": 11100,
+      "passed": true
+    },
+    {
+      "check": "Mega final reveal hold",
+      "scenario_id": "native-mega-ball-ordinary-one-card-loss-001",
+      "witness_at_ms": 12340,
+      "passed": true
+    },
+    {
+      "check": "Mega loss controls restored",
+      "scenario_id": "native-mega-ball-ordinary-one-card-loss-001",
+      "witness_at_ms": 13000,
+      "passed": true
+    },
+    {
+      "check": "Mega ten-card debit",
+      "scenario_id": "native-mega-ball-ordinary-ten-card-win-001",
+      "witness_at_ms": 450,
+      "passed": true
+    },
+    {
+      "check": "Mega mixed-line winning settlement",
+      "scenario_id": "native-mega-ball-ordinary-ten-card-win-001",
+      "witness_at_ms": 13020,
+      "passed": true
+    },
+    {
+      "check": "Craps captured held Pass plus Come/DC debit",
+      "scenario_id": "native-craps-held-pass-come11",
+      "witness_at_ms": 490,
+      "passed": true
+    },
+    {
+      "check": "Craps Come11 held Pass restored",
+      "scenario_id": "native-craps-held-pass-come11",
+      "witness_at_ms": 3520,
+      "passed": true
+    },
+    {
+      "check": "Craps Come11 distinct contract outcomes",
+      "scenario_id": "native-craps-held-pass-come11",
+      "witness_at_ms": 3910,
+      "passed": true
+    },
+    {
+      "check": "baccarat 64x22 exact completed receipt",
+      "scenario_id": "receipt-baccarat-64x22",
+      "witness_at_ms": 3920,
+      "passed": true
+    },
+    {
+      "check": "baccarat 64x22 blocked transaction keys preserve receipt",
+      "scenario_id": "receipt-baccarat-64x22",
+      "witness_at_ms": 4400,
+      "passed": true
+    },
+    {
+      "check": "baccarat 64x22 closed receipt permits repeat",
+      "scenario_id": "receipt-baccarat-64x22",
+      "witness_at_ms": 5280,
+      "passed": true
+    },
+    {
+      "check": "baccarat 64x22 undo restores live balance",
+      "scenario_id": "receipt-baccarat-64x22",
+      "witness_at_ms": 5590,
+      "passed": true
+    },
+    {
+      "check": "baccarat 132x40 exact completed receipt",
+      "scenario_id": "receipt-baccarat-132x40",
+      "witness_at_ms": 3930,
+      "passed": true
+    },
+    {
+      "check": "baccarat 132x40 blocked transaction keys preserve receipt",
+      "scenario_id": "receipt-baccarat-132x40",
+      "witness_at_ms": 4420,
+      "passed": true
+    },
+    {
+      "check": "baccarat 132x40 closed receipt permits repeat",
+      "scenario_id": "receipt-baccarat-132x40",
+      "witness_at_ms": 5260,
+      "passed": true
+    },
+    {
+      "check": "baccarat 132x40 undo restores live balance",
+      "scenario_id": "receipt-baccarat-132x40",
+      "witness_at_ms": 5560,
+      "passed": true
+    },
+    {
+      "check": "lightning-baccarat 64x22 exact completed receipt",
+      "scenario_id": "receipt-lightning-baccarat-64x22",
+      "witness_at_ms": 8110,
+      "passed": true
+    },
+    {
+      "check": "lightning-baccarat 64x22 blocked transaction keys preserve receipt",
+      "scenario_id": "receipt-lightning-baccarat-64x22",
+      "witness_at_ms": 8600,
+      "passed": true
+    },
+    {
+      "check": "lightning-baccarat 64x22 closed receipt permits repeat",
+      "scenario_id": "receipt-lightning-baccarat-64x22",
+      "witness_at_ms": 9480,
+      "passed": true
+    },
+    {
+      "check": "lightning-baccarat 64x22 undo restores live balance",
+      "scenario_id": "receipt-lightning-baccarat-64x22",
+      "witness_at_ms": 9790,
+      "passed": true
+    },
+    {
+      "check": "lightning-baccarat 132x40 exact completed receipt",
+      "scenario_id": "receipt-lightning-baccarat-132x40",
+      "witness_at_ms": 8150,
+      "passed": true
+    },
+    {
+      "check": "lightning-baccarat 132x40 blocked transaction keys preserve receipt",
+      "scenario_id": "receipt-lightning-baccarat-132x40",
+      "witness_at_ms": 8610,
+      "passed": true
+    },
+    {
+      "check": "lightning-baccarat 132x40 closed receipt permits repeat",
+      "scenario_id": "receipt-lightning-baccarat-132x40",
+      "witness_at_ms": 9460,
+      "passed": true
+    },
+    {
+      "check": "lightning-baccarat 132x40 undo restores live balance",
+      "scenario_id": "receipt-lightning-baccarat-132x40",
+      "witness_at_ms": 9750,
+      "passed": true
+    },
+    {
+      "check": "golden-wealth-baccarat 64x22 exact completed receipt",
+      "scenario_id": "receipt-golden-wealth-baccarat-64x22",
+      "witness_at_ms": 8100,
+      "passed": true
+    },
+    {
+      "check": "golden-wealth-baccarat 64x22 blocked transaction keys preserve receipt",
+      "scenario_id": "receipt-golden-wealth-baccarat-64x22",
+      "witness_at_ms": 8600,
+      "passed": true
+    },
+    {
+      "check": "golden-wealth-baccarat 64x22 closed receipt permits repeat",
+      "scenario_id": "receipt-golden-wealth-baccarat-64x22",
+      "witness_at_ms": 9480,
+      "passed": true
+    },
+    {
+      "check": "golden-wealth-baccarat 64x22 undo restores live balance",
+      "scenario_id": "receipt-golden-wealth-baccarat-64x22",
+      "witness_at_ms": 9780,
+      "passed": true
+    },
+    {
+      "check": "golden-wealth-baccarat 132x40 exact completed receipt",
+      "scenario_id": "receipt-golden-wealth-baccarat-132x40",
+      "witness_at_ms": 8130,
+      "passed": true
+    },
+    {
+      "check": "golden-wealth-baccarat 132x40 blocked transaction keys preserve receipt",
+      "scenario_id": "receipt-golden-wealth-baccarat-132x40",
+      "witness_at_ms": 8610,
+      "passed": true
+    },
+    {
+      "check": "golden-wealth-baccarat 132x40 closed receipt permits repeat",
+      "scenario_id": "receipt-golden-wealth-baccarat-132x40",
+      "witness_at_ms": 9460,
+      "passed": true
+    },
+    {
+      "check": "golden-wealth-baccarat 132x40 undo restores live balance",
+      "scenario_id": "receipt-golden-wealth-baccarat-132x40",
+      "witness_at_ms": 9760,
+      "passed": true
+    },
+    {
+      "check": "dragon-tiger 64x22 exact completed receipt",
+      "scenario_id": "receipt-dragon-tiger-64x22",
+      "witness_at_ms": 3600,
+      "passed": true
+    },
+    {
+      "check": "dragon-tiger 64x22 blocked transaction keys preserve receipt",
+      "scenario_id": "receipt-dragon-tiger-64x22",
+      "witness_at_ms": 4100,
+      "passed": true
+    },
+    {
+      "check": "dragon-tiger 64x22 closed receipt permits repeat",
+      "scenario_id": "receipt-dragon-tiger-64x22",
+      "witness_at_ms": 4960,
+      "passed": true
+    },
+    {
+      "check": "dragon-tiger 64x22 undo restores live balance",
+      "scenario_id": "receipt-dragon-tiger-64x22",
+      "witness_at_ms": 5270,
+      "passed": true
+    },
+    {
+      "check": "dragon-tiger 132x40 exact completed receipt",
+      "scenario_id": "receipt-dragon-tiger-132x40",
+      "witness_at_ms": 3610,
+      "passed": true
+    },
+    {
+      "check": "dragon-tiger 132x40 blocked transaction keys preserve receipt",
+      "scenario_id": "receipt-dragon-tiger-132x40",
+      "witness_at_ms": 4100,
+      "passed": true
+    },
+    {
+      "check": "dragon-tiger 132x40 closed receipt permits repeat",
+      "scenario_id": "receipt-dragon-tiger-132x40",
+      "witness_at_ms": 4960,
+      "passed": true
+    },
+    {
+      "check": "dragon-tiger 132x40 undo restores live balance",
+      "scenario_id": "receipt-dragon-tiger-132x40",
+      "witness_at_ms": 5290,
+      "passed": true
+    }
+  ],
+  "independent_pty": {
+    "path": "pty-cleanup.json",
+    "sha256": "61628a679c60ed337eae1134659a5109edbf80f3a89016c604241a0b7300abf9",
+    "cases": 48,
+    "passed": 48
+  },
+  "theme_restart": {
+    "preferences_sha256": "8352b5bb15e43f80736eb50b795fc07469d679c4d6a844427759230ce8c10f31",
+    "fresh_snapshot_sha256": "b084a63c5d5b294bc6e7958c181e3ec4ff42d162ae0fe2f66f39b76c3e2d4181",
+    "theme": "retro",
+    "passed": true
+  },
+  "game_completion_states": [
+    {
+      "game_id": "craps",
+      "enabled_in_binary": true,
+      "required_cases": 1325,
+      "verified_cases": 77,
+      "open_cases": 1248,
+      "closure_counts": {
+        "verified": 77,
+        "open": 1248
+      },
+      "capture": "partial-independent-evidence",
+      "specification": "partial-evidence-linked",
+      "terminal_validation": "named-tests-and-packaged-slices-pass; full-parity-open",
+      "verified_by_observation_mode": {
+        "normal-demo": 49,
+        "tutorial": 28
+      },
+      "capture_linked_terminal_cases": 47,
+      "variants": [
+        {
+          "variant_id": "craps.us-ny.en-GB.usd.rngcraps-795c3bbe",
+          "roster_state": "28-base-and-24-odds-discovered; ordinary-odds-attachments-open",
+          "capture": "partial-ordinary-and-tutorial",
+          "specification": "partial-evidence-linked",
+          "terminal": "playable-capture-linked-slices; full-parity-open",
+          "engine_integration": "deferred-until-eleven-clients",
+          "required_cases": 1325,
+          "verified_by_mode": {
+            "normal-demo": 49,
+            "tutorial": 28
+          }
+        }
+      ],
+      "engine_integration": "deferred-until-all-eleven-reference-clients"
+    },
+    {
+      "game_id": "baccarat",
+      "enabled_in_binary": true,
+      "required_cases": 382,
+      "verified_cases": 17,
+      "open_cases": 365,
+      "closure_counts": {
+        "open": 365,
+        "verified": 17
+      },
+      "capture": "partial-independent-evidence",
+      "specification": "partial-evidence-linked",
+      "terminal_validation": "named-tests-and-packaged-slices-pass; full-parity-open",
+      "verified_by_observation_mode": {
+        "normal-demo": 17
+      },
+      "capture_linked_terminal_cases": 8,
+      "variants": [
+        {
+          "variant_id": "baccarat.commission.rngbaccara-f73e7557",
+          "shoes": [
+            "A",
+            "B",
+            "C",
+            "D",
+            "E",
+            "F"
+          ],
+          "enabled_bets": [
+            "Player",
+            "Banker",
+            "Tie",
+            "PlayerPair",
+            "BankerPair",
+            "PerfectPair",
+            "EitherPair",
+            "PlayerBonus",
+            "BankerBonus"
+          ],
+          "capture": "partial; completePlayerlossjourney",
+          "specification": "partial evidence-bound",
+          "terminal": "playableofflinepack; parityopen",
+          "engine_integration": "deferred"
+        },
+        {
+          "variant_id": "baccarat.no-commission.rngbaccara-f73e7557",
+          "shoes": [
+            "G",
+            "H",
+            "I",
+            "J",
+            "K",
+            "L"
+          ],
+          "enabled_bets": [
+            "Player",
+            "Banker",
+            "Tie",
+            "PlayerPair",
+            "BankerPair",
+            "PerfectPair",
+            "EitherPair",
+            "PlayerBonus",
+            "BankerBonus",
+            "SuperSix"
+          ],
+          "roster_authority": "normalinitialGameSetupandhelp; ordinaryNoCommissionplacementnotwitnessed",
+          "capture": "configuration/help-only; normalgameplayopen",
+          "specification": "partial",
+          "terminal": "localconfiguredmode; parityopen",
+          "engine_integration": "deferred"
+        }
+      ],
+      "engine_integration": "deferred-until-all-eleven-reference-clients"
+    },
+    {
+      "game_id": "xxxtreme-lightning-roulette",
+      "enabled_in_binary": true,
+      "required_cases": 679,
+      "verified_cases": 2,
+      "open_cases": 677,
+      "closure_counts": {
+        "open": 677,
+        "verified": 2
+      },
+      "capture": "partial-independent-evidence",
+      "specification": "partial-evidence-linked",
+      "terminal_validation": "named-tests-and-packaged-slices-pass; full-parity-open",
+      "verified_by_observation_mode": {
+        "normal-demo": 2
+      },
+      "capture_linked_terminal_cases": 2,
+      "variants": [
+        {
+          "variant_id": "xxxtreme-lightning-roulette.USD.14.20260930.071017-2fbb562b",
+          "roster_state": "157 inferred base targets; only Straight17 placement independently observed; enabled roster remains open",
+          "capture": "partial: reliable ordinary core loss cycle plus Normal continuous animation; other targets/branches open",
+          "specification": "partial evidence-linked base client and explicit omissions",
+          "terminal": "implemented bounded client; ordinary fixture-bound native tests linked in coverage/public-projections; full fidelity partial; exact candidate and PTY/process admission in ../validation/index.json",
+          "engine_integration": "not-started",
+          "chip_cents": [
+            10,
+            50,
+            100,
+            500,
+            2500,
+            10000,
+            50000
+          ],
+          "rules_authority": "captured help/config; server randomness undiscovered; local synthetic demonstration only"
+        }
+      ],
+      "engine_integration": "deferred-until-all-eleven-reference-clients"
+    },
+    {
+      "game_id": "lightning-blackjack",
+      "enabled_in_binary": true,
+      "required_cases": 96,
+      "verified_cases": 11,
+      "open_cases": 85,
+      "closure_counts": {
+        "verified": 11,
+        "open": 85
+      },
+      "capture": "partial-independent-evidence",
+      "specification": "partial-evidence-linked",
+      "terminal_validation": "named-tests-and-packaged-slices-pass; full-parity-open",
+      "verified_by_observation_mode": {
+        "normal-demo": 11
+      },
+      "capture_linked_terminal_cases": 11,
+      "variants": [
+        {
+          "variant_id": "lightning"
+        }
+      ],
+      "engine_integration": "deferred-until-all-eleven-reference-clients"
+    },
+    {
+      "game_id": "lightning-baccarat",
+      "enabled_in_binary": true,
+      "required_cases": 150,
+      "verified_cases": 56,
+      "open_cases": 94,
+      "closure_counts": {
+        "verified": 56,
+        "open": 94
+      },
+      "capture": "partial-independent-evidence",
+      "specification": "partial-evidence-linked",
+      "terminal_validation": "named-tests-and-packaged-slices-pass; full-parity-open",
+      "verified_by_observation_mode": {
+        "normal-demo": 47,
+        "official-description": 6,
+        "static-inference": 3
+      },
+      "capture_linked_terminal_cases": 39,
+      "variants": [
+        {
+          "variant_id": "lightning-baccarat.usd-commission-A"
+        }
+      ],
+      "engine_integration": "deferred-until-all-eleven-reference-clients"
+    },
+    {
+      "game_id": "golden-wealth-baccarat",
+      "enabled_in_binary": true,
+      "required_cases": 159,
+      "verified_cases": 55,
+      "open_cases": 94,
+      "closure_counts": {
+        "verified": 55,
+        "open": 94,
+        "not-applicable": 10
+      },
+      "capture": "partial-independent-evidence",
+      "specification": "partial-evidence-linked",
+      "terminal_validation": "named-tests-and-packaged-slices-pass; full-parity-open",
+      "verified_by_observation_mode": {
+        "normal-demo": 49,
+        "official-description": 6
+      },
+      "capture_linked_terminal_cases": 38,
+      "variants": [
+        {
+          "variant_id": "golden-wealth-baccarat.usd-commission-A"
+        }
+      ],
+      "engine_integration": "deferred-until-all-eleven-reference-clients"
+    },
+    {
+      "game_id": "mega-ball",
+      "enabled_in_binary": true,
+      "required_cases": 119,
+      "verified_cases": 16,
+      "open_cases": 103,
+      "closure_counts": {
+        "verified": 16,
+        "open": 103
+      },
+      "capture": "partial-independent-evidence",
+      "specification": "partial-evidence-linked",
+      "terminal_validation": "named-tests-and-packaged-slices-pass; full-parity-open",
+      "verified_by_observation_mode": {
+        "normal-demo": 16
+      },
+      "capture_linked_terminal_cases": 14,
+      "variants": [
+        {
+          "variant_id": "undiscovered"
+        }
+      ],
+      "engine_integration": "deferred-until-all-eleven-reference-clients"
+    },
+    {
+      "game_id": "dream-catcher",
+      "enabled_in_binary": true,
+      "required_cases": 109,
+      "verified_cases": 12,
+      "open_cases": 97,
+      "closure_counts": {
+        "open": 97,
+        "verified": 12
+      },
+      "capture": "partial-independent-evidence",
+      "specification": "partial-evidence-linked",
+      "terminal_validation": "named-tests-and-packaged-slices-pass; full-parity-open",
+      "verified_by_observation_mode": {
+        "normal-demo": 12
+      },
+      "capture_linked_terminal_cases": 12,
+      "variants": [
+        {
+          "variant_id": "dream-catcher.USD.2.20261009.082918-f83523c3",
+          "capture": "partial: ordinaryall6 placements+fresh2 mixedsettlement/restoredbetting; continuousNormalframes; multiplierordinarybranchesopen",
+          "specification": "partial evidence-linked capbasis/advancedgaps",
+          "terminal": "implemented bounded client; ordinary fixture-bound native tests linked in coverage/public-projections; full fidelity partial; exact candidate and PTY/process admission in ../validation/index.json",
+          "engine_integration": "not-started",
+          "roster_state": "all6 independentlyplaced; allwin/lossoutcomes+multiplierchainsstillopen",
+          "chip_cents": [
+            10,
+            50,
+            100,
+            500,
+            2500,
+            10000,
+            50000
+          ],
+          "cap_basis": "provisional profitcap20000x/winnerstake andUSD500k; exact servercapbasisunresolved"
+        }
+      ],
+      "engine_integration": "deferred-until-all-eleven-reference-clients"
+    },
+    {
+      "game_id": "dragon-tiger",
+      "enabled_in_binary": true,
+      "required_cases": 135,
+      "verified_cases": 51,
+      "open_cases": 76,
+      "closure_counts": {
+        "verified": 51,
+        "open": 76,
+        "not-applicable": 8
+      },
+      "capture": "partial-independent-evidence",
+      "specification": "partial-evidence-linked",
+      "terminal_validation": "named-tests-and-packaged-slices-pass; full-parity-open",
+      "verified_by_observation_mode": {
+        "normal-demo": 45,
+        "official-description": 5,
+        "static-inference": 1
+      },
+      "capture_linked_terminal_cases": 35,
+      "variants": [
+        {
+          "variant_id": "dragon-tiger.usd-standard"
+        }
+      ],
+      "engine_integration": "deferred-until-all-eleven-reference-clients"
+    },
+    {
+      "game_id": "blackjack",
+      "enabled_in_binary": true,
+      "required_cases": 265,
+      "verified_cases": 8,
+      "open_cases": 257,
+      "closure_counts": {
+        "open": 257,
+        "verified": 8
+      },
+      "capture": "partial-independent-evidence",
+      "specification": "partial-evidence-linked",
+      "terminal_validation": "named-tests-and-packaged-slices-pass; full-parity-open",
+      "verified_by_observation_mode": {
+        "normal-demo": 8
+      },
+      "capture_linked_terminal_cases": 7,
+      "variants": [
+        {
+          "variant_id": "standard"
+        }
+      ],
+      "engine_integration": "deferred-until-all-eleven-reference-clients"
+    },
+    {
+      "game_id": "american-roulette",
+      "enabled_in_binary": true,
+      "required_cases": 683,
+      "verified_cases": 11,
+      "open_cases": 672,
+      "closure_counts": {
+        "open": 672,
+        "verified": 11
+      },
+      "capture": "partial-independent-evidence",
+      "specification": "partial-evidence-linked",
+      "terminal_validation": "named-tests-and-packaged-slices-pass; full-parity-open",
+      "verified_by_observation_mode": {
+        "normal-demo": 11
+      },
+      "capture_linked_terminal_cases": 11,
+      "variants": [
+        {
+          "variant_id": "american-roulette.USD.14.20260930.071017-2fbb562b",
+          "capture": "partial: independent00/mixed0-17-Red losses and Red-Black mixedwin; continuousNormal motion; advanced gaps",
+          "specification": "partial evidence-linked; advanced journeys open",
+          "terminal": "implemented bounded client; ordinary fixture-bound native tests linked in coverage/public-projections; full fidelity partial; exact candidate and PTY/process admission in ../validation/index.json",
+          "engine_integration": "not-started",
+          "roster_state": "159 own American source targets;5 independentlyplaced, 10 targetplacement/outcome rows closed",
+          "chip_cents": [
+            10,
+            50,
+            100,
+            500,
+            2500,
+            10000,
+            50000
+          ],
+          "rules_authority": "own GameSetup/help plus own actualCDN American mapping",
+          "rng_authority": "local uniform demonstration, captured server RNG undiscovered"
+        }
+      ],
+      "engine_integration": "deferred-until-all-eleven-reference-clients"
+    }
+  ],
+  "limits": [
+    "Scoped candidate admitted against committed source; all11full replica fidelity remains open",
+    "Source and binary digests matched before/after process campaigns; executing-image hashing is not atomic",
+    "Cargo, REA process and independent TTY results retained with content digests",
+    "No REA cross-medium obligation certification; local semantic comparisons close only named captured branches",
+    "Other games and configurations do not inherit sibling coverage",
+    "All eleven clients remain required before economics/onchain integration"
+  ],
+  "source_commit_binding": {
+    "source_git_sha": "63df659ae525c6379d7283742f83a692e43eac0a",
+    "guarded_git_blob_matches": 142,
+    "binary_sha256": "3e39f3fee99b52d1bdbf1c19e24bdef78c83c42de8d1e08855f300f72fe602c9",
+    "method": "Independent git show bytes versus pre/post campaign SHA256 input inventory",
+    "engine_integration": "deferred"
+  }
+}

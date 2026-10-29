@@ -1,0 +1,26 @@
+{
+  "id": "restored-controls-v1",
+  "resume": true,
+  "actions": [
+    {
+      "kind": "frame_canvas",
+      "x": 0.23,
+      "y": 0.39,
+      "target": "Straight00 after mixed result",
+      "total": 0.1,
+      "id": "restored-native-bet",
+      "rea": true
+    },
+    {
+      "kind": "press",
+      "key": "Backspace",
+      "id": "undo"
+    },
+    {
+      "kind": "text",
+      "pattern": "TOTAL BET[\\s\\S]*\\$\u20690\u2069",
+      "id": "undo-confirmed",
+      "rea": true
+    }
+  ]
+}

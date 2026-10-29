@@ -1,0 +1,24 @@
+   Compiling edge-table-server v0.1.0 (/home/edgedev/Projects/edge-worktrees/codex-lightning-baccarat/crates/edge-table-server)
+    Finished `test` profile [unoptimized] target(s) in 3.65s
+     Running tests/lightning_baccarat_statistics.rs (/home/edgedev/.cache/edge-targets/codex-lightning-baccarat/debug/deps/lightning_baccarat_statistics-fd888e9db0d97eee)
+
+running 1 test
+test invalid_selection_refusals_do_not_expose_rule_crate_branding ... FAILED
+
+failures:
+
+---- invalid_selection_refusals_do_not_expose_rule_crate_branding stdout ----
+
+thread 'invalid_selection_refusals_do_not_expose_rule_crate_branding' (1233289) panicked at crates/edge-table-server/tests/lightning_baccarat_statistics.rs:177:5:
+assertion `left == right` failed
+  left: "Invalid Lightning card or multiplier"
+ right: "Invalid public coup"
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+
+failures:
+    invalid_selection_refusals_do_not_expose_rule_crate_branding
+
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 6 filtered out; finished in 0.00s
+
+error: test failed, to rerun pass `-p edge-table-server --test lightning_baccarat_statistics`

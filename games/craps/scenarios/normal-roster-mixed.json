@@ -1,0 +1,247 @@
+{
+  "id": "normal-roster-mixed-v1",
+  "mode": "normal-demo",
+  "geometry_reference": "normal-entry-v2/placed-state.png plus tutorial-roster-v1 exact targets; verify stake delta for every click",
+  "actions": [
+    {
+      "id": "win-4",
+      "kind": "canvas",
+      "target_id": "craps.win.4",
+      "x": 0.292,
+      "y": 0.375,
+      "expect_total_delta": 0.5
+    },
+    {
+      "id": "win-5",
+      "kind": "canvas",
+      "target_id": "craps.win.5",
+      "x": 0.348,
+      "y": 0.375,
+      "expect_total_delta": 0.5
+    },
+    {
+      "id": "win-6",
+      "kind": "canvas",
+      "target_id": "craps.win.6",
+      "x": 0.408,
+      "y": 0.375,
+      "expect_total_delta": 0.5
+    },
+    {
+      "id": "win-8",
+      "kind": "canvas",
+      "target_id": "craps.win.8",
+      "x": 0.465,
+      "y": 0.375,
+      "expect_total_delta": 0.5
+    },
+    {
+      "id": "win-9",
+      "kind": "canvas",
+      "target_id": "craps.win.9",
+      "x": 0.525,
+      "y": 0.375,
+      "expect_total_delta": 0.5
+    },
+    {
+      "id": "win-10",
+      "kind": "canvas",
+      "target_id": "craps.win.10",
+      "x": 0.583,
+      "y": 0.375,
+      "expect_total_delta": 0.5
+    },
+    {
+      "id": "lose-4",
+      "kind": "canvas",
+      "target_id": "craps.lose.4",
+      "x": 0.292,
+      "y": 0.238,
+      "expect_total_delta": 0.5
+    },
+    {
+      "id": "lose-5",
+      "kind": "canvas",
+      "target_id": "craps.lose.5",
+      "x": 0.348,
+      "y": 0.238,
+      "expect_total_delta": 0.5
+    },
+    {
+      "id": "lose-6",
+      "kind": "canvas",
+      "target_id": "craps.lose.6",
+      "x": 0.408,
+      "y": 0.238,
+      "expect_total_delta": 0.5
+    },
+    {
+      "id": "lose-8",
+      "kind": "canvas",
+      "target_id": "craps.lose.8",
+      "x": 0.465,
+      "y": 0.238,
+      "expect_total_delta": 0.5
+    },
+    {
+      "id": "lose-9",
+      "kind": "canvas",
+      "target_id": "craps.lose.9",
+      "x": 0.525,
+      "y": 0.238,
+      "expect_total_delta": 0.5
+    },
+    {
+      "id": "lose-10",
+      "kind": "canvas",
+      "target_id": "craps.lose.10",
+      "x": 0.583,
+      "y": 0.238,
+      "expect_total_delta": 0.5
+    },
+    {
+      "id": "hardway-4",
+      "kind": "canvas",
+      "target_id": "craps.hardway.4",
+      "x": 0.665,
+      "y": 0.235,
+      "expect_total_delta": 0.5
+    },
+    {
+      "id": "hardway-6",
+      "kind": "canvas",
+      "target_id": "craps.hardway.6",
+      "x": 0.75,
+      "y": 0.235,
+      "expect_total_delta": 0.5
+    },
+    {
+      "id": "hardway-8",
+      "kind": "canvas",
+      "target_id": "craps.hardway.8",
+      "x": 0.665,
+      "y": 0.347,
+      "expect_total_delta": 0.5
+    },
+    {
+      "id": "hardway-10",
+      "kind": "canvas",
+      "target_id": "craps.hardway.10",
+      "x": 0.75,
+      "y": 0.347,
+      "expect_total_delta": 0.5
+    },
+    {
+      "id": "pass",
+      "kind": "canvas",
+      "target_id": "craps.pass",
+      "x": 0.18,
+      "y": 0.45,
+      "expect_total_delta": 0.5
+    },
+    {
+      "id": "dont-pass",
+      "kind": "canvas",
+      "target_id": "craps.dont-pass",
+      "x": 0.225,
+      "y": 0.45,
+      "expect_total_delta": 0.5
+    },
+    {
+      "id": "come",
+      "kind": "canvas",
+      "target_id": "craps.come",
+      "x": 0.46,
+      "y": 0.45,
+      "expect_total_delta": 0
+    },
+    {
+      "id": "dont-come",
+      "kind": "canvas",
+      "target_id": "craps.dont-come",
+      "x": 0.285,
+      "y": 0.46,
+      "expect_total_delta": 0
+    },
+    {
+      "id": "field",
+      "kind": "canvas",
+      "target_id": "craps.field",
+      "x": 0.465,
+      "y": 0.56,
+      "expect_total_delta": 0.5
+    },
+    {
+      "id": "seven",
+      "kind": "canvas",
+      "target_id": "craps.seven",
+      "x": 0.67,
+      "y": 0.45,
+      "expect_total_delta": 0.5
+    },
+    {
+      "id": "craps",
+      "kind": "canvas",
+      "target_id": "craps.craps",
+      "x": 0.753,
+      "y": 0.45,
+      "expect_total_delta": 0.5
+    },
+    {
+      "id": "two",
+      "kind": "canvas",
+      "target_id": "craps.two",
+      "x": 0.675,
+      "y": 0.56,
+      "expect_total_delta": 0.5
+    },
+    {
+      "id": "three",
+      "kind": "canvas",
+      "target_id": "craps.three",
+      "x": 0.76,
+      "y": 0.56,
+      "expect_total_delta": 0.5
+    },
+    {
+      "id": "eleven",
+      "kind": "canvas",
+      "target_id": "craps.eleven",
+      "x": 0.68,
+      "y": 0.66,
+      "expect_total_delta": 0.5
+    },
+    {
+      "id": "twelve",
+      "kind": "canvas",
+      "target_id": "craps.twelve",
+      "x": 0.77,
+      "y": 0.66,
+      "expect_total_delta": 0.5
+    },
+    {
+      "id": "ce",
+      "kind": "canvas",
+      "target_id": "craps.ce",
+      "x": 0.73,
+      "y": 0.762,
+      "expect_total_delta": 0.5
+    },
+    {
+      "id": "mixed-before-roll",
+      "kind": "wait",
+      "ms": 500
+    },
+    {
+      "id": "roll-submit",
+      "kind": "click",
+      "selector": "button:has-text('ROLL')"
+    },
+    {
+      "id": "roll-animation-complete",
+      "kind": "wait",
+      "ms": 18000
+    }
+  ],
+  "initial_state": "OFF puck confirmed in normal-entry-v2/placed-state.png; Win6 stake0.50; balance999.50; all chips0.50"
+}

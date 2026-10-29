@@ -1,0 +1,22 @@
+   Compiling craps-terminal v0.1.0 (/home/r/Coding/Evolution-wt/t34)
+    Finished `test` profile [unoptimized] target(s) in 12.50s
+     Running tests/lightning_blackjack_economics.rs (target-local/debug/deps/lightning_blackjack_economics-cf37fb209c48ae83)
+
+running 1 test
+test carry::a_carry_redeemed_in_its_last_epoch_is_pre_admitted_after_k_shrinks ... FAILED
+
+failures:
+
+---- carry::a_carry_redeemed_in_its_last_epoch_is_pre_admitted_after_k_shrinks stdout ----
+
+thread 'carry::a_carry_redeemed_in_its_last_epoch_is_pre_admitted_after_k_shrinks' (65870) panicked at tests/lightning_blackjack_economics.rs:956:44:
+refused: A5
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+
+failures:
+    carry::a_carry_redeemed_in_its_last_epoch_is_pre_admitted_after_k_shrinks
+
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 34 filtered out; finished in 0.58s
+
+error: test failed, to rerun pass `--test lightning_blackjack_economics`

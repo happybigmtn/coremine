@@ -1,0 +1,1302 @@
+{
+  "schema_version": 1,
+  "game_id": "craps",
+  "date": "2026-10-14",
+  "observation_mode": "normal-demo",
+  "source_build": "rngcraps.6bbff499",
+  "source_sha256": "7978b174d8bd6140b020819de2e81ed880bd35c11f8fbd8b9d69ae205a28f458",
+  "variant_id": "craps.usd.rngcraps-6bbff499",
+  "installed_rea": "6.2.0",
+  "newer_source_docs": "6.4.0 kept separate",
+  "reduced_motion": "no-preference",
+  "service_workers": "browser-default-allowed",
+  "instrumentation": "Passive Network/DOM/timestamped screencast; ordinary native input; no RNG/timer/state/wallet/response patches",
+  "frame_count": 2283,
+  "submitted_rolls": 5,
+  "attempts": [
+    {
+      "id": "rea-dark-odds-20261014-v1",
+      "raw_prefix": "research/evidence/craps/rea-dark-odds-20261014-v1",
+      "frames": 1103,
+      "all_frame_hashes_verified": true,
+      "loaded_scripts": 26,
+      "all_script_sizes_and_hashes_verified": true,
+      "source": {
+        "url": {
+          "origin": "https://static.egcdn.com",
+          "path": "/frontend/evo/r2/js/rngcraps.6bbff499.js"
+        },
+        "status": 200,
+        "target_id": "AC2BF71D25DB30D6D69BA3B59981FA30",
+        "file": "cdn/7978b174d8bd6140b020819de2e81ed880bd35c11f8fbd8b9d69ae205a28f458.js",
+        "bytes": 1408200,
+        "sha256": "7978b174d8bd6140b020819de2e81ed880bd35c11f8fbd8b9d69ae205a28f458",
+        "producer": "passive Network.getResponseBody"
+      },
+      "network_event_count": 81,
+      "dropped_events": 0,
+      "actual_rounds": 3,
+      "accepted_targets": [
+        {
+          "kind": "validated-bet",
+          "target": "DontPass",
+          "amount": 0.5,
+          "balance_before": 1000,
+          "balance_after": 999.5,
+          "receipt_index": 29,
+          "time_ms": 1791955547697
+        },
+        {
+          "kind": "validated-bet",
+          "target": "DontPassOdds",
+          "amount": 0.5,
+          "balance_before": 999.5,
+          "balance_after": 999,
+          "receipt_index": 49,
+          "time_ms": 1791955568660
+        }
+      ],
+      "ordinary_messages": [
+        {
+          "index": 8,
+          "type": "balanceUpdated",
+          "direction": "Network.webSocketFrameReceived",
+          "received_at": "2026-10-14T05:25:14.794Z",
+          "wallets": [
+            {
+              "identity_sha256": "5ee00b164a491bd8c028af154702db4e6812984c07a249b639894e97798fe398",
+              "version": 1,
+              "amount_units_10000": 10000000
+            }
+          ]
+        },
+        {
+          "index": 10,
+          "type": "craps.state",
+          "direction": "Network.webSocketFrameReceived",
+          "received_at": "2026-10-14T05:25:14.800Z",
+          "round_identity_sha256": "06999922425197ac8af8cfc2ff0a2a62234b0ff78fda1d9600e67466f02f5d6b",
+          "state": {
+            "puck": "off",
+            "history": [
+              {}
+            ],
+            "result": null,
+            "winningChips": {},
+            "losingBetSpots": [],
+            "lastSubmittedChips": {},
+            "turnOffBets": {
+              "onComeOutRollEnabled": true,
+              "temporaryEnabled": false,
+              "onComeOutRollActive": true,
+              "temporaryActive": false,
+              "temporaryAllowedTimes": 10,
+              "temporaryAllowedIn": null
+            }
+          }
+        },
+        {
+          "index": 27,
+          "type": "balanceUpdated",
+          "direction": "Network.webSocketFrameReceived",
+          "received_at": "2026-10-14T05:25:45.145Z",
+          "wallets": [
+            {
+              "identity_sha256": "5ee00b164a491bd8c028af154702db4e6812984c07a249b639894e97798fe398",
+              "version": 1,
+              "amount_units_10000": 10000000
+            }
+          ]
+        },
+        {
+          "index": 29,
+          "type": "craps.betAction",
+          "direction": "Network.webSocketFrameSent",
+          "received_at": "2026-10-14T05:25:46.863Z",
+          "chips_cents": {
+            "DontPass": 50
+          }
+        },
+        {
+          "index": 35,
+          "type": "craps.roll",
+          "direction": "Network.webSocketFrameSent",
+          "received_at": "2026-10-14T05:25:55.387Z"
+        },
+        {
+          "index": 37,
+          "type": "balanceUpdated",
+          "direction": "Network.webSocketFrameReceived",
+          "received_at": "2026-10-14T05:25:55.703Z",
+          "wallets": [
+            {
+              "identity_sha256": "5ee00b164a491bd8c028af154702db4e6812984c07a249b639894e97798fe398",
+              "version": 2,
+              "amount_units_10000": 9995000
+            }
+          ]
+        },
+        {
+          "index": 38,
+          "type": "craps.state",
+          "direction": "Network.webSocketFrameReceived",
+          "received_at": "2026-10-14T05:25:55.973Z",
+          "round_identity_sha256": "706dc6cd39ff465eb7996c8d58fce4d6deabfb08f4cf09e081a6edfa47989bc4",
+          "state": {
+            "puck": 8,
+            "history": [
+              {
+                "DontPass": 0.5
+              }
+            ],
+            "result": {
+              "value": "\u2683\u2683"
+            },
+            "winningChips": {},
+            "losingBetSpots": [],
+            "lastSubmittedChips": {
+              "DontPass": 0.5
+            },
+            "turnOffBets": {
+              "onComeOutRollEnabled": true,
+              "temporaryEnabled": false,
+              "onComeOutRollActive": true,
+              "temporaryActive": false,
+              "temporaryAllowedTimes": 10,
+              "temporaryAllowedIn": null
+            }
+          }
+        },
+        {
+          "index": 49,
+          "type": "craps.betAction",
+          "direction": "Network.webSocketFrameSent",
+          "received_at": "2026-10-14T05:26:07.778Z",
+          "chips_cents": {
+            "DontPass": 50,
+            "DontPassOdds": 50
+          }
+        },
+        {
+          "index": 55,
+          "type": "craps.roll",
+          "direction": "Network.webSocketFrameSent",
+          "received_at": "2026-10-14T05:26:15.552Z"
+        },
+        {
+          "index": 57,
+          "type": "balanceUpdated",
+          "direction": "Network.webSocketFrameReceived",
+          "received_at": "2026-10-14T05:26:15.828Z",
+          "wallets": [
+            {
+              "identity_sha256": "5ee00b164a491bd8c028af154702db4e6812984c07a249b639894e97798fe398",
+              "version": 3,
+              "amount_units_10000": 9990000
+            }
+          ]
+        },
+        {
+          "index": 58,
+          "type": "craps.state",
+          "direction": "Network.webSocketFrameReceived",
+          "received_at": "2026-10-14T05:26:16.135Z",
+          "round_identity_sha256": "725d98378e8cd831808218d625e4c005820637c1e252eaf6c864ec8b1690cee2",
+          "state": {
+            "puck": 8,
+            "history": [
+              {
+                "DontPass": 0.5,
+                "DontPassOdds": 0.5
+              }
+            ],
+            "result": {
+              "value": "\u2681\u2682"
+            },
+            "winningChips": {},
+            "losingBetSpots": [],
+            "lastSubmittedChips": {
+              "DontPass": 0.5,
+              "DontPassOdds": 0.5
+            },
+            "turnOffBets": {
+              "onComeOutRollEnabled": true,
+              "temporaryEnabled": false,
+              "onComeOutRollActive": true,
+              "temporaryActive": false,
+              "temporaryAllowedTimes": 10,
+              "temporaryAllowedIn": null
+            }
+          }
+        },
+        {
+          "index": 68,
+          "type": "craps.roll",
+          "direction": "Network.webSocketFrameSent",
+          "received_at": "2026-10-14T05:26:33.251Z"
+        },
+        {
+          "index": 70,
+          "type": "balanceUpdated",
+          "direction": "Network.webSocketFrameReceived",
+          "received_at": "2026-10-14T05:26:33.544Z",
+          "wallets": [
+            {
+              "identity_sha256": "5ee00b164a491bd8c028af154702db4e6812984c07a249b639894e97798fe398",
+              "version": 4,
+              "amount_units_10000": 9990000
+            }
+          ]
+        },
+        {
+          "index": 71,
+          "type": "craps.state",
+          "direction": "Network.webSocketFrameReceived",
+          "received_at": "2026-10-14T05:26:33.818Z",
+          "round_identity_sha256": "c6b3109d9fa7ad42de6578e348b035aeb64ab25fc0582b22d10b8a4bd278d8ec",
+          "state": {
+            "puck": "off",
+            "history": [
+              {}
+            ],
+            "result": {
+              "value": "\u2681\u2685"
+            },
+            "winningChips": {},
+            "losingBetSpots": [
+              "DontPass",
+              "DontPassOdds"
+            ],
+            "lastSubmittedChips": {
+              "DontPass": 0.5,
+              "DontPassOdds": 0.5
+            },
+            "turnOffBets": {
+              "onComeOutRollEnabled": true,
+              "temporaryEnabled": false,
+              "onComeOutRollActive": true,
+              "temporaryActive": false,
+              "temporaryAllowedTimes": 10,
+              "temporaryAllowedIn": null
+            }
+          }
+        }
+      ],
+      "visible_snapshots": [
+        {
+          "name": "ordinary-entry",
+          "time_ms": 1791955515081,
+          "sha256": "4961e0418b0632ac869d29c536dd86cebc6d2120dbd80e87af256cd1495a4e15",
+          "png_sha256": "9031a5e7f626ed408283ba9d3c1ef0405caa3e0fcab3edc592b4ac2d7cacb435",
+          "visible_balance_cents": 100000,
+          "secondary_label": "TOTAL BET",
+          "secondary_amount_cents": 0,
+          "active_book_cents": 0,
+          "repeat": {
+            "disabled": null,
+            "rect": null
+          }
+        },
+        {
+          "name": "dontpass-half-accepted",
+          "time_ms": 1791955547996,
+          "sha256": "4b2e967b13761ceb973d5d0ac9df7f61759646731865fa3427a0598ebb1c8c9b",
+          "png_sha256": "7639c502af90116a00550896f5dbb1edf3c184fce6ade49e9d1ed4674763ca38",
+          "visible_balance_cents": 99950,
+          "secondary_label": "TOTAL BET",
+          "secondary_amount_cents": 50,
+          "active_book_cents": 0,
+          "repeat": {
+            "disabled": null,
+            "rect": null
+          }
+        },
+        {
+          "name": "dark-line-establishment-wallet-observed",
+          "time_ms": 1791955566299,
+          "sha256": "503b988b26c91a041fae843c5a9e60b6202d866cdb2ff250ea15142d8419274b",
+          "png_sha256": "409430a5489cc5e6ada577f4cd0fd5c3045adfb17efd99ec0ead22964d90523c",
+          "visible_balance_cents": 99950,
+          "secondary_label": "TOTAL BET",
+          "secondary_amount_cents": 50,
+          "active_book_cents": 50,
+          "repeat": {
+            "disabled": null,
+            "rect": null
+          }
+        },
+        {
+          "name": "dontpass-odds-half-accepted",
+          "time_ms": 1791955568677,
+          "sha256": "13d3aff9ddf1bc08f4a350baa41432fe74e4300cfa6ec00083d119acfdc40b53",
+          "png_sha256": "4e151139160e398d04c35f95049ac1ce587ba28bb81a33ba6c85ea3e7c245803",
+          "visible_balance_cents": 99900,
+          "secondary_label": "TOTAL BET",
+          "secondary_amount_cents": 100,
+          "active_book_cents": 50,
+          "repeat": {
+            "disabled": null,
+            "rect": null
+          }
+        },
+        {
+          "name": "dark-odds-followup-1-wallet-observed",
+          "time_ms": 1791955586480,
+          "sha256": "144d3361bfab654af493838f3bce8e26ff85a1ab41c1163ac9e642e4f308ddf6",
+          "png_sha256": "7ac5844a929eb9d6603435c5272b0171a0a3ba24784e523b2dc3123a83d8f9e7",
+          "visible_balance_cents": 99900,
+          "secondary_label": "TOTAL BET",
+          "secondary_amount_cents": 100,
+          "active_book_cents": 100,
+          "repeat": {
+            "disabled": null,
+            "rect": null
+          }
+        },
+        {
+          "name": "dark-odds-followup-2-wallet-observed",
+          "time_ms": 1791955603678,
+          "sha256": "99b794c4e306e17c49e0086c0acf52720c2de47acea8a7e4cefc24e5d8ceabe5",
+          "png_sha256": "0875b6036b3bd7de7cf884230066a34ac4d81084620eb53716d3f3519c106f37",
+          "visible_balance_cents": 99900,
+          "secondary_label": "TOTAL BET",
+          "secondary_amount_cents": 0,
+          "active_book_cents": 0,
+          "repeat": {
+            "disabled": false,
+            "rect": {
+              "x": 762,
+              "y": 682.65625,
+              "width": 36,
+              "height": 36,
+              "top": 682.65625,
+              "right": 798,
+              "bottom": 718.65625,
+              "left": 762
+            }
+          }
+        },
+        {
+          "name": "final-observed-state",
+          "time_ms": 1791955605189,
+          "sha256": "348d0b9ccaca8c6849ca46b2af0b87c69e34944d185b602a9e46a7dd361a63d4",
+          "png_sha256": "c4f2c30ed645bbdb2dbbd9d540b408896eeb920580daf6acd36b88649775ba1f",
+          "visible_balance_cents": 99900,
+          "secondary_label": "TOTAL BET",
+          "secondary_amount_cents": 0,
+          "active_book_cents": 0,
+          "repeat": {
+            "disabled": false,
+            "rect": {
+              "x": 762,
+              "y": 682.65625,
+              "width": 36,
+              "height": 36,
+              "top": 682.65625,
+              "right": 798,
+              "bottom": 718.65625,
+              "left": 762
+            }
+          }
+        }
+      ],
+      "artifacts": [
+        {
+          "path": "research/evidence/craps/rea-dark-odds-20261014-v1/agent-browser-snapshot.json",
+          "sha256": "ff3ca21bf2c7d93b16b841bf5d18ece70c597f7858d8223f3feb654aa1293c38",
+          "bytes": 321
+        },
+        {
+          "path": "research/evidence/craps/rea-dark-odds-20261014-v1/audit.py",
+          "sha256": "88fc78806dab39ae61cd57952d37806923a1d6c8beb591c17b005285fa2b739c",
+          "bytes": 7628
+        },
+        {
+          "path": "research/evidence/craps/rea-dark-odds-20261014-v1/binding-probe-1.json",
+          "sha256": "23a1ba1442639ed1f15c1db36dd6cef04326095dd1f640faedf3e6e84b956288",
+          "bytes": 56617
+        },
+        {
+          "path": "research/evidence/craps/rea-dark-odds-20261014-v1/browser.log",
+          "sha256": "c92bd9a7df71a4c2baae1de5ee2111c11f823611fa7ceda97bea5935dda53bff",
+          "bytes": 1925
+        },
+        {
+          "path": "research/evidence/craps/rea-dark-odds-20261014-v1/capabilities-installed-command.json",
+          "sha256": "8e5d8bf672280bddd48b236c15d84bb0cb971a4f9154e65352b5a4843ceefd9d",
+          "bytes": 176
+        },
+        {
+          "path": "research/evidence/craps/rea-dark-odds-20261014-v1/capabilities-installed.json",
+          "sha256": "11cd81a83bfa0290b0eb8deb6f9b891e8720f76634279024162c3e9f228fb198",
+          "bytes": 179635
+        },
+        {
+          "path": "research/evidence/craps/rea-dark-odds-20261014-v1/capture-browser-scenario-installed-command.json",
+          "sha256": "6c3d601053321ea88279b76d7197634cf41440b0c7f83a14a404aa02ee82b4f9",
+          "bytes": 190
+        },
+        {
+          "path": "research/evidence/craps/rea-dark-odds-20261014-v1/capture-browser-scenario-installed.json",
+          "sha256": "6cc50d96c923c39c3101b1a68b932f4e215785334eeec8ceb39235defa8aaab3",
+          "bytes": 190
+        },
+        {
+          "path": "research/evidence/craps/rea-dark-odds-20261014-v1/close-table-ready.json",
+          "sha256": "814a590e9ab5b2c8db9b454433f0e7fc65602d30634865cbcccd525aebe886cc",
+          "bytes": 163376
+        },
+        {
+          "path": "research/evidence/craps/rea-dark-odds-20261014-v1/close-table-ready.png",
+          "sha256": "d1ff56561036516e341702a1eec5e91219dbd2e476af4c21cd6512055cf2dc9d",
+          "bytes": 656927
+        },
+        {
+          "path": "research/evidence/craps/rea-dark-odds-20261014-v1/contexts.json",
+          "sha256": "4461701bb8ae1e87ae3c5e60a0de399a5973f99beafdba2dc1ab5d4030e65365",
+          "bytes": 4016
+        },
+        {
+          "path": "research/evidence/craps/rea-dark-odds-20261014-v1/dark-line-establishment-fresh-result.json",
+          "sha256": "3ad0981fb5123963d0cdbaf97bb1d225207111ed0ae28f4122a6590c1e35dcdc",
+          "bytes": 161913
+        },
+        {
+          "path": "research/evidence/craps/rea-dark-odds-20261014-v1/dark-line-establishment-fresh-result.png",
+          "sha256": "1b9df99a9e55b5dcc00979eac0ce00ba3dc9b548aa6cc1ce7fc8b94d6205c06e",
+          "bytes": 735867
+        },
+        {
+          "path": "research/evidence/craps/rea-dark-odds-20261014-v1/dark-line-establishment-restored.json",
+          "sha256": "e7c923070d2da3b9063a6b3a3701e61b305d583226de98753d91d772cddfc3df",
+          "bytes": 161564
+        },
+        {
+          "path": "research/evidence/craps/rea-dark-odds-20261014-v1/dark-line-establishment-restored.png",
+          "sha256": "9c5a6e88071c48a5e3f92a94229e703928d5245dc4733935b4c0eec107a77a0b",
+          "bytes": 703071
+        },
+        {
+          "path": "research/evidence/craps/rea-dark-odds-20261014-v1/dark-line-establishment-wallet-observed.json",
+          "sha256": "503b988b26c91a041fae843c5a9e60b6202d866cdb2ff250ea15142d8419274b",
+          "bytes": 161564
+        },
+        {
+          "path": "research/evidence/craps/rea-dark-odds-20261014-v1/dark-line-establishment-wallet-observed.png",
+          "sha256": "409430a5489cc5e6ada577f4cd0fd5c3045adfb17efd99ec0ead22964d90523c",
+          "bytes": 703382
+        },
+        {
+          "path": "research/evidence/craps/rea-dark-odds-20261014-v1/dark-odds-followup-1-fresh-result.json",
+          "sha256": "7a50841ab79d68180ce5e59ab12fb41bd15d0f561318443fcb98872aa83512af",
+          "bytes": 162738
+        },
+        {
+          "path": "research/evidence/craps/rea-dark-odds-20261014-v1/dark-odds-followup-1-fresh-result.png",
+          "sha256": "94246871abda728a542a7f2c352d82d4fecf60f734b2ed21acab14af697f6a20",
+          "bytes": 736953
+        },
+        {
+          "path": "research/evidence/craps/rea-dark-odds-20261014-v1/dark-odds-followup-1-restored.json",
+          "sha256": "10ce330b3934108969623d7e048d98de4fbd125297da16193c78fcc1bb6113fb",
+          "bytes": 160110
+        },
+        {
+          "path": "research/evidence/craps/rea-dark-odds-20261014-v1/dark-odds-followup-1-restored.png",
+          "sha256": "e7828680e7a9e834c4a9f5c65ddbedb30b4f79a49f9b653e8593617ef45c471f",
+          "bytes": 702840
+        },
+        {
+          "path": "research/evidence/craps/rea-dark-odds-20261014-v1/dark-odds-followup-1-wallet-observed.json",
+          "sha256": "144d3361bfab654af493838f3bce8e26ff85a1ab41c1163ac9e642e4f308ddf6",
+          "bytes": 160110
+        },
+        {
+          "path": "research/evidence/craps/rea-dark-odds-20261014-v1/dark-odds-followup-1-wallet-observed.png",
+          "sha256": "7ac5844a929eb9d6603435c5272b0171a0a3ba24784e523b2dc3123a83d8f9e7",
+          "bytes": 703155
+        },
+        {
+          "path": "research/evidence/craps/rea-dark-odds-20261014-v1/dark-odds-followup-2-fresh-result.json",
+          "sha256": "c69d9d77b99fb25a41ca409326905bdefb1f714683e2b2a2fdfb89f8555822d1",
+          "bytes": 161228
+        },
+        {
+          "path": "research/evidence/craps/rea-dark-odds-20261014-v1/dark-odds-followup-2-fresh-result.png",
+          "sha256": "f85faea8b845a74e0deb97bd24b04fe6508c90d8434755fa79f8e5369be42b2d",
+          "bytes": 734966
+        },
+        {
+          "path": "research/evidence/craps/rea-dark-odds-20261014-v1/dark-odds-followup-2-restored.json",
+          "sha256": "9f268fbd4ea0b68928c697fd42ef13682e8f6a0d1734758c30607402ef4ad87e",
+          "bytes": 161056
+        },
+        {
+          "path": "research/evidence/craps/rea-dark-odds-20261014-v1/dark-odds-followup-2-restored.png",
+          "sha256": "b826bab1b7658f44257f8826adb25f6aa4a3fb7601ac2df1e9a09f5f2612fb4d",
+          "bytes": 691594
+        },
+        {
+          "path": "research/evidence/craps/rea-dark-odds-20261014-v1/dark-odds-followup-2-wallet-observed.json",
+          "sha256": "99b794c4e306e17c49e0086c0acf52720c2de47acea8a7e4cefc24e5d8ceabe5",
+          "bytes": 161056
+        },
+        {
+          "path": "research/evidence/craps/rea-dark-odds-20261014-v1/dark-odds-followup-2-wallet-observed.png",
+          "sha256": "0875b6036b3bd7de7cf884230066a34ac4d81084620eb53716d3f3519c106f37",
+          "bytes": 691609
+        },
+        {
+          "path": "research/evidence/craps/rea-dark-odds-20261014-v1/dontpass-half-accepted.json",
+          "sha256": "4b2e967b13761ceb973d5d0ac9df7f61759646731865fa3427a0598ebb1c8c9b",
+          "bytes": 161038
+        },
+        {
+          "path": "research/evidence/craps/rea-dark-odds-20261014-v1/dontpass-half-accepted.png",
+          "sha256": "7639c502af90116a00550896f5dbb1edf3c184fce6ade49e9d1ed4674763ca38",
+          "bytes": 703141
+        },
+        {
+          "path": "research/evidence/craps/rea-dark-odds-20261014-v1/dontpass-odds-half-accepted.json",
+          "sha256": "13d3aff9ddf1bc08f4a350baa41432fe74e4300cfa6ec00083d119acfdc40b53",
+          "bytes": 161519
+        },
+        {
+          "path": "research/evidence/craps/rea-dark-odds-20261014-v1/dontpass-odds-half-accepted.png",
+          "sha256": "4e151139160e398d04c35f95049ac1ce587ba28bb81a33ba6c85ea3e7c245803",
+          "bytes": 702921
+        },
+        {
+          "path": "research/evidence/craps/rea-dark-odds-20261014-v1/driver.log",
+          "sha256": "527ceb5a01c9236ea140d038e817e7bc8e5865830145967f606356f1f56d2f45",
+          "bytes": 31679
+        },
+        {
+          "path": "research/evidence/craps/rea-dark-odds-20261014-v1/driver.mjs",
+          "sha256": "3a0490b42c1a790fbd1ae809c55e89f4105b452540e8f2bc3a794c9c0d12399b",
+          "bytes": 23237
+        },
+        {
+          "path": "research/evidence/craps/rea-dark-odds-20261014-v1/final-observed-state.json",
+          "sha256": "348d0b9ccaca8c6849ca46b2af0b87c69e34944d185b602a9e46a7dd361a63d4",
+          "bytes": 161056
+        },
+        {
+          "path": "research/evidence/craps/rea-dark-odds-20261014-v1/final-observed-state.png",
+          "sha256": "c4f2c30ed645bbdb2dbbd9d540b408896eeb920580daf6acd36b88649775ba1f",
+          "bytes": 691619
+        },
+        {
+          "path": "research/evidence/craps/rea-dark-odds-20261014-v1/installed-BrowserObservationService.js",
+          "sha256": "a86a4beac132ace8f590b1a9dcba5207d8c8bead0f30aea597af5efd742d6ff3",
+          "bytes": 4305
+        },
+        {
+          "path": "research/evidence/craps/rea-dark-odds-20261014-v1/installed-browserObservation.js",
+          "sha256": "805d672627ee558be27752fd4bd1c404ccc07d81aa05324c38683613ef31b6ea",
+          "bytes": 6728
+        },
+        {
+          "path": "research/evidence/craps/rea-dark-odds-20261014-v1/installed-browserScenario.js",
+          "sha256": "3a9058807797950ed3d5a7d95387690edf5d1fee01ed9f9722b1c2d31122179d",
+          "bytes": 3777
+        },
+        {
+          "path": "research/evidence/craps/rea-dark-odds-20261014-v1/installed-package.json",
+          "sha256": "6eb8d762ec057c872d33c6924ce04b13e4a059abd778f25f650eee51da12b1b4",
+          "bytes": 17081
+        },
+        {
+          "path": "research/evidence/craps/rea-dark-odds-20261014-v1/installed-schema-manifest.json",
+          "sha256": "a6d7a152893df3f277a6e2e8c56bd49a7c222676050af06430895902e56161c4",
+          "bytes": 793
+        },
+        {
+          "path": "research/evidence/craps/rea-dark-odds-20261014-v1/journey.json",
+          "sha256": "45d48bf17d14d54e43234f63779f1f321422c71ccb33bbc961a328e481fa597c",
+          "bytes": 971
+        },
+        {
+          "path": "research/evidence/craps/rea-dark-odds-20261014-v1/launch.py",
+          "sha256": "879363ea086ac168bc0cc95a5e3d514889c036d703989dbf7cb7a791998df997",
+          "bytes": 1799
+        },
+        {
+          "path": "research/evidence/craps/rea-dark-odds-20261014-v1/network.json",
+          "sha256": "b908d69a3323cba0e61c5b07273f1acb29a26b48810fb9495c653bb254c2bac4",
+          "bytes": 124832
+        },
+        {
+          "path": "research/evidence/craps/rea-dark-odds-20261014-v1/ordinary-entry.json",
+          "sha256": "4961e0418b0632ac869d29c536dd86cebc6d2120dbd80e87af256cd1495a4e15",
+          "bytes": 162166
+        },
+        {
+          "path": "research/evidence/craps/rea-dark-odds-20261014-v1/ordinary-entry.png",
+          "sha256": "9031a5e7f626ed408283ba9d3c1ef0405caa3e0fcab3edc592b4ac2d7cacb435",
+          "bytes": 263669
+        },
+        {
+          "path": "research/evidence/craps/rea-dark-odds-20261014-v1/ordinary-ready-rea-discovery.json",
+          "sha256": "bc2d7105d1c048387f2818143155af24a87de96b13f82f613703b0453f727ccd",
+          "bytes": 1768
+        },
+        {
+          "path": "research/evidence/craps/rea-dark-odds-20261014-v1/ordinary-ready-rea.json",
+          "sha256": "b6a2f97dba9eb110a39981360c6ec034782659f3b9d2145c955c2e889c4c1156",
+          "bytes": 15421
+        },
+        {
+          "path": "research/evidence/craps/rea-dark-odds-20261014-v1/ordinary-settled-rea-discovery.json",
+          "sha256": "bc2d7105d1c048387f2818143155af24a87de96b13f82f613703b0453f727ccd",
+          "bytes": 1768
+        },
+        {
+          "path": "research/evidence/craps/rea-dark-odds-20261014-v1/ordinary-settled-rea.json",
+          "sha256": "76405f29ae3f39018b205b1c5b1dcb44e964d17df9b3ab5face7945b79c3df7a",
+          "bytes": 14000
+        },
+        {
+          "path": "research/evidence/craps/rea-dark-odds-20261014-v1/owned-browser-cleanup.json",
+          "sha256": "b8e49d431afccc8a76486cfd01774690659ea244d1c2054d76e61af20d45236b",
+          "bytes": 75
+        },
+        {
+          "path": "research/evidence/craps/rea-dark-odds-20261014-v1/ownership.json",
+          "sha256": "af8cf6bc26fde9f629eba4eac45594f920e45a23dd68ec67d493314e2b8fd2ab",
+          "bytes": 739
+        },
+        {
+          "path": "research/evidence/craps/rea-dark-odds-20261014-v1/plan.json",
+          "sha256": "f308fc3cadc905b09f71fca717bd70a898e0342f5f690a354a989aa3dc0c31d8",
+          "bytes": 770
+        },
+        {
+          "path": "research/evidence/craps/rea-dark-odds-20261014-v1/recording.json",
+          "sha256": "2b7a0680796e82ebfece60d53222be3ecb29fcf0c90f6b515a4da8d905e53769",
+          "bytes": 296461
+        },
+        {
+          "path": "research/evidence/craps/rea-dark-odds-20261014-v1/scene-reviewed.json",
+          "sha256": "b76bac5467c388e0f92d8eb227ba039f62a4556d1a855920e7e669a8f02ea5a5",
+          "bytes": 710
+        },
+        {
+          "path": "research/evidence/craps/rea-dark-odds-20261014-v1/settlement-contact-index.json",
+          "sha256": "4d71d7f1caa05b9988465dc39015602c1e8f589d258030dd43d6e8d2d8fe3dca",
+          "bytes": 2975
+        }
+      ],
+      "owned_browser_closed": true,
+      "driver_state": "successful",
+      "limitations": [
+        "No manual shooting or operated Repeat",
+        "Per-component rounding observed only DP6 $0.50 odds; no inheritance to other ratios, amounts or mixed fractional returns"
+      ]
+    },
+    {
+      "id": "rea-dark-odds-20261014-v2",
+      "raw_prefix": "research/evidence/craps/rea-dark-odds-20261014-v2",
+      "frames": 1180,
+      "all_frame_hashes_verified": true,
+      "loaded_scripts": 26,
+      "all_script_sizes_and_hashes_verified": true,
+      "source": {
+        "url": {
+          "origin": "https://static.egcdn.com",
+          "path": "/frontend/evo/r2/js/rngcraps.6bbff499.js"
+        },
+        "status": 200,
+        "target_id": "27D1E353A748B049783FCD0C39DEC67E",
+        "file": "cdn/7978b174d8bd6140b020819de2e81ed880bd35c11f8fbd8b9d69ae205a28f458.js",
+        "bytes": 1408200,
+        "sha256": "7978b174d8bd6140b020819de2e81ed880bd35c11f8fbd8b9d69ae205a28f458",
+        "producer": "passive Network.getResponseBody"
+      },
+      "network_event_count": 101,
+      "dropped_events": 0,
+      "actual_rounds": 2,
+      "accepted_targets": [
+        {
+          "kind": "validated-bet",
+          "target": "DontPass",
+          "amount": 0.5,
+          "balance_before": 1000,
+          "balance_after": 999.5,
+          "receipt_index": 41,
+          "time_ms": 1791955686068
+        },
+        {
+          "kind": "validated-bet",
+          "target": "DontPassOdds",
+          "amount": 0.5,
+          "balance_before": 999.5,
+          "balance_after": 999,
+          "receipt_index": 59,
+          "time_ms": 1791955708106
+        }
+      ],
+      "ordinary_messages": [
+        {
+          "index": 7,
+          "type": "balanceUpdated",
+          "direction": "Network.webSocketFrameReceived",
+          "received_at": "2026-10-14T05:27:09.167Z",
+          "wallets": [
+            {
+              "identity_sha256": "fe1ab272c01178e702418530368b1853f92fb33eba077da6b244cdef05141266",
+              "version": 1,
+              "amount_units_10000": 10000000
+            }
+          ]
+        },
+        {
+          "index": 10,
+          "type": "craps.state",
+          "direction": "Network.webSocketFrameReceived",
+          "received_at": "2026-10-14T05:27:10.164Z",
+          "round_identity_sha256": "38c62d71a8352a14f801e54cab6b4ddd857765779ec16f1bb8fdf3ccd325532c",
+          "state": {
+            "puck": "off",
+            "history": [
+              {}
+            ],
+            "result": null,
+            "winningChips": {},
+            "losingBetSpots": [],
+            "lastSubmittedChips": {},
+            "turnOffBets": {
+              "onComeOutRollEnabled": true,
+              "temporaryEnabled": false,
+              "onComeOutRollActive": true,
+              "temporaryActive": false,
+              "temporaryAllowedTimes": 10,
+              "temporaryAllowedIn": null
+            }
+          }
+        },
+        {
+          "index": 37,
+          "type": "balanceUpdated",
+          "direction": "Network.webSocketFrameReceived",
+          "received_at": "2026-10-14T05:28:03.476Z",
+          "wallets": [
+            {
+              "identity_sha256": "fe1ab272c01178e702418530368b1853f92fb33eba077da6b244cdef05141266",
+              "version": 1,
+              "amount_units_10000": 10000000
+            }
+          ]
+        },
+        {
+          "index": 41,
+          "type": "craps.betAction",
+          "direction": "Network.webSocketFrameSent",
+          "received_at": "2026-10-14T05:28:05.219Z",
+          "chips_cents": {
+            "DontPass": 50
+          }
+        },
+        {
+          "index": 45,
+          "type": "craps.roll",
+          "direction": "Network.webSocketFrameSent",
+          "received_at": "2026-10-14T05:28:13.687Z"
+        },
+        {
+          "index": 48,
+          "type": "balanceUpdated",
+          "direction": "Network.webSocketFrameReceived",
+          "received_at": "2026-10-14T05:28:13.998Z",
+          "wallets": [
+            {
+              "identity_sha256": "fe1ab272c01178e702418530368b1853f92fb33eba077da6b244cdef05141266",
+              "version": 2,
+              "amount_units_10000": 9995000
+            }
+          ]
+        },
+        {
+          "index": 49,
+          "type": "craps.state",
+          "direction": "Network.webSocketFrameReceived",
+          "received_at": "2026-10-14T05:28:14.279Z",
+          "round_identity_sha256": "160dec1e2a01092330db069a93ef81a94eabf899affa5ff54660e2e2a245fa33",
+          "state": {
+            "puck": 6,
+            "history": [
+              {
+                "DontPass": 0.5
+              }
+            ],
+            "result": {
+              "value": "\u2680\u2684"
+            },
+            "winningChips": {},
+            "losingBetSpots": [],
+            "lastSubmittedChips": {
+              "DontPass": 0.5
+            },
+            "turnOffBets": {
+              "onComeOutRollEnabled": true,
+              "temporaryEnabled": false,
+              "onComeOutRollActive": true,
+              "temporaryActive": false,
+              "temporaryAllowedTimes": 10,
+              "temporaryAllowedIn": null
+            }
+          }
+        },
+        {
+          "index": 59,
+          "type": "craps.betAction",
+          "direction": "Network.webSocketFrameSent",
+          "received_at": "2026-10-14T05:28:27.267Z",
+          "chips_cents": {
+            "DontPass": 50,
+            "DontPassOdds": 50
+          }
+        },
+        {
+          "index": 65,
+          "type": "craps.roll",
+          "direction": "Network.webSocketFrameSent",
+          "received_at": "2026-10-14T05:28:34.743Z"
+        },
+        {
+          "index": 67,
+          "type": "balanceUpdated",
+          "direction": "Network.webSocketFrameReceived",
+          "received_at": "2026-10-14T05:28:35.029Z",
+          "wallets": [
+            {
+              "identity_sha256": "fe1ab272c01178e702418530368b1853f92fb33eba077da6b244cdef05141266",
+              "version": 3,
+              "amount_units_10000": 9990000
+            }
+          ]
+        },
+        {
+          "index": 68,
+          "type": "balanceUpdated",
+          "direction": "Network.webSocketFrameReceived",
+          "received_at": "2026-10-14T05:28:35.314Z",
+          "wallets": [
+            {
+              "identity_sha256": "fe1ab272c01178e702418530368b1853f92fb33eba077da6b244cdef05141266",
+              "version": 4,
+              "amount_units_10000": 10000000
+            }
+          ]
+        },
+        {
+          "index": 69,
+          "type": "balanceUpdated",
+          "direction": "Network.webSocketFrameReceived",
+          "received_at": "2026-10-14T05:28:35.314Z",
+          "wallets": [
+            {
+              "identity_sha256": "fe1ab272c01178e702418530368b1853f92fb33eba077da6b244cdef05141266",
+              "version": 5,
+              "amount_units_10000": 10009100
+            }
+          ]
+        },
+        {
+          "index": 70,
+          "type": "craps.state",
+          "direction": "Network.webSocketFrameReceived",
+          "received_at": "2026-10-14T05:28:35.319Z",
+          "round_identity_sha256": "04e62206d63146529111510673a023d2d79ed27bc594a24f7e6248f17a529ae5",
+          "state": {
+            "puck": "off",
+            "history": [
+              {}
+            ],
+            "result": {
+              "value": "\u2680\u2685"
+            },
+            "winningChips": {
+              "DontPass": 1,
+              "DontPassOdds": 0.9167
+            },
+            "losingBetSpots": [],
+            "lastSubmittedChips": {
+              "DontPass": 0.5,
+              "DontPassOdds": 0.5
+            },
+            "turnOffBets": {
+              "onComeOutRollEnabled": true,
+              "temporaryEnabled": false,
+              "onComeOutRollActive": true,
+              "temporaryActive": false,
+              "temporaryAllowedTimes": 10,
+              "temporaryAllowedIn": null
+            }
+          }
+        }
+      ],
+      "visible_snapshots": [
+        {
+          "name": "ordinary-entry",
+          "time_ms": 1791955630395,
+          "sha256": "1c47f832b882cc1a939982ce473c5bb70881ff99a6a1dc73d70765e5ef3357b5",
+          "png_sha256": "8ff78cb41c6af25c985f6f143bff7605fe8448855f0ab53d1e10de5b18a1873f",
+          "visible_balance_cents": 100000,
+          "secondary_label": "TOTAL BET",
+          "secondary_amount_cents": 0,
+          "active_book_cents": 0,
+          "repeat": {
+            "disabled": null,
+            "rect": null
+          }
+        },
+        {
+          "name": "dontpass-half-accepted",
+          "time_ms": 1791955686363,
+          "sha256": "e7583ccfda1ed49f97443f6fc5eaba97d569ce3d01a2a7cb1df5bf05cdb62bb7",
+          "png_sha256": "6177c8cb0f2742b5a2ad22fe2236c872f5d387fc71c05801541ecba31709a2d1",
+          "visible_balance_cents": 99950,
+          "secondary_label": "TOTAL BET",
+          "secondary_amount_cents": 50,
+          "active_book_cents": 0,
+          "repeat": {
+            "disabled": null,
+            "rect": null
+          }
+        },
+        {
+          "name": "dark-line-establishment-wallet-observed",
+          "time_ms": 1791955704892,
+          "sha256": "f6370eb0347be72744b8ce320fcb0405d25560a238222fa495a94d84bc1a4489",
+          "png_sha256": "a3d6918868dbc5386b86dc8e06913a57490fe71696c6255a5eb815f97d090121",
+          "visible_balance_cents": 99950,
+          "secondary_label": "TOTAL BET",
+          "secondary_amount_cents": 50,
+          "active_book_cents": 50,
+          "repeat": {
+            "disabled": null,
+            "rect": null
+          }
+        },
+        {
+          "name": "dontpass-odds-half-accepted",
+          "time_ms": 1791955708119,
+          "sha256": "49a6f50a4652c116edb77465190a768c57fad9d6811fd280abb841222d964dd6",
+          "png_sha256": "92f78a28ef90c43902060ff0ed7b5d4044a5048256cb694409cb9f4730003055",
+          "visible_balance_cents": 99900,
+          "secondary_label": "TOTAL BET",
+          "secondary_amount_cents": 100,
+          "active_book_cents": 50,
+          "repeat": {
+            "disabled": null,
+            "rect": null
+          }
+        },
+        {
+          "name": "dark-odds-followup-1-wallet-observed",
+          "time_ms": 1791955764096,
+          "sha256": "13cab43dea166688f7da1ad5253218bd18bcb7f92c2dfc52d9981df41ea6079f",
+          "png_sha256": "d5ec3babab2d4f26f93b4cabe1bbc62559aa1361eda000d1bc01b135668b150f",
+          "visible_balance_cents": 100091,
+          "secondary_label": "LAST WIN",
+          "secondary_amount_cents": 191,
+          "active_book_cents": 0,
+          "repeat": {
+            "disabled": false,
+            "rect": {
+              "x": 762,
+              "y": 682.65625,
+              "width": 36,
+              "height": 36,
+              "top": 682.65625,
+              "right": 798,
+              "bottom": 718.65625,
+              "left": 762
+            }
+          }
+        },
+        {
+          "name": "final-observed-state",
+          "time_ms": 1791955768227,
+          "sha256": "6cd92d7a9358ea8741f55c0b6be310c14e74a8c22d17be90a97132cf7fc0cfdc",
+          "png_sha256": "85b274d150feee089ae6dbbe165a332201be4b75b23c9fe96ffa467dd886476f",
+          "visible_balance_cents": 100091,
+          "secondary_label": "LAST WIN",
+          "secondary_amount_cents": 191,
+          "active_book_cents": 0,
+          "repeat": {
+            "disabled": false,
+            "rect": {
+              "x": 762,
+              "y": 682.65625,
+              "width": 36,
+              "height": 36,
+              "top": 682.65625,
+              "right": 798,
+              "bottom": 718.65625,
+              "left": 762
+            }
+          }
+        }
+      ],
+      "artifacts": [
+        {
+          "path": "research/evidence/craps/rea-dark-odds-20261014-v2/binding-probe-1.json",
+          "sha256": "12ad12f3b3510bd68369a18b64a3e6f59ae424e9f475199cf8ab70895f679eea",
+          "bytes": 56616
+        },
+        {
+          "path": "research/evidence/craps/rea-dark-odds-20261014-v2/browser.log",
+          "sha256": "38d3d7549c316ffc2ce8b8716d2efba34eeffd9af50f58a8ffca95a67c33c56c",
+          "bytes": 1790
+        },
+        {
+          "path": "research/evidence/craps/rea-dark-odds-20261014-v2/capabilities-installed-command.json",
+          "sha256": "8e5d8bf672280bddd48b236c15d84bb0cb971a4f9154e65352b5a4843ceefd9d",
+          "bytes": 176
+        },
+        {
+          "path": "research/evidence/craps/rea-dark-odds-20261014-v2/capabilities-installed.json",
+          "sha256": "11cd81a83bfa0290b0eb8deb6f9b891e8720f76634279024162c3e9f228fb198",
+          "bytes": 179635
+        },
+        {
+          "path": "research/evidence/craps/rea-dark-odds-20261014-v2/capture-browser-scenario-installed-command.json",
+          "sha256": "6c3d601053321ea88279b76d7197634cf41440b0c7f83a14a404aa02ee82b4f9",
+          "bytes": 190
+        },
+        {
+          "path": "research/evidence/craps/rea-dark-odds-20261014-v2/capture-browser-scenario-installed.json",
+          "sha256": "6cc50d96c923c39c3101b1a68b932f4e215785334eeec8ceb39235defa8aaab3",
+          "bytes": 190
+        },
+        {
+          "path": "research/evidence/craps/rea-dark-odds-20261014-v2/close-table-ready.json",
+          "sha256": "7ed4276292e0b7101190a742804630e4ab69fc5b6174a14180a210717e006f3b",
+          "bytes": 163371
+        },
+        {
+          "path": "research/evidence/craps/rea-dark-odds-20261014-v2/close-table-ready.png",
+          "sha256": "5c81b27bb38346be64b019f4ece232e83ed8bb584c97d925d5757588ff1c6ae4",
+          "bytes": 656950
+        },
+        {
+          "path": "research/evidence/craps/rea-dark-odds-20261014-v2/contexts.json",
+          "sha256": "d6611822773dfa6574b07d419c7269f72a43ee7fec9866b059169baecea3fefc",
+          "bytes": 4013
+        },
+        {
+          "path": "research/evidence/craps/rea-dark-odds-20261014-v2/dark-line-establishment-fresh-result.json",
+          "sha256": "3779a5566e5dd52574f33c6657566951759c8aa043d26e71592c18da3f6c804a",
+          "bytes": 162307
+        },
+        {
+          "path": "research/evidence/craps/rea-dark-odds-20261014-v2/dark-line-establishment-fresh-result.png",
+          "sha256": "cec2afe6c86c69ee45e923e3b1a115213f67f643dcf9bf31e7c2697ee949ac8e",
+          "bytes": 733204
+        },
+        {
+          "path": "research/evidence/craps/rea-dark-odds-20261014-v2/dark-line-establishment-restored.json",
+          "sha256": "8091725cca805bfb350a91634d254b74de8d467f531e82f653ab08c27cac38fe",
+          "bytes": 160578
+        },
+        {
+          "path": "research/evidence/craps/rea-dark-odds-20261014-v2/dark-line-establishment-restored.png",
+          "sha256": "4748cc60cc653b4b61eac520640750fbcb8c8df8dee3dc09032f4553306d4d4e",
+          "bytes": 703590
+        },
+        {
+          "path": "research/evidence/craps/rea-dark-odds-20261014-v2/dark-line-establishment-wallet-observed.json",
+          "sha256": "f6370eb0347be72744b8ce320fcb0405d25560a238222fa495a94d84bc1a4489",
+          "bytes": 160578
+        },
+        {
+          "path": "research/evidence/craps/rea-dark-odds-20261014-v2/dark-line-establishment-wallet-observed.png",
+          "sha256": "a3d6918868dbc5386b86dc8e06913a57490fe71696c6255a5eb815f97d090121",
+          "bytes": 703822
+        },
+        {
+          "path": "research/evidence/craps/rea-dark-odds-20261014-v2/dark-odds-followup-1-fresh-result.json",
+          "sha256": "fca71b96a7a7f1b5cd88a275fc92d2f01b42ece496ff8744239767e54e155a98",
+          "bytes": 161768
+        },
+        {
+          "path": "research/evidence/craps/rea-dark-odds-20261014-v2/dark-odds-followup-1-fresh-result.png",
+          "sha256": "fedc488d02605cf96420b88f4727bbcd225d9db895e1ff24fd3817c303be6952",
+          "bytes": 735044
+        },
+        {
+          "path": "research/evidence/craps/rea-dark-odds-20261014-v2/dark-odds-followup-1-restored.json",
+          "sha256": "276e1b3419ed463958dcc0897924a6379dd9be2338590035288ad5619b0eacfe",
+          "bytes": 160614
+        },
+        {
+          "path": "research/evidence/craps/rea-dark-odds-20261014-v2/dark-odds-followup-1-restored.png",
+          "sha256": "53e09a91948cfb8b9d1a863c2a5f2df2e42b3f2a16d857b27db14987b5292bf1",
+          "bytes": 696197
+        },
+        {
+          "path": "research/evidence/craps/rea-dark-odds-20261014-v2/dark-odds-followup-1-wallet-observed.json",
+          "sha256": "13cab43dea166688f7da1ad5253218bd18bcb7f92c2dfc52d9981df41ea6079f",
+          "bytes": 160614
+        },
+        {
+          "path": "research/evidence/craps/rea-dark-odds-20261014-v2/dark-odds-followup-1-wallet-observed.png",
+          "sha256": "d5ec3babab2d4f26f93b4cabe1bbc62559aa1361eda000d1bc01b135668b150f",
+          "bytes": 692427
+        },
+        {
+          "path": "research/evidence/craps/rea-dark-odds-20261014-v2/dontpass-half-accepted.json",
+          "sha256": "e7583ccfda1ed49f97443f6fc5eaba97d569ce3d01a2a7cb1df5bf05cdb62bb7",
+          "bytes": 161032
+        },
+        {
+          "path": "research/evidence/craps/rea-dark-odds-20261014-v2/dontpass-half-accepted.png",
+          "sha256": "6177c8cb0f2742b5a2ad22fe2236c872f5d387fc71c05801541ecba31709a2d1",
+          "bytes": 703327
+        },
+        {
+          "path": "research/evidence/craps/rea-dark-odds-20261014-v2/dontpass-odds-half-accepted.json",
+          "sha256": "49a6f50a4652c116edb77465190a768c57fad9d6811fd280abb841222d964dd6",
+          "bytes": 160535
+        },
+        {
+          "path": "research/evidence/craps/rea-dark-odds-20261014-v2/dontpass-odds-half-accepted.png",
+          "sha256": "92f78a28ef90c43902060ff0ed7b5d4044a5048256cb694409cb9f4730003055",
+          "bytes": 703719
+        },
+        {
+          "path": "research/evidence/craps/rea-dark-odds-20261014-v2/driver.log",
+          "sha256": "ee9748d11871b3de76708fe567dc8e93907434b698f32abe2097ba94abb8718c",
+          "bytes": 25641
+        },
+        {
+          "path": "research/evidence/craps/rea-dark-odds-20261014-v2/driver.mjs",
+          "sha256": "3edb31b6b871a36ab9dc7d9aa8bdaff955cc04d5b32c5798a745833c39e0bf0d",
+          "bytes": 23237
+        },
+        {
+          "path": "research/evidence/craps/rea-dark-odds-20261014-v2/final-observed-state.json",
+          "sha256": "6cd92d7a9358ea8741f55c0b6be310c14e74a8c22d17be90a97132cf7fc0cfdc",
+          "bytes": 160614
+        },
+        {
+          "path": "research/evidence/craps/rea-dark-odds-20261014-v2/final-observed-state.png",
+          "sha256": "85b274d150feee089ae6dbbe165a332201be4b75b23c9fe96ffa467dd886476f",
+          "bytes": 692291
+        },
+        {
+          "path": "research/evidence/craps/rea-dark-odds-20261014-v2/installed-BrowserObservationService.js",
+          "sha256": "a86a4beac132ace8f590b1a9dcba5207d8c8bead0f30aea597af5efd742d6ff3",
+          "bytes": 4305
+        },
+        {
+          "path": "research/evidence/craps/rea-dark-odds-20261014-v2/installed-browserObservation.js",
+          "sha256": "805d672627ee558be27752fd4bd1c404ccc07d81aa05324c38683613ef31b6ea",
+          "bytes": 6728
+        },
+        {
+          "path": "research/evidence/craps/rea-dark-odds-20261014-v2/installed-browserScenario.js",
+          "sha256": "3a9058807797950ed3d5a7d95387690edf5d1fee01ed9f9722b1c2d31122179d",
+          "bytes": 3777
+        },
+        {
+          "path": "research/evidence/craps/rea-dark-odds-20261014-v2/installed-package.json",
+          "sha256": "6eb8d762ec057c872d33c6924ce04b13e4a059abd778f25f650eee51da12b1b4",
+          "bytes": 17081
+        },
+        {
+          "path": "research/evidence/craps/rea-dark-odds-20261014-v2/installed-schema-manifest.json",
+          "sha256": "a6d7a152893df3f277a6e2e8c56bd49a7c222676050af06430895902e56161c4",
+          "bytes": 793
+        },
+        {
+          "path": "research/evidence/craps/rea-dark-odds-20261014-v2/launch-failure.json",
+          "sha256": "f930ae7ba678427dbc342c325f283710ac03cbc5cc438062d6d120b15b877542",
+          "bytes": 100
+        },
+        {
+          "path": "research/evidence/craps/rea-dark-odds-20261014-v2/launch.py",
+          "sha256": "29867bd51ee36a2eda5cf09d8cba266cc4fe074212922bae8650144e60067d35",
+          "bytes": 1799
+        },
+        {
+          "path": "research/evidence/craps/rea-dark-odds-20261014-v2/network.json",
+          "sha256": "e96980bc3f445746772ad966035a73ad88ed8670ef5a3bcba4882ed085aadbc1",
+          "bytes": 134688
+        },
+        {
+          "path": "research/evidence/craps/rea-dark-odds-20261014-v2/ordinary-entry.json",
+          "sha256": "1c47f832b882cc1a939982ce473c5bb70881ff99a6a1dc73d70765e5ef3357b5",
+          "bytes": 162160
+        },
+        {
+          "path": "research/evidence/craps/rea-dark-odds-20261014-v2/ordinary-entry.png",
+          "sha256": "8ff78cb41c6af25c985f6f143bff7605fe8448855f0ab53d1e10de5b18a1873f",
+          "bytes": 263716
+        },
+        {
+          "path": "research/evidence/craps/rea-dark-odds-20261014-v2/ordinary-ready-rea-discovery.json",
+          "sha256": "d3d2648e844082845b51d30dedd1bfe6afdc6b85b393be76f0b0bde2c95baa7f",
+          "bytes": 1768
+        },
+        {
+          "path": "research/evidence/craps/rea-dark-odds-20261014-v2/ordinary-ready-rea.json",
+          "sha256": "1888bd832db23a9e1bed494abbd2335b8030edcea97dbf1410903751176fc91b",
+          "bytes": 15421
+        },
+        {
+          "path": "research/evidence/craps/rea-dark-odds-20261014-v2/owned-browser-cleanup.json",
+          "sha256": "d4bae32fe070cb9a16380773027149d64b951c318da925549fc1bd61271d3e20",
+          "bytes": 75
+        },
+        {
+          "path": "research/evidence/craps/rea-dark-odds-20261014-v2/ownership.json",
+          "sha256": "328397ec1662ca87b1922b2b62a81709dcf5207dd1393c566bcaed124d5c3423",
+          "bytes": 739
+        },
+        {
+          "path": "research/evidence/craps/rea-dark-odds-20261014-v2/plan.json",
+          "sha256": "8dc2ef7e0bfe0b06edfdeed33a0ee3b9460c5ab519706d20c5f30752e46203a4",
+          "bytes": 861
+        },
+        {
+          "path": "research/evidence/craps/rea-dark-odds-20261014-v2/recording.json",
+          "sha256": "b0c666e18ac1a37e8e40b59e466c642db0dcc14b89dcf94d0a88c79c9aa0ccbf",
+          "bytes": 320465
+        },
+        {
+          "path": "research/evidence/craps/rea-dark-odds-20261014-v2/scene-reviewed.json",
+          "sha256": "d9f63e4f938ad83a36d9ce68a948e38a70cf7201a8852f14386d562f7b2f1173",
+          "bytes": 655
+        },
+        {
+          "path": "research/evidence/craps/rea-dark-odds-20261014-v2/settlement-contact-index.json",
+          "sha256": "87a4a246a9a53efbf039f5b806503c383e2a070c91f46dd0717ad341fd30e8f0",
+          "bytes": 2971
+        }
+      ],
+      "owned_browser_closed": true,
+      "driver_state": "failed nearest-cent wallet assertion; retained. Ordinary settlement separately verified against exact source credit and saved visible readbacks",
+      "limitations": [
+        "No manual shooting or operated Repeat",
+        "Per-component rounding observed only DP6 $0.50 odds; no inheritance to other ratios, amounts or mixed fractional returns"
+      ]
+    }
+  ],
+  "source_rounding_observation": {
+    "raw_odds_return_units_10000": 9167,
+    "credited_odds_cents": 91,
+    "base_credit_cents": 100,
+    "final_wallet_cents": 100091,
+    "nearest_cent_92_rejected_by_witness": true,
+    "scope": "DP own point6, stake50/odds50; other configurations remain open"
+  },
+  "completion_states": {
+    "capture": "Two scoped ordinary journeys, five fresh rounds. Second automation verifier failed and is retained; saved source credit/visible readbacks independently qualify its settlement. Full capture partial.",
+    "specification": "Scoped source requirements/mapping; full game partial.",
+    "terminal": "Two captured projections and distinct return chips verified through273tests/32currentREAprocesses/295checks/43SGRreadbacks/48kernelTTYcases. See craps-dark-odds-admission.json; full parity open.",
+    "engine_integration": "Deferred; no PaperRNG or onchain authority change."
+  }
+}

@@ -1,0 +1,34 @@
+{
+  "id": "tutorial-win6-v3",
+  "mode": "tutorial",
+  "actions": [
+    {
+      "id": "menu-open",
+      "kind": "click",
+      "selector": "[data-role='craps-menu-button']"
+    },
+    {
+      "id": "tutorial-enter",
+      "kind": "click",
+      "selector": "[data-role='craps-menu-button-tutorial']"
+    },
+    {
+      "id": "camera-ready",
+      "kind": "wait",
+      "ms": 7000
+    },
+    {
+      "id": "select-win6",
+      "kind": "canvas",
+      "target_id": "craps.win.6",
+      "x": 0.408,
+      "y": 0.375
+    },
+    {
+      "id": "selected-win6",
+      "kind": "wait",
+      "ms": 600
+    }
+  ],
+  "fresh_launch": false
+}

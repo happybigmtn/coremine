@@ -1,0 +1,91 @@
+{
+  "schema": 1,
+  "units": "metres",
+  "frame": "right-handed, y up; origin at the centre of the leather top's surface; +x to the seated player's right; +z towards the player",
+  "source": "EDGE's writing table (the designer's brief §3.2: a rectangular leather top, the shoe at the player's right and the discard tray at the left on a low ebony deck at the dealer's edge). The dealer's 0.07 m spread, its 0.021 m draw step and the player's fan are the reference's code constants (REA research §2, mirrored in z); the reference's shoe and spot distances were not recovered (research §4), so the shoe, spot and tray positions are EDGE's own.",
+  "table": {
+    "width": 1.6,
+    "depth": 0.95
+  },
+  "shoe_mouth": [
+    0.56,
+    0.09,
+    -0.33
+  ],
+  "spot": [
+    0.0,
+    0.0,
+    0.28
+  ],
+  "hand": {
+    "spot": "hand-1/1",
+    "first": [
+      0.0,
+      0.0,
+      0.1
+    ],
+    "step": [
+      0.021,
+      0.001,
+      -0.021
+    ]
+  },
+  "split": [
+    {
+      "spot": "hand-1/1",
+      "first": [
+        -0.1,
+        0.0,
+        0.1
+      ],
+      "step": [
+        0.021,
+        0.001,
+        -0.021
+      ]
+    },
+    {
+      "spot": "hand-1/2",
+      "first": [
+        0.1,
+        0.0,
+        0.1
+      ],
+      "step": [
+        0.021,
+        0.001,
+        -0.021
+      ]
+    }
+  ],
+  "dealer": {
+    "up": [
+      -0.035,
+      0.0,
+      -0.2
+    ],
+    "hole": [
+      0.035,
+      0.0,
+      -0.2
+    ],
+    "draw": {
+      "spot": "dealer",
+      "first": [
+        0.056,
+        0.0,
+        -0.2
+      ],
+      "step": [
+        0.021,
+        0.0,
+        0.0
+      ]
+    }
+  },
+  "discard": [
+    -0.56,
+    0.05,
+    -0.36
+  ]
+}

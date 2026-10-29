@@ -1,0 +1,84 @@
+{
+  "schema_version": 1,
+  "scope": 11,
+  "games": [
+    {
+      "game_id": "craps",
+      "manifest": "craps/manifest.json",
+      "coverage": "craps/coverage.json",
+      "priority": 1,
+      "title": "First Person Craps"
+    },
+    {
+      "game_id": "baccarat",
+      "manifest": "baccarat/manifest.json",
+      "coverage": "baccarat/coverage.json",
+      "priority": 2,
+      "title": "First Person Baccarat"
+    },
+    {
+      "game_id": "xxxtreme-lightning-roulette",
+      "manifest": "xxxtreme-lightning-roulette/manifest.json",
+      "coverage": "xxxtreme-lightning-roulette/coverage.json",
+      "priority": 2,
+      "title": "First Person XXXtreme Lightning Roulette"
+    },
+    {
+      "game_id": "lightning-blackjack",
+      "manifest": "lightning-blackjack/manifest.json",
+      "coverage": "lightning-blackjack/coverage.json",
+      "priority": 2,
+      "title": "First Person Lightning Blackjack"
+    },
+    {
+      "game_id": "lightning-baccarat",
+      "manifest": "lightning-baccarat/manifest.json",
+      "coverage": "lightning-baccarat/coverage.json",
+      "priority": 2,
+      "title": "First Person Lightning Baccarat"
+    },
+    {
+      "game_id": "golden-wealth-baccarat",
+      "manifest": "golden-wealth-baccarat/manifest.json",
+      "coverage": "golden-wealth-baccarat/coverage.json",
+      "priority": 2,
+      "title": "First Person Golden Wealth Baccarat"
+    },
+    {
+      "game_id": "mega-ball",
+      "manifest": "mega-ball/manifest.json",
+      "coverage": "mega-ball/coverage.json",
+      "priority": 2,
+      "title": "First Person Mega Ball"
+    },
+    {
+      "game_id": "dream-catcher",
+      "manifest": "dream-catcher/manifest.json",
+      "coverage": "dream-catcher/coverage.json",
+      "priority": 2,
+      "title": "First Person Dream Catcher"
+    },
+    {
+      "game_id": "dragon-tiger",
+      "manifest": "dragon-tiger/manifest.json",
+      "coverage": "dragon-tiger/coverage.json",
+      "priority": 2,
+      "title": "First Person Dragon Tiger"
+    },
+    {
+      "game_id": "blackjack",
+      "manifest": "blackjack/manifest.json",
+      "coverage": "blackjack/coverage.json",
+      "priority": 2,
+      "title": "First Person Blackjack"
+    },
+    {
+      "game_id": "american-roulette",
+      "manifest": "american-roulette/manifest.json",
+      "coverage": "american-roulette/coverage.json",
+      "priority": 2,
+      "title": "First Person American Roulette"
+    }
+  ],
+  "variants_do_not_inherit_coverage": true
+}

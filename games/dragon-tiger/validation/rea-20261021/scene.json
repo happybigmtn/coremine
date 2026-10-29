@@ -1,0 +1,443 @@
+{
+ "schema_version": 1,
+ "source": "rngdragont.regular.55b12ce5.js (camera targets in module 24586 'cameraSettings'/'getDesktopCameraSettings'; round orchestration in the GameResult/FreeGameResult handler; deal sequences in module 32039; scaled delay in module 31697). Literal values; frames check them in dragon-tiger-rea.md.",
+ "convention": "Babylon ArcRotateCamera: alpha = azimuth (deg), beta = polar angle from the vertical +Y axis (deg; elevation above the felt = 90 - beta), radius in scene units, target (x, y, z), fov vertical (deg).",
+ "cameras": {
+  "desktop": {
+   "Intro": {
+    "alpha": 270,
+    "beta": 75,
+    "radius": 5.4,
+    "target": [
+     0,
+     1,
+     -0.032
+    ],
+    "fov": 36
+   },
+   "Table": {
+    "alpha": 270,
+    "beta": 60,
+    "radius": 1.88,
+    "target": [
+     0,
+     1,
+     -0.032
+    ],
+    "fov": 40,
+    "animate_from": {
+     "Intro": {
+      "duration_s": 5,
+      "easing": "ease-in-out (custom tangents in 0,-0.005,0 / out 0)"
+     },
+     "TableIdle": {
+      "duration_s": 0.5
+     },
+     "TableDealing": {
+      "duration_s": 0.8,
+      "easing": "ease-in-out"
+     }
+    }
+   },
+   "TableIdle": {
+    "alpha": 270,
+    "beta": 60,
+    "radius": 2.0,
+    "target": [
+     0,
+     0.95,
+     0.03
+    ],
+    "fov": 40,
+    "animate_from": {
+     "Table": {
+      "duration_s": 6,
+      "easing": "ease-in-out"
+     }
+    }
+   },
+   "TableDealing": {
+    "alpha": 270,
+    "beta": 40,
+    "radius": 1.4,
+    "target": [
+     0,
+     0.95,
+     -0.05
+    ],
+    "fov": 40,
+    "animate_from": {
+     "Table": {
+      "duration_s": 1,
+      "easing": "ease-in-out",
+      "constant_delta": true
+     }
+    }
+   }
+  },
+  "portrait_overrides": {
+   "Intro": {
+    "beta": 35
+   },
+   "TableIdle": {
+    "beta": 35
+   },
+   "Table": {
+    "beta": 35
+   },
+   "TableDealing": {
+    "beta": 20,
+    "target_offset": [
+     0,
+     0,
+     0.25
+    ]
+   }
+  },
+  "landscape_phone_overrides": {
+   "Intro": {
+    "beta": 70,
+    "fov": 35
+   },
+   "TableIdle": {
+    "beta": 52
+   },
+   "Table": {
+    "beta": 52
+   },
+   "TableDealing": {
+    "beta": 30,
+    "target_offset": [
+     0,
+     0,
+     0.15
+    ]
+   }
+  },
+  "idle": "after about 20 s without input the camera runs an idle waypoint tour (generateIdleWaypoints) that pulls back to a wide room view; after a longer idle the game pauses ('GAME PAUSED DUE TO INACTIVITY', play button) and later the session expires"
+ },
+ "round": {
+  "bet_hand": [
+   "BetsClosed",
+   "speed ratio set (1)",
+   "Dealing: flyToDeal (Table->TableDealing 1 s) in parallel with StandardDeal = dealCard(Dragon) -> openCard(Dragon) -> dealCard(Tiger) -> openCard(Tiger)",
+   "highlightHand(winner) + dimHand(loser); tie: highlightHand both with isTie",
+   "Resolved: hands and result tile data set",
+   "hold 2000 / speedRatio ms",
+   "flyToTable (TableDealing->Table 0.8 s) in parallel with removeCards(flip)",
+   "shoe count updated; if the cut card was dealt: shuffleShoe; else bets open"
+  ],
+  "free_hand": [
+   "speed ratio 2",
+   "DealAndOpen = dealOpenCard(Dragon), wait 500 ms, dealOpenCard(Tiger) (cards dealt face up; no camera flight)",
+   "highlight",
+   "hold 2000 / 2 = 1000 ms",
+   "removeCards; bets open"
+  ],
+  "free_hidden": "OnlyDeal = dealCard(Dragon), dealCard(Tiger), face down (DealType.FreeHidden: result without cards; not triggered from the UI in this campaign)",
+  "speed_ratios": {
+   "Deal": {
+    "default": 1,
+    "free_hand": 2,
+    "launch_override": "animation_speed_ratio launch parameter (not offered in the UI)"
+   }
+  },
+  "speed_mode": "overridden off for this game (overrideDefault SpeedMode: false); Settings has no game-speed control on desktop or phone",
+  "cut_card": {
+   "position_cards_left": 104,
+   "shoe": "8 decks, 416 cards",
+   "after_cut_card_dealt": "shoe Finished -> shuffleShoe; player cut position = floor(416 * slider)"
+  }
+ },
+ "spots": {
+  "payouts": {
+   "Dragon": "1:1",
+   "Tiger": "1:1",
+   "Tie": "11:1",
+   "SuitedTie": "50:1"
+  },
+  "limits_usd": {
+   "Dragon": [
+    0.5,
+    5000
+   ],
+   "Tiger": [
+    0.5,
+    5000
+   ],
+   "Tie": [
+    0.5,
+    1000
+   ],
+   "SuitedTie": [
+    0.5,
+    500
+   ]
+  },
+  "footnote": "50% of your main bet is returned if Tie (or Suited Tie) wins",
+  "felt_text": {
+   "font": "EvoCardo (bold)",
+   "name_opacity": 0.6,
+   "payout_opacity": 0.3,
+   "mesh_width": {
+    "Dragon": 0.66,
+    "Tiger": 0.66,
+    "Tie": 0.4,
+    "SuitedTie": 0.4
+   },
+   "mesh_ratio": 8
+  },
+  "winning_position_map": {
+   "Dragon": "TopLeft",
+   "Tiger": "TopRight",
+   "SuitedTie": "TopRight",
+   "Tie": "BottomLeft"
+  },
+  "chips_usd": [
+   0.5,
+   1,
+   2,
+   5,
+   25,
+   100
+  ],
+  "default_chip_usd": 1
+ },
+ "layout": {
+  "desktop_1440x900": {
+   "frame": [
+    1440,
+    855
+   ],
+   "canvas_css": [
+    0,
+    22.5,
+    1440,
+    810
+   ],
+   "aspect": "16:9 letterboxed",
+   "deal_button": [
+    684,
+    746.3,
+    72,
+    72
+   ],
+   "undo": [
+    621,
+    756.8,
+    54,
+    54
+   ],
+   "double": [
+    765,
+    756.8,
+    54,
+    54
+   ],
+   "chip_tray_band": [
+    0,
+    735,
+    1440,
+    97.5
+   ],
+   "balance_pill": [
+    4.5,
+    787.5,
+    147.8,
+    40.5
+   ],
+   "total_bet_pill": [
+    157.7,
+    787.5,
+    140.1,
+    40.5
+   ],
+   "roads_panel": {
+    "bead": [
+     452.7,
+     63,
+     117.4,
+     88.1
+    ],
+    "big": [
+     570.1,
+     63,
+     417.1,
+     55.6
+    ],
+    "derived_each": [
+     139,
+     27.8
+    ]
+   },
+   "top_controls": {
+    "broom": [
+     741.2,
+     28.8,
+     34.1,
+     22.5
+    ],
+    "plus_one": [
+     784.6,
+     28.8,
+     34.1,
+     22.5
+    ],
+    "probe_D": [
+     828,
+     28.8,
+     77.2,
+     23.4
+    ],
+    "probe_T": [
+     914.6,
+     28.8,
+     77.2,
+     23.4
+    ]
+   },
+   "result_tile": {
+    "game_result": [
+     432,
+     403.5,
+     576,
+     198
+    ],
+    "message": [
+     492,
+     403.5,
+     456,
+     198
+    ],
+    "winner_label_px": 24,
+    "you_win_px": 24,
+    "amount_px": 48,
+    "amount_weight": 700
+   }
+  },
+  "desktop_1024x768": {
+   "frame": [
+    1024,
+    723
+   ],
+   "canvas_css": [
+    0,
+    73.5,
+    1024,
+    576
+   ],
+   "hud_scale": 0.711,
+   "deal_button": [
+    486.4,
+    656.6,
+    51.2,
+    51.2
+   ]
+  },
+  "phone_portrait_390x844": {
+   "frame": [
+    390,
+    799
+   ],
+   "canvas_css": [
+    0,
+    0,
+    390,
+    799
+   ],
+   "canvas_buffer": [
+    557,
+    1141
+   ],
+   "controls_column_right": [
+    313,
+    0,
+    72,
+    799
+   ],
+   "double": [
+    327,
+    308.3,
+    44,
+    44
+   ],
+   "deal_button": [
+    313,
+    362.3,
+    72,
+    72
+   ],
+   "undo": [
+    327,
+    446.7,
+    44,
+    44
+   ],
+   "menu_button": [
+    5,
+    27,
+    44,
+    44
+   ],
+   "table_info_bar": [
+    5,
+    765,
+    380,
+    32
+   ]
+  },
+  "phone_landscape_844x390": {
+   "frame": [
+    844,
+    345
+   ],
+   "canvas_css": [
+    0,
+    0,
+    844,
+    345
+   ],
+   "canvas_buffer": [
+    1205,
+    492
+   ],
+   "controls_column_right": [
+    680,
+    0,
+    139,
+    345
+   ],
+   "deal_button": [
+    747,
+    135.3,
+    72,
+    72
+   ],
+   "result_tile": {
+    "game_result": [
+     49.8,
+     101.3,
+     744,
+     128
+    ],
+    "message": [
+     265.8,
+     101.3,
+     312,
+     128
+    ],
+    "winner_label_px": 16,
+    "amount_px": 28
+   }
+  },
+  "type": "Inter for the HUD (DEAL 17.5 px/700 at 1440; values 15 px/500 in yellow rgb(251,220,1)); EvoCardo bold for felt text",
+  "colours": {
+   "value_yellow": "rgb(251, 220, 1)",
+   "pill_bg": "rgba(26, 26, 26, 0.6)",
+   "disabled_icon": "rgba(255, 255, 255, 0.32)",
+   "dragon_highlight": "red felt art + red tile ribbon",
+   "tiger_highlight": "gold felt art + gold tile ribbon",
+   "tie_highlight": "both felt arts green, TIE half of the centre circle green, green TIE ribbon with gold sparkles; each main stake is broken down to a half chip (the 50% return shown on the felt)"
+  }
+ }
+}

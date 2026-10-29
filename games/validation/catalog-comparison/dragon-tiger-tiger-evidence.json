@@ -1,0 +1,596 @@
+{
+  "schema_version": 1,
+  "evidence_id": "DT-TIGER-9A7EF72B-001",
+  "observation_mode": "normal-demo",
+  "source_build": "rngdragont.regular.9a7ef72b.js",
+  "source_sha256": "c7aa461bff5e78e097552b16fcb20d33b89944d4ead45ec72fe1f83e24d2611d",
+  "private_evidence_root": "research/evidence/catalog-comparison/dragon-tiger-tiger-ordinary-v6",
+  "actual_iframe_and_cdn_originals": true,
+  "installed_REA_scope": "Parent page discovery/inspection; companion CDP owns actual iframe DOM, messages, scripts, coordinate actions and continuous frames",
+  "rea_versions": {
+    "installed": "6.2.0",
+    "source_documentation": "6.4.0"
+  },
+  "source_count": 18,
+  "frame_count": 1466,
+  "frame_sequence_sha256": "237415301bd50229a2a549fc2dec87258e02e3b6e16b60463d461c5f165e07c9",
+  "artifacts": [
+    {
+      "private_path": "research/evidence/catalog-comparison/dragon-tiger-tiger-ordinary-v6/contexts.json",
+      "sha256": "3c626d3d2d0283e3c6b95481389d77b584dc419f3d5a665ad8fcb49b124c40aa",
+      "bytes": 4014
+    },
+    {
+      "private_path": "research/evidence/catalog-comparison/dragon-tiger-tiger-ordinary-v6/driver.log",
+      "sha256": "9aa663356ee39aef1d124e507989d989fbe2f2e1b7bdb3b87573b867f3bd1562",
+      "bytes": 392
+    },
+    {
+      "private_path": "research/evidence/catalog-comparison/dragon-tiger-tiger-ordinary-v6/driver.mjs",
+      "sha256": "5be1e05bec72f760e320e4c6e9cafaedddbc77dc5c7cf13fbb78f7cea4d0b2e3",
+      "bytes": 19341
+    },
+    {
+      "private_path": "research/evidence/catalog-comparison/dragon-tiger-tiger-ordinary-v6/entry-rea.json",
+      "sha256": "0ed2b49b1f4aa6cf935360f55386ad919fbe809f4c247f719be8c8e4a563c171",
+      "bytes": 17531
+    },
+    {
+      "private_path": "research/evidence/catalog-comparison/dragon-tiger-tiger-ordinary-v6/entry-targets.json",
+      "sha256": "fdcc24a16229e976fcd760dcf8bf894218cdf97652ba650189025fde686da4e1",
+      "bytes": 1789
+    },
+    {
+      "private_path": "research/evidence/catalog-comparison/dragon-tiger-tiger-ordinary-v6/entry.json",
+      "sha256": "cfe247fbeb4bc9d028050ab7713a47c89ac5dc40b94ad4b94293d9cdc00d14cc",
+      "bytes": 79537
+    },
+    {
+      "private_path": "research/evidence/catalog-comparison/dragon-tiger-tiger-ordinary-v6/entry.png",
+      "sha256": "d77d3884301352565141d6b51db8b4f37bd9033abf02cc1638854da28d7dc845",
+      "bytes": 970733
+    },
+    {
+      "private_path": "research/evidence/catalog-comparison/dragon-tiger-tiger-ordinary-v6/installed-schema-check.json",
+      "sha256": "4185a27f7c72b403db323e008e672e9e6e49380f060a7b6b358e2ad738bed85a",
+      "bytes": 1106
+    },
+    {
+      "private_path": "research/evidence/catalog-comparison/dragon-tiger-tiger-ordinary-v6/journeys.json",
+      "sha256": "fc6be07cf6932c62b80fb9f83b68061f54dfbfeeb16674b0930b2c8ec1749115",
+      "bytes": 6093
+    },
+    {
+      "private_path": "research/evidence/catalog-comparison/dragon-tiger-tiger-ordinary-v6/launch.py",
+      "sha256": "57e4204bffc3b49edb0c41f529e70edbe787f1ee8920cfbe677e042a6273749c",
+      "bytes": 1751
+    },
+    {
+      "private_path": "research/evidence/catalog-comparison/dragon-tiger-tiger-ordinary-v6/network.json",
+      "sha256": "035968cb74d665585e493e51898cff0604f3f98a13765a8c12f7a779e1385900",
+      "bytes": 106000
+    },
+    {
+      "private_path": "research/evidence/catalog-comparison/dragon-tiger-tiger-ordinary-v6/owned-browser-cleanup.json",
+      "sha256": "1576b14e2e4a97f1fc818e69be49aec8c94f22f7520f5a5558b6168925f5187a",
+      "bytes": 75
+    },
+    {
+      "private_path": "research/evidence/catalog-comparison/dragon-tiger-tiger-ordinary-v6/ownership.json",
+      "sha256": "dfd473e719199a052feb1f2ba861d06a5fbd6548e18cb6b0325dd50de7358bde",
+      "bytes": 727
+    },
+    {
+      "private_path": "research/evidence/catalog-comparison/dragon-tiger-tiger-ordinary-v6/placed-0.json",
+      "sha256": "8312146e52076d745af1cc72a991d94f3588f88fcea89e11499e85949239c687",
+      "bytes": 77084
+    },
+    {
+      "private_path": "research/evidence/catalog-comparison/dragon-tiger-tiger-ordinary-v6/placed-0.png",
+      "sha256": "d0d4b7259e6017c4e5df0f3a86035202cc931ebfc78c586c73926d84fed1bac5",
+      "bytes": 1027902
+    },
+    {
+      "private_path": "research/evidence/catalog-comparison/dragon-tiger-tiger-ordinary-v6/recording.json",
+      "sha256": "4c4a8f36d8ee381dc46c6bb85458eabc577285736d6238347d55d208987beaed",
+      "bytes": 386974
+    },
+    {
+      "private_path": "research/evidence/catalog-comparison/dragon-tiger-tiger-ordinary-v6/restored-0.json",
+      "sha256": "7ee757827c2789a2617e71b06c5bcdd44c4f1e3e399623d72fb429cb22e24a48",
+      "bytes": 81658
+    },
+    {
+      "private_path": "research/evidence/catalog-comparison/dragon-tiger-tiger-ordinary-v6/restored-0.png",
+      "sha256": "be8dbe306581b106e043bc3b168102b25fb937c22baa0531fbf2f58b4242e388",
+      "bytes": 1003629
+    },
+    {
+      "private_path": "research/evidence/catalog-comparison/dragon-tiger-tiger-ordinary-v6/restored-rea.json",
+      "sha256": "7365a7c7e32a7cf7b3927e8e0aa5899d926c66374dfe2046c5d470d34fe57eb9",
+      "bytes": 13947
+    },
+    {
+      "private_path": "research/evidence/catalog-comparison/dragon-tiger-tiger-ordinary-v6/restored-targets.json",
+      "sha256": "fdcc24a16229e976fcd760dcf8bf894218cdf97652ba650189025fde686da4e1",
+      "bytes": 1789
+    },
+    {
+      "private_path": "research/evidence/catalog-comparison/dragon-tiger-tiger-ordinary-v6/scene-approved.json",
+      "sha256": "8032084dc99d5ad668c0b2dffe30e636a84e84c538df02c6a884bfa62c9356db",
+      "bytes": 303
+    },
+    {
+      "private_path": "research/evidence/catalog-comparison/dragon-tiger-tiger-ordinary-v6/verify-tiger.py",
+      "sha256": "275e5c34aa12912597fecd139b9a66f4bc9e8af096b1afd0f2dc79e1b10628bc",
+      "bytes": 9536
+    }
+  ],
+  "fixture": "games/dragon-tiger/fixtures/ordinary-four-target-tiger-nine-9a7ef72b.json",
+  "fixture_sha256": "82c8c6ca0716a5f25be672ebd0e404e01535913a9c5191c1097a85d8e0de9b1d",
+  "baseline": {
+    "mode": "normal-demo",
+    "motion": "no-preference",
+    "service_workers": "allow by default",
+    "instrumentation": "passive CDP Network/DOM/screencast; no timing/RNG/response/balance/debugger patches",
+    "submitted_hands": 1
+  },
+  "journey": {
+    "accepted_targets": [
+      "Dragon",
+      "Tiger",
+      "Tie",
+      "SuitedTie"
+    ],
+    "each_stake_cents": 100,
+    "initial_balance_cents": 100000,
+    "reserved_balance_cents": 99600,
+    "response_balance_cents": 99600,
+    "result": {
+      "dragon": "7S",
+      "tiger": "9S",
+      "winner": "Tiger"
+    },
+    "literal_gross_returns_cents": [
+      0,
+      200,
+      0,
+      0
+    ],
+    "gross_cents": 200,
+    "net_cents": -200,
+    "restored_balance_cents": 99800,
+    "restored_footer": "LAST WIN $2",
+    "restored_control": "REBET",
+    "shoe_round_before": 10,
+    "shoe_round_after": 11,
+    "cards_left_before": 387,
+    "cards_left_after": 385,
+    "same_account_transport": [
+      {
+        "index": 10,
+        "version": 1,
+        "amount_cents": 100000,
+        "received_at": "2026-10-13T21:54:25.842Z"
+      },
+      {
+        "index": 39,
+        "version": 1,
+        "amount_cents": 100000,
+        "received_at": "2026-10-13T21:55:06.830Z"
+      },
+      {
+        "index": 51,
+        "version": 2,
+        "amount_cents": 99600,
+        "received_at": "2026-10-13T21:55:18.313Z"
+      },
+      {
+        "index": 54,
+        "version": 3,
+        "amount_cents": 99800,
+        "received_at": "2026-10-13T21:55:18.323Z"
+      }
+    ]
+  },
+  "ownership_checks": {
+    "own_request_reply": true,
+    "same_game_websocket": true,
+    "next_game_changes": true,
+    "fresh_stats_advance": true,
+    "per_click_debits": true,
+    "wallet_transport_and_visible_recovery_agree": true
+  },
+  "primary_frame_review": [
+    {
+      "file": "frames/01335.jpg",
+      "observation": "Dragon7S public before Tiger; both stake totals and pre-credit wallet retained"
+    },
+    {
+      "file": "frames/01340.jpg",
+      "observation": "Tiger9S public, LAST WIN2, wallet still996"
+    },
+    {
+      "file": "frames/01368.jpg",
+      "observation": "Gold Tiger/winner2, two Tiger payout chips, losing chips collected, wallet still996"
+    },
+    {
+      "file": "restored-0.png",
+      "observation": "Empty target board, wallet998, LAST WIN2, blue REBET"
+    }
+  ],
+  "limits": [
+    "One ordinary four-target Tiger-win sequence, not full game fidelity",
+    "No subsequent source REBET/UNDO action or long-term wallet stability captured",
+    "Source component cadence/camera/audio/physics are not certified",
+    "Whole application analysis is not newly certified by passive script capture",
+    "Suited Tie/Tie overlap and current-build other outcomes remain open",
+    "29\u219231 local removed-card counter uses historical eight-deck model; current exact burn/deck/cut lifecycle is open",
+    "Earlier v1-v5 failures retained; v5 accepted Tiger outcome lacks complete reveal/recovery evidence"
+  ],
+  "terminal_state": "scoped-four-target-keyboard/receipt/reveal journeys pass; full-parity-open",
+  "terminal_validation": {
+    "binary_sha256": "7f51d8e1e5b04fa61e517476c8d8facb5f3a7d704ad79cd087780f749174d176",
+    "input_digest": "5bc6ac2936d980aaf3da0d50179392dc1b2ae117a8a1af3ea8841d402a5a98a4",
+    "guards": 244,
+    "tests": 206,
+    "REA_processes": 108,
+    "rendered_checks": 874,
+    "PTY_checks": 48,
+    "actual_color_readbacks": 16,
+    "prior_inputs_byte_identical": 148,
+    "index": "games/validation/index.json"
+  },
+  "earlier_failed_attempts": [
+    {
+      "attempt": "dragon-tiger-tiger-ordinary-v1",
+      "closure": "failed/incomplete; no inherited ordinary closures",
+      "reason": "REA6.2 page-only discovery did not select the actual parent",
+      "frame_count": 191,
+      "source_count": 18,
+      "original_artifacts": [
+        {
+          "private_path": "research/evidence/catalog-comparison/dragon-tiger-tiger-ordinary-v1/capture-failure.json",
+          "sha256": "1ce2a08958b40c356071e96a8af3c220f15e91bfdd280ec541810ac9453a3c59",
+          "bytes": 66
+        },
+        {
+          "private_path": "research/evidence/catalog-comparison/dragon-tiger-tiger-ordinary-v1/contexts.json",
+          "sha256": "fe4a528b3a258e0d2ed8e397bb24e76e388eb741b5d56c0216dd0f05d434ce9a",
+          "bytes": 4017
+        },
+        {
+          "private_path": "research/evidence/catalog-comparison/dragon-tiger-tiger-ordinary-v1/driver.log",
+          "sha256": "df992401eac10af3dca5cc25af1b15ce440dad54a001b013b1087fc887a363ed",
+          "bytes": 197
+        },
+        {
+          "private_path": "research/evidence/catalog-comparison/dragon-tiger-tiger-ordinary-v1/driver.mjs",
+          "sha256": "7f5cb64f36b90adceff605bbb5a0211f3730cca4e434a2c864c1911ba39abeb5",
+          "bytes": 17635
+        },
+        {
+          "private_path": "research/evidence/catalog-comparison/dragon-tiger-tiger-ordinary-v1/entry.json",
+          "sha256": "7eb7ad65437fdc0456cef30faca8937e270bc2ff50393a8996edec4aa0272d54",
+          "bytes": 53788
+        },
+        {
+          "private_path": "research/evidence/catalog-comparison/dragon-tiger-tiger-ordinary-v1/entry.png",
+          "sha256": "7b4150d5d29b12fcf28d59cb9f0f734c47ec81429f4d3ad8481010b4f7e97c97",
+          "bytes": 1130561
+        },
+        {
+          "private_path": "research/evidence/catalog-comparison/dragon-tiger-tiger-ordinary-v1/failure.json",
+          "sha256": "9675004662b7475833d5be7a907caa05baec658c35f53a9ff1283fb4d8fdcb04",
+          "bytes": 51353
+        },
+        {
+          "private_path": "research/evidence/catalog-comparison/dragon-tiger-tiger-ordinary-v1/failure.png",
+          "sha256": "14695a1c0481ab29b308ce405d848bd41385f8f28e4867ec267fc32a0559aa83",
+          "bytes": 1017477
+        },
+        {
+          "private_path": "research/evidence/catalog-comparison/dragon-tiger-tiger-ordinary-v1/network.json",
+          "sha256": "35d6b8c9907559c9a573491929ab336b4c7e3f3e9111298baf8d396b04affb93",
+          "bytes": 19105
+        },
+        {
+          "private_path": "research/evidence/catalog-comparison/dragon-tiger-tiger-ordinary-v1/owned-browser-cleanup.json",
+          "sha256": "a96760e023594e08cfbe589d2be139aecbeaaf51745a4cb610a99801dbd951fe",
+          "bytes": 75
+        },
+        {
+          "private_path": "research/evidence/catalog-comparison/dragon-tiger-tiger-ordinary-v1/recording.json",
+          "sha256": "b06d85740377e49851ef2a8c69d88c44ec17fa48140644885fb59b6291ba7d59",
+          "bytes": 49943
+        }
+      ],
+      "frame_sequence_sha256": "e2ba88c70b83c13ec9464652ca2f12f6c9d7874efdb0b1cb4bdabc6682b3d648",
+      "owned_cleanup_verified": true
+    },
+    {
+      "attempt": "dragon-tiger-tiger-ordinary-v2",
+      "closure": "failed/incomplete; no inherited ordinary closures",
+      "reason": "No wager debit; collapsed/changed scene investigation",
+      "frame_count": 1429,
+      "source_count": 18,
+      "original_artifacts": [
+        {
+          "private_path": "research/evidence/catalog-comparison/dragon-tiger-tiger-ordinary-v2/capture-failure.json",
+          "sha256": "aabe2ac03e71823881edd4d782676c9c53304605c740444c24bd009a2c51a886",
+          "bytes": 60
+        },
+        {
+          "private_path": "research/evidence/catalog-comparison/dragon-tiger-tiger-ordinary-v2/contexts.json",
+          "sha256": "785344e93f7a7780ac6bc38d1aa7ae1461fc5bea43737e3cd07491dc8f8fe0bc",
+          "bytes": 4017
+        },
+        {
+          "private_path": "research/evidence/catalog-comparison/dragon-tiger-tiger-ordinary-v2/driver.log",
+          "sha256": "0934201134af3b6738ee74f9af6c80c2307b6d595cfd552f334db61530be9c0e",
+          "bytes": 241
+        },
+        {
+          "private_path": "research/evidence/catalog-comparison/dragon-tiger-tiger-ordinary-v2/driver.mjs",
+          "sha256": "bb66088a98b6dd762ccbe1d0c9190863481ee1509b87e490164e82478a7502b1",
+          "bytes": 18008
+        },
+        {
+          "private_path": "research/evidence/catalog-comparison/dragon-tiger-tiger-ordinary-v2/entry.json",
+          "sha256": "30d7262e5c8ddb0c92fabc7cf3a8243e7244559ebd856cb6e14412d4d8c52ff3",
+          "bytes": 51347
+        },
+        {
+          "private_path": "research/evidence/catalog-comparison/dragon-tiger-tiger-ordinary-v2/entry.png",
+          "sha256": "dab29d092a6ca18283dfe40fc1bbe0ea4846fa76cf771354250dfca5d80dcea9",
+          "bytes": 1037308
+        },
+        {
+          "private_path": "research/evidence/catalog-comparison/dragon-tiger-tiger-ordinary-v2/failure.json",
+          "sha256": "9e5b512dac735a54a68ce5c763bc806e3c5d781014cdd15a22237aeede13fca2",
+          "bytes": 122740
+        },
+        {
+          "private_path": "research/evidence/catalog-comparison/dragon-tiger-tiger-ordinary-v2/failure.png",
+          "sha256": "45150c96a4d2867ea503dddec0fb497caabb848fdae49d611bf924a639f024c2",
+          "bytes": 1007467
+        },
+        {
+          "private_path": "research/evidence/catalog-comparison/dragon-tiger-tiger-ordinary-v2/network.json",
+          "sha256": "c3db15077c22209b896ba529fad55b4745d82f92ff37242e81867a7aeb8e7d1a",
+          "bytes": 95381
+        },
+        {
+          "private_path": "research/evidence/catalog-comparison/dragon-tiger-tiger-ordinary-v2/owned-browser-cleanup.json",
+          "sha256": "63ca585c93f9c864db70bc53a38ba26508f5fca4a5d94b7e044f277579e1b133",
+          "bytes": 75
+        },
+        {
+          "private_path": "research/evidence/catalog-comparison/dragon-tiger-tiger-ordinary-v2/recording.json",
+          "sha256": "7851d89da2166e448bff85e24a16d27bb9fb346ba51e6791f7be250f22596278",
+          "bytes": 371518
+        },
+        {
+          "private_path": "research/evidence/catalog-comparison/dragon-tiger-tiger-ordinary-v2/scene-approved.json",
+          "sha256": "3fd3e2ae485f1b1449430e346dfadd22b5adad5b36f63d6cd0b83240865ccba5",
+          "bytes": 473
+        }
+      ],
+      "frame_sequence_sha256": "bcff76554ba116dd9a833ff1c1b5656526407c6e2e9d4d9164ad8185188cfdd7",
+      "owned_cleanup_verified": true
+    },
+    {
+      "attempt": "dragon-tiger-tiger-ordinary-v3",
+      "closure": "failed/incomplete; no inherited ordinary closures",
+      "reason": "Scene approval arrived after the readiness deadline; no click",
+      "frame_count": 1490,
+      "source_count": 18,
+      "original_artifacts": [
+        {
+          "private_path": "research/evidence/catalog-comparison/dragon-tiger-tiger-ordinary-v3/capture-failure.json",
+          "sha256": "6c7923a6ab02654adf145c6b5a284ebd7f1d5572f250a9bd0aeee35a9d12ea89",
+          "bytes": 60
+        },
+        {
+          "private_path": "research/evidence/catalog-comparison/dragon-tiger-tiger-ordinary-v3/contexts.json",
+          "sha256": "5bce602457f33292cadba626925ef8a9f31d3a7e5eaf39d0d8c1820062918b50",
+          "bytes": 4012
+        },
+        {
+          "private_path": "research/evidence/catalog-comparison/dragon-tiger-tiger-ordinary-v3/driver.log",
+          "sha256": "0fe814c96665b047a66ddb31d3509b89d1e6efe0bf27d267efa89ac46556657b",
+          "bytes": 241
+        },
+        {
+          "private_path": "research/evidence/catalog-comparison/dragon-tiger-tiger-ordinary-v3/driver.mjs",
+          "sha256": "c62dd88bda720e7a65d0b200805c58c4c06b87cac04bc4e76c02091712663693",
+          "bytes": 18791
+        },
+        {
+          "private_path": "research/evidence/catalog-comparison/dragon-tiger-tiger-ordinary-v3/entry.json",
+          "sha256": "7a8f02e1d85fb3d8fd25b759f5c792519e92c02f28cd100cc02f6f0c5d7bb11f",
+          "bytes": 73961
+        },
+        {
+          "private_path": "research/evidence/catalog-comparison/dragon-tiger-tiger-ordinary-v3/entry.png",
+          "sha256": "aaa1c2a8c7bafea7fbe41293ebe516adef5b2c3989d30c516b06d938c17edf1c",
+          "bytes": 1014302
+        },
+        {
+          "private_path": "research/evidence/catalog-comparison/dragon-tiger-tiger-ordinary-v3/failure.json",
+          "sha256": "8f4d1cf855e0ff552801d905579c793c12df31203a853d3da382c352b69508ca",
+          "bytes": 74113
+        },
+        {
+          "private_path": "research/evidence/catalog-comparison/dragon-tiger-tiger-ordinary-v3/failure.png",
+          "sha256": "f4887cbd9245351cfc4c506fcadcb3a57bef7313e5cfe0d0ace68876244887d8",
+          "bytes": 1177491
+        },
+        {
+          "private_path": "research/evidence/catalog-comparison/dragon-tiger-tiger-ordinary-v3/launch.py",
+          "sha256": "f70e4c37eade542bff803ad4489c6bb8aeb231838db9cfe0e766e0557396a8be",
+          "bytes": 1751
+        },
+        {
+          "private_path": "research/evidence/catalog-comparison/dragon-tiger-tiger-ordinary-v3/network.json",
+          "sha256": "82785508e9bec7d64d6b2df21730d7c7cfbe9168ce92e37edde6f0a60f193bb1",
+          "bytes": 93736
+        },
+        {
+          "private_path": "research/evidence/catalog-comparison/dragon-tiger-tiger-ordinary-v3/owned-browser-cleanup.json",
+          "sha256": "b64d8ff7add13885c7c1873abac276eb126f58c8905de1161f02c2432c903477",
+          "bytes": 75
+        },
+        {
+          "private_path": "research/evidence/catalog-comparison/dragon-tiger-tiger-ordinary-v3/recording.json",
+          "sha256": "7a24f50db63bcc9f17d480749f2d781d956a960cccc6152b3c97b309a41d71bc",
+          "bytes": 387174
+        },
+        {
+          "private_path": "research/evidence/catalog-comparison/dragon-tiger-tiger-ordinary-v3/scene-approved.json",
+          "sha256": "1a369e1412f5aafe766355516927d7073a01bcf7a49d2d14961157eace786c12",
+          "bytes": 472
+        }
+      ],
+      "frame_sequence_sha256": "85cb0612448f65a8d1f20e69b9c1329f7c45a11499e84e1a3c952a1fb6bd49a3",
+      "owned_cleanup_verified": true
+    },
+    {
+      "attempt": "dragon-tiger-tiger-ordinary-v4",
+      "closure": "failed/incomplete; no inherited ordinary closures",
+      "reason": "Toast disappeared during locator resolution; no wager",
+      "frame_count": 246,
+      "source_count": 18,
+      "original_artifacts": [
+        {
+          "private_path": "research/evidence/catalog-comparison/dragon-tiger-tiger-ordinary-v4/capture-failure.json",
+          "sha256": "84d06028487377577f29cbae9726acd87d1e8944f8a7940e1ade2d5a7cda241e",
+          "bytes": 160
+        },
+        {
+          "private_path": "research/evidence/catalog-comparison/dragon-tiger-tiger-ordinary-v4/contexts.json",
+          "sha256": "46ef86ccdb93b64f813f38c2a42fee4dbeba71865ed6810d51a9bce3ffa153ca",
+          "bytes": 4015
+        },
+        {
+          "private_path": "research/evidence/catalog-comparison/dragon-tiger-tiger-ordinary-v4/driver.log",
+          "sha256": "9cc815ffc0339ea10b10a25ae8b52162add5e3c7f2fd1de5fdf4caf8b68e4d0d",
+          "bytes": 219
+        },
+        {
+          "private_path": "research/evidence/catalog-comparison/dragon-tiger-tiger-ordinary-v4/driver.mjs",
+          "sha256": "b3d32bc83ddf3b97e742e6d630d4188450506d61388bdeb5184cc5832e1ac1e8",
+          "bytes": 18932
+        },
+        {
+          "private_path": "research/evidence/catalog-comparison/dragon-tiger-tiger-ordinary-v4/failure.json",
+          "sha256": "0d6ad81ff64418447b0fdda1cf0605bea4488e60078deedf25569df87d2b1aba",
+          "bytes": 137549
+        },
+        {
+          "private_path": "research/evidence/catalog-comparison/dragon-tiger-tiger-ordinary-v4/failure.png",
+          "sha256": "a4e34e86f4d115f1a57d3b9d0804ad0ff9615dce3b5f53f3bc5f5226e765c5a0",
+          "bytes": 1008969
+        },
+        {
+          "private_path": "research/evidence/catalog-comparison/dragon-tiger-tiger-ordinary-v4/launch.py",
+          "sha256": "98ec84429d56fd1b63767bf9623ef0a42fcfa25c69ee05109dd13fec2e502690",
+          "bytes": 1751
+        },
+        {
+          "private_path": "research/evidence/catalog-comparison/dragon-tiger-tiger-ordinary-v4/network.json",
+          "sha256": "d9ab5baccb90b5a109d112ffbc88e6e84105ba5572474614feffdf6c4249471b",
+          "bytes": 22972
+        },
+        {
+          "private_path": "research/evidence/catalog-comparison/dragon-tiger-tiger-ordinary-v4/owned-browser-cleanup.json",
+          "sha256": "f429653285e4344615026eb1709927da5844a0945e418edcc79b9409b0b20257",
+          "bytes": 75
+        },
+        {
+          "private_path": "research/evidence/catalog-comparison/dragon-tiger-tiger-ordinary-v4/recording.json",
+          "sha256": "a94745ce08a47e790266fb7346e2bf184556b872dcda903a0cb6c1eb070e6e02",
+          "bytes": 64096
+        }
+      ],
+      "frame_sequence_sha256": "310188ab81c457f481184ac4c49aab68130b7c364d866cfb37cd5da4e3f518f0",
+      "owned_cleanup_verified": true
+    },
+    {
+      "attempt": "dragon-tiger-tiger-ordinary-v5",
+      "closure": "failed/incomplete; no inherited ordinary closures",
+      "reason": "Four wagers and3C/9H Tiger result; driver stopped at pre-credit balance, no complete reveal/recovery",
+      "frame_count": 1447,
+      "source_count": 18,
+      "original_artifacts": [
+        {
+          "private_path": "research/evidence/catalog-comparison/dragon-tiger-tiger-ordinary-v5/capture-failure.json",
+          "sha256": "ad19f20ac34f0164721c7f2b889d7ed192c4d4cf93c9e8297c9e4a9cc6114bf9",
+          "bytes": 60
+        },
+        {
+          "private_path": "research/evidence/catalog-comparison/dragon-tiger-tiger-ordinary-v5/contexts.json",
+          "sha256": "d84a7b81aca472665575877f55d549f3ac35b0ef39e75af13fecd910c0e40bf8",
+          "bytes": 4017
+        },
+        {
+          "private_path": "research/evidence/catalog-comparison/dragon-tiger-tiger-ordinary-v5/driver.log",
+          "sha256": "f9725afc30b8a365b448d8596f0e62cd4b45bc962acc8d15f38398692670c924",
+          "bytes": 318
+        },
+        {
+          "private_path": "research/evidence/catalog-comparison/dragon-tiger-tiger-ordinary-v5/driver.mjs",
+          "sha256": "5e22f91d213eb171f11df84db5d05ad5cfb5094c3f0847f072670eea521d2b28",
+          "bytes": 19088
+        },
+        {
+          "private_path": "research/evidence/catalog-comparison/dragon-tiger-tiger-ordinary-v5/entry.json",
+          "sha256": "91de711af437e428ed76936528ba34467a97ef1fe25912429dda0a98690104f0",
+          "bytes": 84527
+        },
+        {
+          "private_path": "research/evidence/catalog-comparison/dragon-tiger-tiger-ordinary-v5/entry.png",
+          "sha256": "dd147b48ce79c3fd11490a2a6b1651614af7b4a1d00e5fecd87621528c2d3907",
+          "bytes": 970963
+        },
+        {
+          "private_path": "research/evidence/catalog-comparison/dragon-tiger-tiger-ordinary-v5/failure.json",
+          "sha256": "e14e5129677b08dff1b7ca9b42d0af88ce5cc54468ede59363fbd0a4847f0008",
+          "bytes": 83619
+        },
+        {
+          "private_path": "research/evidence/catalog-comparison/dragon-tiger-tiger-ordinary-v5/failure.png",
+          "sha256": "e4b75d9c265623c1217f5bc479c32a8d9f14d36b067abea3ab1ccacb46e5d70c",
+          "bytes": 1046713
+        },
+        {
+          "private_path": "research/evidence/catalog-comparison/dragon-tiger-tiger-ordinary-v5/launch.py",
+          "sha256": "13504282697067bc69bd38109349ce90ea732ebfd09945e350846716442887d5",
+          "bytes": 1751
+        },
+        {
+          "private_path": "research/evidence/catalog-comparison/dragon-tiger-tiger-ordinary-v5/network.json",
+          "sha256": "6077c83daeac00e356f13cf813bc4b769d0fc895926be95d052bbea7f4b48d3e",
+          "bytes": 100816
+        },
+        {
+          "private_path": "research/evidence/catalog-comparison/dragon-tiger-tiger-ordinary-v5/owned-browser-cleanup.json",
+          "sha256": "de5175d816fa318398ed6d81cf7f8871a94e1e79e9d9204b346edd8c2d62d7fc",
+          "bytes": 75
+        },
+        {
+          "private_path": "research/evidence/catalog-comparison/dragon-tiger-tiger-ordinary-v5/recording.json",
+          "sha256": "4892fa70ba3d74fca77d412cae84375f86ed48b49b2716d47d6a1d6ec7bef677",
+          "bytes": 381578
+        },
+        {
+          "private_path": "research/evidence/catalog-comparison/dragon-tiger-tiger-ordinary-v5/scene-approved.json",
+          "sha256": "2a80d6e067ddfd4c94feed9c0a21915dbc1d6c7c4f773425a6014136ba637a8d",
+          "bytes": 278
+        }
+      ],
+      "frame_sequence_sha256": "432c97982286731ebdaba821bed504cb97d1b853d69cb5660cbe45e703b6abd1",
+      "owned_cleanup_verified": true
+    }
+  ]
+}

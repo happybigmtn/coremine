@@ -1,0 +1,23 @@
+{
+  "id": "normal-target-probe-v1",
+  "mode": "normal-demo",
+  "actions": [
+    {
+      "id": "comeout-working-toggle",
+      "kind": "click",
+      "selector": "[data-role=\"craps-menu-turn-off-bets-on-come-out-roll\"]"
+    },
+    {
+      "id": "menu-close",
+      "kind": "click",
+      "selector": "[data-role=\"close-craps-menu-button\"]"
+    },
+    {
+      "id": "win4-hover",
+      "kind": "hover",
+      "x": 0.292,
+      "y": 0.375,
+      "ms": 3500
+    }
+  ]
+}

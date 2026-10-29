@@ -1,0 +1,23 @@
+[
+  {
+    "mutation": "successor_not_certified",
+    "test": "fee_round_certifies_every_reachable_successor_before_selling_the_chain",
+    "exit_code": 101,
+    "killed_by_executed_assertion": true,
+    "original_sha256": "ee6529f1e7fa7b1bc3e3081869897e7c7022ac82eb8a382de4cd7f7785f08f6b"
+  },
+  {
+    "mutation": "successor_not_reserved",
+    "test": "many_identities_cannot_grow_reserved_exposure_through_paid_successors_after_shrink",
+    "exit_code": 101,
+    "killed_by_executed_assertion": true,
+    "original_sha256": "59602d46fed24a3575c15dbcc88e43c01597bff47da37ec7467717f2429af36d"
+  },
+  {
+    "mutation": "journal_allows_duplicate_round",
+    "test": "duplicate_draw_cannot_consume_a_fresh_fee_or_a_paid_carry",
+    "exit_code": 101,
+    "killed_by_executed_assertion": true,
+    "original_sha256": "59602d46fed24a3575c15dbcc88e43c01597bff47da37ec7467717f2429af36d"
+  }
+]

@@ -1,0 +1,554 @@
+{
+ "schema_version": 1,
+ "source": "ecasOptions.json (evo-dragontiger-rng, sha256 in the evidence index) and rngdragont.regular.55b12ce5.js",
+ "buses": {
+  "master": "OUTPUT",
+  "effects": "master",
+  "voice": "master",
+  "music": "master"
+ },
+ "stealers": {
+  "Debounce": {
+   "maxVoices": 16,
+   "minTimeBetween": 0.03
+  },
+  "music": {
+   "maxVoices": 1,
+   "strategy": "kill-oldest",
+   "fadeOut": 1
+  },
+  "voice": {
+   "maxVoices": 1,
+   "strategy": "kill-oldest",
+   "fadeOut": 0.1
+  }
+ },
+ "voice": "English female set loaded by the demo (en_f); voice buffers play on the voice bus at gain 0.631 (-4 dB) with detune -40..+30 cents; one voice at a time (fadeOut 0.1 s)",
+ "cues": [
+  {
+   "event": "dealNow",
+   "moment": "DEAL pressed (played synchronously in the DEAL handler)",
+   "action": "bufferPlay",
+   "buffer": "tap",
+   "bus": "effects",
+   "gain": 0.6309573444801932,
+   "detune_cents": null,
+   "highpass_hz": null,
+   "loop": null,
+   "fade_in_s": null,
+   "initial_delay_s": null,
+   "container_voices": null,
+   "source_duration_ms": 52.2
+  },
+  {
+   "event": "slideCardFromShoe",
+   "moment": "each card leaves the shoe (deal, burn)",
+   "action": "bufferPlay",
+   "buffer": "cards_slideCardFromShoe",
+   "bus": "effects",
+   "gain": 1,
+   "detune_cents": [
+    [
+     -50,
+     50
+    ]
+   ],
+   "highpass_hz": null,
+   "loop": null,
+   "fade_in_s": null,
+   "initial_delay_s": null,
+   "container_voices": null,
+   "source_duration_ms": 133.3
+  },
+  {
+   "event": "cardFlip",
+   "moment": "each card is turned face up (bet hands; not in free hands, which deal face up)",
+   "action": "bufferPlay",
+   "buffer": "cards_cardFlip",
+   "bus": "effects",
+   "gain": 1,
+   "detune_cents": [
+    [
+     -75,
+     75
+    ]
+   ],
+   "highpass_hz": [
+    [
+     20,
+     300
+    ]
+   ],
+   "loop": null,
+   "fade_in_s": null,
+   "initial_delay_s": null,
+   "container_voices": null,
+   "source_duration_ms": 417.7
+  },
+  {
+   "event": "cardsInHolder",
+   "moment": "cards dropped into the discard holder",
+   "action": "bufferPlay",
+   "buffer": "cards_cardsInHolder",
+   "bus": "effects",
+   "gain": 1.2,
+   "detune_cents": [
+    [
+     -50,
+     50
+    ]
+   ],
+   "highpass_hz": null,
+   "loop": null,
+   "fade_in_s": null,
+   "initial_delay_s": null,
+   "container_voices": null,
+   "source_duration_ms": 141.3
+  },
+  {
+   "event": "moveDeckShort",
+   "moment": "cards collected from the felt after a hand (\"playCollectCardsSound\")",
+   "action": "containerPlay",
+   "buffer": "cards_moveDeckShort",
+   "bus": "effects",
+   "gain": 1,
+   "detune_cents": null,
+   "highpass_hz": null,
+   "loop": null,
+   "fade_in_s": null,
+   "initial_delay_s": null,
+   "container_voices": null,
+   "source_duration_ms": 1261.1
+  },
+  {
+   "event": "dragonWins",
+   "moment": "result voice, Dragon",
+   "action": "bufferPlay",
+   "buffer": "voice_dragonWins",
+   "bus": "voice",
+   "gain": 0.6309573444801932,
+   "detune_cents": [
+    [
+     -40,
+     30
+    ]
+   ],
+   "highpass_hz": null,
+   "loop": null,
+   "fade_in_s": null,
+   "initial_delay_s": null,
+   "container_voices": null,
+   "source_duration_ms": 1332.0
+  },
+  {
+   "event": "tigerWins",
+   "moment": "result voice, Tiger",
+   "action": "bufferPlay",
+   "buffer": "voice_tigerWins",
+   "bus": "voice",
+   "gain": 0.6309573444801932,
+   "detune_cents": [
+    [
+     -40,
+     30
+    ]
+   ],
+   "highpass_hz": null,
+   "loop": null,
+   "fade_in_s": null,
+   "initial_delay_s": null,
+   "container_voices": null,
+   "source_duration_ms": 1201.0
+  },
+  {
+   "event": "tieWins",
+   "moment": "result voice, Tie",
+   "action": "bufferPlay",
+   "buffer": "voice_tie",
+   "bus": "voice",
+   "gain": 0.6309573444801932,
+   "detune_cents": [
+    [
+     -40,
+     30
+    ]
+   ],
+   "highpass_hz": null,
+   "loop": null,
+   "fade_in_s": null,
+   "initial_delay_s": null,
+   "container_voices": null,
+   "source_duration_ms": 512.4
+  },
+  {
+   "event": "suitedTieWins",
+   "moment": "result voice, Suited Tie",
+   "action": "bufferPlay",
+   "buffer": "voice_suitedTie",
+   "bus": "voice",
+   "gain": 0.6309573444801932,
+   "detune_cents": [
+    [
+     -40,
+     30
+    ]
+   ],
+   "highpass_hz": null,
+   "loop": null,
+   "fade_in_s": null,
+   "initial_delay_s": null,
+   "container_voices": null,
+   "source_duration_ms": 1149.0
+  },
+  {
+   "event": "betsOpen",
+   "moment": "first betting phase after load (voice, once: playIntroSound)",
+   "action": "bufferPlay",
+   "buffer": "voice_placeBets",
+   "bus": "voice",
+   "gain": 0.6309573444801932,
+   "detune_cents": [
+    [
+     -40,
+     30
+    ]
+   ],
+   "highpass_hz": null,
+   "loop": null,
+   "fade_in_s": null,
+   "initial_delay_s": null,
+   "container_voices": null,
+   "source_duration_ms": 1697.0
+  },
+  {
+   "event": "placeChip",
+   "moment": "chip placed",
+   "action": "bufferPlay",
+   "buffer": "placeChip",
+   "bus": "effects",
+   "gain": null,
+   "detune_cents": null,
+   "highpass_hz": null,
+   "loop": null,
+   "fade_in_s": null,
+   "initial_delay_s": null,
+   "container_voices": null,
+   "source_duration_ms": 391.1
+  },
+  {
+   "event": "selectChip",
+   "moment": "chip selected",
+   "action": "bufferPlay",
+   "buffer": "selectChip",
+   "bus": "effects",
+   "gain": null,
+   "detune_cents": null,
+   "highpass_hz": null,
+   "loop": null,
+   "fade_in_s": null,
+   "initial_delay_s": null,
+   "container_voices": null,
+   "source_duration_ms": 235.1
+  },
+  {
+   "event": "chipstack",
+   "moment": "chips stacked/settled after a hand",
+   "action": "bufferPlay",
+   "buffer": "chipstack",
+   "bus": "effects",
+   "gain": null,
+   "detune_cents": null,
+   "highpass_hz": null,
+   "loop": null,
+   "fade_in_s": null,
+   "initial_delay_s": null,
+   "container_voices": null,
+   "source_duration_ms": 936.0
+  },
+  {
+   "event": "undo",
+   "moment": "undo",
+   "action": "bufferPlay",
+   "buffer": "undo",
+   "bus": "effects",
+   "gain": null,
+   "detune_cents": null,
+   "highpass_hz": null,
+   "loop": null,
+   "fade_in_s": null,
+   "initial_delay_s": null,
+   "container_voices": null,
+   "source_duration_ms": 264.0
+  },
+  {
+   "event": "repeat",
+   "moment": "repeat (REBET)",
+   "action": "bufferPlay",
+   "buffer": "repeatDouble",
+   "bus": "effects",
+   "gain": null,
+   "detune_cents": null,
+   "highpass_hz": null,
+   "loop": null,
+   "fade_in_s": null,
+   "initial_delay_s": null,
+   "container_voices": null,
+   "source_duration_ms": 701.1
+  },
+  {
+   "event": "double",
+   "moment": "double (x2)",
+   "action": "bufferPlay",
+   "buffer": "repeatDouble",
+   "bus": "effects",
+   "gain": null,
+   "detune_cents": null,
+   "highpass_hz": null,
+   "loop": null,
+   "fade_in_s": null,
+   "initial_delay_s": null,
+   "container_voices": null,
+   "source_duration_ms": 701.1
+  },
+  {
+   "event": "repeatDouble",
+   "moment": "repeat/double button",
+   "action": "bufferPlay",
+   "buffer": "repeatDouble",
+   "bus": "effects",
+   "gain": null,
+   "detune_cents": null,
+   "highpass_hz": null,
+   "loop": null,
+   "fade_in_s": null,
+   "initial_delay_s": null,
+   "container_voices": null,
+   "source_duration_ms": 701.1
+  },
+  {
+   "event": "clickingFail",
+   "moment": "refused click",
+   "action": "bufferPlay",
+   "buffer": "clickingFail",
+   "bus": "effects",
+   "gain": null,
+   "detune_cents": null,
+   "highpass_hz": null,
+   "loop": null,
+   "fade_in_s": null,
+   "initial_delay_s": null,
+   "container_voices": null,
+   "source_duration_ms": 1202.7
+  },
+  {
+   "event": "clickUIButton",
+   "moment": "UI button click (+1, broom, menus)",
+   "action": "bufferPlay",
+   "buffer": "clickUIButton",
+   "bus": "effects",
+   "gain": null,
+   "detune_cents": null,
+   "highpass_hz": null,
+   "loop": null,
+   "fade_in_s": null,
+   "initial_delay_s": null,
+   "container_voices": null,
+   "source_duration_ms": 240.0
+  },
+  {
+   "event": "openPopup",
+   "moment": "popup opened",
+   "action": "bufferPlay",
+   "buffer": "openPopup",
+   "bus": "effects",
+   "gain": 0.8,
+   "detune_cents": null,
+   "highpass_hz": null,
+   "loop": null,
+   "fade_in_s": null,
+   "initial_delay_s": null,
+   "container_voices": null,
+   "source_duration_ms": 1828.6
+  },
+  {
+   "event": "riffle",
+   "moment": "shuffle: riffle",
+   "action": "containerPlay",
+   "buffer": "cards_riffle",
+   "bus": "effects",
+   "gain": 1,
+   "detune_cents": null,
+   "highpass_hz": null,
+   "loop": null,
+   "fade_in_s": null,
+   "initial_delay_s": null,
+   "container_voices": 4,
+   "source_duration_ms": null
+  },
+  {
+   "event": "deckDropOnCloth",
+   "moment": "shuffle: deck dropped on felt",
+   "action": "bufferPlay",
+   "buffer": "cards_deckDropOnCloth",
+   "bus": "effects",
+   "gain": 1,
+   "detune_cents": [
+    [
+     -50,
+     50
+    ]
+   ],
+   "highpass_hz": null,
+   "loop": null,
+   "fade_in_s": null,
+   "initial_delay_s": null,
+   "container_voices": null,
+   "source_duration_ms": 132.6
+  },
+  {
+   "event": "deckDropOnDeck",
+   "moment": "shuffle: deck on deck",
+   "action": "containerPlay",
+   "buffer": "cards_deckDropOnDeck",
+   "bus": "effects",
+   "gain": 1,
+   "detune_cents": null,
+   "highpass_hz": null,
+   "loop": null,
+   "fade_in_s": null,
+   "initial_delay_s": null,
+   "container_voices": null,
+   "source_duration_ms": 264.1
+  },
+  {
+   "event": "cutCardOutOfDeck",
+   "moment": "shuffle: cut card out",
+   "action": "bufferPlay",
+   "buffer": "cards_cutCardOutOfDeck",
+   "bus": "effects",
+   "gain": 1,
+   "detune_cents": [
+    [
+     -50,
+     50
+    ]
+   ],
+   "highpass_hz": null,
+   "loop": null,
+   "fade_in_s": null,
+   "initial_delay_s": null,
+   "container_voices": null,
+   "source_duration_ms": 181.8
+  },
+  {
+   "event": "cutCardInDeck",
+   "moment": "cut: cut card inserted",
+   "action": "bufferPlay",
+   "buffer": "cards_cutCardInDeck",
+   "bus": "effects",
+   "gain": 1,
+   "detune_cents": [
+    [
+     -50,
+     50
+    ]
+   ],
+   "highpass_hz": null,
+   "loop": null,
+   "fade_in_s": null,
+   "initial_delay_s": null,
+   "container_voices": null,
+   "source_duration_ms": 187.1
+  },
+  {
+   "event": "deckOutOfShoe",
+   "moment": "shuffle: deck out of shoe",
+   "action": "bufferPlay",
+   "buffer": "cards_deckOutOfShoe",
+   "bus": "effects",
+   "gain": 1,
+   "detune_cents": [
+    [
+     -50,
+     50
+    ]
+   ],
+   "highpass_hz": null,
+   "loop": null,
+   "fade_in_s": null,
+   "initial_delay_s": null,
+   "container_voices": null,
+   "source_duration_ms": 313.6
+  },
+  {
+   "event": "deckInShoe",
+   "moment": "shuffle: deck into shoe",
+   "action": "bufferPlay",
+   "buffer": "cards_deckInShoe",
+   "bus": "effects",
+   "gain": 1,
+   "detune_cents": [
+    [
+     -10,
+     10
+    ]
+   ],
+   "highpass_hz": null,
+   "loop": null,
+   "fade_in_s": null,
+   "initial_delay_s": null,
+   "container_voices": null,
+   "source_duration_ms": 251.7
+  },
+  {
+   "event": "moveDeck",
+   "moment": "shuffle: deck moved",
+   "action": "containerPlay",
+   "buffer": "cards_moveDeck",
+   "bus": "effects",
+   "gain": 1,
+   "detune_cents": null,
+   "highpass_hz": null,
+   "loop": null,
+   "fade_in_s": null,
+   "initial_delay_s": null,
+   "container_voices": null,
+   "source_duration_ms": 2059.5
+  },
+  {
+   "event": "shoeSlider",
+   "moment": "shoe slider (args SliderOut/SliderInEmptyShoe/SliderInDeck)",
+   "action": null
+  },
+  {
+   "event": "timerTick",
+   "moment": "timer tick (initialDelay 0.45 s; not observed in this game)",
+   "action": "bufferPlay",
+   "buffer": "timerTick",
+   "bus": "effects",
+   "gain": 0.5,
+   "detune_cents": null,
+   "highpass_hz": null,
+   "loop": null,
+   "fade_in_s": null,
+   "initial_delay_s": 0.45,
+   "container_voices": null,
+   "source_duration_ms": 680.5
+  },
+  {
+   "event": "ecas-ready",
+   "moment": "music start: DragonTigerMusic loop, fadeIn 2.5 s, gain 0.3",
+   "action": "bufferPlay",
+   "buffer": "DragonTigerMusic",
+   "bus": "music",
+   "gain": 0.3,
+   "detune_cents": null,
+   "highpass_hz": null,
+   "loop": true,
+   "fade_in_s": 2.5,
+   "initial_delay_s": null,
+   "container_voices": null,
+   "source_duration_ms": 183561.5
+  }
+ ]
+}

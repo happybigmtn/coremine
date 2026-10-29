@@ -1,0 +1,412 @@
+{
+  "schema": 2,
+  "game": "craps",
+  "source": "craps_terminal::craps::demo::Bet::all",
+  "table": {
+    "stake_quantum": 50,
+    "chips": [
+      50,
+      100,
+      200,
+      500,
+      2500,
+      10000,
+      50000
+    ],
+    "odds_multiple": 1
+  },
+  "targets": [
+    {
+      "id": "craps.pass",
+      "family": "Pass",
+      "label": "Pass Line",
+      "ratio": "1:1",
+      "limit": 500000,
+      "multi_roll": true,
+      "line": true,
+      "explanation": "Opening roll: 7/11 wins; 2/3/12 loses. Otherwise travel to that number. Then make your number before 7."
+    },
+    {
+      "id": "craps.dont-pass",
+      "family": "DontPass",
+      "label": "Don't Pass",
+      "ratio": "1:1",
+      "limit": 500000,
+      "multi_roll": true,
+      "line": true,
+      "explanation": "Opening roll: 2/3 wins; 12 pushes; 7/11 loses. Otherwise travel. Then 7 wins before your number."
+    },
+    {
+      "id": "craps.come",
+      "family": "Come",
+      "label": "Come",
+      "ratio": "1:1",
+      "limit": 500000,
+      "multi_roll": true,
+      "line": true,
+      "explanation": "Opening roll: 7/11 wins; 2/3/12 loses. Otherwise travel to that number. Then make your number before 7."
+    },
+    {
+      "id": "craps.dont-come",
+      "family": "DontCome",
+      "label": "Don't Come",
+      "ratio": "1:1",
+      "limit": 500000,
+      "multi_roll": true,
+      "line": true,
+      "explanation": "Opening roll: 2/3 wins; 12 pushes; 7/11 loses. Otherwise travel. Then 7 wins before your number."
+    },
+    {
+      "id": "craps.field",
+      "family": "Field",
+      "label": "Field",
+      "ratio": "1:1 · 2/12 2:1",
+      "limit": 250000,
+      "multi_roll": false,
+      "line": false,
+      "explanation": "One roll. 2/12 pay double profit; 3/4/9/10/11 pay even money. 5/6/7/8 lose."
+    },
+    {
+      "id": "craps.win.4",
+      "family": "Win",
+      "label": "Place to Win 4",
+      "ratio": "9:5",
+      "limit": 250000,
+      "multi_roll": true,
+      "line": false,
+      "explanation": "Roll 4 before 7. Other numbers leave the wager waiting. Profit pays 9:5."
+    },
+    {
+      "id": "craps.win.5",
+      "family": "Win",
+      "label": "Place to Win 5",
+      "ratio": "7:5",
+      "limit": 250000,
+      "multi_roll": true,
+      "line": false,
+      "explanation": "Roll 5 before 7. Other numbers leave the wager waiting. Profit pays 7:5."
+    },
+    {
+      "id": "craps.win.6",
+      "family": "Win",
+      "label": "Place to Win 6",
+      "ratio": "7:6",
+      "limit": 500000,
+      "multi_roll": true,
+      "line": false,
+      "explanation": "Roll 6 before 7. Other numbers leave the wager waiting. Profit pays 7:6."
+    },
+    {
+      "id": "craps.win.8",
+      "family": "Win",
+      "label": "Place to Win 8",
+      "ratio": "7:6",
+      "limit": 500000,
+      "multi_roll": true,
+      "line": false,
+      "explanation": "Roll 8 before 7. Other numbers leave the wager waiting. Profit pays 7:6."
+    },
+    {
+      "id": "craps.win.9",
+      "family": "Win",
+      "label": "Place to Win 9",
+      "ratio": "7:5",
+      "limit": 250000,
+      "multi_roll": true,
+      "line": false,
+      "explanation": "Roll 9 before 7. Other numbers leave the wager waiting. Profit pays 7:5."
+    },
+    {
+      "id": "craps.win.10",
+      "family": "Win",
+      "label": "Place to Win 10",
+      "ratio": "9:5",
+      "limit": 250000,
+      "multi_roll": true,
+      "line": false,
+      "explanation": "Roll 10 before 7. Other numbers leave the wager waiting. Profit pays 9:5."
+    },
+    {
+      "id": "craps.lose.4",
+      "family": "Lose",
+      "label": "Place to Lose 4",
+      "ratio": "5:11",
+      "limit": 500000,
+      "multi_roll": true,
+      "line": false,
+      "explanation": "Roll 7 before 4. Other numbers leave the wager waiting. Profit pays 5:11."
+    },
+    {
+      "id": "craps.lose.5",
+      "family": "Lose",
+      "label": "Place to Lose 5",
+      "ratio": "5:8",
+      "limit": 500000,
+      "multi_roll": true,
+      "line": false,
+      "explanation": "Roll 7 before 5. Other numbers leave the wager waiting. Profit pays 5:8."
+    },
+    {
+      "id": "craps.lose.6",
+      "family": "Lose",
+      "label": "Place to Lose 6",
+      "ratio": "4:5",
+      "limit": 500000,
+      "multi_roll": true,
+      "line": false,
+      "explanation": "Roll 7 before 6. Other numbers leave the wager waiting. Profit pays 4:5."
+    },
+    {
+      "id": "craps.lose.8",
+      "family": "Lose",
+      "label": "Place to Lose 8",
+      "ratio": "4:5",
+      "limit": 500000,
+      "multi_roll": true,
+      "line": false,
+      "explanation": "Roll 7 before 8. Other numbers leave the wager waiting. Profit pays 4:5."
+    },
+    {
+      "id": "craps.lose.9",
+      "family": "Lose",
+      "label": "Place to Lose 9",
+      "ratio": "5:8",
+      "limit": 500000,
+      "multi_roll": true,
+      "line": false,
+      "explanation": "Roll 7 before 9. Other numbers leave the wager waiting. Profit pays 5:8."
+    },
+    {
+      "id": "craps.lose.10",
+      "family": "Lose",
+      "label": "Place to Lose 10",
+      "ratio": "5:11",
+      "limit": 500000,
+      "multi_roll": true,
+      "line": false,
+      "explanation": "Roll 7 before 10. Other numbers leave the wager waiting. Profit pays 5:11."
+    },
+    {
+      "id": "craps.hardway.4",
+      "family": "Hard",
+      "label": "Hard 4",
+      "ratio": "7:1",
+      "limit": 100000,
+      "multi_roll": true,
+      "line": false,
+      "explanation": "Roll 2 + 2 before an easy 4 or any 7. Other rolls leave it waiting."
+    },
+    {
+      "id": "craps.hardway.6",
+      "family": "Hard",
+      "label": "Hard 6",
+      "ratio": "9:1",
+      "limit": 100000,
+      "multi_roll": true,
+      "line": false,
+      "explanation": "Roll 3 + 3 before an easy 6 or any 7. Other rolls leave it waiting."
+    },
+    {
+      "id": "craps.hardway.8",
+      "family": "Hard",
+      "label": "Hard 8",
+      "ratio": "9:1",
+      "limit": 100000,
+      "multi_roll": true,
+      "line": false,
+      "explanation": "Roll 4 + 4 before an easy 8 or any 7. Other rolls leave it waiting."
+    },
+    {
+      "id": "craps.hardway.10",
+      "family": "Hard",
+      "label": "Hard 10",
+      "ratio": "7:1",
+      "limit": 100000,
+      "multi_roll": true,
+      "line": false,
+      "explanation": "Roll 5 + 5 before an easy 10 or any 7. Other rolls leave it waiting."
+    },
+    {
+      "id": "craps.seven",
+      "family": "Seven",
+      "label": "Seven",
+      "ratio": "4:1",
+      "limit": 100000,
+      "multi_roll": false,
+      "line": false,
+      "explanation": "One roll. Any total of 7 wins at 4:1; every other total loses."
+    },
+    {
+      "id": "craps.craps",
+      "family": "Craps",
+      "label": "Craps",
+      "ratio": "7:1",
+      "limit": 100000,
+      "multi_roll": false,
+      "line": false,
+      "explanation": "One roll. 2/3/12 wins at 7:1; every other total loses."
+    },
+    {
+      "id": "craps.two",
+      "family": "Two",
+      "label": "Crap 2",
+      "ratio": "30:1",
+      "limit": 50000,
+      "multi_roll": false,
+      "line": false,
+      "explanation": "One roll. 1 + 1 wins at 30:1."
+    },
+    {
+      "id": "craps.three",
+      "family": "Three",
+      "label": "Crap 3",
+      "ratio": "15:1",
+      "limit": 50000,
+      "multi_roll": false,
+      "line": false,
+      "explanation": "One roll. A total of 3 wins at 15:1."
+    },
+    {
+      "id": "craps.eleven",
+      "family": "Eleven",
+      "label": "Eleven",
+      "ratio": "15:1",
+      "limit": 50000,
+      "multi_roll": false,
+      "line": false,
+      "explanation": "One roll. A total of 11 wins at 15:1."
+    },
+    {
+      "id": "craps.twelve",
+      "family": "Twelve",
+      "label": "Crap 12",
+      "ratio": "30:1",
+      "limit": 50000,
+      "multi_roll": false,
+      "line": false,
+      "explanation": "One roll. 6 + 6 wins at 30:1."
+    },
+    {
+      "id": "craps.ce",
+      "family": "Ce",
+      "label": "C · E",
+      "ratio": "C 3:1 · E 7:1",
+      "limit": 100000,
+      "multi_roll": false,
+      "line": false,
+      "explanation": "One roll. 2/3/12 pays 3:1 on the combined stake; 11 pays 7:1. Everything else loses."
+    }
+  ],
+  "templates": [
+    {
+      "kind": "contract",
+      "pattern": "craps.pass",
+      "from": "craps.pass",
+      "description": "An established Pass Line keeps its ID; its point is the table's point"
+    },
+    {
+      "kind": "contract",
+      "pattern": "craps.dont-pass",
+      "from": "craps.dont-pass",
+      "description": "An established Don't Pass keeps its ID; its point is the table's point"
+    },
+    {
+      "kind": "contract",
+      "pattern": "craps.come.{point}",
+      "from": "craps.come",
+      "description": "A Come bet that travelled to {point}"
+    },
+    {
+      "kind": "contract",
+      "pattern": "craps.dont-come.{point}",
+      "from": "craps.dont-come",
+      "description": "A Don't Come bet that travelled to {point}"
+    },
+    {
+      "kind": "contract",
+      "pattern": "craps.come.{point}.{ordinal}",
+      "from": "craps.come",
+      "description": "A further Come contract on {point} (2, 3 …, by acceptance order)"
+    },
+    {
+      "kind": "contract",
+      "pattern": "craps.dont-come.{point}.{ordinal}",
+      "from": "craps.dont-come",
+      "description": "A further Don't Come contract on {point} (2, 3 …, by acceptance order)"
+    },
+    {
+      "kind": "odds",
+      "pattern": "{contract}.odds",
+      "from": "{contract}",
+      "description": "Take odds behind a light contract, lay odds behind a dark one, up to 1x its stake"
+    }
+  ],
+  "bundles": [
+    {
+      "id": "craps.total.2",
+      "total": 2,
+      "label": "Bet the 2",
+      "explanation": "One chip on every spot that wins when a 2 rolls, placed as one edit (all or nothing; one Undo takes it back)"
+    },
+    {
+      "id": "craps.total.3",
+      "total": 3,
+      "label": "Bet the 3",
+      "explanation": "One chip on every spot that wins when a 3 rolls, placed as one edit (all or nothing; one Undo takes it back)"
+    },
+    {
+      "id": "craps.total.4",
+      "total": 4,
+      "label": "Bet the 4",
+      "explanation": "One chip on every spot that wins when a 4 rolls, placed as one edit (all or nothing; one Undo takes it back)"
+    },
+    {
+      "id": "craps.total.5",
+      "total": 5,
+      "label": "Bet the 5",
+      "explanation": "One chip on every spot that wins when a 5 rolls, placed as one edit (all or nothing; one Undo takes it back)"
+    },
+    {
+      "id": "craps.total.6",
+      "total": 6,
+      "label": "Bet the 6",
+      "explanation": "One chip on every spot that wins when a 6 rolls, placed as one edit (all or nothing; one Undo takes it back)"
+    },
+    {
+      "id": "craps.total.7",
+      "total": 7,
+      "label": "Bet the 7",
+      "explanation": "One chip on every spot that wins when a 7 rolls, placed as one edit (all or nothing; one Undo takes it back)"
+    },
+    {
+      "id": "craps.total.8",
+      "total": 8,
+      "label": "Bet the 8",
+      "explanation": "One chip on every spot that wins when a 8 rolls, placed as one edit (all or nothing; one Undo takes it back)"
+    },
+    {
+      "id": "craps.total.9",
+      "total": 9,
+      "label": "Bet the 9",
+      "explanation": "One chip on every spot that wins when a 9 rolls, placed as one edit (all or nothing; one Undo takes it back)"
+    },
+    {
+      "id": "craps.total.10",
+      "total": 10,
+      "label": "Bet the 10",
+      "explanation": "One chip on every spot that wins when a 10 rolls, placed as one edit (all or nothing; one Undo takes it back)"
+    },
+    {
+      "id": "craps.total.11",
+      "total": 11,
+      "label": "Bet the 11",
+      "explanation": "One chip on every spot that wins when a 11 rolls, placed as one edit (all or nothing; one Undo takes it back)"
+    },
+    {
+      "id": "craps.total.12",
+      "total": 12,
+      "label": "Bet the 12",
+      "explanation": "One chip on every spot that wins when a 12 rolls, placed as one edit (all or nothing; one Undo takes it back)"
+    }
+  ]
+}

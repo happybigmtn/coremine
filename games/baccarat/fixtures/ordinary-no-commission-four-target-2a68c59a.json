@@ -1,0 +1,209 @@
+{
+  "schema_version": 2,
+  "game_id": "baccarat",
+  "fixture_id": "baccarat.no-commission.G.four-target.player-natural-win.normal-demo",
+  "observation_mode": "normal-demo",
+  "configuration": "no-commission",
+  "source_build": "rngbaccara.regular.2a68c59a",
+  "source_sha256": "ac5702bb091187b9281c1e4d01a9d32f3d32e35a98a559483b25c29d5acf7b18",
+  "initial_balance_cents": 100000,
+  "initial_round_number": 4,
+  "fresh_round": {
+    "initial": 4,
+    "final": 5
+  },
+  "shoe_name": "G",
+  "shoe_cards_before": 387,
+  "shoe_cards_after": 383,
+  "shoe_count_provenance": "Both counts literal GameSetup/GameResult; historical four hands are not reconstructed",
+  "betting_policy": {
+    "limits": {
+      "EitherPair": [
+        100,
+        250000
+      ],
+      "Player": [
+        100,
+        1000000
+      ],
+      "PerfectPair": [
+        50,
+        10000
+      ],
+      "BankerBonus": [
+        50,
+        50000
+      ],
+      "PlayerPair": [
+        100,
+        250000
+      ],
+      "BankerPair": [
+        100,
+        250000
+      ],
+      "SuperSix": [
+        50,
+        25000
+      ],
+      "PlayerBonus": [
+        50,
+        50000
+      ],
+      "Banker": [
+        100,
+        1000000
+      ],
+      "Tie": [
+        100,
+        250000
+      ]
+    },
+    "coefficients": {
+      "PerfectPair": [
+        1,
+        2
+      ],
+      "BankerBonus": [
+        1,
+        2
+      ],
+      "SuperSix": [
+        1,
+        2
+      ],
+      "PlayerBonus": [
+        1,
+        2
+      ]
+    }
+  },
+  "placements": [
+    {
+      "target_id": "banker",
+      "requested_cents": 2500,
+      "effective_cents": 2500,
+      "balance_cents": 97500,
+      "active_cents": 2500
+    },
+    {
+      "target_id": "player",
+      "requested_cents": 100,
+      "effective_cents": 100,
+      "balance_cents": 97400,
+      "active_cents": 2600
+    },
+    {
+      "target_id": "tie",
+      "requested_cents": 100,
+      "effective_cents": 100,
+      "balance_cents": 97300,
+      "active_cents": 2700
+    },
+    {
+      "target_id": "super-six",
+      "requested_cents": 100,
+      "effective_cents": 100,
+      "balance_cents": 97200,
+      "active_cents": 2800
+    }
+  ],
+  "after_place": {
+    "balance_cents": 97200,
+    "active_cents": 2800
+  },
+  "after_submit": {
+    "balance_cents": 97200,
+    "active_cents": 2800
+  },
+  "submitted_bets": [
+    {
+      "target_id": "banker",
+      "stake_cents": 2500
+    },
+    {
+      "target_id": "player",
+      "stake_cents": 100
+    },
+    {
+      "target_id": "tie",
+      "stake_cents": 100
+    },
+    {
+      "target_id": "super-six",
+      "stake_cents": 100
+    }
+  ],
+  "hand": {
+    "player": [
+      {
+        "rank": 11,
+        "suit": 2
+      },
+      {
+        "rank": 9,
+        "suit": 0
+      }
+    ],
+    "banker": [
+      {
+        "rank": 5,
+        "suit": 1
+      },
+      {
+        "rank": 1,
+        "suit": 0
+      }
+    ],
+    "winner": "Player",
+    "natural": true
+  },
+  "wager_settlements": [
+    {
+      "target_id": "banker",
+      "stake_cents": 2500,
+      "gross_cents": 0,
+      "net_cents": -2500
+    },
+    {
+      "target_id": "player",
+      "stake_cents": 100,
+      "gross_cents": 200,
+      "net_cents": 100
+    },
+    {
+      "target_id": "tie",
+      "stake_cents": 100,
+      "gross_cents": 0,
+      "net_cents": -100
+    },
+    {
+      "target_id": "super-six",
+      "stake_cents": 100,
+      "gross_cents": 0,
+      "net_cents": -100
+    }
+  ],
+  "settlement": {
+    "gross_cents": 200,
+    "net_cents": -2600,
+    "balance_cents": 97400,
+    "active_cents": 0
+  },
+  "restored_controls": [
+    "REBET",
+    "UNDO"
+  ],
+  "denomination_uncertainty": "Post-wager telemetry1 versus selected25 visual. Native grammar explicitly selects1 for follow-up wagers; no denomination-reset parity claim.",
+  "source_footer": "LAST WIN2 after credit is gross return, not active principal; GameResult balance972 is pre-credit",
+  "ordinary_continuation": {
+    "repeat": {
+      "balance_cents": 94600,
+      "active_cents": 2800
+    },
+    "undo": {
+      "balance_cents": 97400,
+      "active_cents": 0
+    }
+  }
+}

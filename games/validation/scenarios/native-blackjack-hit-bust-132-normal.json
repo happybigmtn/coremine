@@ -1,0 +1,83 @@
+{
+  "executable": "/home/r/Coding/Evolution/target/debug/evolution-terminal",
+  "arguments": [
+    "--replay",
+    "games/blackjack/fixtures/ordinary-hit-bust-16070952.json",
+    "--theme",
+    "casino"
+  ],
+  "working_directory": "/home/r/Coding/Evolution",
+  "environment": {
+    "TERM": "xterm-256color",
+    "COLORTERM": "truecolor",
+    "XDG_CONFIG_HOME": "/home/r/Coding/Evolution/research/evidence/terminal/blackjack-hit-bust-v1/config",
+    "NO_COLOR": ""
+  },
+  "terminal": {
+    "columns": 132,
+    "rows": 40,
+    "scrollback": 100
+  },
+  "events": [
+    {
+      "at_ms": 250,
+      "type": "input",
+      "data": "bm3\r"
+    },
+    {
+      "at_ms": 900,
+      "type": "input",
+      "data": " "
+    },
+    {
+      "at_ms": 2850,
+      "type": "input",
+      "data": "c"
+    },
+    {
+      "at_ms": 3000,
+      "type": "input",
+      "data": "b"
+    },
+    {
+      "at_ms": 3200,
+      "type": "input",
+      "data": "h"
+    },
+    {
+      "at_ms": 3500,
+      "type": "input",
+      "data": "\r"
+    },
+    {
+      "at_ms": 6800,
+      "type": "input",
+      "data": "r"
+    },
+    {
+      "at_ms": 7300,
+      "type": "input",
+      "data": "u"
+    },
+    {
+      "at_ms": 7800,
+      "type": "input",
+      "data": " "
+    },
+    {
+      "at_ms": 8400,
+      "type": "input",
+      "data": "q"
+    }
+  ],
+  "timeout_ms": 16000,
+  "idle_timeout_ms": 16000,
+  "settle_ms": 150,
+  "limits": {
+    "output_bytes": 30000000,
+    "files": 100,
+    "file_bytes": 1000000,
+    "processes": 100,
+    "filesystem_depth": 2
+  }
+}

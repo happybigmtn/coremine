@@ -1,0 +1,35 @@
+{
+  "game_id": "dragon-tiger",
+  "source_frozen": true,
+  "status": "Parent reports all nine named Dragon Tiger tests and host cross-game keyboard journeys passed. Final packaged parity remains pending.",
+  "files": [
+    {
+      "path": "src/dragon_tiger/mod.rs",
+      "sha256": "1ed77042a7fbf518837e1da4abb678ad6c4be26eb105ba65c29c9062f47f5ee8"
+    },
+    {
+      "path": "src/dragon_tiger/rules.rs",
+      "sha256": "885d4a4ce41bf6621ad67edb117444e035f363c6558db9505bed14c1888571fc"
+    },
+    {
+      "path": "src/dragon_tiger/app.rs",
+      "sha256": "e85d437eec9e6a2fb1fece04195d4a1b06163b770c0a528a62e020b47ab98380"
+    },
+    {
+      "path": "src/dragon_tiger/ui.rs",
+      "sha256": "d9c311980837400e8fc94196102f581110600d411c511a6487384e949dd541bb"
+    },
+    {
+      "path": "/tmp/edge-dragon-tiger-tests.rs",
+      "sha256": "511b9e6633186c0bfb9745d13ad0688ef5d6ceccd5cc7b08660dc6fff7ca1911"
+    }
+  ],
+  "result_source": "Root integration message; Duration conversion, EffectManager reset and Bet.max reference diagnostics fixed by root.",
+  "integrated_source_sha256": {
+    "src/dragon_tiger/app.rs": "e85d437eec9e6a2fb1fece04195d4a1b06163b770c0a528a62e020b47ab98380",
+    "src/dragon_tiger/mod.rs": "1ed77042a7fbf518837e1da4abb678ad6c4be26eb105ba65c29c9062f47f5ee8",
+    "src/dragon_tiger/rules.rs": "885d4a4ce41bf6621ad67edb117444e035f363c6558db9505bed14c1888571fc",
+    "src/dragon_tiger/ui.rs": "d9c311980837400e8fc94196102f581110600d411c511a6487384e949dd541bb"
+  },
+  "integrated_test_sha256": "511b9e6633186c0bfb9745d13ad0688ef5d6ceccd5cc7b08660dc6fff7ca1911"
+}

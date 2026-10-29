@@ -1,0 +1,32 @@
+   Compiling getrandom v0.3.4
+   Compiling rustix v1.1.5
+   Compiling tempfile v3.27.0
+   Compiling rusty-fork v0.3.1
+   Compiling proptest v1.12.0
+   Compiling edge-math v0.1.0 (/home/r/Coding/Evolution-wt/t34/crates/edge-math)
+error[E0599]: no method named `cumulant_fixed_up` found for struct `Law<'a>` in the current scope
+  --> crates/edge-math/tests/law.rs:95:50
+   |
+95 |     let actual = Law::new(&outcomes, 2).unwrap().cumulant_fixed_up(rate).unwrap().raw();
+   |                                                  ^^^^^^^^^^^^^^^^^
+   |
+help: there is a method `cumulant_up` with a similar name
+   |
+95 -     let actual = Law::new(&outcomes, 2).unwrap().cumulant_fixed_up(rate).unwrap().raw();
+95 +     let actual = Law::new(&outcomes, 2).unwrap().cumulant_up(rate).unwrap().raw();
+   |
+
+error[E0599]: no method named `cumulant_fixed_up` found for struct `Law<'a>` in the current scope
+   --> crates/edge-math/tests/law.rs:103:38
+    |
+103 |         Law::new(&fixed, 2).unwrap().cumulant_fixed_up(rate));
+    |                                      ^^^^^^^^^^^^^^^^^
+    |
+help: there is a method `cumulant_up` with a similar name
+    |
+103 -         Law::new(&fixed, 2).unwrap().cumulant_fixed_up(rate));
+103 +         Law::new(&fixed, 2).unwrap().cumulant_up(rate));
+    |
+
+For more information about this error, try `rustc --explain E0599`.
+error: could not compile `edge-math` (test "law") due to 2 previous errors

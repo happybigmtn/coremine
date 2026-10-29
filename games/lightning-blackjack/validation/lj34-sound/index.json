@@ -1,0 +1,65 @@
+{
+  "ticket": "LJ-34",
+  "date": "2026-10-23",
+  "status": "in-review: acceptance met on the package-side arrival fix; Codex's earlier failing runs superseded below",
+  "production_source_commit": "d43803446b1387e8b878561671f3b491f4fc95dc",
+  "design": "Every stage's beats start ARRIVAL = 6 frames (100 ms) after its reply lands (planner.ts `arrive`); sound and visual share beats; no shared-file change.",
+  "table_server_sha256": "f8c94daee2c617094172ce9c59b080e0a59ae230ca43f1dfa0f8e9cf460b472f",
+  "cargo_lock_sha256": "0c8c4b393d7d9ef406cef42ad810e48de9da78b231dc9a76704a834d8344e193",
+  "web_manifest_sha256": "d3762ebb2c914dbf265fa4e42214110d3e04205f508b849560e2d8b16ae7f01a",
+  "dep_info_source_root": "~/Projects/edge-worktrees/lightning-blackjack-LJ-34",
+  "environment": {
+    "CARGO_BUILD_JOBS": "3",
+    "CARGO_TARGET_DIR": "~/.cache/edge-targets/lightning-blackjack/LJ-34",
+    "TMPDIR": "~/.cache/edge-tmp",
+    "priority": "nice -n 15 ionice -c3",
+    "scene": "flat (sound, regression); gpu (table3d)",
+    "size": [
+      1440,
+      900
+    ]
+  },
+  "results": {
+    "web_units": "2126 passed (174 files) before the 100 ms arrival; package units 238 passed after; full suite rerun recorded in the ticket",
+    "typecheck": "pass",
+    "web_build": "pass",
+    "zero_stage_units": "sound-lifecycle.test.ts: first frame 0, 8, 30 and 90 ms after the reply, the Stand handed ahead to its beat and played, never canceled",
+    "zero_stage_browser": "pass (audio-zero-stand.json, error 0.00 ms)",
+    "browser_mcp_parity": "pass (theme.journey.ts, parity-theme.log)",
+    "regression_journeys": "cadence, turbo, reveal-check, decisions, hand, flat: 40 passed (regression-run1.log); table3d (gpu) 1 passed (table3d.log)"
+  },
+  "timing": [
+    {
+      "rate": "normal",
+      "log": "audio-normal.json",
+      "plays_checked": 79,
+      "max_error_ms": 9.9,
+      "drops_after_unlock": 0,
+      "journey_passed": true
+    },
+    {
+      "rate": "turbo (served Fast)",
+      "log": "audio-turbo.json",
+      "plays_checked": 83,
+      "max_error_ms": 0,
+      "drops_after_unlock": 0,
+      "journey_passed": true
+    },
+    {
+      "rate": "normal, reduced motion",
+      "log": "audio-reduced.json",
+      "plays_checked": 81,
+      "max_error_ms": 0,
+      "drops_after_unlock": 0,
+      "journey_passed": true
+    }
+  ],
+  "superseded": {
+    "journey-zero-red.log": "red before the fix (retained)",
+    "zero-stage-red.log": "unit red before the fix (retained)",
+    "package-unit-final.log": "Codex partial run",
+    "parity.log": "Codex parity run at d0d8246de"
+  },
+  "screenshots": "research/evidence/lightning-blackjack-LJ-34/{discharge-normal,discharge-reduced,settings-mix}-1440x900-flat.png (uncommitted, unchanged visuals)",
+  "qualification": "Local browser regression evidence only. No full-game visual acceptance or executable promotion claimed. No reference motion comparison (Evolution demo refuses this jurisdiction)."
+}

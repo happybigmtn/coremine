@@ -1,0 +1,58 @@
+{
+  "schema_version": 1,
+  "game_id": "lightning-baccarat",
+  "title": "First Person Lightning Baccarat",
+  "entry_url": "https://games.evolution.com/first-person/first-person-lightning-baccarat/",
+  "capture_date": "2026-10-12",
+  "variant_id": "lightning-baccarat.usd-commission-A",
+  "table_id": "rnglbaccarat0001",
+  "server_build": "14.20260907.160426-98c165e0",
+  "frontend_build": "6.20261012.93456.66318-20b8384611-r2",
+  "primary_sha256": "b59d235ba964139672159e2435fa9c20feed54156b999283870fba37f74b1cbb",
+  "locale": "en",
+  "jurisdiction": "Authorized ordinary freeplay available in actual browser; no location spoofing",
+  "currency": "USD",
+  "integer_money_scale": 100,
+  "initial_balance_cents": 100000,
+  "initial_shoe_round": 22,
+  "initial_cards_left": 298,
+  "bet_roster": [
+    "player",
+    "banker",
+    "tie",
+    "player_pair",
+    "banker_pair"
+  ],
+  "denominations_cents": [
+    100,
+    200,
+    500,
+    2500,
+    10000,
+    50000,
+    100000
+  ],
+  "denomination_evidence": "Help shows six denominations; passive CLIENT_BET_CHIP identifies full seven-chip roster, seventh unaffordable at initialbalance",
+  "fee_percent": 20,
+  "coverage_inheritance": "none",
+  "states": {
+    "capture": "partial: three fresh mixed rounds; unmatched, winningKC8x, losing-lightning matched",
+    "specification": "partial: evidence-linked core and explicit open branches",
+    "terminal": "playable vertical slice; nine external rustc tests passed, packaged host/PTY pending",
+    "engine_integration": "deferred until all eleven reference clients; no PaperRNG changes"
+  },
+  "omissions": [
+    "Full roads/probes",
+    "Interactive shuffle/cut/skip",
+    "Freehand batch threshold/face-down",
+    "History/settings/recovery",
+    "Ordinary Tie pushes and winningPair/Player branches",
+    "Cap allocation",
+    "Increment clipping at limits"
+  ],
+  "synthetic_probabilities": "Uniform local selection/count/value is a declared adaptation; original RNG distribution unrecovered",
+  "browser": "Dedicated Chromium151 headless,9332; normalmotion, serviceworkersallowed, SwiftShader; baseline timing not assumed production hardware",
+  "rea_installed": "6.2.0",
+  "rea_source_docs": "6.4.0 bb266226707135ad9f181e6c3afd6af0ef62fb22",
+  "campaign_bound": "One complete five-target mixedbook plus two decision-changing followups; stops after Banker8x proof"
+}

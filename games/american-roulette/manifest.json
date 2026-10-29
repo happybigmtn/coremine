@@ -1,0 +1,62 @@
+{
+  "schema_version": 1,
+  "game_id": "american-roulette",
+  "title": "First Person American Roulette",
+  "entry_url": "https://games.evolution.com/first-person/first-person-american-roulette/",
+  "variants": [
+    {
+      "variant_id": "american-roulette.USD.14.20260930.071017-2fbb562b",
+      "capture": "partial: independent00/mixed0-17-Red losses and Red-Black mixedwin; continuousNormal motion; advanced gaps",
+      "specification": "partial evidence-linked; advanced journeys open",
+      "terminal": "implemented bounded client; ordinary fixture-bound native tests linked in coverage/public-projections; full fidelity partial; exact candidate and PTY/process admission in ../validation/index.json",
+      "engine_integration": "not-started",
+      "roster_state": "159 own American source targets;5 independentlyplaced, 10 targetplacement/outcome rows closed",
+      "chip_cents": [
+        10,
+        50,
+        100,
+        500,
+        2500,
+        10000,
+        50000
+      ],
+      "rules_authority": "own GameSetup/help plus own actualCDN American mapping",
+      "rng_authority": "local uniform demonstration, captured server RNG undiscovered"
+    },
+    {
+      "variant_id": "american-roulette.USD.14.20260930.071017-2fbb562b.a08ff2c9",
+      "main_source_sha256": "35474f95ce7a87192a1954435b38749b613a83a3f142d0b54e7238d2314878c3",
+      "coverage_ledger": "coverage-a08ff2c9.json",
+      "capture": "partial full game: one qualified ordinary two-round Neighbours17/canvasRebet loss journey, exact wallets/fresh results/restored controls; other targets/configurations open",
+      "specification": "Canvas Rebet reserve vs separate Spin, flat continuous wallet/book transitions and target-local cue translation mapped; other controls/cadence open",
+      "terminal": "schema3 continuous source-linked two-round replay and visible accepted/restored target cues admitted in194tests/92processes/682renderedchecks/48PTY; four actual colored-cue readbacks; full fidelity open",
+      "engine_integration": "not-started",
+      "chip_cents": [
+        10,
+        50,
+        100,
+        500,
+        2500,
+        10000,
+        50000
+      ],
+      "coverage_inheritance": "none; historical eleven closures do not transfer",
+      "bet_targets": 159,
+      "neighbour_centre_actions": 38,
+      "neighbour_count_values": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+      ]
+    }
+  ],
+  "coverage_inheritance": "none; configuration and variant require independent witnesses",
+  "scope_reference": "../../REA.md"
+}

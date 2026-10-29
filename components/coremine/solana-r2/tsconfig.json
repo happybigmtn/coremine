@@ -1,0 +1,14 @@
+// Strict checking covers generated Anchor types and the offchain client; tsx runs tests.
+{
+  "compilerOptions": {
+    "target": "ES2023",
+    "module": "NodeNext",
+    "moduleResolution": "NodeNext",
+    "strict": true,
+    "noEmit": true,
+    "skipLibCheck": true,
+    "resolveJsonModule": true,
+    "types": ["node"]
+  },
+  "include": ["client/**/*.ts", "tests/**/*.ts", "tools/**/*.ts", "idl/coremine.ts"]
+}

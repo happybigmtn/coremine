@@ -1,0 +1,220 @@
+{
+  "reviewer": "adversarial",
+  "candidate": {
+    "record": "research/evidence/terminal/suite-catalog-v6/candidate-before.json",
+    "named_tests": 129,
+    "source_and_tests_digest": "ac87ccd53e6bc8bb619e655dcbfa433a035c61ed6ec61cb65051150c6672d739",
+    "binary_sha256": "32cda6a4508dc4665038c07e67d25f352760ca3b8308bb258f0bdd4fd5982825",
+    "reviewed_file_sha256": {
+      "src/shell.rs": "22acfe349ba8ec726e0d12cf3c6967f33d5370024e177eaa58dbbedf33e34b3d",
+      "src/casino.rs": "39978e711bb3c48e434b7ed63fa61482c724380852adde34645a3e435c6e8308",
+      "src/preferences.rs": "459f9a63e05144b88266285b9fef73010a757fd9a924c9fa4a8b25e56dbc016a",
+      "src/presentation.rs": "9d0d10faeef1abc5fd3bea83e1b373decf9ce80ea2b8412179b4dbb3e819ddcb",
+      "src/main.rs": "57cde2cfb22d67bd5cc96c6fb759770c67ec5543226e2f88094a8361a7c88c00",
+      "src/boosted_baccarat/app.rs": "6ee0ab2a22da3cf81bb841185c0155c3be06415147f8c13c643d231ac15d316f",
+      "src/boosted_baccarat/rules.rs": "07c7d58e2abd0520795c6a8b7ad184289c69328788b161c44da9ee664e80dde8",
+      "src/boosted_baccarat/ui.rs": "9abb7dfd13eb10190658a00036eaab45be74fe2a497d268b7efe016aa42ae719",
+      "src/lightning_baccarat/app.rs": "85e672d722094748a0fe4275b554ad94562117413a5fd1b835600dffc403aabf",
+      "src/lightning_baccarat/rules.rs": "bdba50906e633f6c7794a8ce064eb6a2c87f1cdcbad7ca9d14d42617e215b070",
+      "src/golden_wealth_baccarat/app.rs": "dc41224fd16aeb51dcc023b046c3eeee7a4abd2b11f2058f64dfd6621d51ed15",
+      "src/golden_wealth_baccarat/rules.rs": "2c8fb9d4d3d1be68d3241b044c073409247493d7092a6d3f1153fd6aafac1d0d",
+      "src/app.rs": "b56e33ce574679dfeb000d344feb81351b4cf1e85e1c5c414c2d3c9f7a0d414b",
+      "src/capture.rs": "3709f375a51c5e9d0ddabe7b3c18b876d1b49436d9021ec3413a2bf8248c2994",
+      "src/demo.rs": "86372b7a117c817daf78010504fb8385a976d4dc52cd0f4372f45bf721e9a675",
+      "tests/casino.rs": "0beb9b3e4ccd01e9f097f636acccb5623b7af7a0ec8fb447f84b96da1506a7c3",
+      "tests/lightning_baccarat.rs": "bec601254ee4e77fb2163c18fe770e851a9c2fa448c4565fe2cb4d4690eb4da5",
+      "tests/golden_wealth_baccarat.rs": "0a0796c128f2c1e704918c8462e4b37816899a21f99e7e881da175e37ba0b18c"
+    },
+    "reviewed_files_match_record": true,
+    "changed_reviewed_files": [],
+    "qualification": "Current reviewed source snapshot matches the latest retained129-test build-input record when reviewed. Packaged process admission remains pending; no interim suite6 process campaign is claimed.",
+    "git_sha": null
+  },
+  "scope": "Read-only global host/event clock, theme persistence and boosted Baccarat replay/public projections. Optional schema2 Craps constructor/guard read. No Cargo or runtime campaign executed by this reviewer; final root packaged admission remains independent.",
+  "findings": [],
+  "residual_risks": [
+    {
+      "area": "Malformed boosted replay validation",
+      "scenario": "A caller-supplied replay JSON uses a Player stake of i64::MAX. validate_for computes stake + fee and sums before settle_book validates limits. Debug overflow can panic rather than returning the expected validation error. Legal fixture arithmetic is bounded; this is a malformed local-input resilience risk, not a production funds exploit.",
+      "locations": [
+        "src/boosted_baccarat/app.rs:42",
+        "src/boosted_baccarat/rules.rs:185"
+      ]
+    },
+    {
+      "area": "Unobserved boosted payout cap",
+      "scenario": "The shared settlement rejects aggregate profit above the policy cap and retains a locked pending hand. This is an explicit guarded boundary, not completed native parity; no allocation or refund recovery witness closes it.",
+      "locations": [
+        "src/boosted_baccarat/rules.rs:245",
+        "src/boosted_baccarat/app.rs:365"
+      ]
+    },
+    {
+      "area": "Preference durability",
+      "scenario": "Themes save on clean terminal exit using a temporary file and rename. Forced termination before exit does not commit the latest selection; crash durability/fsync and simultaneous-process precedence are not qualified. This does not affect game accounting.",
+      "locations": [
+        "src/main.rs:244",
+        "src/preferences.rs:27"
+      ]
+    },
+    {
+      "scope": "schema2 held-contract replay",
+      "detail": "Recorded held-state constructor accepts odds above the current UI1x cap. Admitted schema2 witness has0initialodds; other externally supplied initial-odds fixtures remain unqualified. Tracked in local issue02."
+    }
+  ],
+  "checked_no_new_regression": [
+    "Only the active session ticks; visible selector/theme menus pause state ticks. Global menus intercept input, and held Enter/F1/F3 repeats are suppressed.",
+    "Boosted replay checks game identity and original book/debit, prevents random fallback and second-round execution, and now increments consumed-card count exactly once.",
+    "Lightning and Golden policies preserve independent identity-count/value restrictions and chip/limit data; ordinary KC8\u00d7 gross895 and Golden6D3\u00d7 gross395 retain multiplied profit plus95% principal.",
+    "Public card, selected identity, visible total, multiplier and winner presentation use public projections; no new future-state leak was found in those paths.",
+    "Craps schema2 constructor validates nonnegative balance, legal unique wager IDs, line contracts, own points and bounded odds. Replay guard checks held point/stake/odds plus whole-book balance/count/settings. No concrete ordinary UI bypass was found in the bounded read."
+  ],
+  "testing_gaps": [
+    {
+      "gap": "Whole terminal pause/resume effect journey",
+      "status": "Source correction and focused return/state assertions reviewed; actual current packaged blocked-output/visual journey not executed by this reviewer",
+      "proposed_test": "Qualify normal and slow-terminal global-modal pause/resume through the packaged host; state, revealed information and existing effect progress should retain their intended ownership."
+    },
+    {
+      "gap": "CLI override followed by same-theme explicit commit and real restart",
+      "status": "Explicit commit flag covered by focused regression; persistence save path source-reviewed; exact private-XDG override/restart journey not executed by this reviewer",
+      "proposed_test": "Persist Midnight, launch --theme casino, explicitly F3-confirm Casino, quit and restart without override; verify Casino."
+    },
+    {
+      "gap": "Malformed boosted fixture numeric bounds",
+      "proposed_test": "Out-of-limit stakes, negative initial balances, extreme accounting fields and consumed-card overflow should return Err before arithmetic or replay mutation."
+    }
+  ],
+  "limitations": [
+    "Read-only fix review; no source edits, Cargo or new packaged runtime reproduction.",
+    "Root reports129 full named tests passed before its final current-candidate admission; this record does not claim packaged acceptance.",
+    "Original128-test candidate and original findings remain preserved under previous_review_candidate/resolved_findings.",
+    "Capture and specification remain independently partial; no full replica, economics or onchain gate is closed."
+  ],
+  "previous_review_candidate": {
+    "record": "research/evidence/terminal/suite-catalog-v5/candidate-before.json",
+    "named_tests": 128,
+    "source_and_tests_digest": "e996e1b4b1cadaa123f39365edae237bf47f1a19a23aa61f726bcf78ea5148d4",
+    "binary_sha256": "c804f199ce16809535345d8a1af9ea2a3fb8e171770f2999e2d3e8d39891f0db",
+    "reviewed_file_sha256": {
+      "src/shell.rs": "ac8358c5bd64e1eba64773109e37451de10e4658d994116c53a6172b7ca31aca",
+      "src/casino.rs": "0bf3f12323d476422d861e0158864a6917ae6311994c009e19bad41f88e4450f",
+      "src/preferences.rs": "459f9a63e05144b88266285b9fef73010a757fd9a924c9fa4a8b25e56dbc016a",
+      "src/presentation.rs": "9d0d10faeef1abc5fd3bea83e1b373decf9ce80ea2b8412179b4dbb3e819ddcb",
+      "src/main.rs": "6829015be9377d4b52282d938a130885b24e3df910c9b64c90c6cfa4e01b2056",
+      "src/boosted_baccarat/app.rs": "6ee0ab2a22da3cf81bb841185c0155c3be06415147f8c13c643d231ac15d316f",
+      "src/boosted_baccarat/rules.rs": "07c7d58e2abd0520795c6a8b7ad184289c69328788b161c44da9ee664e80dde8",
+      "src/boosted_baccarat/ui.rs": "9abb7dfd13eb10190658a00036eaab45be74fe2a497d268b7efe016aa42ae719",
+      "src/lightning_baccarat/app.rs": "85e672d722094748a0fe4275b554ad94562117413a5fd1b835600dffc403aabf",
+      "src/lightning_baccarat/rules.rs": "bdba50906e633f6c7794a8ce064eb6a2c87f1cdcbad7ca9d14d42617e215b070",
+      "src/golden_wealth_baccarat/app.rs": "dc41224fd16aeb51dcc023b046c3eeee7a4abd2b11f2058f64dfd6621d51ed15",
+      "src/golden_wealth_baccarat/rules.rs": "2c8fb9d4d3d1be68d3241b044c073409247493d7092a6d3f1153fd6aafac1d0d",
+      "src/app.rs": "b56e33ce574679dfeb000d344feb81351b4cf1e85e1c5c414c2d3c9f7a0d414b",
+      "src/capture.rs": "3709f375a51c5e9d0ddabe7b3c18b876d1b49436d9021ec3413a2bf8248c2994",
+      "src/demo.rs": "86372b7a117c817daf78010504fb8385a976d4dc52cd0f4372f45bf721e9a675",
+      "tests/casino.rs": "720e226f5bef31539db82727ffb0399e92984a92194016308d7afcb645b16ca1",
+      "tests/lightning_baccarat.rs": "bec601254ee4e77fb2163c18fe770e851a9c2fa448c4565fe2cb4d4690eb4da5",
+      "tests/golden_wealth_baccarat.rs": "0a0796c128f2c1e704918c8462e4b37816899a21f99e7e881da175e37ba0b18c"
+    },
+    "reviewed_files_match_candidate": true,
+    "changed_reviewed_files": [],
+    "git_sha": null
+  },
+  "review_result": "Both original P2 findings and the follow-up cosmetic pause-clock qualification are resolved in source. No unresolved money/state finding from this bounded review; current packaged admission remains separate.",
+  "resolved_findings": [
+    {
+      "id": "ADV-PAUSE-BOUNDARY",
+      "severity": "P2",
+      "confidence": 0.93,
+      "title": "Closing a paused menu charges the previous paused render interval to the resumed game",
+      "owner": "human",
+      "autofix_class": "advisory",
+      "locations": [
+        "src/shell.rs:55",
+        "src/shell.rs:60",
+        "src/shell.rs:66",
+        "src/casino.rs:200",
+        "src/casino.rs:263",
+        "src/casino.rs:292"
+      ],
+      "evidence": [
+        "Start a pending hand and open F1 selector or F3 theme menu; CasinoApp.tick correctly discards elapsed while the menu is open.",
+        "At the start of a paused shell iteration, previous is set before terminal.draw and event polling. A slow or blocked terminal write, process suspension, or ordinary poll interval then elapses while the menu remains open.",
+        "The eventual F1/Enter/Esc key closes that menu or selects a preserved pending session before the next iteration. No clock-baseline reset or transition epoch is recorded.",
+        "The next loop calculates elapsed from the pre-draw timestamp and forwards the entire interval to the now-active game. Normally this leaks at most one frame interval; a long blocked write or suspension can immediately expose future cards and settle the preserved hand despite no active presentation time."
+      ],
+      "impact": "Paused elapsed time can advance public reveal and local settlement on resume. Money arithmetic remains exact; the paused-session timing promise is violated at the shell/host boundary.",
+      "recommendation": "Invalidate the elapsed baseline on pause/resume and active-session transitions, or associate elapsed intervals with the host clock generation that owned them. Preserve ordinary active-game elapsed; do not blindly discard every keyboard interval.",
+      "status": "resolved-source-reviewed",
+      "resolution": {
+        "source": [
+          "src/shell.rs:69",
+          "src/shell.rs:79"
+        ],
+        "behavior": "The interval preceding input is ticked against the existing paused/session state before the event mutates focus. previous then resets to event_at, so the next state tick receives only post-event elapsed. State/reveal/settlement pause ownership is restored. Separate last_render avoids shortening ordinary effects when state ticks split around input.",
+        "focused_test": "tests/casino.rs::elapsed_before_resume_stays_with_paused_menu_and_theme_commit_is_explicit",
+        "test_scope": "Injects60seconds before Esc for both F1 and F3; verifies pending throw progress unchanged; verifies fresh100ms advances after resume.",
+        "result_authority": "Root reports named regression and129-test full suite passed; this reviewer ran no tests.",
+        "cosmetic_clock_followup": {
+          "behavior": "TerminalGame::presentation_paused exposes modal pause state; CasinoApp reports selector/theme pauses. dispatch_timed_event returns was_paused || is_paused. The shell resets last_render to event_at for such events, preventing the pre-resume paused frame interval from advancing effects in the next draw.",
+          "source": [
+            "src/shell.rs:25",
+            "src/shell.rs:73",
+            "src/shell.rs:86",
+            "src/casino.rs:202"
+          ],
+          "focused_assertion": "The existing named regression asserts dispatcher return for both F1 and F3 resume, in addition to unchanged throw progress.",
+          "status": "resolved-source-reviewed; current packaged effect journey remains independent"
+        }
+      }
+    },
+    {
+      "id": "ADV-THEME-CLI-COMMIT",
+      "severity": "P2",
+      "confidence": 0.99,
+      "title": "Explicitly confirming the CLI-selected theme does not replace a different saved preference",
+      "owner": "human",
+      "autofix_class": "advisory",
+      "locations": [
+        "src/main.rs:17",
+        "src/main.rs:35",
+        "src/main.rs:245",
+        "src/casino.rs:265",
+        "src/preferences.rs:19"
+      ],
+      "evidence": [
+        "A valid preference file contains Midnight. Launch the binary with --theme casino, so the startup local variable theme and app.theme both become Casino.",
+        "Open F3 and explicitly confirm Casino. The host assigns Casino and closes the chooser, but records no explicit-selection or dirty marker.",
+        "Quit cleanly. The main save guard only checks app.theme != theme, which is false. The saved Midnight preference is never replaced.",
+        "The next launch without --theme loads Midnight, reversing the explicitly confirmed chooser selection."
+      ],
+      "impact": "An explicit global preference selection fails to persist when it equals a CLI override but differs from the stored preference. Game state and money are unaffected.",
+      "recommendation": "Track an explicit committed theme selection or compare final theme with the originally loaded persisted value when deciding whether to save. Preserve cancellation semantics.",
+      "status": "resolved-source-reviewed",
+      "resolution": {
+        "source": [
+          "src/casino.rs:267",
+          "src/main.rs:245"
+        ],
+        "behavior": "Confirmed theme selection sets theme_committed. Clean exit saves when explicit commit is true even if final theme equals startup CLI override. Cancellation does not set the flag.",
+        "focused_test": "tests/casino.rs::elapsed_before_resume_stays_with_paused_menu_and_theme_commit_is_explicit",
+        "test_scope": "Confirms Casino while Casino already selected and asserts theme_committed becomes true; source save guard includes that flag.",
+        "result_authority": "Root reports named regression and129-test full suite passed; exact override/restart packaged journey remains independently pending."
+      }
+    }
+  ],
+  "packaged_admission": {
+    "index": "index.json",
+    "binary_sha256": "32cda6a4508dc4665038c07e67d25f352760ca3b8308bb258f0bdd4fd5982825",
+    "named_tests": 129,
+    "process_scenarios": 24,
+    "semantic_checks": 58,
+    "cleanup_cases": 48,
+    "scope": "captured and synthetic slices; full reference parity open"
+  },
+  "current_admitted_candidate": {
+    "source_and_tests_digest": "00fbaca55d8e5a45efb01b5dc479008c13bf14e2cd6347ee666a62b7014ec6dd",
+    "binary_sha256": "32cda6a4508dc4665038c07e67d25f352760ca3b8308bb258f0bdd4fd5982825",
+    "note": "Cargo manifest EOF whitespace normalized and Cargo revalidated; reviewed Rust sources and executing image unchanged."
+  }
+}

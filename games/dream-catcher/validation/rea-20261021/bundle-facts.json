@@ -1,0 +1,373 @@
+{
+ "bundle_dir_files": {
+  "commons.rng.c32885cc.js": {
+   "bytes": 2320126,
+   "sha256": "b249e4d171862dab8a117db22da50c49ff9bae17098ff6ecda78ec60735e370c"
+  },
+  "ecasOptions.json": {
+   "bytes": 115717,
+   "sha256": "037ad229e7ca203a6b0bc654d8c8c456f25d705964a1821dd7a882d6f2453050"
+  },
+  "rngdc.branding.standard.2978441f.js": {
+   "bytes": 226733,
+   "sha256": "d43e8c220421ccf7a53e947490d8e77e7668c7039d4b0419061485375db3f2e4"
+  },
+  "rngmoneywh.horizon.a6d78ca3.js": {
+   "bytes": 698347,
+   "sha256": "a65615f6f449d5fb6b1334c2d335b12d658ccf06961431f8e8e26719efbcf495"
+  }
+ },
+ "facts": [
+  {
+   "fact": "camera.platform_params",
+   "file": "rngdc.branding.standard.2978441f.js",
+   "sha256": "d43e8c220421ccf7a53e947490d8e77e7668c7039d4b0419061485375db3f2e4",
+   "offset": 34189,
+   "length": 717,
+   "text": "const bc=n.S0.ToRadians(270),dc={[tc.OD.Desktop]:{nearSize:1.1,farSize:1.7,nearDistanceTopViewport:.45,farDistanceTopViewport:.51,fov:n.S0.ToRadians(35),defaultBeta:n.S0.ToRadians(81),defaultAlpha:bc},[tc.OD.Phone]:{[Fc.t.Portrait]:{nearSize:1,farSize:1.6,nearDistanceTopViewport:.35,farDistanceTopViewport:.55,fov:n.S0.ToRadians(35),defaultBeta:n.S0.ToRadians(81),defaultAlpha:bc},[Fc.t.Landscape]:{nearSize:.9,farSize:1.5,nearDistanceTopViewport:.35,farDistanceTopViewport:.5,fov:n.S0.ToRadians(35),defaultBeta:n.S0.ToRadians(81),defaultAlpha:bc}},[tc.OD.Tablet]:{nearSize:1.3,farSize:1.9,nearDistanceTopViewport:.4,farDistanceTopViewport:.45,fov:n.S0.ToRadians(35),defaultBeta:n.S0.ToRadians(81),defaultAlpha:bc}};",
+   "truncated": false
+  },
+  {
+   "fact": "camera.animation_params",
+   "file": "rngdc.branding.standard.2978441f.js",
+   "sha256": "d43e8c220421ccf7a53e947490d8e77e7668c7039d4b0419061485375db3f2e4",
+   "offset": 34976,
+   "length": 1398,
+   "text": "const wc={[E.$J.FocusOnWheel]:{duration:{[f.hR.Fast]:1.2,[f.hR.Normal]:3,[f.hR.Slow]:7.5},zoom:{[f.hR.Fast]:1,[f.hR.Normal]:1.1,[f.hR.Slow]:1.5}},[E.$J.FocusOnOverview]:{duration:{[f.hR.Fast]:.6,[f.hR.Normal]:{default:1.55,[tc.OD.Phone]:{[Fc.t.Landscape]:.8}},[f.hR.Slow]:{default:2.5,[tc.OD.Phone]:{[Fc.t.Landscape]:.8}}},zoom:{[f.hR.Fast]:.7,[f.hR.Normal]:.6,[f.hR.Slow]:.5}},[E.$J.TeaseAnimation]:{alphaMaxOffset:n.S0.ToRadians(10),initDuration:10,loopDuration:32,zoom:{[f.hR.Fast]:.7,[f.hR.Normal]:.6,[f.hR.Slow]:.5}},[E.$J.StopTeaseAnimation]:{returnDuration:.3,zoom:{[f.hR.Fast]:.7,[f.hR.Normal]:.6,[f.hR.Slow]:.5}},[E.$J.PrepareGoLive]:{duration:1,zoom:.35,beta:Math.PI/2},[E.$J.ChangeSpeedWheel]:{duration:{[f.hR.Fast]:1,[f.hR.Normal]:1.1,[f.hR.Slow]:1.5},zoom:{[f.hR.Fast]:1,[f.hR.Normal]:1.1,[f.hR.Slow]:1.5}},[E.$J.ChangeSpeedOverview]:{duration:{[f.hR.Fast]:1,[f.hR.Normal]:1.1,[f.hR.Slow]:1.5},zoom:{[f.hR.Fast]:.7,[f.hR.Normal]:.6,[f.hR.Slow]:.5}},[E.$J.FocusOnMultiplyOverView]:{duration:{default:1.2,[f.hR.Fast]:{[tc.OD.Phone]:{[Fc.t.Portrait]:.8}},[f.hR.Normal]:{[tc.OD.Phone]:{[Fc.t.Portrait]:.8}},[f.hR.Slow]:{[tc.OD.Phone]:{[Fc.t.Portrait]:.8}}},zoom:{default:.6,[f.hR.Fast]:{[tc.OD.Phone]:{[Fc.t.Portrait]:1.2,[Fc.t.Landscape]:.6}},[f.hR.Normal]:{[tc.OD.Phone]:{[Fc.t.Portrait]:1.2,[Fc.t.Landscape]:.6}},[f.hR.Slow]:{[tc.OD.Phone]:{[Fc.t.Portrait]:1.2,[Fc.t.Landscape]:.6}}}}};",
+   "truncated": false
+  },
+  {
+   "fact": "camera.relax_sway_profile",
+   "file": "rngdc.branding.standard.2978441f.js",
+   "sha256": "d43e8c220421ccf7a53e947490d8e77e7668c7039d4b0419061485375db3f2e4",
+   "offset": 36438,
+   "length": 279,
+   "text": "const gc=(c,l,x)=>{const T=(x&&x===Kc.Y.CW?1:-1)||1,C=qc.D(l)*T,u=mc.U4(.3,.4,1);return l=>c+function(c,l,x){let T;return T=c<x?.3*c/x:.7*(c-x)/(1-x)+.3,(Math.sin(2*Math.PI*T-Math.PI/2)+1)/2*l}(l,C,u)};class Rc{get speedMode(){return this.currentSpeedMode}get cameraTarget(){retu",
+   "truncated": false
+  },
+  {
+   "fact": "camera.relax_sway_ranges",
+   "file": "rngdc.branding.standard.2978441f.js",
+   "sha256": "d43e8c220421ccf7a53e947490d8e77e7668c7039d4b0419061485375db3f2e4",
+   "offset": 44521,
+   "length": 64,
+   "text": "T._(this,\"alphaChanges\",[n.S0.ToRadians(26),n.S0.ToRadians(12)])",
+   "truncated": false
+  },
+  {
+   "fact": "camera.direct_focus_render",
+   "file": "rngdc.branding.standard.2978441f.js",
+   "sha256": "d43e8c220421ccf7a53e947490d8e77e7668c7039d4b0419061485375db3f2e4",
+   "offset": 41844,
+   "length": 370,
+   "text": "renderWithDirectFocus(){const c=G.X.Lerp(this.farDistance,this.nearDistance,this.zoom),l=G.X.Lerp(this.farTop,this.nearTop,this.zoom);this.cameraTargetPosition.set(0,l,-.25),this.camera.camera.alpha=this.alpha,this.camera.camera.beta=this.beta,this.camera.camera.radius=c,this.camera.camera.fov=this.fov,this.camera.setTargetPosition(this.cameraTargetPosition)}updateFOV",
+   "truncated": false
+  },
+  {
+   "fact": "camera.fov_fit",
+   "file": "rngdc.branding.standard.2978441f.js",
+   "sha256": "d43e8c220421ccf7a53e947490d8e77e7668c7039d4b0419061485375db3f2e4",
+   "offset": 42205,
+   "length": 791,
+   "text": "updateFOVCalculations(){const c=this.platformCameraParam;this.fov=c.fov,this.fovY=c.fov,this.fovX=2*Math.atan(Math.tan(this.fovY/2)*this.camera.aspectRatio),this.nearDistance=this.distanceForHeight(this.viewRadius*c.nearSize),this.farDistance=this.distanceForHeight(this.viewRadius*c.farSize);const l=this.nearDistance*Math.tan(this.fovY/2)+this.viewRadius;this.nearTop=this.viewRadius-(l-this.viewDiameter)+this.platformCameraParam.nearDistanceTopViewport*this.viewRadius;const x=this.farDistance*Math.tan(this.fovY/2)+this.viewRadius;this.farTop=this.viewRadius-(x-this.viewDiameter)+this.platformCameraParam.farDistanceTopViewport*this.viewRadius}distanceForHeight(c){const l=(this.camera.aspectRatio<1?this.fovX:this.fovY)/2;return c/Math.sin(l)}getAngleInterpolation(){return{alpha:Sc(t",
+   "truncated": false
+  },
+  {
+   "fact": "camera.target_names",
+   "file": "rngmoneywh.horizon.a6d78ca3.js",
+   "sha256": "a65615f6f449d5fb6b1334c2d335b12d658ccf06961431f8e8e26719efbcf495",
+   "offset": 80959,
+   "length": 99,
+   "text": "m.Wheel=\"Wheel\",m.Overview=\"Overview\",m.Multiply=\"Multiply\",m.Tease=\"Tease\",m.FlyCamera=\"FlyCamera\"",
+   "truncated": false
+  },
+  {
+   "fact": "camera.fly_to_wheel_uses_random_sway_on_relax",
+   "file": "rngdc.branding.standard.2978441f.js",
+   "sha256": "d43e8c220421ccf7a53e947490d8e77e7668c7039d4b0419061485375db3f2e4",
+   "offset": 37642,
+   "length": 436,
+   "text": "flyToWheel(c,l){this.currentCameraTarget=E.jU.Wheel,l&&(this.spinDirection=l);const x=this.getAnimationParameters(E.$J.FocusOnWheel),T=x.zoom,C=T-this.zoom,u=this.currentSpeedMode===f.hR.Slow,{alpha:s,beta:I}=u?this.getAngleRandomInterpolation():this.getAngleInterpolation();this.createAnimation({animationName:E.$J.FocusOnWheel,onUpdate:c=>{this.zoom=T-C*(1-c),this.alpha=s(c),this.beta=I(c),this.re",
+   "truncated": true
+  },
+  {
+   "fact": "camera.tease_start",
+   "file": "rngdc.branding.standard.2978441f.js",
+   "sha256": "d43e8c220421ccf7a53e947490d8e77e7668c7039d4b0419061485375db3f2e4",
+   "offset": 38703,
+   "length": 382,
+   "text": "startTeaseAnimation(){this.currentCameraTarget=E.jU.Tease;const{zoom:c,alphaMaxOffset:l,initDuration:x}=this.getAnimationParameters(E.$J.TeaseAnimation),T=l*(Math.random()>.5?1:-1),C=this.platformCameraParam.defaultAlpha+T,u=this.platformCameraParam.defaultBeta,s=Sc(this.alpha,C),I=Sc(this.beta,u),f=Sc(this.zoom,c);this.createAnimation({animationName:E.$J.TeaseAnimation,onUpdate:",
+   "truncated": false
+  },
+  {
+   "fact": "wheel.physics_params",
+   "file": "rngdc.branding.standard.2978441f.js",
+   "sha256": "d43e8c220421ccf7a53e947490d8e77e7668c7039d4b0419061485375db3f2e4",
+   "offset": 11922,
+   "length": 205,
+   "text": "const k={direction:1,minSpins:1,start:4,result:6,ending:4,springiness:.6,percentInSegmentToSelect:.73,flapperContact:.017,flapperCorrectionPercent:1.05,bendCoefficient:1.53,blendRotateBend:.74,maxBend:.82}",
+   "truncated": false
+  },
+  {
+   "fact": "wheel.step_and_tween_phases",
+   "file": "rngdc.branding.standard.2978441f.js",
+   "sha256": "d43e8c220421ccf7a53e947490d8e77e7668c7039d4b0419061485375db3f2e4",
+   "offset": 12128,
+   "length": 728,
+   "text": "v=1e3/240,i=function(c,l){const x=new Z.Pq(Math.sin(0)*c,Math.cos(0)*c),T=new Z.Pq(Math.sin(l)*c,Math.cos(l)*c);return Z.Pq.Distance(T,x)}(.965,A.qy/54),B=1.1651119402985075*i,O=.10261194029850747*i,$=.15578358208955223*i,W=.965-.18656716417910446*i+B,N=1*A.qy,h=.5*(O+$);k.flapperContact=h/N*A.qy;const o=[1360,1440,2450,5e3],P=.9*o.reduce((c,l)=>c+l,0),y={[f.hR.Fast]:{factor:7,endPercentStart:.8,endPercentFinish:.95},[f.hR.Normal]:{factor:5,endPercentStart:.8,endPercentFinish:.95},[f.hR.Slow]:{factor:5,endPercentStart:.5,endPercentFinish:.9}},a={[f.hR.Fast]:{...y[f.hR.Fast],factor:5},[f.hR.Normal]:{...y[f.hR.Normal],factor:2},[f.hR.Slow]:{...y[f.hR.Slow],factor:1.5}},j=n.S0.ToRadians(30),X=(c,l)=>A.qy/c*v*l,M=X(4095,1)",
+   "truncated": false
+  },
+  {
+   "fact": "wheel.snap_throttle",
+   "file": "rngdc.branding.standard.2978441f.js",
+   "sha256": "d43e8c220421ccf7a53e947490d8e77e7668c7039d4b0419061485375db3f2e4",
+   "offset": 12960,
+   "length": 226,
+   "text": "update(c){if(c<1e-4&&(c=0),this.absWheelAngularVelocity!==c){if(0!==c){const l=c/M;this.throttleMs=G.X.Clamp(95/l,70,95)}this.absWheelAngularVelocity=c}}constructor(){T._(this,\"absWheelAngularVelocity\",0),T._(this,\"throttleMs\"",
+   "truncated": false
+  },
+  {
+   "fact": "wheel.spin_entry",
+   "file": "rngdc.branding.standard.2978441f.js",
+   "sha256": "d43e8c220421ccf7a53e947490d8e77e7668c7039d4b0419061485375db3f2e4",
+   "offset": 24379,
+   "length": 494,
+   "text": "const T=x===f.hR.Fast?.25*Math.random():Math.random(),C=x===f.hR.Slow?2:1;this.props.physics.startSpin(l,4095),await this.props.physics.spinToSegment(c,T,C)}fastForward(c,l){const{factor:x,endPercentStart:T,endPercentFinish:C}=l[c];this.props.physics.fastforwardToResult(x,T,C)}constructor(c){super(c),T._(this,\"startSpinning\",c=>{this.props.physics.startSpin(c.payload.spinDirection,4095),this.fastF",
+   "truncated": true
+  },
+  {
+   "fact": "wheel.tween_update",
+   "file": "rngdc.branding.standard.2978441f.js",
+   "sha256": "d43e8c220421ccf7a53e947490d8e77e7668c7039d4b0419061485375db3f2e4",
+   "offset": 67860,
+   "length": 439,
+   "text": "updateTweenSpin(c){const l=this.elapsed/this.duration;if(l>this.ffwdEndPercentStart&&l<this.ffwdEndPercentFinish){const x=G.X.RangeToPercent(l,this.ffwdEndPercentStart,this.ffwdEndPercentFinish);this.elapsed+=c*G.X.Lerp(this.ffwdFactor,1,x),x>.99&&(this.ffwdFactor=1)}else this.elapsed+=c*this.ffwdFactor;const x=this.tweenFunc(this.elapsed,this.startAngle,this.deltaAngle,this.duration);this.angular",
+   "truncated": true
+  },
+  {
+   "fact": "wheel.start_tween",
+   "file": "rngdc.branding.standard.2978441f.js",
+   "sha256": "d43e8c220421ccf7a53e947490d8e77e7668c7039d4b0419061485375db3f2e4",
+   "offset": 67271,
+   "length": 190,
+   "text": "startTweenSpin(){let c;this.wheelMode=3,this.elapsed=0,this.duration=P,this.startAngle=this.wheelRotation,c=this.initialDirection>0?this.lockedRotation*A.qy+this.lockedSegment*this.segmentAn",
+   "truncated": false
+  },
+  {
+   "fact": "wheel.cancel_spin",
+   "file": "rngdc.branding.standard.2978441f.js",
+   "sha256": "d43e8c220421ccf7a53e947490d8e77e7668c7039d4b0419061485375db3f2e4",
+   "offset": 63858,
+   "length": 158,
+   "text": "cancelSpin(c=900){this.wheelMode=5,this.elapsed=0,this.duration=c,this.startAngle=this.wheelRotation,this.deltaAngle=this.initialDirection*j}pump(){1===this.w",
+   "truncated": false
+  },
+  {
+   "fact": "wheel.pump",
+   "file": "rngdc.branding.standard.2978441f.js",
+   "sha256": "d43e8c220421ccf7a53e947490d8e77e7668c7039d4b0419061485375db3f2e4",
+   "offset": 63999,
+   "length": 165,
+   "text": "pump(){1===this.wheelMode&&(this.angularVelocity*=1.25,this.angularVelocity=Math.min(2*this.minAngularVelocityInFree,this.angularVelocity))}reset(c){const l=this.inv",
+   "truncated": false
+  },
+  {
+   "fact": "ui.delays",
+   "file": "rngmoneywh.horizon.a6d78ca3.js",
+   "sha256": "a65615f6f449d5fb6b1334c2d335b12d658ccf06961431f8e8e26719efbcf495",
+   "offset": 190108,
+   "length": 189,
+   "text": "const iC={\"Delays.PauseAfterSpin\":5e3,\"Delay.ClearResult\":3400,\"Delay.ClearWinningSector\":1e3,\"Delay.ShowResult\":1500,\"Delay.DelayForMultiplierRespin\":5e3,\"Delay.ClearNotWinningResult\":2e3}",
+   "truncated": false
+  },
+  {
+   "fact": "ui.game_result_show_delay",
+   "file": "rngmoneywh.horizon.a6d78ca3.js",
+   "sha256": "a65615f6f449d5fb6b1334c2d335b12d658ccf06961431f8e8e26719efbcf495",
+   "offset": 187640,
+   "length": 126,
+   "text": "get gameResultShowDelay(){return Math.min(+(this.gameSettings.rawConfig.bets_open_delay??0),1500)}get hasRngLobby(){return thi",
+   "truncated": false
+  },
+  {
+   "fact": "ui.auto_spin_delay_config",
+   "file": "rngmoneywh.horizon.a6d78ca3.js",
+   "sha256": "a65615f6f449d5fb6b1334c2d335b12d658ccf06961431f8e8e26719efbcf495",
+   "offset": 65813,
+   "length": 42,
+   "text": "autoSpinDelay:Number(m.auto_spin_delay)||0",
+   "truncated": false
+  },
+  {
+   "fact": "ui.multiplier_autospin_timer",
+   "file": "rngmoneywh.horizon.a6d78ca3.js",
+   "sha256": "a65615f6f449d5fb6b1334c2d335b12d658ccf06961431f8e8e26719efbcf495",
+   "offset": 79409,
+   "length": 269,
+   "text": "getAdjustedMultiplierAutoSpinDelay(){const{multiplierAutoSpinDelay:m}=this.props,d=this.msSinceMultiplierPhaseStart();return Math.min(Math.max(m-d,0),m)}msSinceMultiplierPhaseStart(){return q?Math.max(0,Math.round(Date.now()-q)):0}constructor(m){super(m),B._(this,\"mult",
+   "truncated": false
+  },
+  {
+   "fact": "ui.spin_handler",
+   "file": "rngmoneywh.horizon.a6d78ca3.js",
+   "sha256": "a65615f6f449d5fb6b1334c2d335b12d658ccf06961431f8e8e26719efbcf495",
+   "offset": 190576,
+   "length": 1361,
+   "text": "async spin(m=!1){const{transport3D:d,bets:N,betProcessor:B,round:z}=this.rootStore,C=this.rootStore.speedMode.current,H=z.spinDirection,t=B.getInvalidBets(),g=B.getValidBets(),r=cC.Zz(g),n=!$C.A(g),F=!$C.A(t);Object.keys(t).forEach(m=>this.rootStore.tooltipProcessor.hide(m)),this.rootStore.coordinates.flyFromBetSpotsExactAmounts(t),tN.Ak(HN.Wo.ClickUIButton),N.setBets(g),this.rootStore.logProcessor.log(yN.Cd({originalBet:N.bets,confirmed:UC(g),rejected:t,layout:this.rootStore.layout.layout})),n&&(this.rootStore.ui.setIsHistoryVisible(!1),this.rootStore.gamePhase.setPhase(Gm.Qc.BetsClosed),this.rootStore.bets.setRepeatBets(g),Lz(this.rootStore.transport3D),C!==Am.hR.Fast&&this.rootStore.ui.setStopMode(qC.m.EnabledBeforeWheelSpin),KC(d),function(m,d,N){m.sendTo3dWorld({type:Bd.K.StartSpinning,payload:{spinDirection:d,speedMode:N}})}(d,H,C),tN.Ak(yC.W.SpinStart),this.rootStore.ui.setWheelSpinning(!0),this.rootStore.dataProvider.sendBets(g),F&&this.rootStore.toastsProcessor.showPartialAcceptedBetsToast(r),async function(m,d){Jz.w(m,{type:Bd.K.FlyToWheel,payload:{spinDirection:d}},m=>m.type===Nd.D.FlyToWheelReady)}(d,H),this.rootStore.ui.stopMode===qC.m.Activated?(zd(d,{speedMode:C,withFastForward:!0}),C===Am.hR.Slow&&Cd(d,2)):C!==Am.hR.Fast&&this.rootStore.ui.setStopMode(qC.m.Enabled)),m||this.rootStore.logProcessor.log({type:dd.SpinPressed})}",
+   "truncated": false
+  },
+  {
+   "fact": "ui.forward_quick_spin",
+   "file": "rngmoneywh.horizon.a6d78ca3.js",
+   "sha256": "a65615f6f449d5fb6b1334c2d335b12d658ccf06961431f8e8e26719efbcf495",
+   "offset": 192321,
+   "length": 464,
+   "text": "forward(){const m=this.rootStore.ui.stopMode,d=this.rootStore.speedMode.current;RC.includes(m)&&(tN.Ak(HN.Wo.ClickUIButton),this.rootStore.logProcessor.log({type:dd.StopPressed}),Oz.VZ(this.rootStore.transport3D,MC.ClearWinningSector),KC(this.rootStore.transport3D),this.rootStore.ui.setStopMode(qC.m.Activated),m===qC.m.Enabled&&(zd(this.rootStore.transport3D,{speedMode:d,withFastForward:!0}),d===A",
+   "truncated": true
+  },
+  {
+   "fact": "ui.footer_collapse",
+   "file": "rngmoneywh.horizon.a6d78ca3.js",
+   "sha256": "a65615f6f449d5fb6b1334c2d335b12d658ccf06961431f8e8e26719efbcf495",
+   "offset": 193828,
+   "length": 444,
+   "text": "get isFooterCollapsed(){const{autoplay:m,agX:d}=this.rootStore,N=d.inactivity.gamePaused,B=d.goLiveButton.isGoingLive;if(N||B||m.isRunning)return!0;const z=this.rootStore.gamePhase.value===Gm.Qc.BetsOpen,C=this.rootStore.preferences.speedMode===Am.hR.Fast;return!z&&C?!this.rootStore.layout.isDesktop||this.rootStore.result.multiplier>1:!z}setStopMode(m){this.stopMode=m}setIsHistoryVisible(m){this.i",
+   "truncated": true
+  },
+  {
+   "fact": "ui.bet_spot_size",
+   "file": "rngmoneywh.horizon.a6d78ca3.js",
+   "sha256": "a65615f6f449d5fb6b1334c2d335b12d658ccf06961431f8e8e26719efbcf495",
+   "offset": 194246,
+   "length": 478,
+   "text": "get betSpotSize(){const m=this.rootStore.agX.gameDimensions,{isDesktop:d,isTablet:N,isLandscape:B}=this.rootStore.layout;return d?{height:90,padding:11,width:262}:N?{height:90,padding:10,width:214}:B?function(m){const d=.33*m.containerHeight;return{height:lC.qE(d,24,58),padding:5,width:190}}(m):function(m){const d=m.containerHeight/m.containerWidth*45;return{height:lC.qE(d,30,62),padding:5,width:1",
+   "truncated": true
+  },
+  {
+   "fact": "ui.grid_layout_percents",
+   "file": "rngmoneywh.horizon.a6d78ca3.js",
+   "sha256": "a65615f6f449d5fb6b1334c2d335b12d658ccf06961431f8e8e26719efbcf495",
+   "offset": 193627,
+   "length": 237,
+   "text": "get bettingGridScaleLayoutPercents(){return{immersive:.43,landscape:.8,classic:.68,portrait:.972}}get bettingGridDimensionsLayoutPercents(){return{immersive:.43,landscape:.8,classic:.45,portrait:.972}}get isFooterCollapsed(){const{autopl",
+   "truncated": false
+  },
+  {
+   "fact": "round.result_flow",
+   "file": "rngmoneywh.horizon.a6d78ca3.js",
+   "sha256": "a65615f6f449d5fb6b1334c2d335b12d658ccf06961431f8e8e26719efbcf495",
+   "offset": 210492,
+   "length": 1945,
+   "text": "d.gamePhase.setPhase(Gm.Qc.Spinning),d.round.setSpins(N.outcome),pz.T(d.transport3D,sz.o.Spin),n=B,d.transport3D.sendTo3dWorld({type:Bd.K.SetTotalSpinCount,payload:n}),d.speedMode.current===Am.hR.Fast?mH(d.transport3D,yC.W.MultiplierRoundBackgroundMusic):mH(d.transport3D,yC.W.WheelSpinBackgroundMusic);for(let m=0;m<B;m++){const t=N.outcome[m],g=N.history.slice(B-(1+m));if(m>0&&CH(d.transport3D),d.round.setCurrentSpin(m),d.preferences.speedMode!==Am.hR.Fast&&0!==m&&mH(d.transport3D,yC.W.MultiplierRoundBackgroundMusic),0!==m&&d.ui.setIsHistoryVisible(!1),await FH(d.transport3D,{segment:t.sector,spinDirection:d.round.spinDirection,speedMode:d.speedMode.current,withFastForward:d.ui.stopMode===qC.m.Activated}),d.ui.setWheelSpinning(!1),d.ui.setIsHistoryVisible(!0),d.history.setHistory(g,g.length!==d.history.items.length),NH.$R(t.value)){gH(d.transport3D,t);const B=EH(N.outcome,m);UN.h5(()=>{d.result.setMultiplier(B),d.result.setWinSector(t.value),d.result.setCurrentPlayerTotalPayout(0),d.result.setWinBetSpots([]),d.result.setWinType(H)}),d.logProcessor.log(yN.TJ({multiplier:t.value,totalMultiplier:B})),m>0?nH(d.transport3D):rH(d.transport3D,t.value),d.round.flipSpinDirection(),await HH(d.transport3D),d.round.setPaused(!0),await Oz.fm(d.transport3D,MC.PauseAfterSpin,1e3*d.featureFlags.autoSpinDelay),KC(d.transport3D),d.speedMode.current!==Am.hR.Fast&&d.ui.setStopMode(qC.m.Enabled)}else{vH(JH(C,H,N),N,t,H,d),d.ui.setStopMode(qC.m.Disabled),z||d.timeout.set(u.hK.OpenBets,()=>dH(d,N.nextGameID),d.settings.gameResultShowDelay),d.round.flipSpinDirection(),(await tH(d.transport3D)).payload!==zH.u0.Complete||d.preferences.speedMode!==Am.hR.Slow||z||NC(d.transport3D),z&&dH(d,N.nextGameID),d.speedMode.current!==Am.hR.Fast&&d.round.increaseRoundPlayed();const m=H===BH.R.None?iC[MC.ClearNotWinningResult]:iC[MC.ClearResult];Oz.xY(d.transport3D,MC.ClearResult,m,()=>{OH(d),d.autoplay.releaseAutoPlay()}),d.round.setIsFirstRound(!1)}",
+   "truncated": false
+  },
+  {
+   "fact": "round.win_type",
+   "file": "rngmoneywh.horizon.a6d78ca3.js",
+   "sha256": "a65615f6f449d5fb6b1334c2d335b12d658ccf06961431f8e8e26719efbcf495",
+   "offset": 210342,
+   "length": 220,
+   "text": "H=(t=N.payout,r=B>1,(g=N.totalWinning)<=d.bets.totalBet?BH.R.None:g&&r||pH(LH,t)?BH.R.Big:g&&pH(xH,t)?BH.R.Medium:g?BH.R.Small:BH.R.None);var t,g,r,n;d.gamePhase.setPhase(Gm.Qc.Spinning),d.round.setSpins(N.outcome),pz.T(",
+   "truncated": false
+  },
+  {
+   "fact": "round.payout_factor",
+   "file": "rngmoneywh.horizon.a6d78ca3.js",
+   "sha256": "a65615f6f449d5fb6b1334c2d335b12d658ccf06961431f8e8e26719efbcf495",
+   "offset": 207760,
+   "length": 345,
+   "text": "function hH(m){switch(m){case Lm._.Sector1:return 2;case Lm._.Sector2:return 3;case Lm._.Sector5:return 6;case Lm._.Sector10:return 11;case Lm._.Sector20:return 21;case Lm._.Sector40:return 41;case Lm._.SectorX2:return 2;case Lm._.SectorX7:return 7;default:return 1}}function JH(m,d,N){return{acceptedBets:{},rejectedBets:{},currentChips:{},bala",
+   "truncated": false
+  },
+  {
+   "fact": "round.show_result",
+   "file": "rngmoneywh.horizon.a6d78ca3.js",
+   "sha256": "a65615f6f449d5fb6b1334c2d335b12d658ccf06961431f8e8e26719efbcf495",
+   "offset": 208369,
+   "length": 923,
+   "text": "function vH(m,d,N,B,z){var C,H,t,g;z.autoplay.isRunning?Lz(z.transport3D):z.timeout.set(u.hK.FlyWinningChip,()=>{z.coordinates.flyFromBetSpots(d.winningSpots),z.bets.setBets({}),z.bets.clearResultBets()},2e3),C=z.transport3D,H={sector:N.value,segment:N.sector,winType:B},C.sendTo3dWorld({type:Bd.K.ShowResult,payload:H}),B===BH.R.None?(t=z.transport3D,g=N.value,t.sendTo3dWorld({type:Bd.K.PlayLoseSou",
+   "truncated": true
+  },
+  {
+   "fact": "speed.enum",
+   "file": "rngmoneywh.horizon.a6d78ca3.js",
+   "sha256": "a65615f6f449d5fb6b1334c2d335b12d658ccf06961431f8e8e26719efbcf495",
+   "offset": 349279,
+   "length": 205,
+   "text": "m.Normal=\"normal\",m.Fast=\"fast\",m.Slow=\"slow\",m}({});N.d(d,[\"CX\",0,[\"fast\",\"normal\",\"slow\"],\"JK\",0,[\"fast\",\"normal\"],\"OZ\",0,{fast:\"fast\",normal:\"normal\",slow:\"relax\"}])},21071(m,d,N){N.d(d,{KN:()=>R,XQ:()=",
+   "truncated": false
+  },
+  {
+   "fact": "speed.first_round_fast_forward",
+   "file": "rngmoneywh.horizon.a6d78ca3.js",
+   "sha256": "a65615f6f449d5fb6b1334c2d335b12d658ccf06961431f8e8e26719efbcf495",
+   "offset": 188303,
+   "length": 346,
+   "text": "const bC=[Am.hR.Slow,Am.hR.Normal,Am.hR.Fast];function WC(m,d,N,B){return UN.mJ(()=>m.current,(m,z)=>{if(Uz(B,m,d.isFirstRound),bC.indexOf(z)<bC.indexOf(m)){const d=N.stopMode===md.Activated;zd(B,{speedMode:m,withFastForward:d})}},{fireImmediately:!0})}var qC=N(22974);class DC{setSpeedMode(m){this.previous=this.current,this.current=m}updateSpee",
+   "truncated": false
+  },
+  {
+   "fact": "sound.enum",
+   "file": "rngmoneywh.horizon.a6d78ca3.js",
+   "sha256": "a65615f6f449d5fb6b1334c2d335b12d658ccf06961431f8e8e26719efbcf495",
+   "offset": 218881,
+   "length": 744,
+   "text": "m.SpinStart=\"SpinStart\",m.PlaySnap=\"PlaySnap\",m.HighWin=\"HighWin\",m.MediumWin=\"MediumWin\",m.LowWin=\"LowWin\",m.ResultLoseOne=\"ResultLoseOne\",m.ResultLoseTwo=\"ResultLoseTwo\",m.ResultLoseFive=\"ResultLoseFive\",m.ResultLoseTen=\"ResultLoseTen\",m.ResultLoseTwenty=\"ResultLoseTwenty\",m.ResultLoseForty=\"ResultLoseForty\",m.BettingBackgroundMusic=\"BettingBackgroundMusic\",m.SecondMultiplierSound=\"SecondMultipl",
+   "truncated": true
+  },
+  {
+   "fact": "scene.wheel_center_colors",
+   "file": "rngdc.branding.standard.2978441f.js",
+   "sha256": "d43e8c220421ccf7a53e947490d8e77e7668c7039d4b0419061485375db3f2e4",
+   "offset": 1481,
+   "length": 579,
+   "text": "wheelCenter:{[C._.Sector1]:{bg:\"number-bg\",shine:\"number-shine\",color:\"#FFD14E\"},[C._.Sector2]:{bg:\"number-bg\",shine:\"number-shine\",color:\"#0065FF\"},[C._.Sector5]:{bg:\"number-bg\",shine:\"number-shine\",color:\"#BB53FF\"},[C._.Sector10]:{bg:\"number-bg\",shine:\"number-shine\",color:\"#00aa25\"},[C._.Sector20]:{bg:\"number-bg\",shine:\"number-shine\",color:\"#FF7600\"},[C._.Sector40]:{bg:\"number-bg\",shine:\"number-",
+   "truncated": true
+  },
+  {
+   "fact": "scene.environment_levels",
+   "file": "rngdc.branding.standard.2978441f.js",
+   "sha256": "d43e8c220421ccf7a53e947490d8e77e7668c7039d4b0419061485375db3f2e4",
+   "offset": 1334,
+   "length": 146,
+   "text": "environment:{studio:{texturePath:s,level:1.75},slices:{texturePath:I,level:.25,rotation:[0,T.S0.ToRadians(65),0]},chip:{texturePath:s,level:1.75}}",
+   "truncated": false
+  },
+  {
+   "fact": "scene.result_slice_emissive",
+   "file": "rngdc.branding.standard.2978441f.js",
+   "sha256": "d43e8c220421ccf7a53e947490d8e77e7668c7039d4b0419061485375db3f2e4",
+   "offset": 60060,
+   "length": 189,
+   "text": "setSliceEmissiveLevel(c,l,x){for(let T=0;T<this.sectors.length;T++)this.emissiveLevelBuffer[T]=T!==c?x:l;this.updateEmissiveLevels()}resetEmissiveLevels(){for(let c=0;c<this.emissiveLevelBu",
+   "truncated": false
+  },
+  {
+   "fact": "keys.shortcut_map",
+   "file": "commons.rng.c32885cc.js",
+   "sha256": "b249e4d171862dab8a117db22da50c49ff9bae17098ff6ecda78ec60735e370c",
+   "offset": 85621,
+   "length": 444,
+   "text": "const Y={undo:[B.xZ(c.DD.Z,\"ctrl\").withLogPress(J.DS.IS_MACOSX?c.DP.ClientShortcutCMDZ:c.DP.ClientShortcutCTRLZ).withLongPress(!0,c.DP.ClientShortcutUndoAll),B.xZ(c.DD.Del).withLogPress(c.DP.ClientShortcutDeleteUndo).withLongPress(!0,c.DP.ClientShortcutUndoAll),B.xZ(c.DD.Backspace,\"executeDefault\").withLogPress(c.DP.ClientShortcutDeleteUndo).withLongPress(!0,c.DP.ClientShortcutUndoAll)],rebet:[B.x",
+   "truncated": true
+  },
+  {
+   "fact": "keys.space_debounce",
+   "file": "rngmoneywh.horizon.a6d78ca3.js",
+   "sha256": "a65615f6f449d5fb6b1334c2d335b12d658ccf06961431f8e8e26719efbcf495",
+   "offset": 355734,
+   "length": 82,
+   "text": "this.debouncedKeyDownHandler=H.A(this.keyDownHandler,300,{leading:!0,trailing:!1})",
+   "truncated": false
+  },
+  {
+   "fact": "render.device_pixel_ratio",
+   "file": "rngmoneywh.horizon.a6d78ca3.js",
+   "sha256": "a65615f6f449d5fb6b1334c2d335b12d658ccf06961431f8e8e26719efbcf495",
+   "offset": 111066,
+   "length": 450,
+   "text": "function Xm(m){const d=window.devicePixelRatio||1;if(m.IS_PHONE){const N=m.IS_IPHONE10_OR_NEWER?.5:.7;return W.X.Clamp(1/d,N,.9)}return W.X.Clamp(1/d,.6,.8)}function wm(m,d){return m.map(m=>m(d))}async function Pm(m){const d=await async function(m,d){if(function(m){return m in Y}(m))try{const N=Y[m],{bundle:B}=await N(),z=await B();return{...z,config:s.dl(z.config,d)}}catch(d){throw new Error(`Can",
+   "truncated": true
+  }
+ ]
+}

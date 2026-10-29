@@ -1,0 +1,24 @@
+   Compiling craps-terminal v0.1.0 (/home/r/Coding/Evolution-wt/t34)
+    Finished `test` profile [unoptimized] target(s) in 4.82s
+     Running tests/lightning_blackjack_economics.rs (target-local/debug/deps/lightning_blackjack_economics-cf37fb209c48ae83)
+
+running 1 test
+test carry::pending_redemption_holds_payable_through_healthy_close_and_void ... FAILED
+
+failures:
+
+---- carry::pending_redemption_holds_payable_through_healthy_close_and_void stdout ----
+
+thread 'carry::pending_redemption_holds_payable_through_healthy_close_and_void' (102465) panicked at tests/lightning_blackjack_economics.rs:1692:9:
+assertion `left == right` failed
+  left: Cents(0)
+ right: Cents(1606)
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+
+failures:
+    carry::pending_redemption_holds_payable_through_healthy_close_and_void
+
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 40 filtered out; finished in 0.27s
+
+error: test failed, to rerun pass `--test lightning_blackjack_economics`

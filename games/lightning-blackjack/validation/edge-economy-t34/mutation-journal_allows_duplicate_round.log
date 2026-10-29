@@ -1,0 +1,24 @@
+   Compiling craps-terminal v0.1.0 (/home/r/Coding/Evolution-wt/t34)
+    Finished `test` profile [unoptimized] target(s) in 14.23s
+     Running tests/lightning_blackjack_economics.rs (target-local/debug/deps/lightning_blackjack_economics-cf37fb209c48ae83)
+
+running 1 test
+test carry::duplicate_draw_cannot_consume_a_fresh_fee_or_a_paid_carry ... FAILED
+
+failures:
+
+---- carry::duplicate_draw_cannot_consume_a_fresh_fee_or_a_paid_carry stdout ----
+
+thread 'carry::duplicate_draw_cannot_consume_a_fresh_fee_or_a_paid_carry' (82631) panicked at tests/lightning_blackjack_economics.rs:1624:9:
+assertion `left == right` failed
+  left: Digest(0e9b6ea3a51fa8cbd959809fdaea91fb3a332a7fa8dc6a8b08579e5aa7066247)
+ right: Digest(91d147fd8bd8d861709f750ade8165a81491def63183fa18f8e98de94c69c72c)
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+
+failures:
+    carry::duplicate_draw_cannot_consume_a_fresh_fee_or_a_paid_carry
+
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 37 filtered out; finished in 0.40s
+
+error: test failed, to rerun pass `--test lightning_blackjack_economics`

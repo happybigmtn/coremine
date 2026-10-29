@@ -1,0 +1,195 @@
+{
+  "schema_version": 1,
+  "game_id": "lightning-blackjack",
+  "owner": "root",
+  "scope": "Exact-candidate ordinary two-round source-replay presentation matrix; no new Evolution browser observations and no complete game claim.",
+  "candidate_sha256": "dbb77d0f6942e9d67b2bdc8fb4ff4e86d0c0549a5fdd055df30da60daa730c82",
+  "candidate": "/home/r/Coding/Evolution/research/evidence/orchestration/catalog-visual-candidate-v10/attempt-10/source/candidate.json",
+  "shared_implementation": [
+    "src/rendering/text.rs:overlay_text",
+    "src/rendering/text.rs:preserve_half_cells"
+  ],
+  "game_implementation": [
+    "src/lightning_blackjack/board.rs",
+    "src/lightning_blackjack/ui.rs",
+    "src/lightning_blackjack/app.rs"
+  ],
+  "profiles": [
+    {
+      "profile": "normal-132",
+      "capture_path": "/home/r/Coding/Evolution/research/evidence/orchestration/catalog-visual-candidate-v10/reviews/lbj-normal-132-namespace-attempt-2",
+      "mechanical_review": {
+        "path": "/home/r/Coding/Evolution/research/evidence/orchestration/catalog-visual-candidate-v10/reviews/lbj-normal-132-namespace-attempt-2/mechanical-review.json",
+        "sha256": "7c321c3fd1e240f866e69335b393dc76cbe65da88bf13fc1c4ad7623d5fe7114"
+      },
+      "actual_scene_review": {
+        "path": "/home/r/Coding/Evolution/research/evidence/orchestration/catalog-visual-candidate-v10/reviews/lbj-normal-132-namespace-attempt-2/root-actual-scene-review.json",
+        "sha256": "f6244ea9ca3468799f5a9712bf785414511b63ad0219da6e403718af773a6790"
+      },
+      "REA_settlement": {
+        "state": "quiesced",
+        "elapsed_ms": 394,
+        "cleanup_outcome": "not_required"
+      },
+      "REA_cleanup": {
+        "owned_process_group": "verified",
+        "temporary_root": "removed"
+      }
+    },
+    {
+      "profile": "normal-64",
+      "capture_path": "/home/r/Coding/Evolution/research/evidence/orchestration/catalog-visual-candidate-v10/reviews/lbj-normal-64-namespace-attempt-1",
+      "raw_ANSI_sha256": "71ee3c73b5e73f7fa18faf23589dba4aa87ba9299231e39296029e966735ba56",
+      "completed_draws": 764,
+      "projected_RGB_frames": 751,
+      "fresh_journal_snapshots": 17,
+      "native_completion": true,
+      "mechanical_review": {
+        "path": "/home/r/Coding/Evolution/research/evidence/orchestration/catalog-visual-candidate-v10/reviews/lbj-normal-64-namespace-attempt-1/mechanical-review.json",
+        "sha256": "6a262515c29a2cc65869205447677452ff79d90d07209d9ed075bbc43ad80cb8"
+      },
+      "actual_scene_review": {
+        "path": "/home/r/Coding/Evolution/research/evidence/orchestration/catalog-visual-candidate-v10/reviews/lbj-normal-64-namespace-attempt-1/root-matrix-scene-review.json",
+        "sha256": "b552c12af081cf84bb0a23349b5adff8c258c6e1556ee9d70f54089126356ea5"
+      },
+      "REA_settlement": {
+        "state": "quiesced",
+        "elapsed_ms": 221,
+        "cleanup_outcome": "not_required"
+      },
+      "REA_cleanup": {
+        "owned_process_group": "verified",
+        "temporary_root": "removed"
+      }
+    },
+    {
+      "profile": "reduced-132",
+      "capture_path": "/home/r/Coding/Evolution/research/evidence/orchestration/catalog-visual-candidate-v10/reviews/lbj-reduced-132-namespace-attempt-1",
+      "raw_ANSI_sha256": "7bf371d6c8694422f6325232e60266595d8703cfad4ce566790685c36544f9bc",
+      "completed_draws": 35,
+      "projected_RGB_frames": 22,
+      "fresh_journal_snapshots": 17,
+      "native_completion": true,
+      "mechanical_review": {
+        "path": "/home/r/Coding/Evolution/research/evidence/orchestration/catalog-visual-candidate-v10/reviews/lbj-reduced-132-namespace-attempt-1/mechanical-review.json",
+        "sha256": "42cec45e5190183e31c51bd3c70ef53ad5d9e55886a891c5e6b2c1d4ee884bd9"
+      },
+      "actual_scene_review": {
+        "path": "/home/r/Coding/Evolution/research/evidence/orchestration/catalog-visual-candidate-v10/reviews/lbj-reduced-132-namespace-attempt-1/root-matrix-scene-review.json",
+        "sha256": "dd2ceff414cc5c0744fe9f2c8ffa2748d8a0c974631f0ac10cd45da1bc7f3d0c"
+      },
+      "REA_settlement": {
+        "state": "quiesced",
+        "elapsed_ms": 121,
+        "cleanup_outcome": "not_required"
+      },
+      "REA_cleanup": {
+        "owned_process_group": "verified",
+        "temporary_root": "removed"
+      }
+    },
+    {
+      "profile": "reduced-64",
+      "capture_path": "/home/r/Coding/Evolution/research/evidence/orchestration/catalog-visual-candidate-v10/reviews/lbj-reduced-64-namespace-attempt-1",
+      "raw_ANSI_sha256": "556dd3eef5265b6b95a7aa6c6c3646c1f03ef453acca3b980432d0738306e1fb",
+      "completed_draws": 93,
+      "projected_RGB_frames": 33,
+      "fresh_journal_snapshots": 17,
+      "native_completion": true,
+      "mechanical_review": {
+        "path": "/home/r/Coding/Evolution/research/evidence/orchestration/catalog-visual-candidate-v10/reviews/lbj-reduced-64-namespace-attempt-1/mechanical-review.json",
+        "sha256": "50e2742b7c591b00e56c291fed19b8c6b489d0165b99a4051886f8ab195055ca"
+      },
+      "actual_scene_review": {
+        "path": "/home/r/Coding/Evolution/research/evidence/orchestration/catalog-visual-candidate-v10/reviews/lbj-reduced-64-namespace-attempt-1/root-matrix-scene-review.json",
+        "sha256": "dea732663f1403c78f5fefc1e87d12df4ebd336c748920554be9e90668a039b9"
+      },
+      "REA_settlement": {
+        "state": "unverifiable",
+        "elapsed_ms": 334,
+        "cleanup_outcome": "cleaned"
+      },
+      "REA_cleanup": {
+        "owned_process_group": "verified",
+        "temporary_root": "removed"
+      }
+    },
+    {
+      "profile": "critical-resize",
+      "capture_path": "/home/r/Coding/Evolution/research/evidence/orchestration/catalog-visual-candidate-v10/reviews/lbj-critical-resize-namespace-attempt-1",
+      "raw_ANSI_sha256": "b5ba823421e44506325b6f492395f3a28c73588eacc266594ce773a051526dd5",
+      "completed_draws": 395,
+      "projected_RGB_frames": 320,
+      "fresh_journal_snapshots": 21,
+      "native_completion": true,
+      "mechanical_review": {
+        "path": "/home/r/Coding/Evolution/research/evidence/orchestration/catalog-visual-candidate-v10/reviews/lbj-critical-resize-namespace-attempt-1/resize-transition-review.json",
+        "sha256": "17a6717648ea8fe0c7d0392185701c02a6b5dfe6156a97c6e11d2762644c5c47"
+      },
+      "actual_scene_review": {
+        "path": "/home/r/Coding/Evolution/research/evidence/orchestration/catalog-visual-candidate-v10/reviews/lbj-critical-resize-namespace-attempt-1/root-matrix-scene-review.json",
+        "sha256": "3eef0cef86149fb9945e57c1f29ea12f7bb4384fb7f2ac56c8740224984e9c76"
+      },
+      "REA_settlement": {
+        "state": "unverifiable",
+        "elapsed_ms": 438,
+        "cleanup_outcome": "cleaned"
+      },
+      "REA_cleanup": {
+        "owned_process_group": "verified",
+        "temporary_root": "removed"
+      }
+    }
+  ],
+  "obligations": [
+    {
+      "id": "LBJ-FELT-STYLE-001",
+      "layer": "shared plus actual game consumer",
+      "state": "Scoped scene passes in four size/motion profiles; continuous motion/resize acceptance OPEN"
+    },
+    {
+      "id": "LBJ-WIN-HIERARCHY-002",
+      "layer": "game-specific result presentation",
+      "state": "Normal wide/compact public gross cue scene PASS; reduced mode immediate endpoint adaptation recorded; broader acceptance OPEN"
+    },
+    {
+      "id": "LBJ-MOTION-CADENCE-001",
+      "layer": "shared renderer/capture and actual game consumer",
+      "state": "OPEN; host load109 on22 logical CPUs witnessed. Contribution of renderer, parser and scheduling not isolated; physical display cadence unverified."
+    },
+    {
+      "id": "LBJ-CRITICAL-RESIZE-001",
+      "layer": "shared lifecycle/capture plus actual game consumer",
+      "state": "FAIL continuous protected live header; fresh ACK and observable complete money chain PASS. Two queued transition frames remain retained."
+    },
+    {
+      "id": "LBJ-REA-SETTLEMENT-001",
+      "layer": "REA evidence",
+      "state": "OPEN in reduced64/resize: settlement unverifiable although owned cleanup verified. Other three profiles quiesced."
+    }
+  ],
+  "completion": {
+    "capture": "Five native matrix cells recorded; source capture coverage remains partial",
+    "specification": "Partial with documented adaptations/unknown branches",
+    "terminal_validation": "Qualified456-test release; four fixed-size money journeys PASS; strict continuous-header resize FAIL; full motion/game fidelity OPEN",
+    "engine_integration": "DEFERRED"
+  },
+  "stable_promoted": false,
+  "mechanical_report_metadata_corrections": [
+    {
+      "profile": "lbj-normal-64-namespace-attempt-1",
+      "correction": "/home/r/Coding/Evolution/research/evidence/orchestration/catalog-visual-candidate-v10/reviews/lbj-normal-64-namespace-attempt-1/mechanical-reporting-correction.json",
+      "correct_original_steps_exact": false
+    },
+    {
+      "profile": "lbj-reduced-132-namespace-attempt-1",
+      "correction": "/home/r/Coding/Evolution/research/evidence/orchestration/catalog-visual-candidate-v10/reviews/lbj-reduced-132-namespace-attempt-1/mechanical-reporting-correction.json",
+      "correct_original_steps_exact": false
+    },
+    {
+      "profile": "lbj-reduced-64-namespace-attempt-1",
+      "correction": "/home/r/Coding/Evolution/research/evidence/orchestration/catalog-visual-candidate-v10/reviews/lbj-reduced-64-namespace-attempt-1/mechanical-reporting-correction.json",
+      "correct_original_steps_exact": false
+    }
+  ]
+}

@@ -1,0 +1,2018 @@
+{
+  "schema_version": 1,
+  "game_id": "craps",
+  "date": "2026-10-13",
+  "observation_mode": "normal-demo",
+  "source_build": "rngcraps.6bbff499",
+  "source_sha256": "7978b174d8bd6140b020819de2e81ed880bd35c11f8fbd8b9d69ae205a28f458",
+  "scope": "Two ordinary fresh rounds, individual Pass/Odds/Come/DC debits, Pass8 establishment, Come5/DC5 travel with tablepoint8 and Pass8Odds held, zero-return neutral settlement and late-wallet/control confirmation",
+  "normal_motion": true,
+  "service_workers": "browser-default-allowed",
+  "instrumentation": "Passive Network/DOM/timestamped everyNthFrame2 screencast; no timers/RNG/balance/responses/debugger patched",
+  "campaigns": [
+    {
+      "campaign_id": "craps-travel-ordinary-v3",
+      "raw_prefix": "research/evidence/catalog-comparison/craps-travel-ordinary-v3",
+      "frame_count": 113,
+      "all_frame_hashes_verified": true,
+      "frame_span_seconds": 15.27925705909729,
+      "frame_target_counts": {
+        "69E9CDA36A5CA9C44031D640937A9ABB": 4,
+        "46BCB5DEA2A5D8F59EB138A9263D4972": 109
+      },
+      "network_events": 17,
+      "source_records": 26,
+      "all_source_sizes_and_hashes_verified": true,
+      "dropped_events": 0,
+      "submitted_rolls": 0,
+      "owned_port": 9365,
+      "owned_browser_closed": true,
+      "ordinary_messages": [
+        {
+          "network_index": 8,
+          "received_at": "2026-10-13T16:16:11.526Z",
+          "type": "balanceUpdated",
+          "balances": [
+            {
+              "version": 1,
+              "amount_cents": 100000
+            }
+          ]
+        },
+        {
+          "network_index": 11,
+          "received_at": "2026-10-13T16:16:12.085Z",
+          "type": "craps.state",
+          "state": {
+            "history": [
+              {}
+            ],
+            "winningChips": {},
+            "losingBetSpots": [],
+            "puck": 8,
+            "recentResult": "\u2682\u2684",
+            "lastSubmittedChips": {},
+            "turnOffBets": {
+              "onComeOutRollEnabled": true,
+              "temporaryEnabled": false,
+              "onComeOutRollActive": true,
+              "temporaryActive": false,
+              "temporaryAllowedTimes": 10,
+              "temporaryAllowedIn": null
+            }
+          },
+          "round_identity_sha256": "7600bb8f2f1e548ed7b677f39f853d3aa9ea698df0fc88ccad6bb058cafed52a"
+        }
+      ],
+      "actions": [
+        {
+          "kind": "native-touch",
+          "intended": "Wake idle scene with ordinary touch, no wager",
+          "scene": "actual close betting table after readiness",
+          "canvas": {
+            "x": 0,
+            "y": 200.84375,
+            "width": 941,
+            "height": 529.3125,
+            "top": 200.84375,
+            "right": 941,
+            "bottom": 730.15625,
+            "left": 0
+          },
+          "parent": {
+            "x": 0,
+            "y": 45,
+            "width": 941,
+            "height": 931
+          },
+          "root_target": "46BCB5DEA2A5D8F59EB138A9263D4972",
+          "fraction": [
+            0.5,
+            0.4
+          ],
+          "xy": [
+            470.5,
+            457.56875
+          ],
+          "time_ms": 1791908174630
+        }
+      ],
+      "snapshots": [
+        {
+          "name": "close-table-ready",
+          "path": "research/evidence/catalog-comparison/craps-travel-ordinary-v3/close-table-ready.json",
+          "sha256": "7fef2181a31fc137e76646943fe20a50baaa5af10fb9bdb830a3f2bea9ac7780",
+          "time_ms": 1791908180180,
+          "native_state": {
+            "history": [
+              {}
+            ],
+            "winningChips": {},
+            "losingBetSpots": [],
+            "puck": 8,
+            "recentResult": "\u2682\u2684",
+            "lastSubmittedChips": {},
+            "turnOffBets": {
+              "onComeOutRollEnabled": true,
+              "temporaryEnabled": false,
+              "onComeOutRollActive": true,
+              "temporaryActive": false,
+              "temporaryAllowedTimes": 10,
+              "temporaryAllowedIn": null
+            }
+          },
+          "image_path": "research/evidence/catalog-comparison/craps-travel-ordinary-v3/close-table-ready.png",
+          "image_sha256": "c48cedfa486dc76b93d0e6b4b337ad2c1159e2caf09c2c141f30b0cfa2fc70c7",
+          "nearest_frame": {
+            "file": "frames/00106.jpg",
+            "timestamp": 1791908180.171209,
+            "received_ms": 1791908180188,
+            "sha256": "5eeb2a281aab70a4859938fa7aecfcbde5fea8510bcc5f2ef2abf2395faef4d5",
+            "target_id": "46BCB5DEA2A5D8F59EB138A9263D4972"
+          }
+        },
+        {
+          "name": "final-observed-state",
+          "path": "research/evidence/catalog-comparison/craps-travel-ordinary-v3/final-observed-state.json",
+          "sha256": "886e6bef2906103b0ff9af889bff8abd1cacb093d7c619e82054efb0139f518c",
+          "time_ms": 1791908181341,
+          "native_state": {
+            "history": [
+              {}
+            ],
+            "winningChips": {},
+            "losingBetSpots": [],
+            "puck": 8,
+            "recentResult": "\u2682\u2684",
+            "lastSubmittedChips": {},
+            "turnOffBets": {
+              "onComeOutRollEnabled": true,
+              "temporaryEnabled": false,
+              "onComeOutRollActive": true,
+              "temporaryActive": false,
+              "temporaryAllowedTimes": 10,
+              "temporaryAllowedIn": null
+            }
+          },
+          "image_path": "research/evidence/catalog-comparison/craps-travel-ordinary-v3/final-observed-state.png",
+          "image_sha256": "c8253c714c5e9dc8558a38b0389bd94ae2d640c18251507b17863fa39a67a372",
+          "nearest_frame": {
+            "file": "frames/00109.jpg",
+            "timestamp": 1791908181.281448,
+            "received_ms": 1791908181320,
+            "sha256": "da04901befce2b9d1154ce0ba16147e012585d58a8bfb5356a27d623b16812cd",
+            "target_id": "46BCB5DEA2A5D8F59EB138A9263D4972"
+          }
+        },
+        {
+          "name": "ordinary-entry",
+          "path": "research/evidence/catalog-comparison/craps-travel-ordinary-v3/ordinary-entry.json",
+          "sha256": "000460d684af190f9f2198f9b26718f7bfeb0b2c88dd4d198402d0b05ab475e5",
+          "time_ms": 1791908173174,
+          "native_state": {
+            "history": [
+              {}
+            ],
+            "winningChips": {},
+            "losingBetSpots": [],
+            "puck": 8,
+            "recentResult": "\u2682\u2684",
+            "lastSubmittedChips": {},
+            "turnOffBets": {
+              "onComeOutRollEnabled": true,
+              "temporaryEnabled": false,
+              "onComeOutRollActive": true,
+              "temporaryActive": false,
+              "temporaryAllowedTimes": 10,
+              "temporaryAllowedIn": null
+            }
+          },
+          "image_path": "research/evidence/catalog-comparison/craps-travel-ordinary-v3/ordinary-entry.png",
+          "image_sha256": "09da4b27e587f730a43e85abe047b127498c2a10c99f7abbf4131f4fa8e59064",
+          "nearest_frame": {
+            "file": "frames/00070.jpg",
+            "timestamp": 1791908173.178123,
+            "received_ms": 1791908173184,
+            "sha256": "4212ff220623faf6523e73e6552abbf31096b53cfe6391a5f7fc8015b8e246d0",
+            "target_id": "46BCB5DEA2A5D8F59EB138A9263D4972"
+          }
+        }
+      ],
+      "actual_loaded_sources": [
+        {
+          "url": {
+            "origin": "https://static.egcdn.com",
+            "path": "/frontend/evo/r2/js/promotions.e30f678f.js"
+          },
+          "status": 200,
+          "file": "cdn/59b2406635e793f6af8b485ff4fe9965520ec6b533b5041a114ee459f06efccf.js",
+          "bytes": 7785,
+          "sha256": "59b2406635e793f6af8b485ff4fe9965520ec6b533b5041a114ee459f06efccf",
+          "producer": "passive Network.getResponseBody"
+        },
+        {
+          "url": {
+            "origin": "https://static.egcdn.com",
+            "path": "/frontend/evo/r2/js/promotions.e30f678f.js"
+          },
+          "status": 200,
+          "file": "cdn/59b2406635e793f6af8b485ff4fe9965520ec6b533b5041a114ee459f06efccf.js",
+          "bytes": 7785,
+          "sha256": "59b2406635e793f6af8b485ff4fe9965520ec6b533b5041a114ee459f06efccf",
+          "producer": "passive Network.getResponseBody"
+        },
+        {
+          "url": {
+            "origin": "https://static.egcdn.com",
+            "path": "/frontend/evo/r2/js/vendor.86bf9fe6.js"
+          },
+          "status": 200,
+          "file": "cdn/a57b74f55a170666160f3b7ae0dabebbed974a4420aeace9d5482b7690b5fd43.js",
+          "bytes": 407535,
+          "sha256": "a57b74f55a170666160f3b7ae0dabebbed974a4420aeace9d5482b7690b5fd43",
+          "producer": "passive Network.getResponseBody"
+        },
+        {
+          "url": {
+            "origin": "https://static.egcdn.com",
+            "path": "/frontend/evo/r2/js/vendor.86bf9fe6.js"
+          },
+          "status": 200,
+          "file": "cdn/a57b74f55a170666160f3b7ae0dabebbed974a4420aeace9d5482b7690b5fd43.js",
+          "bytes": 407535,
+          "sha256": "a57b74f55a170666160f3b7ae0dabebbed974a4420aeace9d5482b7690b5fd43",
+          "producer": "passive Network.getResponseBody"
+        },
+        {
+          "url": {
+            "origin": "https://static.egcdn.com",
+            "path": "/frontend/evo/r2/js/commons.03ff498a.js"
+          },
+          "status": 200,
+          "file": "cdn/0542bf2c99ab5fd345c6ac886261f98dcbc5f05e78babbafff9b019ae05cf2a1.js",
+          "bytes": 2518167,
+          "sha256": "0542bf2c99ab5fd345c6ac886261f98dcbc5f05e78babbafff9b019ae05cf2a1",
+          "producer": "passive Network.getResponseBody"
+        },
+        {
+          "url": {
+            "origin": "https://static.egcdn.com",
+            "path": "/frontend/evo/r2/js/commons.03ff498a.js"
+          },
+          "status": 200,
+          "file": "cdn/0542bf2c99ab5fd345c6ac886261f98dcbc5f05e78babbafff9b019ae05cf2a1.js",
+          "bytes": 2518167,
+          "sha256": "0542bf2c99ab5fd345c6ac886261f98dcbc5f05e78babbafff9b019ae05cf2a1",
+          "producer": "passive Network.getResponseBody"
+        },
+        {
+          "url": {
+            "origin": "https://static.egcdn.com",
+            "path": "/frontend/evo/r2/js/rngcraps.6bbff499.js"
+          },
+          "status": 200,
+          "file": "cdn/7978b174d8bd6140b020819de2e81ed880bd35c11f8fbd8b9d69ae205a28f458.js",
+          "bytes": 1408200,
+          "sha256": "7978b174d8bd6140b020819de2e81ed880bd35c11f8fbd8b9d69ae205a28f458",
+          "producer": "passive Network.getResponseBody"
+        },
+        {
+          "url": {
+            "origin": "https://static.egcdn.com",
+            "path": "/frontend/evo/r2/js/commons.rng.632c0937.js"
+          },
+          "status": 200,
+          "file": "cdn/15044f6ee9b2f8d56db11fc868f69f76c5c340d88c4015800bb80a0ef33ac3f8.js",
+          "bytes": 2320216,
+          "sha256": "15044f6ee9b2f8d56db11fc868f69f76c5c340d88c4015800bb80a0ef33ac3f8",
+          "producer": "passive Network.getResponseBody"
+        },
+        {
+          "url": {
+            "origin": "https://static.egcdn.com",
+            "path": "/frontend/sound-tech/ecas-distribution/provider.3746b8f0.js"
+          },
+          "status": 200,
+          "file": "cdn/3746b8f0ddd6ee878d1855d2ac34d49d0cd39c52f86fcad89e74bc8b22863284.js",
+          "bytes": 257415,
+          "sha256": "3746b8f0ddd6ee878d1855d2ac34d49d0cd39c52f86fcad89e74bc8b22863284",
+          "producer": "passive Network.getResponseBody"
+        },
+        {
+          "url": {
+            "origin": "https://static.egcdn.com",
+            "path": "/frontend/evo/r2/js/380.d0ea07a0.js"
+          },
+          "status": 200,
+          "file": "cdn/dd657dbe227ff57951ae3c627c020890c58f30305468297461f56f3f5cd26302.js",
+          "bytes": 3447,
+          "sha256": "dd657dbe227ff57951ae3c627c020890c58f30305468297461f56f3f5cd26302",
+          "producer": "passive Network.getResponseBody"
+        },
+        {
+          "url": {
+            "origin": "https://static.egcdn.com",
+            "path": "/frontend/evo/r2/js/484.ab189c7e.js"
+          },
+          "status": 200,
+          "file": "cdn/dcf06950f18076a871abbf3208db17be7b0db6260d52d8223f694cb57b2dbdfa.js",
+          "bytes": 579,
+          "sha256": "dcf06950f18076a871abbf3208db17be7b0db6260d52d8223f694cb57b2dbdfa",
+          "producer": "passive Network.getResponseBody"
+        },
+        {
+          "url": {
+            "origin": "https://static.egcdn.com",
+            "path": "/frontend/evo/r2/js/495.944ca6a6.js"
+          },
+          "status": 200,
+          "file": "cdn/efd589d111554538af94736a63f1934ca1fb661534ca6cc006eaf7dbca918863.js",
+          "bytes": 12515,
+          "sha256": "efd589d111554538af94736a63f1934ca1fb661534ca6cc006eaf7dbca918863",
+          "producer": "passive Network.getResponseBody"
+        },
+        {
+          "url": {
+            "origin": "https://static.egcdn.com",
+            "path": "/frontend/evo/r2/js/1107.06233d82.js"
+          },
+          "status": 200,
+          "file": "cdn/ff6feda2e792c6d0c73b6b47d6b955c7a497c26589e55d017582a80ad072fffa.js",
+          "bytes": 746,
+          "sha256": "ff6feda2e792c6d0c73b6b47d6b955c7a497c26589e55d017582a80ad072fffa",
+          "producer": "passive Network.getResponseBody"
+        },
+        {
+          "url": {
+            "origin": "https://static.egcdn.com",
+            "path": "/frontend/evo/r2/js/263.c844390d.js"
+          },
+          "status": 200,
+          "file": "cdn/c915cd15bcf5b2479ec12de816616f96cc47a98d6fbfaea00f848f49aa3fade2.js",
+          "bytes": 7520,
+          "sha256": "c915cd15bcf5b2479ec12de816616f96cc47a98d6fbfaea00f848f49aa3fade2",
+          "producer": "passive Network.getResponseBody"
+        },
+        {
+          "url": {
+            "origin": "https://static.egcdn.com",
+            "path": "/frontend/evo/r2/js/414.495378c5.js"
+          },
+          "status": 200,
+          "file": "cdn/ecdefa3d4522e816fe17649999e41e027d538f7f13f7d7bdb196a81bbb0577a0.js",
+          "bytes": 48410,
+          "sha256": "ecdefa3d4522e816fe17649999e41e027d538f7f13f7d7bdb196a81bbb0577a0",
+          "producer": "passive Network.getResponseBody"
+        },
+        {
+          "url": {
+            "origin": "https://static.egcdn.com",
+            "path": "/frontend/evo/r2/js/671.903a66a4.js"
+          },
+          "status": 200,
+          "file": "cdn/84246ae57d48f5228f8c62406103dda823ea2134e745478ca541a2d1f4b8a1aa.js",
+          "bytes": 241017,
+          "sha256": "84246ae57d48f5228f8c62406103dda823ea2134e745478ca541a2d1f4b8a1aa",
+          "producer": "passive Network.getResponseBody"
+        },
+        {
+          "url": {
+            "origin": "https://static.egcdn.com",
+            "path": "/frontend/evo/r2/js/174.adf4241d.js"
+          },
+          "status": 200,
+          "file": "cdn/97fe44f0ac8f8d9c956da29cbce3f0451a9ee6904ab7d6b68d921aff23f3ab12.js",
+          "bytes": 9903,
+          "sha256": "97fe44f0ac8f8d9c956da29cbce3f0451a9ee6904ab7d6b68d921aff23f3ab12",
+          "producer": "passive Network.getResponseBody"
+        },
+        {
+          "url": {
+            "origin": "https://static.egcdn.com",
+            "path": "/frontend/evo/r2/js/182.10784a39.js"
+          },
+          "status": 200,
+          "file": "cdn/9d12635d3fb7850589d1b963422536b025d8a4eca141647e7fbf55749b3ba3ad.js",
+          "bytes": 77110,
+          "sha256": "9d12635d3fb7850589d1b963422536b025d8a4eca141647e7fbf55749b3ba3ad",
+          "producer": "passive Network.getResponseBody"
+        },
+        {
+          "url": {
+            "origin": "https://static.egcdn.com",
+            "path": "/frontend/evo/r2/js/craps.DicePhysicsUtils.3cb0d876.js"
+          },
+          "status": 200,
+          "file": "cdn/a15176337883304c61a12dea05153d39ccdec18c75bfcd76923ff7d6f595f604.js",
+          "bytes": 135479,
+          "sha256": "a15176337883304c61a12dea05153d39ccdec18c75bfcd76923ff7d6f595f604",
+          "producer": "passive Network.getResponseBody"
+        },
+        {
+          "url": {
+            "origin": "https://static.egcdn.com",
+            "path": "/frontend/evo/r2/js/1024.ce0ea1e6.js"
+          },
+          "status": 200,
+          "file": "cdn/d19266f0488fab5638b101339353fa2195ed338ad60a11fcf40593eb58ffd597.js",
+          "bytes": 1097,
+          "sha256": "d19266f0488fab5638b101339353fa2195ed338ad60a11fcf40593eb58ffd597",
+          "producer": "passive Network.getResponseBody"
+        },
+        {
+          "url": {
+            "origin": "https://static.egcdn.com",
+            "path": "/frontend/evo/r2/js/629.ee44791b.js"
+          },
+          "status": 200,
+          "file": "cdn/1f93002d15a094f7c35e9f7de9dde7aab4ef73f8aceddb445678d2e1427bb4b3.js",
+          "bytes": 2486,
+          "sha256": "1f93002d15a094f7c35e9f7de9dde7aab4ef73f8aceddb445678d2e1427bb4b3",
+          "producer": "passive Network.getResponseBody"
+        },
+        {
+          "url": {
+            "origin": "https://static.egcdn.com",
+            "path": "/frontend/evo/r2/js/534.ae77a404.js"
+          },
+          "status": 200,
+          "file": "cdn/30a921f55dbfad3b9e9905ab1573af2596260bc9fb406aa5ad4bf0ed05fd30db.js",
+          "bytes": 647,
+          "sha256": "30a921f55dbfad3b9e9905ab1573af2596260bc9fb406aa5ad4bf0ed05fd30db",
+          "producer": "passive Network.getResponseBody"
+        },
+        {
+          "url": {
+            "origin": "https://static.egcdn.com",
+            "path": "/frontend/evo/r2/js/1151.c4326d9e.js"
+          },
+          "status": 200,
+          "file": "cdn/43d0a9e033a320ee8edc0e94e91185724836668991c88bce9a0dc4a821047d87.js",
+          "bytes": 1032,
+          "sha256": "43d0a9e033a320ee8edc0e94e91185724836668991c88bce9a0dc4a821047d87",
+          "producer": "passive Network.getResponseBody"
+        },
+        {
+          "url": {
+            "origin": "https://static.egcdn.com",
+            "path": "/frontend/evo/r2/js/1132.3bf32205.js"
+          },
+          "status": 200,
+          "file": "cdn/7d14cb47cffc01a8af24144ba09380ac359a778eb6e1b33a965ca699cb10cd65.js",
+          "bytes": 1333,
+          "sha256": "7d14cb47cffc01a8af24144ba09380ac359a778eb6e1b33a965ca699cb10cd65",
+          "producer": "passive Network.getResponseBody"
+        },
+        {
+          "url": {
+            "origin": "https://static.egcdn.com",
+            "path": "/frontend/evo/r2/js/473.ea617176.js"
+          },
+          "status": 200,
+          "file": "cdn/6a1faeb8de99c76c6e9ab6197a7efdc7a203dc8b8ae4ae901ca3226645090e93.js",
+          "bytes": 2460,
+          "sha256": "6a1faeb8de99c76c6e9ab6197a7efdc7a203dc8b8ae4ae901ca3226645090e93",
+          "producer": "passive Network.getResponseBody"
+        },
+        {
+          "url": {
+            "origin": "https://static.egcdn.com",
+            "path": "/frontend/evo/r2/js/624.5b2384db.js"
+          },
+          "status": 200,
+          "file": "cdn/22fbc6e0dc238c3e97900c0de6198599f9580fa4f83e2f48cb621fafa566e9ab.js",
+          "bytes": 8901,
+          "sha256": "22fbc6e0dc238c3e97900c0de6198599f9580fa4f83e2f48cb621fafa566e9ab",
+          "producer": "passive Network.getResponseBody"
+        }
+      ],
+      "artifacts": [
+        {
+          "path": "research/evidence/catalog-comparison/craps-travel-ordinary-v3/binding-probe-1.json",
+          "sha256": "4e6a1211ef72813717c0c0a71ed517e08e52baccb19f3b8f207d5d55f39fbcbd"
+        },
+        {
+          "path": "research/evidence/catalog-comparison/craps-travel-ordinary-v3/browser.log",
+          "sha256": "d444c232f71090b03457d39646f3ad292e42123fd75f38708f2e7e8a296ae966"
+        },
+        {
+          "path": "research/evidence/catalog-comparison/craps-travel-ordinary-v3/close-table-ready.json",
+          "sha256": "7fef2181a31fc137e76646943fe20a50baaa5af10fb9bdb830a3f2bea9ac7780"
+        },
+        {
+          "path": "research/evidence/catalog-comparison/craps-travel-ordinary-v3/close-table-ready.png",
+          "sha256": "c48cedfa486dc76b93d0e6b4b337ad2c1159e2caf09c2c141f30b0cfa2fc70c7"
+        },
+        {
+          "path": "research/evidence/catalog-comparison/craps-travel-ordinary-v3/contexts.json",
+          "sha256": "5ae4b80e611e1eb030177a949fafe108b815ea85d8cded5000cb336c2247e895"
+        },
+        {
+          "path": "research/evidence/catalog-comparison/craps-travel-ordinary-v3/driver.log",
+          "sha256": "53b4fe4a121887529b2d8fabb83348c7d37b8796a2ed87ec0c52a30df64e533f"
+        },
+        {
+          "path": "research/evidence/catalog-comparison/craps-travel-ordinary-v3/driver.mjs",
+          "sha256": "9547b5335d88eb66182ed18563831931ae08b10b9c11dd05e7ca1495883d2389"
+        },
+        {
+          "path": "research/evidence/catalog-comparison/craps-travel-ordinary-v3/final-observed-state.json",
+          "sha256": "886e6bef2906103b0ff9af889bff8abd1cacb093d7c619e82054efb0139f518c"
+        },
+        {
+          "path": "research/evidence/catalog-comparison/craps-travel-ordinary-v3/final-observed-state.png",
+          "sha256": "c8253c714c5e9dc8558a38b0389bd94ae2d640c18251507b17863fa39a67a372"
+        },
+        {
+          "path": "research/evidence/catalog-comparison/craps-travel-ordinary-v3/launch-failure.json",
+          "sha256": "0396b8c02d5d0d4f29c03b757af2ae594637ea8ab44ec1658099548dc2eb205a"
+        },
+        {
+          "path": "research/evidence/catalog-comparison/craps-travel-ordinary-v3/network.json",
+          "sha256": "f5a17ba9ba3efe9e24663296ca37e5cc5b56a60438ac17d9cbb601213eaa0f07"
+        },
+        {
+          "path": "research/evidence/catalog-comparison/craps-travel-ordinary-v3/ordinary-entry.json",
+          "sha256": "000460d684af190f9f2198f9b26718f7bfeb0b2c88dd4d198402d0b05ab475e5"
+        },
+        {
+          "path": "research/evidence/catalog-comparison/craps-travel-ordinary-v3/ordinary-entry.png",
+          "sha256": "09da4b27e587f730a43e85abe047b127498c2a10c99f7abbf4131f4fa8e59064"
+        },
+        {
+          "path": "research/evidence/catalog-comparison/craps-travel-ordinary-v3/ownership.json",
+          "sha256": "c012985294fbf022308567ff84eed704bab381524581f5771c9093189a882c35"
+        },
+        {
+          "path": "research/evidence/catalog-comparison/craps-travel-ordinary-v3/recording.json",
+          "sha256": "14e525c8cb32c8c80aaded17453693ba53493a4c364a77fc2a62fded8fb24a40"
+        }
+      ]
+    },
+    {
+      "campaign_id": "craps-travel-ordinary-v4",
+      "raw_prefix": "research/evidence/catalog-comparison/craps-travel-ordinary-v4",
+      "frame_count": 383,
+      "all_frame_hashes_verified": true,
+      "frame_span_seconds": 100.76572394371033,
+      "frame_target_counts": {
+        "509121804E41CEB1ACBFAF2795F0EB23": 3,
+        "0664F74033A845671E73A869C752FDB7": 380
+      },
+      "network_events": 86,
+      "source_records": 26,
+      "all_source_sizes_and_hashes_verified": true,
+      "dropped_events": 0,
+      "submitted_rolls": 2,
+      "owned_port": 9366,
+      "owned_browser_closed": true,
+      "ordinary_messages": [
+        {
+          "network_index": 8,
+          "received_at": "2026-10-13T16:18:06.711Z",
+          "type": "balanceUpdated",
+          "balances": [
+            {
+              "version": 1,
+              "amount_cents": 100000
+            }
+          ]
+        },
+        {
+          "network_index": 10,
+          "received_at": "2026-10-13T16:18:07.301Z",
+          "type": "craps.state",
+          "state": {
+            "history": [
+              {}
+            ],
+            "winningChips": {},
+            "losingBetSpots": [],
+            "puck": "off",
+            "lastSubmittedChips": {},
+            "turnOffBets": {
+              "onComeOutRollEnabled": false,
+              "temporaryEnabled": false,
+              "onComeOutRollActive": false,
+              "temporaryActive": false,
+              "temporaryAllowedTimes": 10,
+              "temporaryAllowedIn": null
+            }
+          },
+          "round_identity_sha256": "32bef71dd2badeff6ff2e80cec557ff864c2f50c936c0f6de6b695da61d3ad3f"
+        },
+        {
+          "network_index": 18,
+          "received_at": "2026-10-13T16:18:16.372Z",
+          "direction": "Network.webSocketFrameSent",
+          "type": "craps.betAction",
+          "action": "SET_CHIPS",
+          "chips": {
+            "PassLine": 0.5
+          }
+        },
+        {
+          "network_index": 19,
+          "received_at": "2026-10-13T16:18:16.425Z",
+          "type": "balanceUpdated",
+          "balances": [
+            {
+              "version": 1,
+              "amount_cents": 100000
+            }
+          ]
+        },
+        {
+          "network_index": 21,
+          "received_at": "2026-10-13T16:18:18.098Z",
+          "direction": "Network.webSocketFrameSent",
+          "type": "craps.roll",
+          "action": null,
+          "chips": null
+        },
+        {
+          "network_index": 23,
+          "received_at": "2026-10-13T16:18:18.304Z",
+          "type": "balanceUpdated",
+          "balances": [
+            {
+              "version": 2,
+              "amount_cents": 99950
+            }
+          ]
+        },
+        {
+          "network_index": 24,
+          "received_at": "2026-10-13T16:18:18.397Z",
+          "type": "craps.state",
+          "state": {
+            "history": [
+              {
+                "PassLine": 0.5
+              }
+            ],
+            "winningChips": {},
+            "losingBetSpots": [],
+            "puck": 8,
+            "recentResult": "\u2683\u2683",
+            "lastSubmittedChips": {
+              "PassLine": 0.5
+            },
+            "turnOffBets": {
+              "onComeOutRollEnabled": false,
+              "temporaryEnabled": false,
+              "onComeOutRollActive": false,
+              "temporaryActive": false,
+              "temporaryAllowedTimes": 10,
+              "temporaryAllowedIn": null
+            }
+          },
+          "round_identity_sha256": "60824a5f41db7d7b36ba8a0aacf3fbcd857175cffde1fcc9920a818a16b70d1a"
+        },
+        {
+          "network_index": 49,
+          "received_at": "2026-10-13T16:18:58.062Z",
+          "direction": "Network.webSocketFrameSent",
+          "type": "craps.betAction",
+          "action": "SET_CHIPS",
+          "chips": {
+            "PassLine": 0.5,
+            "PassLineOdds": 0.5
+          }
+        },
+        {
+          "network_index": 52,
+          "received_at": "2026-10-13T16:18:59.204Z",
+          "direction": "Network.webSocketFrameSent",
+          "type": "craps.betAction",
+          "action": "SET_CHIPS",
+          "chips": {
+            "PassLine": 0.5,
+            "PassLineOdds": 0.5,
+            "Come": 0.5
+          }
+        },
+        {
+          "network_index": 55,
+          "received_at": "2026-10-13T16:19:00.506Z",
+          "direction": "Network.webSocketFrameSent",
+          "type": "craps.betAction",
+          "action": "SET_CHIPS",
+          "chips": {
+            "PassLine": 0.5,
+            "PassLineOdds": 0.5,
+            "Come": 0.5,
+            "DontCome": 0.5
+          }
+        },
+        {
+          "network_index": 59,
+          "received_at": "2026-10-13T16:19:01.933Z",
+          "direction": "Network.webSocketFrameSent",
+          "type": "craps.roll",
+          "action": null,
+          "chips": null
+        },
+        {
+          "network_index": 61,
+          "received_at": "2026-10-13T16:19:02.112Z",
+          "type": "balanceUpdated",
+          "balances": [
+            {
+              "version": 3,
+              "amount_cents": 99900
+            }
+          ]
+        },
+        {
+          "network_index": 62,
+          "received_at": "2026-10-13T16:19:02.115Z",
+          "type": "balanceUpdated",
+          "balances": [
+            {
+              "version": 4,
+              "amount_cents": 99850
+            }
+          ]
+        },
+        {
+          "network_index": 63,
+          "received_at": "2026-10-13T16:19:02.366Z",
+          "type": "balanceUpdated",
+          "balances": [
+            {
+              "version": 5,
+              "amount_cents": 99800
+            }
+          ]
+        },
+        {
+          "network_index": 64,
+          "received_at": "2026-10-13T16:19:02.457Z",
+          "type": "craps.state",
+          "state": {
+            "history": [
+              {
+                "DontCome5": 0.5,
+                "PassLineOdds": 0.5,
+                "Come5": 0.5,
+                "PassLine": 0.5
+              }
+            ],
+            "winningChips": {},
+            "losingBetSpots": [],
+            "puck": 8,
+            "recentResult": "\u2680\u2683",
+            "lastSubmittedChips": {
+              "PassLine": 0.5,
+              "PassLineOdds": 0.5,
+              "Come": 0.5,
+              "DontCome": 0.5
+            },
+            "turnOffBets": {
+              "onComeOutRollEnabled": false,
+              "temporaryEnabled": false,
+              "onComeOutRollActive": false,
+              "temporaryActive": false,
+              "temporaryAllowedTimes": 10,
+              "temporaryAllowedIn": null
+            }
+          },
+          "round_identity_sha256": "7753100109507eee108366f1ae192c801232d09d7f4792c1a77795d939b03a92"
+        }
+      ],
+      "actions": [
+        {
+          "kind": "native-touch",
+          "intended": "Wake idle scene with ordinary touch, no wager",
+          "scene": "actual close betting table after readiness",
+          "canvas": {
+            "x": 0,
+            "y": 200.84375,
+            "width": 941,
+            "height": 529.3125,
+            "top": 200.84375,
+            "right": 941,
+            "bottom": 730.15625,
+            "left": 0
+          },
+          "parent": {
+            "x": 0,
+            "y": 45,
+            "width": 941,
+            "height": 931
+          },
+          "root_target": "0664F74033A845671E73A869C752FDB7",
+          "fraction": [
+            0.5,
+            0.4
+          ],
+          "xy": [
+            470.5,
+            457.56875
+          ],
+          "time_ms": 1791908289515
+        },
+        {
+          "kind": "native-touch",
+          "intended": "Place PassLine $0.50",
+          "scene": "actual close betting table after readiness",
+          "canvas": {
+            "x": 0,
+            "y": 200.84375,
+            "width": 941,
+            "height": 529.3125,
+            "top": 200.84375,
+            "right": 941,
+            "bottom": 730.15625,
+            "left": 0
+          },
+          "parent": {
+            "x": 0,
+            "y": 45,
+            "width": 941,
+            "height": 931
+          },
+          "root_target": "0664F74033A845671E73A869C752FDB7",
+          "fraction": [
+            0.36,
+            0.757
+          ],
+          "xy": [
+            338.76,
+            646.5333125
+          ],
+          "time_ms": 1791908296024
+        },
+        {
+          "kind": "validated-bet",
+          "target": "PassLine",
+          "amount": 0.5,
+          "balance_before": 1000,
+          "balance_after": 999.5,
+          "receipt_index": 18,
+          "time_ms": 1791908296374
+        },
+        {
+          "kind": "native-dom-click",
+          "intended": "Ordinary ROLL",
+          "route": "Playwright locator click, real native mouse events, fresh actual game frame",
+          "box": {
+            "x": 592.890625,
+            "y": 717.78125,
+            "width": 47.046875,
+            "height": 47.046875
+          },
+          "time_ms": 1791908297466
+        },
+        {
+          "kind": "validated-roll-submission",
+          "receipt_index": 21,
+          "time_ms": 1791908298101
+        },
+        {
+          "kind": "passive-late-wallet-observation",
+          "round": "pass-opening",
+          "balance": 999.5,
+          "active": 0.5,
+          "time_ms": 1791908306508
+        },
+        {
+          "kind": "native-touch",
+          "intended": "Wake idle scene with ordinary touch, no wager",
+          "scene": "actual close betting table after readiness",
+          "canvas": {
+            "x": 0,
+            "y": 200.84375,
+            "width": 941,
+            "height": 529.3125,
+            "top": 200.84375,
+            "right": 941,
+            "bottom": 730.15625,
+            "left": 0
+          },
+          "parent": {
+            "x": 0,
+            "y": 45,
+            "width": 941,
+            "height": 931
+          },
+          "root_target": "0664F74033A845671E73A869C752FDB7",
+          "fraction": [
+            0.5,
+            0.4
+          ],
+          "xy": [
+            470.5,
+            457.56875
+          ],
+          "time_ms": 1791908334599
+        },
+        {
+          "kind": "native-touch",
+          "intended": "Place PassLineOdds $0.50",
+          "scene": "actual close betting table after readiness",
+          "canvas": {
+            "x": 0,
+            "y": 200.84375,
+            "width": 941,
+            "height": 529.3125,
+            "top": 200.84375,
+            "right": 941,
+            "bottom": 730.15625,
+            "left": 0
+          },
+          "parent": {
+            "x": 0,
+            "y": 45,
+            "width": 941,
+            "height": 931
+          },
+          "root_target": "0664F74033A845671E73A869C752FDB7",
+          "fraction": [
+            0.495,
+            0.757
+          ],
+          "xy": [
+            465.795,
+            646.5333125
+          ],
+          "time_ms": 1791908337674
+        },
+        {
+          "kind": "validated-bet",
+          "target": "PassLineOdds",
+          "amount": 0.5,
+          "balance_before": 999.5,
+          "balance_after": 999,
+          "receipt_index": 49,
+          "time_ms": 1791908338076
+        },
+        {
+          "kind": "native-touch",
+          "intended": "Place Come $0.50",
+          "scene": "actual close betting table after readiness",
+          "canvas": {
+            "x": 0,
+            "y": 200.84375,
+            "width": 941,
+            "height": 529.3125,
+            "top": 200.84375,
+            "right": 941,
+            "bottom": 730.15625,
+            "left": 0
+          },
+          "parent": {
+            "x": 0,
+            "y": 45,
+            "width": 941,
+            "height": 931
+          },
+          "root_target": "0664F74033A845671E73A869C752FDB7",
+          "fraction": [
+            0.46,
+            0.45
+          ],
+          "xy": [
+            432.86,
+            484.034375
+          ],
+          "time_ms": 1791908338952
+        },
+        {
+          "kind": "validated-bet",
+          "target": "Come",
+          "amount": 0.5,
+          "balance_before": 999,
+          "balance_after": 998.5,
+          "receipt_index": 52,
+          "time_ms": 1791908339209
+        },
+        {
+          "kind": "native-touch",
+          "intended": "Place DontCome $0.50",
+          "scene": "actual close betting table after readiness",
+          "canvas": {
+            "x": 0,
+            "y": 200.84375,
+            "width": 941,
+            "height": 529.3125,
+            "top": 200.84375,
+            "right": 941,
+            "bottom": 730.15625,
+            "left": 0
+          },
+          "parent": {
+            "x": 0,
+            "y": 45,
+            "width": 941,
+            "height": 931
+          },
+          "root_target": "0664F74033A845671E73A869C752FDB7",
+          "fraction": [
+            0.285,
+            0.46
+          ],
+          "xy": [
+            268.185,
+            489.3275
+          ],
+          "time_ms": 1791908340041
+        },
+        {
+          "kind": "validated-bet",
+          "target": "DontCome",
+          "amount": 0.5,
+          "balance_before": 998.5,
+          "balance_after": 998,
+          "receipt_index": 55,
+          "time_ms": 1791908340510
+        },
+        {
+          "kind": "native-dom-click",
+          "intended": "Ordinary ROLL",
+          "route": "Playwright locator click, real native mouse events, fresh actual game frame",
+          "box": {
+            "x": 592.890625,
+            "y": 717.78125,
+            "width": 47.046875,
+            "height": 47.046875
+          },
+          "time_ms": 1791908341475
+        },
+        {
+          "kind": "validated-roll-submission",
+          "receipt_index": 59,
+          "time_ms": 1791908341946
+        },
+        {
+          "kind": "passive-late-wallet-observation",
+          "round": "mixed-contracts",
+          "balance": 998,
+          "active": 2,
+          "time_ms": 1791908351387
+        },
+        {
+          "kind": "native-touch",
+          "intended": "Wake idle scene with ordinary touch, no wager",
+          "scene": "actual close betting table after readiness",
+          "canvas": {
+            "x": 0,
+            "y": 200.84375,
+            "width": 941,
+            "height": 529.3125,
+            "top": 200.84375,
+            "right": 941,
+            "bottom": 730.15625,
+            "left": 0
+          },
+          "parent": {
+            "x": 0,
+            "y": 45,
+            "width": 941,
+            "height": 931
+          },
+          "root_target": "0664F74033A845671E73A869C752FDB7",
+          "fraction": [
+            0.5,
+            0.4
+          ],
+          "xy": [
+            470.5,
+            457.56875
+          ],
+          "time_ms": 1791908379638
+        }
+      ],
+      "snapshots": [
+        {
+          "name": "close-table-ready",
+          "path": "research/evidence/catalog-comparison/craps-travel-ordinary-v4/close-table-ready.json",
+          "sha256": "7bf703ee70149cf1b883ebf8205ea7faf18bcad5db8cb9534b87aa8d853b9b84",
+          "time_ms": 1791908295013,
+          "native_state": {
+            "history": [
+              {}
+            ],
+            "winningChips": {},
+            "losingBetSpots": [],
+            "puck": "off",
+            "lastSubmittedChips": {},
+            "turnOffBets": {
+              "onComeOutRollEnabled": false,
+              "temporaryEnabled": false,
+              "onComeOutRollActive": false,
+              "temporaryActive": false,
+              "temporaryAllowedTimes": 10,
+              "temporaryAllowedIn": null
+            }
+          },
+          "image_path": "research/evidence/catalog-comparison/craps-travel-ordinary-v4/close-table-ready.png",
+          "image_sha256": "a00d198a4241a528950bce62de5f998169a258ea61906ac7ecaf22bcb949d010",
+          "nearest_frame": {
+            "file": "frames/00102.jpg",
+            "timestamp": 1791908294.924137,
+            "received_ms": 1791908294940,
+            "sha256": "6a84f09433fea4270b0ad0ed39b774ce75062151fc3a7bf2f9ee1a46d747a17a",
+            "target_id": "0664F74033A845671E73A869C752FDB7"
+          }
+        },
+        {
+          "name": "come-half-accepted",
+          "path": "research/evidence/catalog-comparison/craps-travel-ordinary-v4/come-half-accepted.json",
+          "sha256": "97ea81953bfdf9f5f855abedf870c95d66fa022f7370e45057b149beac7c3a65",
+          "time_ms": 1791908339231,
+          "native_state": {
+            "history": [
+              {
+                "PassLine": 0.5
+              }
+            ],
+            "winningChips": {},
+            "losingBetSpots": [],
+            "puck": 8,
+            "recentResult": "\u2683\u2683",
+            "lastSubmittedChips": {
+              "PassLine": 0.5
+            },
+            "turnOffBets": {
+              "onComeOutRollEnabled": false,
+              "temporaryEnabled": false,
+              "onComeOutRollActive": false,
+              "temporaryActive": false,
+              "temporaryAllowedTimes": 10,
+              "temporaryAllowedIn": null
+            }
+          },
+          "image_path": "research/evidence/catalog-comparison/craps-travel-ordinary-v4/come-half-accepted.png",
+          "image_sha256": "58f2e03252e9d5ac48be90e47161c7ca754cd5fcc8d9e4979b30dc16ee5c3abd",
+          "nearest_frame": {
+            "file": "frames/00249.jpg",
+            "timestamp": 1791908339.333628,
+            "received_ms": 1791908339353,
+            "sha256": "f4a9540e213a68bbdc16d970e54685c59b73002d550c345290e24d560eb0f4eb",
+            "target_id": "0664F74033A845671E73A869C752FDB7"
+          }
+        },
+        {
+          "name": "dontcome-half-accepted",
+          "path": "research/evidence/catalog-comparison/craps-travel-ordinary-v4/dontcome-half-accepted.json",
+          "sha256": "ef6a5e9edc16284760dfb1e3b1de53d0b512d980e567f5c2997a1a0904c9e6a3",
+          "time_ms": 1791908340532,
+          "native_state": {
+            "history": [
+              {
+                "PassLine": 0.5
+              }
+            ],
+            "winningChips": {},
+            "losingBetSpots": [],
+            "puck": 8,
+            "recentResult": "\u2683\u2683",
+            "lastSubmittedChips": {
+              "PassLine": 0.5
+            },
+            "turnOffBets": {
+              "onComeOutRollEnabled": false,
+              "temporaryEnabled": false,
+              "onComeOutRollActive": false,
+              "temporaryActive": false,
+              "temporaryAllowedTimes": 10,
+              "temporaryAllowedIn": null
+            }
+          },
+          "image_path": "research/evidence/catalog-comparison/craps-travel-ordinary-v4/dontcome-half-accepted.png",
+          "image_sha256": "6d4c6c67781a1f5007bb9cb59fd9cc847e4eb1b13858334f106a0298525dd582",
+          "nearest_frame": {
+            "file": "frames/00252.jpg",
+            "timestamp": 1791908340.642854,
+            "received_ms": 1791908340663,
+            "sha256": "99ebcf47cde5e8174e3c4b53850d7804903fb934b710a394a4965d5244536272",
+            "target_id": "0664F74033A845671E73A869C752FDB7"
+          }
+        },
+        {
+          "name": "final-observed-state",
+          "path": "research/evidence/catalog-comparison/craps-travel-ordinary-v4/final-observed-state.json",
+          "sha256": "80924f44f7cba57b2c3cd08a27527615aab935dc63d5d28d1eab1f48978ef93c",
+          "time_ms": 1791908382167,
+          "native_state": {
+            "history": [
+              {
+                "DontCome5": 0.5,
+                "PassLineOdds": 0.5,
+                "Come5": 0.5,
+                "PassLine": 0.5
+              }
+            ],
+            "winningChips": {},
+            "losingBetSpots": [],
+            "puck": 8,
+            "recentResult": "\u2680\u2683",
+            "lastSubmittedChips": {
+              "PassLine": 0.5,
+              "PassLineOdds": 0.5,
+              "Come": 0.5,
+              "DontCome": 0.5
+            },
+            "turnOffBets": {
+              "onComeOutRollEnabled": false,
+              "temporaryEnabled": false,
+              "onComeOutRollActive": false,
+              "temporaryActive": false,
+              "temporaryAllowedTimes": 10,
+              "temporaryAllowedIn": null
+            }
+          },
+          "image_path": "research/evidence/catalog-comparison/craps-travel-ordinary-v4/final-observed-state.png",
+          "image_sha256": "fc9a857b622c91e46313dd82b74bf3d59237bbfb3b39907b1e4bce3559491964",
+          "nearest_frame": {
+            "file": "frames/00379.jpg",
+            "timestamp": 1791908382.080551,
+            "received_ms": 1791908382139,
+            "sha256": "0f13a62a8e17a027ba72b990a174a6104543ec67382398c17e92a5df56854116",
+            "target_id": "0664F74033A845671E73A869C752FDB7"
+          }
+        },
+        {
+          "name": "mixed-contracts-fresh-result",
+          "path": "research/evidence/catalog-comparison/craps-travel-ordinary-v4/mixed-contracts-fresh-result.json",
+          "sha256": "489df2c55d8e6c84fdc0540229939d3984cdd67bf7879f687e7303f910d7111a",
+          "time_ms": 1791908342577,
+          "native_state": {
+            "history": [
+              {
+                "DontCome5": 0.5,
+                "PassLineOdds": 0.5,
+                "Come5": 0.5,
+                "PassLine": 0.5
+              }
+            ],
+            "winningChips": {},
+            "losingBetSpots": [],
+            "puck": 8,
+            "recentResult": "\u2680\u2683",
+            "lastSubmittedChips": {
+              "PassLine": 0.5,
+              "PassLineOdds": 0.5,
+              "Come": 0.5,
+              "DontCome": 0.5
+            },
+            "turnOffBets": {
+              "onComeOutRollEnabled": false,
+              "temporaryEnabled": false,
+              "onComeOutRollActive": false,
+              "temporaryActive": false,
+              "temporaryAllowedTimes": 10,
+              "temporaryAllowedIn": null
+            }
+          },
+          "image_path": "research/evidence/catalog-comparison/craps-travel-ordinary-v4/mixed-contracts-fresh-result.png",
+          "image_sha256": "8eb321419bfd1547572463bce8eda143cc6c2c27e3aeb12d5a058e1b7545b3b9",
+          "nearest_frame": {
+            "file": "frames/00257.jpg",
+            "timestamp": 1791908342.415146,
+            "received_ms": 1791908342433,
+            "sha256": "de58012e9e818056c5546c689113018b994e3403d458293f0113b668adf76543",
+            "target_id": "0664F74033A845671E73A869C752FDB7"
+          }
+        },
+        {
+          "name": "mixed-contracts-late-restored",
+          "path": "research/evidence/catalog-comparison/craps-travel-ordinary-v4/mixed-contracts-late-restored.json",
+          "sha256": "89d6e504290f420fa2823a1d7ca80501833c884c88f82c5d2f0a1157427f08b7",
+          "time_ms": 1791908381231,
+          "native_state": {
+            "history": [
+              {
+                "DontCome5": 0.5,
+                "PassLineOdds": 0.5,
+                "Come5": 0.5,
+                "PassLine": 0.5
+              }
+            ],
+            "winningChips": {},
+            "losingBetSpots": [],
+            "puck": 8,
+            "recentResult": "\u2680\u2683",
+            "lastSubmittedChips": {
+              "PassLine": 0.5,
+              "PassLineOdds": 0.5,
+              "Come": 0.5,
+              "DontCome": 0.5
+            },
+            "turnOffBets": {
+              "onComeOutRollEnabled": false,
+              "temporaryEnabled": false,
+              "onComeOutRollActive": false,
+              "temporaryActive": false,
+              "temporaryAllowedTimes": 10,
+              "temporaryAllowedIn": null
+            }
+          },
+          "image_path": "research/evidence/catalog-comparison/craps-travel-ordinary-v4/mixed-contracts-late-restored.png",
+          "image_sha256": "9022c1ff62600fbcf408cf9cd303588084c9f41283a5c2d3ae1faf8efeaa2e55",
+          "nearest_frame": {
+            "file": "frames/00377.jpg",
+            "timestamp": 1791908381.199855,
+            "received_ms": 1791908381228,
+            "sha256": "a478fa976d6131175425e4cab53cc3207c6001dae383fa515ea8d79e4d41d3e4",
+            "target_id": "0664F74033A845671E73A869C752FDB7"
+          }
+        },
+        {
+          "name": "mixed-contracts-restored",
+          "path": "research/evidence/catalog-comparison/craps-travel-ordinary-v4/mixed-contracts-restored.json",
+          "sha256": "36f36940bc48e6f6faf247c5ea6b1cbe14df4ecc57df46e468829d53562f9824",
+          "time_ms": 1791908350210,
+          "native_state": {
+            "history": [
+              {
+                "DontCome5": 0.5,
+                "PassLineOdds": 0.5,
+                "Come5": 0.5,
+                "PassLine": 0.5
+              }
+            ],
+            "winningChips": {},
+            "losingBetSpots": [],
+            "puck": 8,
+            "recentResult": "\u2680\u2683",
+            "lastSubmittedChips": {
+              "PassLine": 0.5,
+              "PassLineOdds": 0.5,
+              "Come": 0.5,
+              "DontCome": 0.5
+            },
+            "turnOffBets": {
+              "onComeOutRollEnabled": false,
+              "temporaryEnabled": false,
+              "onComeOutRollActive": false,
+              "temporaryActive": false,
+              "temporaryAllowedTimes": 10,
+              "temporaryAllowedIn": null
+            }
+          },
+          "image_path": "research/evidence/catalog-comparison/craps-travel-ordinary-v4/mixed-contracts-restored.png",
+          "image_sha256": "dcfe756f709d733f2d46f3b35c1aeb275fdaa2246ad7fe3d6acc76ffd4bb4f69",
+          "nearest_frame": {
+            "file": "frames/00281.jpg",
+            "timestamp": 1791908350.272682,
+            "received_ms": 1791908350294,
+            "sha256": "0a55fe5b7436aaa308d0edd8565b635e343b0a330f613acb6d50d54954247d9f",
+            "target_id": "0664F74033A845671E73A869C752FDB7"
+          }
+        },
+        {
+          "name": "ordinary-entry",
+          "path": "research/evidence/catalog-comparison/craps-travel-ordinary-v4/ordinary-entry.json",
+          "sha256": "04b88fab665bba8d5f4a6c2eb8e3773bf31b81a59f84e041fa82774ac8e602f7",
+          "time_ms": 1791908288185,
+          "native_state": {
+            "history": [
+              {}
+            ],
+            "winningChips": {},
+            "losingBetSpots": [],
+            "puck": "off",
+            "lastSubmittedChips": {},
+            "turnOffBets": {
+              "onComeOutRollEnabled": false,
+              "temporaryEnabled": false,
+              "onComeOutRollActive": false,
+              "temporaryActive": false,
+              "temporaryAllowedTimes": 10,
+              "temporaryAllowedIn": null
+            }
+          },
+          "image_path": "research/evidence/catalog-comparison/craps-travel-ordinary-v4/ordinary-entry.png",
+          "image_sha256": "7db8b5017236bab882b34f471acdd1fe669fc058bf0a7b294f7f8ad0771e669f",
+          "nearest_frame": {
+            "file": "frames/00068.jpg",
+            "timestamp": 1791908288.190149,
+            "received_ms": 1791908288198,
+            "sha256": "a6370c5fd977fc54624b552c600692552ceec82394d0219fedac9c520b1fd36a",
+            "target_id": "0664F74033A845671E73A869C752FDB7"
+          }
+        },
+        {
+          "name": "pass-half-accepted",
+          "path": "research/evidence/catalog-comparison/craps-travel-ordinary-v4/pass-half-accepted.json",
+          "sha256": "0d7d0c6c3ca2925649d03b224e695525f4a90fa94187d1efe575d4e3226566ae",
+          "time_ms": 1791908296391,
+          "native_state": {
+            "history": [
+              {}
+            ],
+            "winningChips": {},
+            "losingBetSpots": [],
+            "puck": "off",
+            "lastSubmittedChips": {},
+            "turnOffBets": {
+              "onComeOutRollEnabled": false,
+              "temporaryEnabled": false,
+              "onComeOutRollActive": false,
+              "temporaryActive": false,
+              "temporaryAllowedTimes": 10,
+              "temporaryAllowedIn": null
+            }
+          },
+          "image_path": "research/evidence/catalog-comparison/craps-travel-ordinary-v4/pass-half-accepted.png",
+          "image_sha256": "2e8823d53e0e272fbf9a0984d8414d3f05f484c097630048eb316ffee5d83192",
+          "nearest_frame": {
+            "file": "frames/00106.jpg",
+            "timestamp": 1791908296.469759,
+            "received_ms": 1791908296485,
+            "sha256": "35b82882b4f0f7b4559058cdaafee8c83b610559b697a757594afe8cc1240dff",
+            "target_id": "0664F74033A845671E73A869C752FDB7"
+          }
+        },
+        {
+          "name": "pass-odds-half-accepted",
+          "path": "research/evidence/catalog-comparison/craps-travel-ordinary-v4/pass-odds-half-accepted.json",
+          "sha256": "1992a0d5d80fdeaa1e8b8384da333648d196590989ba5d40f36ae084a0b5368e",
+          "time_ms": 1791908338100,
+          "native_state": {
+            "history": [
+              {
+                "PassLine": 0.5
+              }
+            ],
+            "winningChips": {},
+            "losingBetSpots": [],
+            "puck": 8,
+            "recentResult": "\u2683\u2683",
+            "lastSubmittedChips": {
+              "PassLine": 0.5
+            },
+            "turnOffBets": {
+              "onComeOutRollEnabled": false,
+              "temporaryEnabled": false,
+              "onComeOutRollActive": false,
+              "temporaryActive": false,
+              "temporaryAllowedTimes": 10,
+              "temporaryAllowedIn": null
+            }
+          },
+          "image_path": "research/evidence/catalog-comparison/craps-travel-ordinary-v4/pass-odds-half-accepted.png",
+          "image_sha256": "0033a418f48ef91c8d78d62ef5e18801a82dec454a400bae9b68b48cd18c77e7",
+          "nearest_frame": {
+            "file": "frames/00246.jpg",
+            "timestamp": 1791908338.183105,
+            "received_ms": 1791908338202,
+            "sha256": "7da2270daaa24806730eceeb7308c4997b934550fa2a7b284079f456b900be12",
+            "target_id": "0664F74033A845671E73A869C752FDB7"
+          }
+        },
+        {
+          "name": "pass-opening-fresh-result",
+          "path": "research/evidence/catalog-comparison/craps-travel-ordinary-v4/pass-opening-fresh-result.json",
+          "sha256": "7d832d01f1606e89a5e9f9b9e896c91613a996096633b59150b337385b8ba399",
+          "time_ms": 1791908298415,
+          "native_state": {
+            "history": [
+              {
+                "PassLine": 0.5
+              }
+            ],
+            "winningChips": {},
+            "losingBetSpots": [],
+            "puck": 8,
+            "recentResult": "\u2683\u2683",
+            "lastSubmittedChips": {
+              "PassLine": 0.5
+            },
+            "turnOffBets": {
+              "onComeOutRollEnabled": false,
+              "temporaryEnabled": false,
+              "onComeOutRollActive": false,
+              "temporaryActive": false,
+              "temporaryAllowedTimes": 10,
+              "temporaryAllowedIn": null
+            }
+          },
+          "image_path": "research/evidence/catalog-comparison/craps-travel-ordinary-v4/pass-opening-fresh-result.png",
+          "image_sha256": "681b07cc5ebc6ad65068ec80dab61be48585e69813185db1f5b32abff08ac33f",
+          "nearest_frame": {
+            "file": "frames/00111.jpg",
+            "timestamp": 1791908298.308895,
+            "received_ms": 1791908298329,
+            "sha256": "0429345f4a7bd13df3307f348e83fb210de5436d2a2f55f4be1261e89fb62cc7",
+            "target_id": "0664F74033A845671E73A869C752FDB7"
+          }
+        },
+        {
+          "name": "pass-opening-late-restored",
+          "path": "research/evidence/catalog-comparison/craps-travel-ordinary-v4/pass-opening-late-restored.json",
+          "sha256": "9228cfc3bb875f4cc6811ceb8a07c28554aa0750a39c24d4d6d249947e91aa30",
+          "time_ms": 1791908336510,
+          "native_state": {
+            "history": [
+              {
+                "PassLine": 0.5
+              }
+            ],
+            "winningChips": {},
+            "losingBetSpots": [],
+            "puck": 8,
+            "recentResult": "\u2683\u2683",
+            "lastSubmittedChips": {
+              "PassLine": 0.5
+            },
+            "turnOffBets": {
+              "onComeOutRollEnabled": false,
+              "temporaryEnabled": false,
+              "onComeOutRollActive": false,
+              "temporaryActive": false,
+              "temporaryAllowedTimes": 10,
+              "temporaryAllowedIn": null
+            }
+          },
+          "image_path": "research/evidence/catalog-comparison/craps-travel-ordinary-v4/pass-opening-late-restored.png",
+          "image_sha256": "89120bfa57c0689bf89c0020dc8b97e5d7f10ca3a1baa637a70d92a0ea5d7264",
+          "nearest_frame": {
+            "file": "frames/00242.jpg",
+            "timestamp": 1791908336.393896,
+            "received_ms": 1791908336412,
+            "sha256": "9764cf167f065f0acf8ab1c3654741bf327b86f94fe9105f964fdee62a84d9fc",
+            "target_id": "0664F74033A845671E73A869C752FDB7"
+          }
+        },
+        {
+          "name": "pass-opening-restored",
+          "path": "research/evidence/catalog-comparison/craps-travel-ordinary-v4/pass-opening-restored.json",
+          "sha256": "e7c8ac057c7d842a98d685f0bef60241af20777427fca2b77d9f0c9ec5486da7",
+          "time_ms": 1791908305563,
+          "native_state": {
+            "history": [
+              {
+                "PassLine": 0.5
+              }
+            ],
+            "winningChips": {},
+            "losingBetSpots": [],
+            "puck": 8,
+            "recentResult": "\u2683\u2683",
+            "lastSubmittedChips": {
+              "PassLine": 0.5
+            },
+            "turnOffBets": {
+              "onComeOutRollEnabled": false,
+              "temporaryEnabled": false,
+              "onComeOutRollActive": false,
+              "temporaryActive": false,
+              "temporaryAllowedTimes": 10,
+              "temporaryAllowedIn": null
+            }
+          },
+          "image_path": "research/evidence/catalog-comparison/craps-travel-ordinary-v4/pass-opening-restored.png",
+          "image_sha256": "8612ce642036a30ee281bac7f965342501207e356d5d832ddaa0caf6d5a0837f",
+          "nearest_frame": {
+            "file": "frames/00138.jpg",
+            "timestamp": 1791908305.559902,
+            "received_ms": 1791908305577,
+            "sha256": "4f36434372267b1fee828a5c159b1969d046ebe2e4d2c85ef4c9e524aa5de3a4",
+            "target_id": "0664F74033A845671E73A869C752FDB7"
+          }
+        }
+      ],
+      "actual_loaded_sources": [
+        {
+          "url": {
+            "origin": "https://static.egcdn.com",
+            "path": "/frontend/evo/r2/js/promotions.e30f678f.js"
+          },
+          "status": 200,
+          "file": "cdn/59b2406635e793f6af8b485ff4fe9965520ec6b533b5041a114ee459f06efccf.js",
+          "bytes": 7785,
+          "sha256": "59b2406635e793f6af8b485ff4fe9965520ec6b533b5041a114ee459f06efccf",
+          "producer": "passive Network.getResponseBody"
+        },
+        {
+          "url": {
+            "origin": "https://static.egcdn.com",
+            "path": "/frontend/evo/r2/js/vendor.86bf9fe6.js"
+          },
+          "status": 200,
+          "file": "cdn/a57b74f55a170666160f3b7ae0dabebbed974a4420aeace9d5482b7690b5fd43.js",
+          "bytes": 407535,
+          "sha256": "a57b74f55a170666160f3b7ae0dabebbed974a4420aeace9d5482b7690b5fd43",
+          "producer": "passive Network.getResponseBody"
+        },
+        {
+          "url": {
+            "origin": "https://static.egcdn.com",
+            "path": "/frontend/evo/r2/js/promotions.e30f678f.js"
+          },
+          "status": 200,
+          "file": "cdn/59b2406635e793f6af8b485ff4fe9965520ec6b533b5041a114ee459f06efccf.js",
+          "bytes": 7785,
+          "sha256": "59b2406635e793f6af8b485ff4fe9965520ec6b533b5041a114ee459f06efccf",
+          "producer": "passive Network.getResponseBody"
+        },
+        {
+          "url": {
+            "origin": "https://static.egcdn.com",
+            "path": "/frontend/evo/r2/js/vendor.86bf9fe6.js"
+          },
+          "status": 200,
+          "file": "cdn/a57b74f55a170666160f3b7ae0dabebbed974a4420aeace9d5482b7690b5fd43.js",
+          "bytes": 407535,
+          "sha256": "a57b74f55a170666160f3b7ae0dabebbed974a4420aeace9d5482b7690b5fd43",
+          "producer": "passive Network.getResponseBody"
+        },
+        {
+          "url": {
+            "origin": "https://static.egcdn.com",
+            "path": "/frontend/evo/r2/js/commons.03ff498a.js"
+          },
+          "status": 200,
+          "file": "cdn/0542bf2c99ab5fd345c6ac886261f98dcbc5f05e78babbafff9b019ae05cf2a1.js",
+          "bytes": 2518167,
+          "sha256": "0542bf2c99ab5fd345c6ac886261f98dcbc5f05e78babbafff9b019ae05cf2a1",
+          "producer": "passive Network.getResponseBody"
+        },
+        {
+          "url": {
+            "origin": "https://static.egcdn.com",
+            "path": "/frontend/evo/r2/js/commons.03ff498a.js"
+          },
+          "status": 200,
+          "file": "cdn/0542bf2c99ab5fd345c6ac886261f98dcbc5f05e78babbafff9b019ae05cf2a1.js",
+          "bytes": 2518167,
+          "sha256": "0542bf2c99ab5fd345c6ac886261f98dcbc5f05e78babbafff9b019ae05cf2a1",
+          "producer": "passive Network.getResponseBody"
+        },
+        {
+          "url": {
+            "origin": "https://static.egcdn.com",
+            "path": "/frontend/evo/r2/js/rngcraps.6bbff499.js"
+          },
+          "status": 200,
+          "file": "cdn/7978b174d8bd6140b020819de2e81ed880bd35c11f8fbd8b9d69ae205a28f458.js",
+          "bytes": 1408200,
+          "sha256": "7978b174d8bd6140b020819de2e81ed880bd35c11f8fbd8b9d69ae205a28f458",
+          "producer": "passive Network.getResponseBody"
+        },
+        {
+          "url": {
+            "origin": "https://static.egcdn.com",
+            "path": "/frontend/sound-tech/ecas-distribution/provider.3746b8f0.js"
+          },
+          "status": 200,
+          "file": "cdn/3746b8f0ddd6ee878d1855d2ac34d49d0cd39c52f86fcad89e74bc8b22863284.js",
+          "bytes": 257415,
+          "sha256": "3746b8f0ddd6ee878d1855d2ac34d49d0cd39c52f86fcad89e74bc8b22863284",
+          "producer": "passive Network.getResponseBody"
+        },
+        {
+          "url": {
+            "origin": "https://static.egcdn.com",
+            "path": "/frontend/evo/r2/js/commons.rng.632c0937.js"
+          },
+          "status": 200,
+          "file": "cdn/15044f6ee9b2f8d56db11fc868f69f76c5c340d88c4015800bb80a0ef33ac3f8.js",
+          "bytes": 2320216,
+          "sha256": "15044f6ee9b2f8d56db11fc868f69f76c5c340d88c4015800bb80a0ef33ac3f8",
+          "producer": "passive Network.getResponseBody"
+        },
+        {
+          "url": {
+            "origin": "https://static.egcdn.com",
+            "path": "/frontend/evo/r2/js/380.d0ea07a0.js"
+          },
+          "status": 200,
+          "file": "cdn/dd657dbe227ff57951ae3c627c020890c58f30305468297461f56f3f5cd26302.js",
+          "bytes": 3447,
+          "sha256": "dd657dbe227ff57951ae3c627c020890c58f30305468297461f56f3f5cd26302",
+          "producer": "passive Network.getResponseBody"
+        },
+        {
+          "url": {
+            "origin": "https://static.egcdn.com",
+            "path": "/frontend/evo/r2/js/495.944ca6a6.js"
+          },
+          "status": 200,
+          "file": "cdn/efd589d111554538af94736a63f1934ca1fb661534ca6cc006eaf7dbca918863.js",
+          "bytes": 12515,
+          "sha256": "efd589d111554538af94736a63f1934ca1fb661534ca6cc006eaf7dbca918863",
+          "producer": "passive Network.getResponseBody"
+        },
+        {
+          "url": {
+            "origin": "https://static.egcdn.com",
+            "path": "/frontend/evo/r2/js/484.ab189c7e.js"
+          },
+          "status": 200,
+          "file": "cdn/dcf06950f18076a871abbf3208db17be7b0db6260d52d8223f694cb57b2dbdfa.js",
+          "bytes": 579,
+          "sha256": "dcf06950f18076a871abbf3208db17be7b0db6260d52d8223f694cb57b2dbdfa",
+          "producer": "passive Network.getResponseBody"
+        },
+        {
+          "url": {
+            "origin": "https://static.egcdn.com",
+            "path": "/frontend/evo/r2/js/1107.06233d82.js"
+          },
+          "status": 200,
+          "file": "cdn/ff6feda2e792c6d0c73b6b47d6b955c7a497c26589e55d017582a80ad072fffa.js",
+          "bytes": 746,
+          "sha256": "ff6feda2e792c6d0c73b6b47d6b955c7a497c26589e55d017582a80ad072fffa",
+          "producer": "passive Network.getResponseBody"
+        },
+        {
+          "url": {
+            "origin": "https://static.egcdn.com",
+            "path": "/frontend/evo/r2/js/263.c844390d.js"
+          },
+          "status": 200,
+          "file": "cdn/c915cd15bcf5b2479ec12de816616f96cc47a98d6fbfaea00f848f49aa3fade2.js",
+          "bytes": 7520,
+          "sha256": "c915cd15bcf5b2479ec12de816616f96cc47a98d6fbfaea00f848f49aa3fade2",
+          "producer": "passive Network.getResponseBody"
+        },
+        {
+          "url": {
+            "origin": "https://static.egcdn.com",
+            "path": "/frontend/evo/r2/js/414.495378c5.js"
+          },
+          "status": 200,
+          "file": "cdn/ecdefa3d4522e816fe17649999e41e027d538f7f13f7d7bdb196a81bbb0577a0.js",
+          "bytes": 48410,
+          "sha256": "ecdefa3d4522e816fe17649999e41e027d538f7f13f7d7bdb196a81bbb0577a0",
+          "producer": "passive Network.getResponseBody"
+        },
+        {
+          "url": {
+            "origin": "https://static.egcdn.com",
+            "path": "/frontend/evo/r2/js/174.adf4241d.js"
+          },
+          "status": 200,
+          "file": "cdn/97fe44f0ac8f8d9c956da29cbce3f0451a9ee6904ab7d6b68d921aff23f3ab12.js",
+          "bytes": 9903,
+          "sha256": "97fe44f0ac8f8d9c956da29cbce3f0451a9ee6904ab7d6b68d921aff23f3ab12",
+          "producer": "passive Network.getResponseBody"
+        },
+        {
+          "url": {
+            "origin": "https://static.egcdn.com",
+            "path": "/frontend/evo/r2/js/671.903a66a4.js"
+          },
+          "status": 200,
+          "file": "cdn/84246ae57d48f5228f8c62406103dda823ea2134e745478ca541a2d1f4b8a1aa.js",
+          "bytes": 241017,
+          "sha256": "84246ae57d48f5228f8c62406103dda823ea2134e745478ca541a2d1f4b8a1aa",
+          "producer": "passive Network.getResponseBody"
+        },
+        {
+          "url": {
+            "origin": "https://static.egcdn.com",
+            "path": "/frontend/evo/r2/js/182.10784a39.js"
+          },
+          "status": 200,
+          "file": "cdn/9d12635d3fb7850589d1b963422536b025d8a4eca141647e7fbf55749b3ba3ad.js",
+          "bytes": 77110,
+          "sha256": "9d12635d3fb7850589d1b963422536b025d8a4eca141647e7fbf55749b3ba3ad",
+          "producer": "passive Network.getResponseBody"
+        },
+        {
+          "url": {
+            "origin": "https://static.egcdn.com",
+            "path": "/frontend/evo/r2/js/craps.DicePhysicsUtils.3cb0d876.js"
+          },
+          "status": 200,
+          "file": "cdn/a15176337883304c61a12dea05153d39ccdec18c75bfcd76923ff7d6f595f604.js",
+          "bytes": 135479,
+          "sha256": "a15176337883304c61a12dea05153d39ccdec18c75bfcd76923ff7d6f595f604",
+          "producer": "passive Network.getResponseBody"
+        },
+        {
+          "url": {
+            "origin": "https://static.egcdn.com",
+            "path": "/frontend/evo/r2/js/629.ee44791b.js"
+          },
+          "status": 200,
+          "file": "cdn/1f93002d15a094f7c35e9f7de9dde7aab4ef73f8aceddb445678d2e1427bb4b3.js",
+          "bytes": 2486,
+          "sha256": "1f93002d15a094f7c35e9f7de9dde7aab4ef73f8aceddb445678d2e1427bb4b3",
+          "producer": "passive Network.getResponseBody"
+        },
+        {
+          "url": {
+            "origin": "https://static.egcdn.com",
+            "path": "/frontend/evo/r2/js/1024.ce0ea1e6.js"
+          },
+          "status": 200,
+          "file": "cdn/d19266f0488fab5638b101339353fa2195ed338ad60a11fcf40593eb58ffd597.js",
+          "bytes": 1097,
+          "sha256": "d19266f0488fab5638b101339353fa2195ed338ad60a11fcf40593eb58ffd597",
+          "producer": "passive Network.getResponseBody"
+        },
+        {
+          "url": {
+            "origin": "https://static.egcdn.com",
+            "path": "/frontend/evo/r2/js/1132.3bf32205.js"
+          },
+          "status": 200,
+          "file": "cdn/7d14cb47cffc01a8af24144ba09380ac359a778eb6e1b33a965ca699cb10cd65.js",
+          "bytes": 1333,
+          "sha256": "7d14cb47cffc01a8af24144ba09380ac359a778eb6e1b33a965ca699cb10cd65",
+          "producer": "passive Network.getResponseBody"
+        },
+        {
+          "url": {
+            "origin": "https://static.egcdn.com",
+            "path": "/frontend/evo/r2/js/1151.c4326d9e.js"
+          },
+          "status": 200,
+          "file": "cdn/43d0a9e033a320ee8edc0e94e91185724836668991c88bce9a0dc4a821047d87.js",
+          "bytes": 1032,
+          "sha256": "43d0a9e033a320ee8edc0e94e91185724836668991c88bce9a0dc4a821047d87",
+          "producer": "passive Network.getResponseBody"
+        },
+        {
+          "url": {
+            "origin": "https://static.egcdn.com",
+            "path": "/frontend/evo/r2/js/534.ae77a404.js"
+          },
+          "status": 200,
+          "file": "cdn/30a921f55dbfad3b9e9905ab1573af2596260bc9fb406aa5ad4bf0ed05fd30db.js",
+          "bytes": 647,
+          "sha256": "30a921f55dbfad3b9e9905ab1573af2596260bc9fb406aa5ad4bf0ed05fd30db",
+          "producer": "passive Network.getResponseBody"
+        },
+        {
+          "url": {
+            "origin": "https://static.egcdn.com",
+            "path": "/frontend/evo/r2/js/473.ea617176.js"
+          },
+          "status": 200,
+          "file": "cdn/6a1faeb8de99c76c6e9ab6197a7efdc7a203dc8b8ae4ae901ca3226645090e93.js",
+          "bytes": 2460,
+          "sha256": "6a1faeb8de99c76c6e9ab6197a7efdc7a203dc8b8ae4ae901ca3226645090e93",
+          "producer": "passive Network.getResponseBody"
+        },
+        {
+          "url": {
+            "origin": "https://static.egcdn.com",
+            "path": "/frontend/evo/r2/js/624.5b2384db.js"
+          },
+          "status": 200,
+          "file": "cdn/22fbc6e0dc238c3e97900c0de6198599f9580fa4f83e2f48cb621fafa566e9ab.js",
+          "bytes": 8901,
+          "sha256": "22fbc6e0dc238c3e97900c0de6198599f9580fa4f83e2f48cb621fafa566e9ab",
+          "producer": "passive Network.getResponseBody"
+        }
+      ],
+      "artifacts": [
+        {
+          "path": "research/evidence/catalog-comparison/craps-travel-ordinary-v4/binding-probe-1.json",
+          "sha256": "81e9c3b56163ce6b8ca977e6546efc8a7303afd4984051c50e99ad6b803b80cf"
+        },
+        {
+          "path": "research/evidence/catalog-comparison/craps-travel-ordinary-v4/browser.log",
+          "sha256": "923abc5eec7be06f1d275c9e9ce1fcf6bb415143e4a426a35a0ed87001c49260"
+        },
+        {
+          "path": "research/evidence/catalog-comparison/craps-travel-ordinary-v4/close-table-ready.json",
+          "sha256": "7bf703ee70149cf1b883ebf8205ea7faf18bcad5db8cb9534b87aa8d853b9b84"
+        },
+        {
+          "path": "research/evidence/catalog-comparison/craps-travel-ordinary-v4/close-table-ready.png",
+          "sha256": "a00d198a4241a528950bce62de5f998169a258ea61906ac7ecaf22bcb949d010"
+        },
+        {
+          "path": "research/evidence/catalog-comparison/craps-travel-ordinary-v4/come-half-accepted.json",
+          "sha256": "97ea81953bfdf9f5f855abedf870c95d66fa022f7370e45057b149beac7c3a65"
+        },
+        {
+          "path": "research/evidence/catalog-comparison/craps-travel-ordinary-v4/come-half-accepted.png",
+          "sha256": "58f2e03252e9d5ac48be90e47161c7ca754cd5fcc8d9e4979b30dc16ee5c3abd"
+        },
+        {
+          "path": "research/evidence/catalog-comparison/craps-travel-ordinary-v4/contexts.json",
+          "sha256": "c2dfb923728b29a7f7834b35f8e9eea159adde770566c63ae4ef73ae6614fcb6"
+        },
+        {
+          "path": "research/evidence/catalog-comparison/craps-travel-ordinary-v4/dontcome-half-accepted.json",
+          "sha256": "ef6a5e9edc16284760dfb1e3b1de53d0b512d980e567f5c2997a1a0904c9e6a3"
+        },
+        {
+          "path": "research/evidence/catalog-comparison/craps-travel-ordinary-v4/dontcome-half-accepted.png",
+          "sha256": "6d4c6c67781a1f5007bb9cb59fd9cc847e4eb1b13858334f106a0298525dd582"
+        },
+        {
+          "path": "research/evidence/catalog-comparison/craps-travel-ordinary-v4/driver.log",
+          "sha256": "97392d7465dbeedeeaf726f18bfe265c02fe573df978f986a59c585e645d499b"
+        },
+        {
+          "path": "research/evidence/catalog-comparison/craps-travel-ordinary-v4/driver.mjs",
+          "sha256": "5bbd8fe509f214285992d2380fa4891616ddcbdbd23aa68a4e8f92a82a4537cf"
+        },
+        {
+          "path": "research/evidence/catalog-comparison/craps-travel-ordinary-v4/final-observed-state.json",
+          "sha256": "80924f44f7cba57b2c3cd08a27527615aab935dc63d5d28d1eab1f48978ef93c"
+        },
+        {
+          "path": "research/evidence/catalog-comparison/craps-travel-ordinary-v4/final-observed-state.png",
+          "sha256": "fc9a857b622c91e46313dd82b74bf3d59237bbfb3b39907b1e4bce3559491964"
+        },
+        {
+          "path": "research/evidence/catalog-comparison/craps-travel-ordinary-v4/journey.json",
+          "sha256": "383e992179c73006835ac1ae7095342d4326a7e16a9d41b5c0c8a5ab34221758"
+        },
+        {
+          "path": "research/evidence/catalog-comparison/craps-travel-ordinary-v4/mixed-contracts-fresh-result.json",
+          "sha256": "489df2c55d8e6c84fdc0540229939d3984cdd67bf7879f687e7303f910d7111a"
+        },
+        {
+          "path": "research/evidence/catalog-comparison/craps-travel-ordinary-v4/mixed-contracts-fresh-result.png",
+          "sha256": "8eb321419bfd1547572463bce8eda143cc6c2c27e3aeb12d5a058e1b7545b3b9"
+        },
+        {
+          "path": "research/evidence/catalog-comparison/craps-travel-ordinary-v4/mixed-contracts-late-restored.json",
+          "sha256": "89d6e504290f420fa2823a1d7ca80501833c884c88f82c5d2f0a1157427f08b7"
+        },
+        {
+          "path": "research/evidence/catalog-comparison/craps-travel-ordinary-v4/mixed-contracts-late-restored.png",
+          "sha256": "9022c1ff62600fbcf408cf9cd303588084c9f41283a5c2d3ae1faf8efeaa2e55"
+        },
+        {
+          "path": "research/evidence/catalog-comparison/craps-travel-ordinary-v4/mixed-contracts-restored.json",
+          "sha256": "36f36940bc48e6f6faf247c5ea6b1cbe14df4ecc57df46e468829d53562f9824"
+        },
+        {
+          "path": "research/evidence/catalog-comparison/craps-travel-ordinary-v4/mixed-contracts-restored.png",
+          "sha256": "dcfe756f709d733f2d46f3b35c1aeb275fdaa2246ad7fe3d6acc76ffd4bb4f69"
+        },
+        {
+          "path": "research/evidence/catalog-comparison/craps-travel-ordinary-v4/network.json",
+          "sha256": "c54756f03d15b2f29109ee9cda89ef156153feabb33d6d3e25067f4a3c357dca"
+        },
+        {
+          "path": "research/evidence/catalog-comparison/craps-travel-ordinary-v4/ordinary-entry.json",
+          "sha256": "04b88fab665bba8d5f4a6c2eb8e3773bf31b81a59f84e041fa82774ac8e602f7"
+        },
+        {
+          "path": "research/evidence/catalog-comparison/craps-travel-ordinary-v4/ordinary-entry.png",
+          "sha256": "7db8b5017236bab882b34f471acdd1fe669fc058bf0a7b294f7f8ad0771e669f"
+        },
+        {
+          "path": "research/evidence/catalog-comparison/craps-travel-ordinary-v4/ownership.json",
+          "sha256": "bc78f4a3c8b131358d1a165f647edf330f1ec8749e0724031d1ebeb2f286f4fb"
+        },
+        {
+          "path": "research/evidence/catalog-comparison/craps-travel-ordinary-v4/pass-half-accepted.json",
+          "sha256": "0d7d0c6c3ca2925649d03b224e695525f4a90fa94187d1efe575d4e3226566ae"
+        },
+        {
+          "path": "research/evidence/catalog-comparison/craps-travel-ordinary-v4/pass-half-accepted.png",
+          "sha256": "2e8823d53e0e272fbf9a0984d8414d3f05f484c097630048eb316ffee5d83192"
+        },
+        {
+          "path": "research/evidence/catalog-comparison/craps-travel-ordinary-v4/pass-odds-half-accepted.json",
+          "sha256": "1992a0d5d80fdeaa1e8b8384da333648d196590989ba5d40f36ae084a0b5368e"
+        },
+        {
+          "path": "research/evidence/catalog-comparison/craps-travel-ordinary-v4/pass-odds-half-accepted.png",
+          "sha256": "0033a418f48ef91c8d78d62ef5e18801a82dec454a400bae9b68b48cd18c77e7"
+        },
+        {
+          "path": "research/evidence/catalog-comparison/craps-travel-ordinary-v4/pass-opening-fresh-result.json",
+          "sha256": "7d832d01f1606e89a5e9f9b9e896c91613a996096633b59150b337385b8ba399"
+        },
+        {
+          "path": "research/evidence/catalog-comparison/craps-travel-ordinary-v4/pass-opening-fresh-result.png",
+          "sha256": "681b07cc5ebc6ad65068ec80dab61be48585e69813185db1f5b32abff08ac33f"
+        },
+        {
+          "path": "research/evidence/catalog-comparison/craps-travel-ordinary-v4/pass-opening-late-restored.json",
+          "sha256": "9228cfc3bb875f4cc6811ceb8a07c28554aa0750a39c24d4d6d249947e91aa30"
+        },
+        {
+          "path": "research/evidence/catalog-comparison/craps-travel-ordinary-v4/pass-opening-late-restored.png",
+          "sha256": "89120bfa57c0689bf89c0020dc8b97e5d7f10ca3a1baa637a70d92a0ea5d7264"
+        },
+        {
+          "path": "research/evidence/catalog-comparison/craps-travel-ordinary-v4/pass-opening-restored.json",
+          "sha256": "e7c8ac057c7d842a98d685f0bef60241af20777427fca2b77d9f0c9ec5486da7"
+        },
+        {
+          "path": "research/evidence/catalog-comparison/craps-travel-ordinary-v4/pass-opening-restored.png",
+          "sha256": "8612ce642036a30ee281bac7f965342501207e356d5d832ddaa0caf6d5a0837f"
+        },
+        {
+          "path": "research/evidence/catalog-comparison/craps-travel-ordinary-v4/recording.json",
+          "sha256": "881d628178997da76c5d3094e2abeba4a4fae1013852c12c28d85186533048b6"
+        }
+      ]
+    }
+  ],
+  "limitations": [
+    "v3 stopped before wagers at unexpected valid initialpoint8; its failure is preserved and adaptive v4 uses the actual OFF/ON state",
+    "Captured loaded build6bbff499 is separately identified from historical795c3bbe; no unobserved version or configuration closure inferred",
+    "A neutral attached-odds hold does not resolve historicalAUD-006 seven-out contradictory balances or prove odds wins/losses/rounding",
+    "Two submitted rolls only; no additional manual shooting, Come/DC odds attachment or later resolution",
+    "Source settlement state can precede visible animation; timestamped samples preserve that boundary and do not claim uninterrupted video/exact cadence"
+  ]
+}

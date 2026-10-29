@@ -1,0 +1,61 @@
+{
+  "schema_version": 1,
+  "game_id": "lightning-baccarat",
+  "fixture_id": "mixed-banker-natural-eight",
+  "observation_mode": "normal-demo",
+  "initial_balance_cents": 100000,
+  "initial_round": 22,
+  "book": {
+    "player": 100,
+    "banker": 100,
+    "tie": 100,
+    "player_pair": 100,
+    "banker_pair": 100
+  },
+  "round": {
+    "hand": {
+      "player": [
+        {
+          "rank": 10,
+          "suit": 1
+        },
+        {
+          "rank": 11,
+          "suit": 2
+        }
+      ],
+      "banker": [
+        {
+          "rank": 7,
+          "suit": 0
+        },
+        {
+          "rank": 1,
+          "suit": 1
+        }
+      ],
+      "winner": "Banker",
+      "natural": true
+    },
+    "lightning": [
+      {
+        "card": {
+          "rank": 8,
+          "suit": 2
+        },
+        "multiplier": 4
+      },
+      {
+        "card": {
+          "rank": 7,
+          "suit": 1
+        },
+        "multiplier": 2
+      }
+    ]
+  },
+  "after_place_balance_cents": 99400,
+  "gross_cents": 195,
+  "settled_balance_cents": 99595,
+  "initial_cards_dealt": 118
+}

@@ -1,0 +1,22 @@
+   Compiling craps-terminal v0.1.0 (/home/r/Coding/Evolution-wt/t34)
+    Finished `test` profile [unoptimized] target(s) in 13.32s
+     Running tests/lightning_blackjack_economics.rs (target-local/debug/deps/lightning_blackjack_economics-cf37fb209c48ae83)
+
+running 1 test
+test carry::one_account_cannot_overlap_fresh_or_paid_lightning_rounds ... FAILED
+
+failures:
+
+---- carry::one_account_cannot_overlap_fresh_or_paid_lightning_rounds stdout ----
+
+thread 'carry::one_account_cannot_overlap_fresh_or_paid_lightning_rounds' (119699) panicked at tests/lightning_blackjack_economics.rs:1843:13:
+admission API enforces the same account sequencing
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+
+failures:
+    carry::one_account_cannot_overlap_fresh_or_paid_lightning_rounds
+
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 45 filtered out; finished in 0.67s
+
+error: test failed, to rerun pass `--test lightning_blackjack_economics`

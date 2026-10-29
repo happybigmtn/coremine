@@ -1,0 +1,22 @@
+   Compiling craps-terminal v0.1.0 (/home/r/Coding/Evolution-wt/t34)
+    Finished `test` profile [unoptimized] target(s) in 13.91s
+     Running tests/lightning_blackjack_economics.rs (target-local/debug/deps/lightning_blackjack_economics-cf37fb209c48ae83)
+
+running 1 test
+test carry::void_projection_cannot_overwrite_a_different_newer_carry ... FAILED
+
+failures:
+
+---- carry::void_projection_cannot_overwrite_a_different_newer_carry stdout ----
+
+thread 'carry::void_projection_cannot_overwrite_a_different_newer_carry' (120373) panicked at tests/lightning_blackjack_economics.rs:1887:45:
+called `Result::unwrap_err()` on an `Ok` value: ()
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+
+failures:
+    carry::void_projection_cannot_overwrite_a_different_newer_carry
+
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 45 filtered out; finished in 0.66s
+
+error: test failed, to rerun pass `--test lightning_blackjack_economics`

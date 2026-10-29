@@ -1,0 +1,126 @@
+{
+  "executable": "/home/r/Coding/Evolution/target/debug/evolution-terminal",
+  "arguments": [
+    "--game",
+    "american-roulette",
+    "--replay",
+    "games/american-roulette/fixtures/ordinary-neighbours17-five-straights-loss11-a08ff2c9.json",
+    "--theme",
+    "casino",
+    "--reduced-motion"
+  ],
+  "working_directory": "/home/r/Coding/Evolution",
+  "environment": {
+    "TERM": "xterm-256color",
+    "COLORTERM": "truecolor",
+    "NO_COLOR": "",
+    "XDG_CONFIG_HOME": "/home/r/Coding/Evolution/research/evidence/terminal/american-neighbours-v1/config-64-reduced"
+  },
+  "terminal": {
+    "columns": 64,
+    "rows": 22,
+    "scrollback": 100
+  },
+  "events": [
+    {
+      "at_ms": 250,
+      "type": "input",
+      "data": "bn17"
+    },
+    {
+      "at_ms": 400,
+      "type": "input",
+      "data": "+"
+    },
+    {
+      "at_ms": 500,
+      "type": "input",
+      "data": "-"
+    },
+    {
+      "at_ms": 650,
+      "type": "input",
+      "data": "\r"
+    },
+    {
+      "at_ms": 950,
+      "type": "input",
+      "data": "u"
+    },
+    {
+      "at_ms": 1250,
+      "type": "input",
+      "data": "\r"
+    },
+    {
+      "at_ms": 1750,
+      "type": "input",
+      "data": " "
+    },
+    {
+      "at_ms": 2150,
+      "type": "input",
+      "data": "x"
+    },
+    {
+      "at_ms": 5500,
+      "type": "input",
+      "data": "v"
+    },
+    {
+      "at_ms": 6000,
+      "type": "input",
+      "data": "rdb+\r "
+    },
+    {
+      "at_ms": 6500,
+      "type": "input",
+      "data": "\u001b"
+    },
+    {
+      "at_ms": 6800,
+      "type": "input",
+      "data": "r"
+    },
+    {
+      "at_ms": 7200,
+      "type": "input",
+      "data": "V"
+    },
+    {
+      "at_ms": 7600,
+      "type": "input",
+      "data": "d\r"
+    },
+    {
+      "at_ms": 8000,
+      "type": "input",
+      "data": "\u001b"
+    },
+    {
+      "at_ms": 8300,
+      "type": "input",
+      "data": " "
+    },
+    {
+      "at_ms": 8650,
+      "type": "input",
+      "data": "u"
+    },
+    {
+      "at_ms": 9100,
+      "type": "input",
+      "data": "q"
+    }
+  ],
+  "timeout_ms": 15000,
+  "idle_timeout_ms": 15000,
+  "settle_ms": 150,
+  "limits": {
+    "output_bytes": 30000000,
+    "files": 100,
+    "file_bytes": 1000000,
+    "processes": 100,
+    "filesystem_depth": 2
+  }
+}

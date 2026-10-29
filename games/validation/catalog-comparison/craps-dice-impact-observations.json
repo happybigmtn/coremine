@@ -1,0 +1,102 @@
+{
+  "schema_version": 1,
+  "observation_mode": "normal-demo-existing-capture",
+  "original_source_index": {
+    "path": "games/validation/catalog-comparison/craps-working-mixed-evidence.json",
+    "sha256": "7eaf32db9c727856fcd5e8a6a2bd62286a915f73e41bbd850b8f498b722abfff"
+  },
+  "recording": {
+    "path": "research/evidence/craps/rea-working-mixed-20261014-v6/recording.json",
+    "sha256": "65e0167228eabf99fa0222fe5f3ba76c066c96d4dda131ea27e54f25dc45f150"
+  },
+  "pointer_action_ms": 1791965175281,
+  "validated_submission_step_ms": 1791965176184,
+  "correction": "Earlier source-index animation annotation said relative to outgoing Roll request. Selected frame offsets actually use the native pointer-action timestamp. The later validated-submission step is903ms after it; neither is asserted to equal protocol send time. Original evidence retained unchanged.",
+  "samples": [
+    {
+      "path": "research/evidence/craps/rea-working-mixed-20261014-v6/frames/01346.jpg",
+      "sha256": "3a61ccac2d864138dc8ebe2b7a885b792b4844c779a6a1ac414fff6d9dea7e08",
+      "pointer_relative_ms": -27,
+      "received_ms": 1791965175254,
+      "CDP_timestamp_seconds": 1791965175.218181
+    },
+    {
+      "path": "research/evidence/craps/rea-working-mixed-20261014-v6/frames/01367.jpg",
+      "sha256": "8c91e9cf0bb31fece0d73f423e7ed982adc45f19fa7650470c4826fe68a6d677",
+      "pointer_relative_ms": 815,
+      "received_ms": 1791965176096,
+      "CDP_timestamp_seconds": 1791965176.069677
+    },
+    {
+      "path": "research/evidence/craps/rea-working-mixed-20261014-v6/frames/01388.jpg",
+      "sha256": "250890e208772745c2caec18c2b36ffc95c6ea7153e172a970c06641138151b2",
+      "pointer_relative_ms": 2525,
+      "received_ms": 1791965177806,
+      "CDP_timestamp_seconds": 1791965177.726829
+    },
+    {
+      "path": "research/evidence/craps/rea-working-mixed-20261014-v6/frames/01409.jpg",
+      "sha256": "8d9d274ce8d6daaad7e3d942376a1353728c0bba6e9c403b120d69cfd2bb8707",
+      "pointer_relative_ms": 5507,
+      "received_ms": 1791965180788,
+      "CDP_timestamp_seconds": 1791965180.757379
+    },
+    {
+      "path": "research/evidence/craps/rea-working-mixed-20261014-v6/frames/01443.jpg",
+      "sha256": "c7e347500ff276e0c7e87f61385811ec39b4d55e6aac3bc07e6c5c32880a82e7",
+      "pointer_relative_ms": 6989,
+      "received_ms": 1791965182270,
+      "CDP_timestamp_seconds": 1791965182.245121
+    },
+    {
+      "path": "research/evidence/craps/rea-working-mixed-20261014-v6/frames/01485.jpg",
+      "sha256": "4305bac7d57f61be7bb2a64de38318610cb62775c61137f1c9377c06cb3a1a87",
+      "pointer_relative_ms": 8988,
+      "received_ms": 1791965184269,
+      "CDP_timestamp_seconds": 1791965184.237062
+    }
+  ],
+  "native_previews": [
+    {
+      "path": "research/evidence/terminal/craps-dice-impact-v1/64-impact.png",
+      "sha256": "c83849d04ff646d043ca3e1bf9e3e58f4654e813dbf8e7eafa517941afca0953",
+      "scenario": "native-craps-working-64-normal.json",
+      "sequence": 147,
+      "at_ms": 4620,
+      "ansi_sha256": "9db0d2267080af8d6eb7ca6ed9910f082ab1506e83ba02e7b7a9420c9144a0d2",
+      "scope": "Actual captured SGR raster; font projection, not original terminal screenshot"
+    },
+    {
+      "path": "research/evidence/terminal/craps-dice-impact-v1/64-settled-win.png",
+      "sha256": "88a3adfa789ff864e5aef01a62c3fc7206a56f0ac8c73d5165ea3bc7b5df70be",
+      "scenario": "native-craps-working-64-normal.json",
+      "sequence": 264,
+      "at_ms": 8560,
+      "ansi_sha256": "95477943020c661972c1681c5e94bc410b828806cffe2d3c2beac1256183570e",
+      "scope": "Actual captured SGR raster; font projection, not original terminal screenshot"
+    },
+    {
+      "path": "research/evidence/terminal/craps-dice-impact-v1/132-impact.png",
+      "sha256": "4139e0db066e2237e22c477917bdb772b094f9717a3ad26e37ffbb477d57a672",
+      "scenario": "native-craps-working-132-normal.json",
+      "sequence": 159,
+      "at_ms": 4630,
+      "ansi_sha256": "a8eefbdb276bd9e52fe2bb8a3ff35879836fe5bce0f02dcef139e5b24527d749",
+      "scope": "Actual captured SGR raster; font projection, not original terminal screenshot"
+    },
+    {
+      "path": "research/evidence/terminal/craps-dice-impact-v1/132-settled-win.png",
+      "sha256": "058d729c4587291843c9263f9f208cdeadd9898aa6131bb15efef1f14bcce5cf",
+      "scenario": "native-craps-working-132-normal.json",
+      "sequence": 282,
+      "at_ms": 8560,
+      "ansi_sha256": "e377de4652d026b74ae267d7cc885a8e8f603e18cbdb0d647558fb0052ddfd91",
+      "scope": "Actual captured SGR raster; font projection, not original terminal screenshot"
+    }
+  ],
+  "limitations": [
+    "Samples bound states, not exact transition boundaries",
+    "Source camera, 3D dice and cadence remain open;220ms accent and geometry are native adaptations",
+    "No new ordinary source case closure"
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "game_id": "mega-ball",
+  "reference_url": "https://games.evolution.com/first-person/first-person-mega-ball/",
+  "capture_status": "partial",
+  "specification_status": "partial",
+  "terminal_validation_status": "11-focused-tests-pass; exact current packaged/PTY admission separately bound in ../validation/index.json; full-reference-parity-open",
+  "engine_integration_status": "not-started",
+  "ordinary_clean_runs": 1,
+  "ordinary_receipt_linked_journeys": 4,
+  "synthetic_is_browser_proof": false,
+  "implementation_status": "implemented-integrated-local-client",
+  "capture_provider_status": {
+    "rea_game_iframe": "inspect_web_page rejected target_not_allowed; no Evidence ID",
+    "rea_successful_scope": "launcher page inspection and launcher viewport only; policy_filtered/attach_limited",
+    "actual_game_evidence": "companion Playwright frame driver plus passive CDP receipts/scripts and continuous screencast"
+  },
+  "focused_validation_index": "games/mega-ball/validation/focused-tests.json"
+}

@@ -1,0 +1,2752 @@
+{
+ "profiles": {
+  "normal": {
+   "desktop": {
+    "hud_out_start/all": {
+     "n": 28,
+     "min": 349.0,
+     "p10": 432.1,
+     "median": 910.5,
+     "p90": 1147.6,
+     "max": 1271.0,
+     "mean": 874.3,
+     "sd": 270.2
+    },
+    "hud_out_end/all": {
+     "n": 50,
+     "min": 854.0,
+     "p10": 976.9,
+     "median": 1267.0,
+     "p90": 1594.0,
+     "max": 1782.0,
+     "mean": 1277.9,
+     "sd": 242.3
+    },
+    "roads_out_end/all": {
+     "n": 50,
+     "min": 854.0,
+     "p10": 976.9,
+     "median": 1267.0,
+     "p90": 1594.0,
+     "max": 1782.0,
+     "mean": 1277.9,
+     "sd": 242.3
+    },
+    "lightning_first/all": {
+     "n": 50,
+     "min": 735.0,
+     "p10": 826.4,
+     "median": 1108.0,
+     "p90": 1545.3,
+     "max": 1782.0,
+     "mean": 1154.4,
+     "sd": 273.2
+    },
+    "lightning_last_settled/all": {
+     "n": 50,
+     "min": 1385.0,
+     "p10": 1888.2,
+     "median": 2372.0,
+     "p90": 2943.2,
+     "max": 3403.0,
+     "mean": 2388.6,
+     "sd": 434.6
+    },
+    "lightning_last_settled/lightning2": {
+     "n": 8,
+     "min": 1556.0,
+     "p10": 1714.9,
+     "median": 1885.0,
+     "p90": 2130.6,
+     "max": 2160.0,
+     "mean": 1893.4,
+     "sd": 177.6
+    },
+    "lightning_last_settled/lightning3": {
+     "n": 17,
+     "min": 2062.0,
+     "p10": 2075.8,
+     "median": 2225.0,
+     "p90": 2840.0,
+     "max": 2942.0,
+     "mean": 2348.3,
+     "sd": 275.1
+    },
+    "lightning_last_settled/lightning4": {
+     "n": 18,
+     "min": 2039.0,
+     "p10": 2083.2,
+     "median": 2523.0,
+     "p90": 2916.3,
+     "max": 3176.0,
+     "mean": 2546.8,
+     "sd": 310.2
+    },
+    "lightning_last_settled/lightning5": {
+     "n": 5,
+     "min": 2698.0,
+     "p10": 2762.4,
+     "median": 2954.0,
+     "p90": 3363.0,
+     "max": 3403.0,
+     "mean": 3043.4,
+     "sd": 267.6
+    },
+    "lightning_last_settled/matched": {
+     "n": 18,
+     "min": 1385.0,
+     "p10": 2055.1,
+     "median": 2526.0,
+     "p90": 3140.6,
+     "max": 3403.0,
+     "mean": 2530.6,
+     "sd": 493.8
+    },
+    "lightning_last_settled/unmatched": {
+     "n": 29,
+     "min": 1556.0,
+     "p10": 1887.4,
+     "median": 2197.0,
+     "p90": 2867.2,
+     "max": 3176.0,
+     "mean": 2293.8,
+     "sd": 363.9
+    },
+    "lightning_reveal_duration/all": {
+     "n": 50,
+     "min": 300.0,
+     "p10": 818.6,
+     "median": 1276.5,
+     "p90": 1533.8,
+     "max": 2393.0,
+     "mean": 1234.2,
+     "sd": 330.6
+    },
+    "lightning_reveal_duration/lightning2": {
+     "n": 8,
+     "min": 704.0,
+     "p10": 766.3,
+     "median": 839.5,
+     "p90": 1114.3,
+     "max": 1143.0,
+     "mean": 898.4,
+     "sd": 147.1
+    },
+    "lightning_reveal_duration/lightning3": {
+     "n": 17,
+     "min": 1016.0,
+     "p10": 1065.0,
+     "median": 1209.0,
+     "p90": 1351.8,
+     "max": 1526.0,
+     "mean": 1210.5,
+     "sd": 135.1
+    },
+    "lightning_reveal_duration/lightning4": {
+     "n": 18,
+     "min": 1073.0,
+     "p10": 1169.3,
+     "median": 1348.0,
+     "p90": 1526.9,
+     "max": 1621.0,
+     "mean": 1354.7,
+     "sd": 150.5
+    },
+    "lightning_reveal_duration/lightning5": {
+     "n": 5,
+     "min": 1506.0,
+     "p10": 1516.4,
+     "median": 1550.0,
+     "p90": 2160.2,
+     "max": 2393.0,
+     "mean": 1758.4,
+     "sd": 335.8
+    },
+    "lightning_reveal_duration/matched": {
+     "n": 18,
+     "min": 300.0,
+     "p10": 1081.5,
+     "median": 1319.0,
+     "p90": 1537.4,
+     "max": 2393.0,
+     "mean": 1336.6,
+     "sd": 378.7
+    },
+    "lightning_reveal_duration/unmatched": {
+     "n": 29,
+     "min": 465.0,
+     "p10": 816.2,
+     "median": 1209.0,
+     "p90": 1539.2,
+     "max": 1811.0,
+     "mean": 1188.3,
+     "sd": 280.7
+    },
+    "lightning_per_card_interval/all": {
+     "n": 48,
+     "min": 0.0,
+     "p10": 170.4,
+     "median": 243.4,
+     "p90": 307.0,
+     "max": 771.0,
+     "mean": 248.3,
+     "sd": 103.1
+    },
+    "lightning_settle_duration/all": {
+     "n": 50,
+     "min": 300.0,
+     "p10": 454.6,
+     "median": 577.4,
+     "p90": 689.7,
+     "max": 732.7,
+     "mean": 574.8,
+     "sd": 87.9
+    },
+    "lightning_first_after_hud_out/all": {
+     "n": 50,
+     "min": -771.0,
+     "p10": -291.1,
+     "median": 0.0,
+     "p90": 0.0,
+     "max": 0.0,
+     "mean": -123.5,
+     "sd": 158.6
+    },
+    "deal_after_lightning/all": {
+     "n": 50,
+     "min": 0.0,
+     "p10": 0.0,
+     "median": 0.0,
+     "p90": 151.8,
+     "max": 441.0,
+     "mean": 33.3,
+     "sd": 87.5
+    },
+    "cam_dealing_start/all": {
+     "n": 50,
+     "min": 1385.0,
+     "p10": 1833.9,
+     "median": 2213.0,
+     "p90": 2954.9,
+     "max": 3309.0,
+     "mean": 2340.8,
+     "sd": 445.9
+    },
+    "cam_dealing_start/lightning2": {
+     "n": 8,
+     "min": 1570.0,
+     "p10": 1573.5,
+     "median": 1861.5,
+     "p90": 2164.5,
+     "max": 2175.0,
+     "mean": 1864.0,
+     "sd": 214.0
+    },
+    "cam_dealing_start/lightning3": {
+     "n": 17,
+     "min": 2016.0,
+     "p10": 2041.0,
+     "median": 2185.0,
+     "p90": 2708.8,
+     "max": 2931.0,
+     "mean": 2273.6,
+     "sd": 270.7
+    },
+    "cam_dealing_start/lightning4": {
+     "n": 18,
+     "min": 1939.0,
+     "p10": 2056.5,
+     "median": 2480.0,
+     "p90": 2940.6,
+     "max": 3176.0,
+     "mean": 2498.8,
+     "sd": 332.5
+    },
+    "cam_dealing_start/lightning5": {
+     "n": 5,
+     "min": 2698.0,
+     "p10": 2800.4,
+     "median": 3015.0,
+     "p90": 3306.6,
+     "max": 3309.0,
+     "mean": 3055.8,
+     "sd": 230.3
+    },
+    "cam_dealing_start/matched": {
+     "n": 18,
+     "min": 1385.0,
+     "p10": 2032.1,
+     "median": 2499.5,
+     "p90": 3065.0,
+     "max": 3309.0,
+     "mean": 2484.7,
+     "sd": 497.8
+    },
+    "cam_dealing_start/unmatched": {
+     "n": 29,
+     "min": 1570.0,
+     "p10": 1823.0,
+     "median": 2175.0,
+     "p90": 2733.4,
+     "max": 3176.0,
+     "mean": 2241.7,
+     "sd": 382.9
+    },
+    "cam_dealing_end/all": {
+     "n": 50,
+     "min": 3535.0,
+     "p10": 3934.4,
+     "median": 4383.5,
+     "p90": 5121.0,
+     "max": 5386.0,
+     "mean": 4457.4,
+     "sd": 456.2
+    },
+    "cam_dealing_duration/all": {
+     "n": 50,
+     "min": 2031.0,
+     "p10": 2043.9,
+     "median": 2093.0,
+     "p90": 2224.1,
+     "max": 2372.0,
+     "mean": 2116.7,
+     "sd": 75.6
+    },
+    "deal_first_card/all": {
+     "n": 50,
+     "min": 1385.0,
+     "p10": 1888.2,
+     "median": 2372.0,
+     "p90": 3116.8,
+     "max": 3403.0,
+     "mean": 2421.8,
+     "sd": 456.4
+    },
+    "land_p1/all": {
+     "n": 47,
+     "min": 1966.0,
+     "p10": 2503.2,
+     "median": 2856.0,
+     "p90": 3696.8,
+     "max": 4173.0,
+     "mean": 3012.7,
+     "sd": 485.6
+    },
+    "land_b1/all": {
+     "n": 47,
+     "min": 2566.0,
+     "p10": 2938.6,
+     "median": 3432.0,
+     "p90": 4171.2,
+     "max": 4636.0,
+     "mean": 3491.1,
+     "sd": 489.7
+    },
+    "land_p2/all": {
+     "n": 47,
+     "min": 3073.0,
+     "p10": 3459.0,
+     "median": 3917.0,
+     "p90": 4786.8,
+     "max": 5092.0,
+     "mean": 4023.3,
+     "sd": 505.1
+    },
+    "land_b2/all": {
+     "n": 47,
+     "min": 3414.0,
+     "p10": 3880.8,
+     "median": 4303.0,
+     "p90": 5153.0,
+     "max": 5593.0,
+     "mean": 4404.8,
+     "sd": 495.2
+    },
+    "deal_card_interval/all": {
+     "n": 47,
+     "min": 379.3,
+     "p10": 407.1,
+     "median": 457.7,
+     "p90": 540.4,
+     "max": 568.7,
+     "mean": 464.0,
+     "sd": 49.7
+    },
+    "reveal_p1/all": {
+     "n": 46,
+     "min": 3520.0,
+     "p10": 4103.0,
+     "median": 4480.5,
+     "p90": 5343.5,
+     "max": 5593.0,
+     "mean": 4579.9,
+     "sd": 494.3
+    },
+    "reveal_p2/all": {
+     "n": 43,
+     "min": 3875.0,
+     "p10": 4621.4,
+     "median": 5051.0,
+     "p90": 5798.4,
+     "max": 6227.0,
+     "mean": 5120.0,
+     "sd": 486.1
+    },
+    "reveal_b1/all": {
+     "n": 47,
+     "min": 4458.0,
+     "p10": 5163.0,
+     "median": 5664.0,
+     "p90": 6834.8,
+     "max": 7703.0,
+     "mean": 5854.4,
+     "sd": 682.1
+    },
+    "reveal_b2/all": {
+     "n": 42,
+     "min": 5084.0,
+     "p10": 5697.1,
+     "median": 6221.0,
+     "p90": 7402.9,
+     "max": 8421.0,
+     "mean": 6398.1,
+     "sd": 687.1
+    },
+    "reveal_p1_after_land_b2/all": {
+     "n": 46,
+     "min": 0.0,
+     "p10": 30.0,
+     "median": 154.5,
+     "p90": 316.5,
+     "max": 563.0,
+     "mean": 168.6,
+     "sd": 113.8
+    },
+    "reveal_interval/all": {
+     "n": 41,
+     "min": 437.3,
+     "p10": 460.0,
+     "median": 585.0,
+     "p90": 801.0,
+     "max": 961.3,
+     "mean": 619.7,
+     "sd": 135.2
+    },
+    "land_third_player/all": {
+     "n": 25,
+     "min": 6406.0,
+     "p10": 6681.8,
+     "median": 7569.0,
+     "p90": 8429.0,
+     "max": 9419.0,
+     "mean": 7557.4,
+     "sd": 728.8
+    },
+    "reveal_third_player/all": {
+     "n": 25,
+     "min": 6746.0,
+     "p10": 6985.0,
+     "median": 7946.0,
+     "p90": 8864.0,
+     "max": 10169.0,
+     "mean": 7931.3,
+     "sd": 822.4
+    },
+    "land_third_banker/all": {
+     "n": 18,
+     "min": 5797.0,
+     "p10": 6608.7,
+     "median": 7827.5,
+     "p90": 8398.0,
+     "max": 9911.0,
+     "mean": 7709.0,
+     "sd": 889.8
+    },
+    "reveal_third_banker/all": {
+     "n": 18,
+     "min": 5973.0,
+     "p10": 7102.3,
+     "median": 8497.5,
+     "p90": 9192.0,
+     "max": 10500.0,
+     "mean": 8340.8,
+     "sd": 1020.6
+    },
+    "third_after_reveal_b2/all": {
+     "n": 26,
+     "min": 649.0,
+     "p10": 817.5,
+     "median": 1018.0,
+     "p90": 1377.0,
+     "max": 1451.0,
+     "mean": 1053.8,
+     "sd": 209.7
+    },
+    "strike/all": {
+     "n": 18,
+     "min": 5344.0,
+     "p10": 5620.0,
+     "median": 6400.5,
+     "p90": 8178.8,
+     "max": 8644.0,
+     "mean": 6636.2,
+     "sd": 966.1
+    },
+    "strike/cards4": {
+     "n": 8,
+     "min": 5641.0,
+     "p10": 5813.9,
+     "median": 6724.5,
+     "p90": 7604.8,
+     "max": 8141.0,
+     "mean": 6720.4,
+     "sd": 840.3
+    },
+    "strike/cards5": {
+     "n": 5,
+     "min": 5571.0,
+     "p10": 5655.0,
+     "median": 5850.0,
+     "p90": 6720.0,
+     "max": 6962.0,
+     "mean": 6104.2,
+     "sd": 500.6
+    },
+    "strike/cards6": {
+     "n": 5,
+     "min": 5344.0,
+     "p10": 5784.0,
+     "median": 6469.0,
+     "p90": 8493.2,
+     "max": 8644.0,
+     "mean": 7033.6,
+     "sd": 1235.8
+    },
+    "strike/matched": {
+     "n": 18,
+     "min": 5344.0,
+     "p10": 5620.0,
+     "median": 6400.5,
+     "p90": 8178.8,
+     "max": 8644.0,
+     "mean": 6636.2,
+     "sd": 966.1
+    },
+    "result_banner/all": {
+     "n": 50,
+     "min": 6252.0,
+     "p10": 6619.3,
+     "median": 8264.5,
+     "p90": 9518.0,
+     "max": 11033.0,
+     "mean": 8192.1,
+     "sd": 1242.0
+    },
+    "result_banner/cards4": {
+     "n": 19,
+     "min": 6252.0,
+     "p10": 6391.0,
+     "median": 6754.0,
+     "p90": 8666.6,
+     "max": 8808.0,
+     "mean": 7275.7,
+     "sd": 888.7
+    },
+    "result_banner/cards5": {
+     "n": 13,
+     "min": 6421.0,
+     "p10": 7122.6,
+     "median": 8071.0,
+     "p90": 9242.8,
+     "max": 10694.0,
+     "mean": 8177.4,
+     "sd": 1060.1
+    },
+    "result_banner/cards6": {
+     "n": 15,
+     "min": 7934.0,
+     "p10": 8292.6,
+     "median": 9316.0,
+     "p90": 9986.6,
+     "max": 11033.0,
+     "mean": 9235.3,
+     "sd": 740.4
+    },
+    "result_banner/matched": {
+     "n": 18,
+     "min": 6875.0,
+     "p10": 7780.2,
+     "median": 8681.0,
+     "p90": 10362.9,
+     "max": 11033.0,
+     "mean": 8876.7,
+     "sd": 1043.1
+    },
+    "result_banner/unmatched": {
+     "n": 29,
+     "min": 6252.0,
+     "p10": 6420.2,
+     "median": 7395.0,
+     "p90": 9271.2,
+     "max": 9399.0,
+     "mean": 7699.8,
+     "sd": 1099.7
+    },
+    "result_after_last_reveal/all": {
+     "n": 47,
+     "min": 261.0,
+     "p10": 324.2,
+     "median": 560.0,
+     "p90": 1308.0,
+     "max": 2033.0,
+     "mean": 708.4,
+     "sd": 415.1
+    },
+    "result_after_last_reveal/cards4": {
+     "n": 19,
+     "min": 286.0,
+     "p10": 321.2,
+     "median": 733.0,
+     "p90": 1449.8,
+     "max": 2033.0,
+     "mean": 834.9,
+     "sd": 468.5
+    },
+    "result_after_last_reveal/cards5": {
+     "n": 13,
+     "min": 261.0,
+     "p10": 352.6,
+     "median": 540.0,
+     "p90": 1005.4,
+     "max": 1138.0,
+     "mean": 604.5,
+     "sd": 252.9
+    },
+    "result_after_last_reveal/cards6": {
+     "n": 15,
+     "min": 306.0,
+     "p10": 327.4,
+     "median": 533.0,
+     "p90": 1294.6,
+     "max": 1652.0,
+     "mean": 638.1,
+     "sd": 414.5
+    },
+    "result_after_last_reveal/matched": {
+     "n": 18,
+     "min": 261.0,
+     "p10": 428.7,
+     "median": 946.5,
+     "p90": 1616.3,
+     "max": 2033.0,
+     "mean": 974.0,
+     "sd": 500.9
+    },
+    "result_after_last_reveal/unmatched": {
+     "n": 29,
+     "min": 286.0,
+     "p10": 322.8,
+     "median": 453.0,
+     "p90": 819.8,
+     "max": 1187.0,
+     "mean": 543.5,
+     "sd": 229.1
+    },
+    "banner_full/all": {
+     "n": 50,
+     "min": 6861.0,
+     "p10": 7046.8,
+     "median": 8772.0,
+     "p90": 10364.2,
+     "max": 12139.0,
+     "mean": 8780.8,
+     "sd": 1312.6
+    },
+    "credit_after_result/all": {
+     "n": 42,
+     "min": 1166.0,
+     "p10": 1510.5,
+     "median": 1786.5,
+     "p90": 1908.3,
+     "max": 2003.0,
+     "mean": 1739.8,
+     "sd": 172.5
+    },
+    "credit_after_result/cards4": {
+     "n": 15,
+     "min": 1356.0,
+     "p10": 1544.2,
+     "median": 1788.0,
+     "p90": 1901.6,
+     "max": 1929.0,
+     "mean": 1751.1,
+     "sd": 154.1
+    },
+    "credit_after_result/cards5": {
+     "n": 12,
+     "min": 1166.0,
+     "p10": 1479.1,
+     "median": 1743.0,
+     "p90": 1868.4,
+     "max": 1923.0,
+     "mean": 1705.8,
+     "sd": 199.9
+    },
+    "credit_after_result/cards6": {
+     "n": 14,
+     "min": 1415.0,
+     "p10": 1564.6,
+     "median": 1798.0,
+     "p90": 1949.7,
+     "max": 2003.0,
+     "mean": 1770.3,
+     "sd": 157.8
+    },
+    "credit_after_result/matched": {
+     "n": 15,
+     "min": 1166.0,
+     "p10": 1417.6,
+     "median": 1803.0,
+     "p90": 1863.4,
+     "max": 1871.0,
+     "mean": 1707.5,
+     "sd": 201.6
+    },
+    "credit_after_result/unmatched": {
+     "n": 26,
+     "min": 1415.0,
+     "p10": 1551.5,
+     "median": 1786.5,
+     "p90": 1926.0,
+     "max": 2003.0,
+     "mean": 1765.7,
+     "sd": 148.1
+    },
+    "cam_return_start_after_result/all": {
+     "n": 50,
+     "min": 1166.0,
+     "p10": 1505.3,
+     "median": 1786.5,
+     "p90": 1923.6,
+     "max": 2190.0,
+     "mean": 1742.8,
+     "sd": 183.5
+    },
+    "cam_return_start_after_result/cards4": {
+     "n": 19,
+     "min": 1356.0,
+     "p10": 1525.4,
+     "median": 1788.0,
+     "p90": 1913.8,
+     "max": 2190.0,
+     "mean": 1767.8,
+     "sd": 177.9
+    },
+    "cam_return_start_after_result/cards5": {
+     "n": 13,
+     "min": 1166.0,
+     "p10": 1489.2,
+     "median": 1743.0,
+     "p90": 1865.8,
+     "max": 1923.0,
+     "mean": 1697.2,
+     "sd": 194.3
+    },
+    "cam_return_start_after_result/cards6": {
+     "n": 15,
+     "min": 1415.0,
+     "p10": 1582.8,
+     "median": 1802.0,
+     "p90": 1958.0,
+     "max": 2003.0,
+     "mean": 1781.2,
+     "sd": 157.9
+    },
+    "cam_return_start_after_result/matched": {
+     "n": 18,
+     "min": 1166.0,
+     "p10": 1463.8,
+     "median": 1815.0,
+     "p90": 1869.6,
+     "max": 1934.0,
+     "mean": 1717.3,
+     "sd": 198.4
+    },
+    "cam_return_start_after_result/unmatched": {
+     "n": 29,
+     "min": 1415.0,
+     "p10": 1573.4,
+     "median": 1785.0,
+     "p90": 1938.0,
+     "max": 2190.0,
+     "mean": 1774.4,
+     "sd": 163.7
+    },
+    "gather_after_result/all": {
+     "n": 50,
+     "min": 1560.0,
+     "p10": 1756.9,
+     "median": 2057.0,
+     "p90": 2298.2,
+     "max": 2578.0,
+     "mean": 2056.2,
+     "sd": 225.2
+    },
+    "banner_hold/all": {
+     "n": 50,
+     "min": 1933.0,
+     "p10": 2158.2,
+     "median": 2424.5,
+     "p90": 2705.2,
+     "max": 3131.0,
+     "mean": 2443.6,
+     "sd": 227.8
+    },
+    "banner_hold/cards4": {
+     "n": 19,
+     "min": 2024.0,
+     "p10": 2153.4,
+     "median": 2471.0,
+     "p90": 2727.0,
+     "max": 3131.0,
+     "mean": 2500.8,
+     "sd": 257.3
+    },
+    "banner_hold/cards5": {
+     "n": 13,
+     "min": 1933.0,
+     "p10": 2110.6,
+     "median": 2412.0,
+     "p90": 2536.6,
+     "max": 2704.0,
+     "mean": 2376.9,
+     "sd": 195.5
+    },
+    "banner_hold/cards6": {
+     "n": 15,
+     "min": 2081.0,
+     "p10": 2239.2,
+     "median": 2437.0,
+     "p90": 2694.2,
+     "max": 2811.0,
+     "mean": 2439.4,
+     "sd": 194.7
+    },
+    "banner_hold/matched": {
+     "n": 18,
+     "min": 1933.0,
+     "p10": 2121.3,
+     "median": 2518.0,
+     "p90": 2710.9,
+     "max": 2771.0,
+     "mean": 2463.2,
+     "sd": 240.9
+    },
+    "banner_hold/unmatched": {
+     "n": 29,
+     "min": 2081.0,
+     "p10": 2174.2,
+     "median": 2412.0,
+     "p90": 2684.8,
+     "max": 3131.0,
+     "mean": 2436.8,
+     "sd": 219.0
+    },
+    "cam_return_duration/all": {
+     "n": 50,
+     "min": 1444.0,
+     "p10": 1542.8,
+     "median": 1596.5,
+     "p90": 1668.7,
+     "max": 1738.0,
+     "mean": 1601.6,
+     "sd": 58.2
+    },
+    "rebet_label_after_result/all": {
+     "n": 50,
+     "min": 2734.0,
+     "p10": 3071.0,
+     "median": 3374.0,
+     "p90": 3536.0,
+     "max": 3779.0,
+     "mean": 3344.4,
+     "sd": 202.2
+    },
+    "hud_in_after_result/all": {
+     "n": 50,
+     "min": 3254.0,
+     "p10": 3625.5,
+     "median": 3885.0,
+     "p90": 4236.5,
+     "max": 4465.0,
+     "mean": 3898.5,
+     "sd": 247.2
+    },
+    "bets_open_after_result/all": {
+     "n": 50,
+     "min": 3785.0,
+     "p10": 3982.6,
+     "median": 4391.5,
+     "p90": 4668.8,
+     "max": 4845.0,
+     "mean": 4369.0,
+     "sd": 245.9
+    },
+    "bets_open_after_result/cards4": {
+     "n": 19,
+     "min": 3828.0,
+     "p10": 4088.2,
+     "median": 4381.0,
+     "p90": 4684.2,
+     "max": 4845.0,
+     "mean": 4387.3,
+     "sd": 245.2
+    },
+    "bets_open_after_result/cards5": {
+     "n": 13,
+     "min": 3785.0,
+     "p10": 3988.8,
+     "median": 4395.0,
+     "p90": 4696.2,
+     "max": 4785.0,
+     "mean": 4364.2,
+     "sd": 264.3
+    },
+    "bets_open_after_result/cards6": {
+     "n": 15,
+     "min": 3823.0,
+     "p10": 4150.8,
+     "median": 4447.0,
+     "p90": 4633.0,
+     "max": 4703.0,
+     "mean": 4398.5,
+     "sd": 218.4
+    },
+    "bets_open_after_result/matched": {
+     "n": 18,
+     "min": 3785.0,
+     "p10": 4082.1,
+     "median": 4402.5,
+     "p90": 4676.4,
+     "max": 4845.0,
+     "mean": 4371.3,
+     "sd": 257.3
+    },
+    "bets_open_after_result/unmatched": {
+     "n": 29,
+     "min": 3823.0,
+     "p10": 4088.2,
+     "median": 4398.0,
+     "p90": 4672.8,
+     "max": 4785.0,
+     "mean": 4392.7,
+     "sd": 233.2
+    },
+    "hud_in_duration/all": {
+     "n": 50,
+     "min": 138.0,
+     "p10": 279.4,
+     "median": 485.5,
+     "p90": 670.7,
+     "max": 924.0,
+     "mean": 470.6,
+     "sd": 170.5
+    },
+    "cycle/all": {
+     "n": 50,
+     "min": 10633.0,
+     "p10": 10861.7,
+     "median": 12525.0,
+     "p90": 14023.5,
+     "max": 15736.0,
+     "mean": 12561.2,
+     "sd": 1256.0
+    },
+    "cycle/cards4": {
+     "n": 19,
+     "min": 10633.0,
+     "p10": 10728.6,
+     "median": 11295.0,
+     "p90": 13057.2,
+     "max": 13370.0,
+     "mean": 11662.9,
+     "sd": 893.8
+    },
+    "cycle/cards5": {
+     "n": 13,
+     "min": 10805.0,
+     "p10": 11325.8,
+     "median": 12504.0,
+     "p90": 13939.0,
+     "max": 14479.0,
+     "mean": 12541.6,
+     "sd": 1025.5
+    },
+    "cycle/cards6": {
+     "n": 15,
+     "min": 11952.0,
+     "p10": 12619.2,
+     "median": 13727.0,
+     "p90": 14280.0,
+     "max": 15736.0,
+     "mean": 13633.9,
+     "sd": 844.4
+    },
+    "cycle/lightning2": {
+     "n": 8,
+     "min": 10655.0,
+     "p10": 10760.0,
+     "median": 11017.5,
+     "p90": 11818.7,
+     "max": 12504.0,
+     "mean": 11208.5,
+     "sd": 553.2
+    },
+    "cycle/lightning3": {
+     "n": 17,
+     "min": 10747.0,
+     "p10": 11090.6,
+     "median": 12960.0,
+     "p90": 13923.4,
+     "max": 14412.0,
+     "mean": 12635.6,
+     "sd": 1184.8
+    },
+    "cycle/lightning4": {
+     "n": 18,
+     "min": 10788.0,
+     "p10": 11660.1,
+     "median": 12847.0,
+     "p90": 14228.7,
+     "max": 15736.0,
+     "mean": 12963.6,
+     "sd": 1179.5
+    },
+    "cycle/lightning5": {
+     "n": 5,
+     "min": 12546.0,
+     "p10": 12734.4,
+     "median": 13565.0,
+     "p90": 14152.6,
+     "max": 14479.0,
+     "mean": 13454.0,
+     "sd": 651.5
+    },
+    "cycle/matched": {
+     "n": 18,
+     "min": 11720.0,
+     "p10": 12176.8,
+     "median": 13117.5,
+     "p90": 14432.1,
+     "max": 15736.0,
+     "mean": 13248.0,
+     "sd": 1011.6
+    },
+    "cycle/unmatched": {
+     "n": 29,
+     "min": 10633.0,
+     "p10": 10779.8,
+     "median": 11952.0,
+     "p90": 13820.6,
+     "max": 14008.0,
+     "mean": 12092.4,
+     "sd": 1157.6
+    },
+    "audio/sound_after_bets_open": {
+     "n": 12,
+     "min": 1040.9,
+     "p10": 1193.2,
+     "median": 1295.2,
+     "p90": 1589.6,
+     "max": 1642.9,
+     "mean": 1348.1,
+     "sd": 188.5
+    },
+    "audio/sound_after_credit": {
+     "n": 6,
+     "min": 209.0,
+     "p10": 618.0,
+     "median": 1076.0,
+     "p90": 1228.7,
+     "max": 1282.0,
+     "mean": 974.2,
+     "sd": 352.7
+    },
+    "audio/sound_after_commit": {
+     "n": 3,
+     "min": -353.8,
+     "p10": -312.1,
+     "median": -145.2,
+     "p90": 475.0,
+     "max": 630.0,
+     "mean": 43.7,
+     "sd": 423.3
+    },
+    "audio/sound_after_land": {
+     "n": 11,
+     "min": -107.8,
+     "p10": -85.8,
+     "median": 102.0,
+     "p90": 248.9,
+     "max": 380.9,
+     "mean": 89.7,
+     "sd": 154.7
+    },
+    "audio/sound_after_lightning_last_settled": {
+     "n": 3,
+     "min": 75.2,
+     "p10": 119.7,
+     "median": 297.5,
+     "p90": 358.6,
+     "max": 373.9,
+     "mean": 248.9,
+     "sd": 126.7
+    },
+    "audio/sound_after_strike": {
+     "n": 3,
+     "min": 264.9,
+     "p10": 345.9,
+     "median": 669.9,
+     "p90": 1025.1,
+     "max": 1113.9,
+     "mean": 682.9,
+     "sd": 346.7
+    },
+    "audio/sound_after_result": {
+     "n": 5,
+     "min": 100.1,
+     "p10": 238.8,
+     "median": 1001.9,
+     "p90": 1357.1,
+     "max": 1485.2,
+     "mean": 839.8,
+     "sd": 500.0
+    },
+    "audio/sound_after_reveal": {
+     "n": 15,
+     "min": -106.5,
+     "p10": 2.3,
+     "median": 190.2,
+     "p90": 506.9,
+     "max": 817.9,
+     "mean": 219.8,
+     "sd": 233.1
+    }
+   },
+   "small": {
+    "hud_out_start/all": {
+     "n": 3,
+     "min": 688.0,
+     "p10": 736.2,
+     "median": 929.0,
+     "p90": 1426.6,
+     "max": 1551.0,
+     "mean": 1056.0,
+     "sd": 363.6
+    },
+    "hud_out_end/all": {
+     "n": 6,
+     "min": 917.0,
+     "p10": 930.5,
+     "median": 1196.0,
+     "p90": 1697.5,
+     "max": 2178.0,
+     "mean": 1274.7,
+     "sd": 422.1
+    },
+    "lightning_first/all": {
+     "n": 6,
+     "min": 688.0,
+     "p10": 808.5,
+     "median": 1070.5,
+     "p90": 1384.0,
+     "max": 1551.0,
+     "mean": 1087.7,
+     "sd": 273.5
+    },
+    "lightning_last_settled/all": {
+     "n": 6,
+     "min": 1856.0,
+     "p10": 1898.0,
+     "median": 2134.5,
+     "p90": 2960.5,
+     "max": 3400.0,
+     "mean": 2331.0,
+     "sd": 522.6
+    },
+    "lightning_last_settled/lightning4": {
+     "n": 3,
+     "min": 2179.0,
+     "p10": 2247.4,
+     "median": 2521.0,
+     "p90": 3224.2,
+     "max": 3400.0,
+     "mean": 2700.0,
+     "sd": 514.3
+    },
+    "lightning_last_settled/unmatched": {
+     "n": 5,
+     "min": 1856.0,
+     "p10": 1889.6,
+     "median": 2090.0,
+     "p90": 2384.2,
+     "max": 2521.0,
+     "mean": 2117.2,
+     "sd": 231.2
+    },
+    "lightning_reveal_duration/all": {
+     "n": 6,
+     "min": 723.0,
+     "p10": 817.5,
+     "median": 1242.5,
+     "p90": 1670.0,
+     "max": 1849.0,
+     "mean": 1243.3,
+     "sd": 370.1
+    },
+    "lightning_reveal_duration/lightning4": {
+     "n": 3,
+     "min": 1324.0,
+     "p10": 1357.4,
+     "median": 1491.0,
+     "p90": 1777.4,
+     "max": 1849.0,
+     "mean": 1554.7,
+     "sd": 219.0
+    },
+    "lightning_reveal_duration/unmatched": {
+     "n": 5,
+     "min": 723.0,
+     "p10": 798.6,
+     "median": 1161.0,
+     "p90": 1424.2,
+     "max": 1491.0,
+     "mean": 1122.2,
+     "sd": 276.3
+    },
+    "lightning_per_card_interval/all": {
+     "n": 6,
+     "min": 0.0,
+     "p10": 68.0,
+     "median": 216.2,
+     "p90": 345.2,
+     "max": 373.0,
+     "mean": 209.8,
+     "sd": 120.9
+    },
+    "lightning_settle_duration/all": {
+     "n": 6,
+     "min": 361.5,
+     "p10": 466.6,
+     "median": 596.5,
+     "p90": 649.5,
+     "max": 650.3,
+     "mean": 570.9,
+     "sd": 98.4
+    },
+    "lightning_first_after_hud_out/all": {
+     "n": 6,
+     "min": -627.0,
+     "p10": -446.5,
+     "median": -114.5,
+     "p90": 0.0,
+     "max": 0.0,
+     "mean": -187.0,
+     "sd": 226.0
+    },
+    "deal_after_lightning/all": {
+     "n": 6,
+     "min": 0.0,
+     "p10": 0.0,
+     "median": 0.0,
+     "p90": 92.0,
+     "max": 184.0,
+     "mean": 30.7,
+     "sd": 68.6
+    },
+    "cam_dealing_start/all": {
+     "n": 6,
+     "min": 1890.0,
+     "p10": 1915.0,
+     "median": 2089.0,
+     "p90": 2885.0,
+     "max": 3326.0,
+     "mean": 2296.3,
+     "sd": 494.6
+    },
+    "cam_dealing_start/lightning4": {
+     "n": 3,
+     "min": 2150.0,
+     "p10": 2208.8,
+     "median": 2444.0,
+     "p90": 3149.6,
+     "max": 3326.0,
+     "mean": 2640.0,
+     "sd": 499.7
+    },
+    "cam_dealing_start/unmatched": {
+     "n": 5,
+     "min": 1890.0,
+     "p10": 1910.0,
+     "median": 2028.0,
+     "p90": 2326.4,
+     "max": 2444.0,
+     "mean": 2090.4,
+     "sd": 197.6
+    },
+    "cam_dealing_end/all": {
+     "n": 6,
+     "min": 3988.0,
+     "p10": 4025.0,
+     "median": 4247.0,
+     "p90": 4983.5,
+     "max": 5487.0,
+     "mean": 4418.5,
+     "sd": 503.4
+    },
+    "cam_dealing_duration/all": {
+     "n": 6,
+     "min": 2036.0,
+     "p10": 2045.5,
+     "median": 2110.0,
+     "p90": 2211.0,
+     "max": 2261.0,
+     "mean": 2122.2,
+     "sd": 74.5
+    },
+    "deal_first_card/all": {
+     "n": 6,
+     "min": 1940.0,
+     "p10": 1990.0,
+     "median": 2134.5,
+     "p90": 2960.5,
+     "max": 3400.0,
+     "mean": 2361.7,
+     "sd": 498.7
+    },
+    "land_p1/all": {
+     "n": 6,
+     "min": 2446.0,
+     "p10": 2559.0,
+     "median": 2861.5,
+     "p90": 3501.0,
+     "max": 3893.0,
+     "mean": 2973.8,
+     "sd": 457.9
+    },
+    "land_b1/all": {
+     "n": 6,
+     "min": 2946.0,
+     "p10": 3007.5,
+     "median": 3207.0,
+     "p90": 4000.5,
+     "max": 4419.0,
+     "mean": 3405.0,
+     "sd": 495.4
+    },
+    "land_p2/all": {
+     "n": 6,
+     "min": 3357.0,
+     "p10": 3470.5,
+     "median": 3675.0,
+     "p90": 4621.0,
+     "max": 5038.0,
+     "mean": 3922.2,
+     "sd": 561.0
+    },
+    "land_b2/all": {
+     "n": 6,
+     "min": 3625.0,
+     "p10": 3834.5,
+     "median": 4175.5,
+     "p90": 4984.0,
+     "max": 5541.0,
+     "mean": 4331.3,
+     "sd": 595.6
+    },
+    "deal_card_interval/all": {
+     "n": 6,
+     "min": 391.0,
+     "p10": 392.0,
+     "median": 421.3,
+     "p90": 544.2,
+     "max": 549.3,
+     "mean": 452.5,
+     "sd": 66.8
+    },
+    "reveal_p1/all": {
+     "n": 5,
+     "min": 3837.0,
+     "p10": 3971.4,
+     "median": 4289.0,
+     "p90": 4620.6,
+     "max": 4627.0,
+     "mean": 4307.4,
+     "sd": 294.6
+    },
+    "reveal_p2/all": {
+     "n": 6,
+     "min": 4168.0,
+     "p10": 4497.0,
+     "median": 5047.0,
+     "p90": 5850.5,
+     "max": 6473.0,
+     "mean": 5131.5,
+     "sd": 695.4
+    },
+    "reveal_b1/all": {
+     "n": 6,
+     "min": 4617.0,
+     "p10": 4946.0,
+     "median": 5689.5,
+     "p90": 6432.5,
+     "max": 7076.0,
+     "mean": 5689.3,
+     "sd": 736.6
+    },
+    "reveal_b2/all": {
+     "n": 6,
+     "min": 5051.0,
+     "p10": 5525.5,
+     "median": 6329.5,
+     "p90": 7663.0,
+     "max": 8700.0,
+     "mean": 6506.0,
+     "sd": 1100.3
+    },
+    "reveal_p1_after_land_b2/all": {
+     "n": 5,
+     "min": 0.0,
+     "p10": 51.6,
+     "median": 184.0,
+     "p90": 423.8,
+     "max": 565.0,
+     "mean": 218.0,
+     "sd": 188.2
+    },
+    "reveal_interval/all": {
+     "n": 5,
+     "min": 404.7,
+     "p10": 467.6,
+     "median": 570.3,
+     "p90": 703.3,
+     "max": 724.3,
+     "mean": 586.6,
+     "sd": 109.7
+    },
+    "land_third_player/all": {
+     "n": 3,
+     "min": 6868.0,
+     "p10": 6926.0,
+     "median": 7158.0,
+     "p90": 7578.8,
+     "max": 7684.0,
+     "mean": 7236.7,
+     "sd": 337.7
+    },
+    "reveal_third_player/all": {
+     "n": 3,
+     "min": 6988.0,
+     "p10": 7119.0,
+     "median": 7643.0,
+     "p90": 7889.4,
+     "max": 7951.0,
+     "mean": 7527.3,
+     "sd": 401.6
+    },
+    "third_after_reveal_b2/all": {
+     "n": 3,
+     "min": 812.0,
+     "p10": 823.2,
+     "median": 868.0,
+     "p90": 1020.0,
+     "max": 1058.0,
+     "mean": 912.7,
+     "sd": 105.3
+    },
+    "result_banner/all": {
+     "n": 6,
+     "min": 5484.0,
+     "p10": 6340.5,
+     "median": 8057.5,
+     "p90": 9208.5,
+     "max": 9535.0,
+     "mean": 7868.8,
+     "sd": 1310.3
+    },
+    "result_banner/cards4": {
+     "n": 3,
+     "min": 5484.0,
+     "p10": 5826.6,
+     "median": 7197.0,
+     "p90": 9067.4,
+     "max": 9535.0,
+     "mean": 7405.3,
+     "sd": 1660.4
+    },
+    "result_banner/unmatched": {
+     "n": 5,
+     "min": 5484.0,
+     "p10": 6169.2,
+     "median": 7678.0,
+     "p90": 8704.0,
+     "max": 8882.0,
+     "mean": 7535.6,
+     "sd": 1180.6
+    },
+    "result_after_last_reveal/all": {
+     "n": 6,
+     "min": 404.0,
+     "p10": 418.5,
+     "median": 586.0,
+     "p90": 859.5,
+     "max": 884.0,
+     "mean": 621.3,
+     "sd": 192.1
+    },
+    "result_after_last_reveal/cards4": {
+     "n": 3,
+     "min": 433.0,
+     "p10": 513.4,
+     "median": 835.0,
+     "p90": 874.2,
+     "max": 884.0,
+     "mean": 717.3,
+     "sd": 202.0
+    },
+    "result_after_last_reveal/unmatched": {
+     "n": 5,
+     "min": 404.0,
+     "p10": 415.6,
+     "median": 482.0,
+     "p90": 806.4,
+     "max": 884.0,
+     "mean": 578.6,
+     "sd": 182.6
+    },
+    "banner_full/all": {
+     "n": 6,
+     "min": 6039.0,
+     "p10": 6933.0,
+     "median": 8674.0,
+     "p90": 9851.5,
+     "max": 10365.0,
+     "mean": 8486.2,
+     "sd": 1349.6
+    },
+    "credit_after_result/all": {
+     "n": 6,
+     "min": 1569.0,
+     "p10": 1647.5,
+     "median": 1828.0,
+     "p90": 1910.5,
+     "max": 1956.0,
+     "mean": 1795.3,
+     "sd": 122.2
+    },
+    "credit_after_result/cards4": {
+     "n": 3,
+     "min": 1569.0,
+     "p10": 1616.8,
+     "median": 1808.0,
+     "p90": 1840.0,
+     "max": 1848.0,
+     "mean": 1741.7,
+     "sd": 123.2
+    },
+    "credit_after_result/unmatched": {
+     "n": 5,
+     "min": 1726.0,
+     "p10": 1758.8,
+     "median": 1848.0,
+     "p90": 1919.6,
+     "max": 1956.0,
+     "mean": 1840.6,
+     "sd": 75.1
+    },
+    "cam_return_start_after_result/all": {
+     "n": 6,
+     "min": 1569.0,
+     "p10": 1647.5,
+     "median": 1828.0,
+     "p90": 1910.5,
+     "max": 1956.0,
+     "mean": 1795.3,
+     "sd": 122.2
+    },
+    "cam_return_start_after_result/cards4": {
+     "n": 3,
+     "min": 1569.0,
+     "p10": 1616.8,
+     "median": 1808.0,
+     "p90": 1840.0,
+     "max": 1848.0,
+     "mean": 1741.7,
+     "sd": 123.2
+    },
+    "cam_return_start_after_result/unmatched": {
+     "n": 5,
+     "min": 1726.0,
+     "p10": 1758.8,
+     "median": 1848.0,
+     "p90": 1919.6,
+     "max": 1956.0,
+     "mean": 1840.6,
+     "sd": 75.1
+    },
+    "gather_after_result/all": {
+     "n": 6,
+     "min": 1847.0,
+     "p10": 1892.0,
+     "median": 2128.0,
+     "p90": 2212.5,
+     "max": 2244.0,
+     "mean": 2077.5,
+     "sd": 139.6
+    },
+    "banner_hold/all": {
+     "n": 6,
+     "min": 2157.0,
+     "p10": 2234.5,
+     "median": 2540.5,
+     "p90": 2943.5,
+     "max": 3126.0,
+     "mean": 2572.8,
+     "sd": 337.1
+    },
+    "banner_hold/cards4": {
+     "n": 3,
+     "min": 2157.0,
+     "p10": 2189.6,
+     "median": 2320.0,
+     "p90": 2672.8,
+     "max": 2761.0,
+     "mean": 2412.7,
+     "sd": 255.1
+    },
+    "banner_hold/unmatched": {
+     "n": 5,
+     "min": 2312.0,
+     "p10": 2315.2,
+     "median": 2761.0,
+     "p90": 2980.0,
+     "max": 3126.0,
+     "mean": 2656.0,
+     "sd": 308.0
+    },
+    "cam_return_duration/all": {
+     "n": 6,
+     "min": 1496.0,
+     "p10": 1511.0,
+     "median": 1571.5,
+     "p90": 1697.0,
+     "max": 1785.0,
+     "mean": 1593.2,
+     "sd": 94.1
+    },
+    "rebet_label_after_result/all": {
+     "n": 6,
+     "min": 3222.0,
+     "p10": 3278.0,
+     "median": 3374.5,
+     "p90": 3513.0,
+     "max": 3565.0,
+     "mean": 3388.5,
+     "sd": 106.7
+    },
+    "hud_in_after_result/all": {
+     "n": 6,
+     "min": 3712.0,
+     "p10": 3725.5,
+     "median": 3872.5,
+     "p90": 4270.5,
+     "max": 4365.0,
+     "mean": 3956.2,
+     "sd": 246.1
+    },
+    "bets_open_after_result/all": {
+     "n": 6,
+     "min": 4168.0,
+     "p10": 4170.0,
+     "median": 4309.5,
+     "p90": 4433.0,
+     "max": 4470.0,
+     "mean": 4304.2,
+     "sd": 114.1
+    },
+    "bets_open_after_result/cards4": {
+     "n": 3,
+     "min": 4168.0,
+     "p10": 4185.2,
+     "median": 4254.0,
+     "p90": 4342.8,
+     "max": 4365.0,
+     "mean": 4262.3,
+     "sd": 80.6
+    },
+    "bets_open_after_result/unmatched": {
+     "n": 5,
+     "min": 4168.0,
+     "p10": 4169.6,
+     "median": 4254.0,
+     "p90": 4440.4,
+     "max": 4470.0,
+     "mean": 4292.0,
+     "sd": 121.4
+    },
+    "hud_in_duration/all": {
+     "n": 6,
+     "min": 0.0,
+     "p10": 147.0,
+     "median": 418.0,
+     "p90": 479.0,
+     "max": 498.0,
+     "mean": 348.0,
+     "sd": 167.9
+    },
+    "cycle/all": {
+     "n": 6,
+     "min": 9652.0,
+     "p10": 10551.5,
+     "median": 12341.5,
+     "p90": 13626.0,
+     "max": 13900.0,
+     "mean": 12173.0,
+     "sd": 1401.7
+    },
+    "cycle/cards4": {
+     "n": 3,
+     "min": 9652.0,
+     "p10": 10011.8,
+     "median": 11451.0,
+     "p90": 13410.2,
+     "max": 13900.0,
+     "mean": 11667.7,
+     "sd": 1741.0
+    },
+    "cycle/lightning4": {
+     "n": 3,
+     "min": 12833.0,
+     "p10": 12936.8,
+     "median": 13352.0,
+     "p90": 13790.4,
+     "max": 13900.0,
+     "mean": 13361.7,
+     "sd": 435.7
+    },
+    "cycle/unmatched": {
+     "n": 5,
+     "min": 9652.0,
+     "p10": 10371.6,
+     "median": 11850.0,
+     "p90": 13144.4,
+     "max": 13352.0,
+     "mean": 11827.6,
+     "sd": 1281.4
+    }
+   },
+   "portrait": {
+    "hud_out_start/all": {
+     "n": 8,
+     "min": 355.0,
+     "p10": 386.5,
+     "median": 506.0,
+     "p90": 927.6,
+     "max": 1335.0,
+     "mean": 622.5,
+     "sd": 301.5
+    },
+    "hud_out_end/all": {
+     "n": 24,
+     "min": 531.0,
+     "p10": 694.8,
+     "median": 1054.0,
+     "p90": 1672.8,
+     "max": 1895.0,
+     "mean": 1083.2,
+     "sd": 355.2
+    },
+    "lightning_first/all": {
+     "n": 24,
+     "min": 531.0,
+     "p10": 722.8,
+     "median": 996.5,
+     "p90": 1457.6,
+     "max": 1796.0,
+     "mean": 1047.8,
+     "sd": 319.3
+    },
+    "lightning_last_settled/all": {
+     "n": 24,
+     "min": 2264.0,
+     "p10": 2683.6,
+     "median": 3364.5,
+     "p90": 3974.7,
+     "max": 4324.0,
+     "mean": 3338.7,
+     "sd": 536.5
+    },
+    "lightning_last_settled/lightning2": {
+     "n": 5,
+     "min": 2264.0,
+     "p10": 2326.0,
+     "median": 2683.0,
+     "p90": 2879.4,
+     "max": 3009.0,
+     "mean": 2612.0,
+     "sd": 255.5
+    },
+    "lightning_last_settled/lightning3": {
+     "n": 5,
+     "min": 2904.0,
+     "p10": 2905.6,
+     "median": 3459.0,
+     "p90": 3917.6,
+     "max": 3984.0,
+     "mean": 3414.6,
+     "sd": 448.6
+    },
+    "lightning_last_settled/lightning4": {
+     "n": 8,
+     "min": 2920.0,
+     "p10": 3012.4,
+     "median": 3411.5,
+     "p90": 3927.8,
+     "max": 3953.0,
+     "mean": 3442.2,
+     "sd": 369.1
+    },
+    "lightning_last_settled/lightning5": {
+     "n": 5,
+     "min": 3214.0,
+     "p10": 3380.4,
+     "median": 3789.0,
+     "p90": 4191.6,
+     "max": 4324.0,
+     "mean": 3790.0,
+     "sd": 369.8
+    },
+    "lightning_last_settled/matched": {
+     "n": 6,
+     "min": 2685.0,
+     "p10": 2949.5,
+     "median": 3664.0,
+     "p90": 3871.0,
+     "max": 3953.0,
+     "mean": 3494.8,
+     "sd": 426.4
+    },
+    "lightning_last_settled/unmatched": {
+     "n": 17,
+     "min": 2264.0,
+     "p10": 2577.4,
+     "median": 3175.0,
+     "p90": 3987.6,
+     "max": 4324.0,
+     "mean": 3287.6,
+     "sd": 575.1
+    },
+    "lightning_reveal_duration/all": {
+     "n": 24,
+     "min": 1545.0,
+     "p10": 1718.3,
+     "median": 2341.5,
+     "p90": 2794.8,
+     "max": 2877.0,
+     "mean": 2291.0,
+     "sd": 399.1
+    },
+    "lightning_reveal_duration/lightning2": {
+     "n": 5,
+     "min": 1545.0,
+     "p10": 1595.4,
+     "median": 1733.0,
+     "p90": 2000.8,
+     "max": 2026.0,
+     "mean": 1787.6,
+     "sd": 180.6
+    },
+    "lightning_reveal_duration/lightning3": {
+     "n": 5,
+     "min": 1959.0,
+     "p10": 1968.2,
+     "median": 2063.0,
+     "p90": 2624.2,
+     "max": 2649.0,
+     "mean": 2248.0,
+     "sd": 304.7
+    },
+    "lightning_reveal_duration/lightning4": {
+     "n": 8,
+     "min": 2098.0,
+     "p10": 2189.0,
+     "median": 2416.0,
+     "p90": 2655.2,
+     "max": 2700.0,
+     "mean": 2416.9,
+     "sd": 193.7
+    },
+    "lightning_reveal_duration/lightning5": {
+     "n": 5,
+     "min": 2502.0,
+     "p10": 2581.6,
+     "median": 2835.0,
+     "p90": 2863.4,
+     "max": 2877.0,
+     "mean": 2751.6,
+     "sd": 138.5
+    },
+    "lightning_reveal_duration/matched": {
+     "n": 6,
+     "min": 2026.0,
+     "p10": 2264.0,
+     "median": 2593.0,
+     "p90": 2789.0,
+     "max": 2877.0,
+     "mean": 2548.7,
+     "sd": 262.7
+    },
+    "lightning_reveal_duration/unmatched": {
+     "n": 17,
+     "min": 1545.0,
+     "p10": 1695.6,
+     "median": 2098.0,
+     "p90": 2754.0,
+     "max": 2843.0,
+     "mean": 2194.1,
+     "sd": 408.7
+    },
+    "lightning_per_card_interval/all": {
+     "n": 23,
+     "min": 0.0,
+     "p10": 116.6,
+     "median": 219.2,
+     "p90": 284.9,
+     "max": 374.5,
+     "mean": 210.0,
+     "sd": 82.1
+    },
+    "lightning_settle_duration/all": {
+     "n": 24,
+     "min": 1545.0,
+     "p10": 1686.1,
+     "median": 2061.4,
+     "p90": 2362.6,
+     "max": 2466.2,
+     "mean": 2044.5,
+     "sd": 253.0
+    },
+    "lightning_first_after_hud_out/all": {
+     "n": 24,
+     "min": -560.0,
+     "p10": -109.9,
+     "median": 0.0,
+     "p90": 0.0,
+     "max": 273.0,
+     "mean": -35.5,
+     "sd": 151.1
+    },
+    "deal_after_lightning/all": {
+     "n": 24,
+     "min": 0.0,
+     "p10": 0.0,
+     "median": 50.5,
+     "p90": 240.5,
+     "max": 441.0,
+     "mean": 90.3,
+     "sd": 113.4
+    },
+    "cam_dealing_start/all": {
+     "n": 24,
+     "min": 1280.0,
+     "p10": 1529.6,
+     "median": 2214.5,
+     "p90": 2772.0,
+     "max": 3027.0,
+     "mean": 2234.1,
+     "sd": 477.7
+    },
+    "cam_dealing_start/lightning2": {
+     "n": 5,
+     "min": 1280.0,
+     "p10": 1353.2,
+     "median": 1478.0,
+     "p90": 1786.8,
+     "max": 1878.0,
+     "mean": 1549.8,
+     "sd": 201.6
+    },
+    "cam_dealing_start/lightning3": {
+     "n": 5,
+     "min": 1824.0,
+     "p10": 1832.4,
+     "median": 2139.0,
+     "p90": 2679.6,
+     "max": 2720.0,
+     "mean": 2229.4,
+     "sd": 377.6
+    },
+    "cam_dealing_start/lightning4": {
+     "n": 8,
+     "min": 1942.0,
+     "p10": 2037.9,
+     "median": 2398.5,
+     "p90": 2684.3,
+     "max": 2804.0,
+     "mean": 2380.6,
+     "sd": 289.3
+    },
+    "cam_dealing_start/lightning5": {
+     "n": 5,
+     "min": 2156.0,
+     "p10": 2352.8,
+     "median": 2751.0,
+     "p90": 2928.6,
+     "max": 3027.0,
+     "mean": 2672.6,
+     "sd": 286.7
+    },
+    "cam_dealing_start/matched": {
+     "n": 6,
+     "min": 1478.0,
+     "p10": 1817.0,
+     "median": 2640.5,
+     "p90": 2792.5,
+     "max": 2804.0,
+     "mean": 2416.7,
+     "sd": 471.2
+    },
+    "cam_dealing_start/unmatched": {
+     "n": 17,
+     "min": 1280.0,
+     "p10": 1575.2,
+     "median": 2139.0,
+     "p90": 2732.4,
+     "max": 3027.0,
+     "mean": 2167.9,
+     "sd": 477.1
+    },
+    "cam_dealing_end/all": {
+     "n": 24,
+     "min": 2328.0,
+     "p10": 2603.2,
+     "median": 3319.0,
+     "p90": 3974.7,
+     "max": 4195.0,
+     "mean": 3352.2,
+     "sd": 532.5
+    },
+    "cam_dealing_duration/all": {
+     "n": 24,
+     "min": 1022.0,
+     "p10": 1030.2,
+     "median": 1096.5,
+     "p90": 1213.0,
+     "max": 1365.0,
+     "mean": 1118.1,
+     "sd": 92.7
+    },
+    "deal_first_card/all": {
+     "n": 24,
+     "min": 2391.0,
+     "p10": 2683.6,
+     "median": 3429.0,
+     "p90": 3990.3,
+     "max": 4324.0,
+     "mean": 3429.0,
+     "sd": 554.9
+    },
+    "land_p1/all": {
+     "n": 23,
+     "min": 2953.0,
+     "p10": 3103.4,
+     "median": 3930.0,
+     "p90": 4648.4,
+     "max": 4971.0,
+     "mean": 3925.2,
+     "sd": 598.5
+    },
+    "land_b1/all": {
+     "n": 23,
+     "min": 3266.0,
+     "p10": 3433.8,
+     "median": 4261.0,
+     "p90": 4895.8,
+     "max": 5239.0,
+     "mean": 4257.8,
+     "sd": 584.6
+    },
+    "land_p2/all": {
+     "n": 23,
+     "min": 3661.0,
+     "p10": 3798.8,
+     "median": 4694.0,
+     "p90": 5378.6,
+     "max": 5597.0,
+     "mean": 4665.0,
+     "sd": 600.0
+    },
+    "land_b2/all": {
+     "n": 23,
+     "min": 3849.0,
+     "p10": 4031.8,
+     "median": 4990.0,
+     "p90": 5743.0,
+     "max": 5805.0,
+     "mean": 4940.9,
+     "sd": 622.4
+    },
+    "deal_card_interval/all": {
+     "n": 23,
+     "min": 278.0,
+     "p10": 285.2,
+     "median": 328.0,
+     "p90": 391.7,
+     "max": 494.7,
+     "mean": 338.6,
+     "sd": 51.3
+    },
+    "reveal_p1/all": {
+     "n": 22,
+     "min": 4092.0,
+     "p10": 4258.8,
+     "median": 5285.5,
+     "p90": 5901.7,
+     "max": 6168.0,
+     "mean": 5149.9,
+     "sd": 635.5
+    },
+    "reveal_p2/all": {
+     "n": 23,
+     "min": 4611.0,
+     "p10": 4787.2,
+     "median": 5656.0,
+     "p90": 6779.8,
+     "max": 7138.0,
+     "mean": 5770.5,
+     "sd": 759.5
+    },
+    "reveal_b1/all": {
+     "n": 23,
+     "min": 5138.0,
+     "p10": 5345.4,
+     "median": 6623.0,
+     "p90": 7461.6,
+     "max": 7890.0,
+     "mean": 6384.3,
+     "sd": 827.7
+    },
+    "reveal_b2/all": {
+     "n": 23,
+     "min": 3951.0,
+     "p10": 5814.8,
+     "median": 6653.0,
+     "p90": 7835.4,
+     "max": 8566.0,
+     "mean": 6776.3,
+     "sd": 990.3
+    },
+    "reveal_p1_after_land_b2/all": {
+     "n": 22,
+     "min": 0.0,
+     "p10": 98.8,
+     "median": 209.0,
+     "p90": 338.6,
+     "max": 382.0,
+     "mean": 205.7,
+     "sd": 96.0
+    },
+    "reveal_interval/all": {
+     "n": 22,
+     "min": -82.0,
+     "p10": 456.9,
+     "median": 534.5,
+     "p90": 796.6,
+     "max": 885.7,
+     "mean": 526.3,
+     "sd": 226.4
+    },
+    "land_third_player/all": {
+     "n": 10,
+     "min": 6397.0,
+     "p10": 6956.8,
+     "median": 7849.5,
+     "p90": 9326.1,
+     "max": 9372.0,
+     "mean": 7959.3,
+     "sd": 1056.7
+    },
+    "reveal_third_player/all": {
+     "n": 9,
+     "min": 6911.0,
+     "p10": 7187.0,
+     "median": 7494.0,
+     "p90": 9546.8,
+     "max": 9670.0,
+     "mean": 8188.7,
+     "sd": 1048.6
+    },
+    "land_third_banker/all": {
+     "n": 8,
+     "min": 6625.0,
+     "p10": 6949.1,
+     "median": 8036.5,
+     "p90": 9407.1,
+     "max": 9734.0,
+     "mean": 8095.9,
+     "sd": 1039.9
+    },
+    "reveal_third_banker/all": {
+     "n": 8,
+     "min": 7164.0,
+     "p10": 7255.0,
+     "median": 8157.5,
+     "p90": 10232.7,
+     "max": 10848.0,
+     "mean": 8566.2,
+     "sd": 1271.1
+    },
+    "third_after_reveal_b2/all": {
+     "n": 12,
+     "min": 341.0,
+     "p10": 699.5,
+     "median": 884.5,
+     "p90": 2329.5,
+     "max": 3399.0,
+     "mean": 1200.0,
+     "sd": 822.3
+    },
+    "strike/all": {
+     "n": 6,
+     "min": 6463.0,
+     "p10": 6711.5,
+     "median": 7065.0,
+     "p90": 8119.0,
+     "max": 8841.0,
+     "mean": 7298.5,
+     "sd": 744.0
+    },
+    "strike/cards6": {
+     "n": 3,
+     "min": 6992.0,
+     "p10": 7021.2,
+     "median": 7138.0,
+     "p90": 7345.2,
+     "max": 7397.0,
+     "mean": 7175.7,
+     "sd": 167.5
+    },
+    "strike/matched": {
+     "n": 6,
+     "min": 6463.0,
+     "p10": 6711.5,
+     "median": 7065.0,
+     "p90": 8119.0,
+     "max": 8841.0,
+     "mean": 7298.5,
+     "sd": 744.0
+    },
+    "result_banner/all": {
+     "n": 24,
+     "min": 6116.0,
+     "p10": 6655.0,
+     "median": 8370.0,
+     "p90": 10106.7,
+     "max": 11171.0,
+     "mean": 8332.6,
+     "sd": 1330.9
+    },
+    "result_banner/cards4": {
+     "n": 11,
+     "min": 6116.0,
+     "p10": 6475.0,
+     "median": 7035.0,
+     "p90": 8381.0,
+     "max": 8439.0,
+     "mean": 7273.2,
+     "sd": 750.3
+    },
+    "result_banner/cards5": {
+     "n": 6,
+     "min": 7691.0,
+     "p10": 7722.0,
+     "median": 9288.5,
+     "p90": 9958.0,
+     "max": 9994.0,
+     "mean": 8989.5,
+     "sd": 949.8
+    },
+    "result_banner/cards6": {
+     "n": 6,
+     "min": 8359.0,
+     "p10": 8465.5,
+     "median": 9412.0,
+     "p90": 10786.0,
+     "max": 11171.0,
+     "mean": 9554.5,
+     "sd": 1070.0
+    },
+    "result_banner/matched": {
+     "n": 6,
+     "min": 8381.0,
+     "p10": 8476.5,
+     "median": 9773.5,
+     "p90": 10786.0,
+     "max": 11171.0,
+     "mean": 9678.7,
+     "sd": 980.9
+    },
+    "result_banner/unmatched": {
+     "n": 17,
+     "min": 6116.0,
+     "p10": 6539.8,
+     "median": 7753.0,
+     "p90": 9383.2,
+     "max": 10155.0,
+     "mean": 7835.1,
+     "sd": 1125.0
+    },
+    "result_after_last_reveal/all": {
+     "n": 23,
+     "min": 190.0,
+     "p10": 334.8,
+     "median": 497.0,
+     "p90": 999.0,
+     "max": 2087.0,
+     "mean": 635.5,
+     "sd": 393.0
+    },
+    "result_after_last_reveal/cards4": {
+     "n": 11,
+     "min": 190.0,
+     "p10": 297.0,
+     "median": 432.0,
+     "p90": 748.0,
+     "max": 900.0,
+     "mean": 492.5,
+     "sd": 196.2
+    },
+    "result_after_last_reveal/cards5": {
+     "n": 6,
+     "min": 406.0,
+     "p10": 415.5,
+     "median": 518.5,
+     "p90": 1351.5,
+     "max": 2087.0,
+     "mean": 761.8,
+     "sd": 596.8
+    },
+    "result_after_last_reveal/cards6": {
+     "n": 6,
+     "min": 323.0,
+     "p10": 377.5,
+     "median": 838.5,
+     "p90": 1098.0,
+     "max": 1175.0,
+     "mean": 771.3,
+     "sd": 305.8
+    },
+    "result_after_last_reveal/matched": {
+     "n": 6,
+     "min": 323.0,
+     "p10": 377.5,
+     "median": 644.0,
+     "p90": 1554.0,
+     "max": 2087.0,
+     "mean": 858.5,
+     "sd": 594.1
+    },
+    "result_after_last_reveal/unmatched": {
+     "n": 17,
+     "min": 190.0,
+     "p10": 348.0,
+     "median": 450.0,
+     "p90": 904.4,
+     "max": 1175.0,
+     "mean": 556.8,
+     "sd": 246.3
+    },
+    "banner_full/all": {
+     "n": 24,
+     "min": 6573.0,
+     "p10": 7159.1,
+     "median": 8904.0,
+     "p90": 10611.1,
+     "max": 11811.0,
+     "mean": 8853.9,
+     "sd": 1366.6
+    },
+    "credit_after_result/all": {
+     "n": 12,
+     "min": 1528.0,
+     "p10": 1630.4,
+     "median": 1795.0,
+     "p90": 1994.8,
+     "max": 2197.0,
+     "mean": 1818.8,
+     "sd": 169.5
+    },
+    "credit_after_result/cards4": {
+     "n": 6,
+     "min": 1724.0,
+     "p10": 1751.5,
+     "median": 1795.0,
+     "p90": 2077.0,
+     "max": 2197.0,
+     "mean": 1874.5,
+     "sd": 161.0
+    },
+    "credit_after_result/cards5": {
+     "n": 4,
+     "min": 1528.0,
+     "p10": 1555.6,
+     "median": 1717.0,
+     "p90": 1943.5,
+     "max": 1999.0,
+     "mean": 1740.2,
+     "sd": 181.6
+    },
+    "credit_after_result/unmatched": {
+     "n": 12,
+     "min": 1528.0,
+     "p10": 1630.4,
+     "median": 1795.0,
+     "p90": 1994.8,
+     "max": 2197.0,
+     "mean": 1818.8,
+     "sd": 169.5
+    },
+    "cam_return_start_after_result/all": {
+     "n": 24,
+     "min": 1528.0,
+     "p10": 1639.2,
+     "median": 1828.5,
+     "p90": 1986.4,
+     "max": 2197.0,
+     "mean": 1826.5,
+     "sd": 138.9
+    },
+    "cam_return_start_after_result/cards4": {
+     "n": 11,
+     "min": 1724.0,
+     "p10": 1779.0,
+     "median": 1843.0,
+     "p90": 1957.0,
+     "max": 2197.0,
+     "mean": 1864.9,
+     "sd": 120.8
+    },
+    "cam_return_start_after_result/cards5": {
+     "n": 6,
+     "min": 1528.0,
+     "p10": 1574.0,
+     "median": 1811.5,
+     "p90": 1926.5,
+     "max": 1999.0,
+     "mean": 1770.7,
+     "sd": 154.9
+    },
+    "cam_return_start_after_result/cards6": {
+     "n": 6,
+     "min": 1610.0,
+     "p10": 1668.0,
+     "median": 1885.5,
+     "p90": 1953.5,
+     "max": 2014.0,
+     "mean": 1835.7,
+     "sd": 131.1
+    },
+    "cam_return_start_after_result/matched": {
+     "n": 6,
+     "min": 1809.0,
+     "p10": 1831.5,
+     "median": 1885.0,
+     "p90": 1953.5,
+     "max": 2014.0,
+     "mean": 1890.0,
+     "sd": 62.4
+    },
+    "cam_return_start_after_result/unmatched": {
+     "n": 17,
+     "min": 1528.0,
+     "p10": 1616.0,
+     "median": 1811.0,
+     "p90": 1973.8,
+     "max": 2197.0,
+     "mean": 1812.5,
+     "sd": 151.9
+    },
+    "banner_hold/all": {
+     "n": 24,
+     "min": 1953.0,
+     "p10": 2214.7,
+     "median": 2464.0,
+     "p90": 2703.5,
+     "max": 2837.0,
+     "mean": 2456.2,
+     "sd": 215.3
+    },
+    "banner_hold/cards4": {
+     "n": 11,
+     "min": 2277.0,
+     "p10": 2284.0,
+     "median": 2551.0,
+     "p90": 2821.0,
+     "max": 2837.0,
+     "mean": 2563.9,
+     "sd": 182.8
+    },
+    "banner_hold/cards5": {
+     "n": 6,
+     "min": 1953.0,
+     "p10": 2070.5,
+     "median": 2385.5,
+     "p90": 2571.0,
+     "max": 2605.0,
+     "mean": 2342.3,
+     "sd": 224.1
+    },
+    "banner_hold/cards6": {
+     "n": 6,
+     "min": 2027.0,
+     "p10": 2190.5,
+     "median": 2397.5,
+     "p90": 2530.0,
+     "max": 2644.0,
+     "mean": 2372.7,
+     "sd": 181.1
+    },
+    "banner_hold/matched": {
+     "n": 6,
+     "min": 2298.0,
+     "p10": 2352.5,
+     "median": 2463.0,
+     "p90": 2590.5,
+     "max": 2644.0,
+     "mean": 2468.7,
+     "sd": 110.2
+    },
+    "banner_hold/unmatched": {
+     "n": 17,
+     "min": 1953.0,
+     "p10": 2123.6,
+     "median": 2473.0,
+     "p90": 2765.8,
+     "max": 2837.0,
+     "mean": 2451.8,
+     "sd": 247.2
+    },
+    "cam_win_start_after_result/all": {
+     "n": 24,
+     "min": -2644.0,
+     "p10": -2296.7,
+     "median": -1074.0,
+     "p90": -93.0,
+     "max": -66.0,
+     "mean": -1060.0,
+     "sd": 898.3
+    },
+    "cam_return_duration/all": {
+     "n": 24,
+     "min": 1445.0,
+     "p10": 1525.2,
+     "median": 1589.0,
+     "p90": 1709.6,
+     "max": 1811.0,
+     "mean": 1601.9,
+     "sd": 76.6
+    },
+    "rebet_label_after_result/all": {
+     "n": 24,
+     "min": 3102.0,
+     "p10": 3235.4,
+     "median": 3416.5,
+     "p90": 3590.4,
+     "max": 3786.0,
+     "mean": 3428.4,
+     "sd": 156.5
+    },
+    "hud_in_after_result/all": {
+     "n": 24,
+     "min": 3288.0,
+     "p10": 3451.4,
+     "median": 3615.0,
+     "p90": 4064.2,
+     "max": 4362.0,
+     "mean": 3678.9,
+     "sd": 248.7
+    },
+    "bets_open_after_result/all": {
+     "n": 24,
+     "min": 3437.0,
+     "p10": 3591.2,
+     "median": 3775.0,
+     "p90": 4178.1,
+     "max": 4362.0,
+     "mean": 3832.5,
+     "sd": 227.4
+    },
+    "bets_open_after_result/cards4": {
+     "n": 11,
+     "min": 3719.0,
+     "p10": 3730.0,
+     "median": 3837.0,
+     "p90": 4221.0,
+     "max": 4362.0,
+     "mean": 3907.6,
+     "sd": 220.8
+    },
+    "bets_open_after_result/cards5": {
+     "n": 6,
+     "min": 3437.0,
+     "p10": 3501.5,
+     "median": 3730.5,
+     "p90": 4049.0,
+     "max": 4179.0,
+     "mean": 3760.3,
+     "sd": 244.1
+    },
+    "bets_open_after_result/cards6": {
+     "n": 6,
+     "min": 3539.0,
+     "p10": 3596.0,
+     "median": 3765.0,
+     "p90": 4031.0,
+     "max": 4111.0,
+     "mean": 3797.3,
+     "sd": 188.3
+    },
+    "bets_open_after_result/matched": {
+     "n": 6,
+     "min": 3650.0,
+     "p10": 3696.0,
+     "median": 3799.5,
+     "p90": 4156.5,
+     "max": 4362.0,
+     "mean": 3884.0,
+     "sd": 231.8
+    },
+    "bets_open_after_result/unmatched": {
+     "n": 17,
+     "min": 3437.0,
+     "p10": 3555.2,
+     "median": 3762.0,
+     "p90": 4177.2,
+     "max": 4221.0,
+     "mean": 3825.1,
+     "sd": 226.0
+    },
+    "hud_in_duration/all": {
+     "n": 24,
+     "min": 0.0,
+     "p10": 0.0,
+     "median": 148.5,
+     "p90": 273.5,
+     "max": 479.0,
+     "mean": 153.6,
+     "sd": 120.3
+    },
+    "cycle/all": {
+     "n": 24,
+     "min": 9849.0,
+     "p10": 10426.6,
+     "median": 12253.5,
+     "p90": 13831.1,
+     "max": 15122.0,
+     "mean": 12165.1,
+     "sd": 1324.7
+    },
+    "cycle/cards4": {
+     "n": 11,
+     "min": 9849.0,
+     "p10": 10205.0,
+     "median": 11211.0,
+     "p90": 12299.0,
+     "max": 12743.0,
+     "mean": 11180.8,
+     "sd": 851.4
+    },
+    "cycle/cards5": {
+     "n": 6,
+     "min": 11190.0,
+     "p10": 11530.0,
+     "median": 12896.5,
+     "p90": 13823.0,
+     "max": 13841.0,
+     "mean": 12749.8,
+     "sd": 978.3
+    },
+    "cycle/cards6": {
+     "n": 6,
+     "min": 12208.0,
+     "p10": 12261.0,
+     "median": 13139.0,
+     "p90": 14655.5,
+     "max": 15122.0,
+     "mean": 13351.8,
+     "sd": 1095.9
+    },
+    "cycle/lightning2": {
+     "n": 5,
+     "min": 9849.0,
+     "p10": 10327.0,
+     "median": 11190.0,
+     "p90": 12271.6,
+     "max": 12314.0,
+     "mean": 11321.0,
+     "sd": 898.2
+    },
+    "cycle/lightning3": {
+     "n": 5,
+     "min": 10205.0,
+     "p10": 10607.4,
+     "median": 11667.0,
+     "p90": 12127.4,
+     "max": 12299.0,
+     "mean": 11450.4,
+     "sd": 714.3
+    },
+    "cycle/lightning4": {
+     "n": 8,
+     "min": 10345.0,
+     "p10": 10535.4,
+     "median": 12030.5,
+     "p90": 13061.6,
+     "max": 13805.0,
+     "mean": 11919.1,
+     "sd": 1079.8
+    },
+    "cycle/lightning5": {
+     "n": 5,
+     "min": 12590.0,
+     "p10": 12835.2,
+     "median": 13841.0,
+     "p90": 14748.8,
+     "max": 15122.0,
+     "mean": 13789.0,
+     "sd": 862.6
+    },
+    "cycle/matched": {
+     "n": 6,
+     "min": 12314.0,
+     "p10": 12528.5,
+     "median": 13504.0,
+     "p90": 14655.5,
+     "max": 15122.0,
+     "mean": 13562.7,
+     "sd": 934.8
+    },
+    "cycle/unmatched": {
+     "n": 17,
+     "min": 9849.0,
+     "p10": 10289.0,
+     "median": 11667.0,
+     "p90": 13077.2,
+     "max": 13841.0,
+     "mean": 11660.2,
+     "sd": 1105.7
+    }
+   }
+  }
+ }
+}

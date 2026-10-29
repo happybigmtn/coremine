@@ -1,0 +1,29 @@
+{
+  "name": "coremine-solana-r2",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22.12"
+  },
+  "dependencies": {
+    "@anchor-lang/core": "2.0.0-rc.2",
+    "@noble/hashes": "2.4.0",
+    "@solana-program/compute-budget": "0.18.0",
+    "@solana-program/token": "0.16.1",
+    "@solana/kit": "8.3.0",
+    "@solana/sysvars": "8.3.0"
+  },
+  "devDependencies": {
+    "@types/node": "26.6.5",
+    "tsx": "4.23.15",
+    "typescript": "7.0.2"
+  },
+  "overrides": {
+    "toml": "4.2.0"
+  },
+  "scripts": {
+    "check": "tsc --noEmit",
+    "worker": "node --import tsx client/worker.ts"
+  }
+}

@@ -1,0 +1,125 @@
+{
+  "id": "normal-roster-reconciled-v4",
+  "mode": "normal-demo",
+  "fresh_launch": true,
+  "scene_reference": "normal-core-seven-v3/seven-place.png; reacquire bounds for every action; numeric spots use number center; every named target requires its own outbound chip receipt and exact debit",
+  "actions": [
+    {
+      "id": "scene-loaded",
+      "kind": "wait_for",
+      "selector": "[data-role=\"loading-screen\"]",
+      "state": "hidden",
+      "timeout_ms": 45000,
+      "rea": false
+    },
+    {
+      "id": "table-hover",
+      "kind": "hover",
+      "x": 0.45,
+      "y": 0.78,
+      "ms": 500,
+      "capture": false,
+      "rea": false
+    },
+    {
+      "id": "table-ready",
+      "kind": "wait_state",
+      "condition": "chips-visible",
+      "rea": false
+    },
+    {
+      "id": "menu",
+      "kind": "click",
+      "selector": "[data-role=\"craps-menu-button\"]",
+      "rea": false
+    },
+    {
+      "id": "comeout-working",
+      "kind": "click",
+      "selector": "[data-role=\"craps-menu-turn-off-bets-on-come-out-roll\"]",
+      "rea": false
+    },
+    {
+      "id": "menu-close",
+      "kind": "click",
+      "selector": "[data-role=\"close-craps-menu-button\"]",
+      "rea": false
+    },
+    {
+      "id": "win.4-hover",
+      "kind": "hover",
+      "x": 0.292,
+      "y": 0.375,
+      "ms": 3500,
+      "capture": true,
+      "rea": false
+    },
+    {
+      "id": "win.4-place",
+      "kind": "canvas",
+      "x": 0.292,
+      "y": 0.375,
+      "target_id": "craps.win.4",
+      "network_target": "Win4",
+      "target_amount": 0.5,
+      "expected_total": 0.5,
+      "expect_total_delta": 0.5,
+      "rea": false
+    },
+    {
+      "id": "win.5-hover",
+      "kind": "hover",
+      "x": 0.348,
+      "y": 0.375,
+      "ms": 250,
+      "capture": false,
+      "rea": false
+    },
+    {
+      "id": "win.5-place",
+      "kind": "canvas",
+      "x": 0.348,
+      "y": 0.375,
+      "target_id": "craps.win.5",
+      "network_target": "Win5",
+      "target_amount": 0.5,
+      "expected_total": 1.0,
+      "expect_total_delta": 0.5,
+      "rea": false
+    },
+    {
+      "id": "book-rea-anchor",
+      "kind": "wait_state",
+      "condition": "roll-ready"
+    },
+    {
+      "id": "submit",
+      "kind": "roll",
+      "rea": false
+    },
+    {
+      "id": "fresh-result",
+      "kind": "wait_state",
+      "condition": "fresh-round",
+      "rea": false
+    },
+    {
+      "id": "betting-restored",
+      "kind": "wait_state",
+      "condition": "chips-visible",
+      "timeout_ms": 45000,
+      "rea": false
+    },
+    {
+      "id": "final-rea-anchor",
+      "kind": "wait_state",
+      "condition": "roll-ready",
+      "timeout_ms": 45000
+    }
+  ],
+  "initial_rea": false,
+  "viewport": {
+    "width": 941,
+    "height": 1063
+  }
+}

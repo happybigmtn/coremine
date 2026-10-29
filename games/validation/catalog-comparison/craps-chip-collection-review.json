@@ -1,0 +1,40 @@
+{
+  "reviewer": "adversarial",
+  "review_method": "Primary self-review; no independent agent qualification",
+  "depth": "deep: all four techniques, >200 changed production lines",
+  "binary_sha256": "d3067728976cee1eff2da2b159fc20f42f8618f43473c7a1525bd51a6b6ef1d0",
+  "findings": [],
+  "resolved_findings": [
+    {
+      "scenario": "Compact return flight crosses the explanation and overwrites footer text",
+      "resolution": "Collection destination stays inside the table; caption and chip lane are separate; shared footer reserves host shortcuts",
+      "evidence": "tests/craps_settlement_motion.rs; actual normal/reduced/resize/skip captures; v2 red and v4 rendered predecessor retained"
+    },
+    {
+      "scenario": "Background style replaces the intended payout foreground",
+      "resolution": "Explicit foreground/background style; actual SGR green return, fading loss and red net are checked",
+      "evidence": "native-color-readback.json:35actual frame readbacks"
+    },
+    {
+      "scenario": "Resize adds a rendered snapshot and breaks raw/rendered index equality",
+      "resolution": "Queued raw writes and resize dispatches are associated through the original event journal; completed draws require a trailing native end marker",
+      "evidence": "draw_boundaries.py; installed TerminalRenderer.js and ProcessCaptureJournal.js; research/evidence/terminal/craps-chip-collection-v4/resize-projection-failure.log"
+    },
+    {
+      "scenario": "Finite comparison declares Exit but omits the other lifecycle observation",
+      "resolution": "Quiescence included; identical schedule-field policy applied to lifecycle predicates",
+      "evidence": "Two actual REA6.2 compare_process_captures records; equivalent finite input/exit/quiescence traces; failed specifications retained"
+    }
+  ],
+  "residual_risks": [
+    "Exact source camera, dice impact, Field-region flash and animation cadence remain open",
+    "Compact pages animate visible origins only; endpoint sprites can coalesce; aggregate return and per-leg receipt remain authoritative",
+    "Generic odds, pushes and retention motion probes are synthetic; they do not establish unseen source branches",
+    "REA executable digest is a prelaunch sample, not atomic OS image attestation"
+  ],
+  "testing_gaps": [
+    "No full eleven-game visual/payout equivalence claim",
+    "No new ordinary browser outcome in this increment",
+    "No PaperRNG/production integration"
+  ]
+}

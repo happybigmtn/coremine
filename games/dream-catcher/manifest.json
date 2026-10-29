@@ -1,0 +1,47 @@
+{
+  "schema_version": 1,
+  "game_id": "dream-catcher",
+  "title": "First Person Dream Catcher",
+  "entry_url": "https://games.evolution.com/first-person/first-person-dream-catcher/",
+  "variants": [
+    {
+      "variant_id": "dream-catcher.USD.2.20261009.082918-f83523c3",
+      "capture": "partial: ordinaryall6 placements+fresh2 mixedsettlement/restoredbetting; continuousNormalframes; multiplierordinarybranchesopen",
+      "specification": "partial evidence-linked capbasis/advancedgaps",
+      "terminal": "implemented bounded client; ordinary fixture-bound native tests linked in coverage/public-projections; full fidelity partial; exact candidate and PTY/process admission in ../validation/index.json",
+      "engine_integration": "not-started",
+      "roster_state": "all6 independentlyplaced; allwin/lossoutcomes+multiplierchainsstillopen",
+      "chip_cents": [
+        10,
+        50,
+        100,
+        500,
+        2500,
+        10000,
+        50000
+      ],
+      "cap_basis": "provisional profitcap20000x/winnerstake andUSD500k; exact servercapbasisunresolved"
+    }
+  ],
+  "coverage_inheritance": "none; configuration and variant require independent witnesses",
+  "scope_reference": "../../REA.md",
+  "current_reference_variant": {
+    "variant_id": "dream-catcher.USD.a67f6798",
+    "source_build": "rngmoneywh.horizon.a67f6798.js",
+    "source_sha256": "31809c388750626c83022a4fec5b5434def4e62749e368e1bf2e52616cd148a6",
+    "coverage": "coverage-a67f6798.json",
+    "verified_cases": 24,
+    "required_cases": 109,
+    "open_cases": 85,
+    "ordinary_rounds": 7,
+    "ordinary_multiplier_rounds": 1,
+    "coverage_inheritance": "none",
+    "candidate_binding": {
+      "binary_sha256": "9bc27fbcc045a7fd5a4d2ff812b36994aafc0f4f09c62bf018d1d07124d98d37",
+      "source_and_tests_digest": "d621e1782cbfdf95fd4e61f47eec11f40c385be22e8c29e38945e27a2997c7af",
+      "validation": "../validation/index.json",
+      "scope": "named literal behavioral slices only; visual fidelity failed/open",
+      "visual_review": "../../docs/visual-parity-run.md"
+    }
+  }
+}

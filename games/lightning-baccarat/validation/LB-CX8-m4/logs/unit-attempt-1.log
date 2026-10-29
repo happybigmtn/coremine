@@ -1,0 +1,38 @@
+npm notice run edge-web@0.1.0 npx
+npm notice run 'vitest' run --project unit --maxWorkers=4 src/games/lightning-baccarat
+(!) Your Vite config uses features that are unsupported by `configLoader: 'native'`, which is planned to become the default in a future major version of Vite:
+  - import "./journeys/wait" without a file extension (vite.config.ts:2:25). Add the file extension
+Set `VITE_CONFIG_NATIVE_IGNORE_WARNING=true` to suppress this warning.
+
+ RUN  v5.0.5 /home/r/fleet-m4/lightning-baccarat/wt/web
+
+ ❯ |unit| src/games/lightning-baccarat/notes-panel.test.tsx (7 tests | 1 failed) 96ms
+   ❯ the table notes over the felt (5)
+     × closes on Esc and on e pressed inside, and the key stays out of the table 24ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |unit| src/games/lightning-baccarat/notes-panel.test.tsx > the table notes over the felt > closes on Esc and on e pressed inside, and the key stays out of the table
+AssertionError: e: expected true to be false // Object.is equality
+
+- Expected
++ Received
+
+- false
++ true
+
+ ❯ src/games/lightning-baccarat/notes-panel.test.tsx:127:36
+    125|       });
+    126|       document.removeEventListener('keydown', listen);
+    127|       expect(notesOpen.value, key).toBe(false);
+       |                                    ^
+    128|       expect(heard, key).toBe(false);
+    129|       expect(panel(root), key).toBeNull();
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed | 26 passed (27)
+      Tests  1 failed | 199 passed (200)
+   Start at  00:04:57
+   Duration  2.76s (tests 44%, environment 29%, transform 15%, import 11%, worker 1%)

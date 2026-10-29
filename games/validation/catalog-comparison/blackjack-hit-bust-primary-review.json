@@ -1,0 +1,54 @@
+{
+  "reviewer": "adversarial",
+  "authority": "Primary self-review; not independent successor qualification",
+  "depth": "deep: game accounting/capture boundary plus >200 total source/test lines",
+  "findings": [],
+  "residual_risks": [
+    "Source native timings/camera/card physics/audio are not recovered or parity-certified",
+    "One source build/seat/book/Hit-bust only; historical original build coverage is separate",
+    "Supplied opening Cash Out quote is observed but not accepted; no pricing/general eligibility authority",
+    "Passive captured responses/private recorded cards are trusted local fixture inputs, not authenticated production authority",
+    "Raw source/event identity reconciliation is primary; no independent successor review",
+    "Executing-image hashing remains non-atomic"
+  ],
+  "testing_gaps": [
+    "SafeHit/Hit21, Split families, multiple hands/sides, quote changes, source Rebet operation and other configurations remain open"
+  ],
+  "tested_attacks": [
+    "Change Main receipt kind/principal or omit literal row \u2192 schema4 refuses",
+    "Change KS suit while explicit queue unchanged \u2192 refuses despite equal total",
+    "Wrong extra debit/after-decision balance/extra decisions/dealer draws \u2192 refuses",
+    "Wrong runtime wallet refuses before consuming opening; correct wallet then replay succeeds",
+    "Alternate Cash Out/Stand cannot consume next recorded Hit or pay anything",
+    "Future KS/private hole do not expose BUST or public hole before their gates",
+    "Held confirmation/busy repeated Hit/settlement skip cannot duplicate principal/result/history",
+    "Finite replay refuses subsequent outcome; local reserve is refundable",
+    "Card-local new face cue preserves exposed old glyph colors and expires; active-cue resize preserves public state while cancelling effect"
+  ],
+  "resolved_findings": [
+    {
+      "predecessor": "blackjack-hit-bust-v1",
+      "finding": "Wide overlapping tiles hide a previously public10\u2666 suit afterKS arrives",
+      "resolution": "Shared card labels when complete tiles do not fit; actual final normal/reduced64/132frames require all three full faces",
+      "evidence": {
+        "private_path": "research/evidence/terminal/blackjack-hit-bust-v1/failed-wide-public-face-readback.json",
+        "sha256": "d545af5f7b53d5d2539da94ee64f4c3ced2069fb3bf22d1b63a7a955a092f830"
+      }
+    }
+  ],
+  "validation": {
+    "tests": 197,
+    "processes": 96,
+    "rendered": 720,
+    "pty": 48,
+    "guarded_inputs": 228,
+    "binary_sha256": "d82cecab3244fb4e3b9ad45d6ceface490ac2a888979b5cd59846df4060df1b2",
+    "input_digest": "fed4a4b95932c943f2eac272a741a0612655509a2c3032db24a9234e5f8f733a",
+    "color_readback": {
+      "private_path": "research/evidence/terminal/blackjack-hit-bust-v2/native-card-color-readback.json",
+      "sha256": "93f901460ecb3b01558aa884980f521080b9306d55b5ff7f965d7796a9008079",
+      "witnesses": 4
+    },
+    "predecessor_inputs_unchanged": 133
+  }
+}

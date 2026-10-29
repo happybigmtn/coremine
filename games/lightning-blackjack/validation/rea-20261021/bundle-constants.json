@@ -1,0 +1,409 @@
+{
+ "schema_version": 1,
+ "campaign": "games-local REA Lightning Blackjack 2026-10-21",
+ "source": {
+  "bundle": "rngblackja.lightning.b4421311.js",
+  "bundle_sha256": "a6ed7ce4de572c3a667b2c80577394b50fa55ec7a9e44703dbbae9c90145207a",
+  "commons": "commons.rng.c32885cc.js",
+  "commons_sha256": "b249e4d171862dab8a117db22da50c49ff9bae17098ff6ecda78ec60735e370c",
+  "sound_config": "ecasOptions.json (evo-blackjack-lightning-rng, sound package version 6.3.1)",
+  "sound_config_sha256": "443fe055f2e33f953669d73bb1f6d8d22ab47b0f395f2fa4648f18c185a4e3a7",
+  "rea_evidence": "analyze_javascript_application ev_e02f427800a24094755bcb38c4fc49ace6c6b22938cebe35d273a23e4f404d2a (summary view ev_b06613f5d4c17df842007301204f31fb59d4392e74f36c3584e1c25be11e1c2e): 399 modules, 260,121 AST nodes, no parse failures",
+  "note": "Values are literals read from the shipped bundle (module text, located with REA and a context search over the private copy). They are measurements of the reference, recorded so EDGE can test against them; no code, asset or name is reused."
+ },
+ "units": "angles in degrees, distances in scene units (metres of the reference's table model), durations in ms",
+ "playback": {
+  "speed_modes_in_code": [
+   "fast",
+   "normal"
+  ],
+  "offered_by_this_table": [
+   "normal"
+  ],
+  "enabled_by": "served config key speed_mode (absent for table rngbjlightning01, so the settings show no Game speed control and the help has no Speed Mode chapter)",
+  "fast_rule": "every duration below halves at Fast, except the waits marked fast_skipped (skipped entirely) and the dealer-peek message (2000 -> 1000)"
+ },
+ "camera": {
+  "type": "arc-rotate camera (alpha around the vertical axis, beta from the vertical, radius from the target); FOV vertical",
+  "easing": "SineEase, ease-out, for every pose-to-pose move; waypoint tours use SineEase in and out",
+  "desktop_poses": {
+   "betting": {
+    "target": [
+     0,
+     0.5,
+     0.24
+    ],
+    "alpha": 270,
+    "beta": 43,
+    "radius": 3.21,
+    "fov": 22.3,
+    "also_used_for": [
+     "dealing (no move)",
+     "insurance (no move)"
+    ]
+   },
+   "seat_decision": {
+    "target": [
+     0,
+     0.45,
+     0.6
+    ],
+    "alpha": 270,
+    "beta": 53,
+    "radius": 2.93,
+    "fov": 28.4,
+    "note": "Lightning only; frames the multiplier plaques above the table"
+   },
+   "dealer_reveal": {
+    "target": [
+     0,
+     0.4,
+     0.24
+    ],
+    "alpha": 270,
+    "beta": 30,
+    "radius": 2.5,
+    "fov": 22.3
+   },
+   "payout": {
+    "same_as": "seat_decision"
+   },
+   "lightning_go_live_intro": {
+    "target": [
+     0,
+     1.3,
+     -0.23
+    ],
+    "alpha": 270,
+    "beta": 90,
+    "radius": 0.4,
+    "fov": 45.8,
+    "note": "fov 0.8 rad"
+   }
+  },
+  "desktop_moves": [
+   {
+    "from": "betting",
+    "to": "seat_decision",
+    "trigger": "first decision (FlyToSeatDesktop)",
+    "duration": 1000
+   },
+   {
+    "from": "seat_decision",
+    "to": "dealer_reveal",
+    "trigger": "after the last decision + 1000 ms wait (FlyToDealerDesktop)",
+    "duration": 1000
+   },
+   {
+    "from": "dealer_reveal",
+    "to": "payout",
+    "trigger": "after the dealer's last card (FlyToPayoutDesktop)",
+    "duration": 1250
+   },
+   {
+    "from": "payout",
+    "to": "betting",
+    "trigger": "after cards are collected and any lightning strike (FlyToBettingDesktop)",
+    "duration": 1250
+   },
+   {
+    "from": "betting",
+    "to": "dealing",
+    "trigger": "DEAL",
+    "duration": 0,
+    "note": "desktop sets the target without moving"
+   }
+  ],
+  "intro_tour_lightning": {
+   "duration": 4500,
+   "note": "fly-in from a high pose to betting on first load"
+  },
+  "idle_tour": {
+   "lightning_duration_s": 71,
+   "standard_duration_s": 158,
+   "starts_after_idle_ms": 15000,
+   "note": "looping waypoint tour of the room in betting; the idle manager is built with 15000 ms (read from code, the tour itself was not observed: the driver never idled that long)"
+  },
+  "phone_portrait_poses": {
+   "betting": {
+    "target": [
+     "seat.x",
+     -0.8,
+     "seat.z"
+    ],
+    "beta": 18,
+    "radius": 3.27,
+    "fov": 45.8
+   },
+   "seat_decision_lightning": {
+    "target": [
+     0,
+     0.3,
+     0.32
+    ],
+    "alpha": 270,
+    "beta": 41.8,
+    "radius": 1.742,
+    "fov": 68.8,
+    "note": "beta 0.729 rad, fov 1.2 rad"
+   },
+   "dealer_and_payout_lightning_normal": "seat_decision_lightning for payout; dealer pose by seat layout (one seat: target (x,-0.8,z), beta 18, radius 3.27)",
+   "moves": {
+    "betting_to_dealing": 800,
+    "dealing_insurance_or_seat_to_seat": 1000,
+    "to_dealer": 1250,
+    "dealer_to_payout": 1250,
+    "payout_to_betting": 1250
+   }
+  },
+  "phone_landscape_poses": {
+   "betting": {
+    "target": [
+     0,
+     -0.2,
+     "z"
+    ],
+    "alpha": 270,
+    "beta": 35,
+    "radius": 2.1,
+    "fov": 45.8
+   },
+   "dealing": {
+    "target": [
+     0,
+     0.5,
+     0.04
+    ],
+    "alpha": 270,
+    "beta": 30,
+    "radius": 1.6,
+    "fov": 45.8
+   },
+   "insurance": {
+    "target": [
+     0,
+     0.15,
+     0.15
+    ],
+    "alpha": 270,
+    "beta": 33.8,
+    "radius": 1.9,
+    "fov": 45.8
+   },
+   "seat_dealer_payout_lightning": {
+    "target": [
+     0,
+     0.55,
+     0.34
+    ],
+    "alpha": 270,
+    "beta": 55,
+    "radius": 2.5,
+    "fov": 30,
+    "note": "used for seat and payout; dealer uses it too except at Normal speed, where the dealing pose is used"
+   },
+   "moves": {
+    "dealing_insurance_to": 1250,
+    "seat_moves": 1000
+   }
+  }
+ },
+ "cards": {
+  "deal_order": [
+   "player card 1",
+   "dealer up card",
+   "player card 2",
+   "dealer hole card (face down)"
+  ],
+  "serial": "each card waits for the previous card's landing (CardHasDealt) before it leaves the shoe",
+  "shoe_nudge": 50,
+  "player_card_flight": "distance(shoe, hand slot) / 2.5 s, rotation EaseInOut ExponentialEase(2), position on a curved path",
+  "dealer_card_flight": "1.2 x distance / 2.5 s (face-down hole card: straight move)",
+  "sounds": {
+   "on_launch": "moveCardToHand",
+   "on_landing": "cardFlip"
+  },
+  "hole_card_reveal": {
+   "steps_ms": [
+    150,
+    150,
+    50
+   ],
+   "total": 350,
+   "sound": "cardFlip"
+  },
+  "split": {
+   "lift_ms": 50,
+   "place_ms": 140
+  },
+  "collect": {
+   "per_card_ms": 350,
+   "random_start_delay_ms": [
+    0,
+    500
+   ],
+   "stack_flip_ms": 400,
+   "move_to_discard_ms": 600,
+   "dispose_after_ms": 500,
+   "wait_after_ms": 500,
+   "sound": "playCollectCardsSound (the cue name behind it was not traced)"
+  },
+  "hand_slot_offsets": "player cards fan by (0.021, 0.001, 0.021) per card, phone cards scaled 1.15; dealer cards spread 0.07 then 0.021 per card"
+ },
+ "round_waits": {
+  "dealer_peek_message": {
+   "text_role": "DEALER HAS BLACKJACK / DEALER DOES NOT HAVE BLACKJACK",
+   "ms": 2000,
+   "fast": 1000,
+   "when": "dealer up card is an Ace (insurance path) and the peek result is known"
+  },
+  "after_last_decision": {
+   "ms": 1000,
+   "fast_skipped": true
+  },
+  "after_hole_reveal_before_draws": {
+   "ms": 500,
+   "fast_skipped": true
+  },
+  "even_money_hold": {
+   "ms": 1000,
+   "fast": 500
+  },
+  "after_chip_payouts": {
+   "ms": 700,
+   "fast": 60,
+   "when": "any payout"
+  },
+  "before_collect": 1000,
+  "winning_lightning_strike": {
+   "ms": 1500,
+   "fast": 750,
+   "when": "a win while a multiplier plaque is lit; the strike runs from the lit plaque to the bet spot, sound lightningMultiplierSound"
+  },
+  "auto_decision_after_s": 1200,
+  "auto_decision": "Stand (help: disconnection policy; served autoResolveWaitSeconds 1200)"
+ },
+ "lightning": {
+  "multiplier_values": [
+   2,
+   3,
+   4,
+   5,
+   6,
+   8,
+   10,
+   12,
+   15,
+   20,
+   25
+  ],
+  "plaques": [
+   "4-17 (\"17 and below\")",
+   "18",
+   "19",
+   "20",
+   "21",
+   "BJ"
+  ],
+  "offer": "server sends nextMultipliers (six values, one per plaque) in Game; the plaques rise (ShowTombstones) at the start of the deal",
+  "highlight": "the plaque matching the player's current best total is lit (HighlightTombstone) as cards land; on Resolved the winning plaque's value becomes the carried multiplier (MultiplierReceived)",
+  "help_ranges": {
+   "winning_hand": "2x-15x",
+   "blackjack": "6x-25x"
+  },
+  "fee": "100% of the initial Main stake, automatic; no fee on Double or Split",
+  "qualification": "the next round's multiplier covers the Main stake up to the paid fee of the qualifying round (LightningMain), the excess is an ordinary Main",
+  "carry": "kept up to 180 days if the player leaves; lost on push or when insurance is taken",
+  "bet_spot_label": "FEE 100% when empty, FEE $<amount> once a stake is placed; a carried multiplier shows on the bet spot"
+ },
+ "sounds": {
+  "buses": [
+   "master",
+   "effects",
+   "music",
+   "voice"
+  ],
+  "music": {
+   "buffer": "LBJ_MusicLoop2025",
+   "seconds": 128.0,
+   "loop": true,
+   "gain_db": -9.0
+  },
+  "voice": {
+   "cues": [
+    "placeBetsVoice",
+    "betsRejectedVoice",
+    "youWinVoice",
+    "language_<lang>"
+   ],
+   "gain_db": -4.0,
+   "detune_cents": [
+    -40,
+    30
+   ],
+   "stealer": "one voice at a time, kill oldest, 100 ms fade"
+  },
+  "effects_seconds": {
+   "cardFlip": 0.081,
+   "moveCardToHand": 0.248,
+   "hit": 0.47,
+   "stand": 0.078,
+   "double": 0.24,
+   "split": 0.287,
+   "chipStack": 0.258,
+   "chipWin": 0.936,
+   "landingChips": 0.701,
+   "lightning": 2.478,
+   "winBJ": 2.052,
+   "youWin": 1.863,
+   "betOnAll": 0.994,
+   "sixCardCharlie": 1.983,
+   "tap": 0.052,
+   "clickUIButton": 0.24,
+   "clickingFail": 1.203,
+   "openPopup": 1.829,
+   "placeChip": 0.391,
+   "repeatDouble": 0.701,
+   "selectChip": 0.235,
+   "chipstack": 0.936,
+   "timerTick": 0.681,
+   "undo": 0.264,
+   "startAutoPlay": 1.593
+  },
+  "debounce": "most UI cues pass a Debounce stealer: 16 voices, at least 30 ms apart",
+  "triggers_from_code": {
+   "moveCardToHand": "a card leaves the shoe",
+   "cardFlip": "a card lands, the hole card turns",
+   "hit/stand/double/split": "the decision press",
+   "lightningMultiplierSound": "the winning lightning strike starts",
+   "youWinVoice": "a winning result (voice on)",
+   "youWin": "a winning result when the voice-over is disabled",
+   "chipstack": "a losing hand's chips are taken",
+   "placeBetsVoice": "betting opens",
+   "betsRejectedVoice": "a rejected bet"
+  },
+  "effects_seconds_basis": "sound atlas length field / 48 kHz (the files are 48 kHz, '48kb' in their names)"
+ },
+ "chips": {
+  "served_chip_amounts": [
+   1,
+   2,
+   5,
+   25,
+   100,
+   500,
+   1000,
+   5000
+  ],
+  "rail_desktop": [
+   1,
+   2,
+   5,
+   25,
+   100,
+   500
+  ],
+  "default_chip": 1,
+  "enabled_rule_observed": "a chip is enabled only while balance covers chip + 100% fee; at $1,000 the $500 chip is disabled; hovering a disabled chip shows 'Balance too low'; when the selected chip becomes unaffordable the selection drops to the largest affordable chip"
+ }
+}

@@ -1,0 +1,80 @@
+{
+  "schema_version": 1,
+  "what": "Values the shipped reference build states (read from the captured bundle and scene descriptors, never copied into the product). Observed values are in cadence-bands.json; where both exist the README compares them.",
+  "reference_build": {
+    "capture_date": "2026-10-21",
+    "entry_url": "https://games.evolution.com/first-person/first-person-baccarat/",
+    "game_bundle": {"file": "rngbaccara.regular.35bde5e5.js", "bytes": 849334, "sha256": "81d81ac788a8525af3f8a074bf4aa08f885e214d6484d0bb78ae335e7eb68201"},
+    "commons": {"file": "commons.rng.c32885cc.js", "sha256": "b249e4d171862dab8a117db22da50c49ff9bae17098ff6ecda78ec60735e370c"},
+    "scene_config_chunk": {"file": "542.2a74d939.js", "sha256": "a4a4c15302e08d44a516369a65f70fe4ec0fdbca7955021e6904b418db81ed10"},
+    "sound_config": {"file": "ecasOptions.json", "sha256": "2226c24e8173c888811740128a186e87b524a23debac64952ce1b652cd5b9eb7"},
+    "differs_from_earlier_pack_builds": ["rngbaccara.regular.f73e7557.js", "rngbaccara.regular.52e67a61.js", "rngbaccara.regular.2a68c59a.js"]
+  },
+  "playback_rate": {
+    "player_control": "none: Settings > General holds only 'Show all side bets'; the round grammar passes SpeedMode: false to the shared HUD (module of the round handler UO)",
+    "server_setting": "game_speed_mode and game_speed_mode_settings_<mode> (two ';'-separated ratios: deal, post-result) come from the served /config; absent in this demo, so both ratios are 1",
+    "ratios": {
+      "standard_paid_hand": {"deal": 1, "post_result": 1, "source": "module 9752: hy(isFree, settings) = isFree ? 2 : settings[0] ?? 1; wH = isFree ? 2 : settings[1] ?? 1"},
+      "free_hand": {"deal": 2, "post_result": 2, "cards": "dealt face up (dealOpenCard), no separate flip", "source": "modules 9752 and 7210"},
+      "free_hand_hidden": {"deal": 2, "post_result": 2, "cards": "dealt face down, never opened (FreeHidden: result without cards)", "source": "modules 9752 and 4152"}
+    },
+    "skip_animations": "config skipAnimations absent: false"
+  },
+  "round_choreography": {
+    "standard_desktop": ["flyToDeal (not awaited)", "deal P1 back", "deal B1 back", "deal P2 back", "deal B2 back", "phase Revealing", "open P1", "open P2", "open B1", "open B2", "deal P3 back (if any)", "deal B3 back (if any)", "open P3", "open B3", "result: winner banner, payout, highlight", "hold 2000 ms / post_result ratio", "fly to betting view and remove cards (in parallel)", "bets open"],
+    "standard_phone": ["await flyToDeal", "deal and open as desktop", "after the four opens: flyToWinView (awaited when no third card)", "third cards as desktop"],
+    "free": ["flyToDeal (not awaited)", "deal-open P1, B1, P2, B2, P3?, B3? face up at ratio 2"],
+    "source": "modules 25751 (standard), 7210 (free), 4152 (free hidden), round handler UO in rngbaccara.regular.35bde5e5.js"
+  },
+  "card_motion_s": {
+    "slide_out_of_shoe": "0.1 / ratio",
+    "flight": "0.5 * distance_m / ratio (x2 for a face-up deal), ease-in, apex +0.08 m at mid-flight",
+    "flip": "0.1 lift (ease-in, +card thickness+0.015 m) + 0.2 settle (ease-out), / ratio",
+    "collect": "each card 0.3 / ratio to the discard pile, 0.05 stagger, then 0.4 / ratio into the holder",
+    "hand_highlight": "emissive 0.7 grey over 0.4 s then back to 0.05 over 1 s",
+    "source": "module 30676 functions b, M, N, n, o and highLightHand"
+  },
+  "camera": {
+    "desktop": {
+      "fov_rad_vertical": 0.5632, "fov_deg_vertical": 32.27, "minZ": 0.4,
+      "poses_relative_to_table_pivot_m": {
+        "betting": {"position": [0, 1.64, -1.32], "target": [0, 0.672, -0.1], "distance": 1.557, "depression_deg": 38.4},
+        "deal": {"position": [-0.00357, 1.69718, -0.8], "target": [-0.0046, 0.672, -0.05], "distance": 1.27, "depression_deg": 53.8},
+        "win": {"same_as": "deal"}
+      },
+      "room_overview": {"target": [-0.007, 0.4423, 2.0858], "alpha_deg": 212.28, "beta_deg": 69.8, "radius": 19.09},
+      "durations_s": {"room_to_table": 5, "table_to_room": 5, "table_to_table": 5, "betting_to_deal": 2, "deal_to_win": 0.8, "deal_or_win_to_betting": 1.5, "idle_to_betting": 0.5, "betting_to_idle_tour": 15},
+      "easing": "CubicEase EASEINOUT (room flights with custom tangents)",
+      "fly_cameras": {"files": ["camerasfly.3f74b11c.babylon", "cameraflya.25d4f5c2.babylon", "cameragoli.48cacbf4.babylon", "cameraidle.806bcbab.babylon"], "fov_rad": 0.5583, "keys": "100 frames at 30 fps (3.33 s) per table fly-in / fly-away"},
+      "source": "542.2a74d939.js (desktopCameraInfo, desktopInitialCamera), createCameraManager in the game bundle"
+    },
+    "phone": {
+      "base_fov_deg": 45,
+      "portrait": {"room_focus_beta_deg": 30, "table_focus_beta_deg": 30, "table_idle_beta_deg": 30, "dealing": {"beta_deg": 10, "target_offset_m": [0, 0, 0.22], "radius_factor": 0.85}, "win": {"beta_deg": 10, "target_offset_m": [0, 0, 0.22], "radius_factor": 0.85}},
+      "landscape": {"room_focus_beta_deg": 48, "table_focus_beta_deg": 48, "dealing": {"beta_deg": 35, "target_offset_m": [0, 0, 0.1]}, "win": {"beta_deg": 35, "target_offset_m": [0, 0, 0.1]}},
+      "alpha_deg": 270,
+      "radius": "fitted at runtime so the table mesh fills the space above the HUD (portrait border 0.09, horizontal scale 0.65; landscape border 0.05, scale 1.5, 2.0 above aspect 2.2)",
+      "durations_s": {"room_to_table": 5, "table_to_dealing": 1, "dealing_to_win": 0.8, "dealing_or_win_to_table": 1.5, "idle_to_table": 0.5, "table_to_idle": 6},
+      "source": "542.2a74d939.js mobileCameraSettings, generateTargets in module 30676"
+    }
+  },
+  "timers_ms": {"screensaver_idle_tour": 20000, "inactivity_pause": 135000, "source": "served /config screenSaverTimeout, idleGameTimeout"},
+  "table_geometry_m": {
+    "felt_height": 0.69,
+    "card_slots": {"P1": [-0.2043, 0.166], "P2": [-0.118, 0.166], "P3": [-0.3055, 0.1509], "B1": [0.1221, 0.166], "B2": [0.208, 0.166], "B3": [0.3093, 0.1509]},
+    "third_cards": "turned 90 degrees, outboard of each hand",
+    "card_pitch": 0.086, "gap_between_hands": 0.24,
+    "card_gather_point": [0, 0.0988], "win_message_anchor": [0, 0.3482],
+    "shoe": {"pos": [0.6964, 0.2474], "yaw_deg": -15.4}, "discard_holder": {"pos": [-0.5887, 0.3926], "yaw_deg": 7.0},
+    "betting_grid": [0, -0.2094], "chip_rail": [0, -0.5108],
+    "source": "table.b63f57a1.babylon mesh positions (x, z on the felt)"
+  },
+  "lighting_and_materials": "almost every surface is an unlit baked texture (StandardMaterial, disableLighting, emissive 1): room, floor, doors, chairs, table rim, shoe; lit: the felt (table_cloth), the PLAYER/BANKER tags and glass (PBR metallic 0, roughness 0, alpha 0.8); one shadow light; image-based environment default.33dd9d1f.env at level 1, rotated 115 degrees; no tone mapping or glow found",
+  "sound_cues_s": {
+    "cards_slideCardFromShoe": 0.133, "cards_cardFlip": 0.418, "cards_cardsInHolder": 0.141, "cards_shoeSlider": 0.722, "cards_deckOutOfShoe": 0.314, "cards_deckInShoe": 0.252, "cards_riffle": 2.73, "cards_moveDeck": 2.059, "cards_moveDeckShort": 1.261, "cards_cutCardInDeck": 0.187, "cards_cutCardOutOfDeck": 0.182, "cards_deckDropOnCloth": 0.133, "cards_deckDropOnDeck": 0.264, "tap": 0.052,
+    "chipstack": 0.936, "clickUIButton": 0.24, "clickingFail": 1.203, "openPopup": 1.829, "placeChip": 0.391, "repeatDouble": 0.701, "selectChip": 0.235, "startAutoPlay": 1.593, "timerTick": 0.681, "undo": 0.264,
+    "music": {"loop_s": 180.079, "gain": 0.3, "fade_in_s": 3},
+    "voice": {"gameResult": ["playerWins", "bankerWins", "tie"], "betsOpen": "placeBets", "languages": "per-locale male and female sets"},
+    "source": "ecasOptions.json atlas (48 kHz sample counts) and event table"
+  }
+}

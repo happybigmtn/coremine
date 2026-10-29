@@ -1,0 +1,1932 @@
+{
+ "schema_version": 2,
+ "campaign": "games-mega-ball-rea (2026-10-21)",
+ "reference": "Evolution First Person Mega Ball public demo, game bundle rngmegabal.46724750.js",
+ "status": "specified from configuration; no round was timed on this node",
+ "capture_attempt": {
+  "when": "2026-10-21T21:51Z",
+  "node": "GPU-less fleet node, headless Chromium 156 (SwiftShader)",
+  "result": "the product page shows \"Please note that free play demo mode is not available in your jurisdiction.\" and offers only a promotional video; no game frame loads",
+  "evidence": [
+   "raw/launch-desktop/probe-desktop.json",
+   "raw/launch-desktop/ready-desktop.png",
+   "raw/launch-desktop/launch.log"
+  ]
+ },
+ "sources": {
+  "configured": "literal value in bundle-facts.json at `fact`",
+  "derived": "sum of `formula` terms (fact paths or ms constants); lo/hi bound open concurrency",
+  "reported": "figure in the research document (`quote`) from the first campaign, whose rounds were not committed",
+  "unmeasured": "no value; a capture must measure it",
+  "not_applicable": "the beat does not exist at this rate"
+ },
+ "clock": "ms; anchors as named per row (play = the PLAY press; ball_k = the HUD ball list showing k balls; phases as bundle-facts.json round_choreography)",
+ "tolerance_ms": {
+  "dom": 50,
+  "ws": 50,
+  "video": 100,
+  "audio": 150
+ },
+ "check": "an EDGE beat passes when it falls in [lo - tol, hi + tol] of its derived row or [configured - tol, configured + tol] of its configured row; reported figures are cross-checked against the derived bands by tools/check_cadence.py",
+ "device_note": "the bundle timers carry no device dimension: the same rows hold at 1440x900, 1024x768, 390x844 and 844x390; only camera poses differ (bundle-facts.json camera)",
+ "betting_window": "none: no betting timer is among the bundle facts; betting stays open until the player presses PLAY (the first campaign driver bought and played at its own pace, tools/rounds.mjs)",
+ "profiles": {
+  "fast": {
+   "label": "Fast",
+   "rounds_measured": 0,
+   "beats": [
+    {
+     "cue": "Play",
+     "beat": "ws_game_result",
+     "anchor": "play",
+     "kind": "ws",
+     "source": "unmeasured",
+     "tolerance_ms": 50,
+     "observed": null,
+     "note": "StartGame is sent on the PLAY press and one GameResult carries the whole round; network latency, not a client timer",
+     "reported": {
+      "source_doc": "research/games-local/mega-ball-rea.md",
+      "quote": "about 0.4–0.8 s",
+      "value_ms": [
+       400,
+       800
+      ],
+      "precision_ms": 50,
+      "campaign": "first campaign, 2026-10-21, another node; rounds not committed"
+     }
+    },
+    {
+     "cue": "Bets closed",
+     "beat": "panel_hidden",
+     "anchor": "play",
+     "kind": "dom",
+     "source": "unmeasured",
+     "tolerance_ms": 50,
+     "observed": null,
+     "note": "the bet panel hides after PLAY; no configured delay among the bundle facts"
+    },
+    {
+     "cue": "Camera draw",
+     "beat": "camera_draw_duration",
+     "anchor": "BallDrawing phase",
+     "kind": "video",
+     "source": "not_applicable",
+     "fact": "camera.desktop_and_landscape.fast_pose.used_when",
+     "tolerance_ms": 100,
+     "observed": null,
+     "note": "no camera move in Fast: the Fast betting pose is also the drawing and multiplier pose (timing_table.ballDrawingPosition.fast = 2000 is not used for a move)"
+    },
+    {
+     "cue": "First ball",
+     "beat": "ball_1",
+     "anchor": "play",
+     "kind": "dom",
+     "source": "unmeasured",
+     "tolerance_ms": 50,
+     "observed": null,
+     "note": "first HUD ball after PLAY: GameResult latency plus the BallDrawing phase start; no configured offset among the bundle facts"
+    },
+    {
+     "cue": "Ball cadence",
+     "beat": "interval_balls_2_to_16",
+     "anchor": "previous ball",
+     "kind": "dom",
+     "source": "configured",
+     "fact": "ball_draw_delays.fast_ms[0]",
+     "configured_ms": 200,
+     "tolerance_ms": 50,
+     "observed": null,
+     "note": "one interval per ball 2..16 (delay after balls 1..15); BallTick sound 400 ms after each ball starts its draw"
+    },
+    {
+     "cue": "Ball cadence",
+     "beat": "interval_ball_17",
+     "anchor": "ball_16",
+     "kind": "dom",
+     "source": "configured",
+     "fact": "ball_draw_delays.fast_ms[15]",
+     "configured_ms": 200,
+     "tolerance_ms": 50,
+     "observed": null
+    },
+    {
+     "cue": "Ball cadence",
+     "beat": "interval_ball_18",
+     "anchor": "ball_17",
+     "kind": "dom",
+     "source": "configured",
+     "fact": "ball_draw_delays.fast_ms[16]",
+     "configured_ms": 200,
+     "tolerance_ms": 50,
+     "observed": null
+    },
+    {
+     "cue": "Ball cadence",
+     "beat": "interval_ball_19",
+     "anchor": "ball_18",
+     "kind": "dom",
+     "source": "configured",
+     "fact": "ball_draw_delays.fast_ms[17]",
+     "configured_ms": 200,
+     "tolerance_ms": 50,
+     "observed": null
+    },
+    {
+     "cue": "Ball cadence",
+     "beat": "interval_ball_20",
+     "anchor": "ball_19",
+     "kind": "dom",
+     "source": "configured",
+     "fact": "ball_draw_delays.fast_ms[18]",
+     "configured_ms": 200,
+     "tolerance_ms": 50,
+     "observed": null
+    },
+    {
+     "cue": "Last ball",
+     "beat": "ball_1_to_ball_20",
+     "anchor": "ball_1",
+     "kind": "dom",
+     "source": "derived",
+     "formula": {
+      "lo": [
+       "ball_draw_delays.fast_ms[0]",
+       "ball_draw_delays.fast_ms[1]",
+       "ball_draw_delays.fast_ms[2]",
+       "ball_draw_delays.fast_ms[3]",
+       "ball_draw_delays.fast_ms[4]",
+       "ball_draw_delays.fast_ms[5]",
+       "ball_draw_delays.fast_ms[6]",
+       "ball_draw_delays.fast_ms[7]",
+       "ball_draw_delays.fast_ms[8]",
+       "ball_draw_delays.fast_ms[9]",
+       "ball_draw_delays.fast_ms[10]",
+       "ball_draw_delays.fast_ms[11]",
+       "ball_draw_delays.fast_ms[12]",
+       "ball_draw_delays.fast_ms[13]",
+       "ball_draw_delays.fast_ms[14]",
+       "ball_draw_delays.fast_ms[15]",
+       "ball_draw_delays.fast_ms[16]",
+       "ball_draw_delays.fast_ms[17]",
+       "ball_draw_delays.fast_ms[18]"
+      ],
+      "hi": [
+       "ball_draw_delays.fast_ms[0]",
+       "ball_draw_delays.fast_ms[1]",
+       "ball_draw_delays.fast_ms[2]",
+       "ball_draw_delays.fast_ms[3]",
+       "ball_draw_delays.fast_ms[4]",
+       "ball_draw_delays.fast_ms[5]",
+       "ball_draw_delays.fast_ms[6]",
+       "ball_draw_delays.fast_ms[7]",
+       "ball_draw_delays.fast_ms[8]",
+       "ball_draw_delays.fast_ms[9]",
+       "ball_draw_delays.fast_ms[10]",
+       "ball_draw_delays.fast_ms[11]",
+       "ball_draw_delays.fast_ms[12]",
+       "ball_draw_delays.fast_ms[13]",
+       "ball_draw_delays.fast_ms[14]",
+       "ball_draw_delays.fast_ms[15]",
+       "ball_draw_delays.fast_ms[16]",
+       "ball_draw_delays.fast_ms[17]",
+       "ball_draw_delays.fast_ms[18]"
+      ]
+     },
+     "derived_ms": {
+      "lo": 3800,
+      "hi": 3800
+     },
+     "tolerance_ms": 50,
+     "observed": null,
+     "note": "sum of the 19 delays after balls 1..19"
+    },
+    {
+     "cue": "Mega Ball time",
+     "beat": "powerball_phase_after_last_ball",
+     "anchor": "ball_20",
+     "kind": "dom",
+     "source": "configured",
+     "fact": "ball_draw_delays.fast_ms[19]",
+     "configured_ms": 200,
+     "tolerance_ms": 50,
+     "observed": null,
+     "note": "delay after ball 20 before the PowerBallDrawing phase (reel launch, WheelLaunch sound)"
+    },
+    {
+     "cue": "Camera mega_multiplier",
+     "beat": "camera_mega_multiplier_duration",
+     "anchor": "PowerBallDrawing phase",
+     "kind": "video",
+     "source": "not_applicable",
+     "fact": "camera.desktop_and_landscape.fast_pose.used_when",
+     "tolerance_ms": 100,
+     "observed": null,
+     "note": "no camera move in Fast (already in the Fast pose); timing_table.powerMultiplierPosition.fast = 1000 is not used for a move"
+    },
+    {
+     "cue": "Mega multiplier lands",
+     "beat": "reel_spin",
+     "anchor": "PowerBallDrawing phase",
+     "kind": "video",
+     "source": "configured",
+     "fact": "mega_multiplier_reel.spin.duration_s",
+     "configured_ms": 3000,
+     "tolerance_ms": 100,
+     "observed": null,
+     "fact_scale": 1000,
+     "note": "the fact is in seconds: the reel spins 3.0 s with keys at 1.75 s, 2.5 s (overshoot), 2.75 s and 3.0 s; then the colour wall blends over 0.3 s"
+    },
+    {
+     "cue": "Mega multiplier lands",
+     "beat": "counter_start_after_last_ball",
+     "anchor": "ball_20",
+     "kind": "dom",
+     "source": "derived",
+     "formula": {
+      "lo": [
+       "ball_draw_delays.fast_ms[19]",
+       3000
+      ],
+      "hi": [
+       "ball_draw_delays.fast_ms[19]",
+       3000
+      ]
+     },
+     "derived_ms": {
+      "lo": 3200,
+      "hi": 3200
+     },
+     "tolerance_ms": 50,
+     "observed": null,
+     "note": "HUD counter starts when the reel lands; lo = camera move and 3 s spin together, hi = one after the other"
+    },
+    {
+     "cue": "Mega Ball drawn",
+     "beat": "counter_run",
+     "anchor": "counter start",
+     "kind": "dom",
+     "source": "derived",
+     "formula": {
+      "lo": [
+       "timing_table.powerBallPosition.fast",
+       400
+      ],
+      "hi": [
+       "timing_table.powerBallPosition.fast",
+       400
+      ]
+     },
+     "derived_ms": {
+      "lo": 2900,
+      "hi": 2900
+     },
+     "tolerance_ms": 50,
+     "observed": null,
+     "note": "camera to the Mega Ball pose (2.5 s), FinalBallShown, +400 ms the HUD shows the number; assumes the camera move starts at the landing"
+    },
+    {
+     "cue": "Mega Ball drawn",
+     "beat": "mega_number_after_last_ball",
+     "anchor": "ball_20",
+     "kind": "dom",
+     "source": "derived",
+     "formula": {
+      "lo": [
+       "ball_draw_delays.fast_ms[19]",
+       3000,
+       "timing_table.powerBallPosition.fast",
+       400
+      ],
+      "hi": [
+       "ball_draw_delays.fast_ms[19]",
+       3000,
+       "timing_table.powerBallPosition.fast",
+       400
+      ]
+     },
+     "derived_ms": {
+      "lo": 6100,
+      "hi": 6100
+     },
+     "tolerance_ms": 50,
+     "observed": null
+    },
+    {
+     "cue": "Second Mega Ball",
+     "beat": "second_counter_after_first_number",
+     "anchor": "first mega number",
+     "kind": "dom",
+     "source": "derived",
+     "formula": {
+      "lo": [
+       1500,
+       500,
+       3000
+      ],
+      "hi": [
+       1500,
+       500,
+       3000
+      ]
+     },
+     "derived_ms": {
+      "lo": 5000,
+      "hi": 5000
+     },
+     "tolerance_ms": 50,
+     "observed": null,
+     "note": "double Mega Ball rounds only: the 1500 + 500 ms hold after the HUD number, then a second 3 s reel spin (SecondPowerBall sound)",
+     "reported": {
+      "source_doc": "research/games-local/mega-ball-rea.md",
+      "quote": "≈5.2 s after the first number",
+      "value_ms": 5200,
+      "precision_ms": 50,
+      "campaign": "first campaign, 2026-10-21, another node; rounds not committed",
+      "note": "from the double Mega Ball rounds (desktop Fast and portrait); the hold and spin carry no rate dimension"
+     },
+     "gap": {
+      "ms": 200,
+      "note": "the reported figure is about 200 ms above the configured hold plus spin; the same margin separates the reported 5.7 s Normal landing from its 5.5 s concurrent lower bound. The first campaign ran under heavy load, which stretches the per-frame scene timers (section 10); a capture must settle whether a fixed beat of about 200 ms precedes the HUD counter"
+     }
+    },
+    {
+     "cue": "Second Mega Ball",
+     "beat": "second_number_after_first_number",
+     "anchor": "first mega number",
+     "kind": "dom",
+     "source": "derived",
+     "formula": {
+      "lo": [
+       1500,
+       500,
+       3000,
+       "timing_table.powerBallPosition.fast",
+       400
+      ],
+      "hi": [
+       1500,
+       500,
+       3000,
+       "timing_table.powerBallPosition.fast",
+       400
+      ]
+     },
+     "derived_ms": {
+      "lo": 7900,
+      "hi": 7900
+     },
+     "tolerance_ms": 50,
+     "observed": null,
+     "note": "double Mega Ball rounds only"
+    },
+    {
+     "cue": "Result",
+     "beat": "result_tile_in_after_mega_number",
+     "anchor": "last mega number",
+     "kind": "dom",
+     "source": "derived",
+     "formula": {
+      "lo": [
+       1500,
+       500
+      ],
+      "hi": [
+       1500,
+       500
+      ]
+     },
+     "derived_ms": {
+      "lo": 2000,
+      "hi": 2000
+     },
+     "tolerance_ms": 50,
+     "observed": null,
+     "note": "hold after the HUD Mega Ball number (round_choreography.PowerBallDrawing_ball), then GameResolved: win/no-win stinger, result tile"
+    },
+    {
+     "cue": "Result",
+     "beat": "result_tile_fade_in",
+     "anchor": "result tile in",
+     "kind": "dom",
+     "source": "unmeasured",
+     "tolerance_ms": 50,
+     "observed": null,
+     "note": "opacity 0 to 1 of the result tile; no configured value among the bundle facts",
+     "reported": {
+      "source_doc": "research/games-local/mega-ball-rea.md",
+      "quote": "about 0.3–0.4 s",
+      "value_ms": [
+       300,
+       400
+      ],
+      "precision_ms": 50,
+      "campaign": "first campaign, 2026-10-21, another node; rounds not committed"
+     }
+    },
+    {
+     "cue": "Camera resolve",
+     "beat": "camera_resolve_duration",
+     "anchor": "GameResolved",
+     "kind": "video",
+     "source": "configured",
+     "fact": "timing_table.gameResolvedPosition.fast",
+     "configured_ms": 2000,
+     "tolerance_ms": 100,
+     "observed": null,
+     "note": "back to the betting pose (Fast: the Fast pose) while the balls run down the return paths"
+    },
+    {
+     "cue": "Bets open",
+     "beat": "bets_reopen_after_result",
+     "anchor": "result tile in",
+     "kind": "dom",
+     "source": "configured",
+     "fact": "settings_defaults.rngGameResultDisplayDuration_ms",
+     "configured_ms": 4500,
+     "tolerance_ms": 50,
+     "observed": null,
+     "note": "result display duration (bundle default, not overridden by the served config); the tile, cards and LAST WIN hold this long"
+    },
+    {
+     "cue": "Bets open",
+     "beat": "camera_bets_opened",
+     "anchor": "BetsOpened",
+     "kind": "video",
+     "source": "configured",
+     "fact": "camera.desktop_and_landscape.bets_opened",
+     "configured_ms": 1000,
+     "tolerance_ms": 100,
+     "observed": null,
+     "note": "text fact: 1 s ease to the betting pose; Normal and Relax then start the 8 s tease and 6.4 s sway"
+    },
+    {
+     "cue": "Round",
+     "beat": "ball_1_to_bets_open",
+     "anchor": "ball_1",
+     "kind": "dom",
+     "source": "derived",
+     "formula": {
+      "lo": [
+       "ball_draw_delays.fast_ms[0]",
+       "ball_draw_delays.fast_ms[1]",
+       "ball_draw_delays.fast_ms[2]",
+       "ball_draw_delays.fast_ms[3]",
+       "ball_draw_delays.fast_ms[4]",
+       "ball_draw_delays.fast_ms[5]",
+       "ball_draw_delays.fast_ms[6]",
+       "ball_draw_delays.fast_ms[7]",
+       "ball_draw_delays.fast_ms[8]",
+       "ball_draw_delays.fast_ms[9]",
+       "ball_draw_delays.fast_ms[10]",
+       "ball_draw_delays.fast_ms[11]",
+       "ball_draw_delays.fast_ms[12]",
+       "ball_draw_delays.fast_ms[13]",
+       "ball_draw_delays.fast_ms[14]",
+       "ball_draw_delays.fast_ms[15]",
+       "ball_draw_delays.fast_ms[16]",
+       "ball_draw_delays.fast_ms[17]",
+       "ball_draw_delays.fast_ms[18]",
+       "ball_draw_delays.fast_ms[19]",
+       3000,
+       "timing_table.powerBallPosition.fast",
+       400,
+       1500,
+       500,
+       "settings_defaults.rngGameResultDisplayDuration_ms"
+      ],
+      "hi": [
+       "ball_draw_delays.fast_ms[0]",
+       "ball_draw_delays.fast_ms[1]",
+       "ball_draw_delays.fast_ms[2]",
+       "ball_draw_delays.fast_ms[3]",
+       "ball_draw_delays.fast_ms[4]",
+       "ball_draw_delays.fast_ms[5]",
+       "ball_draw_delays.fast_ms[6]",
+       "ball_draw_delays.fast_ms[7]",
+       "ball_draw_delays.fast_ms[8]",
+       "ball_draw_delays.fast_ms[9]",
+       "ball_draw_delays.fast_ms[10]",
+       "ball_draw_delays.fast_ms[11]",
+       "ball_draw_delays.fast_ms[12]",
+       "ball_draw_delays.fast_ms[13]",
+       "ball_draw_delays.fast_ms[14]",
+       "ball_draw_delays.fast_ms[15]",
+       "ball_draw_delays.fast_ms[16]",
+       "ball_draw_delays.fast_ms[17]",
+       "ball_draw_delays.fast_ms[18]",
+       "ball_draw_delays.fast_ms[19]",
+       3000,
+       "timing_table.powerBallPosition.fast",
+       400,
+       1500,
+       500,
+       "settings_defaults.rngGameResultDisplayDuration_ms"
+      ]
+     },
+     "derived_ms": {
+      "lo": 16400,
+      "hi": 16400
+     },
+     "tolerance_ms": 50,
+     "observed": null,
+     "note": "one Mega Ball; a second adds second_number_after_first_number; the full PLAY-to-bets-open cycle adds PLAY to ball_1 (unmeasured, at least the GameResult latency)"
+    }
+   ]
+  },
+  "normal": {
+   "label": "Normal",
+   "rounds_measured": 0,
+   "beats": [
+    {
+     "cue": "Play",
+     "beat": "ws_game_result",
+     "anchor": "play",
+     "kind": "ws",
+     "source": "unmeasured",
+     "tolerance_ms": 50,
+     "observed": null,
+     "note": "StartGame is sent on the PLAY press and one GameResult carries the whole round; network latency, not a client timer",
+     "reported": {
+      "source_doc": "research/games-local/mega-ball-rea.md",
+      "quote": "about 0.4–0.8 s",
+      "value_ms": [
+       400,
+       800
+      ],
+      "precision_ms": 50,
+      "campaign": "first campaign, 2026-10-21, another node; rounds not committed"
+     }
+    },
+    {
+     "cue": "Bets closed",
+     "beat": "panel_hidden",
+     "anchor": "play",
+     "kind": "dom",
+     "source": "unmeasured",
+     "tolerance_ms": 50,
+     "observed": null,
+     "note": "the bet panel hides after PLAY; no configured delay among the bundle facts"
+    },
+    {
+     "cue": "Camera draw",
+     "beat": "camera_draw_duration",
+     "anchor": "BallDrawing phase",
+     "kind": "video",
+     "source": "configured",
+     "fact": "timing_table.ballDrawingPosition.normal",
+     "configured_ms": 8000,
+     "tolerance_ms": 100,
+     "observed": null,
+     "note": "push-in to the track, ease-out; runs while the balls are drawn"
+    },
+    {
+     "cue": "First ball",
+     "beat": "ball_1",
+     "anchor": "play",
+     "kind": "dom",
+     "source": "unmeasured",
+     "tolerance_ms": 50,
+     "observed": null,
+     "note": "first HUD ball after PLAY: GameResult latency plus the BallDrawing phase start; no configured offset among the bundle facts"
+    },
+    {
+     "cue": "Ball cadence",
+     "beat": "interval_balls_2_to_16",
+     "anchor": "previous ball",
+     "kind": "dom",
+     "source": "configured",
+     "fact": "ball_draw_delays.normal_ms[0]",
+     "configured_ms": 300,
+     "tolerance_ms": 50,
+     "observed": null,
+     "note": "one interval per ball 2..16 (delay after balls 1..15); BallTick sound 400 ms after each ball starts its draw",
+     "reported": {
+      "source_doc": "research/games-local/mega-ball-rea.md",
+      "quote": "about 0.31 s between balls 2–16 at Normal",
+      "value_ms": 310,
+      "precision_ms": 5,
+      "campaign": "first campaign, 2026-10-21, another node; rounds not committed"
+     }
+    },
+    {
+     "cue": "Ball cadence",
+     "beat": "interval_ball_17",
+     "anchor": "ball_16",
+     "kind": "dom",
+     "source": "configured",
+     "fact": "ball_draw_delays.normal_ms[15]",
+     "configured_ms": 725,
+     "tolerance_ms": 50,
+     "observed": null
+    },
+    {
+     "cue": "Ball cadence",
+     "beat": "interval_ball_18",
+     "anchor": "ball_17",
+     "kind": "dom",
+     "source": "configured",
+     "fact": "ball_draw_delays.normal_ms[16]",
+     "configured_ms": 1150,
+     "tolerance_ms": 50,
+     "observed": null
+    },
+    {
+     "cue": "Ball cadence",
+     "beat": "interval_ball_19",
+     "anchor": "ball_18",
+     "kind": "dom",
+     "source": "configured",
+     "fact": "ball_draw_delays.normal_ms[17]",
+     "configured_ms": 1575,
+     "tolerance_ms": 50,
+     "observed": null
+    },
+    {
+     "cue": "Ball cadence",
+     "beat": "interval_ball_20",
+     "anchor": "ball_19",
+     "kind": "dom",
+     "source": "configured",
+     "fact": "ball_draw_delays.normal_ms[18]",
+     "configured_ms": 2000,
+     "tolerance_ms": 50,
+     "observed": null
+    },
+    {
+     "cue": "Last ball",
+     "beat": "ball_1_to_ball_20",
+     "anchor": "ball_1",
+     "kind": "dom",
+     "source": "derived",
+     "formula": {
+      "lo": [
+       "ball_draw_delays.normal_ms[0]",
+       "ball_draw_delays.normal_ms[1]",
+       "ball_draw_delays.normal_ms[2]",
+       "ball_draw_delays.normal_ms[3]",
+       "ball_draw_delays.normal_ms[4]",
+       "ball_draw_delays.normal_ms[5]",
+       "ball_draw_delays.normal_ms[6]",
+       "ball_draw_delays.normal_ms[7]",
+       "ball_draw_delays.normal_ms[8]",
+       "ball_draw_delays.normal_ms[9]",
+       "ball_draw_delays.normal_ms[10]",
+       "ball_draw_delays.normal_ms[11]",
+       "ball_draw_delays.normal_ms[12]",
+       "ball_draw_delays.normal_ms[13]",
+       "ball_draw_delays.normal_ms[14]",
+       "ball_draw_delays.normal_ms[15]",
+       "ball_draw_delays.normal_ms[16]",
+       "ball_draw_delays.normal_ms[17]",
+       "ball_draw_delays.normal_ms[18]"
+      ],
+      "hi": [
+       "ball_draw_delays.normal_ms[0]",
+       "ball_draw_delays.normal_ms[1]",
+       "ball_draw_delays.normal_ms[2]",
+       "ball_draw_delays.normal_ms[3]",
+       "ball_draw_delays.normal_ms[4]",
+       "ball_draw_delays.normal_ms[5]",
+       "ball_draw_delays.normal_ms[6]",
+       "ball_draw_delays.normal_ms[7]",
+       "ball_draw_delays.normal_ms[8]",
+       "ball_draw_delays.normal_ms[9]",
+       "ball_draw_delays.normal_ms[10]",
+       "ball_draw_delays.normal_ms[11]",
+       "ball_draw_delays.normal_ms[12]",
+       "ball_draw_delays.normal_ms[13]",
+       "ball_draw_delays.normal_ms[14]",
+       "ball_draw_delays.normal_ms[15]",
+       "ball_draw_delays.normal_ms[16]",
+       "ball_draw_delays.normal_ms[17]",
+       "ball_draw_delays.normal_ms[18]"
+      ]
+     },
+     "derived_ms": {
+      "lo": 9950,
+      "hi": 9950
+     },
+     "tolerance_ms": 50,
+     "observed": null,
+     "note": "sum of the 19 delays after balls 1..19"
+    },
+    {
+     "cue": "Mega Ball time",
+     "beat": "powerball_phase_after_last_ball",
+     "anchor": "ball_20",
+     "kind": "dom",
+     "source": "configured",
+     "fact": "ball_draw_delays.normal_ms[19]",
+     "configured_ms": 2500,
+     "tolerance_ms": 50,
+     "observed": null,
+     "note": "delay after ball 20 before the PowerBallDrawing phase (reel launch, WheelLaunch sound)"
+    },
+    {
+     "cue": "Camera mega_multiplier",
+     "beat": "camera_mega_multiplier_duration",
+     "anchor": "PowerBallDrawing phase",
+     "kind": "video",
+     "source": "configured",
+     "fact": "timing_table.powerMultiplierPosition.normal",
+     "configured_ms": 2000,
+     "tolerance_ms": 100,
+     "observed": null,
+     "note": "pull back to show the reel and colour wall, ease in-out; concurrent with the reel spin"
+    },
+    {
+     "cue": "Mega multiplier lands",
+     "beat": "reel_spin",
+     "anchor": "PowerBallDrawing phase",
+     "kind": "video",
+     "source": "configured",
+     "fact": "mega_multiplier_reel.spin.duration_s",
+     "configured_ms": 3000,
+     "tolerance_ms": 100,
+     "observed": null,
+     "fact_scale": 1000,
+     "note": "the fact is in seconds: the reel spins 3.0 s with keys at 1.75 s, 2.5 s (overshoot), 2.75 s and 3.0 s; then the colour wall blends over 0.3 s"
+    },
+    {
+     "cue": "Mega multiplier lands",
+     "beat": "counter_start_after_last_ball",
+     "anchor": "ball_20",
+     "kind": "dom",
+     "source": "derived",
+     "formula": {
+      "lo": [
+       "ball_draw_delays.normal_ms[19]",
+       3000
+      ],
+      "hi": [
+       "ball_draw_delays.normal_ms[19]",
+       "timing_table.powerMultiplierPosition.normal",
+       3000
+      ]
+     },
+     "derived_ms": {
+      "lo": 5500,
+      "hi": 7500
+     },
+     "tolerance_ms": 50,
+     "observed": null,
+     "note": "HUD counter starts when the reel lands; lo = camera move and 3 s spin together, hi = one after the other",
+     "reported": {
+      "source_doc": "research/games-local/mega-ball-rea.md",
+      "quote": "about 5.7 s from the 20th ball to the multiplier landing",
+      "value_ms": 5700,
+      "precision_ms": 50,
+      "campaign": "first campaign, 2026-10-21, another node; rounds not committed"
+     }
+    },
+    {
+     "cue": "Mega Ball drawn",
+     "beat": "counter_run",
+     "anchor": "counter start",
+     "kind": "dom",
+     "source": "derived",
+     "formula": {
+      "lo": [
+       "timing_table.powerBallPosition.normal",
+       400
+      ],
+      "hi": [
+       "timing_table.powerBallPosition.normal",
+       400
+      ]
+     },
+     "derived_ms": {
+      "lo": 2900,
+      "hi": 2900
+     },
+     "tolerance_ms": 50,
+     "observed": null,
+     "note": "camera to the Mega Ball pose (2.5 s), FinalBallShown, +400 ms the HUD shows the number; assumes the camera move starts at the landing"
+    },
+    {
+     "cue": "Mega Ball drawn",
+     "beat": "mega_number_after_last_ball",
+     "anchor": "ball_20",
+     "kind": "dom",
+     "source": "derived",
+     "formula": {
+      "lo": [
+       "ball_draw_delays.normal_ms[19]",
+       3000,
+       "timing_table.powerBallPosition.normal",
+       400
+      ],
+      "hi": [
+       "ball_draw_delays.normal_ms[19]",
+       "timing_table.powerMultiplierPosition.normal",
+       3000,
+       "timing_table.powerBallPosition.normal",
+       400
+      ]
+     },
+     "derived_ms": {
+      "lo": 8400,
+      "hi": 10400
+     },
+     "tolerance_ms": 50,
+     "observed": null,
+     "reported": {
+      "source_doc": "research/games-local/mega-ball-rea.md",
+      "quote": "about 8.7 s to the Mega Ball number",
+      "value_ms": 8700,
+      "precision_ms": 50,
+      "campaign": "first campaign, 2026-10-21, another node; rounds not committed"
+     }
+    },
+    {
+     "cue": "Second Mega Ball",
+     "beat": "second_counter_after_first_number",
+     "anchor": "first mega number",
+     "kind": "dom",
+     "source": "derived",
+     "formula": {
+      "lo": [
+       1500,
+       500,
+       3000
+      ],
+      "hi": [
+       1500,
+       500,
+       3000
+      ]
+     },
+     "derived_ms": {
+      "lo": 5000,
+      "hi": 5000
+     },
+     "tolerance_ms": 50,
+     "observed": null,
+     "note": "double Mega Ball rounds only: the 1500 + 500 ms hold after the HUD number, then a second 3 s reel spin (SecondPowerBall sound)"
+    },
+    {
+     "cue": "Second Mega Ball",
+     "beat": "second_number_after_first_number",
+     "anchor": "first mega number",
+     "kind": "dom",
+     "source": "derived",
+     "formula": {
+      "lo": [
+       1500,
+       500,
+       3000,
+       "timing_table.powerBallPosition.normal",
+       400
+      ],
+      "hi": [
+       1500,
+       500,
+       3000,
+       "timing_table.powerBallPosition.normal",
+       400
+      ]
+     },
+     "derived_ms": {
+      "lo": 7900,
+      "hi": 7900
+     },
+     "tolerance_ms": 50,
+     "observed": null,
+     "note": "double Mega Ball rounds only"
+    },
+    {
+     "cue": "Result",
+     "beat": "result_tile_in_after_mega_number",
+     "anchor": "last mega number",
+     "kind": "dom",
+     "source": "derived",
+     "formula": {
+      "lo": [
+       1500,
+       500
+      ],
+      "hi": [
+       1500,
+       500
+      ]
+     },
+     "derived_ms": {
+      "lo": 2000,
+      "hi": 2000
+     },
+     "tolerance_ms": 50,
+     "observed": null,
+     "note": "hold after the HUD Mega Ball number (round_choreography.PowerBallDrawing_ball), then GameResolved: win/no-win stinger, result tile"
+    },
+    {
+     "cue": "Result",
+     "beat": "result_tile_fade_in",
+     "anchor": "result tile in",
+     "kind": "dom",
+     "source": "unmeasured",
+     "tolerance_ms": 50,
+     "observed": null,
+     "note": "opacity 0 to 1 of the result tile; no configured value among the bundle facts",
+     "reported": {
+      "source_doc": "research/games-local/mega-ball-rea.md",
+      "quote": "about 0.3–0.4 s",
+      "value_ms": [
+       300,
+       400
+      ],
+      "precision_ms": 50,
+      "campaign": "first campaign, 2026-10-21, another node; rounds not committed"
+     }
+    },
+    {
+     "cue": "Camera resolve",
+     "beat": "camera_resolve_duration",
+     "anchor": "GameResolved",
+     "kind": "video",
+     "source": "configured",
+     "fact": "timing_table.gameResolvedPosition.normal",
+     "configured_ms": 3000,
+     "tolerance_ms": 100,
+     "observed": null,
+     "note": "back to the betting pose (Fast: the Fast pose) while the balls run down the return paths"
+    },
+    {
+     "cue": "Bets open",
+     "beat": "bets_reopen_after_result",
+     "anchor": "result tile in",
+     "kind": "dom",
+     "source": "configured",
+     "fact": "settings_defaults.rngGameResultDisplayDuration_ms",
+     "configured_ms": 4500,
+     "tolerance_ms": 50,
+     "observed": null,
+     "note": "result display duration (bundle default, not overridden by the served config); the tile, cards and LAST WIN hold this long"
+    },
+    {
+     "cue": "Bets open",
+     "beat": "camera_bets_opened",
+     "anchor": "BetsOpened",
+     "kind": "video",
+     "source": "configured",
+     "fact": "camera.desktop_and_landscape.bets_opened",
+     "configured_ms": 1000,
+     "tolerance_ms": 100,
+     "observed": null,
+     "note": "text fact: 1 s ease to the betting pose; Normal and Relax then start the 8 s tease and 6.4 s sway"
+    },
+    {
+     "cue": "Round",
+     "beat": "ball_1_to_bets_open",
+     "anchor": "ball_1",
+     "kind": "dom",
+     "source": "derived",
+     "formula": {
+      "lo": [
+       "ball_draw_delays.normal_ms[0]",
+       "ball_draw_delays.normal_ms[1]",
+       "ball_draw_delays.normal_ms[2]",
+       "ball_draw_delays.normal_ms[3]",
+       "ball_draw_delays.normal_ms[4]",
+       "ball_draw_delays.normal_ms[5]",
+       "ball_draw_delays.normal_ms[6]",
+       "ball_draw_delays.normal_ms[7]",
+       "ball_draw_delays.normal_ms[8]",
+       "ball_draw_delays.normal_ms[9]",
+       "ball_draw_delays.normal_ms[10]",
+       "ball_draw_delays.normal_ms[11]",
+       "ball_draw_delays.normal_ms[12]",
+       "ball_draw_delays.normal_ms[13]",
+       "ball_draw_delays.normal_ms[14]",
+       "ball_draw_delays.normal_ms[15]",
+       "ball_draw_delays.normal_ms[16]",
+       "ball_draw_delays.normal_ms[17]",
+       "ball_draw_delays.normal_ms[18]",
+       "ball_draw_delays.normal_ms[19]",
+       3000,
+       "timing_table.powerBallPosition.normal",
+       400,
+       1500,
+       500,
+       "settings_defaults.rngGameResultDisplayDuration_ms"
+      ],
+      "hi": [
+       "ball_draw_delays.normal_ms[0]",
+       "ball_draw_delays.normal_ms[1]",
+       "ball_draw_delays.normal_ms[2]",
+       "ball_draw_delays.normal_ms[3]",
+       "ball_draw_delays.normal_ms[4]",
+       "ball_draw_delays.normal_ms[5]",
+       "ball_draw_delays.normal_ms[6]",
+       "ball_draw_delays.normal_ms[7]",
+       "ball_draw_delays.normal_ms[8]",
+       "ball_draw_delays.normal_ms[9]",
+       "ball_draw_delays.normal_ms[10]",
+       "ball_draw_delays.normal_ms[11]",
+       "ball_draw_delays.normal_ms[12]",
+       "ball_draw_delays.normal_ms[13]",
+       "ball_draw_delays.normal_ms[14]",
+       "ball_draw_delays.normal_ms[15]",
+       "ball_draw_delays.normal_ms[16]",
+       "ball_draw_delays.normal_ms[17]",
+       "ball_draw_delays.normal_ms[18]",
+       "ball_draw_delays.normal_ms[19]",
+       "timing_table.powerMultiplierPosition.normal",
+       3000,
+       "timing_table.powerBallPosition.normal",
+       400,
+       1500,
+       500,
+       "settings_defaults.rngGameResultDisplayDuration_ms"
+      ]
+     },
+     "derived_ms": {
+      "lo": 24850,
+      "hi": 26850
+     },
+     "tolerance_ms": 50,
+     "observed": null,
+     "note": "one Mega Ball; a second adds second_number_after_first_number; the full PLAY-to-bets-open cycle adds PLAY to ball_1 (unmeasured, at least the GameResult latency)"
+    }
+   ]
+  },
+  "slow": {
+   "label": "Relax",
+   "rounds_measured": 0,
+   "beats": [
+    {
+     "cue": "Play",
+     "beat": "ws_game_result",
+     "anchor": "play",
+     "kind": "ws",
+     "source": "unmeasured",
+     "tolerance_ms": 50,
+     "observed": null,
+     "note": "StartGame is sent on the PLAY press and one GameResult carries the whole round; network latency, not a client timer",
+     "reported": {
+      "source_doc": "research/games-local/mega-ball-rea.md",
+      "quote": "about 0.4–0.8 s",
+      "value_ms": [
+       400,
+       800
+      ],
+      "precision_ms": 50,
+      "campaign": "first campaign, 2026-10-21, another node; rounds not committed"
+     }
+    },
+    {
+     "cue": "Bets closed",
+     "beat": "panel_hidden",
+     "anchor": "play",
+     "kind": "dom",
+     "source": "unmeasured",
+     "tolerance_ms": 50,
+     "observed": null,
+     "note": "the bet panel hides after PLAY; no configured delay among the bundle facts"
+    },
+    {
+     "cue": "Camera draw",
+     "beat": "camera_draw_duration",
+     "anchor": "BallDrawing phase",
+     "kind": "video",
+     "source": "configured",
+     "fact": "timing_table.ballDrawingPosition.slow",
+     "configured_ms": 10000,
+     "tolerance_ms": 100,
+     "observed": null,
+     "note": "push-in to the track, ease-out; runs while the balls are drawn"
+    },
+    {
+     "cue": "First ball",
+     "beat": "ball_1",
+     "anchor": "play",
+     "kind": "dom",
+     "source": "unmeasured",
+     "tolerance_ms": 50,
+     "observed": null,
+     "note": "first HUD ball after PLAY: GameResult latency plus the BallDrawing phase start; no configured offset among the bundle facts"
+    },
+    {
+     "cue": "Ball cadence",
+     "beat": "interval_balls_2_to_16",
+     "anchor": "previous ball",
+     "kind": "dom",
+     "source": "configured",
+     "fact": "ball_draw_delays.slow_ms[0]",
+     "configured_ms": 1900,
+     "tolerance_ms": 50,
+     "observed": null,
+     "note": "one interval per ball 2..16 (delay after balls 1..15); BallTick sound 400 ms after each ball starts its draw"
+    },
+    {
+     "cue": "Ball cadence",
+     "beat": "interval_ball_17",
+     "anchor": "ball_16",
+     "kind": "dom",
+     "source": "configured",
+     "fact": "ball_draw_delays.slow_ms[15]",
+     "configured_ms": 1900,
+     "tolerance_ms": 50,
+     "observed": null
+    },
+    {
+     "cue": "Ball cadence",
+     "beat": "interval_ball_18",
+     "anchor": "ball_17",
+     "kind": "dom",
+     "source": "configured",
+     "fact": "ball_draw_delays.slow_ms[16]",
+     "configured_ms": 1900,
+     "tolerance_ms": 50,
+     "observed": null
+    },
+    {
+     "cue": "Ball cadence",
+     "beat": "interval_ball_19",
+     "anchor": "ball_18",
+     "kind": "dom",
+     "source": "configured",
+     "fact": "ball_draw_delays.slow_ms[17]",
+     "configured_ms": 1900,
+     "tolerance_ms": 50,
+     "observed": null
+    },
+    {
+     "cue": "Ball cadence",
+     "beat": "interval_ball_20",
+     "anchor": "ball_19",
+     "kind": "dom",
+     "source": "configured",
+     "fact": "ball_draw_delays.slow_ms[18]",
+     "configured_ms": 1900,
+     "tolerance_ms": 50,
+     "observed": null
+    },
+    {
+     "cue": "Last ball",
+     "beat": "ball_1_to_ball_20",
+     "anchor": "ball_1",
+     "kind": "dom",
+     "source": "derived",
+     "formula": {
+      "lo": [
+       "ball_draw_delays.slow_ms[0]",
+       "ball_draw_delays.slow_ms[1]",
+       "ball_draw_delays.slow_ms[2]",
+       "ball_draw_delays.slow_ms[3]",
+       "ball_draw_delays.slow_ms[4]",
+       "ball_draw_delays.slow_ms[5]",
+       "ball_draw_delays.slow_ms[6]",
+       "ball_draw_delays.slow_ms[7]",
+       "ball_draw_delays.slow_ms[8]",
+       "ball_draw_delays.slow_ms[9]",
+       "ball_draw_delays.slow_ms[10]",
+       "ball_draw_delays.slow_ms[11]",
+       "ball_draw_delays.slow_ms[12]",
+       "ball_draw_delays.slow_ms[13]",
+       "ball_draw_delays.slow_ms[14]",
+       "ball_draw_delays.slow_ms[15]",
+       "ball_draw_delays.slow_ms[16]",
+       "ball_draw_delays.slow_ms[17]",
+       "ball_draw_delays.slow_ms[18]"
+      ],
+      "hi": [
+       "ball_draw_delays.slow_ms[0]",
+       "ball_draw_delays.slow_ms[1]",
+       "ball_draw_delays.slow_ms[2]",
+       "ball_draw_delays.slow_ms[3]",
+       "ball_draw_delays.slow_ms[4]",
+       "ball_draw_delays.slow_ms[5]",
+       "ball_draw_delays.slow_ms[6]",
+       "ball_draw_delays.slow_ms[7]",
+       "ball_draw_delays.slow_ms[8]",
+       "ball_draw_delays.slow_ms[9]",
+       "ball_draw_delays.slow_ms[10]",
+       "ball_draw_delays.slow_ms[11]",
+       "ball_draw_delays.slow_ms[12]",
+       "ball_draw_delays.slow_ms[13]",
+       "ball_draw_delays.slow_ms[14]",
+       "ball_draw_delays.slow_ms[15]",
+       "ball_draw_delays.slow_ms[16]",
+       "ball_draw_delays.slow_ms[17]",
+       "ball_draw_delays.slow_ms[18]"
+      ]
+     },
+     "derived_ms": {
+      "lo": 36100,
+      "hi": 36100
+     },
+     "tolerance_ms": 50,
+     "observed": null,
+     "note": "sum of the 19 delays after balls 1..19"
+    },
+    {
+     "cue": "Mega Ball time",
+     "beat": "powerball_phase_after_last_ball",
+     "anchor": "ball_20",
+     "kind": "dom",
+     "source": "configured",
+     "fact": "ball_draw_delays.slow_ms[19]",
+     "configured_ms": 1900,
+     "tolerance_ms": 50,
+     "observed": null,
+     "note": "delay after ball 20 before the PowerBallDrawing phase (reel launch, WheelLaunch sound)"
+    },
+    {
+     "cue": "Camera mega_multiplier",
+     "beat": "camera_mega_multiplier_duration",
+     "anchor": "PowerBallDrawing phase",
+     "kind": "video",
+     "source": "configured",
+     "fact": "timing_table.powerMultiplierPosition.slow",
+     "configured_ms": 2000,
+     "tolerance_ms": 100,
+     "observed": null,
+     "note": "pull back to show the reel and colour wall, ease in-out; concurrent with the reel spin"
+    },
+    {
+     "cue": "Mega multiplier lands",
+     "beat": "reel_spin",
+     "anchor": "PowerBallDrawing phase",
+     "kind": "video",
+     "source": "configured",
+     "fact": "mega_multiplier_reel.spin.duration_s",
+     "configured_ms": 3000,
+     "tolerance_ms": 100,
+     "observed": null,
+     "fact_scale": 1000,
+     "note": "the fact is in seconds: the reel spins 3.0 s with keys at 1.75 s, 2.5 s (overshoot), 2.75 s and 3.0 s; then the colour wall blends over 0.3 s"
+    },
+    {
+     "cue": "Mega multiplier lands",
+     "beat": "counter_start_after_last_ball",
+     "anchor": "ball_20",
+     "kind": "dom",
+     "source": "derived",
+     "formula": {
+      "lo": [
+       "ball_draw_delays.slow_ms[19]",
+       3000
+      ],
+      "hi": [
+       "ball_draw_delays.slow_ms[19]",
+       "timing_table.powerMultiplierPosition.slow",
+       3000
+      ]
+     },
+     "derived_ms": {
+      "lo": 4900,
+      "hi": 6900
+     },
+     "tolerance_ms": 50,
+     "observed": null,
+     "note": "HUD counter starts when the reel lands; lo = camera move and 3 s spin together, hi = one after the other"
+    },
+    {
+     "cue": "Mega Ball drawn",
+     "beat": "counter_run",
+     "anchor": "counter start",
+     "kind": "dom",
+     "source": "derived",
+     "formula": {
+      "lo": [
+       "timing_table.powerBallPosition.slow",
+       400
+      ],
+      "hi": [
+       "timing_table.powerBallPosition.slow",
+       400
+      ]
+     },
+     "derived_ms": {
+      "lo": 2900,
+      "hi": 2900
+     },
+     "tolerance_ms": 50,
+     "observed": null,
+     "note": "camera to the Mega Ball pose (2.5 s), FinalBallShown, +400 ms the HUD shows the number; assumes the camera move starts at the landing"
+    },
+    {
+     "cue": "Mega Ball drawn",
+     "beat": "mega_number_after_last_ball",
+     "anchor": "ball_20",
+     "kind": "dom",
+     "source": "derived",
+     "formula": {
+      "lo": [
+       "ball_draw_delays.slow_ms[19]",
+       3000,
+       "timing_table.powerBallPosition.slow",
+       400
+      ],
+      "hi": [
+       "ball_draw_delays.slow_ms[19]",
+       "timing_table.powerMultiplierPosition.slow",
+       3000,
+       "timing_table.powerBallPosition.slow",
+       400
+      ]
+     },
+     "derived_ms": {
+      "lo": 7800,
+      "hi": 9800
+     },
+     "tolerance_ms": 50,
+     "observed": null
+    },
+    {
+     "cue": "Second Mega Ball",
+     "beat": "second_counter_after_first_number",
+     "anchor": "first mega number",
+     "kind": "dom",
+     "source": "derived",
+     "formula": {
+      "lo": [
+       1500,
+       500,
+       3000
+      ],
+      "hi": [
+       1500,
+       500,
+       3000
+      ]
+     },
+     "derived_ms": {
+      "lo": 5000,
+      "hi": 5000
+     },
+     "tolerance_ms": 50,
+     "observed": null,
+     "note": "double Mega Ball rounds only: the 1500 + 500 ms hold after the HUD number, then a second 3 s reel spin (SecondPowerBall sound)"
+    },
+    {
+     "cue": "Second Mega Ball",
+     "beat": "second_number_after_first_number",
+     "anchor": "first mega number",
+     "kind": "dom",
+     "source": "derived",
+     "formula": {
+      "lo": [
+       1500,
+       500,
+       3000,
+       "timing_table.powerBallPosition.slow",
+       400
+      ],
+      "hi": [
+       1500,
+       500,
+       3000,
+       "timing_table.powerBallPosition.slow",
+       400
+      ]
+     },
+     "derived_ms": {
+      "lo": 7900,
+      "hi": 7900
+     },
+     "tolerance_ms": 50,
+     "observed": null,
+     "note": "double Mega Ball rounds only"
+    },
+    {
+     "cue": "Result",
+     "beat": "result_tile_in_after_mega_number",
+     "anchor": "last mega number",
+     "kind": "dom",
+     "source": "derived",
+     "formula": {
+      "lo": [
+       1500,
+       500
+      ],
+      "hi": [
+       1500,
+       500
+      ]
+     },
+     "derived_ms": {
+      "lo": 2000,
+      "hi": 2000
+     },
+     "tolerance_ms": 50,
+     "observed": null,
+     "note": "hold after the HUD Mega Ball number (round_choreography.PowerBallDrawing_ball), then GameResolved: win/no-win stinger, result tile"
+    },
+    {
+     "cue": "Result",
+     "beat": "result_tile_fade_in",
+     "anchor": "result tile in",
+     "kind": "dom",
+     "source": "unmeasured",
+     "tolerance_ms": 50,
+     "observed": null,
+     "note": "opacity 0 to 1 of the result tile; no configured value among the bundle facts",
+     "reported": {
+      "source_doc": "research/games-local/mega-ball-rea.md",
+      "quote": "about 0.3–0.4 s",
+      "value_ms": [
+       300,
+       400
+      ],
+      "precision_ms": 50,
+      "campaign": "first campaign, 2026-10-21, another node; rounds not committed"
+     }
+    },
+    {
+     "cue": "Camera resolve",
+     "beat": "camera_resolve_duration",
+     "anchor": "GameResolved",
+     "kind": "video",
+     "source": "configured",
+     "fact": "timing_table.gameResolvedPosition.slow",
+     "configured_ms": 6000,
+     "tolerance_ms": 100,
+     "observed": null,
+     "note": "back to the betting pose (Fast: the Fast pose) while the balls run down the return paths"
+    },
+    {
+     "cue": "Bets open",
+     "beat": "bets_reopen_after_result",
+     "anchor": "result tile in",
+     "kind": "dom",
+     "source": "configured",
+     "fact": "settings_defaults.rngGameResultDisplayDuration_ms",
+     "configured_ms": 4500,
+     "tolerance_ms": 50,
+     "observed": null,
+     "note": "result display duration (bundle default, not overridden by the served config); the tile, cards and LAST WIN hold this long"
+    },
+    {
+     "cue": "Bets open",
+     "beat": "camera_bets_opened",
+     "anchor": "BetsOpened",
+     "kind": "video",
+     "source": "configured",
+     "fact": "camera.desktop_and_landscape.bets_opened",
+     "configured_ms": 1000,
+     "tolerance_ms": 100,
+     "observed": null,
+     "note": "text fact: 1 s ease to the betting pose; Normal and Relax then start the 8 s tease and 6.4 s sway"
+    },
+    {
+     "cue": "Round",
+     "beat": "ball_1_to_bets_open",
+     "anchor": "ball_1",
+     "kind": "dom",
+     "source": "derived",
+     "formula": {
+      "lo": [
+       "ball_draw_delays.slow_ms[0]",
+       "ball_draw_delays.slow_ms[1]",
+       "ball_draw_delays.slow_ms[2]",
+       "ball_draw_delays.slow_ms[3]",
+       "ball_draw_delays.slow_ms[4]",
+       "ball_draw_delays.slow_ms[5]",
+       "ball_draw_delays.slow_ms[6]",
+       "ball_draw_delays.slow_ms[7]",
+       "ball_draw_delays.slow_ms[8]",
+       "ball_draw_delays.slow_ms[9]",
+       "ball_draw_delays.slow_ms[10]",
+       "ball_draw_delays.slow_ms[11]",
+       "ball_draw_delays.slow_ms[12]",
+       "ball_draw_delays.slow_ms[13]",
+       "ball_draw_delays.slow_ms[14]",
+       "ball_draw_delays.slow_ms[15]",
+       "ball_draw_delays.slow_ms[16]",
+       "ball_draw_delays.slow_ms[17]",
+       "ball_draw_delays.slow_ms[18]",
+       "ball_draw_delays.slow_ms[19]",
+       3000,
+       "timing_table.powerBallPosition.slow",
+       400,
+       1500,
+       500,
+       "settings_defaults.rngGameResultDisplayDuration_ms"
+      ],
+      "hi": [
+       "ball_draw_delays.slow_ms[0]",
+       "ball_draw_delays.slow_ms[1]",
+       "ball_draw_delays.slow_ms[2]",
+       "ball_draw_delays.slow_ms[3]",
+       "ball_draw_delays.slow_ms[4]",
+       "ball_draw_delays.slow_ms[5]",
+       "ball_draw_delays.slow_ms[6]",
+       "ball_draw_delays.slow_ms[7]",
+       "ball_draw_delays.slow_ms[8]",
+       "ball_draw_delays.slow_ms[9]",
+       "ball_draw_delays.slow_ms[10]",
+       "ball_draw_delays.slow_ms[11]",
+       "ball_draw_delays.slow_ms[12]",
+       "ball_draw_delays.slow_ms[13]",
+       "ball_draw_delays.slow_ms[14]",
+       "ball_draw_delays.slow_ms[15]",
+       "ball_draw_delays.slow_ms[16]",
+       "ball_draw_delays.slow_ms[17]",
+       "ball_draw_delays.slow_ms[18]",
+       "ball_draw_delays.slow_ms[19]",
+       "timing_table.powerMultiplierPosition.slow",
+       3000,
+       "timing_table.powerBallPosition.slow",
+       400,
+       1500,
+       500,
+       "settings_defaults.rngGameResultDisplayDuration_ms"
+      ]
+     },
+     "derived_ms": {
+      "lo": 50400,
+      "hi": 52400
+     },
+     "tolerance_ms": 50,
+     "observed": null,
+     "note": "one Mega Ball; a second adds second_number_after_first_number; the full PLAY-to-bets-open cycle adds PLAY to ball_1 (unmeasured, at least the GameResult latency)"
+    }
+   ]
+  }
+ },
+ "audio_cues": {
+  "fast": [
+   {
+    "cue": "FpPlaySound",
+    "fires": "on the PLAY press",
+    "anchor": "play",
+    "offset_ms": 0,
+    "source": "configured",
+    "fact": "interaction.play_sound"
+   },
+   {
+    "cue": "Bundle1/10/15/25CardSound",
+    "fires": "on a bundle bought, by bundle size class",
+    "anchor": "buy press",
+    "offset_ms": 0,
+    "source": "configured",
+    "fact": "sound.cues"
+   },
+   {
+    "cue": "UndoSound, IncreaseBetSound, DecreaseBetSound",
+    "fires": "on UNDO and card value -/+",
+    "anchor": "press",
+    "offset_ms": 0,
+    "source": "configured",
+    "fact": "sound.cues"
+   },
+   {
+    "cue": "clickingFail",
+    "fires": "refused press, debounced 300 ms, with the 1800 ms refusal tooltip",
+    "anchor": "press",
+    "offset_ms": 0,
+    "source": "configured",
+    "fact": "interaction.bundle_refusal"
+   },
+   {
+    "cue": "BallsDrawingBgmSound",
+    "fires": "music bed from the BallDrawing phase (loops, gain 0.7, 1 s fade when stopped)",
+    "anchor": "BallDrawing phase",
+    "offset_ms": 0,
+    "source": "configured",
+    "fact": "round_choreography.BallDrawing"
+   },
+   {
+    "cue": "BallDrawnSound (BallTick)",
+    "fires": "once per numbered ball, 20 per round",
+    "anchor": "each ball draw start",
+    "offset_ms": 400,
+    "spacing_ms": [
+     200,
+     200,
+     200,
+     200,
+     200,
+     200,
+     200,
+     200,
+     200,
+     200,
+     200,
+     200,
+     200,
+     200,
+     200,
+     200,
+     200,
+     200,
+     200
+    ],
+    "source": "configured",
+    "fact": "ball_draw_delays.ball_drawn_sound_after_ms",
+    "note": "the BallTick sample is about 0.30 s, longer than the 200 ms Fast spacing, so Fast ticks overlap"
+   },
+   {
+    "cue": "CardsSortingSound",
+    "fires": "when the card order changes during the draw (only once money balls exist)",
+    "anchor": "ball",
+    "source": "configured",
+    "fact": "interaction.card_sort_sound"
+   },
+   {
+    "cue": "FirstLineHitSound / LinesHitSound",
+    "fires": "when the total completed-line count rises: the first line, then any further",
+    "anchor": "ball",
+    "source": "configured",
+    "fact": "interaction.line_hit_sound"
+   },
+   {
+    "cue": "MultiplierBgmSound + WheelLaunchSound",
+    "fires": "PowerBallDrawing phase: the reel launches (second Mega Ball: SecondPowerBallSound instead)",
+    "anchor": "ball_20",
+    "offset_ms": 200,
+    "source": "derived",
+    "fact": "ball_draw_delays.fast_ms[19]",
+    "note": "WheelLaunch (sample about 10.7 s) fades out over 1 s on landing"
+   },
+   {
+    "cue": "MultiplierLandHighValueSound / MultiplierLandLowValueSound",
+    "fires": "reel lands: above 15x High, otherwise Low",
+    "anchor": "reel launch",
+    "offset_ms": 3000,
+    "source": "configured",
+    "fact": "mega_multiplier_reel.spin.duration_s"
+   },
+   {
+    "cue": "FinalBallShownSound",
+    "fires": "the Mega Ball is drawn; the HUD shows its number 400 ms later",
+    "anchor": "HUD Mega Ball number",
+    "offset_ms": -400,
+    "source": "configured",
+    "fact": "round_choreography.PowerBallDrawing_ball"
+   },
+   {
+    "cue": "GameResolvedBgmSound + WinSmall/WinMedium/WinBig/NoWin",
+    "fires": "GameResolved: net win under 100% of the stake Small, exactly 100% Medium, over 100% Big, no win NoWin",
+    "anchor": "last HUD Mega Ball number",
+    "offset_ms": 2000,
+    "source": "derived",
+    "fact": "round_choreography.PowerBallDrawing_ball",
+    "note": "the 1500 + 500 ms hold"
+   },
+   {
+    "cue": "BetsOpenedBgmSound",
+    "fires": "BetsOpened; the four stingers stop",
+    "anchor": "result tile in",
+    "offset_ms": 4500,
+    "source": "derived",
+    "fact": "settings_defaults.rngGameResultDisplayDuration_ms"
+   }
+  ],
+  "normal": [
+   {
+    "cue": "FpPlaySound",
+    "fires": "on the PLAY press",
+    "anchor": "play",
+    "offset_ms": 0,
+    "source": "configured",
+    "fact": "interaction.play_sound"
+   },
+   {
+    "cue": "Bundle1/10/15/25CardSound",
+    "fires": "on a bundle bought, by bundle size class",
+    "anchor": "buy press",
+    "offset_ms": 0,
+    "source": "configured",
+    "fact": "sound.cues"
+   },
+   {
+    "cue": "UndoSound, IncreaseBetSound, DecreaseBetSound",
+    "fires": "on UNDO and card value -/+",
+    "anchor": "press",
+    "offset_ms": 0,
+    "source": "configured",
+    "fact": "sound.cues"
+   },
+   {
+    "cue": "clickingFail",
+    "fires": "refused press, debounced 300 ms, with the 1800 ms refusal tooltip",
+    "anchor": "press",
+    "offset_ms": 0,
+    "source": "configured",
+    "fact": "interaction.bundle_refusal"
+   },
+   {
+    "cue": "BallsDrawingBgmSound",
+    "fires": "music bed from the BallDrawing phase (loops, gain 0.7, 1 s fade when stopped)",
+    "anchor": "BallDrawing phase",
+    "offset_ms": 0,
+    "source": "configured",
+    "fact": "round_choreography.BallDrawing"
+   },
+   {
+    "cue": "BallDrawnSound (BallTick)",
+    "fires": "once per numbered ball, 20 per round",
+    "anchor": "each ball draw start",
+    "offset_ms": 400,
+    "spacing_ms": [
+     300,
+     300,
+     300,
+     300,
+     300,
+     300,
+     300,
+     300,
+     300,
+     300,
+     300,
+     300,
+     300,
+     300,
+     300,
+     725,
+     1150,
+     1575,
+     2000
+    ],
+    "source": "configured",
+    "fact": "ball_draw_delays.ball_drawn_sound_after_ms"
+   },
+   {
+    "cue": "CardsSortingSound",
+    "fires": "when the card order changes during the draw (only once money balls exist)",
+    "anchor": "ball",
+    "source": "configured",
+    "fact": "interaction.card_sort_sound"
+   },
+   {
+    "cue": "FirstLineHitSound / LinesHitSound",
+    "fires": "when the total completed-line count rises: the first line, then any further",
+    "anchor": "ball",
+    "source": "configured",
+    "fact": "interaction.line_hit_sound"
+   },
+   {
+    "cue": "MultiplierBgmSound + WheelLaunchSound",
+    "fires": "PowerBallDrawing phase: the reel launches (second Mega Ball: SecondPowerBallSound instead)",
+    "anchor": "ball_20",
+    "offset_ms": 2500,
+    "source": "derived",
+    "fact": "ball_draw_delays.normal_ms[19]",
+    "note": "WheelLaunch (sample about 10.7 s) fades out over 1 s on landing"
+   },
+   {
+    "cue": "MultiplierLandHighValueSound / MultiplierLandLowValueSound",
+    "fires": "reel lands: above 15x High, otherwise Low",
+    "anchor": "reel launch",
+    "offset_ms": 3000,
+    "source": "configured",
+    "fact": "mega_multiplier_reel.spin.duration_s"
+   },
+   {
+    "cue": "FinalBallShownSound",
+    "fires": "the Mega Ball is drawn; the HUD shows its number 400 ms later",
+    "anchor": "HUD Mega Ball number",
+    "offset_ms": -400,
+    "source": "configured",
+    "fact": "round_choreography.PowerBallDrawing_ball"
+   },
+   {
+    "cue": "GameResolvedBgmSound + WinSmall/WinMedium/WinBig/NoWin",
+    "fires": "GameResolved: net win under 100% of the stake Small, exactly 100% Medium, over 100% Big, no win NoWin",
+    "anchor": "last HUD Mega Ball number",
+    "offset_ms": 2000,
+    "source": "derived",
+    "fact": "round_choreography.PowerBallDrawing_ball",
+    "note": "the 1500 + 500 ms hold"
+   },
+   {
+    "cue": "BetsOpenedBgmSound",
+    "fires": "BetsOpened; the four stingers stop",
+    "anchor": "result tile in",
+    "offset_ms": 4500,
+    "source": "derived",
+    "fact": "settings_defaults.rngGameResultDisplayDuration_ms"
+   }
+  ],
+  "slow": [
+   {
+    "cue": "FpPlaySound",
+    "fires": "on the PLAY press",
+    "anchor": "play",
+    "offset_ms": 0,
+    "source": "configured",
+    "fact": "interaction.play_sound"
+   },
+   {
+    "cue": "Bundle1/10/15/25CardSound",
+    "fires": "on a bundle bought, by bundle size class",
+    "anchor": "buy press",
+    "offset_ms": 0,
+    "source": "configured",
+    "fact": "sound.cues"
+   },
+   {
+    "cue": "UndoSound, IncreaseBetSound, DecreaseBetSound",
+    "fires": "on UNDO and card value -/+",
+    "anchor": "press",
+    "offset_ms": 0,
+    "source": "configured",
+    "fact": "sound.cues"
+   },
+   {
+    "cue": "clickingFail",
+    "fires": "refused press, debounced 300 ms, with the 1800 ms refusal tooltip",
+    "anchor": "press",
+    "offset_ms": 0,
+    "source": "configured",
+    "fact": "interaction.bundle_refusal"
+   },
+   {
+    "cue": "BallsDrawingBgmSound",
+    "fires": "music bed from the BallDrawing phase (loops, gain 0.7, 1 s fade when stopped)",
+    "anchor": "BallDrawing phase",
+    "offset_ms": 0,
+    "source": "configured",
+    "fact": "round_choreography.BallDrawing"
+   },
+   {
+    "cue": "BallDrawnSound (BallTick)",
+    "fires": "once per numbered ball, 20 per round",
+    "anchor": "each ball draw start",
+    "offset_ms": 400,
+    "spacing_ms": [
+     1900,
+     1900,
+     1900,
+     1900,
+     1900,
+     1900,
+     1900,
+     1900,
+     1900,
+     1900,
+     1900,
+     1900,
+     1900,
+     1900,
+     1900,
+     1900,
+     1900,
+     1900,
+     1900
+    ],
+    "source": "configured",
+    "fact": "ball_draw_delays.ball_drawn_sound_after_ms"
+   },
+   {
+    "cue": "CardsSortingSound",
+    "fires": "when the card order changes during the draw (only once money balls exist)",
+    "anchor": "ball",
+    "source": "configured",
+    "fact": "interaction.card_sort_sound"
+   },
+   {
+    "cue": "FirstLineHitSound / LinesHitSound",
+    "fires": "when the total completed-line count rises: the first line, then any further",
+    "anchor": "ball",
+    "source": "configured",
+    "fact": "interaction.line_hit_sound"
+   },
+   {
+    "cue": "MultiplierBgmSound + WheelLaunchSound",
+    "fires": "PowerBallDrawing phase: the reel launches (second Mega Ball: SecondPowerBallSound instead)",
+    "anchor": "ball_20",
+    "offset_ms": 1900,
+    "source": "derived",
+    "fact": "ball_draw_delays.slow_ms[19]",
+    "note": "WheelLaunch (sample about 10.7 s) fades out over 1 s on landing"
+   },
+   {
+    "cue": "MultiplierLandHighValueSound / MultiplierLandLowValueSound",
+    "fires": "reel lands: above 15x High, otherwise Low",
+    "anchor": "reel launch",
+    "offset_ms": 3000,
+    "source": "configured",
+    "fact": "mega_multiplier_reel.spin.duration_s"
+   },
+   {
+    "cue": "FinalBallShownSound",
+    "fires": "the Mega Ball is drawn; the HUD shows its number 400 ms later",
+    "anchor": "HUD Mega Ball number",
+    "offset_ms": -400,
+    "source": "configured",
+    "fact": "round_choreography.PowerBallDrawing_ball"
+   },
+   {
+    "cue": "GameResolvedBgmSound + WinSmall/WinMedium/WinBig/NoWin",
+    "fires": "GameResolved: net win under 100% of the stake Small, exactly 100% Medium, over 100% Big, no win NoWin",
+    "anchor": "last HUD Mega Ball number",
+    "offset_ms": 2000,
+    "source": "derived",
+    "fact": "round_choreography.PowerBallDrawing_ball",
+    "note": "the 1500 + 500 ms hold"
+   },
+   {
+    "cue": "BetsOpenedBgmSound",
+    "fires": "BetsOpened; the four stingers stop",
+    "anchor": "result tile in",
+    "offset_ms": 4500,
+    "source": "derived",
+    "fact": "settings_defaults.rngGameResultDisplayDuration_ms"
+   }
+  ]
+ }
+}

@@ -1,0 +1,86 @@
+    Blocking waiting for file lock on package cache
+    Blocking waiting for file lock on package cache
+    Blocking waiting for file lock on package cache
+   Compiling craps-terminal v0.1.0 (/home/r/Coding/Evolution-wt/t34)
+    Finished `test` profile [unoptimized] target(s) in 31.50s
+     Running tests/economy_buffer.rs (target-local/debug/deps/economy_buffer-60000584e2e4b708)
+
+running 20 tests
+test an_outstanding_advance_is_rebuilding ... ok
+test a_voided_book_never_reaches_chance_and_adds_nothing ... ok
+test a_book_drawn_in_a_later_hour_adds_its_risk_to_that_hour ... ok
+test a_tampered_buffer_or_average_is_quarantined_on_replay ... ok
+test a_book_without_an_exact_joint_law_enters_as_the_two_point_bound ... ok
+test a_draw_settled_across_hours_adds_its_joint_risk_once ... ok
+test the_spec_smoothing_example_holds_seven_days_then_halves_every_thirty ... ok
+test an_unpriced_book_enters_as_the_mean_zero_two_point_bound ... ok
+test draws_without_positive_drift_have_no_tail_term_and_mu_zero_no_variance_term ... ok
+test a_book_whose_cost_lies_outside_its_range_is_quarantined ... ok
+test one_straight_moves_the_averages_and_lifts_b_in_its_hour ... ok
+test hours_without_draws_leave_every_term_at_its_degenerate_value ... ok
+test books_on_one_draw_enter_as_one_joint_draw ... ok
+test skipped_hours_close_as_empty_hours ... ok
+test with_mu_zero_the_tail_term_still_sets_b_star ... ok
+test every_band_below_stalled_is_reached ... ok
+test a_falling_b_star_is_announced_and_held_for_168_hours_then_decays ... ok
+test stalled_needs_a_month_old_head_and_activity_below_half_its_level ... ok
+test wash_play_cannot_move_the_buffer ... ok
+test model_inputs_match_the_simulator_on_a_sixty_day_series ... ok
+
+test result: ok. 20 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 31.70s
+
+     Running tests/lightning_blackjack.rs (target-local/debug/deps/lightning_blackjack-4c8a9a16a2a9afc5)
+
+running 14 tests
+test guide_worked_amounts_are_bound_to_independent_ordinary_receipts ... ok
+test keyboard_one_seat_menu_confirms_both_costs_once_and_chips_are_variant_specific ... ok
+test synthetic_uncommitted_undo_clear_and_clear_undo_preserve_fee_inclusive_balance ... ok
+test ordinary_fee_win_receipt_reconciles_and_awards_future_six_times ... ok
+test captured_journey_rejects_broken_money_and_carry_handoffs ... ok
+test ordinary_earned_carry_flows_into_next_hand_in_one_keyboard_session ... ok
+test ordinary_normal_motion_and_reduced_motion_have_same_fee_and_carry_result ... ok
+test malformed_fixture_cannot_claim_fee_or_next_round_award ... ok
+test ordinary_carried_loss_and_win_match_each_spend_receipt ... ok
+test first_play_guide_completes_skips_reopens_and_never_places_a_live_bet ... ok
+test replay_guide_and_evidence_notes_pause_actual_cards_and_keep_hidden_identity_private ... FAILED
+test hidden_dealer_identity_and_color_never_change_variant_render ... ok
+test four_illustrated_examples_fit_compact_and_normal_motion_converges_to_reduced_endpoints ... ok
+test ordinary_two_round_keyboard_journey_earns_carry_then_separates_each_chip_and_loss ... ok
+
+failures:
+
+---- replay_guide_and_evidence_notes_pause_actual_cards_and_keep_hidden_identity_private stdout ----
+
+thread 'replay_guide_and_evidence_notes_pause_actual_cards_and_keep_hidden_identity_private' (95907) panicked at tests/lightning_blackjack.rs:103:9:
+Missing OPEN::
+LIGHTNING BLACKJACK · ORDINARY CAPTURE REPLAY · ROUND 1         
+B╭ KEYBOARD & EVIDENCE ───────────────────────────────────────╮ 
+ │b m Enter: Main + equal fee. i: chips. Space: deal/skip.    │ 
+T│h/s/d/p: decisions. y/n: insurance. u/x/r: edit book.       │ 
+N│? replays guide. Esc/e closes notes. Your hand is paused.   │ 
+ │                                                            │ 
+ │CONFIG: b946f860 / source a626d250. Newer 2c10175d has      │ 
+╭│startup evidence only, no accepted wager.                   │╮
+││                                                            ││
+╰│OBSERVED: equal fee, qualified 2× win, 5× loss, soft17 earn │╯
+╭│→ partial-qualification loss. The guide combines separate   │╮
+││recorded examples.                                          ││
+││                                                            ││
+││OPEN REFERENCE: mixed winning/natural/push allocation,      ││
+││rounding, split/double qualification, carry                 ││
+╰│cancellation/reload.                                        │╯
+S│                                                            │ 
+F│LOCAL POLICY: AUTHORED                                      │d
+A│lightning-blackjack-carry-v2-reshuffle. Fresh 8-deck shoe   │ 
+E│each round. Boost kept for 7 epochs, redeemed by your next  │ 
+ ╰────────────────────────────────────────────────────────────╯ 
+                                                                
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+
+failures:
+    replay_guide_and_evidence_notes_pause_actual_cards_and_keep_hidden_identity_private
+
+test result: FAILED. 13 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.72s
+
+error: test failed, to rerun pass `--test lightning_blackjack`

@@ -1,0 +1,5 @@
+# Dream Catcher REA baseline, 2026-10-21
+
+The research note is [`research/games-local/dream-catcher-rea.md`](../../../../research/games-local/dream-catcher-rea.md); the frozen timing bands are [`../cadence-bands.json`](../cadence-bands.json) (checked by `tools/check_cadence.py`). This folder holds the supporting records: per-round beats (`rounds.jsonl`), bundle facts with offsets (`bundle-facts.json`), the sound cue list (`sound-cues.json`), layout metrics (`layout-metrics.json`), table config keys (`table-config.json`), the reference resource hash list for `scripts/check-reference-assets --index` (`reference-resources.json`), the sanitized index of the private capture store (`evidence-index.json`) and the tools exactly as run (`tools/`). The captures themselves are private and gitignored under `research/evidence/games-dream-catcher-rea/` of the `feature/games-local` checkout.
+
+Recompute from the captures: `tools/energy.py` (desktop sessions), `tools/analyse.py`, `tools/audio.py` per session, then `tools/aggregate.py raw raw/frozen`; the Python tools need numpy and opencv-python-headless (the CM-36 environment).

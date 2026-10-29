@@ -1,0 +1,160 @@
+{
+  "schema_version": 1,
+  "what": "Literal values read from the reference's shipped game bundle and served configuration (games-mega-ball-rea, 2026-10-21). Each fact names the anchor string and its character offset in the bundle; tools/verify_bundle_facts.py re-checks every anchor against the private bundle copy and its SHA-256. Values are measurements of the reference, never assets; nothing here is shipped.",
+  "bundle": {
+    "file": "rngmegabal.46724750.js",
+    "sha256": "533bd056a3ebc8e74d3059053df189cf8fc81aa065fc75237417706a582f5b4a",
+    "bytes": 613259,
+    "private_copy": "research/evidence/games-mega-ball-rea/bundle-app/rngmegabal.46724750.js",
+    "previous_build_seen_2026_10_12": "rngmegabal.f85408b9.js (games/mega-ball/validation/capture-index.json); the build changed since"
+  },
+  "served_config": {
+    "source": "launch 'config' response (private: it also carries session and wrapper tokens, so only these keys are copied)",
+    "rng_draw_balls_delay_ms": 2000,
+    "rng_draw_first_balls_delay_ms": "not served; bundle default 300",
+    "rng_game_result_display_duration_ms": "not served; bundle default 4500",
+    "power_ball_multiplier_delay_ms": "not served; bundle default 0",
+    "max_cards_count": 400,
+    "card_bet_min": 0.01,
+    "card_bet_max": 100,
+    "payout_limit": 500000,
+    "switch_enhanced_card_layout_limit": 100,
+    "onboarding_disabled": true,
+    "autoplay_api": true,
+    "disable_speed_mode": "not served (speed modes enabled)",
+    "bingo_card_bundles": "not served; bundle default 1,10,25,100"
+  },
+  "settings_defaults": {
+    "anchor": "rngDrawBallsDelay:()=>Number(A.rawConfig.rng_draw_balls_delay)||1e3",
+    "offset": 110956,
+    "rngDrawBallsDelay_ms": 1000,
+    "rngDrawFirstBallsDelay_ms": 300,
+    "rngGameResultDisplayDuration_ms": 4500,
+    "powerBallMultiplierDelay_ms": 0,
+    "bingo_card_bundles": [1, 10, 25, 100],
+    "ball_colors_default": ["#ffdb00", "#04c64c", "#bbbbbb", "#ffdb00", "#04c64c"]
+  },
+  "speed_modes": {
+    "anchor": "A.Normal=\"normal\",A.Fast=\"fast\",A.Slow=\"slow\"",
+    "offset": 351406,
+    "ids": ["fast", "normal", "slow"],
+    "labels": {"fast": "Fast", "normal": "Normal", "slow": "Relax"},
+    "default": "normal",
+    "default_anchor": "getDefaultValue:()=>X.hR.Normal",
+    "default_offset": 114090,
+    "persisted_as": "user preference 'speedMode' (saved to the backend); help: 'You can change the game speed between rounds.'"
+  },
+  "timing_table": {
+    "anchor": "const xe={ballDrawingPosition:",
+    "offset": 228238,
+    "note": "durations in ms of the camera transitions per Playback Rate",
+    "ballDrawingPosition": {"normal": 8000, "fast": 2000, "slow": 10000},
+    "powerMultiplierPosition": {"normal": 2000, "fast": 1000, "slow": 2000},
+    "powerBallPosition": {"normal": 2500, "fast": 2500, "slow": 2500},
+    "gameResolvedPosition": {"normal": 3000, "fast": 2000, "slow": 6000}
+  },
+  "ball_draw_delays": {
+    "anchor": "function ve(A,W,e,$){",
+    "offset": 228814,
+    "rule": "delay after drawn ball k (k=1..20) before the next step; first=300 (first-balls delay), regular=rng_draw_balls_delay (served 2000), final=2500",
+    "normal": "15 x first (300), then lerp(first, regular, 0.25, 0.5, 0.75, 1.0) = 725, 1150, 1575, 2000, then 2500 after ball 20",
+    "fast": "20 x 0.1 x regular = 200 each",
+    "slow": "20 x 0.95 x regular = 1900 each",
+    "normal_ms": [300, 300, 300, 300, 300, 300, 300, 300, 300, 300, 300, 300, 300, 300, 300, 725, 1150, 1575, 2000, 2500],
+    "fast_ms": [200, 200, 200, 200, 200, 200, 200, 200, 200, 200, 200, 200, 200, 200, 200, 200, 200, 200, 200, 200],
+    "slow_ms": [1900, 1900, 1900, 1900, 1900, 1900, 1900, 1900, 1900, 1900, 1900, 1900, 1900, 1900, 1900, 1900, 1900, 1900, 1900, 1900],
+    "ball_drawn_sound_after_ms": 400,
+    "draw_animation_playback_speed": 1.2
+  },
+  "camera": {
+    "anchor": "createCameraFlow(A){",
+    "offset": 287109,
+    "default_poses_anchor": ",iA={target:new F.Pq(0,105,10)",
+    "default_poses_offset": 284158,
+    "engine": "Babylon.js ArcRotateCamera (alpha = orbit about the vertical axis, beta = angle from the vertical axis, radius in scene units, fov vertical); flyTo with easing",
+    "convention": "beta 90 = level with the target; beta 75 = 15 degrees above it",
+    "desktop_and_landscape": {
+      "betting_default_desktop": {"target": [0, 105, 10], "alpha_deg": 270, "beta_deg": 81, "radius": 410, "fov_deg": 37, "ease": "in-out", "used_when": "Normal/Relax, desktop (iA)"},
+      "betting_default_phone_landscape": {"target": [0, 125, 10], "alpha_deg": 270, "beta_deg": 77, "radius": 410, "fov_deg": 37, "ease": "in-out", "used_when": "Normal/Relax, phone not portrait (MA)"},
+      "fast_pose": {"target": [0, 130, 42], "alpha_deg": 270, "beta_deg": 82, "radius": 320, "fov_deg": 37, "ease": "in-out", "used_when": "Fast: betting default (1 s), ball drawing, Mega multiplier, and the resolved return"},
+      "ball_drawing": {"target": [0, 135, 42], "alpha_deg": 270, "beta_deg": 75, "radius_desktop": 220, "radius_phone": 285, "fov_deg": 37, "ease": "out", "duration": "ballDrawingPosition"},
+      "mega_multiplier": {"target": [0, 130, 42], "alpha_deg": 270, "beta_deg": 82, "radius": 320, "fov_deg": 37, "ease": "in-out", "duration": "powerMultiplierPosition"},
+      "mega_ball": {"target_desktop": [0, 150, 42], "target_phone": [0, 150, 17.5], "alpha_deg": 270, "beta_deg": 75, "radius_desktop": 220, "radius_phone": 285, "fov_deg": 30, "ease": "in-out", "duration": "powerBallPosition"},
+      "resolved_return": "back to the betting default over gameResolvedPosition (Fast: to the Fast pose)",
+      "bets_opened": "Normal/Relax: betting default pose, duration 1 s; Fast: Fast pose, 1 s"
+    },
+    "phone_portrait": {
+      "viewport": "camera viewport height x1.5 (the scene is drawn taller than the canvas)",
+      "betting_default": {"target": [0, 120, 10.82], "alpha_deg": 270, "beta_deg": 90, "radius": 200, "fov_deg": 54.51},
+      "ball_drawing": {"target": [0, 152, 42], "alpha_deg": 270, "beta_deg": 90, "radius": 150, "fov_deg": 40, "duration": "ballDrawingPosition"},
+      "mega_multiplier": {"target": [-25, 152, 42], "alpha_deg": 270, "beta_deg": 90, "radius": 200, "fov_deg": 40, "duration": "powerMultiplierPosition"},
+      "mega_ball": {"target": [0, 152, 42], "alpha_deg": 270, "beta_deg": 90, "radius": 140, "fov_deg": 40, "duration": "powerBallPosition"},
+      "resolved_return": "betting default over gameResolvedPosition"
+    },
+    "betting_tease": {
+      "anchor": "\"startTeaseAnimation\",()=>{",
+      "offset": 295181,
+      "rule": "Normal/Relax betting only (never Fast): ease the orbit to alpha 260 over 8 s, then loop alpha 260 -> 280 -> 260 over 384 animation frames (6.4 s at 60 fps), ease in-out"
+    }
+  },
+  "round_choreography": {
+    "anchor": "setGamePhase(A){this.phase=A",
+    "offset": 289038,
+    "phases": ["BetsOpened", "BallDrawing", "PowerBallDrawing", "GameResolved"],
+    "server": "StartGame returns one GameResult: the initial game plus ordered JSON patches (20 drawn balls, PowerBallDrawing, the multiplier and Mega Ball patches, GameResolved). The client replays the patches against its own timers; nothing more arrives from the server during the round.",
+    "BetsOpened": "stop the four win/no-win stingers, music BetsOpenedBgm, return the balls to the drum",
+    "BallDrawing": "music BallsDrawingBgm, camera to ball_drawing; each ball: draw animation (x1.2 speed) + BallTick sound 400 ms later, next ball after its delay",
+    "PowerBallDrawing_multiplier": "camera to mega_multiplier, music MultiplierBgm, WheelLaunch (first Mega Ball) or SecondPowerBall (second), the left-wall reel spins 3 s and lands on the multiplier, the colour wall shifts to the multiplier's hue over 0.3 s, WheelLaunch fades out over 1 s, MultiplierLand High (multiplier > 15) or Low sound",
+    "PowerBallDrawing_ball": "camera to mega_ball (2.5 s), the Mega Ball is drawn into slot 20+n, FinalBallShown sound, +400 ms the HUD marks it, then holds 1500 + 500 ms",
+    "GameResolved": "music GameResolvedBgm, balls return along 22 return paths, camera back over gameResolvedPosition; result tile; next betting after rngGameResultDisplayDuration (4500 ms)"
+  },
+  "mega_multiplier_reel": {
+    "anchor": "HA=[5,10,15,5,10,100",
+    "offset": 270929,
+    "strip_25_cells": [5, 10, 15, 5, 10, 100, 5, 12, 5, 15, 10, 5, 12, 20, 10, 5, 25, 10, 5, 15, 5, 12, 50, 5, 10],
+    "values": [5, 10, 12, 15, 20, 25, 50, 100],
+    "spin": {"anchor": "playWheelSpin(A){", "offset": 274366, "keys_s": [[0, "target-3 strips"], [1.75, "target-0.8"], [2.5, "target+0.005 (overshoot)"], [2.75, "target-0.0021"], [3.0, "target"]], "duration_s": 3.0, "motion_blur_during_spin": true},
+    "wall_hue_shift": {"anchor": "VA={5:{h:-53", "offset": 269068, "hsv_by_multiplier": {"5": [-53, 1.4, 0.9], "10": [-78, 1, 1], "12": [-78, 1, 1], "15": [-15, 1.3, 0.8], "20": [-15, 1.3, 0.8], "25": [0, 1.2, 0.9], "50": [0, 1.2, 0.9], "100": [75, 1.55, 0.8]}, "idle_hsv": [110, 1, 1], "blend_s": 0.3},
+    "note": "the strip's cell frequencies are the reel's art, not the multiplier distribution; the multiplier is the server's"
+  },
+  "sound": {
+    "enum_anchor": "A.UndoSound=\"UndoSound\"",
+    "enum_offset": 313077,
+    "config": "ecasOptions.json (private copy): buses master > effects | music | voice; music beds loop at gain 0.7 and fade out over 1 s when stopped",
+    "cues": {
+      "FpPlaySound": "PLAY pressed (FP_Play, 52 ms)",
+      "Bundle1CardSound/Bundle10CardSound/Bundle15CardSound/Bundle25CardSound": "a bundle bought, by bundle size (Single/Small/Medium/Large)",
+      "UndoSound": "UNDO",
+      "IncreaseBetSound/DecreaseBetSound": "card value +/-",
+      "clickingFail": "refused press (disabled bundle, value at min/max), debounced 300 ms",
+      "BallDrawnSound": "BallTick, 400 ms after each ball starts its draw",
+      "CardsSortingSound": "cards re-sorted during the draw (only when money balls exist and the order changed)",
+      "FirstLineHitSound/LinesHitSound": "the total completed-line count rises: first line, then any further lines",
+      "WheelLaunchSound": "first Mega Ball multiplier reel launch (fades out over 1 s on landing)",
+      "SecondPowerBallSound": "second Mega Ball multiplier reel launch",
+      "MultiplierLandHighValueSound/MultiplierLandLowValueSound": "reel lands: > 15x high, otherwise low",
+      "FinalBallShownSound": "the Mega Ball is drawn",
+      "WinSmallSound/WinMediumSound/WinBigSound/NoWinSound": "at GameResolved: net win under 100% of the stake = Small, exactly 100% = Medium, over 100% = Big, no win = NoWin",
+      "BetsOpenedBgmSound/BallsDrawingBgmSound/MultiplierBgmSound/GameResolvedBgmSound": "music bed per phase (loops)",
+      "voice_placeBets/voice_youWin/voice_betsRejected": "voice-over only for the Brazilian-Portuguese voice language; silent in English"
+    },
+    "sample_lengths_48khz": {
+      "Ball_Drop_BGM": 3248797, "Betting_BGM_Loop": 2145385, "FP_Play": 2508, "FinalBallShown": 87101, "GameResolved_BGM": 348578,
+      "Multiplier_BGM_Loop": 386195, "Multiplier_Land_High_Value-Med": 137091, "Multiplier_Land_Low_Value-Med": 141079, "SecondPowerBall": 134862,
+      "Wheel_Launch-Med": 514090, "1_Line_Win-Med": 69939, "2+_Line_Win-Med": 77741, "Arrange_Cards-Med": 12078, "BallTick-Med": 14490,
+      "Buy_10_Cards-Med": 24864, "Buy_15_Cards-Med": 25151, "Buy_1_Card-Med": 24994, "Buy_25_Cards-Med": 33019, "No_Win-Med": 156039,
+      "Value_Minus-Med": 48000, "Value_Plus-Med": 48000, "WinBig-Med": 342170, "WinMedium-Med": 376721, "WinSmall-Med": 336000,
+      "clickUIButton": 11520, "clickingFail": 57730, "undo": 12672
+    },
+    "sample_lengths_note": "the third atlas field, read as a length in samples at 48 kHz (an assumption, not checked against decoded audio): BallTick 0.30 s, Wheel_Launch 10.7 s, FP_Play 0.05 s"
+  },
+  "interaction": {
+    "bundle_refusal": {"anchor": "case e.notEnoughMoney:return PA.Kd.OutOfMoney", "offset": 22930, "reasons": ["OutOfMoney", "BetsClosed", "MaxCards"], "signal": "clickingFail sound + a tooltip over the pressed bundle for 1800 ms (e.g. 'Max Card Limit Reached')"},
+    "undo_hold_all": {"anchor": "longTapDuration:2e3,clickHoldTimeout:2e3", "offset": 264955, "hold_ms": 2000, "tooltip": "tooltip.holdToUndoAll"},
+    "play_sound": {"anchor": "A.playSound(b.Fi.FpPlaySound),W.play()", "offset": 262303},
+    "spacebar": {"anchor": "\"registerSpacebarEvents\"", "offset": 357772, "rule": "shared component supports Space-to-play when its prop spinOnSpacebarPress is set; in this game Space did nothing in the capture and the help lists only ESC"},
+    "win_type": {"anchor": "get winType(){", "offset": 218586},
+    "line_hit_sound": {"anchor": "1===A?n.Fi.FirstLineHitSound", "offset": 210461},
+    "card_sort_sound": {"anchor": "this.sortCards=SW(this,()=>{", "offset": 206973}
+  }
+}

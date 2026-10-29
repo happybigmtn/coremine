@@ -1,0 +1,148 @@
+{
+  "executable": "/home/r/Coding/Evolution/target/debug/evolution-terminal",
+  "arguments": [
+    "--replay",
+    "games/blackjack/fixtures/ordinary-five-seat-natural-push-16070952.json",
+    "--theme",
+    "casino"
+  ],
+  "working_directory": "/home/r/Coding/Evolution",
+  "environment": {
+    "TERM": "xterm-256color",
+    "COLORTERM": "truecolor",
+    "XDG_CONFIG_HOME": "/home/r/Coding/Evolution/research/evidence/terminal/blackjack-natural-v1/config",
+    "NO_COLOR": ""
+  },
+  "terminal": {
+    "columns": 64,
+    "rows": 22,
+    "scrollback": 100
+  },
+  "events": [
+    {
+      "at_ms": 250,
+      "type": "input",
+      "data": "bm1\r"
+    },
+    {
+      "at_ms": 350,
+      "type": "input",
+      "data": "bm2\r"
+    },
+    {
+      "at_ms": 450,
+      "type": "input",
+      "data": "bm3\r"
+    },
+    {
+      "at_ms": 550,
+      "type": "input",
+      "data": "bm4\r"
+    },
+    {
+      "at_ms": 650,
+      "type": "input",
+      "data": "bm5\r"
+    },
+    {
+      "at_ms": 1000,
+      "type": "input",
+      "data": " "
+    },
+    {
+      "at_ms": 5540,
+      "type": "input",
+      "data": "\u001b[C\u001b[C"
+    },
+    {
+      "at_ms": 5600,
+      "type": "input",
+      "data": "b"
+    },
+    {
+      "at_ms": 5750,
+      "type": "input",
+      "data": "s"
+    },
+    {
+      "at_ms": 5800,
+      "type": "input",
+      "data": "\r"
+    },
+    {
+      "at_ms": 6400,
+      "type": "input",
+      "data": "bs\r"
+    },
+    {
+      "at_ms": 7000,
+      "type": "input",
+      "data": "bs\r"
+    },
+    {
+      "at_ms": 7600,
+      "type": "input",
+      "data": "bs\r"
+    },
+    {
+      "at_ms": 10300,
+      "type": "input",
+      "data": "v"
+    },
+    {
+      "at_ms": 10600,
+      "type": "input",
+      "data": "\u001b[F"
+    },
+    {
+      "at_ms": 10800,
+      "type": "input",
+      "data": "r"
+    },
+    {
+      "at_ms": 11100,
+      "type": "input",
+      "data": "v"
+    },
+    {
+      "at_ms": 11400,
+      "type": "input",
+      "data": "r"
+    },
+    {
+      "at_ms": 11700,
+      "type": "input",
+      "data": "V"
+    },
+    {
+      "at_ms": 12000,
+      "type": "input",
+      "data": "v"
+    },
+    {
+      "at_ms": 12300,
+      "type": "input",
+      "data": "u"
+    },
+    {
+      "at_ms": 12600,
+      "type": "input",
+      "data": " "
+    },
+    {
+      "at_ms": 13200,
+      "type": "input",
+      "data": "q"
+    }
+  ],
+  "timeout_ms": 24000,
+  "idle_timeout_ms": 24000,
+  "settle_ms": 150,
+  "limits": {
+    "output_bytes": 30000000,
+    "files": 100,
+    "file_bytes": 1000000,
+    "processes": 100,
+    "filesystem_depth": 2
+  }
+}

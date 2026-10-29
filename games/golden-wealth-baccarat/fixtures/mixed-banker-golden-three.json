@@ -1,0 +1,90 @@
+{
+  "schema_version": 1,
+  "game_id": "golden-wealth-baccarat",
+  "fixture_id": "mixed-banker-golden-three",
+  "observation_mode": "normal-demo",
+  "initial_balance_cents": 99790,
+  "initial_round": 18,
+  "initial_cards_dealt": 99,
+  "book": {
+    "player": 100,
+    "banker": 100,
+    "tie": 100,
+    "player_pair": 100,
+    "banker_pair": 100
+  },
+  "round": {
+    "hand": {
+      "player": [
+        {
+          "rank": 8,
+          "suit": 0
+        },
+        {
+          "rank": 2,
+          "suit": 2
+        },
+        {
+          "rank": 11,
+          "suit": 1
+        }
+      ],
+      "banker": [
+        {
+          "rank": 10,
+          "suit": 0
+        },
+        {
+          "rank": 2,
+          "suit": 0
+        },
+        {
+          "rank": 6,
+          "suit": 2
+        }
+      ],
+      "winner": "Banker",
+      "natural": false
+    },
+    "lightning": [
+      {
+        "card": {
+          "rank": 6,
+          "suit": 2
+        },
+        "multiplier": 3
+      },
+      {
+        "card": {
+          "rank": 6,
+          "suit": 1
+        },
+        "multiplier": 3
+      },
+      {
+        "card": {
+          "rank": 8,
+          "suit": 1
+        },
+        "multiplier": 3
+      },
+      {
+        "card": {
+          "rank": 12,
+          "suit": 1
+        },
+        "multiplier": 3
+      },
+      {
+        "card": {
+          "rank": 11,
+          "suit": 1
+        },
+        "multiplier": 2
+      }
+    ]
+  },
+  "after_place_balance_cents": 99190,
+  "gross_cents": 395,
+  "settled_balance_cents": 99585
+}

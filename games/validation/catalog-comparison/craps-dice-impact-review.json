@@ -1,0 +1,42 @@
+{
+  "reviewer": "adversarial",
+  "review_method": "Primary self-review, not independent qualification",
+  "depth": "Deep rendering, geometry, clock and accounting-boundary composition review",
+  "binary_sha256": "8048018228d6e37dfdc8474f5732050d39ed24740a098ff75685a648883e59d0",
+  "findings": [],
+  "resolved_findings": [
+    {
+      "scenario": "Different tick counts produce different cosmetic faces at the same elapsed time",
+      "resolution": "Clock-based cosmetic faces replace tick counter; one350ms and35x10ms paths agree; different selected outcomes remain concealed."
+    },
+    {
+      "scenario": "Compact vertical jiggle overwrites stage border and result label",
+      "resolution": "Both dice fit their reserved region; actual64/132 SGR reads find54/90 intact face cells with white pips during motion/reveal/settlement."
+    },
+    {
+      "scenario": "Larger wide dice crowd the second same-point odds badge",
+      "resolution": "Failed expanded-stage test retained; compact Come/Field/line rows preserve the five-row contract lane; both odds targets operate at110x36/132x38/132x40."
+    },
+    {
+      "scenario": "Inline Come chip flight jumps away from its visible origin",
+      "resolution": "Failed travel test retained; inline chip locations now bind actual visible chip rectangle; travel regression passes without duplicate stake or accounting changes."
+    },
+    {
+      "scenario": "Whole-region sweep/fade conceals or recolors public dice",
+      "resolution": "Legacy effects limited to separate total-caption strip; outlined reveal accent uses absolute clock and excludes pip faces; expires before settlement and stays absent in reduced motion."
+    },
+    {
+      "scenario": "Frame offsets are mistaken for protocol-send timing",
+      "resolution": "Separate source-observation overlay corrects pointer-action origin and records903ms-later validated-submission step; neither is claimed to equal protocol send. Historical source index stays unchanged."
+    }
+  ],
+  "residual_risks": [
+    "Physical camera, 3D rotation and source cadence remain native adaptations/open",
+    "Compact pagination still hides nonselected wager families",
+    "Source initial working-default/persistence causes remain unresolved"
+  ],
+  "testing_gaps": [
+    "Primary review only; no independent certification",
+    "No new ordinary browser outcomes or later authority/economics qualification"
+  ]
+}

@@ -1,0 +1,57 @@
+{
+ "name": "desktop-betting-c1-vs-c2",
+ "before": "raw/desktop-nomusic-c1/start.png",
+ "after": "raw/desktop-nomusic-c2/start.png",
+ "result": {
+  "evidence_id": "ev_5749abea67c5e10898633d641f78818925e50c2730de9f7871c49c1b8dc1de2e",
+  "subject": null,
+  "provider": {
+   "id": "rea-cdp-browser",
+   "name": "REA Chrome DevTools Protocol observation provider",
+   "version": "2"
+  },
+  "analysis_profile": null,
+  "predicate_type": "rea.web-screenshot-diff",
+  "operation": "compare_web_screenshots",
+  "parameters": {
+   "before_artifact_sha256": "fa1ffde5f6412e385b3ce3985901959683aef23a5bceddca9aa683e8d30a7adc",
+   "after_artifact_sha256": "05d64c4fe36f202c5c486bf9db02425ef2b976e9d2c68951ce34004411014768",
+   "channel_threshold": 16
+  },
+  "raw_result": null,
+  "normalized_result": {
+   "before": {
+    "width": 1440,
+    "height": 900
+   },
+   "after": {
+    "width": 1440,
+    "height": 900
+   },
+   "channel_threshold": 16,
+   "limitations": [
+    "Pixel comparison does not perform OCR, semantic layout analysis, or perceptual color correction.",
+    "Only non-interlaced 8-bit RGB and RGBA PNG screenshots are accepted.",
+    "PNG tRNS transparency is accepted only as a six-byte RGB color key; tRNS on RGBA or with another length is rejected."
+   ],
+   "status": "different",
+   "compared_pixels": 1296000,
+   "changed_pixels": 208129,
+   "changed_ratio": 0.16059336419753087,
+   "maximum_channel_delta": 255,
+   "mean_absolute_channel_delta": 3.1042779706790125
+  },
+  "confidence": "observed",
+  "authority": "external-service",
+  "environment": null,
+  "limitations": [
+   "Artifact identity is unavailable for this observation.",
+   "Pixel comparison does not perform OCR, semantic layout analysis, or perceptual color correction.",
+   "Only non-interlaced 8-bit RGB and RGBA PNG screenshots are accepted.",
+   "PNG tRNS transparency is accepted only as a six-byte RGB color key; tRNS on RGBA or with another length is rejected."
+  ],
+  "relationship_coverage": null,
+  "locations": [],
+  "evidence_links": []
+ }
+}

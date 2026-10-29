@@ -1,0 +1,27 @@
+{
+  "schema_version": 1,
+  "implementation_commit": "10820b623c73190cbd47d518b650a4de277d172e",
+  "binary_sha256": "20ce6b89796b70a413006772fd9b851a6eee7b5bff462af3929b90d13edde3c3",
+  "guarded_input_count": 296,
+  "all_guarded_inputs_match_committed_Git_blobs": true,
+  "guard_manifest_at_commit": "games/validation/index.json",
+  "source_and_tests_digest": "cdc56e38f8ccfd4be9f9bb9d529cda6bc9ae563056a2ca4db448f17949c7a3f0",
+  "candidate_admission_at_commit": "games/validation/catalog-comparison/craps-reveal-correction-admission.json",
+  "candidate_admission_sha256": "d419abd9e704cf111ad4a31934e31b9c3050f47b4ab0b95635c9b8b49cd19c27",
+  "stable_path": "target/evolution-terminal-verified",
+  "previous_binary_sha256": "8733f1ac03f430c752e3f4e3ad522853083cc4ecf9f57ddfb77c5b2fa46df444",
+  "previous_binary_preserved": "target/evolution-terminal-before-craps-reveal-8733",
+  "finite_verification": {
+    "named_tests": 261,
+    "actual_REA_processes": 157,
+    "semantic_checks": 1221,
+    "actual_color_readbacks": 12,
+    "kernel_TTY_cases": 48
+  },
+  "completion": "Named source-bound corrective slice admitted; full source, specification and terminal fidelity remain partial; engine integration deferred",
+  "limitations": [
+    "Primary review only; no supported cross-medium REA blanket equivalence",
+    "No new browser outcome or variant coverage",
+    "Raw artifacts remain private, retained and content hashed"
+  ]
+}

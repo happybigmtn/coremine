@@ -1,0 +1,1905 @@
+{
+ "schema": 1,
+ "campaign": "games-dream-catcher-rea 2026-10-21",
+ "note": "SHA-256 of every response the Dream Catcher reference loaded in this campaign (URLs without query). Session endpoints are listed without hash or body. Used by scripts/check-reference-assets --index.",
+ "resources": [
+  {
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "bytes": 0,
+   "mime": "text/html",
+   "class": "empty",
+   "urls": [
+    "https://showcase.evo-games.com/frontend/evo/r2/",
+    "https://static.egcdn.com/frontend/loc/strings/en-GB/common.json",
+    "https://static.egcdn.com/frontend/evo/branding/rng_mw_loading-screen.0d3be68.jpg",
+    "https://static.egcdn.com/frontend/loc/strings/en-GB/rng-moneywheel.json",
+    "https://static.egcdn.com/frontend/gametech/sounds/evo-dreamcatcher-rng/ecasOptions.json",
+    "https://static.egcdn.com/frontend/sound-tech/ecas-distribution/hashes.json",
+    "https://static.egcdn.com/frontend/loc/strings/en-GB/chat.json",
+    "https://static.egcdn.com/frontend/evo/r2/images/rtr.a9dd22f0.webp",
+    "https://static.egcdn.com/frontend/evo/r2/images/rtr2x.d3615138.webp",
+    "https://showcase.evo-games.com/public/everest-snapshot-api/v2/snapshots",
+    "https://static.egcdn.com/frontend/evo/r2/images/rngtotalbe.a0ae156a.svg",
+    "https://static.egcdn.com/frontend/evo/r2/images/chip.3616ea22.svg",
+    "https://bshots.egcvi.com/thumbnail/rng_dreamcatcher_med_M.jpg",
+    "https://assets.egcdn.com/s-assets/fonts/GraphikText-Medium.woff",
+    "https://static.egcdn.com/frontend/evo/branding/rng_mw_loading-logo.0cc0d41.svg"
+   ]
+  },
+  {
+   "sha256": "ea07653d68f909734e0606de0f63ab400f45ed8ca4fc674c3bcf2000b8176147",
+   "bytes": 18833,
+   "mime": "image/jpeg",
+   "class": "reference",
+   "urls": [
+    "https://bshots.egcvi.com/thumbnail/rng_dreamcatcher_med_M.jpg"
+   ]
+  },
+  {
+   "sha256": "d465172175d35d493fb1633e237700022bd849fa123164790b168b8318acb090",
+   "bytes": 548,
+   "mime": "text/html",
+   "class": "reference",
+   "urls": [
+    "https://games.evolution.com/favicon.ico"
+   ]
+  },
+  {
+   "sha256": "f5942b88c535cb17bbda64762b3996c8153a1c027814cc2c4d37bd9db87ce7a3",
+   "bytes": 162432,
+   "mime": "text/html",
+   "class": "reference",
+   "urls": [
+    "https://games.evolution.com/first-person/first-person-dream-catcher/"
+   ]
+  },
+  {
+   "sha256": "e703d52c441ba37b8ef630b7577828f6f178be2c18373b4bbb6f9c9c04566efc",
+   "bytes": 165135,
+   "mime": "text/html",
+   "class": "reference",
+   "urls": [
+    "https://games.evolution.com/first-person/first-person-dream-catcher/"
+   ]
+  },
+  {
+   "sha256": "0d5f949fcf84560d013b596b51856d6bc487bedc510bc712e82458f00b2506e5",
+   "bytes": 2782,
+   "mime": "text/css",
+   "class": "reference",
+   "urls": [
+    "https://games.evolution.com/wp-content/plugins/complianz-gdpr-premium/assets/css/cookieblocker.min.css"
+   ]
+  },
+  {
+   "sha256": "e48afa0ca2fdaed77ef3d14202f805ab16829b42e321b71635d538f9e9efa4e2",
+   "bytes": 40430,
+   "mime": "application/javascript",
+   "class": "reference",
+   "urls": [
+    "https://games.evolution.com/wp-content/plugins/complianz-gdpr-premium/cookiebanner/js/complianz.min.js"
+   ]
+  },
+  {
+   "sha256": "58c855e7eb9b917e71e6b733e73c542c25bacb986f3ba7df2be1570200312135",
+   "bytes": 59240,
+   "mime": "text/css",
+   "class": "reference",
+   "urls": [
+    "https://games.evolution.com/wp-content/plugins/sitepress-multilingual-cms/dist/css/blocks/styles.css"
+   ]
+  },
+  {
+   "sha256": "f71e440bd8074d59686f35d87b824c16f5310a34bab7fb017b0178bd726e35d3",
+   "bytes": 325,
+   "mime": "image/png",
+   "class": "reference",
+   "urls": [
+    "https://games.evolution.com/wp-content/plugins/sitepress-multilingual-cms/res/flags/es.png"
+   ]
+  },
+  {
+   "sha256": "414878d5f95d09d4b5e65cdcdda185c7be3c775ba366add3b36d31479707b926",
+   "bytes": 3095,
+   "mime": "image/svg+xml",
+   "class": "reference",
+   "urls": [
+    "https://games.evolution.com/wp-content/plugins/sitepress-multilingual-cms/res/flags/pt-br.svg"
+   ]
+  },
+  {
+   "sha256": "490cadd098357152b599430f6364c0a1333e378a0967f1f3ecbe4172c6bbcf84",
+   "bytes": 436,
+   "mime": "image/png",
+   "class": "reference",
+   "urls": [
+    "https://games.evolution.com/wp-content/plugins/sitepress-multilingual-cms/res/flags/sv.png"
+   ]
+  },
+  {
+   "sha256": "20be9b3c63a01d921697a0ef1c1596f647678498eefe6dc508e2363be25277f8",
+   "bytes": 271,
+   "mime": "application/javascript",
+   "class": "reference",
+   "urls": [
+    "https://games.evolution.com/wp-content/plugins/sitepress-multilingual-cms/res/js/cookies/language-cookie.js"
+   ]
+  },
+  {
+   "sha256": "0453493ea792519001cea855ad9c418814146ed76be98d01383f206d4ac87b10",
+   "bytes": 57498,
+   "mime": "text/css",
+   "class": "reference",
+   "urls": [
+    "https://games.evolution.com/wp-content/themes/evolution-games/assets/css/main-9003c965b4.css"
+   ]
+  },
+  {
+   "sha256": "8d909883de81344e0fbcfef30e931872e92d9aeecdf85b6dcf6e0b28c078e98e",
+   "bytes": 156520,
+   "mime": "application/x-font-ttf",
+   "class": "reference",
+   "urls": [
+    "https://games.evolution.com/wp-content/themes/evolution-games/assets/font/poppins/poppins-medium.ttf"
+   ]
+  },
+  {
+   "sha256": "707fdc5c8bab57a90061c6a8ed7b70d5ffb82fc810e994e79f90bace890c255a",
+   "bytes": 158240,
+   "mime": "application/x-font-ttf",
+   "class": "reference",
+   "urls": [
+    "https://games.evolution.com/wp-content/themes/evolution-games/assets/font/poppins/poppins-regular.ttf"
+   ]
+  },
+  {
+   "sha256": "f5d76796736caad7deefb5be15ca6172ce45270820e0e65b60b4cddfcb9ba6c9",
+   "bytes": 4229,
+   "mime": "image/svg+xml",
+   "class": "reference",
+   "urls": [
+    "https://games.evolution.com/wp-content/themes/evolution-games/assets/img/brand/evolution_games_horizontal_logo.svg"
+   ]
+  },
+  {
+   "sha256": "52e988aaac077d79b617cbd19ce28653a6fb404d2355e178e2278873a1478f22",
+   "bytes": 246,
+   "mime": "image/svg+xml",
+   "class": "reference",
+   "urls": [
+    "https://games.evolution.com/wp-content/themes/evolution-games/assets/img/icon/down.svg"
+   ]
+  },
+  {
+   "sha256": "28512fd8e36454a83b0ee0b30d79e9f1ae21c6e3320b217367cd8eb45ad62e44",
+   "bytes": 1383,
+   "mime": "image/svg+xml",
+   "class": "reference",
+   "urls": [
+    "https://games.evolution.com/wp-content/themes/evolution-games/assets/img/icon/evolution_icon.svg"
+   ]
+  },
+  {
+   "sha256": "60274025283296637b0603b553d02d813b93928918c7ebf44caef06268959885",
+   "bytes": 1627,
+   "mime": "image/svg+xml",
+   "class": "reference",
+   "urls": [
+    "https://games.evolution.com/wp-content/themes/evolution-games/assets/img/icon/external_link.svg"
+   ]
+  },
+  {
+   "sha256": "d6c12ef462ba411e1d0e1687537d6240fcf38f188a002dedac5b7b8a5e708463",
+   "bytes": 258,
+   "mime": "image/svg+xml",
+   "class": "reference",
+   "urls": [
+    "https://games.evolution.com/wp-content/themes/evolution-games/assets/img/icon/nav_arrow.svg"
+   ]
+  },
+  {
+   "sha256": "fc9feb57170ccb75039e71a72c6be6f277671481a96703f59dc5947db4d5e437",
+   "bytes": 1259,
+   "mime": "image/svg+xml",
+   "class": "reference",
+   "urls": [
+    "https://games.evolution.com/wp-content/themes/evolution-games/assets/img/icon/notice.svg"
+   ]
+  },
+  {
+   "sha256": "e6198ba321d290039a7c19a0393b923e41b577599bb2f8f104fe42031503381c",
+   "bytes": 388,
+   "mime": "image/svg+xml",
+   "class": "reference",
+   "urls": [
+    "https://games.evolution.com/wp-content/themes/evolution-games/assets/img/icon/right-arrow.svg"
+   ]
+  },
+  {
+   "sha256": "141b5cc6a74102bc17cadbf93c7b4865601adb3905da8f44a248fd09c06e3b5e",
+   "bytes": 1005,
+   "mime": "image/svg+xml",
+   "class": "reference",
+   "urls": [
+    "https://games.evolution.com/wp-content/themes/evolution-games/assets/img/icon/right_arrow.svg"
+   ]
+  },
+  {
+   "sha256": "0a6694cb112a3e704b77d7786c0cd0a3d58b222fb78e7a5857e69f07aa2af9a7",
+   "bytes": 1099,
+   "mime": "image/svg+xml",
+   "class": "reference",
+   "urls": [
+    "https://games.evolution.com/wp-content/themes/evolution-games/assets/img/icon/search.svg"
+   ]
+  },
+  {
+   "sha256": "28cb50c48a7a71370ba296d6333892863007fe2d278930c294eee8266b9550a0",
+   "bytes": 460,
+   "mime": "image/svg+xml",
+   "class": "reference",
+   "urls": [
+    "https://games.evolution.com/wp-content/themes/evolution-games/assets/img/icon/to_top.svg"
+   ]
+  },
+  {
+   "sha256": "ddde16030955b2b2c85d3ec62a41b3968d837d1f718392907236d33400eaea4f",
+   "bytes": 3216,
+   "mime": "image/svg+xml",
+   "class": "reference",
+   "urls": [
+    "https://games.evolution.com/wp-content/themes/evolution-games/assets/img/playin-white.svg"
+   ]
+  },
+  {
+   "sha256": "6237ae6618631e3960f9018adb0c405e7f03b053006a94a142147ceea137e52a",
+   "bytes": 197,
+   "mime": "application/javascript",
+   "class": "reference",
+   "urls": [
+    "https://games.evolution.com/wp-content/themes/evolution-games/assets/js/detect-mobile-6ea4a8d551.js"
+   ]
+  },
+  {
+   "sha256": "c9c98d17ebdaf62fe822ced1b89d518dbd0625c3d2e01787e3760b046f8b80fa",
+   "bytes": 852,
+   "mime": "application/javascript",
+   "class": "reference",
+   "urls": [
+    "https://games.evolution.com/wp-content/themes/evolution-games/assets/js/main-e522cbc651.js"
+   ]
+  },
+  {
+   "sha256": "0f66e8341bf3b3227f191534959ecf0266878d375bbcc4abd91da38c3e9adc24",
+   "bytes": 1769,
+   "mime": "application/javascript",
+   "class": "reference",
+   "urls": [
+    "https://games.evolution.com/wp-content/themes/evolution-games/assets/js/menu-9eff662947.js"
+   ]
+  },
+  {
+   "sha256": "23f7f161ee2bb4b20984a3aa2d0583d8888f084f7c5afd96c9283172587ad3d5",
+   "bytes": 1734,
+   "mime": "application/javascript",
+   "class": "reference",
+   "urls": [
+    "https://games.evolution.com/wp-content/themes/evolution-games/assets/js/partials/game/game-6e95df9903.js"
+   ]
+  },
+  {
+   "sha256": "4bf13cab6eef0b4c40fb0cc26721dcc3f63d7f952e04a60619dea89c971ffeff",
+   "bytes": 1188,
+   "mime": "application/javascript",
+   "class": "reference",
+   "urls": [
+    "https://games.evolution.com/wp-content/themes/evolution-games/assets/js/partials/games-carousel-d5bc385071.js"
+   ]
+  },
+  {
+   "sha256": "1f8b471c7002f3f178f2cb8c0763a6d9217b974ce140ca41a2a76fa64dfafe3e",
+   "bytes": 3864,
+   "mime": "application/javascript",
+   "class": "reference",
+   "urls": [
+    "https://games.evolution.com/wp-content/themes/evolution-games/assets/js/partials/swiper-baf5bf9e15.js"
+   ]
+  },
+  {
+   "sha256": "d1f1ed9c734806a2de8ad2391ab5e3b8ec055e8019579490935da8e35f8eef1b",
+   "bytes": 1649,
+   "mime": "application/javascript",
+   "class": "reference",
+   "urls": [
+    "https://games.evolution.com/wp-content/themes/evolution-games/assets/js/search-60f99db7b4.js"
+   ]
+  },
+  {
+   "sha256": "34642785562ffe09f193a2ec34ff70e1af0abf170d601208368108fe526292ef",
+   "bytes": 163872,
+   "mime": "text/css",
+   "class": "reference",
+   "urls": [
+    "https://games.evolution.com/wp-content/themes/evolution-games/assets/vendor/css/bootstrap-5.3.1.min.css"
+   ]
+  },
+  {
+   "sha256": "3db5b39821a3fd830934435e760762a2a4bde1a46bb5a47faae1c4a45202b2d7",
+   "bytes": 3352,
+   "mime": "text/css",
+   "class": "reference",
+   "urls": [
+    "https://games.evolution.com/wp-content/themes/evolution-games/assets/vendor/css/owl-carousel-2.3.4.min.css"
+   ]
+  },
+  {
+   "sha256": "59a698816f6106b367d2edff4db957fc516418b47ef4baf0c44b1f6e114f92e5",
+   "bytes": 1014,
+   "mime": "text/css",
+   "class": "reference",
+   "urls": [
+    "https://games.evolution.com/wp-content/themes/evolution-games/assets/vendor/css/owl-carousel-theme-2.3.4.min.css"
+   ]
+  },
+  {
+   "sha256": "41ce2509fa9959868717986010e16b6334885fd46bc64d0d3c745a73ed3c41e4",
+   "bytes": 6495,
+   "mime": "text/css",
+   "class": "reference",
+   "urls": [
+    "https://games.evolution.com/wp-content/themes/evolution-games/assets/vendor/css/tooltipster-4.2.8.bundle.min.css"
+   ]
+  },
+  {
+   "sha256": "f5210fa3e7f0245a4c51eb7f280092c0ef99fdd28c45e17dab8cc5854fdf4fd3",
+   "bytes": 78129,
+   "mime": "application/javascript",
+   "class": "reference",
+   "urls": [
+    "https://games.evolution.com/wp-content/themes/evolution-games/assets/vendor/js/bootstrap-5.3.1.bundle.min.js"
+   ]
+  },
+  {
+   "sha256": "d07dcdbb3ddaba0dda7d56d496cbb5d8fbb1bdadc23f812126d3c4c6ab39e158",
+   "bytes": 1681,
+   "mime": "application/javascript",
+   "class": "reference",
+   "urls": [
+    "https://games.evolution.com/wp-content/themes/evolution-games/assets/vendor/js/cookie-3.0.1.min.js"
+   ]
+  },
+  {
+   "sha256": "e0675896a807026e155c51a6aaaf221bf4ca239b5935fcd00671b93230165de4",
+   "bytes": 50640,
+   "mime": "application/javascript",
+   "class": "reference",
+   "urls": [
+    "https://games.evolution.com/wp-content/themes/evolution-games/assets/vendor/js/flatpickr-0.11.0.min.js"
+   ]
+  },
+  {
+   "sha256": "80f04717f32ea0320c5e8618fbacedd1fee3a8775ad8292140a6113551d4b5b0",
+   "bytes": 89500,
+   "mime": "application/javascript",
+   "class": "reference",
+   "urls": [
+    "https://games.evolution.com/wp-content/themes/evolution-games/assets/vendor/js/jquery-3.6.0.min.js"
+   ]
+  },
+  {
+   "sha256": "447e132a729c2b275ed2cda3739056de95d997fe5a9e76377dc648f55ad5e564",
+   "bytes": 71690,
+   "mime": "application/javascript",
+   "class": "reference",
+   "urls": [
+    "https://games.evolution.com/wp-content/themes/evolution-games/assets/vendor/js/luxon.min.js"
+   ]
+  },
+  {
+   "sha256": "de5591e013e80c7cadad861c3b40ae2331fd2a66fd8ac9a88983d02a0aa7194b",
+   "bytes": 44344,
+   "mime": "application/javascript",
+   "class": "reference",
+   "urls": [
+    "https://games.evolution.com/wp-content/themes/evolution-games/assets/vendor/js/owl-carousel-2.3.4.min.js"
+   ]
+  },
+  {
+   "sha256": "bfc6a422ff120aa9f97f799b541eef116a6b222cf13e1ea8574ca16a8fdd6c1e",
+   "bytes": 39900,
+   "mime": "application/javascript",
+   "class": "reference",
+   "urls": [
+    "https://games.evolution.com/wp-content/themes/evolution-games/assets/vendor/js/tooltipster-4.2.8.bundle.min.js"
+   ]
+  },
+  {
+   "sha256": "faf8237a86c6e1668a90cf12da377ea1819db89ec134bd3a68e375381594ac71",
+   "bytes": 14451,
+   "mime": "image/svg+xml",
+   "class": "reference",
+   "urls": [
+    "https://games.evolution.com/wp-content/uploads/2021/11/big_time_gaming.svg"
+   ]
+  },
+  {
+   "sha256": "15441a3703da510957bf2625c8ae5417fed6ecbd1128625a75c990011d12d403",
+   "bytes": 3954,
+   "mime": "image/svg+xml",
+   "class": "reference",
+   "urls": [
+    "https://games.evolution.com/wp-content/uploads/2021/11/evolution_gaming.svg"
+   ]
+  },
+  {
+   "sha256": "8aa61714567099f552429e3886cbab75f2520536303ba804d0914c57aee28633",
+   "bytes": 3446,
+   "mime": "image/svg+xml",
+   "class": "reference",
+   "urls": [
+    "https://games.evolution.com/wp-content/uploads/2021/11/instagram.svg"
+   ]
+  },
+  {
+   "sha256": "076e4d26f7ba107b11d0d5eca5b616c21dc33e3e01779e3402921e7b9462373e",
+   "bytes": 23011,
+   "mime": "image/svg+xml",
+   "class": "reference",
+   "urls": [
+    "https://games.evolution.com/wp-content/uploads/2021/11/red_tiger.svg"
+   ]
+  },
+  {
+   "sha256": "557f43a0e5efc9abef325706d2982474a62c588263f484362b29f9ae9a5661e6",
+   "bytes": 1576,
+   "mime": "image/svg+xml",
+   "class": "reference",
+   "urls": [
+    "https://games.evolution.com/wp-content/uploads/2021/11/twitter.svg"
+   ]
+  },
+  {
+   "sha256": "8a7526635b09f9194074d2edd3850d8323c63af4879d3c270c66ccf515ac2b27",
+   "bytes": 983,
+   "mime": "image/svg+xml",
+   "class": "reference",
+   "urls": [
+    "https://games.evolution.com/wp-content/uploads/2021/11/youtube.svg"
+   ]
+  },
+  {
+   "sha256": "bf161fd041f037a0f2bb8923ad15c0849e29c5c60fa1127c1840e0e99e52d384",
+   "bytes": 8804,
+   "mime": "image/svg+xml",
+   "class": "reference",
+   "urls": [
+    "https://games.evolution.com/wp-content/uploads/2022/01/nolimit_city_logo-1.svg"
+   ]
+  },
+  {
+   "sha256": "c1d5727dfe0f30b9d682bf9df87e5d04a0c2c44c1a29bf06363652b23c1cc480",
+   "bytes": 3561,
+   "mime": "image/svg+xml",
+   "class": "reference",
+   "urls": [
+    "https://games.evolution.com/wp-content/uploads/2022/06/evolution_games_logo_main_white.svg",
+    "https://games.evolution.com/wp-content/themes/evolution-games/assets/img/brand/evolution_games_logo_main_white.svg"
+   ]
+  },
+  {
+   "sha256": "0bb0558d3f3bcaa6f539872f5ad0999a7abc2b84f4905f68a7103e40e5dea16c",
+   "bytes": 516,
+   "mime": "image/svg+xml",
+   "class": "reference",
+   "urls": [
+    "https://games.evolution.com/wp-content/uploads/2022/06/linkedin-1.svg"
+   ]
+  },
+  {
+   "sha256": "faec252f8eaa27fe60759fbf9e2fc946745c2b2fb1297e0065d6a00637ed042d",
+   "bytes": 31226,
+   "mime": "image/jpeg",
+   "class": "reference",
+   "urls": [
+    "https://games.evolution.com/wp-content/uploads/2022/08/Gold-Bar-Roulette_thumbnail-400x225.jpg"
+   ]
+  },
+  {
+   "sha256": "1efa84e3250fdb5e1e1005f17cdb7b44c1e04a5c7d36564e91c02ff7d4f3d9fd",
+   "bytes": 157383,
+   "mime": "image/jpeg",
+   "class": "reference",
+   "urls": [
+    "https://games.evolution.com/wp-content/uploads/2022/08/Gold-Bar-Roulette_thumbnail.jpg"
+   ]
+  },
+  {
+   "sha256": "d1ebfd50a169cdd9c3d522cdf919257c56f4343da689113fc69d3fcd1d49abaf",
+   "bytes": 638,
+   "mime": "image/png",
+   "class": "reference",
+   "urls": [
+    "https://games.evolution.com/wp-content/uploads/2022/08/cropped-favicon-32x32.png"
+   ]
+  },
+  {
+   "sha256": "89726b4226e73054614785194496340541af12230f91968dcdd65f8c42611a73",
+   "bytes": 7093,
+   "mime": "image/svg+xml",
+   "class": "reference",
+   "urls": [
+    "https://games.evolution.com/wp-content/uploads/2022/11/digiwheel_logo_white.svg"
+   ]
+  },
+  {
+   "sha256": "b9766d8281add24ace4d0f79a79a692ed71253fcd64a8bd7698f5eae7674af8c",
+   "bytes": 1254,
+   "mime": "image/svg+xml",
+   "class": "reference",
+   "urls": [
+    "https://games.evolution.com/wp-content/uploads/2022/11/ezugi_logo_evolution.svg"
+   ]
+  },
+  {
+   "sha256": "45997c90ab38595feb33f23c1a50cce4e3c2854fe657fec25755480803b0576c",
+   "bytes": 522,
+   "mime": "image/png",
+   "class": "reference",
+   "urls": [
+    "https://games.evolution.com/wp-content/uploads/2023/03/21-plus.png"
+   ]
+  },
+  {
+   "sha256": "572590c9a537d1ae5b66ef518c4d5ce0170bdb1c836f199d1abc3a44fc6902ea",
+   "bytes": 5034,
+   "mime": "image/png",
+   "class": "reference",
+   "urls": [
+    "https://games.evolution.com/wp-content/uploads/2023/03/800-gambler.png"
+   ]
+  },
+  {
+   "sha256": "ca1fc9c19c2347b7ca2e292ab6cd703106baa15417b95ddc0748af4ddb38a034",
+   "bytes": 34523,
+   "mime": "image/svg+xml",
+   "class": "reference",
+   "urls": [
+    "https://games.evolution.com/wp-content/uploads/2023/03/West_Virginia_NCPG_logo.svg"
+   ]
+  },
+  {
+   "sha256": "23427d6f7b977eb4aac4cdcdf7825015792a0f1792f6fc24ff32380639ae1cb2",
+   "bytes": 2491,
+   "mime": "image/png",
+   "class": "reference",
+   "urls": [
+    "https://games.evolution.com/wp-content/uploads/2023/03/ecogra-logo.png"
+   ]
+  },
+  {
+   "sha256": "e25416223c1321ca537fb9d4470b1b819a71654ab8fad007dd8395ed3eb1d82b",
+   "bytes": 11796,
+   "mime": "image/svg+xml",
+   "class": "reference",
+   "urls": [
+    "https://games.evolution.com/wp-content/uploads/2023/03/first-person.svg"
+   ]
+  },
+  {
+   "sha256": "1bb66b336062cea186f4788fc514fca79148cdcd1ac80bc75b278b7f06a6ac93",
+   "bytes": 16144,
+   "mime": "image/svg+xml",
+   "class": "reference",
+   "urls": [
+    "https://games.evolution.com/wp-content/uploads/2023/03/live-casino.svg"
+   ]
+  },
+  {
+   "sha256": "1250b71b79f141a3f2411cf597378de3166f994dbfb133e10c89bc511e7f51cd",
+   "bytes": 14352,
+   "mime": "image/svg+xml",
+   "class": "reference",
+   "urls": [
+    "https://games.evolution.com/wp-content/uploads/2023/03/slots.svg"
+   ]
+  },
+  {
+   "sha256": "3a19d867028b684ea80d34cdd22f918cb0abe98555ada98410a92e524c17be29",
+   "bytes": 48181,
+   "mime": "image/jpeg",
+   "class": "reference",
+   "urls": [
+    "https://games.evolution.com/wp-content/uploads/2023/04/crazy_time_thumbnail_1000x563_2023_03-400x225.jpg"
+   ]
+  },
+  {
+   "sha256": "f24b0a52f6c01952078aac33418506399f613e04d0cffc2f7b5efc306866d64f",
+   "bytes": 152076,
+   "mime": "image/jpeg",
+   "class": "reference",
+   "urls": [
+    "https://games.evolution.com/wp-content/uploads/2023/04/dream_catcher_thumbnail_1000x563_2023_03.jpg"
+   ]
+  },
+  {
+   "sha256": "c24c37eee246a71bbf5d656b004bf87ae19020831b5a6e82a67659f1097e86bc",
+   "bytes": 136024,
+   "mime": "image/jpeg",
+   "class": "reference",
+   "urls": [
+    "https://games.evolution.com/wp-content/uploads/2023/04/first_person_dream_catcher_thumbnail_1000x563_2023_03.jpg"
+   ]
+  },
+  {
+   "sha256": "b5fdeb2cc3b70a8d365c8cefc72a6f5bf3096a170e0eca0fa4be31d014e0143f",
+   "bytes": 131670,
+   "mime": "image/jpeg",
+   "class": "reference",
+   "urls": [
+    "https://games.evolution.com/wp-content/uploads/2023/04/first_person_dream_catcher_thumbnail_600x840_2023_03.jpg"
+   ]
+  },
+  {
+   "sha256": "2fa91a0bb79d7f48bb4e311f9b998b63692e81ab6b66f2be4241b613440d5e1f",
+   "bytes": 24037,
+   "mime": "image/jpeg",
+   "class": "reference",
+   "urls": [
+    "https://games.evolution.com/wp-content/uploads/2023/04/fp_blackjack_thumbnail_1000x563_2023_04-400x225.jpg"
+   ]
+  },
+  {
+   "sha256": "97a49954c4b50d55e25a2426c20aa9cbb3feb66b33f8a57b7973558cc4ecd978",
+   "bytes": 26206,
+   "mime": "image/jpeg",
+   "class": "reference",
+   "urls": [
+    "https://games.evolution.com/wp-content/uploads/2023/04/peek_baccarat_thumbnail_1000x563_2023_03-400x225.jpg"
+   ]
+  },
+  {
+   "sha256": "bc836d94cd2136b72c31e32a58033d474a245344c2b3148828e2dd3a7811cfac",
+   "bytes": 119229,
+   "mime": "image/jpeg",
+   "class": "reference",
+   "urls": [
+    "https://games.evolution.com/wp-content/uploads/2023/04/super_andar_bahar_thumbnail_1000x563_2023_03.jpg"
+   ]
+  },
+  {
+   "sha256": "2dec80a861633329baca5d416bdcd7f8b897e1910bff69699350ebd531c13690",
+   "bytes": 115822,
+   "mime": "image/jpeg",
+   "class": "reference",
+   "urls": [
+    "https://games.evolution.com/wp-content/uploads/2023/04/teen_patti_thumbnail_1000x563_2023_04.jpg"
+   ]
+  },
+  {
+   "sha256": "0171c8087e998c7328fe919e328f49475cf0cf9b693c93a8b864002c8b694ae9",
+   "bytes": 165168,
+   "mime": "image/jpeg",
+   "class": "reference",
+   "urls": [
+    "https://games.evolution.com/wp-content/uploads/2023/05/extra_chilli_epic_spins_thumbnail_1000x563_2023_05.jpg"
+   ]
+  },
+  {
+   "sha256": "f25075a20355e9108c760dd11172b7dd8af599d21197ffd046728d44d8e99429",
+   "bytes": 2188,
+   "mime": "image/svg+xml",
+   "class": "reference",
+   "urls": [
+    "https://games.evolution.com/wp-content/uploads/2023/06/star-releases.svg"
+   ]
+  },
+  {
+   "sha256": "a819e6ffc949503bce0e4bb1907f484f7fd4ef7ebe08bbf65a60571aa339f597",
+   "bytes": 1751,
+   "mime": "image/svg+xml",
+   "class": "reference",
+   "urls": [
+    "https://games.evolution.com/wp-content/uploads/2023/07/upcoming-games.svg"
+   ]
+  },
+  {
+   "sha256": "243bde17c2aae01bfbcb650e69e4e2476b9b9dd5b0ec3746728402cc74c441b7",
+   "bytes": 42953,
+   "mime": "image/jpeg",
+   "class": "reference",
+   "urls": [
+    "https://games.evolution.com/wp-content/uploads/2023/09/american_roulette_thumbnail_1000x563-400x225.jpg"
+   ]
+  },
+  {
+   "sha256": "515da466a451918a829638c1d830b35bcbb857f0683870d9c0d356c4355c04ba",
+   "bytes": 135365,
+   "mime": "image/png",
+   "class": "reference",
+   "urls": [
+    "https://games.evolution.com/wp-content/uploads/2023/10/1000x563_xxxtreme-lighning-bacc-fp-400x225.png"
+   ]
+  },
+  {
+   "sha256": "afd2a0271369601ba444733af2bf95bf404987bc1f57bc663f636c15b813fa08",
+   "bytes": 148247,
+   "mime": "image/jpeg",
+   "class": "reference",
+   "urls": [
+    "https://games.evolution.com/wp-content/uploads/2023/10/first_person_video_poker_thumbnail_1000x563_2023_09-1.jpg"
+   ]
+  },
+  {
+   "sha256": "f4fe75a2781c8e7ff2704b32b8a05c8ccfb4f275ae4f00951067481194ce7ea9",
+   "bytes": 20886,
+   "mime": "image/jpeg",
+   "class": "reference",
+   "urls": [
+    "https://games.evolution.com/wp-content/uploads/2024/03/stock_market_thumbnail_1000x563_2024_03-400x225.jpg"
+   ]
+  },
+  {
+   "sha256": "eed0712cf0d38a23df96c5984e48b34190ea510d2fa681dcaf2eed1a0f4a72ca",
+   "bytes": 3114,
+   "mime": "image/svg+xml",
+   "class": "reference",
+   "urls": [
+    "https://games.evolution.com/wp-content/uploads/2024/11/NETENT_logo_secondary_RGB_white.svg"
+   ]
+  },
+  {
+   "sha256": "853d1b890eccd0d17e6b7e2195f9e2d61149db8e2bacf956bd5c2a50bb043cf5",
+   "bytes": 118390,
+   "mime": "image/jpeg",
+   "class": "reference",
+   "urls": [
+    "https://games.evolution.com/wp-content/uploads/2024/11/crazy_balls_thumbnail_1000x563_2024_10_01-1.jpg"
+   ]
+  },
+  {
+   "sha256": "ba13e36149b153ffe770532abca278f0f040ed4ab9647402723b49eadda46be1",
+   "bytes": 59921,
+   "mime": "image/png",
+   "class": "reference",
+   "urls": [
+    "https://games.evolution.com/wp-content/uploads/2025/02/1000x563_Bet_stacker_blackjack-400x225.png"
+   ]
+  },
+  {
+   "sha256": "bbd4354675d1334fd749ad1afe6940040ec09824651683c27f6c965cee997d8c",
+   "bytes": 35764,
+   "mime": "image/jpeg",
+   "class": "reference",
+   "urls": [
+    "https://games.evolution.com/wp-content/uploads/2025/05/lightning_dice_thumbnails_1000x563_2025_05-400x225.jpg"
+   ]
+  },
+  {
+   "sha256": "a08a6a8fc0fd7c91c197100e10ef9ad796673ed6f42301f9d8d5dc24c75ad139",
+   "bytes": 125010,
+   "mime": "image/jpeg",
+   "class": "reference",
+   "urls": [
+    "https://games.evolution.com/wp-content/uploads/2025/05/super_color_game_web_1000x563_2025_05.jpg"
+   ]
+  },
+  {
+   "sha256": "f95b3c092ea85afacb48db51570edd9164e1150b4067a5d9fa90ec149f0f0662",
+   "bytes": 23719,
+   "mime": "image/jpeg",
+   "class": "reference",
+   "urls": [
+    "https://games.evolution.com/wp-content/uploads/2025/11/red_baron_desktop_thumbnail_1000x563_2025_11-400x225.jpg"
+   ]
+  },
+  {
+   "sha256": "8b834f82525766fbf919e940c58b2537e0a5abb46f2793e6e42b8fc6c2da4ca3",
+   "bytes": 112898,
+   "mime": "image/jpeg",
+   "class": "reference",
+   "urls": [
+    "https://games.evolution.com/wp-content/uploads/2026/02/monopoly_live_thumbnails_1000x563_2026_01.jpg"
+   ]
+  },
+  {
+   "sha256": "62faf8ab9a2e148b891ae83ee43ddf4f5b9f830d06100d1602a2e656c86fae88",
+   "bytes": 130288,
+   "mime": "image/jpeg",
+   "class": "reference",
+   "urls": [
+    "https://games.evolution.com/wp-content/uploads/2026/06/monopoly_rollem_1000x563_2026_05.jpg"
+   ]
+  },
+  {
+   "sha256": "c2a9c8d895727a82917f173105207037f615169290889b1137265281ef5cf423",
+   "bytes": 15736,
+   "mime": "text/css",
+   "class": "reference",
+   "urls": [
+    "https://games.evolution.com/wp-content/uploads/complianz/css/banner-1-optout.css"
+   ]
+  },
+  {
+   "sha256": "72ca2e4dc107064313811e0e050d1136af1fa5962777460a0d9e7f34c7e566f7",
+   "bytes": 1051,
+   "mime": "image/svg+xml",
+   "class": "reference",
+   "urls": [
+    "https://games.evolution.com/wp-content/uploads/flags/italy.svg"
+   ]
+  },
+  {
+   "sha256": "ae91fc86c6c9e9cbbbfd938df6b4333692057975943524277e32f6c90e613c0c",
+   "bytes": 1896,
+   "mime": "image/svg+xml",
+   "class": "reference",
+   "urls": [
+    "https://games.evolution.com/wp-content/uploads/flags/united-kingdom.svg"
+   ]
+  },
+  {
+   "sha256": "7253d27d9d8657d54aae2f16c0cccd90cd495ec392e7c225e5d00b33a420a455",
+   "bytes": 514060,
+   "mime": "text/html",
+   "class": "reference",
+   "urls": [
+    "https://showcase.evo-games.com/frontend/evo/r2/"
+   ]
+  },
+  {
+   "sha256": "68ed860f49e9a208f36a8de19838e2163ae814f437335918b1f0dd90dd17f8a3",
+   "bytes": 14978,
+   "mime": "image/webp",
+   "class": "reference",
+   "urls": [
+    "https://showcase.evo-games.com/frontend/evo/r2/images/chipn.6ae6cbcc.webp"
+   ]
+  },
+  {
+   "sha256": "6afb016ad9b204398cdcdc452d248b3f3acfc0cde26e3e40802af533e0e3a532",
+   "bytes": 2504,
+   "mime": "image/webp",
+   "class": "reference",
+   "urls": [
+    "https://showcase.evo-games.com/frontend/evo/r2/images/sliced01.8698e7a5.webp"
+   ]
+  },
+  {
+   "sha256": "dd8860a6e4e0e2827ea862e58d18c7be1ca858c5a97141005249e91d3cc80183",
+   "bytes": 2184,
+   "mime": "image/webp",
+   "class": "reference",
+   "urls": [
+    "https://showcase.evo-games.com/frontend/evo/r2/images/wheelcente.4ee6c354.webp",
+    "https://static.egcdn.com/frontend/evo/r2/images/wheelcente.4ee6c354.webp"
+   ]
+  },
+  {
+   "sha256": "9fb1d706c43a572800fc1020e4d655f59e7f39ab41ad3e36126af567cc7187c2",
+   "bytes": 15004,
+   "mime": "image/webp",
+   "class": "reference",
+   "urls": [
+    "https://showcase.evo-games.com/frontend/evo/r2/images/wheeldetai.f90532a7.webp"
+   ]
+  },
+  {
+   "sha256": "2aa178a4446d891d3ce1ad0222d7210a2f55b1dd77efe8ac9f159625a5f56be1",
+   "bytes": 3286,
+   "mime": "image/webp",
+   "class": "reference",
+   "urls": [
+    "https://showcase.evo-games.com/frontend/evo/r2/images/wheellight.ab18781c.webp"
+   ]
+  },
+  {
+   "sha256": "c0f862988d4b734874d2a9501d82a75b2b4ea7549de1a681ee5b99e3b5378d64",
+   "bytes": 5136,
+   "mime": "image/webp",
+   "class": "reference",
+   "urls": [
+    "https://showcase.evo-games.com/frontend/evo/r2/images/wheelreflf.6726871f.webp"
+   ]
+  },
+  {
+   "sha256": "8907a9bb0b9326479d052f44464778cb076bbf3f99630ee67e6892ddf1eea702",
+   "bytes": 6318,
+   "mime": "image/webp",
+   "class": "reference",
+   "urls": [
+    "https://showcase.evo-games.com/frontend/evo/r2/images/wheelreflf.a178777d.webp"
+   ]
+  },
+  {
+   "sha256": "f36cd3223d45b1cf41d0342b6dc1d71cd791711f815ae5224ff658a9148a298e",
+   "bytes": 2530,
+   "mime": "image/webp",
+   "class": "reference",
+   "urls": [
+    "https://showcase.evo-games.com/frontend/evo/r2/images/wheeltrian.af3d4c52.webp"
+   ]
+  },
+  {
+   "sha256": "cfd6c1dd878ced535df5ef62d475ef3aa79122e1f314d044cceb06f7590e1f1c",
+   "bytes": 358957,
+   "mime": "image/svg+xml",
+   "class": "reference",
+   "urls": [
+    "https://static.egcdn.com/frontend/evo/branding/rng_mw_loading-logo.0cc0d41.svg"
+   ]
+  },
+  {
+   "sha256": "55f653798ed169edefff8fe23409b17aa79deea49b86ffcb68e6a98cf232f19f",
+   "bytes": 52499,
+   "mime": "image/jpeg",
+   "class": "reference",
+   "urls": [
+    "https://static.egcdn.com/frontend/evo/branding/rng_mw_loading-screen.0d3be68.jpg"
+   ]
+  },
+  {
+   "sha256": "ed5fb70f277fb7a417e8501addaa0bfe94f717096fc04bfbb9541f1a3b0c6831",
+   "bytes": 121560,
+   "mime": "font/woff2",
+   "class": "reference",
+   "urls": [
+    "https://static.egcdn.com/frontend/evo/r2/fonts/interroman.var.1619226a.woff2"
+   ]
+  },
+  {
+   "sha256": "ecc7a3497acfd0635cd5233dfcff9f5ef3e16ca609cdc4eb9b0deea099de988c",
+   "bytes": 50660,
+   "mime": "image/webp",
+   "class": "reference",
+   "urls": [
+    "https://static.egcdn.com/frontend/evo/r2/images/center.2e2c7c61.webp"
+   ]
+  },
+  {
+   "sha256": "029343b17c6497008898e32c8d9929123a3f5e565655df9ae6f8c85eed35072a",
+   "bytes": 1453,
+   "mime": "image/svg+xml",
+   "class": "reference",
+   "urls": [
+    "https://static.egcdn.com/frontend/evo/r2/images/chip.3616ea22.svg"
+   ]
+  },
+  {
+   "sha256": "20d1edf98dea4dc5cdecbc400da7e598c65fa96fde698482e70fce29303294f1",
+   "bytes": 4988,
+   "mime": "image/webp",
+   "class": "reference",
+   "urls": [
+    "https://static.egcdn.com/frontend/evo/r2/images/flare.a4ea654d.webp"
+   ]
+  },
+  {
+   "sha256": "ed450fd73d92dc45a1839af28b7ffbd2e081479ee23bf9f074cc8ba99e8c3842",
+   "bytes": 60846,
+   "mime": "image/webp",
+   "class": "reference",
+   "urls": [
+    "https://static.egcdn.com/frontend/evo/r2/images/floorhq.2ec8aa6e.webp"
+   ]
+  },
+  {
+   "sha256": "30a426f20abce5f306386075454f99628536020c237015320cea5dea39061ae8",
+   "bytes": 18324,
+   "mime": "image/webp",
+   "class": "reference",
+   "urls": [
+    "https://static.egcdn.com/frontend/evo/r2/images/floorlq.8fe44a4a.webp"
+   ]
+  },
+  {
+   "sha256": "e291ec309b6c5083654ade00dd42981a209e210fa0ae9c58317192fb68b2b452",
+   "bytes": 1422,
+   "mime": "image/webp",
+   "class": "reference",
+   "urls": [
+    "https://static.egcdn.com/frontend/evo/r2/images/glare.c9036fc1.webp",
+    "https://showcase.evo-games.com/frontend/evo/r2/images/glare.c9036fc1.webp"
+   ]
+  },
+  {
+   "sha256": "b4a031e6a5955cf720694488b7cf07a83c7218abb27cf64b1f9ac20ad619d267",
+   "bytes": 86776,
+   "mime": "image/webp",
+   "class": "reference",
+   "urls": [
+    "https://static.egcdn.com/frontend/evo/r2/images/numbers.51ada519.webp"
+   ]
+  },
+  {
+   "sha256": "73eb1349aa93c1074f387566ec2e424a3591bbd993736625f1a59c39caed7a70",
+   "bytes": 3846,
+   "mime": "image/svg+xml",
+   "class": "reference",
+   "urls": [
+    "https://static.egcdn.com/frontend/evo/r2/images/rngtotalbe.a0ae156a.svg"
+   ]
+  },
+  {
+   "sha256": "4805ba4c8b513e40d48222a48b2e8c1c97fbcadc9e5816a140800c3d381ba1b4",
+   "bytes": 4306,
+   "mime": "image/webp",
+   "class": "reference",
+   "urls": [
+    "https://static.egcdn.com/frontend/evo/r2/images/rtr.a9dd22f0.webp"
+   ]
+  },
+  {
+   "sha256": "e49b80c3f1582152333694383e4281a5efea4238d8bde8e46f61e450dbedaa3d",
+   "bytes": 9484,
+   "mime": "image/webp",
+   "class": "reference",
+   "urls": [
+    "https://static.egcdn.com/frontend/evo/r2/images/rtr2x.d3615138.webp"
+   ]
+  },
+  {
+   "sha256": "be6fbabf55f68ae5391ac2f1c6a4d4230c150157cdb4f751962384376f11109a",
+   "bytes": 49965,
+   "mime": "image/jpeg",
+   "class": "reference",
+   "urls": [
+    "https://static.egcdn.com/frontend/evo/r2/images/slices.29917e7c.jpg"
+   ]
+  },
+  {
+   "sha256": "f1755535d2ce1c80caaa09d9747c0066d8a220e5bd7c0a622400525bd17e9e8e",
+   "bytes": 450890,
+   "mime": "image/webp",
+   "class": "reference",
+   "urls": [
+    "https://static.egcdn.com/frontend/evo/r2/images/sparkles.051075e8.webp"
+   ]
+  },
+  {
+   "sha256": "ee217c88f2a3993c98003e52bbba82aa067453c44527a0a03a12d403d5734587",
+   "bytes": 30594,
+   "mime": "image/webp",
+   "class": "reference",
+   "urls": [
+    "https://static.egcdn.com/frontend/evo/r2/images/triangle.c23b592b.webp"
+   ]
+  },
+  {
+   "sha256": "d6c5b1ba371a9afc90d2f19c385829924d0db5f6646bc4bcdd79c36a61d5fa8c",
+   "bytes": 45680,
+   "mime": "image/webp",
+   "class": "reference",
+   "urls": [
+    "https://static.egcdn.com/frontend/evo/r2/images/wallshq.c9597226.webp"
+   ]
+  },
+  {
+   "sha256": "470c618734e1c55a6264992aa4b5ca35502595a3fc34af32c23f99acd25b4b79",
+   "bytes": 19300,
+   "mime": "image/webp",
+   "class": "reference",
+   "urls": [
+    "https://static.egcdn.com/frontend/evo/r2/images/wallslq.1ff19371.webp"
+   ]
+  },
+  {
+   "sha256": "bbb356da519387675648f82b4527c871838d108e9266b2092ba2cdf0e6ad003b",
+   "bytes": 121727,
+   "mime": "image/jpeg",
+   "class": "reference",
+   "urls": [
+    "https://static.egcdn.com/frontend/evo/r2/images/wheelbodyh.da993025.jpg"
+   ]
+  },
+  {
+   "sha256": "f0b881b1a9f1ecde0c2f1a894baa850420dadff11331fee1589411241f5469da",
+   "bytes": 42874,
+   "mime": "image/webp",
+   "class": "reference",
+   "urls": [
+    "https://static.egcdn.com/frontend/evo/r2/images/wheeldetai.306a4fee.webp"
+   ]
+  },
+  {
+   "sha256": "1340b9e033b2d397e2c723efaf2022dfe305576bd51140c4779713b85a07e008",
+   "bytes": 3674,
+   "mime": "image/webp",
+   "class": "reference",
+   "urls": [
+    "https://static.egcdn.com/frontend/evo/r2/images/wheelhighl.2d3e88af.webp"
+   ]
+  },
+  {
+   "sha256": "974b44072d2db248ba47cc7da2e1240ff8e782b8b3d344dfb87ac6a5cb3cfda1",
+   "bytes": 1516,
+   "mime": "image/webp",
+   "class": "reference",
+   "urls": [
+    "https://static.egcdn.com/frontend/evo/r2/images/wheellight.91f34778.webp"
+   ]
+  },
+  {
+   "sha256": "f4edd90c8ed4061c89fba34b6b612cfaa2c5e659acad36802cb1d918a9bd4f63",
+   "bytes": 31953,
+   "mime": "image/jpeg",
+   "class": "reference",
+   "urls": [
+    "https://static.egcdn.com/frontend/evo/r2/images/wheellogoh.89f1e623.jpg"
+   ]
+  },
+  {
+   "sha256": "084f384c020bff0559dabceb0e384de74918077abf5f30e328104959880fb0c1",
+   "bytes": 581,
+   "mime": "application/javascript",
+   "class": "reference",
+   "urls": [
+    "https://static.egcdn.com/frontend/evo/r2/js/1040.a003ccdc.js"
+   ]
+  },
+  {
+   "sha256": "5707e0e072e490c6f1a50a11760b2d58101b20a3936cd61c77d077cc1d6c7043",
+   "bytes": 3450,
+   "mime": "application/javascript",
+   "class": "reference",
+   "urls": [
+    "https://static.egcdn.com/frontend/evo/r2/js/1041.461b5205.js"
+   ]
+  },
+  {
+   "sha256": "45258bb1e4c3d11a7a69444e7a09e23955bf019f7d745f834e6bdd77ac9c6be5",
+   "bytes": 9896,
+   "mime": "application/javascript",
+   "class": "reference",
+   "urls": [
+    "https://static.egcdn.com/frontend/evo/r2/js/111.47cc887d.js"
+   ]
+  },
+  {
+   "sha256": "8cdfad00abe14bf7164d6c408108bc81d562b777cd95fe62bf135e2839914b15",
+   "bytes": 113587,
+   "mime": "application/javascript",
+   "class": "reference",
+   "urls": [
+    "https://static.egcdn.com/frontend/evo/r2/js/199.e78943e5.js"
+   ]
+  },
+  {
+   "sha256": "d9e12c7b6ba04d242be3ca402e94b508d5e7c32573d45b2fc0e572666bab6810",
+   "bytes": 7523,
+   "mime": "application/javascript",
+   "class": "reference",
+   "urls": [
+    "https://static.egcdn.com/frontend/evo/r2/js/260.08fd7866.js"
+   ]
+  },
+  {
+   "sha256": "f72e91fdf995bfa402fb7c2e1d4653b4fb551da4f6add1ccec817cbd4c616711",
+   "bytes": 16214,
+   "mime": "application/javascript",
+   "class": "reference",
+   "urls": [
+    "https://static.egcdn.com/frontend/evo/r2/js/269.6f74e3f6.js"
+   ]
+  },
+  {
+   "sha256": "d407f3191dc17ad30842fae1374e4ba898e5ae8f65ffbaaa0502394f15ababde",
+   "bytes": 5540,
+   "mime": "application/javascript",
+   "class": "reference",
+   "urls": [
+    "https://static.egcdn.com/frontend/evo/r2/js/502.2f9a6e1c.js"
+   ]
+  },
+  {
+   "sha256": "d76bbdcd9bd67d0d9b0f3170e167914ea6291c30b047aaa89acb070728672df7",
+   "bytes": 12513,
+   "mime": "application/javascript",
+   "class": "reference",
+   "urls": [
+    "https://static.egcdn.com/frontend/evo/r2/js/529.c2268d96.js"
+   ]
+  },
+  {
+   "sha256": "1bfaf3538b056bda953b73caf3e483b9abca2a04fdd77de69f398e2390e907c5",
+   "bytes": 25612,
+   "mime": "application/javascript",
+   "class": "reference",
+   "urls": [
+    "https://static.egcdn.com/frontend/evo/r2/js/741.108a8089.js"
+   ]
+  },
+  {
+   "sha256": "9c7038ca9250641d4f1e86f69554b1074cacf62e4b2076bbda04057af12b5197",
+   "bytes": 745,
+   "mime": "application/javascript",
+   "class": "reference",
+   "urls": [
+    "https://static.egcdn.com/frontend/evo/r2/js/854.70cb4783.js"
+   ]
+  },
+  {
+   "sha256": "69c0a504de79644815af8efdae3b02bd7a81ba6adeb8d1e27b19eb7a9fdd6734",
+   "bytes": 77111,
+   "mime": "application/javascript",
+   "class": "reference",
+   "urls": [
+    "https://static.egcdn.com/frontend/evo/r2/js/870.120c95dc.js"
+   ]
+  },
+  {
+   "sha256": "1939fd295b82f602f3e56c8961c438fb6ee5a279564553668c9a12c8f80bc632",
+   "bytes": 2726362,
+   "mime": "application/javascript",
+   "class": "reference",
+   "urls": [
+    "https://static.egcdn.com/frontend/evo/r2/js/commons.821ce432.js"
+   ]
+  },
+  {
+   "sha256": "b249e4d171862dab8a117db22da50c49ff9bae17098ff6ecda78ec60735e370c",
+   "bytes": 2320126,
+   "mime": "application/javascript",
+   "class": "reference",
+   "urls": [
+    "https://static.egcdn.com/frontend/evo/r2/js/commons.rng.c32885cc.js"
+   ]
+  },
+  {
+   "sha256": "c8ba143a357be6f24e5ab69a194defbd9af0068a3601c052bf4d9ec101979b13",
+   "bytes": 7793,
+   "mime": "application/javascript",
+   "class": "reference",
+   "urls": [
+    "https://static.egcdn.com/frontend/evo/r2/js/promotions.99db2dc5.js"
+   ]
+  },
+  {
+   "sha256": "d43e8c220421ccf7a53e947490d8e77e7668c7039d4b0419061485375db3f2e4",
+   "bytes": 226733,
+   "mime": "application/javascript",
+   "class": "reference",
+   "urls": [
+    "https://static.egcdn.com/frontend/evo/r2/js/rngdc.branding.standard.2978441f.js"
+   ]
+  },
+  {
+   "sha256": "a65615f6f449d5fb6b1334c2d335b12d658ccf06961431f8e8e26719efbcf495",
+   "bytes": 698347,
+   "mime": "application/javascript",
+   "class": "reference",
+   "urls": [
+    "https://static.egcdn.com/frontend/evo/r2/js/rngmoneywh.horizon.a6d78ca3.js"
+   ]
+  },
+  {
+   "sha256": "2fe08b84b729634e2da089113403682652e2b776b681f713521143313d08b116",
+   "bytes": 407522,
+   "mime": "application/javascript",
+   "class": "reference",
+   "urls": [
+    "https://static.egcdn.com/frontend/evo/r2/js/vendor.1687f8a7.js"
+   ]
+  },
+  {
+   "sha256": "39f232aa79266d7a389df1de5cd0eed95b4c13ca4651cdb5c2ea38cde9767f88",
+   "bytes": 80533,
+   "mime": "application/babylon",
+   "class": "reference",
+   "urls": [
+    "https://static.egcdn.com/frontend/evo/r2/models/chip.bb9e1a4a.babylon"
+   ]
+  },
+  {
+   "sha256": "ca3e30921265d084d46c62c5220217d99296c0c3eacaeb40ca15f7534dfdd8bc",
+   "bytes": 273974,
+   "mime": "application/octet-stream",
+   "class": "reference",
+   "urls": [
+    "https://static.egcdn.com/frontend/evo/r2/models/default.33dd9d1f.env"
+   ]
+  },
+  {
+   "sha256": "c20d98b18c07fcc983bb8e4a0b173737955d2aaafbef56658652d091a9666247",
+   "bytes": 275180,
+   "mime": "application/babylon",
+   "class": "reference",
+   "urls": [
+    "https://static.egcdn.com/frontend/evo/r2/models/room.3e46895b.babylon"
+   ]
+  },
+  {
+   "sha256": "88639560e8e444eea5ebb15f0f97896f549f469f90afd6839f6ac9f67a40c9e1",
+   "bytes": 205260,
+   "mime": "application/octet-stream",
+   "class": "reference",
+   "urls": [
+    "https://static.egcdn.com/frontend/evo/r2/models/studio.ecb3008f.env"
+   ]
+  },
+  {
+   "sha256": "2d969b1194081c602111f93650ddd296a48b6d1a5c208843d2a346376d5b405a",
+   "bytes": 636746,
+   "mime": "application/babylon",
+   "class": "reference",
+   "urls": [
+    "https://static.egcdn.com/frontend/evo/r2/models/wheelstand.4bc41d13.babylon"
+   ]
+  },
+  {
+   "sha256": "06c076fc063dee69e4e367b216f400b133404e1fe9c3bc3433d9140d3b77cca2",
+   "bytes": 497551,
+   "mime": "text/css",
+   "class": "reference",
+   "urls": [
+    "https://static.egcdn.com/frontend/evo/r2/styles/commons.5a787b9b.css"
+   ]
+  },
+  {
+   "sha256": "7255869269dbe21b2269dbc53337a83c9173769e6a7ed90f55c9a15d8939434b",
+   "bytes": 497547,
+   "mime": "text/css",
+   "class": "reference",
+   "urls": [
+    "https://static.egcdn.com/frontend/evo/r2/styles/commons.5a787b9b.css"
+   ]
+  },
+  {
+   "sha256": "4a2b405c80c6372a605ef183399d66ae0892e4e96812cd2ce1ab13f94c572712",
+   "bytes": 10626,
+   "mime": "text/css",
+   "class": "reference",
+   "urls": [
+    "https://static.egcdn.com/frontend/evo/r2/styles/commons.rng.b0a36254.css"
+   ]
+  },
+  {
+   "sha256": "8ecf286881649934eb2a7105b078ed1fd218980b7a9d8518b1042e5a3a3e58a6",
+   "bytes": 406,
+   "mime": "text/css",
+   "class": "reference",
+   "urls": [
+    "https://static.egcdn.com/frontend/evo/r2/styles/promotions.3ff5e687.css"
+   ]
+  },
+  {
+   "sha256": "7bc081c7a83a2f25a86fa17c9957eb6c2a8837cbd1556bf06557e962d68f76dc",
+   "bytes": 40936,
+   "mime": "text/css",
+   "class": "reference",
+   "urls": [
+    "https://static.egcdn.com/frontend/evo/r2/styles/rngmoneywh.horizon.f750785a.css"
+   ]
+  },
+  {
+   "sha256": "aec90b5803a9086bced44dae8873f9f2680759cd5f378d17cd2b756caa4c90e3",
+   "bytes": 67978,
+   "mime": "video/webm",
+   "class": "reference",
+   "urls": [
+    "https://static.egcdn.com/frontend/gametech/sounds/48kb.2ch.102952486674047.webm"
+   ]
+  },
+  {
+   "sha256": "662d23be12a4d2a9bebc4a25af408af66eda0df9a2f1840d463b7449b22eefe3",
+   "bytes": 32340,
+   "mime": "video/webm",
+   "class": "reference",
+   "urls": [
+    "https://static.egcdn.com/frontend/gametech/sounds/48kb.2ch.108310965564531.webm"
+   ]
+  },
+  {
+   "sha256": "d567358363cfd501965f5f80d35533696f16f682eb0d95bb74baefdc40569c41",
+   "bytes": 66809,
+   "mime": "video/webm",
+   "class": "reference",
+   "urls": [
+    "https://static.egcdn.com/frontend/gametech/sounds/48kb.2ch.115753144127608.webm"
+   ]
+  },
+  {
+   "sha256": "8cf025eea5f26fe8ed2d52ef8456ea8ac28598837b3859f184c9d4df8ddf6826",
+   "bytes": 52602,
+   "mime": "video/webm",
+   "class": "reference",
+   "urls": [
+    "https://static.egcdn.com/frontend/gametech/sounds/48kb.2ch.122802994716201.webm"
+   ]
+  },
+  {
+   "sha256": "9b733573990fdf2724c95dabb0f66f3bb7ad691be149f70603e81693cc05a9a3",
+   "bytes": 62696,
+   "mime": "video/webm",
+   "class": "reference",
+   "urls": [
+    "https://static.egcdn.com/frontend/gametech/sounds/48kb.2ch.131111429962614.webm"
+   ]
+  },
+  {
+   "sha256": "a9e4b096faa0e4ceeb5c67043d60935cee29136e58d58a202e674a741611cd5f",
+   "bytes": 25450,
+   "mime": "video/webm",
+   "class": "reference",
+   "urls": [
+    "https://static.egcdn.com/frontend/gametech/sounds/48kb.2ch.140066441422797.webm"
+   ]
+  },
+  {
+   "sha256": "b8894ef93089a0a1d561861aacdbb4e6c8d9e123d256553a955dc323efc46996",
+   "bytes": 24578,
+   "mime": "video/webm",
+   "class": "reference",
+   "urls": [
+    "https://static.egcdn.com/frontend/gametech/sounds/48kb.2ch.142705232616637.webm"
+   ]
+  },
+  {
+   "sha256": "d2f2cffb0bb51c476b6954e7247c25da838fcb1ca501abc2aa7f2f545bb73856",
+   "bytes": 26015,
+   "mime": "video/webm",
+   "class": "reference",
+   "urls": [
+    "https://static.egcdn.com/frontend/gametech/sounds/48kb.2ch.147160617306248.webm"
+   ]
+  },
+  {
+   "sha256": "e8bd33b0b6bff4df68ac4e0eb4177221821173a6f1434c5e6fc4750ccaac1bc5",
+   "bytes": 1723565,
+   "mime": "video/webm",
+   "class": "reference",
+   "urls": [
+    "https://static.egcdn.com/frontend/gametech/sounds/48kb.2ch.155832461731847.webm"
+   ]
+  },
+  {
+   "sha256": "04810d390c3d2e03c8a45c0d22e272fe1fe433274afdd1e9cd40a3b1fd47020e",
+   "bytes": 29978,
+   "mime": "video/webm",
+   "class": "reference",
+   "urls": [
+    "https://static.egcdn.com/frontend/gametech/sounds/48kb.2ch.159023867749755.webm"
+   ]
+  },
+  {
+   "sha256": "00b28e4e08a97eeb31eb15e6a8a189545495b2a834ad0dcc5d2ce5b0371d660f",
+   "bytes": 48846,
+   "mime": "video/webm",
+   "class": "reference",
+   "urls": [
+    "https://static.egcdn.com/frontend/gametech/sounds/48kb.2ch.160334143409699.webm"
+   ]
+  },
+  {
+   "sha256": "8a362a11b6d323cac3bb4dab274ad2931a09d5a5c35de2ec736cb5716bcbf22a",
+   "bytes": 56084,
+   "mime": "video/webm",
+   "class": "reference",
+   "urls": [
+    "https://static.egcdn.com/frontend/gametech/sounds/48kb.2ch.160483266357753.webm"
+   ]
+  },
+  {
+   "sha256": "1b8441c1d32d3bf1367006602a2ab789027a44c268e9cc32e60b252f2e582a57",
+   "bytes": 219182,
+   "mime": "video/webm",
+   "class": "reference",
+   "urls": [
+    "https://static.egcdn.com/frontend/gametech/sounds/48kb.2ch.169801915957561.webm"
+   ]
+  },
+  {
+   "sha256": "3bd192dab4a2bd9f0f26fc2186444f3b934997be527fa1ad323c24725b222af6",
+   "bytes": 35209,
+   "mime": "video/webm",
+   "class": "reference",
+   "urls": [
+    "https://static.egcdn.com/frontend/gametech/sounds/48kb.2ch.178511686466174.webm"
+   ]
+  },
+  {
+   "sha256": "8e1143fd6a840b25326de28915d1177113dbd4874e2b23e8cb3d9ae4d8f907f9",
+   "bytes": 467492,
+   "mime": "video/webm",
+   "class": "reference",
+   "urls": [
+    "https://static.egcdn.com/frontend/gametech/sounds/48kb.2ch.184007823433721.webm"
+   ]
+  },
+  {
+   "sha256": "cb7ad2f6614e2ed512998a1a4c52f897dd9af479889233e55de442de14f5a184",
+   "bytes": 56023,
+   "mime": "video/webm",
+   "class": "reference",
+   "urls": [
+    "https://static.egcdn.com/frontend/gametech/sounds/48kb.2ch.282773032992909.webm"
+   ]
+  },
+  {
+   "sha256": "cbbab1259921261bacaca18a486dc059e1db1909c72ad7e105433a0a5dd05277",
+   "bytes": 26135,
+   "mime": "video/webm",
+   "class": "reference",
+   "urls": [
+    "https://static.egcdn.com/frontend/gametech/sounds/48kb.2ch.340568627688148.webm"
+   ]
+  },
+  {
+   "sha256": "91ee809a17412f1d392728707cdabd0447633bceec15b170f4073c22d5870f9a",
+   "bytes": 24385,
+   "mime": "video/webm",
+   "class": "reference",
+   "urls": [
+    "https://static.egcdn.com/frontend/gametech/sounds/48kb.2ch.345551451737127.webm"
+   ]
+  },
+  {
+   "sha256": "d137a6ea967d28da6f1123c8bc9ccacfd633d95e9c031a82a73c3b8a43c4bcf8",
+   "bytes": 26030,
+   "mime": "video/webm",
+   "class": "reference",
+   "urls": [
+    "https://static.egcdn.com/frontend/gametech/sounds/48kb.2ch.568387848173883.webm"
+   ]
+  },
+  {
+   "sha256": "01b54f219489faa34ca90c6e543c23b54e56b784be1bba839918e838b45f1977",
+   "bytes": 51675,
+   "mime": "video/webm",
+   "class": "reference",
+   "urls": [
+    "https://static.egcdn.com/frontend/gametech/sounds/48kb.2ch.598511728219679.webm"
+   ]
+  },
+  {
+   "sha256": "847bb2381e54407a19e192de8246d203117a86bc9cd62843439a680600f44329",
+   "bytes": 19750,
+   "mime": "video/webm",
+   "class": "reference",
+   "urls": [
+    "https://static.egcdn.com/frontend/gametech/sounds/48kb.2ch.604022608298708.webm"
+   ]
+  },
+  {
+   "sha256": "20468a86362d3d603edd9f7394cd9522f64cbbbdf2db08b7d0039f7d193014b2",
+   "bytes": 25763,
+   "mime": "video/webm",
+   "class": "reference",
+   "urls": [
+    "https://static.egcdn.com/frontend/gametech/sounds/48kb.2ch.707723576049621.webm"
+   ]
+  },
+  {
+   "sha256": "a1d4e745bedcf0e10795794a4e119a6123117205368ac83cc4e17816600ba4e0",
+   "bytes": 57253,
+   "mime": "video/webm",
+   "class": "reference",
+   "urls": [
+    "https://static.egcdn.com/frontend/gametech/sounds/48kb.2ch.888459121930542.webm"
+   ]
+  },
+  {
+   "sha256": "893799dfa5c2864a2f010761ba487da85b42e12c7fc1bab93302e8e10530e44c",
+   "bytes": 23244,
+   "mime": "video/webm",
+   "class": "reference",
+   "urls": [
+    "https://static.egcdn.com/frontend/gametech/sounds/48kb.2ch.894607311533275.webm"
+   ]
+  },
+  {
+   "sha256": "cebe2ffa4bd47c9560fea1477f2ef36b8398254f48a30989e98e681a108fea64",
+   "bytes": 72403,
+   "mime": "video/webm",
+   "class": "reference",
+   "urls": [
+    "https://static.egcdn.com/frontend/gametech/sounds/48kb.2ch.925103156371939.webm"
+   ]
+  },
+  {
+   "sha256": "02c7376f5c6b3cf85f0f8cbe05236de94c7045cc1341e3f81d800b9ddbba9a51",
+   "bytes": 66016,
+   "mime": "video/webm",
+   "class": "reference",
+   "urls": [
+    "https://static.egcdn.com/frontend/gametech/sounds/48kb.2ch.967785915030254.webm"
+   ]
+  },
+  {
+   "sha256": "64384afa2cae76367a2ef21e802b5ca402aab88ca75623b8704614b85ea54cbd",
+   "bytes": 33937,
+   "mime": "video/webm",
+   "class": "reference",
+   "urls": [
+    "https://static.egcdn.com/frontend/gametech/sounds/48kb.2ch.999203961425955.webm"
+   ]
+  },
+  {
+   "sha256": "037ad229e7ca203a6b0bc654d8c8c456f25d705964a1821dd7a882d6f2453050",
+   "bytes": 115717,
+   "mime": "application/json",
+   "class": "reference",
+   "urls": [
+    "https://static.egcdn.com/frontend/gametech/sounds/evo-dreamcatcher-rng/ecasOptions.json"
+   ]
+  },
+  {
+   "sha256": "dc8de9955e951e8ccc39984c12136cf59f44937e4b276a4868917a822bb59011",
+   "bytes": 33812,
+   "mime": "application/json",
+   "class": "reference",
+   "urls": [
+    "https://static.egcdn.com/frontend/loc/strings/en-GB/chat.json"
+   ]
+  },
+  {
+   "sha256": "be5ac5defbd38fd12332df246d411269be04435a0e835d1b04c3c4cd6e4c77f3",
+   "bytes": 91896,
+   "mime": "application/json",
+   "class": "reference",
+   "urls": [
+    "https://static.egcdn.com/frontend/loc/strings/en-GB/common.json"
+   ]
+  },
+  {
+   "sha256": "02b9d48ba8416d5b21316fbb2aed1968db520e7e9bf9130489e4fce1c1d4986c",
+   "bytes": 1868,
+   "mime": "application/json",
+   "class": "reference",
+   "urls": [
+    "https://static.egcdn.com/frontend/loc/strings/en-GB/rng-moneywheel.json"
+   ]
+  },
+  {
+   "sha256": "3e652f3763722e6d39d0c3cd1c0818ad3491f0577d8a253b86ab4fc8bc5899e8",
+   "bytes": 941,
+   "mime": "application/json",
+   "class": "reference",
+   "urls": [
+    "https://static.egcdn.com/frontend/sound-tech/ecas-distribution/hashes.json"
+   ]
+  },
+  {
+   "sha256": "075d59c15b6aaf96d25340877d0904d07b5dd0876aecefbc6ae6adebd6ed5270",
+   "bytes": 257901,
+   "mime": "application/javascript",
+   "class": "reference",
+   "urls": [
+    "https://static.egcdn.com/frontend/sound-tech/ecas-distribution/provider.075d59c1.js"
+   ]
+  },
+  {
+   "sha256": "34dd7982fe0e803ee1f1f2f2e6aa2833f69d5f4b6c5141261485acd8a7455f91",
+   "bytes": 10500,
+   "mime": "application/javascript",
+   "class": "reference",
+   "urls": [
+    "https://studio.evolutiongaming.com/frontend/evo/r2/js/iframe.js"
+   ]
+  },
+  {
+   "sha256": null,
+   "bytes": null,
+   "mime": "application/json",
+   "class": "session",
+   "urls": [
+    "https://games.evolution.com/wp-json/complianz/v1/banner"
+   ]
+  },
+  {
+   "sha256": null,
+   "bytes": null,
+   "mime": "application/json",
+   "class": "session",
+   "urls": [
+    "https://games.evolution.com/wp-json/games/v1/start"
+   ]
+  },
+  {
+   "sha256": null,
+   "bytes": null,
+   "mime": "application/json",
+   "class": "session",
+   "urls": [
+    "https://showcase.evo-games.com/config"
+   ]
+  },
+  {
+   "sha256": null,
+   "bytes": null,
+   "mime": "application/json",
+   "class": "session",
+   "urls": [
+    "https://showcase.evo-games.com/log"
+   ]
+  },
+  {
+   "sha256": null,
+   "bytes": null,
+   "mime": "application/json",
+   "class": "session",
+   "urls": [
+    "https://showcase.evo-games.com/setup"
+   ]
+  },
+  {
+   "sha256": null,
+   "bytes": null,
+   "mime": "application/json",
+   "class": "session",
+   "urls": [
+    "https://showcase.evo-games.com/style"
+   ]
+  },
+  {
+   "sha256": "a12e7ee1cd64a69dcdb314157e45dafcba705bfb0b1440b7935cb265d374423e",
+   "bytes": 619692,
+   "mime": "application/javascript",
+   "class": "third-party",
+   "urls": [
+    "https://cdn.jsdelivr.net/npm/hls.js@1"
+   ]
+  },
+  {
+   "sha256": "e1e16b8fd4ca45c3552646fc31ba33d1462335592481b083fc3c715de8b853f3",
+   "bytes": 183614,
+   "mime": "application/javascript",
+   "class": "third-party",
+   "urls": [
+    "https://cdn.jsdelivr.net/npm/swiper@11/swiper-element-bundle.min.js"
+   ]
+  },
+  {
+   "sha256": "d20d0e6e2fd04e08697a95b930f38a440d5697c19d304dab1413cd8fcae00b32",
+   "bytes": 32044,
+   "mime": "audio/wav",
+   "class": "third-party",
+   "urls": [
+    "https://showcase.evo-games.comhttps://showcase.evo-games.com/ffba10ab-de3c-46f8-a382-3daf26250e39"
+   ]
+  },
+  {
+   "sha256": "dd1f9acf13b12f189da475e0f23c7c505767859ab620aac636964974093c281d",
+   "bytes": 13800,
+   "mime": "text/javascript",
+   "class": "third-party",
+   "urls": [
+    "https://unpkg.com/aos@3.0.0-beta.6/dist/aos.js"
+   ]
+  },
+  {
+   "sha256": "2b9801e798f08a20180ba78cc11a742170b6a98fd9c049aa94f26275f7cef5b4",
+   "bytes": 539781,
+   "mime": "application/javascript",
+   "class": "third-party",
+   "urls": [
+    "https://www.googletagmanager.com/gtag/js"
+   ]
+  },
+  {
+   "sha256": "9fd46847b852d67ef8a9f902d2919ac3bde6c9a7a3e09fffd23bb7780ed8e4db",
+   "bytes": 516893,
+   "mime": "application/javascript",
+   "class": "third-party",
+   "urls": [
+    "https://www.googletagmanager.com/gtag/js"
+   ]
+  },
+  {
+   "sha256": "17a411bb85200496bd558320ca47692f50328bf8babd5287dee600f9baff0699",
+   "bytes": 516893,
+   "mime": "application/javascript",
+   "class": "third-party",
+   "urls": [
+    "https://www.googletagmanager.com/gtag/js"
+   ]
+  },
+  {
+   "sha256": "88ef6666695483707d24d3fa753d6b73b3cad9dc2058a06766a67b9717123716",
+   "bytes": 356597,
+   "mime": "application/javascript",
+   "class": "third-party",
+   "urls": [
+    "https://www.googletagmanager.com/gtm.js"
+   ]
+  },
+  {
+   "sha256": "1369d8872cc9cc9a7fb6587f343515e74faae53043a1472f3e2fea2f7e284415",
+   "bytes": 374980,
+   "mime": "application/javascript",
+   "class": "third-party",
+   "urls": [
+    "https://www.googletagmanager.com/gtm.js"
+   ]
+  },
+  {
+   "sha256": "fcd30d2fef574db921b123ec0e95db29c83671e0d8303f31d07318a4a6019d21",
+   "bytes": 374980,
+   "mime": "application/javascript",
+   "class": "third-party",
+   "urls": [
+    "https://www.googletagmanager.com/gtm.js"
+   ]
+  },
+  {
+   "sha256": "572a0fe17c5e475b6a63e49d0489c453bec69b6b3783e6e46c24945dde0cf8d8",
+   "bytes": 298,
+   "mime": "image/avif",
+   "class": "third-party",
+   "urls": [
+    "nullimage/avif;base64,AAAAHGZ0eXBhdmlmAAAAAGF2aWZtaWYxbWlhZgAAAPJtZXRhAAAAAAAAAChoZGxyAAAAAAAAAABwaWN0AAAAAAAAAAAAAAAAbGliYXZpZgAAAAAOcGl0bQAAAAAAAQAAAB5pbG9jAAAAAEQAAAEAAQAAAAEAAAEWAAAAFAAAAChpaW5mAAAAAAABAAAAGmluZmUCAAAAAAEAAGF2MDFDb2xvcgAAAABqaXBycAAAAEtpcGNvAAAAFGlzcGUAAAAAAAAAAQAAAAEAAAAQcGl4aQAAAAADCAgIAAAADGF2MUOBTQgAAAAAE2NvbHJuY2x4AAIAAgACgAAAABdpcG1hAAAAAAAAAAEAAQQBAoMEAAAAHG1kYXQSAAoFWAAOxIAyCRAAAAAP+I9ngg=="
+   ]
+  },
+  {
+   "sha256": "ebf4f635a17d10d6eb46ba680b70142419aa3220f228001a036d311a22ee9d2a",
+   "bytes": 67,
+   "mime": "image/png",
+   "class": "third-party",
+   "urls": [
+    "nullimage/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAACklEQVR4nGMAAQAABQABDQottAAAAABJRU5ErkJggg=="
+   ]
+  },
+  {
+   "sha256": "d8324246297af5ba64c91bd05267f2a69211f0be39a3d6b7a29def8095b1ec5a",
+   "bytes": 3033,
+   "mime": "image/png",
+   "class": "third-party",
+   "urls": [
+    "nullimage/png;base64,iVBORw0KGgoAAAANSUhEUgAAAgAAAAIACAYAAAD0eNT6AAAABHNCSVQICAgIfAhkiAAAAAlwSFlzAAAOxAAADsQBlSsOGwAAABl0RVh0U29mdHdhcmUAd3d3Lmlua3NjYXBlLm9yZ5vuPBoAAAtWSURBVHic7d3Nz5/TvsDhD9UdtJpOJAiJStqEiLcgEiMdiZowYugv2MPOTPbEyxnsv0CMVEKMkBioRiLERFU6kiBRdCRF2+xW6pzBbZ9Tjl36tP2t9fS5ruQ3/0za9X3Wve51FwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAACszhWjA87DtmpPtbu6u7q12l5tHtgEwMb1c3Ws+qo6WO2v3qp+Gtj0l62HAWBXtbd6qrp2cAsAnMvJal/1fPX54JZzmnkAuKb6R/X36qrBLQBwPn6u/lk9W/1rcMsfmnUA2Fm9Ud05OgQALsBH1ZPVd6NDfm/GAeDe6p3q+tEhAHARHGk5w3ZodMjZZhsAdlYfZPEH4PJypHqgOjo65N+uHB1wlqur17L4A3D5ubl6s+V82xQ2jQ44y3PVE6MjAOASuak6Ux0Y3FHN8whgV3U4p/0BuLwdb3ncPfxRwCyPAPZm8Qfg8re15dXA4WbYAdjW8nqES34A2AhOVDc2+MbAGXYA9mTxB2Dj2FI9NjpihgFg9+gAAFix4WvfDAPA3aMDAGDF7hodMMMAsGN0AACs2G2jA2Y4BHiq+tvoCABYoVMtF+ANM8MOAACwYjMMAD+ODgCAFfthdMAMA8CXowMAYMW+GB0wwwBwcHQAAKzYp6MDZhgA9o8OAIAVe3d0wAxvAWxt+SjCltEhALACJ6obWj4MNMwMOwDHq1dHRwDAirzS4MW/5tgBqOXTiIerzaNDAOASOl3d3gSHADeNDvjV99V11cOjQwDgEnqxen10RM2zA1DLjUjvVQ+NDgGAS+DD6pGWWwCHm2kAqOVQxMfVLaNDAOAi+rZ6sPpmdMi/zXAI8GxHq8erI6NDAOAi+bp6tIkW/5pvAKg6VN1XvT86BAAu0Ictf/l/Njrk92Y5BPh7J6t91S/V/flaIADry+nqheqZJrj3/4/MOgBUnakOVC+1XBJ0RwYBAOZ2onq5errltP+ZoTXnMNshwHPZWu1pOUF5T7Wj2p6hAIAxTlfHWj5q90nLm2xvN8ElPwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAMzvitEB52FbtafaXd1d3VptrzYPbALYyH6ujlVfVQer/dVb1U8Dm/iL1sMAsKvaWz1VXTu4BYBzO1ntq56vPh/cwjnMPABcU/2j+nt11eAWAM7Pz9U/q2erfw1u4Q/MOgDsrN6o7hwdAsAF+ah6svpudAi/NeMAcG/1TnX96BAALoojLWe4Do0O4f/MNgDsrD7I4g9wuTlSPVAdHR3C4srRAWe5unotiz/A5ejm6s2W811MYNPogLM8Vz0xOgKAS+am6kx1YHAHzfMIYFd1OKf9AS53x1se93oUMNgsjwD2ZvEH2Ai2trwayGAz7ABsa3k9xCU/ABvDierG3Bg41Aw7AHuy+ANsJFuqx0ZHbHQzDAC7RwcAsHL+7x9shgHg7tEBAKzcXaMDNroZBoAdowMAWLnbRgdsdDMcAjxV/W10BAArdarlAjgGmWEHAABYsRkGgB9HBwCwcj+MDtjoZhgAvhwdAMDKfTE6YKObYQA4ODoAgJX7dHTARjfDALB/dAAAK/fu6ICNboa3ALa2fBRiy+gQAFbiRHVDy4eBGGSGHYDj1aujIwBYmVey+A83ww5ALZ+GPFxtHh0CwCV1uro9hwCH2zQ64FffV9dVD48OAeCSerF6fXQE8+wA1HIj1HvVQ6NDALgkPqweabkFkMFmGgBqORTycXXL6BAALqpvqwerb0aHsJjhEODZjlaPV0dGhwBw0XxdPZrFfyqzDQBVh6r7qvdHhwBwwT5s+cv/s9Eh/NYshwB/72S1r/qluj9fCwRYb05XL1TP5N7/Kc06AFSdqQ5UL7VcEnRHBgGA2Z2oXq6ebjntf2ZoDf/RbIcAz2VrtaflBOk91Y5qe4YCgFFOV8daPur2ScubXG/nkh8AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAD4U1eMDjgP26o91e7q7urWanu1eWATrHc/V8eqr6qD1f7qreqngU3ACqyHAWBXtbd6qrp2cAtsBCerfdXz1eeDW4AN6Jrqv1r+QvlvPz+/lf9OVy9UVwdcdmbdAdhZvVHdOToE6KPqyeq70SHAxTPjAHBv9U51/egQ4H8daTmDc2h0CHBxzDYA7Kw+yOIPMzpSPVAdHR0CXLgrRwec5erqtSz+MKubqzdbzucA69ym0QFnea56YnQEcE43VWeqA4M7gAs0yyOAXdXh6qrRIcCfOt7yuM6jAFjHZnkEsDeLP6wXW6tnR0cAF2aGHYBtLa8XueQH1o8T1Y25MRDWrRl2APZk8Yf1Zkv12OgIYO1mGAB2jw4A1sS/XVjHZhgA7h4dAKzJXaMDgLWbYQDYMToAWJPbRgcAazfDIcBT1d9GRwDn7VQ+FATr1gw7AADAis0wAPw4OgBYkx9GBwBrN8MA8OXoAGBNvhgdAKzdDAPAwdEBwJp8OjoAWLsZBoD9owOANXl3dACwdjO8BbC15aMiW0aHAH/ZieqGlg8DAevQDDsAx6tXR0cA5+WVLP6wrs2wA1DLp0UPV5tHhwB/6nR1ew4Bwrq2aXTAr76vrqseHh0C/KkXq9dHRwAXZpYdgFpuFHuvemh0CPAffVg90nILILCOzTQA1HKo6OPqltEhwP/zbfVg9c3oEODCzXAI8GxHq8erI6NDgN/4uno0iz9cNmYbAKoOVfdV748OAapl2//B6rPRIcDFM8shwN87We2rfqnuz9cCYYTT1QvVM7n3Hy47sw4AVWeqA9VLLZcE3ZFBAFbhRPVy9XTLaf8zQ2uAS2K2Q4DnsrXa03IC+Z5qR7U9QwFciNPVsZaPcn3S8ibO27nkBwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAACAi+h/AA0O6zqXUelrAAAAAElFTkSuQmCC"
+   ]
+  },
+  {
+   "sha256": "293df7e25482856f6c2d31a097d4ddf337184a12711e45d38bf2cf6b3b89f6a1",
+   "bytes": 1247,
+   "mime": "image/svg+xml",
+   "class": "third-party",
+   "urls": [
+    "nullimage/svg+xml,%3Csvg width='48' height='48' xmlns='http://www.w3.org/2000/svg' xmlns:xlink='http://www.w3.org/1999/xlink'%3E%3Cdefs%3E%3CradialGradient fx='50%25' fy='50%25' r='49.1%25' id='c'%3E%3Cstop stop-color='white' offset='30%25'/%3E%3Cstop stop-color='white' stop-opacity='.5' offset='100%25'/%3E%3C/radialGradient%3E%3Cpath d='M17.4 14H19l11 1-11 1h-1.6l1.1 1.1 7.1 8.5-8.5-7-1.1-1.2V19l-1 11-1-11v-1.6l-1.1 1.1-8.5 7.1 7-8.5 1.2-1.1H11L0 15l11-1h1.6l-1.1-1.1-7.1-8.5 8.5 7 1.1 1.2V11l1-11 1 11v1.6l1.1-1.1 8.5-7.1-7 8.5-1.2 1.1z' id='b'/%3E%3Cfilter x='-84%25' y='-84%25' width='268%25' height='268%25' filterUnits='objectBoundingBox' id='a'%3E%3CfeMorphology radius='.1' operator='dilate' in='SourceAlpha' result='d'/%3E%3CfeOffset in='d' result='e'/%3E%3CfeGaussianBlur stdDeviation='2' in='e' result='f'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 0.7 0' in='f' result='g'/%3E%3CfeOffset in='SourceAlpha' result='h'/%3E%3CfeGaussianBlur stdDeviation='7' in='h' result='i'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 0.5 0' in='i' result='j'/%3E%3CfeMerge%3E%3CfeMergeNode in='g'/%3E%3CfeMergeNode in='j'/%3E%3C/feMerge%3E%3C/filter%3E%3C/defs%3E%3Cg transform='translate%288.8 8.8%29' fill='none' fill-rule='evenodd'%3E%3Cuse fill='black' filter='url%28%23a%29' xlink:href='%23b'/%3E%3Cuse fill='url%28%23c%29' xlink:href='%23b'/%3E%3C/g%3E%3C/svg%3E"
+   ]
+  },
+  {
+   "sha256": "da323b8935d7b456ed0c285813701d7a39b09ebab003a097dc7e46119bd4ed5b",
+   "bytes": 178,
+   "mime": "image/svg+xml",
+   "class": "third-party",
+   "urls": [
+    "nullimage/svg+xml,%3Csvg width='6' height='6' viewBox='0 0 6 6' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='%231f1c36' fill-opacity='1' fill-rule='evenodd'%3E%3Cpath d='M5 0h1L0 6V5zM6 5v1H5z'/%3E%3C/g%3E%3C/svg%3E"
+   ]
+  },
+  {
+   "sha256": "b246b994eb1500a9521cb366d7ef1cc4a77239fae3c34ae9db64ef341add32f6",
+   "bytes": 1853,
+   "mime": "image/svg+xml",
+   "class": "third-party",
+   "urls": [
+    "nullimage/svg+xml,%3csvg width='330' height='40' xmlns='http://www.w3.org/2000/svg'%3e%3cg fill='%23FFF' fill-rule='nonzero'%3e%3cpath d='M103.534 5.493h20.347v4.61h-15.06v6.727h10.026v4.61H108.82v7.53h15.525v4.611h-20.812z'/%3e%3cpath d='M122.88 13.615h5.415l4.738 13.917 4.4-13.917h5.245l-7.276 19.966h-4.865zM141.847 23.64c0-6.09 4.23-10.406 10.28-10.406 6.006 0 10.236 4.315 10.236 10.406 0 6.007-4.314 10.322-10.364 10.322-6.006 0-10.152-4.23-10.152-10.322zm15.186.127v-.17c0-3.806-1.861-6.09-4.907-6.09-3.088 0-4.949 2.284-4.949 6.09v.17c0 3.723 1.82 5.922 4.865 5.922 3.088 0 4.991-2.2 4.991-5.922zM164.747 5.112h5.287v28.469h-5.287zM173.053 25.586V13.615h5.245V25.29c0 2.665 1.27 4.23 3.638 4.23 2.75 0 3.892-2.326 3.892-5.753V13.615h5.245V33.58h-5.245v-2.834c-1.058 2.073-2.877 3.215-5.457 3.215-4.526 0-7.318-3.215-7.318-8.376zM195.868 28.293V17.845h-2.834v-4.23h2.834V9.85l5.119-2.876v6.64h3.934v4.231h-3.976v9.94c0 .974.465 1.397 1.438 1.44h2.326v4.356h-4.06c-3.85-.211-4.696-1.988-4.78-5.288zM207.304 5.578h5.457v5.118h-5.457V5.578zm.085 8.037h5.288V33.58h-5.288V13.615zM215.06 23.64c0-6.09 4.23-10.406 10.28-10.406 6.007 0 10.237 4.315 10.237 10.406 0 6.007-4.315 10.322-10.364 10.322-6.007 0-10.152-4.23-10.152-10.322zm15.187.127v-.17c0-3.806-1.861-6.09-4.907-6.09-3.088 0-4.95 2.284-4.95 6.09v.17c0 3.723 1.82 5.922 4.865 5.922 3.088 0 4.992-2.2 4.992-5.922zM237.918 13.615h5.246v3.257c1.057-2.327 3.003-3.68 5.837-3.68 4.357 0 6.938 2.919 6.938 8.418V33.58h-5.246V21.906c0-2.792-1.057-4.23-3.51-4.23-2.497 0-4.02 2.03-4.02 5.753V33.58h-5.245V13.615zM94.61 8.579C89.833 2.276 81.135.499 73.929 4.347c2.816 6.339 4.926 13.779 18.806 14.214 1.629.051 3.418.007 5.391-.148-.284-3.975-1.578-7.276-3.516-9.834zM92.05 19.687C83.7 20.1 79.778 23.145 77.329 26.9c-1.441 2.21-2.374 4.665-3.4 6.974 10.131 5.41 23.214-.295 24.198-14.067-2.253-.177-4.267-.21-6.075-.12z'/%3e%3c/g%3e%3c/svg%3e"
+   ]
+  },
+  {
+   "sha256": "0b75961ebaf6421dab953ded2ab22640c8c47a16c3b233131085f2f1479c97a2",
+   "bytes": 38,
+   "mime": "image/webp",
+   "class": "third-party",
+   "urls": [
+    "nullimage/webp;base64,UklGRh4AAABXRUJQVlA4TBEAAAAvCUACAAfQ//73v/+BiOh/AAA="
+   ]
+  },
+  {
+   "sha256": "86be52bdb7547413cafb3ed175a806a798c65de98b40849e0b974c47d187de65",
+   "bytes": 34,
+   "mime": "image/webp",
+   "class": "third-party",
+   "urls": [
+    "nullimage/webp;base64,UklGRhoAAABXRUJQVlA4TA0AAAAvAAAAEAcQERGIiP4HAA=="
+   ]
+  },
+  {
+   "sha256": "f2eb4a98f6cf11defea7d9d09c48234dd1a9817015511124856aa2414f3162b2",
+   "bytes": 42,
+   "mime": "text/javascript",
+   "class": "third-party",
+   "urls": [
+    "nulltext/javascript,export const x = await Promise.resolve(1);"
+   ]
+  }
+ ]
+}

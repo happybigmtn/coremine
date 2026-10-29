@@ -1,0 +1,37 @@
+(!) Your Vite config uses features that are unsupported by `configLoader: 'native'`, which is planned to become the default in a future major version of Vite:
+  - import "./journeys/wait" without a file extension (vite.config.ts:2:25). Add the file extension
+Set `VITE_CONFIG_NATIVE_IGNORE_WARNING=true` to suppress this warning.
+
+ RUN  v5.0.5 /home/edgedev/Projects/edge-worktrees/codex-lightning-blackjack/web
+
+ ❯ |journeys| journeys/lightning-blackjack/sound.journey.ts (6 tests | 1 failed | 5 skipped) 27630ms
+   ❯ Leyden Twenty-One's sound in the browser (flat) (6)
+     × sounds Stand when the first split hand has a zero-length stage 26168ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |journeys| journeys/lightning-blackjack/sound.journey.ts > Leyden Twenty-One's sound in the browser (flat) > sounds Stand when the first split hand has a zero-length stage
+AssertionError: the zero-stage Stand plays once: expected [] to have a length of 1 but got +0
+
+- Expected
++ Received
+
+- 1
++ 0
+
+ ❯ journeys/lightning-blackjack/sound.journey.ts:269:54
+    267|     expect(zero, 'standing the first split hand made a zero-length sta…
+    268|     const stand = placed.filter(({ round, play }) => round === zero &&…
+    269|     expect(stand, 'the zero-stage Stand plays once').toHaveLength(1);
+       |                                                      ^
+    270|     expect(stand[0]!.error, 'Stand at the visual decided beat').toBeLe…
+    271|     writeFileSync(join(DIR, `audio-log-zero-stand-${variant}.json`), J…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 5 skipped (6)
+   Start at  17:45:05
+   Duration  31.04s (tests 90%, import 5%, transform 5%)
+

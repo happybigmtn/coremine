@@ -1,0 +1,94 @@
+{
+  "schema_version": 1,
+  "schema_authority": "Project mapping; not installed REA input",
+  "source_reference": {
+    "path": "games/validation/catalog-comparison/baccarat-cadence-evidence.json",
+    "sha256": "477ab29fe732a8e1ef5cc287578799efd59d8b1fc263136160efb52603bce1da"
+  },
+  "source_coverage_delta": 0,
+  "implementation_digest": "f45852911e4b7f7143456bd920df3e0270ca69b33bb59c69aab0aba224041f0d",
+  "binary_sha256": "b2b6138833560f6865cb20a8ece2878ef402f6e1dead9cac0868b4ddc305ae94",
+  "admission": {
+    "path": "games/validation/catalog-comparison/baccarat-cadence-admission.json",
+    "sha256": "675c1bd68c4365aa203e9d42500701cdb08872416a3702d4841ba1969aac17c9"
+  },
+  "requirements": [
+    {
+      "requirement_id": "BAC-CADENCE-face-prefix",
+      "description": "Both Player faces precede Banker faces at rounded ordinary source bounds",
+      "observation_mode": "normal-demo",
+      "closure": "verified",
+      "implementation_owner": "src/baccarat/timing.rs;src/baccarat/app.rs;src/baccarat/ui.rs",
+      "verifier": "tests/baccarat_timing.rs; current completed-draw/SGR/PTY checks",
+      "verification_scope": "Finite named source hand and native adaptation"
+    },
+    {
+      "requirement_id": "BAC-CADENCE-four-backs",
+      "description": "Four face-down cards arrive before first face; native arrivals approximate observed dealing interval",
+      "observation_mode": "normal-demo",
+      "closure": "verified",
+      "implementation_owner": "src/baccarat/timing.rs;src/baccarat/app.rs;src/baccarat/ui.rs",
+      "verifier": "tests/baccarat_timing.rs; current completed-draw/SGR/PTY checks",
+      "verification_scope": "Finite named source hand and native adaptation"
+    },
+    {
+      "requirement_id": "BAC-CADENCE-result-hold",
+      "description": "Natural-hand result appears at9.8s and controls restore at14.3s",
+      "observation_mode": "normal-demo",
+      "closure": "verified",
+      "implementation_owner": "src/baccarat/timing.rs;src/baccarat/app.rs;src/baccarat/ui.rs",
+      "verifier": "tests/baccarat_timing.rs; current completed-draw/SGR/PTY checks",
+      "verification_scope": "Finite named source hand and native adaptation"
+    },
+    {
+      "requirement_id": "BAC-CADENCE-keyboard-skip",
+      "description": "Space/Enter skips any phase with identical one-time settlement",
+      "observation_mode": "terminal-design",
+      "closure": "verified",
+      "implementation_owner": "src/baccarat/timing.rs;src/baccarat/app.rs;src/baccarat/ui.rs",
+      "verifier": "tests/baccarat_timing.rs; current completed-draw/SGR/PTY checks",
+      "verification_scope": "Finite named source hand and native adaptation"
+    },
+    {
+      "requirement_id": "BAC-CADENCE-resize-pause",
+      "description": "Resize and paused host preserve public prefix and book identity",
+      "observation_mode": "terminal-design",
+      "closure": "verified",
+      "implementation_owner": "src/baccarat/timing.rs;src/baccarat/app.rs;src/baccarat/ui.rs",
+      "verifier": "tests/baccarat_timing.rs; current completed-draw/SGR/PTY checks",
+      "verification_scope": "Finite named source hand and native adaptation"
+    },
+    {
+      "requirement_id": "BAC-CADENCE-third-card-timing",
+      "description": "Five/six-card timing extends native cadence; ordinary corroboration required",
+      "observation_mode": "terminal-design",
+      "closure": "adapted-unverified-source",
+      "implementation_owner": "src/baccarat/timing.rs;src/baccarat/app.rs;src/baccarat/ui.rs",
+      "verifier": "tests/baccarat_timing.rs; current completed-draw/SGR/PTY checks",
+      "verification_scope": "Finite named source hand and native adaptation"
+    },
+    {
+      "requirement_id": "BAC-CADENCE-credit-before-reset",
+      "description": "Source wallet credit precedes restored controls; native combines boundaries",
+      "observation_mode": "normal-demo",
+      "closure": "open",
+      "implementation_owner": "src/baccarat/timing.rs;src/baccarat/app.rs;src/baccarat/ui.rs",
+      "verifier": "tests/baccarat_timing.rs; current completed-draw/SGR/PTY checks",
+      "verification_scope": "Finite named source hand and native adaptation"
+    },
+    {
+      "requirement_id": "BAC-CADENCE-camera-clearing-audio",
+      "description": "Camera, 3D card motion, exact clearing/profit paths and sound",
+      "observation_mode": "normal-demo",
+      "closure": "open",
+      "implementation_owner": "src/baccarat/timing.rs;src/baccarat/app.rs;src/baccarat/ui.rs",
+      "verifier": "tests/baccarat_timing.rs; current completed-draw/SGR/PTY checks",
+      "verification_scope": "Finite named source hand and native adaptation"
+    }
+  ],
+  "verifier": {
+    "independent_certification": false,
+    "REA_reconstruction_closure": "unknown"
+  },
+  "implementation_commit": "36d0c48a8a46061cabc97fb04205b59a115b5c06"
+}

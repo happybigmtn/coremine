@@ -1,0 +1,25 @@
+    Blocking waiting for file lock on artifact directory
+   Compiling craps-terminal v0.1.0 (/home/r/Coding/Evolution-wt/t34)
+    Finished `test` profile [unoptimized] target(s) in 1m 16s
+     Running tests/lightning_blackjack_economics.rs (target-local/debug/deps/lightning_blackjack_economics-cf37fb209c48ae83)
+
+running 1 test
+test carry::a_carry_holds_its_payable_back_from_x_and_is_forfeited_once_at_the_7th_close ... FAILED
+
+failures:
+
+---- carry::a_carry_holds_its_payable_back_from_x_and_is_forfeited_once_at_the_7th_close stdout ----
+
+thread 'carry::a_carry_holds_its_payable_back_from_x_and_is_forfeited_once_at_the_7th_close' (64594) panicked at tests/lightning_blackjack_economics.rs:1070:9:
+assertion `left == right` failed: close 0 splits the income less the payable; the payable stays held back
+  left: [(0, 20000), (1, 0), (2, 0), (3, 0), (4, 0), (5, 0)]
+ right: [(0, 3945), (1, 0), (2, 0), (3, 0), (4, 0), (5, 0)]
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+
+failures:
+    carry::a_carry_holds_its_payable_back_from_x_and_is_forfeited_once_at_the_7th_close
+
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 34 filtered out; finished in 3.32s
+
+error: test failed, to rerun pass `--test lightning_blackjack_economics`

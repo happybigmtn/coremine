@@ -1,0 +1,69 @@
+{
+  "executable": "/home/r/Coding/Evolution/target/debug/evolution-terminal",
+  "arguments": [
+    "--game",
+    "craps",
+    "--seed",
+    "19",
+    "--theme",
+    "casino"
+  ],
+  "working_directory": "/home/r/Coding/Evolution",
+  "environment": {
+    "TERM": "xterm-256color",
+    "COLORTERM": "truecolor",
+    "XDG_CONFIG_HOME": "/home/r/Coding/Evolution/research/evidence/terminal/config-queued-mouse-normal"
+  },
+  "terminal": {
+    "columns": 64,
+    "rows": 22,
+    "scrollback": 100
+  },
+  "events": [
+    {
+      "at_ms": 500,
+      "type": "input",
+      "data": "\u001b[<0;9;11M"
+    },
+    {
+      "at_ms": 950,
+      "type": "input",
+      "data": "u"
+    },
+    {
+      "at_ms": 1400,
+      "type": "input",
+      "data": "s\u001b[<0;9;11M"
+    },
+    {
+      "at_ms": 2300,
+      "type": "input",
+      "data": "\u001b"
+    },
+    {
+      "at_ms": 2900,
+      "type": "input",
+      "data": "\u001b[<0;9;11M"
+    },
+    {
+      "at_ms": 3350,
+      "type": "input",
+      "data": "u"
+    },
+    {
+      "at_ms": 3800,
+      "type": "input",
+      "data": "q"
+    }
+  ],
+  "timeout_ms": 8000,
+  "idle_timeout_ms": 8000,
+  "settle_ms": 150,
+  "limits": {
+    "output_bytes": 15000000,
+    "files": 100,
+    "file_bytes": 1000000,
+    "processes": 100,
+    "filesystem_depth": 2
+  }
+}

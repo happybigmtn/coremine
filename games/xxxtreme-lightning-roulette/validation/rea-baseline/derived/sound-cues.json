@@ -1,0 +1,1175 @@
+{
+ "source": "evo-roulette-xxxtreme-rng ecasOptions.json (names, actions, gains and buses only; no audio); triggers from the game bundle timeline (derived/bundle-facts.json)",
+ "buses": [
+  "master",
+  "effects",
+  "voice",
+  "music",
+  "MusicCalm",
+  "MusicIntense",
+  "MusicDucker",
+  "RouletteSFX"
+ ],
+ "events": [
+  {
+   "event": "common_dispose",
+   "actions": [
+    {
+     "type": "dispose",
+     "target": []
+    }
+   ],
+   "targets": {},
+   "trigger": null
+  },
+  {
+   "event": "common_stopall",
+   "actions": [
+    {
+     "type": "bufferStopAll",
+     "target": []
+    },
+    {
+     "type": "audioTagStopAll",
+     "target": []
+    }
+   ],
+   "targets": {},
+   "trigger": null
+  },
+  {
+   "event": "clickUIButton",
+   "actions": [
+    {
+     "type": "bufferPlay",
+     "target": [
+      "clickUIButton"
+     ]
+    }
+   ],
+   "targets": {
+    "clickUIButton": {
+     "destinationName": "effects"
+    }
+   },
+   "trigger": "HUD button"
+  },
+  {
+   "event": "repeatDouble",
+   "actions": [
+    {
+     "type": "bufferPlay",
+     "target": [
+      "repeatDouble"
+     ]
+    }
+   ],
+   "targets": {
+    "repeatDouble": {
+     "destinationName": "effects"
+    }
+   },
+   "trigger": "Double & Spin / rebet+double"
+  },
+  {
+   "event": "repeat",
+   "actions": [
+    {
+     "type": "bufferPlay",
+     "target": [
+      "repeatDouble"
+     ]
+    }
+   ],
+   "targets": {
+    "repeatDouble": {
+     "destinationName": "effects"
+    }
+   },
+   "trigger": "REBET"
+  },
+  {
+   "event": "double",
+   "actions": [
+    {
+     "type": "bufferPlay",
+     "target": [
+      "repeatDouble"
+     ]
+    }
+   ],
+   "targets": {
+    "repeatDouble": {
+     "destinationName": "effects"
+    }
+   },
+   "trigger": "2x"
+  },
+  {
+   "event": "undo",
+   "actions": [
+    {
+     "type": "bufferPlay",
+     "target": [
+      "undo"
+     ]
+    }
+   ],
+   "targets": {
+    "undo": {
+     "destinationName": "effects"
+    }
+   },
+   "trigger": "UNDO"
+  },
+  {
+   "event": "openPopup",
+   "actions": [
+    {
+     "type": "bufferPlay",
+     "target": [
+      "openPopup"
+     ]
+    }
+   ],
+   "targets": {
+    "openPopup": {
+     "destinationName": "effects",
+     "gain": 1
+    }
+   },
+   "trigger": null
+  },
+  {
+   "event": "startAutoPlay",
+   "actions": [
+    {
+     "type": "bufferPlay",
+     "target": [
+      "startAutoPlay"
+     ]
+    }
+   ],
+   "targets": {
+    "startAutoPlay": {
+     "destinationName": "effects",
+     "gain": 1
+    }
+   },
+   "trigger": null
+  },
+  {
+   "event": "clickingFail",
+   "actions": [
+    {
+     "type": "bufferPlay",
+     "target": [
+      "clickingFail"
+     ]
+    }
+   ],
+   "targets": {
+    "clickingFail": {
+     "destinationName": "effects"
+    }
+   },
+   "trigger": "refused input (e.g. over the limit, empty-book SPIN)"
+  },
+  {
+   "event": "selectChip",
+   "actions": [
+    {
+     "type": "bufferPlay",
+     "target": [
+      "selectChip"
+     ]
+    }
+   ],
+   "targets": {
+    "selectChip": {
+     "destinationName": "effects"
+    }
+   },
+   "trigger": "chip selected"
+  },
+  {
+   "event": "placeChip",
+   "actions": [
+    {
+     "type": "bufferPlay",
+     "target": [
+      "placeChip"
+     ]
+    }
+   ],
+   "targets": {
+    "placeChip": {
+     "destinationName": "effects"
+    }
+   },
+   "trigger": "chip placed"
+  },
+  {
+   "event": "chipstack",
+   "actions": [
+    {
+     "type": "bufferPlay",
+     "target": [
+      "chipstack"
+     ]
+    }
+   ],
+   "targets": {
+    "chipstack": {
+     "destinationName": "effects"
+    }
+   },
+   "trigger": null
+  },
+  {
+   "event": "timerTick",
+   "actions": [
+    {
+     "type": "bufferPlay",
+     "target": [
+      "timerTick"
+     ]
+    }
+   ],
+   "targets": {
+    "timerTick": {
+     "destinationName": "effects",
+     "gain": 1
+    }
+   },
+   "trigger": "timer tick"
+  },
+  {
+   "event": "common_pausedByInactivity",
+   "actions": [
+    {
+     "type": "mute",
+     "target": []
+    }
+   ],
+   "targets": {},
+   "trigger": null
+  },
+  {
+   "event": "common_resumedFromInactivity",
+   "actions": [
+    {
+     "type": "unmute",
+     "target": []
+    }
+   ],
+   "targets": {},
+   "trigger": null
+  },
+  {
+   "event": "common_kickedOut",
+   "actions": [
+    {
+     "type": "bufferStopAll",
+     "target": []
+    },
+    {
+     "type": "audioTagStopAll",
+     "target": []
+    },
+    {
+     "type": "triggerAudioEvent",
+     "target": []
+    }
+   ],
+   "targets": {},
+   "trigger": null
+  },
+  {
+   "event": "ecas-ready",
+   "actions": [
+    {
+     "type": "loadTheseSounds",
+     "target": []
+    },
+    {
+     "type": "loadPackage",
+     "target": []
+    }
+   ],
+   "targets": {},
+   "trigger": null
+  },
+  {
+   "event": "common_device_desktop",
+   "actions": [
+    {
+     "type": "busApplyEnvelope",
+     "target": [
+      "RouletteSFX"
+     ]
+    }
+   ],
+   "targets": {},
+   "trigger": null
+  },
+  {
+   "event": "backgroundMusic_play",
+   "actions": [
+    {
+     "type": "loadTheseSounds",
+     "target": []
+    }
+   ],
+   "targets": {},
+   "trigger": null
+  },
+  {
+   "event": "backgroundMusic_pause",
+   "actions": [
+    {
+     "type": "bufferApplyEnvelopeByName",
+     "target": [
+      "xlrRngRouletteMusic1"
+     ]
+    },
+    {
+     "type": "bufferApplyEnvelopeByName",
+     "target": [
+      "xlrRngRouletteMusic2"
+     ]
+    }
+   ],
+   "targets": {
+    "xlrRngRouletteMusic1": {
+     "destinationName": "MusicCalm",
+     "loop": true,
+     "gain": 1
+    },
+    "xlrRngRouletteMusic2": {
+     "destinationName": "MusicIntense",
+     "loop": true,
+     "gain": 1,
+     "lowpass": 20000
+    }
+   },
+   "trigger": null
+  },
+  {
+   "event": "backgroundMusic_continue",
+   "actions": [
+    {
+     "type": "bufferApplyEnvelopeByName",
+     "target": [
+      "xlrRngRouletteMusic1"
+     ]
+    },
+    {
+     "type": "bufferApplyEnvelopeByName",
+     "target": [
+      "xlrRngRouletteMusic2"
+     ]
+    }
+   ],
+   "targets": {
+    "xlrRngRouletteMusic1": {
+     "destinationName": "MusicCalm",
+     "loop": true,
+     "gain": 1
+    },
+    "xlrRngRouletteMusic2": {
+     "destinationName": "MusicIntense",
+     "loop": true,
+     "gain": 1,
+     "lowpass": 20000
+    }
+   },
+   "trigger": null
+  },
+  {
+   "event": "common_betsClosedWithBets",
+   "actions": [
+    {
+     "type": "busApplyEnvelope",
+     "target": [
+      "MusicCalm"
+     ]
+    },
+    {
+     "type": "busApplyEnvelope",
+     "target": [
+      "MusicIntense"
+     ]
+    },
+    {
+     "type": "containerReset",
+     "target": [
+      "xxxtremeLightningChainStrikes"
+     ]
+    }
+   ],
+   "targets": {
+    "xxxtremeLightningChainStrikes": {
+     "destinationName": "effects",
+     "strategy": "sequence-repeat-last-voice",
+     "gain": 0.8,
+     "voices": 9
+    }
+   },
+   "trigger": "SPIN with a book"
+  },
+  {
+   "event": "common_result",
+   "actions": [
+    {
+     "type": "bufferPlay",
+     "target": [
+      "MusicTransition"
+     ]
+    },
+    {
+     "type": "bufferApplyEnvelopeByName",
+     "target": [
+      "xlrRngRouletteMusic2"
+     ]
+    },
+    {
+     "type": "busApplyEnvelope",
+     "target": [
+      "MusicIntense"
+     ]
+    },
+    {
+     "type": "busApplyEnvelope",
+     "target": [
+      "MusicCalm"
+     ]
+    }
+   ],
+   "targets": {
+    "MusicTransition": {
+     "destinationName": "music",
+     "loop": false
+    },
+    "xlrRngRouletteMusic2": {
+     "destinationName": "MusicIntense",
+     "loop": true,
+     "gain": 1,
+     "lowpass": 20000
+    }
+   },
+   "trigger": "result shown"
+  },
+  {
+   "event": "common_betsOpen",
+   "actions": [],
+   "targets": {},
+   "trigger": "bets open"
+  },
+  {
+   "event": "spinLong",
+   "actions": [
+    {
+     "type": "bufferPlay",
+     "target": [
+      "spinLong"
+     ]
+    }
+   ],
+   "targets": {
+    "spinLong": {
+     "destinationName": "RouletteSFX",
+     "gain": 0.4
+    }
+   },
+   "trigger": "ball launch, long spin variant (choice by spin duration)"
+  },
+  {
+   "event": "spinMedium",
+   "actions": [
+    {
+     "type": "bufferPlay",
+     "target": [
+      "spinMedium"
+     ]
+    }
+   ],
+   "targets": {
+    "spinMedium": {
+     "destinationName": "RouletteSFX",
+     "gain": 0.4
+    }
+   },
+   "trigger": "ball launch, medium"
+  },
+  {
+   "event": "spinShort",
+   "actions": [
+    {
+     "type": "bufferPlay",
+     "target": [
+      "spinShort"
+     ]
+    }
+   ],
+   "targets": {
+    "spinShort": {
+     "destinationName": "RouletteSFX",
+     "gain": 0.4
+    }
+   },
+   "trigger": "ball launch, short"
+  },
+  {
+   "event": "hitDiamond",
+   "actions": [
+    {
+     "type": "bufferPlay",
+     "target": [
+      "hitDiamond"
+     ]
+    }
+   ],
+   "targets": {
+    "hitDiamond": {
+     "destinationName": "RouletteSFX",
+     "gain": 0.75,
+     "detune": [
+      [
+       -50,
+       50
+      ]
+     ]
+    }
+   },
+   "trigger": "ball hits a diamond"
+  },
+  {
+   "event": "hitInnerWood",
+   "actions": [
+    {
+     "type": "containerPlay",
+     "target": [
+      "hitInnerWoodContainer"
+     ]
+    }
+   ],
+   "targets": {
+    "hitInnerWoodContainer": {
+     "destinationName": "RouletteSFX",
+     "strategy": "random-standard",
+     "avoidRepeatingLast": 1,
+     "gain": 0.7,
+     "voices": 3
+    }
+   },
+   "trigger": "ball hits inner wood (3 voices)"
+  },
+  {
+   "event": "hitMetal",
+   "actions": [
+    {
+     "type": "containerPlay",
+     "target": [
+      "hitMetalContainer"
+     ]
+    }
+   ],
+   "targets": {
+    "hitMetalContainer": {
+     "destinationName": "RouletteSFX",
+     "strategy": "random-standard",
+     "avoidRepeatingLast": 3,
+     "voices": 5
+    }
+   },
+   "trigger": "ball hits pocket metal (container of 5 voices)"
+  },
+  {
+   "event": "hitOuterWood",
+   "actions": [
+    {
+     "type": "containerPlay",
+     "target": [
+      "hitOuterWoodContainer"
+     ]
+    }
+   ],
+   "targets": {
+    "hitOuterWoodContainer": {
+     "destinationName": "RouletteSFX",
+     "strategy": "random-standard",
+     "avoidRepeatingLast": 2,
+     "gain": 0.6,
+     "voices": 4
+    }
+   },
+   "trigger": "ball hits outer wood (4 voices)"
+  },
+  {
+   "event": "spinLong_stop",
+   "actions": [
+    {
+     "type": "bufferStopByName",
+     "target": [
+      "spinLong"
+     ]
+    }
+   ],
+   "targets": {
+    "spinLong": {
+     "destinationName": "RouletteSFX",
+     "gain": 0.4
+    }
+   },
+   "trigger": "stop of spinLong"
+  },
+  {
+   "event": "spinMedium_stop",
+   "actions": [
+    {
+     "type": "bufferStopByName",
+     "target": [
+      "spinMedium"
+     ]
+    }
+   ],
+   "targets": {
+    "spinMedium": {
+     "destinationName": "RouletteSFX",
+     "gain": 0.4
+    }
+   },
+   "trigger": "stop of spinMedium"
+  },
+  {
+   "event": "spinShort_stop",
+   "actions": [
+    {
+     "type": "bufferStopByName",
+     "target": [
+      "spinShort"
+     ]
+    }
+   ],
+   "targets": {
+    "spinShort": {
+     "destinationName": "RouletteSFX",
+     "gain": 0.4
+    }
+   },
+   "trigger": "stop of spinShort"
+  },
+  {
+   "event": "stopAllXLRSounds",
+   "actions": [
+    {
+     "type": "bufferStopByName",
+     "target": [
+      "xxxtremeLightningChainAttention"
+     ]
+    },
+    {
+     "type": "bufferStopByName",
+     "target": [
+      "xxxtremeLiightningChainRiser"
+     ]
+    },
+    {
+     "type": "bufferStopByName",
+     "target": [
+      "xxxtremeLightningDoubleStrike"
+     ]
+    },
+    {
+     "type": "bufferStopByName",
+     "target": [
+      "xxxtremeLightningChainStrike0"
+     ]
+    },
+    {
+     "type": "bufferStopByName",
+     "target": [
+      "xxxtremeLightningChainStrike1"
+     ]
+    },
+    {
+     "type": "bufferStopByName",
+     "target": [
+      "xxxtremeLightningChainStrike2"
+     ]
+    },
+    {
+     "type": "bufferStopByName",
+     "target": [
+      "xxxtremeLightningChainStrike3"
+     ]
+    },
+    {
+     "type": "bufferStopByName",
+     "target": [
+      "xxxtremeLightningChainStrike4"
+     ]
+    },
+    {
+     "type": "bufferStopByName",
+     "target": [
+      "xxxtremeLightningChainStrike5"
+     ]
+    },
+    {
+     "type": "bufferStopByName",
+     "target": [
+      "xxxtremeLightningChainStrike6"
+     ]
+    },
+    {
+     "type": "bufferStopByName",
+     "target": [
+      "xxxtremeLightningChainStrike7"
+     ]
+    },
+    {
+     "type": "bufferStopByName",
+     "target": [
+      "xxxtremeLightningChainStrike8"
+     ]
+    }
+   ],
+   "targets": {
+    "xxxtremeLightningChainAttention": {
+     "destinationName": "effects"
+    },
+    "xxxtremeLiightningChainRiser": {
+     "destinationName": "effects"
+    },
+    "xxxtremeLightningDoubleStrike": {
+     "destinationName": "effects"
+    },
+    "xxxtremeLightningChainStrike0": {
+     "destinationName": "effects"
+    },
+    "xxxtremeLightningChainStrike1": {
+     "destinationName": "effects"
+    },
+    "xxxtremeLightningChainStrike2": {
+     "destinationName": "effects"
+    },
+    "xxxtremeLightningChainStrike3": {
+     "destinationName": "effects"
+    },
+    "xxxtremeLightningChainStrike4": {
+     "destinationName": "effects"
+    },
+    "xxxtremeLightningChainStrike5": {
+     "destinationName": "effects"
+    },
+    "xxxtremeLightningChainStrike6": {
+     "destinationName": "effects"
+    },
+    "xxxtremeLightningChainStrike7": {
+     "destinationName": "effects"
+    },
+    "xxxtremeLightningChainStrike8": {
+     "destinationName": "effects"
+    }
+   },
+   "trigger": null
+  },
+  {
+   "event": "lightningCharging_stop",
+   "actions": [
+    {
+     "type": "bufferStopByName",
+     "target": [
+      "lightningCharging"
+     ]
+    }
+   ],
+   "targets": {
+    "lightningCharging": {
+     "destinationName": "effects",
+     "gain": 0.4,
+     "fadeOut": 1
+    }
+   },
+   "trigger": "stop of lightningCharging"
+  },
+  {
+   "event": "lightningStraightBet",
+   "actions": [
+    {
+     "type": "bufferPlay",
+     "target": [
+      "lightningStraightBet"
+     ]
+    }
+   ],
+   "targets": {
+    "lightningStraightBet": {
+     "destinationName": "effects",
+     "gain": 0.28
+    }
+   },
+   "trigger": "lightning win on a straight bet (winning lightning highlight)"
+  },
+  {
+   "event": "lightningCharging",
+   "actions": [
+    {
+     "type": "bufferPlay",
+     "target": [
+      "lightningCharging"
+     ]
+    }
+   ],
+   "targets": {
+    "lightningCharging": {
+     "destinationName": "effects",
+     "gain": 0.4,
+     "fadeOut": 1
+    }
+   },
+   "trigger": "yellow gathering starts (timeline LightningGathering, fb.yellowGatheringDuration 1500 ms); _stop at its end"
+  },
+  {
+   "event": "lightningStrikeBig",
+   "actions": [
+    {
+     "type": "bufferPlay",
+     "target": [
+      "lightningStrikeBig"
+     ]
+    }
+   ],
+   "targets": {
+    "lightningStrikeBig": {
+     "destinationName": "effects",
+     "gain": 0.65
+    }
+   },
+   "trigger": "lightning strike, big variant"
+  },
+  {
+   "event": "lightningStrikeMedium",
+   "actions": [
+    {
+     "type": "bufferPlay",
+     "target": [
+      "lightningStrikeMedium"
+     ]
+    }
+   ],
+   "targets": {
+    "lightningStrikeMedium": {
+     "destinationName": "effects",
+     "gain": 0.65
+    }
+   },
+   "trigger": "yellow strike (LightningStrike, starts 250 ms before gathering ends, 500 ms long)"
+  },
+  {
+   "event": "lightningStrikeSmall",
+   "actions": [
+    {
+     "type": "bufferPlay",
+     "target": [
+      "lightningStrikeSmall"
+     ]
+    }
+   ],
+   "targets": {
+    "lightningStrikeSmall": {
+     "destinationName": "effects",
+     "gain": 0.65
+    }
+   },
+   "trigger": "lightning strike, small variant"
+  },
+  {
+   "event": "LightningMultiplierCountEnd",
+   "actions": [
+    {
+     "type": "bufferPlay",
+     "target": [
+      "lightningMultiplierCountEnd"
+     ]
+    }
+   ],
+   "targets": {
+    "lightningMultiplierCountEnd": {
+     "destinationName": "effects",
+     "gain": 0.18
+    }
+   },
+   "trigger": "yellow multipliers shown on the grid (LightningShowMultiplier, 50 ms after the bet-spot highlight)"
+  },
+  {
+   "event": "xxxtremeLightningChainAttention",
+   "actions": [
+    {
+     "type": "bufferPlay",
+     "target": [
+      "xxxtremeLightningChainAttention"
+     ]
+    }
+   ],
+   "targets": {
+    "xxxtremeLightningChainAttention": {
+     "destinationName": "effects"
+    }
+   },
+   "trigger": "500 ms before the first red chain strike (beforePreChainSoundDelay -500 after the 1500 ms before-chain delay)"
+  },
+  {
+   "event": "xxxtremeLiightningChainRiser",
+   "actions": [
+    {
+     "type": "bufferPlay",
+     "target": [
+      "xxxtremeLiightningChainRiser"
+     ]
+    }
+   ],
+   "targets": {
+    "xxxtremeLiightningChainRiser": {
+     "destinationName": "effects"
+    }
+   },
+   "trigger": "with ChainAttention; _stop at the end of the last chain strike"
+  },
+  {
+   "event": "xxxtremeLiightningChainRiser_stop",
+   "actions": [
+    {
+     "type": "bufferStopByName",
+     "target": [
+      "xxxtremeLiightningChainRiser"
+     ]
+    }
+   ],
+   "targets": {
+    "xxxtremeLiightningChainRiser": {
+     "destinationName": "effects"
+    }
+   },
+   "trigger": "stop of xxxtremeLiightningChainRiser"
+  },
+  {
+   "event": "xxxtremeLightningDoubleStrike",
+   "actions": [
+    {
+     "type": "bufferPlay",
+     "target": [
+      "xxxtremeLightningDoubleStrike"
+     ]
+    }
+   ],
+   "targets": {
+    "xxxtremeLightningDoubleStrike": {
+     "destinationName": "effects"
+    }
+   },
+   "trigger": "gold double strike (code event XxxtremeLightningDoubleStrikeCharging at LightningDoubleGathering, 1500 ms after the previous step)"
+  },
+  {
+   "event": "xxxtremeLightningChainStrike0",
+   "actions": [
+    {
+     "type": "containerPlay",
+     "target": [
+      "xxxtremeLightningChainStrikes"
+     ]
+    }
+   ],
+   "targets": {
+    "xxxtremeLightningChainStrikes": {
+     "destinationName": "effects",
+     "strategy": "sequence-repeat-last-voice",
+     "gain": 0.8,
+     "voices": 9
+    }
+   },
+   "trigger": "each red chain strike k plays ChainStrike<k> (400 ms strikes, 100 ms overlap)"
+  },
+  {
+   "event": "xxxtremeLightningChainStrike1",
+   "actions": [
+    {
+     "type": "containerPlay",
+     "target": [
+      "xxxtremeLightningChainStrikes"
+     ]
+    }
+   ],
+   "targets": {
+    "xxxtremeLightningChainStrikes": {
+     "destinationName": "effects",
+     "strategy": "sequence-repeat-last-voice",
+     "gain": 0.8,
+     "voices": 9
+    }
+   },
+   "trigger": null
+  },
+  {
+   "event": "xxxtremeLightningChainStrike2",
+   "actions": [
+    {
+     "type": "containerPlay",
+     "target": [
+      "xxxtremeLightningChainStrikes"
+     ]
+    }
+   ],
+   "targets": {
+    "xxxtremeLightningChainStrikes": {
+     "destinationName": "effects",
+     "strategy": "sequence-repeat-last-voice",
+     "gain": 0.8,
+     "voices": 9
+    }
+   },
+   "trigger": null
+  },
+  {
+   "event": "xxxtremeLightningChainStrike3",
+   "actions": [
+    {
+     "type": "containerPlay",
+     "target": [
+      "xxxtremeLightningChainStrikes"
+     ]
+    }
+   ],
+   "targets": {
+    "xxxtremeLightningChainStrikes": {
+     "destinationName": "effects",
+     "strategy": "sequence-repeat-last-voice",
+     "gain": 0.8,
+     "voices": 9
+    }
+   },
+   "trigger": null
+  },
+  {
+   "event": "xxxtremeLightningChainStrike4",
+   "actions": [
+    {
+     "type": "containerPlay",
+     "target": [
+      "xxxtremeLightningChainStrikes"
+     ]
+    }
+   ],
+   "targets": {
+    "xxxtremeLightningChainStrikes": {
+     "destinationName": "effects",
+     "strategy": "sequence-repeat-last-voice",
+     "gain": 0.8,
+     "voices": 9
+    }
+   },
+   "trigger": null
+  },
+  {
+   "event": "xxxtremeLightningChainStrike5",
+   "actions": [
+    {
+     "type": "containerPlay",
+     "target": [
+      "xxxtremeLightningChainStrikes"
+     ]
+    }
+   ],
+   "targets": {
+    "xxxtremeLightningChainStrikes": {
+     "destinationName": "effects",
+     "strategy": "sequence-repeat-last-voice",
+     "gain": 0.8,
+     "voices": 9
+    }
+   },
+   "trigger": null
+  },
+  {
+   "event": "xxxtremeLightningChainStrike6",
+   "actions": [
+    {
+     "type": "containerPlay",
+     "target": [
+      "xxxtremeLightningChainStrikes"
+     ]
+    }
+   ],
+   "targets": {
+    "xxxtremeLightningChainStrikes": {
+     "destinationName": "effects",
+     "strategy": "sequence-repeat-last-voice",
+     "gain": 0.8,
+     "voices": 9
+    }
+   },
+   "trigger": null
+  },
+  {
+   "event": "xxxtremeLightningChainStrike7",
+   "actions": [
+    {
+     "type": "containerPlay",
+     "target": [
+      "xxxtremeLightningChainStrikes"
+     ]
+    }
+   ],
+   "targets": {
+    "xxxtremeLightningChainStrikes": {
+     "destinationName": "effects",
+     "strategy": "sequence-repeat-last-voice",
+     "gain": 0.8,
+     "voices": 9
+    }
+   },
+   "trigger": null
+  },
+  {
+   "event": "xxxtremeLightningChainStrike8",
+   "actions": [
+    {
+     "type": "containerPlay",
+     "target": [
+      "xxxtremeLightningChainStrikes"
+     ]
+    }
+   ],
+   "targets": {
+    "xxxtremeLightningChainStrikes": {
+     "destinationName": "effects",
+     "strategy": "sequence-repeat-last-voice",
+     "gain": 0.8,
+     "voices": 9
+    }
+   },
+   "trigger": null
+  },
+  {
+   "event": "chipWin",
+   "actions": [
+    {
+     "type": "bufferPlay",
+     "target": [
+      "chipWin"
+     ]
+    }
+   ],
+   "targets": {
+    "chipWin": {
+     "destinationName": "RouletteSFX"
+    }
+   },
+   "trigger": "winning chips paid"
+  }
+ ],
+ "voice_events_present": 52,
+ "note_voice": "voice_* and language_* events exist in the shared package; the American Roulette campaign found the dealer voice-over disabled by config (disable_dealer_voiceover); not observed in this campaign either"
+}

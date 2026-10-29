@@ -1,0 +1,5 @@
+# Capture output is private (demo session URLs, response bodies, reference pixels). campaign.sh writes to
+# research/evidence/games-craps-rea/; these rules catch runs pointed back at this directory.
+/raw/
+/analysis/
+*.private.*

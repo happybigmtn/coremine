@@ -1,0 +1,324 @@
+{
+  "schema_version": 3,
+  "game_id": "baccarat",
+  "fixture_id": "baccarat.no-commission.G.ten-target.player-and-player-bonus-win.normal-demo",
+  "observation_mode": "normal-demo",
+  "configuration": "no-commission",
+  "source_build": "rngbaccara.regular.2a68c59a",
+  "source_sha256": "ac5702bb091187b9281c1e4d01a9d32f3d32e35a98a559483b25c29d5acf7b18",
+  "initial_balance_cents": 100000,
+  "initial_round_number": 0,
+  "fresh_round": {
+    "initial": 0,
+    "final": 1
+  },
+  "shoe_name": "G",
+  "shoe_cards_before": 0,
+  "shoe_cards_after": 401,
+  "shoe_count_provenance": "Literal GameSetup Finished0 -> GameResult Burned401; no derived405 substituted for startup0",
+  "fresh_shoe": {
+    "deck_cards": 416,
+    "burned_cards": 11,
+    "derivation": "Configured eight-deck model minus literal final401 and four played cards; burn rank/count not directly witnessed"
+  },
+  "field_observation_modes": {
+    "/fresh_shoe/deck_cards": "static-inference",
+    "/fresh_shoe/burned_cards": "static-inference",
+    "/shoe_cards_before": "normal-demo",
+    "/shoe_cards_after": "normal-demo"
+  },
+  "betting_policy": {
+    "limits": {
+      "EitherPair": [
+        100,
+        250000
+      ],
+      "Player": [
+        100,
+        1000000
+      ],
+      "PerfectPair": [
+        50,
+        10000
+      ],
+      "BankerBonus": [
+        50,
+        50000
+      ],
+      "PlayerPair": [
+        100,
+        250000
+      ],
+      "BankerPair": [
+        100,
+        250000
+      ],
+      "SuperSix": [
+        50,
+        25000
+      ],
+      "PlayerBonus": [
+        50,
+        50000
+      ],
+      "Banker": [
+        100,
+        1000000
+      ],
+      "Tie": [
+        100,
+        250000
+      ]
+    },
+    "coefficients": {
+      "PerfectPair": [
+        1,
+        2
+      ],
+      "BankerBonus": [
+        1,
+        2
+      ],
+      "SuperSix": [
+        1,
+        2
+      ],
+      "PlayerBonus": [
+        1,
+        2
+      ]
+    }
+  },
+  "placements": [
+    {
+      "target_id": "banker",
+      "requested_cents": 2500,
+      "effective_cents": 2500,
+      "balance_cents": 97500,
+      "active_cents": 2500
+    },
+    {
+      "target_id": "player",
+      "requested_cents": 100,
+      "effective_cents": 100,
+      "balance_cents": 97400,
+      "active_cents": 2600
+    },
+    {
+      "target_id": "player-pair",
+      "requested_cents": 100,
+      "effective_cents": 100,
+      "balance_cents": 97300,
+      "active_cents": 2700
+    },
+    {
+      "target_id": "banker-pair",
+      "requested_cents": 100,
+      "effective_cents": 100,
+      "balance_cents": 97200,
+      "active_cents": 2800
+    },
+    {
+      "target_id": "perfect-pair",
+      "requested_cents": 100,
+      "effective_cents": 100,
+      "balance_cents": 97100,
+      "active_cents": 2900
+    },
+    {
+      "target_id": "either-pair",
+      "requested_cents": 100,
+      "effective_cents": 100,
+      "balance_cents": 97000,
+      "active_cents": 3000
+    },
+    {
+      "target_id": "player-bonus",
+      "requested_cents": 100,
+      "effective_cents": 100,
+      "balance_cents": 96900,
+      "active_cents": 3100
+    },
+    {
+      "target_id": "banker-bonus",
+      "requested_cents": 100,
+      "effective_cents": 100,
+      "balance_cents": 96800,
+      "active_cents": 3200
+    },
+    {
+      "target_id": "super-six",
+      "requested_cents": 100,
+      "effective_cents": 100,
+      "balance_cents": 96700,
+      "active_cents": 3300
+    },
+    {
+      "target_id": "tie",
+      "requested_cents": 100,
+      "effective_cents": 100,
+      "balance_cents": 96600,
+      "active_cents": 3400
+    }
+  ],
+  "after_place": {
+    "balance_cents": 96600,
+    "active_cents": 3400
+  },
+  "after_submit": {
+    "balance_cents": 96600,
+    "active_cents": 3400
+  },
+  "submitted_bets": [
+    {
+      "target_id": "banker",
+      "stake_cents": 2500
+    },
+    {
+      "target_id": "player",
+      "stake_cents": 100
+    },
+    {
+      "target_id": "player-pair",
+      "stake_cents": 100
+    },
+    {
+      "target_id": "banker-pair",
+      "stake_cents": 100
+    },
+    {
+      "target_id": "perfect-pair",
+      "stake_cents": 100
+    },
+    {
+      "target_id": "either-pair",
+      "stake_cents": 100
+    },
+    {
+      "target_id": "player-bonus",
+      "stake_cents": 100
+    },
+    {
+      "target_id": "banker-bonus",
+      "stake_cents": 100
+    },
+    {
+      "target_id": "super-six",
+      "stake_cents": 100
+    },
+    {
+      "target_id": "tie",
+      "stake_cents": 100
+    }
+  ],
+  "hand": {
+    "player": [
+      {
+        "rank": 9,
+        "suit": 3
+      },
+      {
+        "rank": 13,
+        "suit": 1
+      }
+    ],
+    "banker": [
+      {
+        "rank": 6,
+        "suit": 1
+      },
+      {
+        "rank": 2,
+        "suit": 3
+      }
+    ],
+    "winner": "Player",
+    "natural": true
+  },
+  "wager_settlements": [
+    {
+      "target_id": "banker",
+      "stake_cents": 2500,
+      "gross_cents": 0,
+      "net_cents": -2500
+    },
+    {
+      "target_id": "player",
+      "stake_cents": 100,
+      "gross_cents": 200,
+      "net_cents": 100
+    },
+    {
+      "target_id": "player-pair",
+      "stake_cents": 100,
+      "gross_cents": 0,
+      "net_cents": -100
+    },
+    {
+      "target_id": "banker-pair",
+      "stake_cents": 100,
+      "gross_cents": 0,
+      "net_cents": -100
+    },
+    {
+      "target_id": "perfect-pair",
+      "stake_cents": 100,
+      "gross_cents": 0,
+      "net_cents": -100
+    },
+    {
+      "target_id": "either-pair",
+      "stake_cents": 100,
+      "gross_cents": 0,
+      "net_cents": -100
+    },
+    {
+      "target_id": "player-bonus",
+      "stake_cents": 100,
+      "gross_cents": 200,
+      "net_cents": 100
+    },
+    {
+      "target_id": "banker-bonus",
+      "stake_cents": 100,
+      "gross_cents": 0,
+      "net_cents": -100
+    },
+    {
+      "target_id": "super-six",
+      "stake_cents": 100,
+      "gross_cents": 0,
+      "net_cents": -100
+    },
+    {
+      "target_id": "tie",
+      "stake_cents": 100,
+      "gross_cents": 0,
+      "net_cents": -100
+    }
+  ],
+  "settlement": {
+    "gross_cents": 400,
+    "net_cents": -3000,
+    "balance_cents": 97000,
+    "active_cents": 0
+  },
+  "ordinary_continuation": {
+    "repeat": {
+      "balance_cents": 93600,
+      "active_cents": 3400
+    },
+    "undo": {
+      "balance_cents": 97000,
+      "active_cents": 0
+    }
+  },
+  "restored_controls": [
+    "REBET",
+    "UNDO"
+  ],
+  "source_footer": "LAST WIN4 is gross; GameResult balance966 is pre-credit",
+  "denomination_uncertainty": "Native explicitly selects1 after first25; source post-wager1 despite25 selector remains unresolved",
+  "source_visual_boundaries": "Ten chips before deal; Player and PlayerBonus each show stake+profit before970 credit; other eight collected",
+  "spatial_adaptation": "Native shared Perfect/Either Pair panel and vertical side labels differ from captured source upper/middle/lower bet grid; full spatial parity remains required"
+}

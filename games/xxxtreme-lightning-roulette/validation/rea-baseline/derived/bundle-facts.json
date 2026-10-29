@@ -1,0 +1,232 @@
+[
+ {
+  "fact": "timing.module_26636",
+  "file": "rngroulett.horizon.preview.b2b301e5.js",
+  "sha256": "cf0d7b5c34f6ae297ab0c807441bf9b122b86de32bb2e891ad2c88f5024b8ad3",
+  "found": true,
+  "offset": 789464,
+  "matches": 1,
+  "text": "26636(B,I,b){b.d(I,{$U:()=>c,Kj:()=>t,b9:()=>g,v3:()=>E});var K=b(814);function c(B){return B===K.hR.Fast?W:x}function E(B){return B===K.hR.Fast?f:k}function t(B){return B===K.hR.Fast?Z:r}function g(B,I=!1){return B===K.hR.Fast?I?Y:H:q}const x={introToBettingGridDuration:5,introToBettingGridDelay:0,wheelToOverviewDuration:1.8,wheelToOverviewDelay:0,wheelToPayoutDuration:1.8,wheelToPayoutLightningDuration:0,wheelToPayoutDelay:0,wheelZoomDuration:.5,wheelToPayoutLightningDelay:1,wheelOrOverviewToBettingGridDuration:1,wheelOrOverviewToBettingGridDelay:0,bettingGridToWheelDuration:1.8,bettingGridToWheelLightningDuration:1.5,bettingGridToWheelQuickSpinDuration:1,bettingGridToWheelDelay:0,bettingGridToDoorsDuration:1.5,bettingGridToDoorsDelay:0,doorsToLiveGameDuration:3,doorsToLiveGameDelay:0,goLiveFadeout:1.5,bettingGridToIdleAnimationDuration:20,bettingGridToIdleAnimationDelay:0,idleAnimationOverviewToLeftCornerDuration:22,idleAnimationOverviewToLeftCornerDelay:0,idleAnimationLeftCornerToRightCornerDuration:28,idleAnimationLeftCornerToRightCornerDelay:0,idleAnimationRightCornerToRightSideDuration:22,idleAnimationRightCornerToRightSideDelay:0,idleAnimationRightSideToWheelDuration:26,idleAnimationRightSideToWheelDelay:0,idleAnimationWheelToLeftSideDuration:22,idleAnimationWheelToLeftSideDelay:0,idleAnimationLeftSideToOverviewDuration:24,idleAnimationLeftSideToOverviewDelay:5},W={introToBettingGridDuration:2.5,introToBettingGridDelay:0,wheelToOverviewDuration:.8,wheelToOverviewDelay:0,wheelToPayoutDuration:1.8,wheelToPayoutLightningDuration:0,wheelToPayoutDelay:0,wheelZoomDuration:.5,wheelToPayoutLightningDelay:1,wheelOrOverviewToBettingGridDuration:.5,wheelOrOverviewToBettingGridDelay:0,bettingGridToWheelDuration:1.8,bettingGridToWheelLightningDuration:1.5,bettingGridToWheelQuickSpinDuration:1,bettingGridToWheelDelay:0,bettingGridToDoorsDuration:1.5,bettingGridToDoorsDelay:0,doorsToLiveGameDuration:3,doorsToLiveGameDelay:0,goLiveFadeout:1.5,bettingGridToIdleAnimationDuration:20,bettingGridToIdleAnimationDelay:0,idleAnimationOverviewToLeftCornerDuration:22,idleAnimationOverviewToLeftCornerDelay:0,idleAnimationLeftCornerToRightCornerDuration:28,idleAnimationLeftCornerToRightCornerDelay:0,idleAnimationRightCornerToRightSideDuration:22,idleAnimationRightCornerToRightSideDelay:0,idleAnimationRightSideToWheelDuration:26,idleAnimationRightSideToWheelDelay:0,idleAnimationWheelToLeftSideDuration:22,idleAnimationWheelToLeftSideDelay:0,idleAnimationLeftSideToOverviewDuration:24,idleAnimationLeftSideToOverviewDelay:5},H={wheelToOverviewDuration:1,wheelToOverviewDelay:0,wheelToPayoutDuration:1,wheelZoomDuration:.5,wheelToPayoutDelay:0,wheelOrOverviewToBettingGridDuration:.8,wheelOrOverviewToBettingGridDelay:0,bettingGridToWheelDuration:1,bettingGridToWheelDelay:0,bettingGridToDoorsDuration:1.5,bettingGridToDoorsDelay:0,doorsToLiveGameDuration:1.4,doorsToLiveGameDelay:0},Y={...H,bettingGridToWheelDuration:1.5},q={wheelToOverviewDuration:1.5,wheelToOverviewDelay:0,wheelToPayoutDuration:1.5,wheelZoomDuration:.5,wheelToPayoutDelay:0,wheelOrOverviewToBettingGridDuration:.8,wheelOrOverviewToBettingGridDelay:0,bettingGridToWheelDuration:1.5,bettingGridToWheelDelay:0,bettingGridToDoorsDuration:1.5,bettingGridToDoorsDelay:0,doorsToLiveGameDuration:1.4,doorsToLiveGameDelay:0},f={bettingGridAfterIntro:2.6,winningAnimationDuration:.7,rebetDialogueShowingDuration:3,quickRespinDialogueShowingDuration:3},k={bettingGridAfterIntro:5.1,winningAnimationDuration:4,rebetDialogueShowingDuration:4,quickRespinDialogueShowingDuration:3},Z={flyingChipsDelay:.2,losingChipsFadeOutDelay:2,mobileFlyingChipsDelay:.4,immersiveFallAnimationDuration:.5,bettingGridToRacetrackSwitchDuration:.5,minInitialSpinDuration:.5,maxInitialSpinDuration:.6,minInitialSpinLightningDuration:2,maxInitialSpinLightningDuration:3,minInitialSpinLightningSpanishDuration:2.5,maxInitialSpinLightningSpanishDuration:3.5},r={flyingChipsDelay:.4,losingChipsFadeOutDelay:3,mobileFlyingChipsDelay:.4,immersiveFallAnimationDuration:1.2,bettingGridToRacetrackSwitchDuration:.5,minInitialSpinDuration:7,maxInitialSpinDuration:8,minInitialSpinLightningDuration:7,maxInitialSpinLightningDuration:8,minInitialSpinLightningSpanishDuration:7.5,maxInitialSpinLightningSpanishDuration:8.5};b.d(I,[\"De\",0,x,\"Fw\",0,{allGatheringVisibleDuration:1.25,gatheringLightningsShowGap:.35,gatheringLightningShrinkDuration:.16},\"Ki\",0,{gatheringLightningsShowGap:.35,gatheringLightningsShowGapQuick:.1,gatheringLightningShrinkDuration:.16,allGatheringVisibleDuration:1.25,numbersHighlightShowGap:.5,gatheringAndStrikeOverlapDuration:.25,strikeToLuckyNumberDuration:.5,strikeAndNumberHighlightOverlapDuration:.4,numberToTombstoneShowDelay:1,showMultiplierAfterHighlightDelay:.05,cameraTransitionAfterAllHighlightsAppearedDelay:.5,showTombstoneAfterCameraTransitionDelay:.5,hideLogoAfterCameraTransitionDelay:.25,lightningLogoOnWallHideShowDuration:.5,winningLightningStrikeDuration:1,numberHighlightMinSpeed:.07,numberHighlightMaxSpeed:.12,numberHighlightExposureDuration:.7}])}",
+  "truncated": false
+ },
+ {
+  "fact": "timing.xxxtreme_lightning_timeline_fb",
+  "file": "rngroulett.horizon.preview.b2b301e5.js",
+  "sha256": "cf0d7b5c34f6ae297ab0c807441bf9b122b86de32bb2e891ad2c88f5024b8ad3",
+  "found": true,
+  "offset": 710603,
+  "matches": 1,
+  "text": "const fb={yellowGatheringDuration:1500,yellowStrikeDuration:500,yellowStrikeDelay:-250,yellowBetSpotHighlightDelay:-400,yellowMultiplierShowDelay:50,beforeChainAnimationDelay:1500,beforePreChainSoundDelay:-500,redChainStrikeDuration:400,redChainStrikeDelay:-100,redChainShowMultiplierDelay:-50,redChainHighlightBetSpotDuration:400,redChainHighlightBetSpotDelay:-300,doubleGatheringDuration:1500,doubleGatheringDelay:1500,doubleStrikeDuration:500,doubleStrikeDelay:250,doublesBetSpotHighlightDelay:-300,doublesShowMultiplierDelay:50,hideLogoOnWallDelay:250,tombstoneDelayWhenNoDoubles:2e3,tombstoneDelayWithDoubles:200,animateMultipliersDelay:2e3,phoneCameraDelay:2e3},kb={[bb.hR.Slow]:4,[bb.hR.Normal]:4,[bb.hR.Fast]:0}",
+  "truncated": false
+ },
+ {
+  "fact": "timing.xxxtreme_tombstone_and_phone_camera_delay",
+  "file": "rngroulett.horizon.preview.b2b301e5.js",
+  "sha256": "cf0d7b5c34f6ae297ab0c807441bf9b122b86de32bb2e891ad2c88f5024b8ad3",
+  "found": true,
+  "offset": 711323,
+  "matches": 1,
+  "text": "function Zb(B,I){return B.luckySplits.length>0?0:I.phoneCameraDelay}function rb(B,I,b,K,c){return c?K?I.tombstoneDelayWithDoubles:1e3*b.bettingGridToWheelDuration:B.luckySplits.length?I.tombstoneDelayWithDoubles:I.tombstoneDelayWhenNoDoubles}",
+  "truncated": false
+ },
+ {
+  "fact": "timing.xxxtreme_timeline_sequence",
+  "file": "rngroulett.horizon.preview.b2b301e5.js",
+  "sha256": "cf0d7b5c34f6ae297ab0c807441bf9b122b86de32bb2e891ad2c88f5024b8ad3",
+  "found": true,
+  "offset": 714545,
+  "matches": 1,
+  "text": "createTimeline({name:\"FirstPersonXXXTremeLightning\"}).addCallback(K=>{H||K.addEvent(Bb.V.CameraFocus,{duration:0,onEventStart:()=>{b(Eb.e())}}),I?qb(K,B,b,g):(function(B,I,b,K,c,E){B.addEvent(Bb.V.LightningGathering,{duration:K.yellowGatheringDuration,o",
+  "truncated": false
+ },
+ {
+  "fact": "timing.xxxtreme_spin_duration_from_timeline",
+  "file": "rngroulett.horizon.preview.b2b301e5.js",
+  "sha256": "cf0d7b5c34f6ae297ab0c807441bf9b122b86de32bb2e891ad2c88f5024b8ad3",
+  "found": true,
+  "offset": 718722,
+  "matches": 1,
+  "text": "f=Ib.y(q.getEvents())/1e3+kb[t];b(XB.lH(f)),b(XB.fR(f))",
+  "truncated": false
+ },
+ {
+  "fact": "timing.lightning_classic_initial_spin",
+  "file": "rngroulett.horizon.preview.b2b301e5.js",
+  "sha256": "cf0d7b5c34f6ae297ab0c807441bf9b122b86de32bb2e891ad2c88f5024b8ad3",
+  "found": true,
+  "offset": 713667,
+  "matches": 1,
+  "text": "minInitialSpinLightningDuration:E.minInitialSpinDuration}",
+  "truncated": false
+ },
+ {
+  "fact": "timing.winning_lightning_strike",
+  "file": "rngroulett.horizon.preview.b2b301e5.js",
+  "sha256": "cf0d7b5c34f6ae297ab0c807441bf9b122b86de32bb2e891ad2c88f5024b8ad3",
+  "found": true,
+  "offset": 38401,
+  "matches": 1,
+  "text": "setTimeout(()=>{AB.Mv(AB.mO.WinningLightning),B?.()},1e3*A.Ki.winningLightningStrikeDuration)",
+  "truncated": false
+ },
+ {
+  "fact": "outcome.lucky_types",
+  "file": "rngroulett.horizon.preview.b2b301e5.js",
+  "sha256": "cf0d7b5c34f6ae297ab0c807441bf9b122b86de32bb2e891ad2c88f5024b8ad3",
+  "found": true,
+  "offset": 713079,
+  "matches": 1,
+  "text": "B.luckyNumbers.map(b=>({number:b.number,multiplier:b.multiplier,type:B.luckySplits?.[b.number]?\"double\":I.includes(b.number)?\"chain\":\"base\"}))",
+  "truncated": false
+ },
+ {
+  "fact": "outcome.lightning_start_points_outside_bets",
+  "file": "rngroulett.horizon.preview.b2b301e5.js",
+  "sha256": "cf0d7b5c34f6ae297ab0c807441bf9b122b86de32bb2e891ad2c88f5024b8ad3",
+  "found": true,
+  "offset": 712581,
+  "matches": 1,
+  "text": "const mb=[lb.Ph.BET_CONFIGURATION_DOZEN,lb.Ph.BET_CONFIGURATION_BLACK,lb.Ph.BET_CONFIGURATION_RED,lb.Ph.BET_CONFIGURATION_ODD,lb.Ph.BET_CONFIGURATION_EVEN,lb.Ph.BET_CONFIGURATION_LOW,lb.Ph.BET_CONFIGURATION_HIGH]",
+  "truncated": false
+ },
+ {
+  "fact": "camera.names",
+  "file": "rngroulett.horizon.preview.b2b301e5.js",
+  "sha256": "cf0d7b5c34f6ae297ab0c807441bf9b122b86de32bb2e891ad2c88f5024b8ad3",
+  "found": true,
+  "offset": 787103,
+  "matches": 1,
+  "text": "B.Intro=\"intro\",B.IntroMidPoint=\"introMidPoint\",B.BettingGrid=\"betting-grid\",B.Wheel=\"wheel\",B.WheelZoom=\"wheelZoom\",B.Racetrack=\"racetrack\",B.Table=\"table\",B.Immersive=\"immersive\",B.ImmersiveStatic=\"immersive-static\",B.Door=\"door\",B.LiveGame=\"liveGame\",B.IdleAnimation=\"idleAnimation\",B.PayoutFixed=\"payoutFixed\",B.PayoutRandom=\"payoutRandom\",B}({})",
+  "truncated": false
+ },
+ {
+  "fact": "camera.desktop.targets_radii_alphas_betas",
+  "file": "rngroulett.horizon.preview.b2b301e5.js",
+  "sha256": "cf0d7b5c34f6ae297ab0c807441bf9b122b86de32bb2e891ad2c88f5024b8ad3",
+  "found": true,
+  "offset": 117442,
+  "matches": 1,
+  "text": "yE={[R.j.Intro]:new _b.Pq(.28,1.15,0),[R.j.Table]:new _b.Pq(.28,1.16,.12),[R.j.Wheel]:new _b.Pq(-.83,1.14,-.05),[R.j.ImmersiveStatic]:new _b.Pq(-.83,1.14,-.05),[R.j.Door]:new _b.Pq(0,1.3,-.23),[R.j.LiveGame]:new _b.Pq(0,1.3,4.75),[R.j.IdleAnimation]:new _b.Pq(.1,1.4,-.25)},eE={[R.j.Intro]:3.03,[R.j.BettingGrid]:.95,[R.j.Wheel]:.7,[R.j.WheelZoom]:.6,[R.j.ImmersiveStatic]:.5,[R.j.Door]:.4,[R.j.LiveGame]:.05,[R.j.IdleAnimation]:1.8},RE={[R.j.Intro]:TK.S0.ToRadians(272.922716),[R.j.BettingGrid]:TK.S0.ToRadians(270),[R.j.Wheel]:TK.S0.ToRadians(270),[R.j.ImmersiveStatic]:TK.S0.ToRadians(270),[R.j.Door]:TK.S0.ToRadians(270),[R.j.LiveGame]:TK.S0.ToRadians(270),[R.j.IdleAnimation]:TK.S0.ToRadians(270)},AE={[R.j.Intro]:TK.S0.ToRadians(86.459331),[R.j.BettingGrid]:TK.S0.ToRadians(21.5),[R.j.Wheel]:TK.S0.ToRadians(18),[R.j.ImmersiveStatic]:TK.S0.ToRadians(18),[R.j.Door]:TK.S0.ToRadians(90),[R.j.LiveGame]:TK.S0.ToRadians(90),[R.j.IdleAnimation]:TK.S0.ToRadians(54.8)},sE=16/9",
+  "truncated": false
+ },
+ {
+  "fact": "camera.desktop.wheel_override",
+  "file": "rngroulett.horizon.preview.b2b301e5.js",
+  "sha256": "cf0d7b5c34f6ae297ab0c807441bf9b122b86de32bb2e891ad2c88f5024b8ad3",
+  "found": true,
+  "offset": 123377,
+  "matches": 1,
+  "text": "this.cameraTargets={...yE,[R.j.Wheel]:new _b.Pq(-.2,1.12,0),...b},this.radii={...eE,[R.j.Wheel]:x.DS.IS_TABLET?1.4:1.5,...K},this.alphas={...RE,[R.j.Wheel]:TK.S0.ToRadians(260),...c},this.betas={...AE,[R.j.Wheel]:TK.S0.ToRadians(45),...E},this.timings={...A.$U(this.props.speedMode),...t?.[B]}}getAdjustedRadius(B){return B&&(this.originalRadius=B),function(B,I){const b=1.25*(I.height/I.w",
+  "truncated": false
+ },
+ {
+  "fact": "camera.lightning_controller_intro_override",
+  "file": "rngroulett.horizon.preview.b2b301e5.js",
+  "sha256": "cf0d7b5c34f6ae297ab0c807441bf9b122b86de32bb2e891ad2c88f5024b8ad3",
+  "found": true,
+  "offset": 125690,
+  "matches": 1,
+  "text": "class _E extends NE{defineTargetsAndAngles(){super.defineTargetsAndAngles(),this.alphas[R.j.Intro]=4.763399,this.betas[R.j.Intro]=1.5089,this.radii[R.j.Intro]=3.03}}",
+  "truncated": false
+ },
+ {
+  "fact": "camera.controller_choice",
+  "file": "rngroulett.horizon.preview.b2b301e5.js",
+  "sha256": "cf0d7b5c34f6ae297ab0c807441bf9b122b86de32bb2e891ad2c88f5024b8ad3",
+  "found": true,
+  "offset": 648418,
+  "matches": 1,
+  "text": "getCameraController(){return this.props.deviceSupport.IS_PHONE?wE:this.props.isLightningRoulette||this.props.isXLRoulette?_E:NE}",
+  "truncated": false
+ },
+ {
+  "fact": "camera.adjusted_radius",
+  "file": "rngroulett.horizon.preview.b2b301e5.js",
+  "sha256": "cf0d7b5c34f6ae297ab0c807441bf9b122b86de32bb2e891ad2c88f5024b8ad3",
+  "found": true,
+  "offset": 123671,
+  "matches": 1,
+  "text": "getAdjustedRadius(B){return B&&(this.originalRadius=B),function(B,I){const b=1.25*(I.height/I.width*sE-1);return B+B*Math.max(b,0)}(this.originalRadius,this.props.gameDimensions)}adjustRadius(B){this.camera.setRadius(this.getAdjusted",
+  "truncated": false
+ },
+ {
+  "fact": "camera.phone.radii_and_aspects",
+  "file": "rngroulett.horizon.preview.b2b301e5.js",
+  "sha256": "cf0d7b5c34f6ae297ab0c807441bf9b122b86de32bb2e891ad2c88f5024b8ad3",
+  "found": true,
+  "offset": 127102,
+  "matches": 1,
+  "text": "PE={[R.j.Intro]:{[IB.t.Landscape]:1.27,[IB.t.Portrait]:2.1},[R.j.BettingGrid]:{[IB.t.Landscape]:.68,[IB.t.Portrait]:1.46},[R.j.Wheel]:{[IB.t.Landscape]:.6,[IB.t.Portrait]:1.25},[R.j.WheelZoom]:{[IB.t.Landscape]:.5,[IB.t.Portrait]:.9},[R.j.Door]:{[IB.t.Landscape]:.4,[IB.t.Portrait]:.4},[R.j.LiveGame]:{[IB.t.Landscape]:.05,[IB.t.Portrait]:.05},[R.j.Immersive]:{[IB.t.Landscape]:0,[IB.t.Portrait]:0},[R.j.ImmersiveStatic]:{[IB.t.Landscape]:.6,[IB.t.Portrait]:1.25},[R.j.PayoutFixed]:{[IB.t.Landscape]:1.27,[IB.t.Portrait]:2.1},[R.j.PayoutRandom]:{[IB.t.Landscape]:1.27,[IB.t.Portrait]:2.1}},OE={[IB.t.Landscape]:16/9,[IB.t.Portrait]:9/16}",
+  "truncated": false
+ },
+ {
+  "fact": "camera.phone.orientation_alpha_and_wheel_targets",
+  "file": "rngroulett.horizon.preview.b2b301e5.js",
+  "sha256": "cf0d7b5c34f6ae297ab0c807441bf9b122b86de32bb2e891ad2c88f5024b8ad3",
+  "found": true,
+  "offset": 126509,
+  "matches": 1,
+  "text": "function ME(B){return B===IB.t.Landscape?TK.S0.ToRadians(270):TK.S0.ToRadians(360)}const jE=[R.j.Wheel,R.j.WheelZoom];function CE(B){return function(B,I){return I.includes(B)}(B,jE)}const VE={logPressedZoomIn:h.HN},",
+  "truncated": false
+ },
+ {
+  "fact": "scene.lightning_children",
+  "file": "rngroulett.horizon.preview.b2b301e5.js",
+  "sha256": "cf0d7b5c34f6ae297ab0c807441bf9b122b86de32bb2e891ad2c88f5024b8ad3",
+  "found": true,
+  "offset": 643459,
+  "matches": 1,
+  "text": "if(this.props.isLightningRoulette||this.props.isXLRoulette){if(Yc.x(this.getScene(),this.props.deviceSupport),!this.props.deviceSupport.IS_PHONE&&(this.addChild(new DH),\"tombstoneColorMap\"in this.brandingBundle)){const{columnLightning:B,tombstoneColorMap:I,lightningColor:b}=this.brandingBundle;this.addChild(new _H(B,b)),this.addChild(new cY(I,_b.v9.FromHexString(IK.Lj.unwrap(b))))}this.addChild(new UH(K,this.props.isXLRoulette)),this.addChild(new PH(K)),this.addChild(new pH(K)),this.addChild(new VH(K)),c.holeHighlight=tY,E.push(rH)}this.addChild(new kE(this.rootContainer,E)",
+  "truncated": false
+ },
+ {
+  "fact": "scene.shadow_light",
+  "file": "rngroulett.horizon.preview.b2b301e5.js",
+  "sha256": "cf0d7b5c34f6ae297ab0c807441bf9b122b86de32bb2e891ad2c88f5024b8ad3",
+  "found": true,
+  "offset": 647839,
+  "matches": 1,
+  "text": "const K=new QE.Z(Fc.CO.Shadow,new _b.Pq(.6,-1,-.6),B);if(K.position=new _b.Pq(-1,1.5,.5),K.specular=new _b.v9(.3,.3,.3),K.excludedMeshes.push(...b[Fc.CO.Shadow].reduce((I,b)=>(yK.sJ(b,B)&&I.push(yK._2(b,B)),I),[])),K.shadowEnabled=I,K.autoUpdateExtends=!1,K.shadowFrustumSize=3,I){const I=new It.o(2048,K);I.setDarkness(.65),I.bias*=.01,I.blurScale=1.5;const b=I.getShadowMap();x.DS.IS_DESKTOP&&B.getEngine().webGLVersion>1&&(I.filter=It.o.FILTER_PCF),b&&(b.refreshRate=0),",
+  "truncated": false
+ },
+ {
+  "fact": "sound.xxxtreme_events",
+  "file": "rngroulett.horizon.preview.b2b301e5.js",
+  "sha256": "cf0d7b5c34f6ae297ab0c807441bf9b122b86de32bb2e891ad2c88f5024b8ad3",
+  "found": true,
+  "offset": 1032789,
+  "matches": 9,
+  "text": "XxxtremeLightningChainStrike0=\"xxxtremeLightningChainStrike0\"",
+  "truncated": false
+ },
+ {
+  "fact": "highlight.colours",
+  "file": "rngroulett.horizon.preview.b2b301e5.js",
+  "sha256": "cf0d7b5c34f6ae297ab0c807441bf9b122b86de32bb2e891ad2c88f5024b8ad3",
+  "found": true,
+  "offset": 640176,
+  "matches": 1,
+  "text": "\"activeColor\",KK.yH(\"#ffec14\")),Y._(this,\"dimedColor\",KK.yH(\"#9a9032\"))",
+  "truncated": false
+ },
+ {
+  "fact": "colour.xxxtreme_chain_double_module_13819",
+  "file": "rngroulett.horizon.preview.b2b301e5.js",
+  "sha256": "cf0d7b5c34f6ae297ab0c807441bf9b122b86de32bb2e891ad2c88f5024b8ad3",
+  "found": true,
+  "offset": 691731,
+  "matches": 1,
+  "text": "13819(B,I,b){var K=b(16269),c=b(12295);const E=new K.v9(1,0,0),t=c.wX.color,g=new K.v9(t.r,t.g,t.b),x=new K.ov(1,.1,.25,.8),W=new K.ov(1,.1,.25,.8),H=new K.ov(1,.1,.25,.4),Y=K.ov.FromHexString(\"#ff005ac9\"),q=K.ov.FromHexString(\"#ff005ac9\"),f=H;b.d(I,[\"Bu\",0,E,\"Hb\",0,q,\"LM\",0,{start:\"#fa9c8e\",end:\"#ff2301\"},\"N6\",0,W,\"ZG\",0,f,\"fp\",0,H,\"hh\",0,g,\"pB\",0,x,\"zc\",0,Y])}",
+  "truncated": false
+ },
+ {
+  "fact": "branding.lightning_bundle",
+  "file": "719.00c84aad.js",
+  "sha256": "5b5f934958bc3ec3fa9713d4e6aea0d2cf792ee07b385c4cab388c31d6b96450",
+  "found": true,
+  "offset": 21529,
+  "matches": 1,
+  "text": "backgroundMusic:{src:L.Ck.LightningBetsOpenBackground,volume:.1},gridAlpha:.7,columnLightning:{sprite:{path:y,columns:8,rows:2}},lightningColor:\"#FF5757\"},g={[K.lh.Tombstone]:[{condition:n.i3,value:{resource3dPath:Y}}],tombstoneColorMap:{red:\"#ff0000\",black:\"#fef2d3\",green:\"#40FF00\",multiplierBase:[\"#ffffff\",\"#FFF587\"],multiplierDouble:[\"#ffffff\",\"#df0000\"]},luckyNumberHighlights:{specificBetSpotLightningMap:{0:{path:N,lightningColor:X.ov.FromHexString(\"#C8BA6EFF\"),overlayColor:X.ov.FromHexString(\"#C8BA6EFF\"),flashColor:X.ov.FromHexString(\"#E3DDB933\"),scaling:new X.Pq(1.2,1,1.12),animationsTypes:[K.WY.VerticalMirror]},...[\"1st12\",\"2nd12\",\"3rd12\"].map(v=>({[v]:{path:W,lightningColor:X.ov.FromHexString(\"#C8BA6EFF\"),overlayColor:X.ov.FromHexString(\"#C8BA6EFF\"),flashColor:X.ov.FromHexString(\"#E3DDB933\"),scaling:new X.Pq(1.05,1,1.08),animationsTypes:[K.WY.VerticalMirror,K.WY.HorizontalMirror]}})).reduce((v,T)=>({...v,...T}),{}),...[\"odd\",\"even\",\"red\",\"black\",\"from1to18\",\"from19to36\"].map(v=>({[v]:{path:W,lightningColor:X.ov.FromHexString(\"#C8BA6EFF\"),overlayColor:X.ov.FromHexString(\"#C8BA6EFF\"),flashColor:X.ov.FromHexString(\"#E3DDB933\"),scaling:new X.Pq(1.04,1,1.15),animationsTypes:[K.WY.VerticalMirror,K.WY.HorizontalMirror]}})).reduce((v,T)=>({...v,...T}),{})},standardBetSpotLightningMap:{path:D,lightningColor:X.ov.FromHexString(\"#C8BA6EFF\"),overlayColor:X.ov.FromHexString(\"#C8BA6EFF\"),flashColor:X.ov.FromHexString(\"#E3DDB933\"),scali",
+  "truncated": false
+ }
+]

@@ -1,0 +1,23 @@
+[
+  {
+    "mutation": "admission_ignores_round_sequencing",
+    "test": "one_account_cannot_overlap_fresh_or_paid_lightning_rounds",
+    "exit_code": 101,
+    "killed_by_executed_assertion": true,
+    "original_sha256": "682da6800211bcf2b1ee6e9576b48901a46fc2dcc74f991e6121bd9d381aaeb1"
+  },
+  {
+    "mutation": "journal_ignores_round_sequencing",
+    "test": "replay_rejects_overlapping_main_before_it_can_create_an_overwriting_carry",
+    "exit_code": 101,
+    "killed_by_executed_assertion": true,
+    "original_sha256": "4c4ff669504ea6a536a5e7f98774f0720f340babb95484211e4059ba1ca8ab6d"
+  },
+  {
+    "mutation": "void_overwrites_newer_carry",
+    "test": "void_projection_cannot_overwrite_a_different_newer_carry",
+    "exit_code": 101,
+    "killed_by_executed_assertion": true,
+    "original_sha256": "799af6d18e74c84d6ca18928d1135f152662a21a1cc81482d55dad3c3936e6bf"
+  }
+]

@@ -1,0 +1,1304 @@
+{
+ "source": "ecasOptions.json",
+ "meta": {
+  "game": "evo-dreamcatcher-rng",
+  "version": "6.3.1",
+  "created": "2026-10-19T12:12:56.669Z"
+ },
+ "buses": [
+  {
+   "id": "master",
+   "destination": "OUTPUT"
+  },
+  {
+   "id": "effects",
+   "volume": 1,
+   "destination": "master"
+  },
+  {
+   "id": "voice",
+   "volume": 1,
+   "destination": "master"
+  },
+  {
+   "id": "music",
+   "volume": 1,
+   "destination": "master"
+  },
+  {
+   "id": "BettingBackgroundMusic",
+   "destination": "music"
+  },
+  {
+   "id": "WheelSpinBackgroundMusic",
+   "destination": "music"
+  },
+  {
+   "id": "MultiplierBackgroundMusic",
+   "destination": "music"
+  },
+  {
+   "id": "Snap",
+   "destination": "effects",
+   "inserts": [
+    {
+     "insertType": "BiquadFilterInsert",
+     "id": "lowshelf",
+     "frequency": 500,
+     "detune": 0,
+     "Q": 3,
+     "gain": -5,
+     "type": "lowshelf"
+    }
+   ]
+  }
+ ],
+ "events": [
+  {
+   "id": "common_volume_master",
+   "actions": [
+    {
+     "type": "busSetGain",
+     "busId": "master",
+     "gain": {
+      "param": 0,
+      "min": {
+       "in": 0,
+       "out": 0
+      },
+      "max": {
+       "in": 1,
+       "out": 1
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "common_volume_effects",
+   "actions": [
+    {
+     "type": "busSetGain",
+     "busId": "effects",
+     "gain": {
+      "param": 0,
+      "min": {
+       "in": 0,
+       "out": 0
+      },
+      "max": {
+       "in": 1,
+       "out": 1
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "common_volume_music",
+   "actions": [
+    {
+     "type": "busSetGain",
+     "busId": "music",
+     "gain": {
+      "param": 0,
+      "min": {
+       "in": 0,
+       "out": 0
+      },
+      "max": {
+       "in": 1,
+       "out": 1
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "common_volume_voice",
+   "actions": [
+    {
+     "type": "busSetGain",
+     "busId": "voice",
+     "gain": {
+      "param": 0,
+      "min": {
+       "in": 0,
+       "out": 0
+      },
+      "max": {
+       "in": 1,
+       "out": 1
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "common_dispose",
+   "actions": [
+    {
+     "type": "dispose"
+    }
+   ]
+  },
+  {
+   "id": "common_stopall",
+   "actions": [
+    {
+     "type": "bufferStopAll"
+    },
+    {
+     "type": "audioTagStopAll"
+    }
+   ]
+  },
+  {
+   "id": "clickUIButton",
+   "actions": [
+    {
+     "type": "bufferPlay",
+     "name": "clickUIButton",
+     "buffer": {
+      "buffer": "clickUIButton",
+      "source": "clickUIButton",
+      "bus": "effects",
+      "stealer": "Debounce",
+      "duration_s": 0.24,
+      "package": "common"
+     }
+    }
+   ]
+  },
+  {
+   "id": "BetStakeSelectorOpenPress",
+   "actions": []
+  },
+  {
+   "id": "BetStakeSelectorClosePress",
+   "actions": []
+  },
+  {
+   "id": "BetStakeSelectorOpenRelease",
+   "actions": [
+    {
+     "type": "bufferPlay",
+     "name": "clickUIButton",
+     "buffer": {
+      "buffer": "clickUIButton",
+      "source": "clickUIButton",
+      "bus": "effects",
+      "stealer": "Debounce",
+      "duration_s": 0.24,
+      "package": "common"
+     }
+    }
+   ]
+  },
+  {
+   "id": "BetStakeSelectorCloseRelease",
+   "actions": [
+    {
+     "type": "bufferPlay",
+     "name": "clickUIButton",
+     "buffer": {
+      "buffer": "clickUIButton",
+      "source": "clickUIButton",
+      "bus": "effects",
+      "stealer": "Debounce",
+      "duration_s": 0.24,
+      "package": "common"
+     }
+    }
+   ]
+  },
+  {
+   "id": "BetStakeIncreasePress",
+   "actions": []
+  },
+  {
+   "id": "BetStakeIncreaseRelease",
+   "actions": [
+    {
+     "type": "bufferPlay",
+     "name": "clickUIButton",
+     "buffer": {
+      "buffer": "clickUIButton",
+      "source": "clickUIButton",
+      "bus": "effects",
+      "stealer": "Debounce",
+      "duration_s": 0.24,
+      "package": "common"
+     }
+    }
+   ]
+  },
+  {
+   "id": "BetStakeDecreasePress",
+   "actions": []
+  },
+  {
+   "id": "BetStakeDecreaseRelease",
+   "actions": [
+    {
+     "type": "bufferPlay",
+     "name": "clickUIButton",
+     "buffer": {
+      "buffer": "clickUIButton",
+      "source": "clickUIButton",
+      "bus": "effects",
+      "stealer": "Debounce",
+      "duration_s": 0.24,
+      "package": "common"
+     }
+    }
+   ]
+  },
+  {
+   "id": "BetStakeMaxRelease",
+   "actions": [
+    {
+     "type": "bufferPlay",
+     "name": "clickingFail",
+     "buffer": {
+      "buffer": "clickingFail",
+      "source": "clickingFail",
+      "bus": "effects",
+      "stealer": "Debounce",
+      "duration_s": 1.203,
+      "package": "common"
+     }
+    }
+   ]
+  },
+  {
+   "id": "BetStakeMinRelease",
+   "actions": [
+    {
+     "type": "bufferPlay",
+     "name": "clickingFail",
+     "buffer": {
+      "buffer": "clickingFail",
+      "source": "clickingFail",
+      "bus": "effects",
+      "stealer": "Debounce",
+      "duration_s": 1.203,
+      "package": "common"
+     }
+    }
+   ]
+  },
+  {
+   "id": "BetStakeListItemPress",
+   "actions": []
+  },
+  {
+   "id": "BetStakeListItemRelease",
+   "actions": [
+    {
+     "type": "bufferPlay",
+     "name": "clickUIButton",
+     "buffer": {
+      "buffer": "clickUIButton",
+      "source": "clickUIButton",
+      "bus": "effects",
+      "stealer": "Debounce",
+      "duration_s": 0.24,
+      "package": "common"
+     }
+    }
+   ]
+  },
+  {
+   "id": "repeatDouble",
+   "actions": [
+    {
+     "type": "bufferPlay",
+     "name": "repeatDouble",
+     "buffer": {
+      "buffer": "repeatDouble",
+      "source": "repeatDouble",
+      "bus": "effects",
+      "stealer": "Debounce",
+      "duration_s": 0.701,
+      "package": "common"
+     }
+    }
+   ]
+  },
+  {
+   "id": "repeat",
+   "actions": [
+    {
+     "type": "bufferPlay",
+     "name": "repeatDouble",
+     "buffer": {
+      "buffer": "repeatDouble",
+      "source": "repeatDouble",
+      "bus": "effects",
+      "stealer": "Debounce",
+      "duration_s": 0.701,
+      "package": "common"
+     }
+    }
+   ]
+  },
+  {
+   "id": "double",
+   "actions": [
+    {
+     "type": "bufferPlay",
+     "name": "repeatDouble",
+     "buffer": {
+      "buffer": "repeatDouble",
+      "source": "repeatDouble",
+      "bus": "effects",
+      "stealer": "Debounce",
+      "duration_s": 0.701,
+      "package": "common"
+     }
+    }
+   ]
+  },
+  {
+   "id": "undo",
+   "actions": [
+    {
+     "type": "bufferPlay",
+     "name": "undo",
+     "buffer": {
+      "buffer": "undo",
+      "source": "undo",
+      "bus": "effects",
+      "stealer": "Debounce",
+      "duration_s": 0.264,
+      "package": "common"
+     }
+    }
+   ]
+  },
+  {
+   "id": "openPopup",
+   "actions": [
+    {
+     "type": "bufferPlay",
+     "name": "openPopup",
+     "gain": 0.8,
+     "buffer": {
+      "buffer": "openPopup",
+      "source": "openPopup",
+      "bus": "effects",
+      "gain": 1,
+      "stealer": "Debounce",
+      "duration_s": 1.829,
+      "package": "common"
+     }
+    }
+   ]
+  },
+  {
+   "id": "startAutoPlay",
+   "actions": [
+    {
+     "type": "bufferPlay",
+     "name": "startAutoPlay",
+     "gain": 0.4,
+     "buffer": {
+      "buffer": "startAutoPlay",
+      "source": "startAutoPlay",
+      "bus": "effects",
+      "gain": 1,
+      "stealer": "Debounce",
+      "duration_s": 1.593,
+      "package": "common"
+     }
+    }
+   ]
+  },
+  {
+   "id": "clickingFail",
+   "actions": [
+    {
+     "type": "bufferPlay",
+     "name": "clickingFail",
+     "buffer": {
+      "buffer": "clickingFail",
+      "source": "clickingFail",
+      "bus": "effects",
+      "stealer": "Debounce",
+      "duration_s": 1.203,
+      "package": "common"
+     }
+    }
+   ]
+  },
+  {
+   "id": "selectChip",
+   "actions": [
+    {
+     "type": "bufferPlay",
+     "name": "selectChip",
+     "buffer": {
+      "buffer": "selectChip",
+      "source": "selectChip",
+      "bus": "effects",
+      "stealer": "Debounce",
+      "duration_s": 0.235,
+      "package": "common"
+     }
+    }
+   ]
+  },
+  {
+   "id": "placeChip",
+   "actions": [
+    {
+     "type": "bufferPlay",
+     "name": "placeChip",
+     "buffer": {
+      "buffer": "placeChip",
+      "source": "placeChip",
+      "bus": "effects",
+      "stealer": "Debounce",
+      "duration_s": 0.391,
+      "package": "common"
+     }
+    }
+   ]
+  },
+  {
+   "id": "chipstack",
+   "actions": [
+    {
+     "type": "bufferPlay",
+     "name": "chipstack",
+     "buffer": {
+      "buffer": "chipstack",
+      "source": "chipstack",
+      "bus": "effects",
+      "stealer": "Debounce",
+      "duration_s": 0.936,
+      "package": "common"
+     }
+    }
+   ]
+  },
+  {
+   "id": "timerTick",
+   "actions": [
+    {
+     "type": "bufferPlay",
+     "name": "timerTick",
+     "gain": 0.5,
+     "initialDelay": 0.45,
+     "buffer": {
+      "buffer": "timerTick",
+      "source": "timerTick",
+      "bus": "effects",
+      "gain": 1,
+      "stealer": "Debounce",
+      "duration_s": 0.681,
+      "package": "common"
+     }
+    }
+   ]
+  },
+  {
+   "id": "common_pausedByInactivity",
+   "actions": [
+    {
+     "type": "mute"
+    }
+   ]
+  },
+  {
+   "id": "common_resumedFromInactivity",
+   "actions": [
+    {
+     "type": "unmute"
+    }
+   ]
+  },
+  {
+   "id": "common_kickedOut",
+   "actions": [
+    {
+     "type": "bufferStopAll",
+     "initialDelay": 1,
+     "fadeOut": 0.5
+    },
+    {
+     "type": "audioTagStopAll",
+     "initialDelay": 1,
+     "fadeOut": 0.5
+    },
+    {
+     "type": "triggerAudioEvent",
+     "initialDelay": 1.5,
+     "event": "common_dispose"
+    }
+   ]
+  },
+  {
+   "id": "ecas-ready",
+   "actions": [
+    {
+     "type": "loadPackage",
+     "packageName": "base"
+    },
+    {
+     "type": "bufferPlay",
+     "name": "BettingBackgroundMusic",
+     "buffer": {
+      "buffer": "BettingBackgroundMusic",
+      "source": "betting-background-music",
+      "bus": "BettingBackgroundMusic",
+      "gain": 0.4,
+      "loop": true,
+      "duration_s": 131.707,
+      "package": "base"
+     }
+    }
+   ]
+  },
+  {
+   "id": "BetSpot1",
+   "actions": [
+    {
+     "type": "bufferPlay",
+     "name": "BetSpot1",
+     "buffer": {
+      "buffer": "BetSpot1",
+      "source": "placeChip1",
+      "bus": "effects",
+      "gain": 0.9,
+      "duration_s": 1.5,
+      "package": "base"
+     }
+    }
+   ]
+  },
+  {
+   "id": "BetSpot2",
+   "actions": [
+    {
+     "type": "bufferPlay",
+     "name": "BetSpot2",
+     "buffer": {
+      "buffer": "BetSpot2",
+      "source": "placeChip2",
+      "bus": "effects",
+      "gain": 0.9,
+      "duration_s": 1.5,
+      "package": "base"
+     }
+    }
+   ]
+  },
+  {
+   "id": "BetSpot5",
+   "actions": [
+    {
+     "type": "bufferPlay",
+     "name": "BetSpot5",
+     "buffer": {
+      "buffer": "BetSpot5",
+      "source": "placeChip5",
+      "bus": "effects",
+      "gain": 0.9,
+      "duration_s": 1.5,
+      "package": "base"
+     }
+    }
+   ]
+  },
+  {
+   "id": "BetSpot10",
+   "actions": [
+    {
+     "type": "bufferPlay",
+     "name": "BetSpot10",
+     "buffer": {
+      "buffer": "BetSpot10",
+      "source": "placeChip10",
+      "bus": "effects",
+      "gain": 0.9,
+      "duration_s": 1.5,
+      "package": "base"
+     }
+    }
+   ]
+  },
+  {
+   "id": "BetSpot20",
+   "actions": [
+    {
+     "type": "bufferPlay",
+     "name": "BetSpot20",
+     "buffer": {
+      "buffer": "BetSpot20",
+      "source": "placeChip20",
+      "bus": "effects",
+      "gain": 0.9,
+      "duration_s": 1.5,
+      "package": "base"
+     }
+    }
+   ]
+  },
+  {
+   "id": "BetSpot40",
+   "actions": [
+    {
+     "type": "bufferPlay",
+     "name": "BetSpot40",
+     "buffer": {
+      "buffer": "BetSpot40",
+      "source": "placeChip40",
+      "bus": "effects",
+      "gain": 0.9,
+      "duration_s": 1.5,
+      "package": "base"
+     }
+    }
+   ]
+  },
+  {
+   "id": "BetOnAll",
+   "actions": [
+    {
+     "type": "bufferPlay",
+     "name": "BetOnAll",
+     "buffer": {
+      "buffer": "BetOnAll",
+      "source": "betOnAll",
+      "bus": "effects",
+      "gain": 0.9,
+      "duration_s": 1.691,
+      "package": "base"
+     }
+    }
+   ]
+  },
+  {
+   "id": "ResultLoseOne",
+   "actions": [
+    {
+     "type": "bufferPlay",
+     "name": "ResultLoseOne",
+     "buffer": {
+      "buffer": "ResultLoseOne",
+      "source": "result-lose-01",
+      "bus": "effects",
+      "gain": 0.8,
+      "duration_s": 2.5,
+      "package": "base"
+     }
+    },
+    {
+     "type": "bufferStopByName",
+     "name": "WheelFocusBackgroundMusic",
+     "fadeOut": 1
+    },
+    {
+     "type": "bufferStopByName",
+     "name": "MultiplierBackgroundMusic",
+     "fadeOut": 1
+    }
+   ]
+  },
+  {
+   "id": "ResultLoseTwo",
+   "actions": [
+    {
+     "type": "bufferPlay",
+     "name": "ResultLoseTwo",
+     "buffer": {
+      "buffer": "ResultLoseTwo",
+      "source": "result-lose-02",
+      "bus": "effects",
+      "gain": 0.8,
+      "duration_s": 2.667,
+      "package": "base"
+     }
+    },
+    {
+     "type": "bufferStopByName",
+     "name": "WheelFocusBackgroundMusic",
+     "fadeOut": 1
+    },
+    {
+     "type": "bufferStopByName",
+     "name": "MultiplierBackgroundMusic",
+     "fadeOut": 1
+    }
+   ]
+  },
+  {
+   "id": "ResultLoseFive",
+   "actions": [
+    {
+     "type": "bufferPlay",
+     "name": "ResultLoseFive",
+     "buffer": {
+      "buffer": "ResultLoseFive",
+      "source": "result-lose-05",
+      "bus": "effects",
+      "gain": 0.8,
+      "duration_s": 3.667,
+      "package": "base"
+     }
+    },
+    {
+     "type": "bufferStopByName",
+     "name": "WheelFocusBackgroundMusic",
+     "fadeOut": 1
+    },
+    {
+     "type": "bufferStopByName",
+     "name": "MultiplierBackgroundMusic",
+     "fadeOut": 1
+    }
+   ]
+  },
+  {
+   "id": "ResultLoseTen",
+   "actions": [
+    {
+     "type": "bufferPlay",
+     "name": "ResultLoseTen",
+     "buffer": {
+      "buffer": "ResultLoseTen",
+      "source": "result-lose-10",
+      "bus": "effects",
+      "gain": 0.8,
+      "duration_s": 4.0,
+      "package": "base"
+     }
+    },
+    {
+     "type": "bufferStopByName",
+     "name": "WheelFocusBackgroundMusic",
+     "fadeOut": 1
+    },
+    {
+     "type": "bufferStopByName",
+     "name": "MultiplierBackgroundMusic",
+     "fadeOut": 1
+    }
+   ]
+  },
+  {
+   "id": "ResultLoseTwenty",
+   "actions": [
+    {
+     "type": "bufferPlay",
+     "name": "ResultLoseTwenty",
+     "buffer": {
+      "buffer": "ResultLoseTwenty",
+      "source": "result-lose-20",
+      "bus": "effects",
+      "gain": 0.8,
+      "duration_s": 4.701,
+      "package": "base"
+     }
+    },
+    {
+     "type": "bufferStopByName",
+     "name": "WheelFocusBackgroundMusic",
+     "fadeOut": 1
+    },
+    {
+     "type": "bufferStopByName",
+     "name": "MultiplierBackgroundMusic",
+     "fadeOut": 1
+    }
+   ]
+  },
+  {
+   "id": "ResultLoseForty",
+   "actions": [
+    {
+     "type": "bufferPlay",
+     "name": "ResultLoseForty",
+     "buffer": {
+      "buffer": "ResultLoseForty",
+      "source": "result-lose-40",
+      "bus": "effects",
+      "gain": 0.8,
+      "duration_s": 4.881,
+      "package": "base"
+     }
+    },
+    {
+     "type": "bufferStopByName",
+     "name": "WheelFocusBackgroundMusic",
+     "fadeOut": 1
+    },
+    {
+     "type": "bufferStopByName",
+     "name": "MultiplierBackgroundMusic",
+     "fadeOut": 1
+    }
+   ]
+  },
+  {
+   "id": "LowWin",
+   "actions": [
+    {
+     "type": "bufferPlay",
+     "name": "LowWin",
+     "buffer": {
+      "buffer": "LowWin",
+      "source": "low-win",
+      "bus": "effects",
+      "gain": 0.8,
+      "duration_s": 3.371,
+      "package": "base"
+     }
+    },
+    {
+     "type": "bufferStopByName",
+     "name": "WheelFocusBackgroundMusic",
+     "fadeOut": 1
+    },
+    {
+     "type": "bufferStopByName",
+     "name": "MultiplierBackgroundMusic",
+     "fadeOut": 1
+    }
+   ]
+  },
+  {
+   "id": "MediumWin",
+   "actions": [
+    {
+     "type": "bufferPlay",
+     "name": "MediumWin",
+     "buffer": {
+      "buffer": "MediumWin",
+      "source": "medium-win",
+      "bus": "effects",
+      "gain": 0.8,
+      "duration_s": 3.47,
+      "package": "base"
+     }
+    },
+    {
+     "type": "bufferStopByName",
+     "name": "WheelFocusBackgroundMusic",
+     "fadeOut": 1
+    },
+    {
+     "type": "bufferStopByName",
+     "name": "MultiplierBackgroundMusic",
+     "fadeOut": 1
+    }
+   ]
+  },
+  {
+   "id": "HighWin",
+   "actions": [
+    {
+     "type": "bufferPlay",
+     "name": "HighWin",
+     "buffer": {
+      "buffer": "HighWin",
+      "source": "high-win",
+      "bus": "effects",
+      "gain": 0.8,
+      "duration_s": 4.587,
+      "package": "base"
+     }
+    },
+    {
+     "type": "bufferStopByName",
+     "name": "WheelFocusBackgroundMusic",
+     "fadeOut": 1
+    },
+    {
+     "type": "bufferStopByName",
+     "name": "MultiplierBackgroundMusic",
+     "fadeOut": 1
+    }
+   ]
+  },
+  {
+   "id": "PlaySnap",
+   "actions": [
+    {
+     "type": "containerPlay",
+     "name": "Snap",
+     "container": {
+      "container": "Snap",
+      "definition": {
+       "destinationName": "Snap",
+       "gain": 0.6,
+       "strategy": "random-standard",
+       "avoidRepeatingLast": 1,
+       "voices": [
+        {
+         "sourceName": "snap4",
+         "duration": 0.375,
+         "stealerName": "Snap",
+         "fadeOut": 0.02,
+         "offset": 0
+        },
+        {
+         "sourceName": "snap4",
+         "duration": 0.375,
+         "stealerName": "Snap",
+         "fadeOut": 0.02,
+         "offset": 0.375
+        },
+        {
+         "sourceName": "snap4",
+         "duration": 0.375,
+         "stealerName": "Snap",
+         "fadeOut": 0.02,
+         "offset": 0.75
+        },
+        {
+         "sourceName": "snap4",
+         "duration": 0.375,
+         "stealerName": "Snap",
+         "fadeOut": 0.02,
+         "offset": 1.125
+        },
+        {
+         "sourceName": "snap4",
+         "duration": 0.375,
+         "stealerName": "Snap",
+         "fadeOut": 0.02,
+         "offset": 1.5
+        },
+        {
+         "sourceName": "snap4",
+         "duration": 0.375,
+         "stealerName": "Snap",
+         "fadeOut": 0.02,
+         "offset": 1.875
+        },
+        {
+         "sourceName": "snap4",
+         "duration": 0.375,
+         "stealerName": "Snap",
+         "fadeOut": 0.02,
+         "offset": 2.25
+        },
+        {
+         "sourceName": "snap4",
+         "duration": 0.375,
+         "stealerName": "Snap",
+         "fadeOut": 0.02,
+         "offset": 2.625
+        }
+       ]
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "SecondMultiplierSound",
+   "actions": [
+    {
+     "type": "bufferPlay",
+     "name": "SecondMultiplierSound",
+     "buffer": {
+      "buffer": "SecondMultiplierSound",
+      "source": "second-multiplier-sound",
+      "bus": "music",
+      "gain": 0.55,
+      "duration_s": 4.661,
+      "package": "base"
+     }
+    },
+    {
+     "type": "bufferPlay",
+     "name": "MultiplierRollUpLoopStart",
+     "buffer": {
+      "buffer": "MultiplierRollUpLoopStart",
+      "source": "MultiplierRollUpLoopStart",
+      "bus": "effects",
+      "gain": 0.6,
+      "loop": true,
+      "stealer": "MultiplierRollUpLoop",
+      "duration_s": 1.412,
+      "package": "base"
+     }
+    },
+    {
+     "type": "bufferPlay",
+     "name": "MultiplierRollUpLoopEndSecond",
+     "buffer": {
+      "buffer": "MultiplierRollUpLoopEndSecond",
+      "source": "MultiplierRollUpLoopEnd",
+      "bus": "effects",
+      "gain": 0.6,
+      "stealer": "MultiplierRollUpLoop",
+      "duration_s": 1.126,
+      "package": "base"
+     }
+    },
+    {
+     "type": "bufferStopByName",
+     "name": "WheelFocusBackgroundMusic",
+     "fadeOut": 1
+    },
+    {
+     "type": "busApplyEnvelope",
+     "busId": "MultiplierBackgroundMusic",
+     "paramId": "gain",
+     "curve": "s-curve",
+     "points": [
+      {
+       "pos": 0,
+       "val": "current"
+      },
+      {
+       "pos": 1000,
+       "val": 0
+      },
+      {
+       "pos": 1500,
+       "val": 0
+      },
+      {
+       "pos": 2000,
+       "val": 1
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "SpinStart",
+   "actions": [
+    {
+     "type": "bufferPlay",
+     "name": "WheelSpinBackgroundMusic",
+     "buffer": {
+      "buffer": "WheelSpinBackgroundMusic",
+      "source": "wheel-spin-background-music",
+      "bus": "WheelSpinBackgroundMusic",
+      "gain": 0.6,
+      "loop": true,
+      "duration_s": 17.615,
+      "package": "base"
+     }
+    },
+    {
+     "type": "busApplyEnvelope",
+     "busId": "BettingBackgroundMusic",
+     "paramId": "gain",
+     "curve": "logarithmic",
+     "points": [
+      {
+       "pos": 0,
+       "val": "current"
+      },
+      {
+       "pos": 2000,
+       "val": 0
+      }
+     ]
+    },
+    {
+     "type": "busApplyEnvelopeToFilter",
+     "busId": "Snap",
+     "paramId": "gain",
+     "curve": "linear",
+     "points": [
+      {
+       "pos": 0,
+       "val": -5
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "MultiplierX2",
+   "actions": [
+    {
+     "type": "bufferPlay",
+     "name": "MultiplierRollUpLoopStart",
+     "buffer": {
+      "buffer": "MultiplierRollUpLoopStart",
+      "source": "MultiplierRollUpLoopStart",
+      "bus": "effects",
+      "gain": 0.6,
+      "loop": true,
+      "stealer": "MultiplierRollUpLoop",
+      "duration_s": 1.412,
+      "package": "base"
+     }
+    },
+    {
+     "type": "bufferPlay",
+     "name": "MultiplierX2",
+     "buffer": {
+      "buffer": "MultiplierX2",
+      "source": "x2-multiplier",
+      "bus": "music",
+      "gain": 0.7,
+      "duration_s": 3.843,
+      "package": "base"
+     }
+    },
+    {
+     "type": "bufferPlay",
+     "name": "MultiplierRollUpLoopEnd2X",
+     "buffer": {
+      "buffer": "MultiplierRollUpLoopEnd2X",
+      "source": "MultiplierRollUpLoopEnd",
+      "bus": "effects",
+      "gain": 0.6,
+      "stealer": "MultiplierRollUpLoop",
+      "duration_s": 1.126,
+      "package": "base"
+     }
+    },
+    {
+     "type": "bufferStopByName",
+     "name": "WheelFocusBackgroundMusic",
+     "fadeOut": 1
+    }
+   ]
+  },
+  {
+   "id": "MultiplierX7",
+   "actions": [
+    {
+     "type": "bufferPlay",
+     "name": "MultiplierRollUpLoopStart",
+     "buffer": {
+      "buffer": "MultiplierRollUpLoopStart",
+      "source": "MultiplierRollUpLoopStart",
+      "bus": "effects",
+      "gain": 0.6,
+      "loop": true,
+      "stealer": "MultiplierRollUpLoop",
+      "duration_s": 1.412,
+      "package": "base"
+     }
+    },
+    {
+     "type": "bufferPlay",
+     "name": "MultiplierX7",
+     "buffer": {
+      "buffer": "MultiplierX7",
+      "source": "x7-multiplier",
+      "bus": "music",
+      "gain": 0.7,
+      "duration_s": 4.364,
+      "package": "base"
+     }
+    },
+    {
+     "type": "bufferPlay",
+     "name": "MultiplierRollUpLoopEnd7X",
+     "buffer": {
+      "buffer": "MultiplierRollUpLoopEnd7X",
+      "source": "MultiplierRollUpLoopEnd",
+      "bus": "effects",
+      "gain": 0.6,
+      "stealer": "MultiplierRollUpLoop",
+      "duration_s": 1.126,
+      "package": "base"
+     }
+    },
+    {
+     "type": "bufferStopByName",
+     "name": "WheelFocusBackgroundMusic",
+     "fadeOut": 1
+    }
+   ]
+  },
+  {
+   "id": "multiplier-background-music",
+   "actions": [
+    {
+     "type": "bufferPlay",
+     "name": "MultiplierBackgroundMusic",
+     "buffer": {
+      "buffer": "MultiplierBackgroundMusic",
+      "source": "multiplier-background-music",
+      "bus": "MultiplierBackgroundMusic",
+      "gain": 0.6,
+      "loop": true,
+      "stealer": "MultiplierBackgroundMusic",
+      "duration_s": 36.456,
+      "package": "base"
+     }
+    }
+   ]
+  },
+  {
+   "id": "WheelFocusBackgroundMusic",
+   "actions": [
+    {
+     "type": "bufferStopByName",
+     "name": "WheelSpinBackgroundMusic",
+     "initialDelay": 1,
+     "fadeOut": 1
+    },
+    {
+     "type": "bufferPlay",
+     "name": "WheelFocusBackgroundMusic",
+     "buffer": {
+      "buffer": "WheelFocusBackgroundMusic",
+      "source": "wheel-focus-background-music",
+      "bus": "WheelSpinBackgroundMusic",
+      "gain": 0.75,
+      "duration_s": 6.712,
+      "package": "base"
+     }
+    },
+    {
+     "type": "busApplyEnvelopeToFilter",
+     "busId": "Snap",
+     "paramId": "gain",
+     "curve": "linear",
+     "points": [
+      {
+       "pos": 0,
+       "val": -5
+      },
+      {
+       "pos": 2000,
+       "val": 0
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "BettingBackgroundMusic",
+   "actions": [
+    {
+     "type": "bufferStopByName",
+     "name": "WheelFocusBackgroundMusic",
+     "fadeOut": 1
+    },
+    {
+     "type": "busApplyEnvelope",
+     "busId": "BettingBackgroundMusic",
+     "paramId": "gain",
+     "curve": "s-curve",
+     "points": [
+      {
+       "pos": 0,
+       "val": "current"
+      },
+      {
+       "pos": 2000,
+       "val": 1
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

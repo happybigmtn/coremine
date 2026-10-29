@@ -1,0 +1,24 @@
+   Compiling edge-table-server v0.1.0 (/home/edgedev/Projects/edge-worktrees/codex-craps/crates/edge-table-server)
+    Finished `test` profile [unoptimized] target(s) in 6.07s
+     Running tests/craps_skeleton.rs (/home/edgedev/.cache/edge-targets/codex-craps/debug/deps/craps_skeleton-ce7302143a4278d1)
+
+running 1 test
+test two_seeded_mcp_servers_and_transcript_replay_have_identical_canonical_journals ... FAILED
+
+failures:
+
+---- two_seeded_mcp_servers_and_transcript_replay_have_identical_canonical_journals stdout ----
+
+thread 'two_seeded_mcp_servers_and_transcript_replay_have_identical_canonical_journals' (1440511) panicked at crates/edge-table-server/tests/craps_skeleton.rs:112:21:
+assertion `left == right` failed: public seed derivation
+  left: Array [Number(5), Number(3)]
+ right: Array [Number(5), Number(2)]
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+
+failures:
+    two_seeded_mcp_servers_and_transcript_replay_have_identical_canonical_journals
+
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 4 filtered out; finished in 0.36s
+
+error: test failed, to rerun pass `-p edge-table-server --test craps_skeleton`

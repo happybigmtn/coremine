@@ -1,0 +1,4313 @@
+{
+  "schema_version": 1,
+  "game_id": "american-roulette",
+  "variant_id": "american-roulette.USD.14.20260930.071017-2fbb562b.a08ff2c9",
+  "raw_root": "research/evidence/catalog-comparison/american-canvas-rebet-ordinary-v1",
+  "main_source_sha256": "35474f95ce7a87192a1954435b38749b613a83a3f142d0b54e7238d2314878c3",
+  "ordinary_journey": [
+    {
+      "cycle": 1,
+      "request_index": 20,
+      "result_index": 22,
+      "initial_balance_cents": 100000,
+      "after_place_balance_cents": 99950,
+      "precredit_result_balance_cents": 99950,
+      "gross_return_cents": 0,
+      "final_visible_cents": 99950,
+      "outcome": {
+        "balls": [
+          {
+            "number": "23",
+            "multiplier": null
+          }
+        ]
+      },
+      "payouts": [
+        {
+          "spot": "367",
+          "amount": 0.1,
+          "payout": 0
+        },
+        {
+          "spot": "379",
+          "amount": 0.1,
+          "payout": 0
+        },
+        {
+          "spot": "382",
+          "amount": 0.1,
+          "payout": 0
+        },
+        {
+          "spot": "384",
+          "amount": 0.1,
+          "payout": 0
+        },
+        {
+          "spot": "394",
+          "amount": 0.1,
+          "payout": 0
+        }
+      ],
+      "restored_control": "Visible blue canvas REBET; timed dialog hidden; wallet stable over >=800ms readiness"
+    },
+    {
+      "cycle": 2,
+      "request_index": 37,
+      "result_index": 39,
+      "initial_balance_cents": 99950,
+      "after_place_balance_cents": 99900,
+      "precredit_result_balance_cents": 99900,
+      "gross_return_cents": 0,
+      "final_visible_cents": 99900,
+      "outcome": {
+        "balls": [
+          {
+            "number": "7",
+            "multiplier": null
+          }
+        ]
+      },
+      "payouts": [
+        {
+          "spot": "367",
+          "amount": 0.1,
+          "payout": 0
+        },
+        {
+          "spot": "379",
+          "amount": 0.1,
+          "payout": 0
+        },
+        {
+          "spot": "382",
+          "amount": 0.1,
+          "payout": 0
+        },
+        {
+          "spot": "384",
+          "amount": 0.1,
+          "payout": 0
+        },
+        {
+          "spot": "394",
+          "amount": 0.1,
+          "payout": 0
+        }
+      ],
+      "restored_control": "Visible blue canvas REBET; timed dialog hidden; wallet stable over >=800ms readiness"
+    }
+  ],
+  "fresh_round_identities": [
+    {
+      "request_index": 20,
+      "result_index": 22,
+      "reply_matches_request": true,
+      "request_id_sha256": "72653bef8736f323b9dc03bee2a86a48b06a23656fcac363421e47dbf20190c1",
+      "game_id_sha256": "77ba63ecf20724610bcfc9cbd4e9b530e2d24dbfe5cc16982828d268f880d83a"
+    },
+    {
+      "request_index": 37,
+      "result_index": 39,
+      "reply_matches_request": true,
+      "request_id_sha256": "d340100d41997a02b9c70475fb4fec133cf9a28eaa1e04b89d4dfa3340d29620",
+      "game_id_sha256": "ee0df9ff207ef0437d4ce9626cfd9b820ce6632e3987de4a0f20a38f56fc9d43"
+    }
+  ],
+  "same_observed_websocket": true,
+  "distinct_round_game_ids": true,
+  "messages": [
+    {
+      "index": 11,
+      "type": "GameSetup",
+      "received_at": "2026-10-13T19:15:20.275Z",
+      "fields": {
+        "version": "14.20260930.071017-2fbb562b",
+        "currency": "USD",
+        "language": "en",
+        "chipAmounts": [
+          0.1,
+          0.5,
+          1,
+          5,
+          25,
+          100,
+          500
+        ]
+      }
+    },
+    {
+      "index": 20,
+      "type": "PlayGame",
+      "received_at": "2026-10-13T19:15:30.240Z",
+      "fields": {
+        "bets": [
+          {
+            "spot": "367",
+            "amount": 0.1
+          },
+          {
+            "spot": "379",
+            "amount": 0.1
+          },
+          {
+            "spot": "382",
+            "amount": 0.1
+          },
+          {
+            "spot": "384",
+            "amount": 0.1
+          },
+          {
+            "spot": "394",
+            "amount": 0.1
+          }
+        ]
+      }
+    },
+    {
+      "index": 22,
+      "type": "GameResult",
+      "received_at": "2026-10-13T19:15:30.582Z",
+      "fields": {
+        "outcome": {
+          "balls": [
+            {
+              "number": "23",
+              "multiplier": null
+            }
+          ]
+        },
+        "payouts": [
+          {
+            "spot": "367",
+            "amount": 0.1,
+            "payout": 0
+          },
+          {
+            "spot": "379",
+            "amount": 0.1,
+            "payout": 0
+          },
+          {
+            "spot": "382",
+            "amount": 0.1,
+            "payout": 0
+          },
+          {
+            "spot": "384",
+            "amount": 0.1,
+            "payout": 0
+          },
+          {
+            "spot": "394",
+            "amount": 0.1,
+            "payout": 0
+          }
+        ],
+        "balance": 999.5
+      }
+    },
+    {
+      "index": 37,
+      "type": "PlayGame",
+      "received_at": "2026-10-13T19:15:48.841Z",
+      "fields": {
+        "bets": [
+          {
+            "spot": "367",
+            "amount": 0.1
+          },
+          {
+            "spot": "379",
+            "amount": 0.1
+          },
+          {
+            "spot": "382",
+            "amount": 0.1
+          },
+          {
+            "spot": "384",
+            "amount": 0.1
+          },
+          {
+            "spot": "394",
+            "amount": 0.1
+          }
+        ]
+      }
+    },
+    {
+      "index": 39,
+      "type": "GameResult",
+      "received_at": "2026-10-13T19:15:49.085Z",
+      "fields": {
+        "outcome": {
+          "balls": [
+            {
+              "number": "7",
+              "multiplier": null
+            }
+          ]
+        },
+        "payouts": [
+          {
+            "spot": "367",
+            "amount": 0.1,
+            "payout": 0
+          },
+          {
+            "spot": "379",
+            "amount": 0.1,
+            "payout": 0
+          },
+          {
+            "spot": "382",
+            "amount": 0.1,
+            "payout": 0
+          },
+          {
+            "spot": "384",
+            "amount": 0.1,
+            "payout": 0
+          },
+          {
+            "spot": "394",
+            "amount": 0.1,
+            "payout": 0
+          }
+        ],
+        "balance": 999
+      }
+    }
+  ],
+  "control_samples": [
+    {
+      "time_ms": 1791918931781,
+      "visibility": "visible",
+      "focused": true,
+      "rebet": [
+        {
+          "state": "Disabled",
+          "display": "flex",
+          "visibility": "hidden",
+          "opacity": "1",
+          "rect": {
+            "x": 328.453125,
+            "y": 644.40625,
+            "width": 136.859375,
+            "height": 35.28125,
+            "top": 644.40625,
+            "right": 465.3125,
+            "bottom": 679.6875,
+            "left": 328.453125
+          }
+        }
+      ],
+      "wallet": "\u2066\u2066$\u2069999.50\u2069",
+      "footer": "TOTAL BET",
+      "canvas": {
+        "x": 0,
+        "y": 200.84375,
+        "width": 941,
+        "height": 529.3125,
+        "top": 200.84375,
+        "right": 941,
+        "bottom": 730.15625,
+        "left": 0
+      },
+      "phase": "first-settle-to-blue-canvas-rebet"
+    },
+    {
+      "time_ms": 1791918933134,
+      "visibility": "visible",
+      "focused": true,
+      "rebet": [
+        {
+          "state": "Disabled",
+          "display": "flex",
+          "visibility": "hidden",
+          "opacity": "1",
+          "rect": {
+            "x": 328.453125,
+            "y": 644.40625,
+            "width": 136.859375,
+            "height": 35.28125,
+            "top": 644.40625,
+            "right": 465.3125,
+            "bottom": 679.6875,
+            "left": 328.453125
+          }
+        }
+      ],
+      "wallet": "\u2066\u2066$\u2069999.50\u2069",
+      "footer": "TOTAL BET",
+      "canvas": {
+        "x": 0,
+        "y": 200.84375,
+        "width": 941,
+        "height": 529.3125,
+        "top": 200.84375,
+        "right": 941,
+        "bottom": 730.15625,
+        "left": 0
+      },
+      "phase": "first-settle-to-blue-canvas-rebet"
+    },
+    {
+      "time_ms": 1791918934199,
+      "visibility": "visible",
+      "focused": true,
+      "rebet": [
+        {
+          "state": "Disabled",
+          "display": "flex",
+          "visibility": "hidden",
+          "opacity": "1",
+          "rect": {
+            "x": 328.453125,
+            "y": 644.40625,
+            "width": 136.859375,
+            "height": 35.28125,
+            "top": 644.40625,
+            "right": 465.3125,
+            "bottom": 679.6875,
+            "left": 328.453125
+          }
+        }
+      ],
+      "wallet": "\u2066\u2066$\u2069999.50\u2069",
+      "footer": "TOTAL BET",
+      "canvas": {
+        "x": 0,
+        "y": 200.84375,
+        "width": 941,
+        "height": 529.3125,
+        "top": 200.84375,
+        "right": 941,
+        "bottom": 730.15625,
+        "left": 0
+      },
+      "phase": "first-settle-to-blue-canvas-rebet"
+    },
+    {
+      "time_ms": 1791918935337,
+      "visibility": "visible",
+      "focused": true,
+      "rebet": [
+        {
+          "state": "Disabled",
+          "display": "flex",
+          "visibility": "hidden",
+          "opacity": "1",
+          "rect": {
+            "x": 328.453125,
+            "y": 644.40625,
+            "width": 136.859375,
+            "height": 35.28125,
+            "top": 644.40625,
+            "right": 465.3125,
+            "bottom": 679.6875,
+            "left": 328.453125
+          }
+        }
+      ],
+      "wallet": "\u2066\u2066$\u2069999.50\u2069",
+      "footer": "TOTAL BET",
+      "canvas": {
+        "x": 0,
+        "y": 200.84375,
+        "width": 941,
+        "height": 529.3125,
+        "top": 200.84375,
+        "right": 941,
+        "bottom": 730.15625,
+        "left": 0
+      },
+      "phase": "first-settle-to-blue-canvas-rebet"
+    },
+    {
+      "time_ms": 1791918936449,
+      "visibility": "visible",
+      "focused": true,
+      "rebet": [
+        {
+          "state": "Disabled",
+          "display": "flex",
+          "visibility": "hidden",
+          "opacity": "1",
+          "rect": {
+            "x": 328.453125,
+            "y": 644.40625,
+            "width": 136.859375,
+            "height": 35.28125,
+            "top": 644.40625,
+            "right": 465.3125,
+            "bottom": 679.6875,
+            "left": 328.453125
+          }
+        }
+      ],
+      "wallet": "\u2066\u2066$\u2069999.50\u2069",
+      "footer": "TOTAL BET",
+      "canvas": {
+        "x": 0,
+        "y": 200.84375,
+        "width": 941,
+        "height": 529.3125,
+        "top": 200.84375,
+        "right": 941,
+        "bottom": 730.15625,
+        "left": 0
+      },
+      "phase": "first-settle-to-blue-canvas-rebet"
+    },
+    {
+      "time_ms": 1791918937527,
+      "visibility": "visible",
+      "focused": true,
+      "rebet": [
+        {
+          "state": "Disabled",
+          "display": "flex",
+          "visibility": "hidden",
+          "opacity": "1",
+          "rect": {
+            "x": 328.453125,
+            "y": 644.40625,
+            "width": 136.859375,
+            "height": 35.28125,
+            "top": 644.40625,
+            "right": 465.3125,
+            "bottom": 679.6875,
+            "left": 328.453125
+          }
+        }
+      ],
+      "wallet": "\u2066\u2066$\u2069999.50\u2069",
+      "footer": "TOTAL BET",
+      "canvas": {
+        "x": 0,
+        "y": 200.84375,
+        "width": 941,
+        "height": 529.3125,
+        "top": 200.84375,
+        "right": 941,
+        "bottom": 730.15625,
+        "left": 0
+      },
+      "phase": "first-settle-to-blue-canvas-rebet"
+    },
+    {
+      "time_ms": 1791918938700,
+      "visibility": "visible",
+      "focused": true,
+      "rebet": [
+        {
+          "state": "Default",
+          "display": "flex",
+          "visibility": "visible",
+          "opacity": "1",
+          "rect": {
+            "x": 328.453125,
+            "y": 644.40625,
+            "width": 136.859375,
+            "height": 35.28125,
+            "top": 644.40625,
+            "right": 465.3125,
+            "bottom": 679.6875,
+            "left": 328.453125
+          }
+        }
+      ],
+      "wallet": "\u2066\u2066$\u2069999.50\u2069",
+      "footer": "TOTAL BET",
+      "canvas": {
+        "x": 0,
+        "y": 200.84375,
+        "width": 941,
+        "height": 529.3125,
+        "top": 200.84375,
+        "right": 941,
+        "bottom": 730.15625,
+        "left": 0
+      },
+      "phase": "first-settle-to-blue-canvas-rebet"
+    },
+    {
+      "time_ms": 1791918939962,
+      "visibility": "visible",
+      "focused": true,
+      "rebet": [
+        {
+          "state": "Default",
+          "display": "flex",
+          "visibility": "visible",
+          "opacity": "1",
+          "rect": {
+            "x": 328.453125,
+            "y": 644.40625,
+            "width": 136.859375,
+            "height": 35.28125,
+            "top": 644.40625,
+            "right": 465.3125,
+            "bottom": 679.6875,
+            "left": 328.453125
+          }
+        }
+      ],
+      "wallet": "\u2066\u2066$\u2069999.50\u2069",
+      "footer": "TOTAL BET",
+      "canvas": {
+        "x": 0,
+        "y": 200.84375,
+        "width": 941,
+        "height": 529.3125,
+        "top": 200.84375,
+        "right": 941,
+        "bottom": 730.15625,
+        "left": 0
+      },
+      "phase": "first-settle-to-blue-canvas-rebet"
+    },
+    {
+      "time_ms": 1791918941145,
+      "visibility": "visible",
+      "focused": true,
+      "rebet": [
+        {
+          "state": "Disabled",
+          "display": "flex",
+          "visibility": "hidden",
+          "opacity": "1",
+          "rect": {
+            "x": 328.453125,
+            "y": 644.40625,
+            "width": 136.859375,
+            "height": 35.28125,
+            "top": 644.40625,
+            "right": 465.3125,
+            "bottom": 679.6875,
+            "left": 328.453125
+          }
+        }
+      ],
+      "wallet": "\u2066\u2066$\u2069999.50\u2069",
+      "footer": "TOTAL BET",
+      "canvas": {
+        "x": 0,
+        "y": 200.84375,
+        "width": 941,
+        "height": 529.3125,
+        "top": 200.84375,
+        "right": 941,
+        "bottom": 730.15625,
+        "left": 0
+      },
+      "phase": "first-settle-to-blue-canvas-rebet"
+    },
+    {
+      "time_ms": 1791918942036,
+      "visibility": "visible",
+      "focused": true,
+      "rebet": [
+        {
+          "state": "Disabled",
+          "display": "flex",
+          "visibility": "hidden",
+          "opacity": "1",
+          "rect": {
+            "x": 328.453125,
+            "y": 644.40625,
+            "width": 136.859375,
+            "height": 35.28125,
+            "top": 644.40625,
+            "right": 465.3125,
+            "bottom": 679.6875,
+            "left": 328.453125
+          }
+        }
+      ],
+      "wallet": "\u2066\u2066$\u2069999.50\u2069",
+      "footer": "TOTAL BET",
+      "canvas": {
+        "x": 0,
+        "y": 200.84375,
+        "width": 941,
+        "height": 529.3125,
+        "top": 200.84375,
+        "right": 941,
+        "bottom": 730.15625,
+        "left": 0
+      },
+      "phase": "first-settle-to-blue-canvas-rebet"
+    },
+    {
+      "time_ms": 1791918943160,
+      "visibility": "visible",
+      "focused": true,
+      "rebet": [
+        {
+          "state": "Disabled",
+          "display": "flex",
+          "visibility": "hidden",
+          "opacity": "1",
+          "rect": {
+            "x": 328.453125,
+            "y": 644.40625,
+            "width": 136.859375,
+            "height": 35.28125,
+            "top": 644.40625,
+            "right": 465.3125,
+            "bottom": 679.6875,
+            "left": 328.453125
+          }
+        }
+      ],
+      "wallet": "\u2066\u2066$\u2069999.50\u2069",
+      "footer": "TOTAL BET",
+      "canvas": {
+        "x": 0,
+        "y": 200.84375,
+        "width": 941,
+        "height": 529.3125,
+        "top": 200.84375,
+        "right": 941,
+        "bottom": 730.15625,
+        "left": 0
+      },
+      "phase": "first-settle-to-blue-canvas-rebet"
+    },
+    {
+      "time_ms": 1791918944370,
+      "visibility": "visible",
+      "focused": true,
+      "rebet": [
+        {
+          "state": "Disabled",
+          "display": "flex",
+          "visibility": "hidden",
+          "opacity": "1",
+          "rect": {
+            "x": 328.453125,
+            "y": 644.40625,
+            "width": 136.859375,
+            "height": 35.28125,
+            "top": 644.40625,
+            "right": 465.3125,
+            "bottom": 679.6875,
+            "left": 328.453125
+          }
+        }
+      ],
+      "wallet": "\u2066\u2066$\u2069999.50\u2069",
+      "footer": "TOTAL BET",
+      "canvas": {
+        "x": 0,
+        "y": 200.84375,
+        "width": 941,
+        "height": 529.3125,
+        "top": 200.84375,
+        "right": 941,
+        "bottom": 730.15625,
+        "left": 0
+      },
+      "phase": "first-settle-to-blue-canvas-rebet"
+    },
+    {
+      "time_ms": 1791918950419,
+      "visibility": "visible",
+      "focused": true,
+      "rebet": [
+        {
+          "state": "Disabled",
+          "display": "flex",
+          "visibility": "hidden",
+          "opacity": "1",
+          "rect": {
+            "x": 328.453125,
+            "y": 644.40625,
+            "width": 136.859375,
+            "height": 35.28125,
+            "top": 644.40625,
+            "right": 465.3125,
+            "bottom": 679.6875,
+            "left": 328.453125
+          }
+        }
+      ],
+      "wallet": "\u2066\u2066$\u2069999\u2069",
+      "footer": "TOTAL BET",
+      "canvas": {
+        "x": 0,
+        "y": 200.84375,
+        "width": 941,
+        "height": 529.3125,
+        "top": 200.84375,
+        "right": 941,
+        "bottom": 730.15625,
+        "left": 0
+      },
+      "phase": "repeat-settle-to-blue-canvas-rebet"
+    },
+    {
+      "time_ms": 1791918951544,
+      "visibility": "visible",
+      "focused": true,
+      "rebet": [
+        {
+          "state": "Disabled",
+          "display": "flex",
+          "visibility": "hidden",
+          "opacity": "1",
+          "rect": {
+            "x": 328.453125,
+            "y": 644.40625,
+            "width": 136.859375,
+            "height": 35.28125,
+            "top": 644.40625,
+            "right": 465.3125,
+            "bottom": 679.6875,
+            "left": 328.453125
+          }
+        }
+      ],
+      "wallet": "\u2066\u2066$\u2069999\u2069",
+      "footer": "TOTAL BET",
+      "canvas": {
+        "x": 0,
+        "y": 200.84375,
+        "width": 941,
+        "height": 529.3125,
+        "top": 200.84375,
+        "right": 941,
+        "bottom": 730.15625,
+        "left": 0
+      },
+      "phase": "repeat-settle-to-blue-canvas-rebet"
+    },
+    {
+      "time_ms": 1791918953034,
+      "visibility": "visible",
+      "focused": true,
+      "rebet": [
+        {
+          "state": "Disabled",
+          "display": "flex",
+          "visibility": "hidden",
+          "opacity": "1",
+          "rect": {
+            "x": 328.453125,
+            "y": 644.40625,
+            "width": 136.859375,
+            "height": 35.28125,
+            "top": 644.40625,
+            "right": 465.3125,
+            "bottom": 679.6875,
+            "left": 328.453125
+          }
+        }
+      ],
+      "wallet": "\u2066\u2066$\u2069999\u2069",
+      "footer": "TOTAL BET",
+      "canvas": {
+        "x": 0,
+        "y": 200.84375,
+        "width": 941,
+        "height": 529.3125,
+        "top": 200.84375,
+        "right": 941,
+        "bottom": 730.15625,
+        "left": 0
+      },
+      "phase": "repeat-settle-to-blue-canvas-rebet"
+    },
+    {
+      "time_ms": 1791918954424,
+      "visibility": "visible",
+      "focused": true,
+      "rebet": [
+        {
+          "state": "Disabled",
+          "display": "flex",
+          "visibility": "hidden",
+          "opacity": "1",
+          "rect": {
+            "x": 328.453125,
+            "y": 644.40625,
+            "width": 136.859375,
+            "height": 35.28125,
+            "top": 644.40625,
+            "right": 465.3125,
+            "bottom": 679.6875,
+            "left": 328.453125
+          }
+        }
+      ],
+      "wallet": "\u2066\u2066$\u2069999\u2069",
+      "footer": "TOTAL BET",
+      "canvas": {
+        "x": 0,
+        "y": 200.84375,
+        "width": 941,
+        "height": 529.3125,
+        "top": 200.84375,
+        "right": 941,
+        "bottom": 730.15625,
+        "left": 0
+      },
+      "phase": "repeat-settle-to-blue-canvas-rebet"
+    },
+    {
+      "time_ms": 1791918955776,
+      "visibility": "visible",
+      "focused": true,
+      "rebet": [
+        {
+          "state": "Default",
+          "display": "flex",
+          "visibility": "visible",
+          "opacity": "1",
+          "rect": {
+            "x": 328.453125,
+            "y": 644.40625,
+            "width": 136.859375,
+            "height": 35.28125,
+            "top": 644.40625,
+            "right": 465.3125,
+            "bottom": 679.6875,
+            "left": 328.453125
+          }
+        }
+      ],
+      "wallet": "\u2066\u2066$\u2069999\u2069",
+      "footer": "TOTAL BET",
+      "canvas": {
+        "x": 0,
+        "y": 200.84375,
+        "width": 941,
+        "height": 529.3125,
+        "top": 200.84375,
+        "right": 941,
+        "bottom": 730.15625,
+        "left": 0
+      },
+      "phase": "repeat-settle-to-blue-canvas-rebet"
+    },
+    {
+      "time_ms": 1791918957118,
+      "visibility": "visible",
+      "focused": true,
+      "rebet": [
+        {
+          "state": "Default",
+          "display": "flex",
+          "visibility": "visible",
+          "opacity": "1",
+          "rect": {
+            "x": 328.453125,
+            "y": 644.40625,
+            "width": 136.859375,
+            "height": 35.28125,
+            "top": 644.40625,
+            "right": 465.3125,
+            "bottom": 679.6875,
+            "left": 328.453125
+          }
+        }
+      ],
+      "wallet": "\u2066\u2066$\u2069999\u2069",
+      "footer": "TOTAL BET",
+      "canvas": {
+        "x": 0,
+        "y": 200.84375,
+        "width": 941,
+        "height": 529.3125,
+        "top": 200.84375,
+        "right": 941,
+        "bottom": 730.15625,
+        "left": 0
+      },
+      "phase": "repeat-settle-to-blue-canvas-rebet"
+    },
+    {
+      "time_ms": 1791918958578,
+      "visibility": "visible",
+      "focused": true,
+      "rebet": [
+        {
+          "state": "Disabled",
+          "display": "flex",
+          "visibility": "visible",
+          "opacity": "1",
+          "rect": {
+            "x": 328.453125,
+            "y": 644.40625,
+            "width": 136.859375,
+            "height": 35.28125,
+            "top": 644.40625,
+            "right": 465.3125,
+            "bottom": 679.6875,
+            "left": 328.453125
+          }
+        }
+      ],
+      "wallet": "\u2066\u2066$\u2069999\u2069",
+      "footer": "TOTAL BET",
+      "canvas": {
+        "x": 0,
+        "y": 200.84375,
+        "width": 941,
+        "height": 529.3125,
+        "top": 200.84375,
+        "right": 941,
+        "bottom": 730.15625,
+        "left": 0
+      },
+      "phase": "repeat-settle-to-blue-canvas-rebet"
+    },
+    {
+      "time_ms": 1791918959761,
+      "visibility": "visible",
+      "focused": true,
+      "rebet": [
+        {
+          "state": "Disabled",
+          "display": "flex",
+          "visibility": "hidden",
+          "opacity": "1",
+          "rect": {
+            "x": 328.453125,
+            "y": 644.40625,
+            "width": 136.859375,
+            "height": 35.28125,
+            "top": 644.40625,
+            "right": 465.3125,
+            "bottom": 679.6875,
+            "left": 328.453125
+          }
+        }
+      ],
+      "wallet": "\u2066\u2066$\u2069999\u2069",
+      "footer": "TOTAL BET",
+      "canvas": {
+        "x": 0,
+        "y": 200.84375,
+        "width": 941,
+        "height": 529.3125,
+        "top": 200.84375,
+        "right": 941,
+        "bottom": 730.15625,
+        "left": 0
+      },
+      "phase": "repeat-settle-to-blue-canvas-rebet"
+    },
+    {
+      "time_ms": 1791918960611,
+      "visibility": "visible",
+      "focused": true,
+      "rebet": [
+        {
+          "state": "Disabled",
+          "display": "flex",
+          "visibility": "hidden",
+          "opacity": "1",
+          "rect": {
+            "x": 328.453125,
+            "y": 644.40625,
+            "width": 136.859375,
+            "height": 35.28125,
+            "top": 644.40625,
+            "right": 465.3125,
+            "bottom": 679.6875,
+            "left": 328.453125
+          }
+        }
+      ],
+      "wallet": "\u2066\u2066$\u2069999\u2069",
+      "footer": "TOTAL BET",
+      "canvas": {
+        "x": 0,
+        "y": 200.84375,
+        "width": 941,
+        "height": 529.3125,
+        "top": 200.84375,
+        "right": 941,
+        "bottom": 730.15625,
+        "left": 0
+      },
+      "phase": "repeat-settle-to-blue-canvas-rebet"
+    },
+    {
+      "time_ms": 1791918961757,
+      "visibility": "visible",
+      "focused": true,
+      "rebet": [
+        {
+          "state": "Disabled",
+          "display": "flex",
+          "visibility": "hidden",
+          "opacity": "1",
+          "rect": {
+            "x": 328.453125,
+            "y": 644.40625,
+            "width": 136.859375,
+            "height": 35.28125,
+            "top": 644.40625,
+            "right": 465.3125,
+            "bottom": 679.6875,
+            "left": 328.453125
+          }
+        }
+      ],
+      "wallet": "\u2066\u2066$\u2069999\u2069",
+      "footer": "TOTAL BET",
+      "canvas": {
+        "x": 0,
+        "y": 200.84375,
+        "width": 941,
+        "height": 529.3125,
+        "top": 200.84375,
+        "right": 941,
+        "bottom": 730.15625,
+        "left": 0
+      },
+      "phase": "repeat-settle-to-blue-canvas-rebet"
+    },
+    {
+      "time_ms": 1791918963586,
+      "visibility": "visible",
+      "focused": true,
+      "rebet": [
+        {
+          "state": "Disabled",
+          "display": "flex",
+          "visibility": "hidden",
+          "opacity": "1",
+          "rect": {
+            "x": 328.453125,
+            "y": 644.40625,
+            "width": 136.859375,
+            "height": 35.28125,
+            "top": 644.40625,
+            "right": 465.3125,
+            "bottom": 679.6875,
+            "left": 328.453125
+          }
+        }
+      ],
+      "wallet": "\u2066\u2066$\u2069999\u2069",
+      "footer": "TOTAL BET",
+      "canvas": {
+        "x": 0,
+        "y": 200.84375,
+        "width": 941,
+        "height": 529.3125,
+        "top": 200.84375,
+        "right": 941,
+        "bottom": 730.15625,
+        "left": 0
+      },
+      "phase": "repeat-ready-stability"
+    },
+    {
+      "time_ms": 1791918963837,
+      "visibility": "visible",
+      "focused": true,
+      "rebet": [
+        {
+          "state": "Disabled",
+          "display": "flex",
+          "visibility": "hidden",
+          "opacity": "1",
+          "rect": {
+            "x": 328.453125,
+            "y": 644.40625,
+            "width": 136.859375,
+            "height": 35.28125,
+            "top": 644.40625,
+            "right": 465.3125,
+            "bottom": 679.6875,
+            "left": 328.453125
+          }
+        }
+      ],
+      "wallet": "\u2066\u2066$\u2069999\u2069",
+      "footer": "TOTAL BET",
+      "canvas": {
+        "x": 0,
+        "y": 200.84375,
+        "width": 941,
+        "height": 529.3125,
+        "top": 200.84375,
+        "right": 941,
+        "bottom": 730.15625,
+        "left": 0
+      },
+      "phase": "repeat-ready-stability"
+    },
+    {
+      "time_ms": 1791918964090,
+      "visibility": "visible",
+      "focused": true,
+      "rebet": [
+        {
+          "state": "Disabled",
+          "display": "flex",
+          "visibility": "hidden",
+          "opacity": "1",
+          "rect": {
+            "x": 328.453125,
+            "y": 644.40625,
+            "width": 136.859375,
+            "height": 35.28125,
+            "top": 644.40625,
+            "right": 465.3125,
+            "bottom": 679.6875,
+            "left": 328.453125
+          }
+        }
+      ],
+      "wallet": "\u2066\u2066$\u2069999\u2069",
+      "footer": "TOTAL BET",
+      "canvas": {
+        "x": 0,
+        "y": 200.84375,
+        "width": 941,
+        "height": 529.3125,
+        "top": 200.84375,
+        "right": 941,
+        "bottom": 730.15625,
+        "left": 0
+      },
+      "phase": "repeat-ready-stability"
+    },
+    {
+      "time_ms": 1791918964342,
+      "visibility": "visible",
+      "focused": true,
+      "rebet": [
+        {
+          "state": "Disabled",
+          "display": "flex",
+          "visibility": "hidden",
+          "opacity": "1",
+          "rect": {
+            "x": 328.453125,
+            "y": 644.40625,
+            "width": 136.859375,
+            "height": 35.28125,
+            "top": 644.40625,
+            "right": 465.3125,
+            "bottom": 679.6875,
+            "left": 328.453125
+          }
+        }
+      ],
+      "wallet": "\u2066\u2066$\u2069999\u2069",
+      "footer": "TOTAL BET",
+      "canvas": {
+        "x": 0,
+        "y": 200.84375,
+        "width": 941,
+        "height": 529.3125,
+        "top": 200.84375,
+        "right": 941,
+        "bottom": 730.15625,
+        "left": 0
+      },
+      "phase": "repeat-ready-stability"
+    },
+    {
+      "time_ms": 1791918964602,
+      "visibility": "visible",
+      "focused": true,
+      "rebet": [
+        {
+          "state": "Disabled",
+          "display": "flex",
+          "visibility": "hidden",
+          "opacity": "1",
+          "rect": {
+            "x": 328.453125,
+            "y": 644.40625,
+            "width": 136.859375,
+            "height": 35.28125,
+            "top": 644.40625,
+            "right": 465.3125,
+            "bottom": 679.6875,
+            "left": 328.453125
+          }
+        }
+      ],
+      "wallet": "\u2066\u2066$\u2069999\u2069",
+      "footer": "TOTAL BET",
+      "canvas": {
+        "x": 0,
+        "y": 200.84375,
+        "width": 941,
+        "height": 529.3125,
+        "top": 200.84375,
+        "right": 941,
+        "bottom": 730.15625,
+        "left": 0
+      },
+      "phase": "repeat-ready-stability"
+    },
+    {
+      "time_ms": 1791918964856,
+      "visibility": "visible",
+      "focused": true,
+      "rebet": [
+        {
+          "state": "Disabled",
+          "display": "flex",
+          "visibility": "hidden",
+          "opacity": "1",
+          "rect": {
+            "x": 328.453125,
+            "y": 644.40625,
+            "width": 136.859375,
+            "height": 35.28125,
+            "top": 644.40625,
+            "right": 465.3125,
+            "bottom": 679.6875,
+            "left": 328.453125
+          }
+        }
+      ],
+      "wallet": "\u2066\u2066$\u2069999\u2069",
+      "footer": "TOTAL BET",
+      "canvas": {
+        "x": 0,
+        "y": 200.84375,
+        "width": 941,
+        "height": 529.3125,
+        "top": 200.84375,
+        "right": 941,
+        "bottom": 730.15625,
+        "left": 0
+      },
+      "phase": "repeat-ready-stability"
+    },
+    {
+      "time_ms": 1791918965109,
+      "visibility": "visible",
+      "focused": true,
+      "rebet": [
+        {
+          "state": "Disabled",
+          "display": "flex",
+          "visibility": "hidden",
+          "opacity": "1",
+          "rect": {
+            "x": 328.453125,
+            "y": 644.40625,
+            "width": 136.859375,
+            "height": 35.28125,
+            "top": 644.40625,
+            "right": 465.3125,
+            "bottom": 679.6875,
+            "left": 328.453125
+          }
+        }
+      ],
+      "wallet": "\u2066\u2066$\u2069999\u2069",
+      "footer": "TOTAL BET",
+      "canvas": {
+        "x": 0,
+        "y": 200.84375,
+        "width": 941,
+        "height": 529.3125,
+        "top": 200.84375,
+        "right": 941,
+        "bottom": 730.15625,
+        "left": 0
+      },
+      "phase": "repeat-ready-stability"
+    },
+    {
+      "time_ms": 1791918965362,
+      "visibility": "visible",
+      "focused": true,
+      "rebet": [
+        {
+          "state": "Disabled",
+          "display": "flex",
+          "visibility": "hidden",
+          "opacity": "1",
+          "rect": {
+            "x": 328.453125,
+            "y": 644.40625,
+            "width": 136.859375,
+            "height": 35.28125,
+            "top": 644.40625,
+            "right": 465.3125,
+            "bottom": 679.6875,
+            "left": 328.453125
+          }
+        }
+      ],
+      "wallet": "\u2066\u2066$\u2069999\u2069",
+      "footer": "TOTAL BET",
+      "canvas": {
+        "x": 0,
+        "y": 200.84375,
+        "width": 941,
+        "height": 529.3125,
+        "top": 200.84375,
+        "right": 941,
+        "bottom": 730.15625,
+        "left": 0
+      },
+      "phase": "repeat-ready-stability"
+    },
+    {
+      "time_ms": 1791918965615,
+      "visibility": "visible",
+      "focused": true,
+      "rebet": [
+        {
+          "state": "Disabled",
+          "display": "flex",
+          "visibility": "hidden",
+          "opacity": "1",
+          "rect": {
+            "x": 328.453125,
+            "y": 644.40625,
+            "width": 136.859375,
+            "height": 35.28125,
+            "top": 644.40625,
+            "right": 465.3125,
+            "bottom": 679.6875,
+            "left": 328.453125
+          }
+        }
+      ],
+      "wallet": "\u2066\u2066$\u2069999\u2069",
+      "footer": "TOTAL BET",
+      "canvas": {
+        "x": 0,
+        "y": 200.84375,
+        "width": 941,
+        "height": 529.3125,
+        "top": 200.84375,
+        "right": 941,
+        "bottom": 730.15625,
+        "left": 0
+      },
+      "phase": "repeat-ready-stability"
+    },
+    {
+      "time_ms": 1791918965868,
+      "visibility": "visible",
+      "focused": true,
+      "rebet": [
+        {
+          "state": "Disabled",
+          "display": "flex",
+          "visibility": "hidden",
+          "opacity": "1",
+          "rect": {
+            "x": 328.453125,
+            "y": 644.40625,
+            "width": 136.859375,
+            "height": 35.28125,
+            "top": 644.40625,
+            "right": 465.3125,
+            "bottom": 679.6875,
+            "left": 328.453125
+          }
+        }
+      ],
+      "wallet": "\u2066\u2066$\u2069999\u2069",
+      "footer": "TOTAL BET",
+      "canvas": {
+        "x": 0,
+        "y": 200.84375,
+        "width": 941,
+        "height": 529.3125,
+        "top": 200.84375,
+        "right": 941,
+        "bottom": 730.15625,
+        "left": 0
+      },
+      "phase": "repeat-ready-stability"
+    },
+    {
+      "time_ms": 1791918966119,
+      "visibility": "visible",
+      "focused": true,
+      "rebet": [
+        {
+          "state": "Disabled",
+          "display": "flex",
+          "visibility": "hidden",
+          "opacity": "1",
+          "rect": {
+            "x": 328.453125,
+            "y": 644.40625,
+            "width": 136.859375,
+            "height": 35.28125,
+            "top": 644.40625,
+            "right": 465.3125,
+            "bottom": 679.6875,
+            "left": 328.453125
+          }
+        }
+      ],
+      "wallet": "\u2066\u2066$\u2069999\u2069",
+      "footer": "TOTAL BET",
+      "canvas": {
+        "x": 0,
+        "y": 200.84375,
+        "width": 941,
+        "height": 529.3125,
+        "top": 200.84375,
+        "right": 941,
+        "bottom": 730.15625,
+        "left": 0
+      },
+      "phase": "repeat-ready-stability"
+    },
+    {
+      "time_ms": 1791918966372,
+      "visibility": "visible",
+      "focused": true,
+      "rebet": [
+        {
+          "state": "Disabled",
+          "display": "flex",
+          "visibility": "hidden",
+          "opacity": "1",
+          "rect": {
+            "x": 328.453125,
+            "y": 644.40625,
+            "width": 136.859375,
+            "height": 35.28125,
+            "top": 644.40625,
+            "right": 465.3125,
+            "bottom": 679.6875,
+            "left": 328.453125
+          }
+        }
+      ],
+      "wallet": "\u2066\u2066$\u2069999\u2069",
+      "footer": "TOTAL BET",
+      "canvas": {
+        "x": 0,
+        "y": 200.84375,
+        "width": 941,
+        "height": 529.3125,
+        "top": 200.84375,
+        "right": 941,
+        "bottom": 730.15625,
+        "left": 0
+      },
+      "phase": "repeat-ready-stability"
+    }
+  ],
+  "actions": [
+    {
+      "kind": "external-scene-readiness",
+      "file": "scene-probes/000.png",
+      "box": {
+        "x": 0,
+        "y": 245.84375,
+        "width": 941,
+        "height": 529.3125
+      },
+      "close_palette_ring": true,
+      "classified_pixels": 195,
+      "criterion": "Selected ten-cent chip ring; external current-scene screenshot only",
+      "time_ms": 1791918927302
+    },
+    {
+      "kind": "native-root-mouse",
+      "intended": "Intentional racetrack Neighbours17, default two each side; five10c straight targets expected",
+      "scene": "Current American canvas scene; fresh actual canvas locator boundingBox in root coordinates",
+      "relative": [
+        0.5,
+        0.3
+      ],
+      "canvas_local": {
+        "x": 0,
+        "y": 200.84375,
+        "width": 941,
+        "height": 529.3125,
+        "top": 200.84375,
+        "right": 941,
+        "bottom": 730.15625,
+        "left": 0
+      },
+      "canvas_root": {
+        "x": 0,
+        "y": 245.84375,
+        "width": 941,
+        "height": 529.3125
+      },
+      "xy": [
+        470.5,
+        404.6375
+      ],
+      "time_ms": 1791918927914
+    },
+    {
+      "kind": "validated-bundle-debit",
+      "target": "Neighbours17 with two each side",
+      "expected_members": [
+        5,
+        17,
+        20,
+        22,
+        32
+      ],
+      "each_stake_cents": 10,
+      "total_stake_cents": 50,
+      "balance_before_cents": 100000,
+      "balance_after_cents": 99950,
+      "time_ms": 1791918928209
+    },
+    {
+      "kind": "external-spin-readiness",
+      "file": "scene-probes/001.png",
+      "box": {
+        "x": 0,
+        "y": 245.84375,
+        "width": 941,
+        "height": 529.3125
+      },
+      "control_found": true,
+      "mode": "spin",
+      "criterion": "Largest bounded green Spin or blue Rebet pixel component in current canvas lower-right; externally inspect PNG, no page mutation",
+      "colored_pixels": 2184,
+      "center_root": [
+        807.9478021978022,
+        697.4308608058608
+      ],
+      "center_fraction": [
+        0.8586055283717345,
+        0.8531578430622001
+      ],
+      "bounds_root": [
+        780,
+        667,
+        839,
+        731
+      ],
+      "spin_green": true,
+      "time_ms": 1791918929998
+    },
+    {
+      "kind": "native-root-mouse",
+      "intended": "Ordinary green SPIN control at current table",
+      "scene": "Current American canvas scene; fresh actual canvas locator boundingBox in root coordinates",
+      "relative": [
+        0.865,
+        0.856
+      ],
+      "canvas_local": {
+        "x": 0,
+        "y": 200.84375,
+        "width": 941,
+        "height": 529.3125,
+        "top": 200.84375,
+        "right": 941,
+        "bottom": 730.15625,
+        "left": 0
+      },
+      "canvas_root": {
+        "x": 0,
+        "y": 245.84375,
+        "width": 941,
+        "height": 529.3125
+      },
+      "xy": [
+        813.965,
+        698.93525
+      ],
+      "time_ms": 1791918930020
+    },
+    {
+      "kind": "external-control-readiness",
+      "mode": "rebet",
+      "file": "scene-probes/002.png",
+      "box": {
+        "x": 0,
+        "y": 245.84375,
+        "width": 941,
+        "height": 529.3125
+      },
+      "control_found": false,
+      "criterion": "Largest bounded green Spin or blue Rebet pixel component in current canvas lower-right; externally inspect PNG, no page mutation",
+      "spin_green": false,
+      "time_ms": 1791918933013
+    },
+    {
+      "kind": "external-control-readiness",
+      "mode": "rebet",
+      "file": "scene-probes/003.png",
+      "box": {
+        "x": 0,
+        "y": 245.84375,
+        "width": 941,
+        "height": 529.3125
+      },
+      "control_found": false,
+      "criterion": "Largest bounded green Spin or blue Rebet pixel component in current canvas lower-right; externally inspect PNG, no page mutation",
+      "spin_green": false,
+      "time_ms": 1791918934079
+    },
+    {
+      "kind": "external-control-readiness",
+      "mode": "rebet",
+      "file": "scene-probes/004.png",
+      "box": {
+        "x": 0,
+        "y": 245.84375,
+        "width": 941,
+        "height": 529.3125
+      },
+      "control_found": false,
+      "criterion": "Largest bounded green Spin or blue Rebet pixel component in current canvas lower-right; externally inspect PNG, no page mutation",
+      "spin_green": false,
+      "time_ms": 1791918935216
+    },
+    {
+      "kind": "external-control-readiness",
+      "mode": "rebet",
+      "file": "scene-probes/005.png",
+      "box": {
+        "x": 0,
+        "y": 245.84375,
+        "width": 941,
+        "height": 529.3125
+      },
+      "control_found": false,
+      "criterion": "Largest bounded green Spin or blue Rebet pixel component in current canvas lower-right; externally inspect PNG, no page mutation",
+      "spin_green": false,
+      "time_ms": 1791918936328
+    },
+    {
+      "kind": "external-control-readiness",
+      "mode": "rebet",
+      "file": "scene-probes/006.png",
+      "box": {
+        "x": 0,
+        "y": 245.84375,
+        "width": 941,
+        "height": 529.3125
+      },
+      "control_found": false,
+      "criterion": "Largest bounded green Spin or blue Rebet pixel component in current canvas lower-right; externally inspect PNG, no page mutation",
+      "spin_green": false,
+      "time_ms": 1791918937406
+    },
+    {
+      "kind": "external-control-readiness",
+      "mode": "rebet",
+      "file": "scene-probes/007.png",
+      "box": {
+        "x": 0,
+        "y": 245.84375,
+        "width": 941,
+        "height": 529.3125
+      },
+      "control_found": false,
+      "criterion": "Largest bounded green Spin or blue Rebet pixel component in current canvas lower-right; externally inspect PNG, no page mutation",
+      "spin_green": false,
+      "time_ms": 1791918938578
+    },
+    {
+      "kind": "external-control-readiness",
+      "mode": "rebet",
+      "file": "scene-probes/008.png",
+      "box": {
+        "x": 0,
+        "y": 245.84375,
+        "width": 941,
+        "height": 529.3125
+      },
+      "control_found": false,
+      "criterion": "Largest bounded green Spin or blue Rebet pixel component in current canvas lower-right; externally inspect PNG, no page mutation",
+      "spin_green": false,
+      "time_ms": 1791918939842
+    },
+    {
+      "kind": "external-control-readiness",
+      "mode": "rebet",
+      "file": "scene-probes/009.png",
+      "box": {
+        "x": 0,
+        "y": 245.84375,
+        "width": 941,
+        "height": 529.3125
+      },
+      "control_found": false,
+      "criterion": "Largest bounded green Spin or blue Rebet pixel component in current canvas lower-right; externally inspect PNG, no page mutation",
+      "spin_green": false,
+      "time_ms": 1791918941024
+    },
+    {
+      "kind": "external-control-readiness",
+      "mode": "rebet",
+      "file": "scene-probes/010.png",
+      "box": {
+        "x": 0,
+        "y": 245.84375,
+        "width": 941,
+        "height": 529.3125
+      },
+      "control_found": false,
+      "criterion": "Largest bounded green Spin or blue Rebet pixel component in current canvas lower-right; externally inspect PNG, no page mutation",
+      "spin_green": false,
+      "time_ms": 1791918941914
+    },
+    {
+      "kind": "external-control-readiness",
+      "mode": "rebet",
+      "file": "scene-probes/011.png",
+      "box": {
+        "x": 0,
+        "y": 245.84375,
+        "width": 941,
+        "height": 529.3125
+      },
+      "control_found": false,
+      "criterion": "Largest bounded green Spin or blue Rebet pixel component in current canvas lower-right; externally inspect PNG, no page mutation",
+      "spin_green": false,
+      "time_ms": 1791918943040
+    },
+    {
+      "kind": "external-control-readiness",
+      "mode": "rebet",
+      "file": "scene-probes/012.png",
+      "box": {
+        "x": 0,
+        "y": 245.84375,
+        "width": 941,
+        "height": 529.3125
+      },
+      "control_found": true,
+      "criterion": "Largest bounded green Spin or blue Rebet pixel component in current canvas lower-right; externally inspect PNG, no page mutation",
+      "colored_pixels": 1745,
+      "center_root": [
+        817.389111747851,
+        698.7994269340974
+      ],
+      "center_fraction": [
+        0.8686388010072805,
+        0.855743397206938
+      ],
+      "bounds_root": [
+        790,
+        672,
+        843,
+        729
+      ],
+      "spin_green": false,
+      "time_ms": 1791918944244
+    },
+    {
+      "kind": "external-control-readiness",
+      "mode": "rebet",
+      "file": "scene-probes/013.png",
+      "box": {
+        "x": 0,
+        "y": 245.84375,
+        "width": 941,
+        "height": 529.3125
+      },
+      "control_found": true,
+      "criterion": "Largest bounded green Spin or blue Rebet pixel component in current canvas lower-right; externally inspect PNG, no page mutation",
+      "colored_pixels": 1911,
+      "center_root": [
+        814.6739926739926,
+        699.1214024071166
+      ],
+      "center_fraction": [
+        0.8657534459872398,
+        0.856351687154784
+      ],
+      "bounds_root": [
+        780,
+        672,
+        843,
+        729
+      ],
+      "spin_green": false,
+      "time_ms": 1791918945424
+    },
+    {
+      "kind": "native-root-mouse",
+      "intended": "Actual blue canvas REBET; restore previous five straight wagers",
+      "scene": "Current American canvas scene; fresh actual canvas locator boundingBox in root coordinates",
+      "relative": [
+        0.8657534459872398,
+        0.856351687154784
+      ],
+      "canvas_local": {
+        "x": 0,
+        "y": 200.84375,
+        "width": 941,
+        "height": 529.3125,
+        "top": 200.84375,
+        "right": 941,
+        "bottom": 730.15625,
+        "left": 0
+      },
+      "canvas_root": {
+        "x": 0,
+        "y": 245.84375,
+        "width": 941,
+        "height": 529.3125
+      },
+      "xy": [
+        814.6739926739926,
+        699.1214024071166
+      ],
+      "time_ms": 1791918946331
+    },
+    {
+      "kind": "validated-rebet-reservation",
+      "balance_before_cents": 99950,
+      "balance_after_cents": 99900,
+      "expected_debit_cents": 50,
+      "footer_cents": 50,
+      "time_ms": 1791918947550
+    },
+    {
+      "kind": "external-control-readiness",
+      "mode": "spin",
+      "file": "scene-probes/014.png",
+      "box": {
+        "x": 0,
+        "y": 245.84375,
+        "width": 941,
+        "height": 529.3125
+      },
+      "control_found": true,
+      "criterion": "Largest bounded green Spin or blue Rebet pixel component in current canvas lower-right; externally inspect PNG, no page mutation",
+      "colored_pixels": 2311,
+      "center_root": [
+        810.3063608827348,
+        699.3898745131977
+      ],
+      "center_fraction": [
+        0.8611119669317054,
+        0.8568588962346396
+      ],
+      "bounds_root": [
+        780,
+        669,
+        843,
+        731
+      ],
+      "spin_green": true,
+      "time_ms": 1791918948479
+    },
+    {
+      "kind": "rebet-operation-semantics",
+      "operation": "Reserve only; no PlayGame before independently readied green Spin",
+      "time_ms": 1791918948479
+    },
+    {
+      "kind": "native-root-mouse",
+      "intended": "Actual green canvas SPIN after Rebet reservation",
+      "scene": "Current American canvas scene; fresh actual canvas locator boundingBox in root coordinates",
+      "relative": [
+        0.8611119669317054,
+        0.8568588962346396
+      ],
+      "canvas_local": {
+        "x": 0,
+        "y": 200.84375,
+        "width": 941,
+        "height": 529.3125,
+        "top": 200.84375,
+        "right": 941,
+        "bottom": 730.15625,
+        "left": 0
+      },
+      "canvas_root": {
+        "x": 0,
+        "y": 245.84375,
+        "width": 941,
+        "height": 529.3125
+      },
+      "xy": [
+        810.3063608827348,
+        699.3898745131977
+      ],
+      "time_ms": 1791918948540
+    },
+    {
+      "kind": "external-control-readiness",
+      "mode": "rebet",
+      "file": "scene-probes/015.png",
+      "box": {
+        "x": 0,
+        "y": 245.84375,
+        "width": 941,
+        "height": 529.3125
+      },
+      "control_found": false,
+      "criterion": "Largest bounded green Spin or blue Rebet pixel component in current canvas lower-right; externally inspect PNG, no page mutation",
+      "spin_green": false,
+      "time_ms": 1791918951424
+    },
+    {
+      "kind": "external-control-readiness",
+      "mode": "rebet",
+      "file": "scene-probes/016.png",
+      "box": {
+        "x": 0,
+        "y": 245.84375,
+        "width": 941,
+        "height": 529.3125
+      },
+      "control_found": false,
+      "criterion": "Largest bounded green Spin or blue Rebet pixel component in current canvas lower-right; externally inspect PNG, no page mutation",
+      "spin_green": false,
+      "time_ms": 1791918952912
+    },
+    {
+      "kind": "external-control-readiness",
+      "mode": "rebet",
+      "file": "scene-probes/017.png",
+      "box": {
+        "x": 0,
+        "y": 245.84375,
+        "width": 941,
+        "height": 529.3125
+      },
+      "control_found": false,
+      "criterion": "Largest bounded green Spin or blue Rebet pixel component in current canvas lower-right; externally inspect PNG, no page mutation",
+      "spin_green": false,
+      "time_ms": 1791918954303
+    },
+    {
+      "kind": "external-control-readiness",
+      "mode": "rebet",
+      "file": "scene-probes/018.png",
+      "box": {
+        "x": 0,
+        "y": 245.84375,
+        "width": 941,
+        "height": 529.3125
+      },
+      "control_found": false,
+      "criterion": "Largest bounded green Spin or blue Rebet pixel component in current canvas lower-right; externally inspect PNG, no page mutation",
+      "spin_green": false,
+      "time_ms": 1791918955655
+    },
+    {
+      "kind": "external-control-readiness",
+      "mode": "rebet",
+      "file": "scene-probes/019.png",
+      "box": {
+        "x": 0,
+        "y": 245.84375,
+        "width": 941,
+        "height": 529.3125
+      },
+      "control_found": false,
+      "criterion": "Largest bounded green Spin or blue Rebet pixel component in current canvas lower-right; externally inspect PNG, no page mutation",
+      "spin_green": false,
+      "time_ms": 1791918956998
+    },
+    {
+      "kind": "external-control-readiness",
+      "mode": "rebet",
+      "file": "scene-probes/020.png",
+      "box": {
+        "x": 0,
+        "y": 245.84375,
+        "width": 941,
+        "height": 529.3125
+      },
+      "control_found": false,
+      "criterion": "Largest bounded green Spin or blue Rebet pixel component in current canvas lower-right; externally inspect PNG, no page mutation",
+      "spin_green": false,
+      "time_ms": 1791918958457
+    },
+    {
+      "kind": "external-control-readiness",
+      "mode": "rebet",
+      "file": "scene-probes/021.png",
+      "box": {
+        "x": 0,
+        "y": 245.84375,
+        "width": 941,
+        "height": 529.3125
+      },
+      "control_found": false,
+      "criterion": "Largest bounded green Spin or blue Rebet pixel component in current canvas lower-right; externally inspect PNG, no page mutation",
+      "spin_green": false,
+      "time_ms": 1791918959636
+    },
+    {
+      "kind": "external-control-readiness",
+      "mode": "rebet",
+      "file": "scene-probes/022.png",
+      "box": {
+        "x": 0,
+        "y": 245.84375,
+        "width": 941,
+        "height": 529.3125
+      },
+      "control_found": false,
+      "criterion": "Largest bounded green Spin or blue Rebet pixel component in current canvas lower-right; externally inspect PNG, no page mutation",
+      "spin_green": false,
+      "time_ms": 1791918960490
+    },
+    {
+      "kind": "external-control-readiness",
+      "mode": "rebet",
+      "file": "scene-probes/023.png",
+      "box": {
+        "x": 0,
+        "y": 245.84375,
+        "width": 941,
+        "height": 529.3125
+      },
+      "control_found": true,
+      "criterion": "Largest bounded green Spin or blue Rebet pixel component in current canvas lower-right; externally inspect PNG, no page mutation",
+      "colored_pixels": 1849,
+      "center_root": [
+        812.7679826933478,
+        699.8739859383451
+      ],
+      "center_fraction": [
+        0.8637279305986693,
+        0.8577735004148684
+      ],
+      "bounds_root": [
+        782,
+        671,
+        843,
+        730
+      ],
+      "spin_green": false,
+      "time_ms": 1791918961636
+    },
+    {
+      "kind": "external-control-readiness",
+      "mode": "rebet",
+      "file": "scene-probes/024.png",
+      "box": {
+        "x": 0,
+        "y": 245.84375,
+        "width": 941,
+        "height": 529.3125
+      },
+      "control_found": true,
+      "criterion": "Largest bounded green Spin or blue Rebet pixel component in current canvas lower-right; externally inspect PNG, no page mutation",
+      "colored_pixels": 1885,
+      "center_root": [
+        811.4127320954907,
+        699.7575596816976
+      ],
+      "center_fraction": [
+        0.8622877067964833,
+        0.85755354291028
+      ],
+      "bounds_root": [
+        780,
+        671,
+        843,
+        729
+      ],
+      "spin_green": false,
+      "time_ms": 1791918962712
+    }
+  ],
+  "frames": [
+    {
+      "file": "frames/00000.jpg",
+      "timestamp": 1791918916.068389,
+      "received_ms": 1791918916080,
+      "sha256": "9e88d3d209b3a73bc6fe8fbe7e7cbe8b5e24a5f28d9851cf5d0aecd2e80d205f"
+    },
+    {
+      "file": "frames/00001.jpg",
+      "timestamp": 1791918916.576924,
+      "received_ms": 1791918916591,
+      "sha256": "0d0db3d0ffc6ed916548a4941dadf2e3bf7a288622ca169407f3402d78f69c1a"
+    },
+    {
+      "file": "frames/00002.jpg",
+      "timestamp": 1791918916.819822,
+      "received_ms": 1791918916835,
+      "sha256": "ce1265576daa09000854a9f8a382d545b495b14d1029a71789010bfb8c88a1c5"
+    },
+    {
+      "file": "frames/00003.jpg",
+      "timestamp": 1791918916.936648,
+      "received_ms": 1791918916941,
+      "sha256": "4c068fb41ea066e337a20f279af51d2127a5f08a83f89d6fc9863debb7245ffa"
+    },
+    {
+      "file": "frames/00004.jpg",
+      "timestamp": 1791918916.975146,
+      "received_ms": 1791918916979,
+      "sha256": "0c57e283ec19636081cc033fd39ad6d75275feb491faff1964de93ae7c6727c1"
+    },
+    {
+      "file": "frames/00005.jpg",
+      "timestamp": 1791918916.999707,
+      "received_ms": 1791918917003,
+      "sha256": "7d3b7cf487dabcc106c460968fcddc289bd65fd16f2a7756bb5492a426f970f5"
+    },
+    {
+      "file": "frames/00006.jpg",
+      "timestamp": 1791918917.030641,
+      "received_ms": 1791918917035,
+      "sha256": "d1c15aa2cd0cda73aaed36a31ed247f18a48e50e8dd4933e72610eeb76f18a7d"
+    },
+    {
+      "file": "frames/00007.jpg",
+      "timestamp": 1791918917.06306,
+      "received_ms": 1791918917067,
+      "sha256": "b87dea4bfcb5d6965344918e4ddb7b58e93a8068f854e0b057157da9a8c90f04"
+    },
+    {
+      "file": "frames/00008.jpg",
+      "timestamp": 1791918917.096935,
+      "received_ms": 1791918917101,
+      "sha256": "6249f2bbea7909e713fc87401beb7b3d686c9f0808958bae6085607108f99363"
+    },
+    {
+      "file": "frames/00009.jpg",
+      "timestamp": 1791918917.130473,
+      "received_ms": 1791918917135,
+      "sha256": "181be3ebb8b4aa160ebe189140f8e67e0d487f09e3b1ca02edf942b84c9fcc55"
+    },
+    {
+      "file": "frames/00010.jpg",
+      "timestamp": 1791918917.163717,
+      "received_ms": 1791918917168,
+      "sha256": "fda6a30e6bc42c5deee7e6638926698975e8b0e688cccf623932338d962acd4e"
+    },
+    {
+      "file": "frames/00011.jpg",
+      "timestamp": 1791918917.198133,
+      "received_ms": 1791918917202,
+      "sha256": "9609aa3baa4206b4dd5f0680cd6b1921ccb507e0b5a29643e24773b59ca2c2c9"
+    },
+    {
+      "file": "frames/00012.jpg",
+      "timestamp": 1791918917.231202,
+      "received_ms": 1791918917235,
+      "sha256": "fd0da62e6932e8ac12a197da7154e0c73f9abd7de63225a0dee7ba012b598d66"
+    },
+    {
+      "file": "frames/00013.jpg",
+      "timestamp": 1791918917.263739,
+      "received_ms": 1791918917267,
+      "sha256": "7697d27db3f45782615ca21ad7efbf159598c57ba5f34d7b1a47fe8ebe8b11c5"
+    },
+    {
+      "file": "frames/00014.jpg",
+      "timestamp": 1791918917.29726,
+      "received_ms": 1791918917301,
+      "sha256": "0d7a22aa30cce12b48a331be5558ff459835315f0a854e0984912ae951c6a637"
+    },
+    {
+      "file": "frames/00015.jpg",
+      "timestamp": 1791918917.330134,
+      "received_ms": 1791918917334,
+      "sha256": "3c1a6082eb5943feb1d67013c1e9ba6488f6fe3e354910856a3d62cf6edf7415"
+    },
+    {
+      "file": "frames/00016.jpg",
+      "timestamp": 1791918917.363094,
+      "received_ms": 1791918917366,
+      "sha256": "4efbfcd13321e3f9e688d16c4ce112648f565aa54c49956e7410eb013b899387"
+    },
+    {
+      "file": "frames/00017.jpg",
+      "timestamp": 1791918917.397203,
+      "received_ms": 1791918917401,
+      "sha256": "b2accf905ad9aafc4c228acdade680a2b5e386468d1f9e6c95236f54a1e9d6b9"
+    },
+    {
+      "file": "frames/00018.jpg",
+      "timestamp": 1791918917.43033,
+      "received_ms": 1791918917434,
+      "sha256": "d2b89c5c0d5e05ee310b626e6879eaacb7a7955af241916c05c456cd6104cd8d"
+    },
+    {
+      "file": "frames/00019.jpg",
+      "timestamp": 1791918917.463389,
+      "received_ms": 1791918917467,
+      "sha256": "3e6e8c7c1fcc9d90716072d4e21ab52bd1894e648d1b3fa5463daecaeaea64c0"
+    },
+    {
+      "file": "frames/00020.jpg",
+      "timestamp": 1791918917.497309,
+      "received_ms": 1791918917501,
+      "sha256": "da6936c92bd5cfedcffc11649a1e4ba91be589ac34b8f13dcf60dc65914f2e3c"
+    },
+    {
+      "file": "frames/00021.jpg",
+      "timestamp": 1791918917.530736,
+      "received_ms": 1791918917534,
+      "sha256": "03a3d62e21a23f1fde21c0ce6e92b7fa972a0314b29fced4874d5a8edd5e57d1"
+    },
+    {
+      "file": "frames/00022.jpg",
+      "timestamp": 1791918917.563396,
+      "received_ms": 1791918917567,
+      "sha256": "4f77742d1b52bb203e3d4128b4870b218b12a07515838570aaedd46c31b8d1fd"
+    },
+    {
+      "file": "frames/00023.jpg",
+      "timestamp": 1791918918.39603,
+      "received_ms": 1791918918404,
+      "sha256": "3070ba75b14504f1f97f409b9ca9e1d8bd45b053fb18c99f705ac1be659968d0"
+    },
+    {
+      "file": "frames/00024.jpg",
+      "timestamp": 1791918918.481333,
+      "received_ms": 1791918918490,
+      "sha256": "3070ba75b14504f1f97f409b9ca9e1d8bd45b053fb18c99f705ac1be659968d0"
+    },
+    {
+      "file": "frames/00025.jpg",
+      "timestamp": 1791918918.510321,
+      "received_ms": 1791918918515,
+      "sha256": "3070ba75b14504f1f97f409b9ca9e1d8bd45b053fb18c99f705ac1be659968d0"
+    },
+    {
+      "file": "frames/00026.jpg",
+      "timestamp": 1791918918.652157,
+      "received_ms": 1791918918739,
+      "sha256": "3070ba75b14504f1f97f409b9ca9e1d8bd45b053fb18c99f705ac1be659968d0"
+    },
+    {
+      "file": "frames/00027.jpg",
+      "timestamp": 1791918918.916333,
+      "received_ms": 1791918918925,
+      "sha256": "3070ba75b14504f1f97f409b9ca9e1d8bd45b053fb18c99f705ac1be659968d0"
+    },
+    {
+      "file": "frames/00028.jpg",
+      "timestamp": 1791918919.139311,
+      "received_ms": 1791918919145,
+      "sha256": "64561f0523a4393f7a58d47579d77836ec6eb00ed3c8fa5749aea096381f5589"
+    },
+    {
+      "file": "frames/00029.jpg",
+      "timestamp": 1791918919.164583,
+      "received_ms": 1791918919170,
+      "sha256": "a3d8fc66544df39543fd07c07140e6f96219c6fcad2c7aed55768c44ef809b75"
+    },
+    {
+      "file": "frames/00030.jpg",
+      "timestamp": 1791918919.180583,
+      "received_ms": 1791918919185,
+      "sha256": "5ad4992c41646da5db9961c01f34fb289681698015847039b337515523129655"
+    },
+    {
+      "file": "frames/00031.jpg",
+      "timestamp": 1791918919.213453,
+      "received_ms": 1791918919218,
+      "sha256": "73ab6668978205483b87fa654cea6cd048efd05930cbb909068c17297fef33ca"
+    },
+    {
+      "file": "frames/00032.jpg",
+      "timestamp": 1791918919.246672,
+      "received_ms": 1791918919251,
+      "sha256": "071cc1ab6785595a999b3ef1b4a27158bef536c67435668217db0d74145f0e17"
+    },
+    {
+      "file": "frames/00033.jpg",
+      "timestamp": 1791918919.280065,
+      "received_ms": 1791918919285,
+      "sha256": "a35cb9ad984bcd5518d23c4f6c29cd8cd192ec15307e082b6f7d4d3f204f5af8"
+    },
+    {
+      "file": "frames/00034.jpg",
+      "timestamp": 1791918919.313882,
+      "received_ms": 1791918919321,
+      "sha256": "735a6b29220e126cdffddcff478d2e955d5edff96c21ed9b204bd8066dae0d12"
+    },
+    {
+      "file": "frames/00035.jpg",
+      "timestamp": 1791918919.363018,
+      "received_ms": 1791918919449,
+      "sha256": "36cd2aa5e91762f95a545dee926de108345378384be79fd8c5fdc1ae4bf5abc1"
+    },
+    {
+      "file": "frames/00036.jpg",
+      "timestamp": 1791918919.401147,
+      "received_ms": 1791918919449,
+      "sha256": "cb0095b78ce6497e2d4e660810b374944605bdb582dc6b9a83b9610deb526c74"
+    },
+    {
+      "file": "frames/00037.jpg",
+      "timestamp": 1791918919.434772,
+      "received_ms": 1791918919450,
+      "sha256": "844acb4759beb4fef8568455fed074de1ead0729d905fbf026b0eaf5c0fb7981"
+    },
+    {
+      "file": "frames/00038.jpg",
+      "timestamp": 1791918919.466389,
+      "received_ms": 1791918919473,
+      "sha256": "e8c81d0cd2824626a536bd9953a5baacf6394c12ce777c625eccacd94ce88744"
+    },
+    {
+      "file": "frames/00039.jpg",
+      "timestamp": 1791918919.50485,
+      "received_ms": 1791918919517,
+      "sha256": "50a0792eed75c34a973fa1587d55c9a598de16f4beb9e7baa3dbd1d2dca93d17"
+    },
+    {
+      "file": "frames/00040.jpg",
+      "timestamp": 1791918919.718123,
+      "received_ms": 1791918919730,
+      "sha256": "a4324edaefe9f40b9f7d26834c980a060607aa6ed14f643984f618bff9b249bd"
+    },
+    {
+      "file": "frames/00041.jpg",
+      "timestamp": 1791918919.7341,
+      "received_ms": 1791918919742,
+      "sha256": "ef367c0cfee0b0265a5a2524c3ef6c01a2458be3ca680cd739cab4ff2a3b5659"
+    },
+    {
+      "file": "frames/00042.jpg",
+      "timestamp": 1791918919.766494,
+      "received_ms": 1791918919773,
+      "sha256": "256cbfadb5069dd885e3fba435dcaffbe21a2f791f3dde23baaa09140aa91581"
+    },
+    {
+      "file": "frames/00043.jpg",
+      "timestamp": 1791918919.797722,
+      "received_ms": 1791918919805,
+      "sha256": "f45e9d2a1091c88188b6986d3b4dacac15c36b036d1746c0f0dc42c872fa6e88"
+    },
+    {
+      "file": "frames/00044.jpg",
+      "timestamp": 1791918919.840077,
+      "received_ms": 1791918919851,
+      "sha256": "2765f8438284fabf891f7646456deee966fef6c9835c5b9433224333df19195b"
+    },
+    {
+      "file": "frames/00045.jpg",
+      "timestamp": 1791918919.864364,
+      "received_ms": 1791918919874,
+      "sha256": "e326a6826856e2a15c14245031bf3989caa08ebb9813967c3102fa526cf227b2"
+    },
+    {
+      "file": "frames/00046.jpg",
+      "timestamp": 1791918919.900656,
+      "received_ms": 1791918919913,
+      "sha256": "2974860def649557067767e7c61ed71c1b94cc4240babc7db3bdb5d10b883621"
+    },
+    {
+      "file": "frames/00047.jpg",
+      "timestamp": 1791918919.930862,
+      "received_ms": 1791918919937,
+      "sha256": "be4f84b6175599b83680449834059ac409512bd9721a6dfdacff90240ccbc594"
+    },
+    {
+      "file": "frames/00048.jpg",
+      "timestamp": 1791918920.0367,
+      "received_ms": 1791918920046,
+      "sha256": "45b2ac2cd770365428d7bb78faf8ffa4630c707742d63ccbaf9807aa672bbfbb"
+    },
+    {
+      "file": "frames/00049.jpg",
+      "timestamp": 1791918920.050262,
+      "received_ms": 1791918920056,
+      "sha256": "a691ec892b77173afd7453c587a4c620cfc761cfe50a4af5afcab7b8e508d816"
+    },
+    {
+      "file": "frames/00050.jpg",
+      "timestamp": 1791918920.1447,
+      "received_ms": 1791918920154,
+      "sha256": "1556b43cc6573162dc2625ee58f08bc0bc1a8c9befdcf74f4fb1b14fa85f3002"
+    },
+    {
+      "file": "frames/00051.jpg",
+      "timestamp": 1791918920.177368,
+      "received_ms": 1791918920186,
+      "sha256": "e96674935fd7d5abf20175519c3915ca078e979d4ccee21de3e990711827d24d"
+    },
+    {
+      "file": "frames/00052.jpg",
+      "timestamp": 1791918920.204994,
+      "received_ms": 1791918920215,
+      "sha256": "7dcea856228f711fce94719d8d188e71191881a657ada6fd6103010bbe010f6e"
+    },
+    {
+      "file": "frames/00053.jpg",
+      "timestamp": 1791918920.25363,
+      "received_ms": 1791918920264,
+      "sha256": "a12734ca81a261003e08355fa14fbbed49df935bf4317fa0ef901aa34dd9cd68"
+    },
+    {
+      "file": "frames/00054.jpg",
+      "timestamp": 1791918920.28796,
+      "received_ms": 1791918920297,
+      "sha256": "2651989bedd2f8d8e37dbc39022e0216718f65d5281d4653d89b832a1602d11c"
+    },
+    {
+      "file": "frames/00055.jpg",
+      "timestamp": 1791918920.336829,
+      "received_ms": 1791918920345,
+      "sha256": "40dabe3a96935a70dc5735531a5e2408525be44783b12f9b14acbc4d4267d698"
+    },
+    {
+      "file": "frames/00056.jpg",
+      "timestamp": 1791918920.388061,
+      "received_ms": 1791918920404,
+      "sha256": "f4f5c4cf067db7f6fc9fb7867183502bbf3b5dec8ea56408349b62a16d396e73"
+    },
+    {
+      "file": "frames/00057.jpg",
+      "timestamp": 1791918920.433235,
+      "received_ms": 1791918920441,
+      "sha256": "d895577da345d60187c1bfd2c52aeb2a8fce546fa357b709622c914a588ae239"
+    },
+    {
+      "file": "frames/00058.jpg",
+      "timestamp": 1791918920.698534,
+      "received_ms": 1791918920729,
+      "sha256": "6130de309d9f5f92cab949ae933f86ff6e85526dfb806384f876a3b2b3425dc9"
+    },
+    {
+      "file": "frames/00059.jpg",
+      "timestamp": 1791918920.697325,
+      "received_ms": 1791918920733,
+      "sha256": "fe6914bacfc6cc4d6933d911ce26d2ae62ef30e9478a8f2e6a105b2b7cc0013c"
+    },
+    {
+      "file": "frames/00060.jpg",
+      "timestamp": 1791918920.713135,
+      "received_ms": 1791918920734,
+      "sha256": "dc4a84175c4223476297481b5d4b131aa7d1cfe20568e4f85682c24b9afe743c"
+    },
+    {
+      "file": "frames/00061.jpg",
+      "timestamp": 1791918920.776148,
+      "received_ms": 1791918920795,
+      "sha256": "f4f5c4cf067db7f6fc9fb7867183502bbf3b5dec8ea56408349b62a16d396e73"
+    },
+    {
+      "file": "frames/00062.jpg",
+      "timestamp": 1791918920.783603,
+      "received_ms": 1791918920796,
+      "sha256": "293a5e63d5611fb1c69ef46d09504e0f13eb6a1771428c63893a3b1c3298c41f"
+    },
+    {
+      "file": "frames/00063.jpg",
+      "timestamp": 1791918920.813564,
+      "received_ms": 1791918920821,
+      "sha256": "1e75c4bc682a57fc9a662db3537845514353b7b17d5db026b25a1ae8ed3c8063"
+    },
+    {
+      "file": "frames/00064.jpg",
+      "timestamp": 1791918920.855064,
+      "received_ms": 1791918920866,
+      "sha256": "dd520ffc8456c4b52f26b821489f1bece60334d4e079c218258d33bc12d60f70"
+    },
+    {
+      "file": "frames/00065.jpg",
+      "timestamp": 1791918920.898903,
+      "received_ms": 1791918920909,
+      "sha256": "95f1d17fd215bc7140c4015e57a5478eaccf6cc06d4affcc78414e6cfd14245e"
+    },
+    {
+      "file": "frames/00066.jpg",
+      "timestamp": 1791918921.000108,
+      "received_ms": 1791918921010,
+      "sha256": "d7a502a7ae194740c33c079866bf8a545287aae7b8aeea755c540551501ae0ec"
+    },
+    {
+      "file": "frames/00067.jpg",
+      "timestamp": 1791918921.019087,
+      "received_ms": 1791918921026,
+      "sha256": "10d88951110f2bf883e4f2064755c164abb7be53f145c0a3c68462440aa48d02"
+    },
+    {
+      "file": "frames/00068.jpg",
+      "timestamp": 1791918921.050491,
+      "received_ms": 1791918921059,
+      "sha256": "ca9e9d77504c8d4cd650400909cf8cf6dd18ac831dd15283dee28db023c8fe3b"
+    },
+    {
+      "file": "frames/00069.jpg",
+      "timestamp": 1791918921.082975,
+      "received_ms": 1791918921091,
+      "sha256": "1b1617ac2d6ddb84614e2e0243a2676ff55b934e7f85d141cdc1e8ccb60677ce"
+    },
+    {
+      "file": "frames/00070.jpg",
+      "timestamp": 1791918921.118412,
+      "received_ms": 1791918921124,
+      "sha256": "41e63fcda2ac585dd7f24ba0564751afd3781de4f4c99448a94084253cadb82e"
+    },
+    {
+      "file": "frames/00071.jpg",
+      "timestamp": 1791918921.154011,
+      "received_ms": 1791918921161,
+      "sha256": "66f0bd7068b98a43f8a3df87994aa13dd9ba2cafd651a904d738f32338094766"
+    },
+    {
+      "file": "frames/00072.jpg",
+      "timestamp": 1791918921.18032,
+      "received_ms": 1791918921187,
+      "sha256": "ce1f889d408097a93fb37ff0aca8e82aa27a5bf57d40efa0693bf8d64c079e4e"
+    },
+    {
+      "file": "frames/00073.jpg",
+      "timestamp": 1791918921.216209,
+      "received_ms": 1791918921222,
+      "sha256": "ca7fbb787dc2da9e296eb0a54ce25fc1b095bb4c6eb720da97e3f50bbb2a14f9"
+    },
+    {
+      "file": "frames/00074.jpg",
+      "timestamp": 1791918921.248897,
+      "received_ms": 1791918921258,
+      "sha256": "cca3f3b76354dadfd483342d73cf53bd1161f69780b336b71c9c3806848a4bd9"
+    },
+    {
+      "file": "frames/00075.jpg",
+      "timestamp": 1791918921.281479,
+      "received_ms": 1791918921288,
+      "sha256": "956d86e9cb424094150129f965ed9edf90519c8f48315d5b9b3dc34b02ddaea5"
+    },
+    {
+      "file": "frames/00076.jpg",
+      "timestamp": 1791918921.358129,
+      "received_ms": 1791918921368,
+      "sha256": "1beebcbed1efc83d23d601e286fbdeb288ff64787afb7cd060f1ce326c67de9a"
+    },
+    {
+      "file": "frames/00077.jpg",
+      "timestamp": 1791918921.405545,
+      "received_ms": 1791918921414,
+      "sha256": "0586d4abc32bb53b6d0d299baa469ba28473d8a01936fef73c3518035574079a"
+    },
+    {
+      "file": "frames/00078.jpg",
+      "timestamp": 1791918921.443712,
+      "received_ms": 1791918921455,
+      "sha256": "401da0530909851279d86f736800534d68f2be6db1430cba034f0f753cb1bfd2"
+    },
+    {
+      "file": "frames/00079.jpg",
+      "timestamp": 1791918921.483208,
+      "received_ms": 1791918921494,
+      "sha256": "ee018f3b85b4d41040551b397b3516543ee19f40172b805a45d161ab956d8000"
+    },
+    {
+      "file": "frames/00080.jpg",
+      "timestamp": 1791918921.594174,
+      "received_ms": 1791918921602,
+      "sha256": "4bbec0832994d1ed136e8035934d92e6386ebc3672f96a240c16b8e068941468"
+    },
+    {
+      "file": "frames/00081.jpg",
+      "timestamp": 1791918921.629371,
+      "received_ms": 1791918921638,
+      "sha256": "bd93cb428de67d2986c104ecd14b90948ba55a5015eb0b842a4b79eeaf144041"
+    },
+    {
+      "file": "frames/00082.jpg",
+      "timestamp": 1791918921.674213,
+      "received_ms": 1791918921681,
+      "sha256": "03850df47506036a6b247edcb9c8cae70a78c5a6064c88893689f3048e440e5d"
+    },
+    {
+      "file": "frames/00083.jpg",
+      "timestamp": 1791918921.85136,
+      "received_ms": 1791918921857,
+      "sha256": "bb91bc4547ae1ae516ac66d89d74e1c27b9c61b851786f466321bed3f33776e9"
+    },
+    {
+      "file": "frames/00084.jpg",
+      "timestamp": 1791918921.891082,
+      "received_ms": 1791918921899,
+      "sha256": "a0e4ed7580acc31d7ee98f98b8b463949f0b705eaf4a88a049a48e8002dfe388"
+    },
+    {
+      "file": "frames/00085.jpg",
+      "timestamp": 1791918921.9151,
+      "received_ms": 1791918921922,
+      "sha256": "cbc91d23cf828b7a871ee29d3dce4992ed266326fc3e2d2cd95adde51099eff9"
+    },
+    {
+      "file": "frames/00086.jpg",
+      "timestamp": 1791918921.948184,
+      "received_ms": 1791918921959,
+      "sha256": "ff0757662f3de53f01fa3c7ec5b81948ab2ec57556929ff714926908dfeaacd1"
+    },
+    {
+      "file": "frames/00087.jpg",
+      "timestamp": 1791918922.03035,
+      "received_ms": 1791918922042,
+      "sha256": "f8e3ec07af58ad873be3e5807855c4fc79f968c7f61acc486a6ea8de52c817dd"
+    },
+    {
+      "file": "frames/00088.jpg",
+      "timestamp": 1791918922.050624,
+      "received_ms": 1791918922059,
+      "sha256": "233e87a681ffb10ff7cd5bd4b35dd705a7ff03ab84e15bd90ab490c6512987cf"
+    },
+    {
+      "file": "frames/00089.jpg",
+      "timestamp": 1791918922.135575,
+      "received_ms": 1791918922142,
+      "sha256": "579cd4dac88cba5633e54f992691b09df6b728a1e8a2fe737916ceb653446cdd"
+    },
+    {
+      "file": "frames/00090.jpg",
+      "timestamp": 1791918922.189585,
+      "received_ms": 1791918922205,
+      "sha256": "bd274d44abe2335e60d942f48107710d2a24b72b25661259d9379e5709259a0e"
+    },
+    {
+      "file": "frames/00091.jpg",
+      "timestamp": 1791918922.28966,
+      "received_ms": 1791918922299,
+      "sha256": "7d72188474accc6e6a69f4b2cf5accc1cf4e99353b0986c95fa29128b6ed08e3"
+    },
+    {
+      "file": "frames/00092.jpg",
+      "timestamp": 1791918922.406228,
+      "received_ms": 1791918922417,
+      "sha256": "f24cedc1b446164d69c0cfa05902d9649c52f2c688e59f212429afc2b4f3f0a6"
+    },
+    {
+      "file": "frames/00093.jpg",
+      "timestamp": 1791918922.448086,
+      "received_ms": 1791918922457,
+      "sha256": "e0a6d5c6151b005c694b4d9b545d638ec5e52e162b70ab40b6903432011557b8"
+    },
+    {
+      "file": "frames/00094.jpg",
+      "timestamp": 1791918922.50405,
+      "received_ms": 1791918922511,
+      "sha256": "10d94e8140b6e52103442e051dbd1df0d9ce273a6ff904eb3c177e9c3ecf8ff1"
+    },
+    {
+      "file": "frames/00095.jpg",
+      "timestamp": 1791918922.525044,
+      "received_ms": 1791918922532,
+      "sha256": "86cd34778da00d21574193895338ee885725227ccd2342932ca620595b7457d0"
+    },
+    {
+      "file": "frames/00096.jpg",
+      "timestamp": 1791918922.669456,
+      "received_ms": 1791918922676,
+      "sha256": "0e708552314a1e8df00f4280735b036cc21fc8646cbf95a99e867e94f0bbf8ea"
+    },
+    {
+      "file": "frames/00097.jpg",
+      "timestamp": 1791918922.684587,
+      "received_ms": 1791918922691,
+      "sha256": "e647cfbf8eb532643d198053512e33f2e5294f36dfe4945291e8ea865273095c"
+    },
+    {
+      "file": "frames/00098.jpg",
+      "timestamp": 1791918922.721972,
+      "received_ms": 1791918922730,
+      "sha256": "129118cbe8f382b17bea17bed866de434cbb892d5227108fddca279933d60e8f"
+    },
+    {
+      "file": "frames/00099.jpg",
+      "timestamp": 1791918922.777453,
+      "received_ms": 1791918922790,
+      "sha256": "0a1f181bed6b45e67749a6330bb21c354a2c7e33d5a46c4bfb4e9f13f81954b9"
+    },
+    {
+      "file": "frames/00100.jpg",
+      "timestamp": 1791918922.800283,
+      "received_ms": 1791918922808,
+      "sha256": "e732d49b31bf1b9762952c5ea88bfe2d966f7edbef19dac8fda6716c9d364b28"
+    },
+    {
+      "file": "frames/00101.jpg",
+      "timestamp": 1791918922.832576,
+      "received_ms": 1791918922840,
+      "sha256": "52173d0b6a92d2024a8b5a14b4c994ba583ad63c796b4b2bc96c071fce7f54eb"
+    },
+    {
+      "file": "frames/00102.jpg",
+      "timestamp": 1791918922.864423,
+      "received_ms": 1791918922874,
+      "sha256": "c29ed3516a718ce8f5c0be413b7b6eb2eea0410beae3496f21df0d066e4241db"
+    },
+    {
+      "file": "frames/00103.jpg",
+      "timestamp": 1791918922.897822,
+      "received_ms": 1791918922908,
+      "sha256": "3faa3f141b9f76abf718d2edbee5127dc8c10517a0a5fef9a27d0634e12eb8c6"
+    },
+    {
+      "file": "frames/00104.jpg",
+      "timestamp": 1791918923.196953,
+      "received_ms": 1791918923208,
+      "sha256": "ee49ae4c143637d66b91014e75efd6985fc6d209f9136078944fef8accc2df1d"
+    },
+    {
+      "file": "frames/00105.jpg",
+      "timestamp": 1791918923.217877,
+      "received_ms": 1791918923228,
+      "sha256": "37b99d505bada59983b07ec437109a45c3654ab973a67a325590651ee1954652"
+    },
+    {
+      "file": "frames/00106.jpg",
+      "timestamp": 1791918923.280849,
+      "received_ms": 1791918923291,
+      "sha256": "d7b72d520129c5be09c590d451325828ff7e461f7a0c9f02b5c7f35596508631"
+    },
+    {
+      "file": "frames/00107.jpg",
+      "timestamp": 1791918923.461952,
+      "received_ms": 1791918923470,
+      "sha256": "dc1228af9dc8164acc18a8f0c0aebf669986039306753ebe574f757f44aadac8"
+    },
+    {
+      "file": "frames/00108.jpg",
+      "timestamp": 1791918923.719825,
+      "received_ms": 1791918923731,
+      "sha256": "2f2c84e06d2466f6399d5896f24a661c2f6b4fdff3e6c1a035f793f900bfcf8b"
+    },
+    {
+      "file": "frames/00109.jpg",
+      "timestamp": 1791918923.732326,
+      "received_ms": 1791918923740,
+      "sha256": "572d6b26f1dcbcf13d58bfe010491e202de1317aa4e4d091317309a9bfd00e07"
+    },
+    {
+      "file": "frames/00110.jpg",
+      "timestamp": 1791918923.765257,
+      "received_ms": 1791918923773,
+      "sha256": "a6d91e9ed2380b1788dd185a8850343bfdc0e9cdf60cd96ba20c70157c5a32ae"
+    },
+    {
+      "file": "frames/00111.jpg",
+      "timestamp": 1791918923.808344,
+      "received_ms": 1791918923820,
+      "sha256": "0de3964de6a130750c3a6e28285ae7695121dda068a128628ac01b4e119a2efc"
+    },
+    {
+      "file": "frames/00112.jpg",
+      "timestamp": 1791918923.834144,
+      "received_ms": 1791918923842,
+      "sha256": "b51aca3a1bc71a3cff180173cf0e42ecaa23fd7801f97a746592dd206ad6d41b"
+    },
+    {
+      "file": "frames/00113.jpg",
+      "timestamp": 1791918923.959283,
+      "received_ms": 1791918923970,
+      "sha256": "6259f9029567ee4259013c43e8dda13ce2b4f853652a9e9abbf123079cd66724"
+    },
+    {
+      "file": "frames/00114.jpg",
+      "timestamp": 1791918924.226755,
+      "received_ms": 1791918924236,
+      "sha256": "2b2f52f2195633bcfd1f18c7c97bb893793d841e36e788c3970082c34b6fa616"
+    },
+    {
+      "file": "frames/00115.jpg",
+      "timestamp": 1791918925.600302,
+      "received_ms": 1791918925623,
+      "sha256": "fa946c2192e3799bb535fb3aedfe42f68f4a89999f2c0eb75be3007aefb2f362"
+    },
+    {
+      "file": "frames/00116.jpg",
+      "timestamp": 1791918925.771433,
+      "received_ms": 1791918925790,
+      "sha256": "0511c9d9376447bf2d97c40e762344659a0456dc97c984a05094419d197e846a"
+    },
+    {
+      "file": "frames/00117.jpg",
+      "timestamp": 1791918925.973369,
+      "received_ms": 1791918925994,
+      "sha256": "ac5a4ad230ce084d2d3e7d6914258c43bcebeb1c73db6c173c26d3c66fdc45e0"
+    },
+    {
+      "file": "frames/00118.jpg",
+      "timestamp": 1791918926.221008,
+      "received_ms": 1791918926242,
+      "sha256": "f733379d9bbaf97c7357300fa05b4e7e54557b9706bdf83ece9f9a6ca6b7e56f"
+    },
+    {
+      "file": "frames/00119.jpg",
+      "timestamp": 1791918926.408104,
+      "received_ms": 1791918926424,
+      "sha256": "ba4981f334f49b49c92b94d41b6541a9c0acc20a78df4ad045ae0bcce9ae3793"
+    },
+    {
+      "file": "frames/00120.jpg",
+      "timestamp": 1791918926.575367,
+      "received_ms": 1791918926591,
+      "sha256": "351e4c466084aeabf1071d19410b71f9add1a93e48f1708c3217dbbe62b580c0"
+    },
+    {
+      "file": "frames/00121.jpg",
+      "timestamp": 1791918926.75016,
+      "received_ms": 1791918926767,
+      "sha256": "a15ebfe2ff56813ec8619b19d4d12adbb5950baebfa4bd51bb45384397b35701"
+    },
+    {
+      "file": "frames/00122.jpg",
+      "timestamp": 1791918927.094752,
+      "received_ms": 1791918927126,
+      "sha256": "832f60a93fd20ba9a848af8a569d5d98974a8de79e81edb4ecdc1d9bbcfcbd4d"
+    },
+    {
+      "file": "frames/00123.jpg",
+      "timestamp": 1791918927.291747,
+      "received_ms": 1791918927304,
+      "sha256": "bbcfe5efd73108a1b257a4c04e2f8a3114956a24813c774abc7f4edc9e551956"
+    },
+    {
+      "file": "frames/00124.jpg",
+      "timestamp": 1791918927.46369,
+      "received_ms": 1791918927481,
+      "sha256": "69737ce11eadb22efff51c09d681212587ebee11cc93ac274587ad83dd494b3f"
+    },
+    {
+      "file": "frames/00125.jpg",
+      "timestamp": 1791918927.800237,
+      "received_ms": 1791918927858,
+      "sha256": "9106418fc7a0ef4de9e3ca531a4a97d729cf2ef0d66bd72627c8a32a53b44681"
+    },
+    {
+      "file": "frames/00126.jpg",
+      "timestamp": 1791918927.869343,
+      "received_ms": 1791918927890,
+      "sha256": "3a7b3c77c60ecdcf6b2e127adef77c813f6535959e90adb857abfc6954457bc8"
+    },
+    {
+      "file": "frames/00127.jpg",
+      "timestamp": 1791918928.04022,
+      "received_ms": 1791918928060,
+      "sha256": "d8e124df70310226b39c0e5c0d51a339e9dc2359bb971e50d40b1861abaed0e1"
+    },
+    {
+      "file": "frames/00128.jpg",
+      "timestamp": 1791918928.220423,
+      "received_ms": 1791918928237,
+      "sha256": "8559ea3d174dfbb3848325679810225ab554907b6fcd1b3d39b58af80a4cad83"
+    },
+    {
+      "file": "frames/00129.jpg",
+      "timestamp": 1791918928.530774,
+      "received_ms": 1791918928546,
+      "sha256": "b2b7db999b3c59ab4b13c8d184f67e56d7d4d9b33623ee0db77ebe3ade59999e"
+    },
+    {
+      "file": "frames/00130.jpg",
+      "timestamp": 1791918928.616156,
+      "received_ms": 1791918928632,
+      "sha256": "c66619694b7931142b1cb40a5191904e2ef10cc0e31a87d81b1d12ed57827481"
+    },
+    {
+      "file": "frames/00131.jpg",
+      "timestamp": 1791918928.748977,
+      "received_ms": 1791918928768,
+      "sha256": "b87163bff0b0373d8376ed14cc52005c335cbda5e1b84e2fbb0e6450db783c10"
+    },
+    {
+      "file": "frames/00132.jpg",
+      "timestamp": 1791918928.955293,
+      "received_ms": 1791918929011,
+      "sha256": "92af47b561ac2b4be971d1e4a4b1633fe4d8ef391710b30c35c02ca835d13f6c"
+    },
+    {
+      "file": "frames/00133.jpg",
+      "timestamp": 1791918929.172382,
+      "received_ms": 1791918929190,
+      "sha256": "528ba46ddbdd4bc5a0b59e98ea625b4f05a2e9afa6ab24948180a4a014b2a5d6"
+    },
+    {
+      "file": "frames/00134.jpg",
+      "timestamp": 1791918929.473568,
+      "received_ms": 1791918929490,
+      "sha256": "e1ba702c5ecc2e65cb6368c38a997ee9e6963844a9923d19dcae212d6451866e"
+    },
+    {
+      "file": "frames/00135.jpg",
+      "timestamp": 1791918929.747758,
+      "received_ms": 1791918929803,
+      "sha256": "e12c070ab5b8ba6f0ba3be39ea65bc6ca307cfc89b4c9aff17d166166f198fd3"
+    },
+    {
+      "file": "frames/00136.jpg",
+      "timestamp": 1791918929.948314,
+      "received_ms": 1791918929964,
+      "sha256": "28236a817b2eef7d0edea7104b794953d3ffbffc4917e06fc9c1ee18bd375187"
+    },
+    {
+      "file": "frames/00137.jpg",
+      "timestamp": 1791918930.110522,
+      "received_ms": 1791918930128,
+      "sha256": "01adfef00fd9097180b21b131ae197f266b7fb605b854be2f67c005afad76a34"
+    },
+    {
+      "file": "frames/00138.jpg",
+      "timestamp": 1791918930.271692,
+      "received_ms": 1791918930291,
+      "sha256": "b4bb2b01113d509a334de75c154097a103b33ea52ea75963661bf79c90326f12"
+    },
+    {
+      "file": "frames/00139.jpg",
+      "timestamp": 1791918930.613131,
+      "received_ms": 1791918930629,
+      "sha256": "d6dc1754713d97c27fbc55317c7b599c5f82127f1d09563ef9f5b9c7627ff2e9"
+    },
+    {
+      "file": "frames/00140.jpg",
+      "timestamp": 1791918930.956198,
+      "received_ms": 1791918931001,
+      "sha256": "a237faa7bae9e4b6d9b833d50cbdb449b65182d2ff82c1c83dcf16311efa69a5"
+    },
+    {
+      "file": "frames/00141.jpg",
+      "timestamp": 1791918931.058976,
+      "received_ms": 1791918931074,
+      "sha256": "66c68adb12ae27b2a7f714c24e9729634ea84ff0607a23d09d3ac8022b07a4cf"
+    },
+    {
+      "file": "frames/00142.jpg",
+      "timestamp": 1791918931.335297,
+      "received_ms": 1791918931352,
+      "sha256": "29c564c2791a2e391e31db7011d3220ac80fc504d7e96c1139025040c95d89be"
+    },
+    {
+      "file": "frames/00143.jpg",
+      "timestamp": 1791918931.708855,
+      "received_ms": 1791918931772,
+      "sha256": "0c6059b8d5ce864f51bd16d0166f88ac6c09734d8fbcb927d2d60783ebe5e00c"
+    },
+    {
+      "file": "frames/00144.jpg",
+      "timestamp": 1791918931.937228,
+      "received_ms": 1791918931960,
+      "sha256": "4327201ce3e0575d928e540117c0b0bf2e2f13e72bd90cf0c79d399a01cb3fdb"
+    },
+    {
+      "file": "frames/00145.jpg",
+      "timestamp": 1791918932.382601,
+      "received_ms": 1791918932404,
+      "sha256": "e008546ddc44c7a79910fcd476f69a4ecf303b35a3d663b0aeca91be1db07925"
+    },
+    {
+      "file": "frames/00146.jpg",
+      "timestamp": 1791918932.803502,
+      "received_ms": 1791918932866,
+      "sha256": "2db8f29338e96e71e358c4f308aedd7091a7785cd8a4127173e7aca60c2aab8a"
+    },
+    {
+      "file": "frames/00147.jpg",
+      "timestamp": 1791918932.921158,
+      "received_ms": 1791918932939,
+      "sha256": "6d34b33ccc0c6af3afae4e59b18a722c4cf76539277a8f86f57698ae7588e167"
+    },
+    {
+      "file": "frames/00148.jpg",
+      "timestamp": 1791918933.141633,
+      "received_ms": 1791918933157,
+      "sha256": "63abfdd1111c8884f20bd4f428ea37fab23eb520a352be5d142a7ad99a70e95c"
+    },
+    {
+      "file": "frames/00149.jpg",
+      "timestamp": 1791918933.460888,
+      "received_ms": 1791918933478,
+      "sha256": "a2b8a7f609c69725ba5d7cba84960e19ceeef1af63e23dda9d65b9758f67b6c9"
+    },
+    {
+      "file": "frames/00150.jpg",
+      "timestamp": 1791918933.845984,
+      "received_ms": 1791918933918,
+      "sha256": "c6872747f8723fa6aa2e61ba514e2b07f5ab52f922c6fc8c2a0e5f9aa547d7c3"
+    },
+    {
+      "file": "frames/00151.jpg",
+      "timestamp": 1791918934.111794,
+      "received_ms": 1791918934131,
+      "sha256": "a847662818b1ecb2b7cb33aeee86b9327a30e738626c40273b6c96649989f36a"
+    },
+    {
+      "file": "frames/00152.jpg",
+      "timestamp": 1791918934.329004,
+      "received_ms": 1791918934350,
+      "sha256": "1a73a8c63a8582125ce0a3c86e60a8bfd61dd94b5360a1b8d2969afd37d8d9ea"
+    },
+    {
+      "file": "frames/00153.jpg",
+      "timestamp": 1791918934.739513,
+      "received_ms": 1791918934755,
+      "sha256": "b05eac10fc872a4ac8665f4312ef308bf45584a7f3968f8da21d538cad6f597d"
+    },
+    {
+      "file": "frames/00154.jpg",
+      "timestamp": 1791918935.003609,
+      "received_ms": 1791918935076,
+      "sha256": "fede998af00366443d72a22ff6654caf4e038e0c90a2002c1f30094029e76277"
+    },
+    {
+      "file": "frames/00155.jpg",
+      "timestamp": 1791918935.399219,
+      "received_ms": 1791918935420,
+      "sha256": "158b44c0e387459526197095f24f411ad9978d510ce78312852d640e67229674"
+    },
+    {
+      "file": "frames/00156.jpg",
+      "timestamp": 1791918935.713734,
+      "received_ms": 1791918935728,
+      "sha256": "37125bc87dea61fd69bfe8520e4d91c27fa9ca0c70c3957b633b5d1a11932640"
+    },
+    {
+      "file": "frames/00157.jpg",
+      "timestamp": 1791918936.119144,
+      "received_ms": 1791918936181,
+      "sha256": "e8f8b8320c0f0420fdfa4b1c6c2464ee9fb5ddd3ba5359f377a9cdb5fde81845"
+    },
+    {
+      "file": "frames/00158.jpg",
+      "timestamp": 1791918936.30299,
+      "received_ms": 1791918936322,
+      "sha256": "6fab3ff6522ab4e9092444badb41a193e688448290539a1d1dc0efa1868ab04d"
+    },
+    {
+      "file": "frames/00159.jpg",
+      "timestamp": 1791918936.527513,
+      "received_ms": 1791918936544,
+      "sha256": "463223b0e2b02fbcd01d36c97c23d6b82c10d27a28b1b6db7e9fdd11ea95e04e"
+    },
+    {
+      "file": "frames/00160.jpg",
+      "timestamp": 1791918936.842616,
+      "received_ms": 1791918936862,
+      "sha256": "bebc4f6509f1c0a560e3fee37e2e8f0bb959d04911263154ea29ad92bead689b"
+    },
+    {
+      "file": "frames/00161.jpg",
+      "timestamp": 1791918937.177018,
+      "received_ms": 1791918937243,
+      "sha256": "4359fc690360579730e5062a94ad5e2ba958be72e033c2c73c092a7855a36dc4"
+    },
+    {
+      "file": "frames/00162.jpg",
+      "timestamp": 1791918937.533819,
+      "received_ms": 1791918937553,
+      "sha256": "f9a17cfa51cfc632199926852606a63713869539672d7f494f7ebd22fcb6e6ed"
+    },
+    {
+      "file": "frames/00163.jpg",
+      "timestamp": 1791918937.883981,
+      "received_ms": 1791918937905,
+      "sha256": "8d1f82be6ecb14a166df4fe5cffa5eea3dbeb75e3aa255909a7cfdcd5c0c4c3b"
+    },
+    {
+      "file": "frames/00164.jpg",
+      "timestamp": 1791918938.011066,
+      "received_ms": 1791918938027,
+      "sha256": "eafa52d52e43ec552b00865f7fab22bee41b705bba71106fc4b5c3e40981779c"
+    },
+    {
+      "file": "frames/00165.jpg",
+      "timestamp": 1791918938.355085,
+      "received_ms": 1791918938404,
+      "sha256": "be0ebfea4d0beb3ab3fcc9157490175140fe171286d90514e8b4439c1b9797dc"
+    },
+    {
+      "file": "frames/00166.jpg",
+      "timestamp": 1791918938.771789,
+      "received_ms": 1791918938791,
+      "sha256": "6bcb6e6f7e2aa077136483303faa4c7704b2a469137c462dc48b6d5622d9c7ff"
+    },
+    {
+      "file": "frames/00167.jpg",
+      "timestamp": 1791918939.209589,
+      "received_ms": 1791918939231,
+      "sha256": "e72b67fb512662795b4f20d2dd4ebed3c89ab54fab85502d78edef7fc2c55356"
+    },
+    {
+      "file": "frames/00168.jpg",
+      "timestamp": 1791918939.635556,
+      "received_ms": 1791918939700,
+      "sha256": "f54f037c52373439e9b837ac78f83801e57b41cc9686c2ac8c8c96d27f8cf5d8"
+    },
+    {
+      "file": "frames/00169.jpg",
+      "timestamp": 1791918939.853672,
+      "received_ms": 1791918939877,
+      "sha256": "699d07fb9e4d29fce97808e8c7d7215c1aa36754c1312d1016f0c8c97ecce34d"
+    },
+    {
+      "file": "frames/00170.jpg",
+      "timestamp": 1791918940.077356,
+      "received_ms": 1791918940095,
+      "sha256": "94f008e8500e62920331a072a1df8053e521256a8b82a3f076c280775433f5b7"
+    },
+    {
+      "file": "frames/00171.jpg",
+      "timestamp": 1791918940.486117,
+      "received_ms": 1791918940505,
+      "sha256": "4f58f01659f168737065d655ba0e68a3ecb155a8cfc9366a98f31b60873124b3"
+    },
+    {
+      "file": "frames/00172.jpg",
+      "timestamp": 1791918940.816551,
+      "received_ms": 1791918940877,
+      "sha256": "bbb5ed5d17f5d68278bdd37aea5104b36e1d0d579928b3610f1c7ab9958d37a1"
+    },
+    {
+      "file": "frames/00173.jpg",
+      "timestamp": 1791918941.166451,
+      "received_ms": 1791918941188,
+      "sha256": "91ba7db936d218bc9ace6b4b71d4303c463f6cd39c07f26fea35f1e3ef6ad499"
+    },
+    {
+      "file": "frames/00174.jpg",
+      "timestamp": 1791918941.379141,
+      "received_ms": 1791918941398,
+      "sha256": "60f6466e7dc05975829f162ff8aa15a89e412411ddb396c62f5ac45b889615d4"
+    },
+    {
+      "file": "frames/00175.jpg",
+      "timestamp": 1791918941.672997,
+      "received_ms": 1791918941728,
+      "sha256": "a0a69fe8dfdbe1770304e15fcc9d38a49869650e9c7a7750ad008748ba139db6"
+    },
+    {
+      "file": "frames/00176.jpg",
+      "timestamp": 1791918941.886543,
+      "received_ms": 1791918941905,
+      "sha256": "ec4af8816a36ea08fe08795a1ef356d4af1824391cff8a86a1e98bdac61b5a92"
+    },
+    {
+      "file": "frames/00177.jpg",
+      "timestamp": 1791918942.087311,
+      "received_ms": 1791918942106,
+      "sha256": "132bd802e3652f06e665513b05202e3e8bbeb6e062ae0e2d2beeaa50c73ee5d3"
+    },
+    {
+      "file": "frames/00178.jpg",
+      "timestamp": 1791918942.392864,
+      "received_ms": 1791918942412,
+      "sha256": "f5845b139684a1dc4cb3a19b3bb33b52ffa477c2f94eaf65f7134a37d6b696e5"
+    },
+    {
+      "file": "frames/00179.jpg",
+      "timestamp": 1791918942.818873,
+      "received_ms": 1791918942880,
+      "sha256": "03b011d562321e95767642a35d00ea568be49e40589a89fd01b72bc4ecc8aaea"
+    },
+    {
+      "file": "frames/00180.jpg",
+      "timestamp": 1791918943.026374,
+      "received_ms": 1791918943050,
+      "sha256": "647f352ce88594972b570643412bac7c6d649cc3444a680fd526c2d2135c3cf8"
+    },
+    {
+      "file": "frames/00181.jpg",
+      "timestamp": 1791918943.232131,
+      "received_ms": 1791918943252,
+      "sha256": "4fa5db9011fdd2c6d2defec3a9d24468462930e1ea1cc0f635dcef154b013f6d"
+    },
+    {
+      "file": "frames/00182.jpg",
+      "timestamp": 1791918943.612686,
+      "received_ms": 1791918943635,
+      "sha256": "caee723d2d751ae3c4b497286c8842086ef0f42e8fffc65a4ac7cf9ada5bd08d"
+    },
+    {
+      "file": "frames/00183.jpg",
+      "timestamp": 1791918943.99623,
+      "received_ms": 1791918944064,
+      "sha256": "2651180d67977c0915e7943b2a3be1a8d201e8b98b65c3b326ebd361d394ae0e"
+    },
+    {
+      "file": "frames/00184.jpg",
+      "timestamp": 1791918944.212572,
+      "received_ms": 1791918944235,
+      "sha256": "412cdf8526777f17d0dfbb4a7cf25190a362814aee69a0a0bbd87b30f344468b"
+    },
+    {
+      "file": "frames/00185.jpg",
+      "timestamp": 1791918944.420731,
+      "received_ms": 1791918944441,
+      "sha256": "b884e2225d2afc7ea991bad939fdfe8eede4676e039c0dfb11cb6c98cdbed750"
+    },
+    {
+      "file": "frames/00186.jpg",
+      "timestamp": 1791918944.715208,
+      "received_ms": 1791918944733,
+      "sha256": "c606ffe7d4f9b39fd162e4e21c673e936d86b3ee4e2c25ef4dfa8ae4ac93d686"
+    },
+    {
+      "file": "frames/00187.jpg",
+      "timestamp": 1791918944.920936,
+      "received_ms": 1791918945215,
+      "sha256": "6d40ef57dfe57b5cfa0a7f85ee51a8d29bc2b383fe28d50bce984a037797a516"
+    },
+    {
+      "file": "frames/00188.jpg",
+      "timestamp": 1791918945.329884,
+      "received_ms": 1791918945350,
+      "sha256": "e37733cd73895b8786d49e0ba15835587b1f74ffb16fbe772afcea2e85a5410c"
+    },
+    {
+      "file": "frames/00189.jpg",
+      "timestamp": 1791918945.54247,
+      "received_ms": 1791918945569,
+      "sha256": "de0836cd7325a0c0a64436e34719a3e5aa9b05140cbd034d5c2113f409a07621"
+    },
+    {
+      "file": "frames/00190.jpg",
+      "timestamp": 1791918945.93383,
+      "received_ms": 1791918945953,
+      "sha256": "c7dd41ae22dce9d5739b1ccd4558ee77fe83b542026c5c6414770c8cecc8f0d8"
+    },
+    {
+      "file": "frames/00191.jpg",
+      "timestamp": 1791918946.204685,
+      "received_ms": 1791918946259,
+      "sha256": "5617bcead97f5b3815e4c956f24bf24cf1f687cd6ffc15b73ae3b858149b09e3"
+    },
+    {
+      "file": "frames/00192.jpg",
+      "timestamp": 1791918946.447573,
+      "received_ms": 1791918946466,
+      "sha256": "22e058d4a4883de2f5b4d9fc1b9b51e27c259192050b32c101882934699dec2d"
+    },
+    {
+      "file": "frames/00193.jpg",
+      "timestamp": 1791918946.647445,
+      "received_ms": 1791918946669,
+      "sha256": "e48126bb638de94bb9f3af98a7f9b0a90f6399dd16151c5a53a093bf54c4c4a1"
+    },
+    {
+      "file": "frames/00194.jpg",
+      "timestamp": 1791918947.049582,
+      "received_ms": 1791918947072,
+      "sha256": "87f31da97994988514abbfc7620bc996d0b61a2b86cd81a0c8cdf9862b2fd11c"
+    },
+    {
+      "file": "frames/00195.jpg",
+      "timestamp": 1791918947.481721,
+      "received_ms": 1791918947547,
+      "sha256": "b604dbd2554835da0b3edbab3721621911d0554a75cfe38331323c46fa794f53"
+    },
+    {
+      "file": "frames/00196.jpg",
+      "timestamp": 1791918947.662572,
+      "received_ms": 1791918947681,
+      "sha256": "244b49eed805c8cc6966493b86f1c502f056b8f6c378d727eb853a9fd372f9c1"
+    },
+    {
+      "file": "frames/00197.jpg",
+      "timestamp": 1791918947.860033,
+      "received_ms": 1791918947877,
+      "sha256": "fb309bdfbf0c7c8deb5fb32c4ea901058263c9d33364601ccf2ca997eeddc8f4"
+    },
+    {
+      "file": "frames/00198.jpg",
+      "timestamp": 1791918948.182585,
+      "received_ms": 1791918948250,
+      "sha256": "de931132a3525ec95d37ab3d87dbb591e40b52fdc6b3c16cbb12681b8d3022fe"
+    },
+    {
+      "file": "frames/00199.jpg",
+      "timestamp": 1791918948.46822,
+      "received_ms": 1791918948489,
+      "sha256": "8c58968b9ebcdf1e4744b9e313ba35b9489093093fd5dee15b45e88948d22b6a"
+    },
+    {
+      "file": "frames/00200.jpg",
+      "timestamp": 1791918948.697242,
+      "received_ms": 1791918948718,
+      "sha256": "4792f2c66828089bc14fb483fb6ea7ad5572b30199ed4357c70457e43918b6fa"
+    },
+    {
+      "file": "frames/00201.jpg",
+      "timestamp": 1791918948.91249,
+      "received_ms": 1791918948932,
+      "sha256": "fce7511bb9a2c6b3aaa9bff527c4ac80877ddb6ac98cb574fb406206da9581be"
+    },
+    {
+      "file": "frames/00202.jpg",
+      "timestamp": 1791918949.214523,
+      "received_ms": 1791918949233,
+      "sha256": "3f531b09767566929ef049fca4749779484156fafc4aaf7349ea7f3e5b560ff5"
+    },
+    {
+      "file": "frames/00203.jpg",
+      "timestamp": 1791918949.546732,
+      "received_ms": 1791918949608,
+      "sha256": "fdc00aeaeafd6c3353fcc4ba65cb3fee09ba3138fe2857fd867c7e332ad05dd5"
+    },
+    {
+      "file": "frames/00204.jpg",
+      "timestamp": 1791918949.843742,
+      "received_ms": 1791918949860,
+      "sha256": "b1f47ef50c61e6e433f844c5d4c03dafec3c32297ca7772d575a372c8b89a107"
+    },
+    {
+      "file": "frames/00205.jpg",
+      "timestamp": 1791918950.06564,
+      "received_ms": 1791918950083,
+      "sha256": "3e668325303d4a9f12e95e14c756aae55d73082696f3b44f998dfaa2df9ffff7"
+    },
+    {
+      "file": "frames/00206.jpg",
+      "timestamp": 1791918950.343233,
+      "received_ms": 1791918950409,
+      "sha256": "726b99bde2cdcc2dbe03277d5b9c506bee68447720456f7f4e79e93fdc88d5b9"
+    },
+    {
+      "file": "frames/00207.jpg",
+      "timestamp": 1791918950.688951,
+      "received_ms": 1791918950718,
+      "sha256": "bd9bb60f0810375a750d16738e13410c96dcbbbb59e9a9b6196a88c40d0d6bb2"
+    },
+    {
+      "file": "frames/00208.jpg",
+      "timestamp": 1791918951.207252,
+      "received_ms": 1791918951267,
+      "sha256": "31d70aea2c1205eb345d1573005bfea3b4988d131bc5aa08e71dd9981fac8b94"
+    },
+    {
+      "file": "frames/00209.jpg",
+      "timestamp": 1791918951.471342,
+      "received_ms": 1791918951492,
+      "sha256": "5b8a542585cf3927ef06e865fae207e372f450009eb1a2b33472654811c7b0a8"
+    },
+    {
+      "file": "frames/00210.jpg",
+      "timestamp": 1791918951.732572,
+      "received_ms": 1791918951752,
+      "sha256": "c783c7c2428de28fc7f534c6ba1679b0600bd077860e275efebbbd4ef775633a"
+    },
+    {
+      "file": "frames/00211.jpg",
+      "timestamp": 1791918952.229876,
+      "received_ms": 1791918952250,
+      "sha256": "ec3bdef96845c3f90962c2f4ed32d9e03b12d21e3db8d2b5a53834b660e55906"
+    },
+    {
+      "file": "frames/00212.jpg",
+      "timestamp": 1791918952.652193,
+      "received_ms": 1791918952714,
+      "sha256": "36b0b3ddb9782f1993e525023f1da18b07f2d1ce91e64f423821307266a572be"
+    },
+    {
+      "file": "frames/00213.jpg",
+      "timestamp": 1791918952.910307,
+      "received_ms": 1791918952927,
+      "sha256": "bf99b2340387fde0ada5fda2f4f45b52f75946bd26923d8655fdd63958b69525"
+    },
+    {
+      "file": "frames/00214.jpg",
+      "timestamp": 1791918953.179471,
+      "received_ms": 1791918953199,
+      "sha256": "1b8959e40201d18b6f90f3559cf4f86f9ec4259f715f3e4619f841a8cca18323"
+    },
+    {
+      "file": "frames/00215.jpg",
+      "timestamp": 1791918953.672958,
+      "received_ms": 1791918953694,
+      "sha256": "9e3b847aac6e3af921984ef8f00de390991835b61755dca602a60b1185aee57c"
+    },
+    {
+      "file": "frames/00216.jpg",
+      "timestamp": 1791918954.033839,
+      "received_ms": 1791918954119,
+      "sha256": "47ac59362469b56860e9d454815a3383293be5aed21e4618a3b174d4d02ed29f"
+    },
+    {
+      "file": "frames/00217.jpg",
+      "timestamp": 1791918954.331756,
+      "received_ms": 1791918954356,
+      "sha256": "b414b4a405a93d135db9c55cde44691dc7412bb0c154c1e40348f91438781f56"
+    },
+    {
+      "file": "frames/00218.jpg",
+      "timestamp": 1791918954.599736,
+      "received_ms": 1791918954619,
+      "sha256": "2d1a4216c0f1095259bf30afa30694132fcdc9021fb36ad8bda3ffb630fe2ffd"
+    },
+    {
+      "file": "frames/00219.jpg",
+      "timestamp": 1791918955.096156,
+      "received_ms": 1791918955121,
+      "sha256": "d72425f87f7023c51d03c1454a2db69d61afd75ffe878159adcf6c39a013fe56"
+    },
+    {
+      "file": "frames/00220.jpg",
+      "timestamp": 1791918955.392603,
+      "received_ms": 1791918955477,
+      "sha256": "d2afcc85a2b504b40279088bc6ad125ba490b7440971a63c19e456fcdcc1c012"
+    },
+    {
+      "file": "frames/00221.jpg",
+      "timestamp": 1791918955.67208,
+      "received_ms": 1791918955693,
+      "sha256": "e18fe92c2c78c234ce1fccc0956a28fc4773f848ee8c6b3adee18bca45e85ceb"
+    },
+    {
+      "file": "frames/00222.jpg",
+      "timestamp": 1791918956.087255,
+      "received_ms": 1791918956107,
+      "sha256": "3fb661ca4b0865b3b6834ba778aa3fd2a175a14fdd13103d675032ceab1a88ab"
+    },
+    {
+      "file": "frames/00223.jpg",
+      "timestamp": 1791918956.351644,
+      "received_ms": 1791918956372,
+      "sha256": "63871b633a474ed9863e6417e0672b6c7d84e73960b81aeb993021ff61b858e7"
+    },
+    {
+      "file": "frames/00224.jpg",
+      "timestamp": 1791918956.740738,
+      "received_ms": 1791918956826,
+      "sha256": "718881e2937e55d12a837812d1a98aa0879d5d134df43b8549e0dfe13d96efe1"
+    },
+    {
+      "file": "frames/00225.jpg",
+      "timestamp": 1791918956.90464,
+      "received_ms": 1791918956934,
+      "sha256": "0c31c0e179bb9f0100d56f1ac30dd3920f78a50932691304fb14c8956b7f48cd"
+    },
+    {
+      "file": "frames/00226.jpg",
+      "timestamp": 1791918957.192178,
+      "received_ms": 1791918957220,
+      "sha256": "48caa4d8073f7b41ead4f228ff3eb3f454f7d99c376e970369334c91cf0945d9"
+    },
+    {
+      "file": "frames/00227.jpg",
+      "timestamp": 1791918957.696925,
+      "received_ms": 1791918957719,
+      "sha256": "ae61d24ebfbdd40bca445ffc8fbe41a563d99aa8d676799cffe9366bdb866f85"
+    },
+    {
+      "file": "frames/00228.jpg",
+      "timestamp": 1791918958.15957,
+      "received_ms": 1791918958242,
+      "sha256": "147bee5a1fe0e10a0419cb8fe603b72bdfaa0df2c632f35bcedabe8857e3f2d7"
+    },
+    {
+      "file": "frames/00229.jpg",
+      "timestamp": 1791918958.354212,
+      "received_ms": 1791918958374,
+      "sha256": "9fb1653a4b5c9e483a1fc2fc19ae2047165bca3371ffe4491524dec3d6bfb052"
+    },
+    {
+      "file": "frames/00230.jpg",
+      "timestamp": 1791918958.618247,
+      "received_ms": 1791918958645,
+      "sha256": "273ab9207fecb7e5d62c7a49d44dfc853d805d2b8e5b3e95760e0da1fcebd604"
+    },
+    {
+      "file": "frames/00231.jpg",
+      "timestamp": 1791918958.998405,
+      "received_ms": 1791918959020,
+      "sha256": "4472465aa549e880c35113fc8d941157afca7651b417462d2aaad33ea1c8cdab"
+    },
+    {
+      "file": "frames/00232.jpg",
+      "timestamp": 1791918959.378465,
+      "received_ms": 1791918959437,
+      "sha256": "fe63494f7b82a8f21ab265da3bedb75ac8cf3822855b3ffde1aafb5c1177286f"
+    },
+    {
+      "file": "frames/00233.jpg",
+      "timestamp": 1791918959.534443,
+      "received_ms": 1791918959553,
+      "sha256": "e8d5af4e21e083af6620199c72819c756f7b90b8de73fd71046e59c74d649a28"
+    },
+    {
+      "file": "frames/00234.jpg",
+      "timestamp": 1791918959.74047,
+      "received_ms": 1791918959762,
+      "sha256": "4314f58a03798f7003254274f6c088ecdcf9577c63e7a3e64e755a393588de58"
+    },
+    {
+      "file": "frames/00235.jpg",
+      "timestamp": 1791918960.038084,
+      "received_ms": 1791918960054,
+      "sha256": "e6b4c46c6b15a6054b0a141f696d101f877017235d9863ee039b0fb7314868a6"
+    },
+    {
+      "file": "frames/00236.jpg",
+      "timestamp": 1791918960.27342,
+      "received_ms": 1791918960328,
+      "sha256": "441531de9694d615a73b15924853289e12cf3038795a26d311d7be30e6f2d64f"
+    },
+    {
+      "file": "frames/00237.jpg",
+      "timestamp": 1791918960.587451,
+      "received_ms": 1791918960606,
+      "sha256": "3278784f132b4691c1b84934de016986af786a944acbc32b229130b681a65565"
+    },
+    {
+      "file": "frames/00238.jpg",
+      "timestamp": 1791918960.790444,
+      "received_ms": 1791918960812,
+      "sha256": "0f65e7e0c7740c4f4590e2ba01c8f5ddb135ac114f0cc12e91e317f153c86dc7"
+    },
+    {
+      "file": "frames/00239.jpg",
+      "timestamp": 1791918961.084649,
+      "received_ms": 1791918961104,
+      "sha256": "f1459fd30663a5d088445cca4a4d093689a47e7460612fb859f2ff80e32e6fa2"
+    },
+    {
+      "file": "frames/00240.jpg",
+      "timestamp": 1791918961.388698,
+      "received_ms": 1791918961447,
+      "sha256": "920bd365af19d3f2b5ad89bba365df52d45d1340b5188d5b9cc3a1d57ed75a36"
+    },
+    {
+      "file": "frames/00241.jpg",
+      "timestamp": 1791918961.591672,
+      "received_ms": 1791918961616,
+      "sha256": "c800f812972f7aac026863bf6062ed465b5501ea4cffd51c866bada83298550a"
+    },
+    {
+      "file": "frames/00242.jpg",
+      "timestamp": 1791918961.795864,
+      "received_ms": 1791918961816,
+      "sha256": "4d1fd867798ee0a925641dda91a8160a2b8df35ad7d24ca26ba6204ef30805f4"
+    },
+    {
+      "file": "frames/00243.jpg",
+      "timestamp": 1791918962.091044,
+      "received_ms": 1791918962110,
+      "sha256": "b0f140334afd22bf1f4deedde2204559dd6579deedfb928c3547c7e57dac8a66"
+    },
+    {
+      "file": "frames/00244.jpg",
+      "timestamp": 1791918962.283949,
+      "received_ms": 1791918962527,
+      "sha256": "89f888675f6fb0ca344d2f850f07eb1c484bd9be000744245d190f1d9456e748"
+    },
+    {
+      "file": "frames/00245.jpg",
+      "timestamp": 1791918962.582749,
+      "received_ms": 1791918962602,
+      "sha256": "83e331fe0f79c45125f7d79ae3e58adec6eca247117f5171b692c5598ce11121"
+    },
+    {
+      "file": "frames/00246.jpg",
+      "timestamp": 1791918962.790396,
+      "received_ms": 1791918962811,
+      "sha256": "8b2324432fd25c13b68c6ccf3144c3262a27d90cffcc107e14ef60cbfd70a203"
+    },
+    {
+      "file": "frames/00247.jpg",
+      "timestamp": 1791918963.172204,
+      "received_ms": 1791918963193,
+      "sha256": "d17e79829241fea489945681d437389651976db33dd58a5ec2cb5468e2578785"
+    },
+    {
+      "file": "frames/00248.jpg",
+      "timestamp": 1791918963.363608,
+      "received_ms": 1791918963573,
+      "sha256": "b963dd4e98d94e861df3511ac85541031fb3e6a86c7b051622e32da899ac73f5"
+    },
+    {
+      "file": "frames/00249.jpg",
+      "timestamp": 1791918963.747695,
+      "received_ms": 1791918963766,
+      "sha256": "5a8c1ab9e7100364f8d566b08d1ea8d0a18c70f182d00edb2bf8b1e5be4cda90"
+    },
+    {
+      "file": "frames/00250.jpg",
+      "timestamp": 1791918963.947925,
+      "received_ms": 1791918963966,
+      "sha256": "9147d895b4a8a383488bb070946a7c164109d560fb7a3fbb54b6f7f5e1b21dac"
+    },
+    {
+      "file": "frames/00251.jpg",
+      "timestamp": 1791918964.139129,
+      "received_ms": 1791918964156,
+      "sha256": "f36b367a3cd6efc5cdfb5498d63b56c282c99911efca804ead659246bbe91885"
+    },
+    {
+      "file": "frames/00252.jpg",
+      "timestamp": 1791918964.332759,
+      "received_ms": 1791918964350,
+      "sha256": "8d72671dbbc83f09172433c728475da1fdf9a42707ca9684294efdeb32411ef3"
+    },
+    {
+      "file": "frames/00253.jpg",
+      "timestamp": 1791918964.533055,
+      "received_ms": 1791918964552,
+      "sha256": "d8c0586e3c99082b1cc52f4658454113cc91cd865525fa92dca6ce73cfe0787c"
+    },
+    {
+      "file": "frames/00254.jpg",
+      "timestamp": 1791918964.733656,
+      "received_ms": 1791918964751,
+      "sha256": "b008fe7440252ffd3a4ebeba8dadd48f49bfc0098039d145481409810ee5a0bc"
+    },
+    {
+      "file": "frames/00255.jpg",
+      "timestamp": 1791918964.936865,
+      "received_ms": 1791918964956,
+      "sha256": "a4888a56311162377772f4edc6cfc92672904198b54851f80cf52eb730ce69e8"
+    },
+    {
+      "file": "frames/00256.jpg",
+      "timestamp": 1791918965.13329,
+      "received_ms": 1791918965151,
+      "sha256": "eae432496936ca0d76a00207cb5b59ad6a63d4f08125aa46c7135629ba157ae8"
+    },
+    {
+      "file": "frames/00257.jpg",
+      "timestamp": 1791918965.32989,
+      "received_ms": 1791918965346,
+      "sha256": "20beb0d777457475cafbcfe8b14a5bcad6be9909ff9407f6051897477f502d68"
+    },
+    {
+      "file": "frames/00258.jpg",
+      "timestamp": 1791918965.547511,
+      "received_ms": 1791918965570,
+      "sha256": "f83e3a0ddf9ed522177dd8eaabffe33e59a8cf32a2c4b798caa285ec7299af00"
+    },
+    {
+      "file": "frames/00259.jpg",
+      "timestamp": 1791918965.749221,
+      "received_ms": 1791918965769,
+      "sha256": "0cdfab88464a8ba2f4178d364701b2f828be0aa4e1c41008c6d9462e2ffc0a7b"
+    },
+    {
+      "file": "frames/00260.jpg",
+      "timestamp": 1791918965.947618,
+      "received_ms": 1791918965966,
+      "sha256": "5de1e8baa68693ebb067bf7f8c6fbe4a5bd830aca0d396b0f7bc760c365aa95d"
+    },
+    {
+      "file": "frames/00261.jpg",
+      "timestamp": 1791918966.147365,
+      "received_ms": 1791918966167,
+      "sha256": "9d10a4e6eec3642b230cfee6b16d188b817e5e8566f4c98341a6075cec773886"
+    },
+    {
+      "file": "frames/00262.jpg",
+      "timestamp": 1791918966.349601,
+      "received_ms": 1791918966369,
+      "sha256": "e34fa86d9b7e23289e37155f604e1176bc70e7dae5edf0ec31f0d3b1f5b8fcee"
+    },
+    {
+      "file": "frames/00263.jpg",
+      "timestamp": 1791918966.551068,
+      "received_ms": 1791918966570,
+      "sha256": "52be6377d7ef8997473d612a16bad5cc7af5d9be0ff240a4a561e004beebe9f7"
+    },
+    {
+      "file": "frames/00264.jpg",
+      "timestamp": 1791918966.758466,
+      "received_ms": 1791918966775,
+      "sha256": "4009a67851f01afb35b4e5f093434a5a510b8a360b5208c5e2960c1727351f25"
+    },
+    {
+      "file": "frames/00265.jpg",
+      "timestamp": 1791918967.15626,
+      "received_ms": 1791918967182,
+      "sha256": "516e31695fc120c054e3d0d558bc03dedbdd407c3524e89d252e8a96f3d91061"
+    },
+    {
+      "file": "frames/00266.jpg",
+      "timestamp": 1791918967.475171,
+      "received_ms": 1791918967503,
+      "sha256": "e9306f40d7c27e4b9f66cfad6042aaf43fd1ee94342f3d23581ca572b93fc4e7"
+    },
+    {
+      "file": "frames/00267.jpg",
+      "timestamp": 1791918967.877372,
+      "received_ms": 1791918967899,
+      "sha256": "d3cc61a028ec8441c6728e2e40afc40fa90b69e69c344a2cadb14b40ab0a84c3"
+    },
+    {
+      "file": "frames/00268.jpg",
+      "timestamp": 1791918968.313178,
+      "received_ms": 1791918968379,
+      "sha256": "a4c270adc9a61c0542becf3953662559569b36d200671478fc139a2910871eca"
+    }
+  ],
+  "sources": [
+    {
+      "url": {
+        "origin": "https://static.egcdn.com",
+        "path": "/frontend/evo/r2/js/promotions.e30f678f.js"
+      },
+      "status": 200,
+      "file": "cdn/59b2406635e793f6af8b485ff4fe9965520ec6b533b5041a114ee459f06efccf.js",
+      "bytes": 7785,
+      "sha256": "59b2406635e793f6af8b485ff4fe9965520ec6b533b5041a114ee459f06efccf",
+      "producer": "passive Network.getResponseBody"
+    },
+    {
+      "url": {
+        "origin": "https://static.egcdn.com",
+        "path": "/frontend/evo/r2/js/vendor.86bf9fe6.js"
+      },
+      "status": 200,
+      "file": "cdn/a57b74f55a170666160f3b7ae0dabebbed974a4420aeace9d5482b7690b5fd43.js",
+      "bytes": 407535,
+      "sha256": "a57b74f55a170666160f3b7ae0dabebbed974a4420aeace9d5482b7690b5fd43",
+      "producer": "passive Network.getResponseBody"
+    },
+    {
+      "url": {
+        "origin": "https://static.egcdn.com",
+        "path": "/frontend/evo/r2/js/commons.03ff498a.js"
+      },
+      "status": 200,
+      "file": "cdn/0542bf2c99ab5fd345c6ac886261f98dcbc5f05e78babbafff9b019ae05cf2a1.js",
+      "bytes": 2518167,
+      "sha256": "0542bf2c99ab5fd345c6ac886261f98dcbc5f05e78babbafff9b019ae05cf2a1",
+      "producer": "passive Network.getResponseBody"
+    },
+    {
+      "url": {
+        "origin": "https://static.egcdn.com",
+        "path": "/frontend/evo/r2/js/promotions.e30f678f.js"
+      },
+      "status": 200,
+      "file": "cdn/59b2406635e793f6af8b485ff4fe9965520ec6b533b5041a114ee459f06efccf.js",
+      "bytes": 7785,
+      "sha256": "59b2406635e793f6af8b485ff4fe9965520ec6b533b5041a114ee459f06efccf",
+      "producer": "passive Network.getResponseBody"
+    },
+    {
+      "url": {
+        "origin": "https://static.egcdn.com",
+        "path": "/frontend/evo/r2/js/vendor.86bf9fe6.js"
+      },
+      "status": 200,
+      "file": "cdn/a57b74f55a170666160f3b7ae0dabebbed974a4420aeace9d5482b7690b5fd43.js",
+      "bytes": 407535,
+      "sha256": "a57b74f55a170666160f3b7ae0dabebbed974a4420aeace9d5482b7690b5fd43",
+      "producer": "passive Network.getResponseBody"
+    },
+    {
+      "url": {
+        "origin": "https://static.egcdn.com",
+        "path": "/frontend/evo/r2/js/commons.03ff498a.js"
+      },
+      "status": 200,
+      "file": "cdn/0542bf2c99ab5fd345c6ac886261f98dcbc5f05e78babbafff9b019ae05cf2a1.js",
+      "bytes": 2518167,
+      "sha256": "0542bf2c99ab5fd345c6ac886261f98dcbc5f05e78babbafff9b019ae05cf2a1",
+      "producer": "passive Network.getResponseBody"
+    },
+    {
+      "url": {
+        "origin": "https://static.egcdn.com",
+        "path": "/frontend/sound-tech/ecas-distribution/provider.3746b8f0.js"
+      },
+      "status": 200,
+      "file": "cdn/3746b8f0ddd6ee878d1855d2ac34d49d0cd39c52f86fcad89e74bc8b22863284.js",
+      "bytes": 257415,
+      "sha256": "3746b8f0ddd6ee878d1855d2ac34d49d0cd39c52f86fcad89e74bc8b22863284",
+      "producer": "passive Network.getResponseBody"
+    },
+    {
+      "url": {
+        "origin": "https://static.egcdn.com",
+        "path": "/frontend/evo/r2/js/rngroulett.horizon.preview.a08ff2c9.js"
+      },
+      "status": 200,
+      "file": "cdn/35474f95ce7a87192a1954435b38749b613a83a3f142d0b54e7238d2314878c3.js",
+      "bytes": 1470031,
+      "sha256": "35474f95ce7a87192a1954435b38749b613a83a3f142d0b54e7238d2314878c3",
+      "producer": "passive Network.getResponseBody"
+    },
+    {
+      "url": {
+        "origin": "https://static.egcdn.com",
+        "path": "/frontend/evo/r2/js/commons.rng.632c0937.js"
+      },
+      "status": 200,
+      "file": "cdn/15044f6ee9b2f8d56db11fc868f69f76c5c340d88c4015800bb80a0ef33ac3f8.js",
+      "bytes": 2320216,
+      "sha256": "15044f6ee9b2f8d56db11fc868f69f76c5c340d88c4015800bb80a0ef33ac3f8",
+      "producer": "passive Network.getResponseBody"
+    },
+    {
+      "url": {
+        "origin": "https://static.egcdn.com",
+        "path": "/frontend/evo/r2/js/936.480733ff.js"
+      },
+      "status": 200,
+      "file": "cdn/69bb061b144a8838a6959016a026b971d65d92d6c2fd52a52682925c9081f8a2.js",
+      "bytes": 11891,
+      "sha256": "69bb061b144a8838a6959016a026b971d65d92d6c2fd52a52682925c9081f8a2",
+      "producer": "passive Network.getResponseBody"
+    },
+    {
+      "url": {
+        "origin": "https://static.egcdn.com",
+        "path": "/frontend/evo/r2/js/263.c844390d.js"
+      },
+      "status": 200,
+      "file": "cdn/c915cd15bcf5b2479ec12de816616f96cc47a98d6fbfaea00f848f49aa3fade2.js",
+      "bytes": 7520,
+      "sha256": "c915cd15bcf5b2479ec12de816616f96cc47a98d6fbfaea00f848f49aa3fade2",
+      "producer": "passive Network.getResponseBody"
+    },
+    {
+      "url": {
+        "origin": "https://static.egcdn.com",
+        "path": "/frontend/evo/r2/js/1096.4d4585d1.js"
+      },
+      "status": 200,
+      "file": "cdn/496ed07d44870b30aff48f7c3e50ff2f294053ab3f8ea71d7be6ff79a5737311.js",
+      "bytes": 25615,
+      "sha256": "496ed07d44870b30aff48f7c3e50ff2f294053ab3f8ea71d7be6ff79a5737311",
+      "producer": "passive Network.getResponseBody"
+    },
+    {
+      "url": {
+        "origin": "https://static.egcdn.com",
+        "path": "/frontend/evo/r2/js/901.8fae6cd4.js"
+      },
+      "status": 200,
+      "file": "cdn/1402e93a8f697e6785b692ee2edbc88c20af1d5184b6dc583f12445c107dbbdb.js",
+      "bytes": 113588,
+      "sha256": "1402e93a8f697e6785b692ee2edbc88c20af1d5184b6dc583f12445c107dbbdb",
+      "producer": "passive Network.getResponseBody"
+    },
+    {
+      "url": {
+        "origin": "https://static.egcdn.com",
+        "path": "/frontend/evo/r2/js/380.d0ea07a0.js"
+      },
+      "status": 200,
+      "file": "cdn/dd657dbe227ff57951ae3c627c020890c58f30305468297461f56f3f5cd26302.js",
+      "bytes": 3447,
+      "sha256": "dd657dbe227ff57951ae3c627c020890c58f30305468297461f56f3f5cd26302",
+      "producer": "passive Network.getResponseBody"
+    },
+    {
+      "url": {
+        "origin": "https://static.egcdn.com",
+        "path": "/frontend/evo/r2/js/1107.06233d82.js"
+      },
+      "status": 200,
+      "file": "cdn/ff6feda2e792c6d0c73b6b47d6b955c7a497c26589e55d017582a80ad072fffa.js",
+      "bytes": 746,
+      "sha256": "ff6feda2e792c6d0c73b6b47d6b955c7a497c26589e55d017582a80ad072fffa",
+      "producer": "passive Network.getResponseBody"
+    },
+    {
+      "url": {
+        "origin": "https://static.egcdn.com",
+        "path": "/frontend/evo/r2/js/495.944ca6a6.js"
+      },
+      "status": 200,
+      "file": "cdn/efd589d111554538af94736a63f1934ca1fb661534ca6cc006eaf7dbca918863.js",
+      "bytes": 12515,
+      "sha256": "efd589d111554538af94736a63f1934ca1fb661534ca6cc006eaf7dbca918863",
+      "producer": "passive Network.getResponseBody"
+    },
+    {
+      "url": {
+        "origin": "https://static.egcdn.com",
+        "path": "/frontend/evo/r2/js/484.ab189c7e.js"
+      },
+      "status": 200,
+      "file": "cdn/dcf06950f18076a871abbf3208db17be7b0db6260d52d8223f694cb57b2dbdfa.js",
+      "bytes": 579,
+      "sha256": "dcf06950f18076a871abbf3208db17be7b0db6260d52d8223f694cb57b2dbdfa",
+      "producer": "passive Network.getResponseBody"
+    },
+    {
+      "url": {
+        "origin": "https://static.egcdn.com",
+        "path": "/frontend/evo/r2/js/goLiveRoom.bd8c65af.js"
+      },
+      "status": 200,
+      "file": "cdn/00d2319c59284109a582e2af6d422e1630b9ee99c98796f129c59fe9d83aebf8.js",
+      "bytes": 73102,
+      "sha256": "00d2319c59284109a582e2af6d422e1630b9ee99c98796f129c59fe9d83aebf8",
+      "producer": "passive Network.getResponseBody"
+    },
+    {
+      "url": {
+        "origin": "https://static.egcdn.com",
+        "path": "/frontend/evo/r2/js/174.adf4241d.js"
+      },
+      "status": 200,
+      "file": "cdn/97fe44f0ac8f8d9c956da29cbce3f0451a9ee6904ab7d6b68d921aff23f3ab12.js",
+      "bytes": 9903,
+      "sha256": "97fe44f0ac8f8d9c956da29cbce3f0451a9ee6904ab7d6b68d921aff23f3ab12",
+      "producer": "passive Network.getResponseBody"
+    },
+    {
+      "url": {
+        "origin": "https://static.egcdn.com",
+        "path": "/frontend/evo/r2/js/182.10784a39.js"
+      },
+      "status": 200,
+      "file": "cdn/9d12635d3fb7850589d1b963422536b025d8a4eca141647e7fbf55749b3ba3ad.js",
+      "bytes": 77110,
+      "sha256": "9d12635d3fb7850589d1b963422536b025d8a4eca141647e7fbf55749b3ba3ad",
+      "producer": "passive Network.getResponseBody"
+    }
+  ],
+  "artifacts": [
+    {
+      "file": "browser.log",
+      "sha256": "055142c390e22190bfb19d25d5e42d71cebdc6e19d97feb12e898bc4e4172b90",
+      "bytes": 669
+    },
+    {
+      "file": "canvas-rebet-reserved.json",
+      "sha256": "53146f80303737cd14a483d74835662e14c6ff1f8b3f78e1203fc39d787c9121",
+      "bytes": 93040
+    },
+    {
+      "file": "canvas-rebet-reserved.png",
+      "sha256": "3f67a16def8d874a0d7cc50d2242dcc29075bcfc8591d34701b29f9457e25e72",
+      "bytes": 569420
+    },
+    {
+      "file": "close-table-ready.json",
+      "sha256": "f2a0107db4049048fe45926850e8a2a1bd4f1aebf72ef8813b1bd68b909a96b4",
+      "bytes": 91984
+    },
+    {
+      "file": "close-table-ready.png",
+      "sha256": "1a395ac8907c4b8e11c331a026904abbc5dac54f156e10425b8f5c706517a30b",
+      "bytes": 560240
+    },
+    {
+      "file": "contexts.json",
+      "sha256": "1c45b599c2683297b987b946fe2af5d5d2e7d0ccc2ee0269a4be32a5a96e623c",
+      "bytes": 4010
+    },
+    {
+      "file": "driver.log",
+      "sha256": "53aab45ab311e7abdfdd8b333e5d374f78c6bbdd83cad66d46f489f842508609",
+      "bytes": 1022
+    },
+    {
+      "file": "driver.mjs",
+      "sha256": "0909999ff2713b2c6f2850b9549e25626a98aeeede53a8a77c513a81ef859631",
+      "bytes": 20645
+    },
+    {
+      "file": "final-observed-state.json",
+      "sha256": "c1cefb9a295ccd6c6fe7f581448acd80f9b67513c698c44cc180208e3793b549",
+      "bytes": 93043
+    },
+    {
+      "file": "final-observed-state.png",
+      "sha256": "726cc9cbc699c5fbc300a3a74b29f732b82c079acb96cd6600df0dcd2c7e8f27",
+      "bytes": 562659
+    },
+    {
+      "file": "first-public-settled.json",
+      "sha256": "97a6281fde7030e5d7365c272af4bba543c660d1d6c3fc7efbd6dcd605c1e2e9",
+      "bytes": 93062
+    },
+    {
+      "file": "first-public-settled.png",
+      "sha256": "e7f3941761c031b397e255871a693e6935f1bb4bbf5cfdde7a120a1000d419c5",
+      "bytes": 563085
+    },
+    {
+      "file": "fresh-private-result.json",
+      "sha256": "a207d1d7f85a9c3523daab978c887d2f0a0f033660bbff866d1367c1bd5011c1",
+      "bytes": 91975
+    },
+    {
+      "file": "fresh-private-result.png",
+      "sha256": "2c03f3389a6b18d844275613615bf9af5bab0db61a10f0db1ff099294385f5d2",
+      "bytes": 682273
+    },
+    {
+      "file": "installed-schema-check.json",
+      "sha256": "8771225ad82cb3870b051daf235c21e8650493e72d5ecd63b07eea2fa58eed08",
+      "bytes": 531
+    },
+    {
+      "file": "journey.json",
+      "sha256": "32b86df73320e65e591aa5e1dd9acfd979006f8fd69c44786b8c6c7adc9f791f",
+      "bytes": 31861
+    },
+    {
+      "file": "network.json",
+      "sha256": "ac75eb7f630747d902ac0f6f6b4f08abbaeeb777829f89432aabb76f53149bc1",
+      "bytes": 187231
+    },
+    {
+      "file": "ordinary-entry.json",
+      "sha256": "f1cdc12264b519f592e805f4277ef9bfc5b78479779208e910c1682d2d273081",
+      "bytes": 91133
+    },
+    {
+      "file": "ordinary-entry.png",
+      "sha256": "c93a61c034a16670197912cd7617b9493c8bd83f4f4d560d2a552941556c36ea",
+      "bytes": 416375
+    },
+    {
+      "file": "ownership-before-wording-correction.json",
+      "sha256": "ee06f29d505a3cf70ae1aeba384661fecde72990e0c8e12b547a2ffb943d39f5",
+      "bytes": 1168
+    },
+    {
+      "file": "ownership.json",
+      "sha256": "cfb0f3fb1c28e36bc78c0226f6bc03f8ddb7ca5e0258f8b8f522668074e3c195",
+      "bytes": 1265
+    },
+    {
+      "file": "place-neighbours17.json",
+      "sha256": "cf0c5249febdeea3bf67241b944f880c3451e0a495d39a11204003d9cd11d583",
+      "bytes": 91967
+    },
+    {
+      "file": "place-neighbours17.png",
+      "sha256": "4d4909e21ec02b275d242e5ba9073b91a0b97fb1a9e27ee71eb644d1b38021dc",
+      "bytes": 567590
+    },
+    {
+      "file": "recording.json",
+      "sha256": "0d1547188e8683dd8e47cd01bde2053acfa77d3286ae26e84812a212d52b20f8",
+      "bytes": 89323
+    },
+    {
+      "file": "repeat-late-controls.json",
+      "sha256": "73e12be1bb9f17426ca298671a1e804add12e1b630ce25b5c6962f2a4c788a2b",
+      "bytes": 93043
+    },
+    {
+      "file": "repeat-late-controls.png",
+      "sha256": "44ee8906e8d2371c85e90028bca4272e4ca90f987f69504d42225b31a23902d5",
+      "bytes": 562882
+    },
+    {
+      "file": "repeat-private-result.json",
+      "sha256": "840d324ebd09c33426ac01bca081550f7792efdeddc4c43545c9e20f729de473",
+      "bytes": 92989
+    },
+    {
+      "file": "repeat-private-result.png",
+      "sha256": "9b946d75bcff847769571ce656e53a8a3fbba3bc0040be4388706d58819ce2bd",
+      "bytes": 691926
+    },
+    {
+      "file": "repeat-public-settled.json",
+      "sha256": "57cf0536feceba09e5b90db74f673973c392da3ad2821f63e36de3a0fe13b21f",
+      "bytes": 93043
+    },
+    {
+      "file": "repeat-public-settled.png",
+      "sha256": "c5bdafd46c7ad5c32bbbdd6436787cf79cf23cf411181a7edf44456a9a75683f",
+      "bytes": 562648
+    },
+    {
+      "file": "repeat-submitted.json",
+      "sha256": "bbba3377a6bd37c4fd6a5aff8cc8bc4db1e8f976f19463432b4e6d44ac0a04ff",
+      "bytes": 93032
+    },
+    {
+      "file": "repeat-submitted.png",
+      "sha256": "ca0c3bbc3e8b52a135354ba1817d427e275711b03fc604f953de6a5b1041801f",
+      "bytes": 579250
+    },
+    {
+      "file": "run.py",
+      "sha256": "e6e109a5f38e7d70a18d26ca02eda8e42415dd099cd3d380abc32588337f2e46",
+      "bytes": 2568
+    },
+    {
+      "file": "runner-result.json",
+      "sha256": "d8dcc4eae9ddcfe3c00008d9af78f7379c3f179110d4f87f99b0c1ed1fbc96bb",
+      "bytes": 86
+    },
+    {
+      "file": "scene-check.py",
+      "sha256": "82effad33d1d66049263fcde7e0cf5fd8de0924307ad7fb6fe3cbff3ca857e8c",
+      "bytes": 2562
+    },
+    {
+      "file": "scene-probes/000.png",
+      "sha256": "6a0968159578b2aae2b77263ac2db20f8c92ffe52bbfc894a19ac7960226838f",
+      "bytes": 557270
+    },
+    {
+      "file": "scene-probes/001.png",
+      "sha256": "500f1026ad418cc970a3714178a6bea7d96c7ecc1f0acec2b8d932a66736a2f9",
+      "bytes": 567848
+    },
+    {
+      "file": "scene-probes/002.png",
+      "sha256": "424b0668528f83ea4074f4ba15c398fd236db1f6ca50c48ca875cec46124d8c0",
+      "bytes": 722133
+    },
+    {
+      "file": "scene-probes/003.png",
+      "sha256": "cebfd162f760a602029dca67d2cb304836fe6d0ea4a51e0781ee561ae9bb5356",
+      "bytes": 722497
+    },
+    {
+      "file": "scene-probes/004.png",
+      "sha256": "e0ee5f18d302a1ec745e0f56e06a0dc62b06abe2d0a0ace951a9f8822d5f4868",
+      "bytes": 721136
+    },
+    {
+      "file": "scene-probes/005.png",
+      "sha256": "c4c05d00b978ed084d69b7e3edf993e4f528b7ac5b7789d5af14e534fdef6912",
+      "bytes": 721948
+    },
+    {
+      "file": "scene-probes/006.png",
+      "sha256": "a79b214ef87b878d3964db7125568a5402e4b569c9a7c2f1365fb9fada84ea50",
+      "bytes": 722408
+    },
+    {
+      "file": "scene-probes/007.png",
+      "sha256": "e470e0c4a3de7dd0d0f1e8ab2c56dca5ca572f1d760f7b25f2c8df3274cd7458",
+      "bytes": 722720
+    },
+    {
+      "file": "scene-probes/008.png",
+      "sha256": "4a94898a8b0df7e0e5b62a542371c464d1ebdb5b02eef0a13e6b6bfc2a0c979a",
+      "bytes": 713813
+    },
+    {
+      "file": "scene-probes/009.png",
+      "sha256": "08f7812eb725bbd8bf124a18554d87cb666a126f2c81882dacb860b768543284",
+      "bytes": 713084
+    },
+    {
+      "file": "scene-probes/010.png",
+      "sha256": "96182ad28c1ccec4416d5021e39245a826aa9360667f9eef784378881f717942",
+      "bytes": 559096
+    },
+    {
+      "file": "scene-probes/011.png",
+      "sha256": "d128375b561b5e6d6b466c68aa3fb6af3db1a8371c2f82b07c90858c2db047d2",
+      "bytes": 567220
+    },
+    {
+      "file": "scene-probes/012.png",
+      "sha256": "5208f17ed70f345337143eca1a75de0fe3ac6799b83ea71ba6f798d1dfc49c15",
+      "bytes": 563099
+    },
+    {
+      "file": "scene-probes/013.png",
+      "sha256": "4b3ec7ad101c9c920386e59451780ccd4899368770911ffb1ab2a8f24a265b37",
+      "bytes": 563175
+    },
+    {
+      "file": "scene-probes/014.png",
+      "sha256": "65ca722d145b6a2fb264fc7830183dc472c6d5e96f95c054943517bf140585e5",
+      "bytes": 569199
+    },
+    {
+      "file": "scene-probes/015.png",
+      "sha256": "bccf3622974bd8c17820d6a44ddea741698631bb0fa3c48371cb6f6ef0995b68",
+      "bytes": 721328
+    },
+    {
+      "file": "scene-probes/016.png",
+      "sha256": "702ebfb740c87509ddb3c818bbb6324625aca2c369397bc4d17372a218a6547f",
+      "bytes": 721217
+    },
+    {
+      "file": "scene-probes/017.png",
+      "sha256": "6bcf560304249fe833e5a29e6b5635ba84b5d0c8997aa52e33eda94c3f94cc23",
+      "bytes": 721517
+    },
+    {
+      "file": "scene-probes/018.png",
+      "sha256": "438635fd4d0207f56ad339ec8f17ca5b6fc89ec15d56a940afc8aa749f0f0c18",
+      "bytes": 721161
+    },
+    {
+      "file": "scene-probes/019.png",
+      "sha256": "f96a0db95ae702d29babe1c9c1a88f160f71ab9a30f10423450cdb0358541760",
+      "bytes": 711662
+    },
+    {
+      "file": "scene-probes/020.png",
+      "sha256": "b44dd1cbff0ded8d4f58fbd436b27202a8a831f0cbe364febfe5d26da45c5432",
+      "bytes": 711337
+    },
+    {
+      "file": "scene-probes/021.png",
+      "sha256": "421a6eb4ea665f77aea762c0683251c108575abb64fce73c047afbe06492b5ea",
+      "bytes": 585766
+    },
+    {
+      "file": "scene-probes/022.png",
+      "sha256": "83a817fb411d1ef89e44999d46478f09537216a9932478d3c914af6a87175749",
+      "bytes": 557722
+    },
+    {
+      "file": "scene-probes/023.png",
+      "sha256": "30529ece6e05e318cb038dcc5635368387903c690324878e0e8b244e5651ac5b",
+      "bytes": 562439
+    },
+    {
+      "file": "scene-probes/024.png",
+      "sha256": "62d6555050d6713591a8bde60df11cf97e2e1331259dcb8088459e8a4cb56d6d",
+      "bytes": 562696
+    },
+    {
+      "file": "submitted-spin.json",
+      "sha256": "23be966c0e9b3e52607ea21015e77a5905505fdfca3643500c60dd11ec8b6fa9",
+      "bytes": 91967
+    },
+    {
+      "file": "submitted-spin.png",
+      "sha256": "372bde19debdb904b60241a8afce35bb12d02c091a40252006bb0a6c5d346b0a",
+      "bytes": 571758
+    }
+  ],
+  "installed_schemas": {
+    "installed_version": "6.2.0",
+    "source_documentation_version": "6.4.0",
+    "schemas": [
+      {
+        "installed_path": "/home/r/.npm/_npx/af752b90495482d7/node_modules/rea-agents/dist/domain/browserScenario.js",
+        "sha256": "3a9058807797950ed3d5a7d95387690edf5d1fee01ed9f9722b1c2d31122179d"
+      },
+      {
+        "installed_path": "/home/r/.npm/_npx/af752b90495482d7/node_modules/rea-agents/dist/domain/process/processScenario.js",
+        "sha256": "9a97a7b24495ea1de9ef4b2532822b9ae670b5d7d8c1328d2a15a41fef126677"
+      }
+    ]
+  },
+  "baseline": {
+    "observation_mode": "normal-demo",
+    "motion": "no-preference",
+    "service_workers": "browser-default-allowed",
+    "instrumentation": "Passive CDP Network/DOM/screencast; no timing, RNG, response, balance or debugger patches",
+    "max_paid_rounds": 2,
+    "paid_rounds": 2,
+    "owned_port": 9374,
+    "port_closed": true,
+    "speed_setting": "Default, not operated or independently certified"
+  },
+  "semantics": {
+    "canvas_rebet": "Restores previous five-target50c book without PlayGame; green Spin submits separately",
+    "final_state": "Second result7 loses all five; visible99900c/active0; blueREBET and hidden timed dialog are stable through final observation",
+    "full_ordinary_journeys": 1,
+    "qualified_scope": "One end-to-end ordinary two-round neighbour/Rebet journey, not complete game coverage"
+  },
+  "limitations": [
+    "One default-speed USD configuration; speed setting was not operated or independently certified; no tutorial or RNG/timer/response/debugger mutation",
+    "No third source Rebet/round, winning Rebet, changed chip/rebet amount, Double or Undo source operation",
+    "Sampled timestamped frames and external screenshots do not certify exact source cadence",
+    "Whole-game static graph remains partial; own loaded main matches independently identified American build",
+    "All11 full fidelity and later economics/studies/exactly101participants/production/onchain goals remain required"
+  ]
+}

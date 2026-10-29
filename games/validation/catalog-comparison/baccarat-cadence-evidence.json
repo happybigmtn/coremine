@@ -1,0 +1,250 @@
+{
+  "schema_version": 1,
+  "observation_mode": "normal-demo",
+  "new_paid_rounds": 0,
+  "source_build": "rngbaccara.regular.2a68c59a",
+  "source_recording": {
+    "path": "research/evidence/baccarat/rea-side-targets-20261014-v2/recording.json",
+    "sha256": "ba20db02dde35af6a4c8df6edabc50e899bf400bdd57afc05ea81276afa47e85"
+  },
+  "source_reference": {
+    "path": "games/validation/catalog-comparison/baccarat-g-ten-targets-evidence.json",
+    "sha256": "184cdbc267270a3a179553df8ba7cdfac78bfce264d0ed9486ae1f5b0b5e44bb"
+  },
+  "reviewed_frames": [
+    3074,
+    3076,
+    3078,
+    3080,
+    3082,
+    3084,
+    3086,
+    3088,
+    3090,
+    3092,
+    3093,
+    3094,
+    3095,
+    3096,
+    3097,
+    3098,
+    3099,
+    3100,
+    3101,
+    3102,
+    3103,
+    3104,
+    3105,
+    3106,
+    3107,
+    3108,
+    3110,
+    3112,
+    3114,
+    3115,
+    3116,
+    3118,
+    3120,
+    3122,
+    3124,
+    3125,
+    3126,
+    3128,
+    3129,
+    3130,
+    3131,
+    3132,
+    3133,
+    3134,
+    3135,
+    3136,
+    3137,
+    3138,
+    3139,
+    3140,
+    3141,
+    3142,
+    3145,
+    3150,
+    3155,
+    3160,
+    3165,
+    3167,
+    3169,
+    3170,
+    3171,
+    3173,
+    3175,
+    3177,
+    3179,
+    3180,
+    3181,
+    3183,
+    3185,
+    3190,
+    3195
+  ],
+  "reviewed_frame_count": 71,
+  "events": [
+    {
+      "event": "P1 readable",
+      "last_before": {
+        "file": "frames/03107.jpg",
+        "timestamp": 1791978495.135702,
+        "received_ms": 1791978495191,
+        "sha256": "27fa66b212bed8b96515690323f55a97fc0ce2f9090ef11c1a2c0fa0fb2825fc",
+        "target_id": "18D49BD020EA54ED0407BE14F828D23F"
+      },
+      "first_after": {
+        "file": "frames/03108.jpg",
+        "timestamp": 1791978495.463958,
+        "received_ms": 1791978495513,
+        "sha256": "9810c8cb795542bad1ecbf3b8c154f3f0749e3703726df5a849387640ccedd9a",
+        "target_id": "18D49BD020EA54ED0407BE14F828D23F"
+      },
+      "CDP_interval_ms_from_round_action": [
+        5970,
+        6298
+      ],
+      "native_ms_from_deal": 6250,
+      "basis": "personal visual review of retained ordinary frames"
+    },
+    {
+      "event": "P2 readable",
+      "last_before": {
+        "file": "frames/03115.jpg",
+        "timestamp": 1791978496.050911,
+        "received_ms": 1791978496122,
+        "sha256": "565bd37babc984b76532a720859798e5372476119ff8100228c096e035863c59",
+        "target_id": "18D49BD020EA54ED0407BE14F828D23F"
+      },
+      "first_after": {
+        "file": "frames/03116.jpg",
+        "timestamp": 1791978496.627382,
+        "received_ms": 1791978496691,
+        "sha256": "f03e49a5f7ace35494bcfba528d6b711fa3ce68fb738c790821818ba4064c56b",
+        "target_id": "18D49BD020EA54ED0407BE14F828D23F"
+      },
+      "CDP_interval_ms_from_round_action": [
+        6885,
+        7461
+      ],
+      "native_ms_from_deal": 7450,
+      "basis": "personal visual review of retained ordinary frames"
+    },
+    {
+      "event": "B1 readable",
+      "last_before": {
+        "file": "frames/03117.jpg",
+        "timestamp": 1791978497.201385,
+        "received_ms": 1791978497256,
+        "sha256": "1cec52d6a50d6c58f8d71f72fd9a3af8ca2a268ee780d5e1d8eb811c2071ede1",
+        "target_id": "18D49BD020EA54ED0407BE14F828D23F"
+      },
+      "first_after": {
+        "file": "frames/03118.jpg",
+        "timestamp": 1791978497.747047,
+        "received_ms": 1791978497797,
+        "sha256": "99a22cd782252b88965d2f8a19a6cbbc1ef9b5306d1b0331c0047906ed159581",
+        "target_id": "18D49BD020EA54ED0407BE14F828D23F"
+      },
+      "CDP_interval_ms_from_round_action": [
+        8035,
+        8581
+      ],
+      "native_ms_from_deal": 8550,
+      "basis": "personal visual review of retained ordinary frames"
+    },
+    {
+      "event": "B2/public result",
+      "last_before": {
+        "file": "frames/03125.jpg",
+        "timestamp": 1791978498.328573,
+        "received_ms": 1791978498385,
+        "sha256": "080b640633f3ccfa160bf82a5e6dfc45f2ced1f90f3dde21e4bfbe4553cb59a3",
+        "target_id": "18D49BD020EA54ED0407BE14F828D23F"
+      },
+      "first_after": {
+        "file": "frames/03126.jpg",
+        "timestamp": 1791978499.027853,
+        "received_ms": 1791978499070,
+        "sha256": "f5329d3ababb3e15f6a91f3e2f39b9a3b692fdb12c15226f7203222d5d5e49f9",
+        "target_id": "18D49BD020EA54ED0407BE14F828D23F"
+      },
+      "CDP_interval_ms_from_round_action": [
+        9163,
+        9862
+      ],
+      "native_ms_from_deal": 9800,
+      "basis": "personal visual review of retained ordinary frames"
+    },
+    {
+      "event": "restored controls",
+      "last_before": {
+        "file": "frames/03183.jpg",
+        "timestamp": 1791978503.309714,
+        "received_ms": 1791978503381,
+        "sha256": "f95a977561e6d1e0069ade3454cdd2d4aab999fc026f171eecb8bb45b84bb7d7",
+        "target_id": "18D49BD020EA54ED0407BE14F828D23F"
+      },
+      "first_after": {
+        "file": "frames/03185.jpg",
+        "timestamp": 1791978503.629128,
+        "received_ms": 1791978503701,
+        "sha256": "62a61cf754a0138ab745a624b18b014d1d1c0e6636a3c215c4f054758b40a5dd",
+        "target_id": "18D49BD020EA54ED0407BE14F828D23F"
+      },
+      "CDP_interval_ms_from_round_action": [
+        14144,
+        14463
+      ],
+      "native_ms_from_deal": 14300,
+      "basis": "personal visual review of retained ordinary frames"
+    }
+  ],
+  "native_back_arrivals_ms": [
+    3300,
+    3600,
+    4750,
+    5350
+  ],
+  "back_arrival_scope": "Rounded terminal positions within observed deal interval; 3D flight/rotation not reproduced",
+  "native_third_card_scope": "10600/11500 and11800/12700 arrival/face are terminal-design extensions, not new ordinary timing witnesses",
+  "limits": [
+    "One ordinary natural4-card G hand; no inherited variant timing coverage",
+    "CDP screencast timestamps and recorder arrival are separate; variable0.05-0.7s gaps limit precision",
+    "Frames3101/3102 have timestamp order reversed by8ms; retain journal/file order and both timestamps",
+    "Source balance970 appears before table/cards/controls fully reset; native credit/restored controls still share final boundary",
+    "Source card/chip clearing, camera, burn animation, profit path and sound remain incomplete",
+    "No exact frame-rate, server-timing, full payout or full game parity claim"
+  ],
+  "context_frame_range": [
+    3074,
+    3185
+  ],
+  "context_frame_count": 112,
+  "schema_authority": "Project visual timing review; not an installed REA schema",
+  "review_record": {
+    "path": "research/evidence/baccarat/cadence-review-20261014-v1/source-timing.json",
+    "sha256": "2ff53ee2ba3c1b7cb2f4d732ee4e0000585c7dd43df9f31a1df4e5ec8aab56c0"
+  },
+  "source_script": {
+    "artifact": "rngbaccara.regular.2a68c59a.js",
+    "bytes": 849203,
+    "sha256": "ac5702bb091187b9281c1e4d01a9d32f3d32e35a98a559483b25c29d5acf7b18",
+    "analysis_scope": "Previously acquired whole game artifact; imported graph/server incomplete"
+  },
+  "native_scope": "One ordinary natural four-card hand; rounded observed bounds",
+  "source_coverage_delta": 0,
+  "tools": {
+    "installed_REA": "6.2.0",
+    "source_documentation_REA": "6.4.0",
+    "source_capture": "Reused passive ordinary CDP timestamped frames and actual iframe/CDN bytes",
+    "native_capture": "Fresh installed capture-process; actual compare-process-captures",
+    "schema_recheck": {
+      "path": "research/evidence/terminal/baccarat-cadence-v1/installed-comparison-wrapper-schema-recheck.json",
+      "sha256": "0dd76f5d5d125a5a3d6377521222f6f22c50147f6cf25910266b3be5b2389b6b"
+    },
+    "inventory_scope": "Pinned prior inventory bytes reused; comparison wrapper rechecked"
+  }
+}

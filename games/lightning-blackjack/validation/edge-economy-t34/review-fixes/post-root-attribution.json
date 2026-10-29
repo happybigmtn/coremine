@@ -1,0 +1,14 @@
+{
+  "root_check_source_manifest": "tracked-source-manifest.sha256",
+  "root_tests": {
+    "passed": 849,
+    "failed": 0,
+    "ignored": 4,
+    "exit": 0
+  },
+  "only_subsequent_source_change": [
+    "crates/edge-math/tests/law.rs"
+  ],
+  "runtime_changes_after_root_check": false,
+  "reason": "Unit-returning member test with explicit Result handling; identical strict numeric bounds and non-vacuous integer/fractional parity. Root tests and economic guard do not run member-only law test. Coordinator explicitly directed not to repeat unaffected broad root tests."
+}

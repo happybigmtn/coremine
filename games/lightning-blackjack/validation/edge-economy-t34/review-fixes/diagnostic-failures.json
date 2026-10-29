@@ -1,0 +1,17 @@
+[
+  {
+    "artifact": "fixture-hash-oracle.log",
+    "exit": 1,
+    "reason": "Aborted incorrect null-only hash hypothesis; replaced by independent ordered-JSON comparison."
+  },
+  {
+    "artifact": "python-legacy-replay.log",
+    "exit": 1,
+    "reason": "Diagnostic accessed nonexistent Replay.equity; corrected entire-state equality passes."
+  },
+  {
+    "artifact": "python-legacy-replay-green.log",
+    "exit": 127,
+    "reason": "Wrong root .venv path; corrected simulator-private interpreter passes."
+  }
+]

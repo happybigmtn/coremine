@@ -1,0 +1,42 @@
+{
+  "id": "straight-17-v3",
+  "mode": "normal-demo",
+  "actions": [
+    {
+      "id": "loaded",
+      "kind": "wait_for",
+      "selector": "[data-role=loading-screen]",
+      "state": "hidden",
+      "timeout": 60000
+    },
+    {
+      "id": "demo-notice-dismissed",
+      "kind": "click",
+      "selector": "[data-role=toast-close]"
+    },
+    {
+      "id": "straight-17-place",
+      "kind": "frame_canvas",
+      "target": "straight.17",
+      "x": 0.49,
+      "y": 0.46,
+      "total": 0.1,
+      "rea": true
+    },
+    {
+      "id": "spin-submit",
+      "kind": "press",
+      "key": "Space"
+    },
+    {
+      "id": "fresh-result",
+      "kind": "network",
+      "type": "GameResult"
+    },
+    {
+      "id": "betting-restored",
+      "kind": "text",
+      "pattern": "TOTAL BET"
+    }
+  ]
+}

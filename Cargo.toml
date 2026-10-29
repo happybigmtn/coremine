@@ -1,0 +1,53 @@
+[workspace]
+members = ["crates/edge-entropy", "crates/edge-math", "crates/edge-table-server", "crates/hidden-card-gate"]
+
+[package]
+name = "craps-terminal"
+version = "0.1.0"
+edition = "2021"
+rust-version = "1.94.1"
+description = "An evidence-led, offline terminal translation of first-person craps"
+license = "MIT"
+autobins = false
+default-run = "evolution-terminal"
+
+[[bin]]
+name = "evolution-terminal"
+path = "src/main.rs"
+
+[[bin]]
+name = "t41-reference"
+path = "src/bin/t41-reference.rs"
+
+[[bin]]
+name = "edge-agents"
+path = "src/bin/edge-agents.rs"
+
+[dependencies]
+ratatui = { version = "=0.30.2", default-features = false, features = ["crossterm", "std", "layout-cache"] }
+crossterm = "=0.29.0"
+tachyonfx = { version = "=0.25.2", default-features = false, features = ["std"] }
+rand = "=0.9.2"
+signal-hook = "=0.3.18"
+serde = { version = "=1.0.228", features = ["derive"] }
+serde_json = { version = "=1.0.151", features = ["arbitrary_precision"] }
+sha2 = "=0.11.1"
+thiserror = "=2.0.21"
+edge-math = { path = "crates/edge-math" }
+# The Mine view's wallet balance read: JSON-RPC over HTTPS (CM-09).
+ureq = { version = "=3.4.2", default-features = false, features = ["rustls"] }
+
+[dev-dependencies]
+proptest = "=1.12.0"
+
+[lints.rust]
+unexpected_cfgs = { level = "warn", check-cfg = ["cfg(kani)"] }
+
+[profile.release]
+lto = "thin"
+
+[profile.dev]
+debug = 0
+
+[profile.test]
+debug = 0

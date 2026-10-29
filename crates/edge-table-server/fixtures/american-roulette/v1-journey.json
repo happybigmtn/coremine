@@ -1,0 +1,784 @@
+{
+  "journal": [
+    {
+      "command": {
+        "open_table": {
+          "game": "american-roulette"
+        }
+      },
+      "events": [
+        {
+          "balance": 100000,
+          "kind": "table_opened",
+          "seq": 1,
+          "table": {
+            "backend": "local",
+            "cadence": {
+              "anchors": "from the Commit unless a beat says after the Result; reveal_at stamps the Result",
+              "rates": {
+                "normal": {
+                  "local": {
+                    "ball": {
+                      "decay": {
+                        "max": 0.135,
+                        "min": 0.085
+                      },
+                      "descent": {
+                        "max": 1.1,
+                        "min": 0.3
+                      },
+                      "leave_track": {
+                        "max": 13.5,
+                        "min": 10.8
+                      },
+                      "rest_before_result": {
+                        "max": 0.45,
+                        "min": 0.22
+                      },
+                      "revolutions": {
+                        "max": 11.3,
+                        "min": 9.4
+                      },
+                      "ring_before_result": {
+                        "max": 2.35,
+                        "min": 1.5
+                      },
+                      "speed_at_leave": {
+                        "max": 166.0,
+                        "min": 140.0
+                      }
+                    },
+                    "bets_open": {
+                      "loss": 5.695,
+                      "win": 8.352
+                    },
+                    "camera_to_grid": {
+                      "loss": {
+                        "duration": 0.515
+                      },
+                      "win": {
+                        "duration": 0.53
+                      }
+                    },
+                    "camera_to_wheel": {
+                      "duration": 1.78
+                    },
+                    "camera_to_wheel_portrait": {
+                      "duration": 1.51
+                    },
+                    "credit": 0.0,
+                    "launch": 0.43,
+                    "losing_chips": {
+                      "duration": 0.728
+                    },
+                    "rebet_pills": {
+                      "in": 0.016,
+                      "in_duration": 0.374,
+                      "out": 4.023,
+                      "out_duration": 0.384
+                    },
+                    "result": {
+                      "max": 15.6,
+                      "min": 14.0
+                    },
+                    "run_hold": 2.5,
+                    "tile": {
+                      "in": 0.049,
+                      "in_duration": 0.384,
+                      "out": {
+                        "loss": 5.443,
+                        "win": 8.09
+                      },
+                      "out_duration": 0.233
+                    },
+                    "winning_chips_collected": 4.516
+                  }
+                },
+                "turbo": {
+                  "local": {
+                    "ball": {
+                      "decay": {
+                        "max": 0.2,
+                        "min": 0.085
+                      },
+                      "descent": {
+                        "max": 1.1,
+                        "min": 0.3
+                      },
+                      "leave_track": {
+                        "max": 6.3,
+                        "min": 4.1
+                      },
+                      "rest_before_result": {
+                        "max": 0.45,
+                        "min": 0.22
+                      },
+                      "revolutions": {
+                        "max": 3.4,
+                        "min": 2.6
+                      },
+                      "ring_before_result": {
+                        "max": 2.35,
+                        "min": 1.5
+                      },
+                      "speed_at_leave": {
+                        "max": 178.0,
+                        "min": 145.0
+                      }
+                    },
+                    "bets_open": {
+                      "loss": 4.716,
+                      "win": 4.082
+                    },
+                    "camera_to_grid": {
+                      "loss": {
+                        "duration": 0.518
+                      },
+                      "win": {
+                        "duration": 0.533
+                      }
+                    },
+                    "camera_to_wheel": {
+                      "duration": 1.78
+                    },
+                    "camera_to_wheel_portrait": {
+                      "duration": 0.99
+                    },
+                    "credit": 0.0,
+                    "launch": 0.36,
+                    "losing_chips": {
+                      "duration": 0.737
+                    },
+                    "rebet_pills": {
+                      "in": 0.021,
+                      "in_duration": 0.367,
+                      "out": 3.031,
+                      "out_duration": 0.386
+                    },
+                    "result": {
+                      "max": 8.4,
+                      "min": 7.3
+                    },
+                    "run_hold": 1.5,
+                    "tile": {
+                      "in": 0.057,
+                      "in_duration": 0.384,
+                      "out": {
+                        "loss": 4.482,
+                        "win": 3.844
+                      },
+                      "out_duration": 0.23
+                    },
+                    "winning_chips_collected": 3.33
+                  }
+                },
+                "ultra": {
+                  "local": {
+                    "pending": "CM-51"
+                  }
+                }
+              },
+              "source": {
+                "campaign": "CM-36",
+                "configured": {
+                  "camera_to_grid": {
+                    "normal": 1.0,
+                    "turbo": 0.5
+                  },
+                  "camera_to_wheel": {
+                    "desktop": 1.8,
+                    "phone": {
+                      "normal": 1.5,
+                      "turbo": 1.0
+                    }
+                  },
+                  "note": "the reference bundle's configured values, beside the observed ones served here",
+                  "rebet_pills_hold": {
+                    "normal": 4.0,
+                    "turbo": 3.0
+                  }
+                },
+                "devices": {
+                  "normal": {
+                    "ball": "phone portrait 390x844 top-down wheel, sessions portrait-normalx-c1 and -c2 (33 rounds)",
+                    "desktop": "desktop 1440x900, sessions desktop-normal-c1 and -c2 (22 rounds)"
+                  },
+                  "turbo": {
+                    "ball": "phone portrait 390x844 top-down wheel, sessions portrait-fast-c1, portrait-fastA-c1 and -c2, portrait-nomusic-fast-c1 (45 rounds)",
+                    "desktop": "desktop 1440x900, sessions desktop-fast-c1 and -c2 (24 rounds)"
+                  }
+                },
+                "note": "medians of the reference's observed beats; each Result window is EDGE's, inside the observed range",
+                "profiles": {
+                  "normal": "normal",
+                  "turbo": "fast"
+                },
+                "table": "games/american-roulette/validation/cm36-rea-baseline/cadence.json"
+              },
+              "units": "seconds"
+            },
+            "chips": [
+              10,
+              50,
+              100,
+              500,
+              2500,
+              10000,
+              50000
+            ],
+            "game": "american-roulette",
+            "limits": {
+              "stake_quantum": 10,
+              "table_limit": 25000000
+            },
+            "name": "American Roulette",
+            "roster": {
+              "artifact": "american-roulette-roster.json",
+              "schema": 1,
+              "targets": 159
+            },
+            "runs": {
+              "committable": 10000,
+              "projectable": 100000
+            },
+            "unit": {
+              "atomic_per_unit": 100,
+              "symbol": "CMLOC"
+            }
+          }
+        }
+      ],
+      "ok": {
+        "game": "american-roulette"
+      }
+    },
+    {
+      "command": {
+        "select_chip": {
+          "value": 100
+        }
+      },
+      "events": [
+        {
+          "chip": 100,
+          "kind": "chip_selected",
+          "seq": 2
+        }
+      ],
+      "ok": {}
+    },
+    {
+      "command": {
+        "place": {
+          "chips": 1,
+          "target": "straight-17"
+        }
+      },
+      "events": [
+        {
+          "balance": 99900,
+          "book": {
+            "straight-17": 100
+          },
+          "command": "place",
+          "kind": "book_changed",
+          "seq": 3,
+          "total_bet": 100
+        }
+      ],
+      "ok": {}
+    },
+    {
+      "command": {
+        "place": {
+          "chips": 2,
+          "target": "red"
+        }
+      },
+      "events": [
+        {
+          "balance": 99700,
+          "book": {
+            "red": 200,
+            "straight-17": 100
+          },
+          "command": "place",
+          "kind": "book_changed",
+          "seq": 4,
+          "total_bet": 300
+        }
+      ],
+      "ok": {}
+    },
+    {
+      "command": {
+        "commit": {
+          "quote_id": null
+        }
+      },
+      "events": [
+        {
+          "book": {
+            "red": 200,
+            "straight-17": 100
+          },
+          "intent": 1,
+          "kind": "committed",
+          "rate": "normal",
+          "seq": 5,
+          "stake": 300
+        },
+        {
+          "book_id": 1,
+          "credit": "300/19",
+          "expected_cost": "300/19",
+          "fees": 0,
+          "intent": 1,
+          "kind": "accepted",
+          "quote_id": "58ca9e5dbe2bb9e35f4a5d28217cfe720237eeaa4ce83c29d541ad6e7103c48b",
+          "run": null,
+          "seq": 6,
+          "stake": 300
+        },
+        {
+          "intent": 1,
+          "kind": "outcome_determined",
+          "outcome": {
+            "pocket": "0"
+          },
+          "returns": {
+            "red": 0,
+            "straight-17": 0
+          },
+          "seq": 7
+        },
+        {
+          "gross": 0,
+          "intent": 1,
+          "kind": "settled",
+          "net": -300,
+          "paid_now": 0,
+          "queued": 0,
+          "seq": 8
+        },
+        {
+          "balance": 99700,
+          "intent": 1,
+          "kind": "credited",
+          "seq": 9
+        }
+      ],
+      "ok": {
+        "intent": 1
+      }
+    },
+    {
+      "command": {
+        "place": {
+          "chips": 1,
+          "target": "no-such-target"
+        }
+      },
+      "events": [
+        {
+          "command": "place",
+          "intent": null,
+          "kind": "refused",
+          "live_limit": null,
+          "reason": "Target is outside this American topology",
+          "rule": "unknown_target",
+          "seq": 10
+        }
+      ],
+      "refused": {
+        "live_limit": null,
+        "reason": "Target is outside this American topology",
+        "rule": "unknown_target"
+      }
+    },
+    {
+      "command": {
+        "deposit": {
+          "amount": 500
+        }
+      },
+      "events": [
+        {
+          "amount": 500,
+          "available": 100200,
+          "claimable": 0,
+          "kind": "deposited",
+          "seq": 11,
+          "wallet": 99500
+        }
+      ],
+      "ok": {
+        "account": {
+          "available": 100200,
+          "band": "healthy",
+          "claimable": 0,
+          "edge": {
+            "earned": 15,
+            "eligible": 0,
+            "ownership": null,
+            "pending": "0",
+            "supply": 0
+          },
+          "network": "local",
+          "unit": {
+            "atomic_per_unit": 100,
+            "symbol": "CMLOC"
+          },
+          "wallet": 99500
+        }
+      }
+    },
+    {
+      "command": {
+        "place": {
+          "chips": 1,
+          "target": "red"
+        }
+      },
+      "events": [
+        {
+          "balance": 100100,
+          "book": {
+            "red": 100
+          },
+          "command": "place",
+          "kind": "book_changed",
+          "seq": 12,
+          "total_bet": 100
+        }
+      ],
+      "ok": {}
+    },
+    {
+      "command": {
+        "commit": {
+          "quote_id": null
+        }
+      },
+      "events": [
+        {
+          "book": {
+            "red": 100
+          },
+          "intent": 2,
+          "kind": "committed",
+          "rate": "normal",
+          "seq": 13,
+          "stake": 100
+        },
+        {
+          "book_id": 2,
+          "credit": "100/19",
+          "expected_cost": "100/19",
+          "fees": 0,
+          "intent": 2,
+          "kind": "accepted",
+          "quote_id": "c33db5f4d66d4ab2c9255604fb16672dd2a78cb991d6739612f36e6cf700eebd",
+          "run": null,
+          "seq": 14,
+          "stake": 100
+        },
+        {
+          "intent": 2,
+          "kind": "outcome_determined",
+          "outcome": {
+            "pocket": "19"
+          },
+          "returns": {
+            "red": 200
+          },
+          "seq": 15
+        },
+        {
+          "gross": 200,
+          "intent": 2,
+          "kind": "settled",
+          "net": 100,
+          "paid_now": 200,
+          "queued": 0,
+          "seq": 16
+        },
+        {
+          "balance": 100300,
+          "intent": 2,
+          "kind": "credited",
+          "seq": 17
+        }
+      ],
+      "ok": {
+        "intent": 2
+      }
+    }
+  ],
+  "snapshot": {
+    "balance": 100300,
+    "book": {},
+    "chip": 100,
+    "history": [
+      {
+        "pocket": "19"
+      },
+      {
+        "pocket": "0"
+      }
+    ],
+    "intent": null,
+    "last_net": 100,
+    "last_run": null,
+    "phase": "open",
+    "rate": "normal",
+    "run": null,
+    "seq": 17,
+    "table": {
+      "backend": "local",
+      "cadence": {
+        "anchors": "from the Commit unless a beat says after the Result; reveal_at stamps the Result",
+        "rates": {
+          "normal": {
+            "local": {
+              "ball": {
+                "decay": {
+                  "max": 0.135,
+                  "min": 0.085
+                },
+                "descent": {
+                  "max": 1.1,
+                  "min": 0.3
+                },
+                "leave_track": {
+                  "max": 13.5,
+                  "min": 10.8
+                },
+                "rest_before_result": {
+                  "max": 0.45,
+                  "min": 0.22
+                },
+                "revolutions": {
+                  "max": 11.3,
+                  "min": 9.4
+                },
+                "ring_before_result": {
+                  "max": 2.35,
+                  "min": 1.5
+                },
+                "speed_at_leave": {
+                  "max": 166.0,
+                  "min": 140.0
+                }
+              },
+              "bets_open": {
+                "loss": 5.695,
+                "win": 8.352
+              },
+              "camera_to_grid": {
+                "loss": {
+                  "at": 4.007,
+                  "duration": 0.515
+                },
+                "win": {
+                  "at": 8.001,
+                  "duration": 0.53
+                }
+              },
+              "camera_to_wheel": {
+                "at": 0.17,
+                "duration": 1.78
+              },
+              "camera_to_wheel_portrait": {
+                "at": 0.167,
+                "duration": 1.51
+              },
+              "credit": 0.0,
+              "launch": 0.43,
+              "losing_chips": {
+                "at": 0.013,
+                "duration": 0.728
+              },
+              "rebet_pills": {
+                "in": 0.016,
+                "in_duration": 0.374,
+                "out": 4.023,
+                "out_duration": 0.384
+              },
+              "result": {
+                "max": 15.6,
+                "min": 14.0
+              },
+              "run_hold": 2.5,
+              "tile": {
+                "in": 0.049,
+                "in_duration": 0.384,
+                "out": {
+                  "loss": 5.443,
+                  "win": 8.09
+                },
+                "out_duration": 0.233
+              },
+              "winning_chips_collected": 4.516
+            }
+          },
+          "turbo": {
+            "local": {
+              "ball": {
+                "decay": {
+                  "max": 0.2,
+                  "min": 0.085
+                },
+                "descent": {
+                  "max": 1.1,
+                  "min": 0.3
+                },
+                "leave_track": {
+                  "max": 6.3,
+                  "min": 4.1
+                },
+                "rest_before_result": {
+                  "max": 0.45,
+                  "min": 0.22
+                },
+                "revolutions": {
+                  "max": 3.4,
+                  "min": 2.6
+                },
+                "ring_before_result": {
+                  "max": 2.35,
+                  "min": 1.5
+                },
+                "speed_at_leave": {
+                  "max": 178.0,
+                  "min": 145.0
+                }
+              },
+              "bets_open": {
+                "loss": 4.716,
+                "win": 4.082
+              },
+              "camera_to_grid": {
+                "loss": {
+                  "at": 3.016,
+                  "duration": 0.518
+                },
+                "win": {
+                  "at": 3.748,
+                  "duration": 0.533
+                }
+              },
+              "camera_to_wheel": {
+                "at": 0.19,
+                "duration": 1.78
+              },
+              "camera_to_wheel_portrait": {
+                "at": 0.14,
+                "duration": 0.99
+              },
+              "credit": 0.0,
+              "launch": 0.36,
+              "losing_chips": {
+                "at": 0.015,
+                "duration": 0.737
+              },
+              "rebet_pills": {
+                "in": 0.021,
+                "in_duration": 0.367,
+                "out": 3.031,
+                "out_duration": 0.386
+              },
+              "result": {
+                "max": 8.4,
+                "min": 7.3
+              },
+              "run_hold": 1.5,
+              "tile": {
+                "in": 0.057,
+                "in_duration": 0.384,
+                "out": {
+                  "loss": 4.482,
+                  "win": 3.844
+                },
+                "out_duration": 0.23
+              },
+              "winning_chips_collected": 3.33
+            }
+          },
+          "ultra": {
+            "local": {
+              "pending": "CM-51"
+            }
+          }
+        },
+        "source": {
+          "campaign": "CM-36",
+          "configured": {
+            "camera_to_grid": {
+              "normal": 1.0,
+              "turbo": 0.5
+            },
+            "camera_to_wheel": {
+              "desktop": 1.8,
+              "phone": {
+                "normal": 1.5,
+                "turbo": 1.0
+              }
+            },
+            "note": "the reference bundle's configured values, beside the observed ones served here",
+            "rebet_pills_hold": {
+              "normal": 4.0,
+              "turbo": 3.0
+            }
+          },
+          "devices": {
+            "normal": {
+              "ball": "phone portrait 390x844 top-down wheel, sessions portrait-normalx-c1 and -c2 (33 rounds)",
+              "desktop": "desktop 1440x900, sessions desktop-normal-c1 and -c2 (22 rounds)"
+            },
+            "turbo": {
+              "ball": "phone portrait 390x844 top-down wheel, sessions portrait-fast-c1, portrait-fastA-c1 and -c2, portrait-nomusic-fast-c1 (45 rounds)",
+              "desktop": "desktop 1440x900, sessions desktop-fast-c1 and -c2 (24 rounds)"
+            }
+          },
+          "note": "medians of the reference's observed beats; each Result window is EDGE's, inside the observed range",
+          "profiles": {
+            "normal": "normal",
+            "turbo": "fast"
+          },
+          "table": "games/american-roulette/validation/cm36-rea-baseline/cadence.json"
+        },
+        "units": "seconds"
+      },
+      "chips": [
+        10,
+        50,
+        100,
+        500,
+        2500,
+        10000,
+        50000
+      ],
+      "game": "american-roulette",
+      "limits": {
+        "stake_quantum": 10,
+        "table_limit": 25000000
+      },
+      "name": "American Roulette",
+      "roster": {
+        "artifact": "american-roulette-roster.json",
+        "schema": 1,
+        "targets": 159
+      },
+      "runs": {
+        "committable": 10000,
+        "projectable": 100000
+      },
+      "unit": {
+        "atomic_per_unit": 100,
+        "symbol": "CMLOC"
+      }
+    },
+    "total_bet": 0
+  }
+}

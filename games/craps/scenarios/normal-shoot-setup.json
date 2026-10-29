@@ -1,0 +1,40 @@
+{
+  "id": "normal-shoot-setup-v1",
+  "mode": "normal-demo",
+  "actions": [
+    {
+      "id": "my-seven-place",
+      "kind": "click",
+      "selector": "[data-role=\"my-number\"]:text-is(\"7\")"
+    },
+    {
+      "id": "bet-settled",
+      "kind": "wait",
+      "ms": 1500
+    },
+    {
+      "id": "menu",
+      "kind": "click",
+      "selector": "[data-role=\"craps-menu-button\"]"
+    },
+    {
+      "id": "shoot-enabled",
+      "kind": "click",
+      "selector": "[data-role=\"craps-menu-shoot-dice\"]"
+    },
+    {
+      "id": "menu-close",
+      "kind": "click",
+      "selector": "[data-role=\"close-craps-menu-button\"]"
+    },
+    {
+      "id": "manual-roll-submit",
+      "kind": "roll"
+    },
+    {
+      "id": "manual-ready",
+      "kind": "wait",
+      "ms": 4000
+    }
+  ]
+}

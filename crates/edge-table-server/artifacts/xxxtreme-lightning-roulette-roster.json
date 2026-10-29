@@ -1,0 +1,2842 @@
+{
+  "schema": 1,
+  "game": "xxxtreme-lightning-roulette",
+  "source": "craps_terminal::xxxtreme_lightning_roulette::rules::Bet::roster",
+  "table": {
+    "stake_quantum": 10,
+    "table_limit": 12500000,
+    "chips": [
+      10,
+      50,
+      100,
+      500,
+      2500,
+      10000,
+      50000
+    ]
+  },
+  "wheel": [
+    "0",
+    "32",
+    "15",
+    "19",
+    "4",
+    "21",
+    "2",
+    "25",
+    "17",
+    "34",
+    "6",
+    "27",
+    "13",
+    "36",
+    "11",
+    "30",
+    "8",
+    "23",
+    "10",
+    "5",
+    "24",
+    "16",
+    "33",
+    "1",
+    "20",
+    "14",
+    "31",
+    "9",
+    "22",
+    "18",
+    "29",
+    "7",
+    "28",
+    "12",
+    "35",
+    "3",
+    "26"
+  ],
+  "strike_range": [
+    50,
+    2000
+  ],
+  "strike_law": {
+    "strikes": {
+      "count": [
+        1,
+        5
+      ],
+      "values": [
+        50,
+        100,
+        150,
+        200,
+        250,
+        300,
+        350,
+        400,
+        500
+      ]
+    },
+    "forks": {
+      "count": [
+        1,
+        5
+      ],
+      "values": [
+        50,
+        100
+      ]
+    },
+    "restrikes": {
+      "eligible_from": 100,
+      "seconds": [
+        500,
+        700,
+        1000,
+        1500
+      ],
+      "at_most": 1
+    },
+    "struck_at_most": 10
+  },
+  "model": {
+    "id": "xxxtreme-lightning-v1-authored-2026-10-14",
+    "label": "EDGE's authored strike model (v1, 2026-10-14), not the reference's odds"
+  },
+  "targets": [
+    {
+      "id": "straight-0",
+      "family": "Straight",
+      "label": "Straight 0",
+      "mnemonic": "0",
+      "pockets": [
+        "0"
+      ],
+      "payout": 19,
+      "limit": 10000,
+      "anchor": [
+        0,
+        2
+      ]
+    },
+    {
+      "id": "straight-1",
+      "family": "Straight",
+      "label": "Straight 1",
+      "mnemonic": "1",
+      "pockets": [
+        "1"
+      ],
+      "payout": 19,
+      "limit": 10000,
+      "anchor": [
+        2,
+        4
+      ]
+    },
+    {
+      "id": "straight-2",
+      "family": "Straight",
+      "label": "Straight 2",
+      "mnemonic": "2",
+      "pockets": [
+        "2"
+      ],
+      "payout": 19,
+      "limit": 10000,
+      "anchor": [
+        2,
+        2
+      ]
+    },
+    {
+      "id": "straight-3",
+      "family": "Straight",
+      "label": "Straight 3",
+      "mnemonic": "3",
+      "pockets": [
+        "3"
+      ],
+      "payout": 19,
+      "limit": 10000,
+      "anchor": [
+        2,
+        0
+      ]
+    },
+    {
+      "id": "straight-4",
+      "family": "Straight",
+      "label": "Straight 4",
+      "mnemonic": "4",
+      "pockets": [
+        "4"
+      ],
+      "payout": 19,
+      "limit": 10000,
+      "anchor": [
+        4,
+        4
+      ]
+    },
+    {
+      "id": "straight-5",
+      "family": "Straight",
+      "label": "Straight 5",
+      "mnemonic": "5",
+      "pockets": [
+        "5"
+      ],
+      "payout": 19,
+      "limit": 10000,
+      "anchor": [
+        4,
+        2
+      ]
+    },
+    {
+      "id": "straight-6",
+      "family": "Straight",
+      "label": "Straight 6",
+      "mnemonic": "6",
+      "pockets": [
+        "6"
+      ],
+      "payout": 19,
+      "limit": 10000,
+      "anchor": [
+        4,
+        0
+      ]
+    },
+    {
+      "id": "straight-7",
+      "family": "Straight",
+      "label": "Straight 7",
+      "mnemonic": "7",
+      "pockets": [
+        "7"
+      ],
+      "payout": 19,
+      "limit": 10000,
+      "anchor": [
+        6,
+        4
+      ]
+    },
+    {
+      "id": "straight-8",
+      "family": "Straight",
+      "label": "Straight 8",
+      "mnemonic": "8",
+      "pockets": [
+        "8"
+      ],
+      "payout": 19,
+      "limit": 10000,
+      "anchor": [
+        6,
+        2
+      ]
+    },
+    {
+      "id": "straight-9",
+      "family": "Straight",
+      "label": "Straight 9",
+      "mnemonic": "9",
+      "pockets": [
+        "9"
+      ],
+      "payout": 19,
+      "limit": 10000,
+      "anchor": [
+        6,
+        0
+      ]
+    },
+    {
+      "id": "straight-10",
+      "family": "Straight",
+      "label": "Straight 10",
+      "mnemonic": "10",
+      "pockets": [
+        "10"
+      ],
+      "payout": 19,
+      "limit": 10000,
+      "anchor": [
+        8,
+        4
+      ]
+    },
+    {
+      "id": "straight-11",
+      "family": "Straight",
+      "label": "Straight 11",
+      "mnemonic": "11",
+      "pockets": [
+        "11"
+      ],
+      "payout": 19,
+      "limit": 10000,
+      "anchor": [
+        8,
+        2
+      ]
+    },
+    {
+      "id": "straight-12",
+      "family": "Straight",
+      "label": "Straight 12",
+      "mnemonic": "12",
+      "pockets": [
+        "12"
+      ],
+      "payout": 19,
+      "limit": 10000,
+      "anchor": [
+        8,
+        0
+      ]
+    },
+    {
+      "id": "straight-13",
+      "family": "Straight",
+      "label": "Straight 13",
+      "mnemonic": "13",
+      "pockets": [
+        "13"
+      ],
+      "payout": 19,
+      "limit": 10000,
+      "anchor": [
+        10,
+        4
+      ]
+    },
+    {
+      "id": "straight-14",
+      "family": "Straight",
+      "label": "Straight 14",
+      "mnemonic": "14",
+      "pockets": [
+        "14"
+      ],
+      "payout": 19,
+      "limit": 10000,
+      "anchor": [
+        10,
+        2
+      ]
+    },
+    {
+      "id": "straight-15",
+      "family": "Straight",
+      "label": "Straight 15",
+      "mnemonic": "15",
+      "pockets": [
+        "15"
+      ],
+      "payout": 19,
+      "limit": 10000,
+      "anchor": [
+        10,
+        0
+      ]
+    },
+    {
+      "id": "straight-16",
+      "family": "Straight",
+      "label": "Straight 16",
+      "mnemonic": "16",
+      "pockets": [
+        "16"
+      ],
+      "payout": 19,
+      "limit": 10000,
+      "anchor": [
+        12,
+        4
+      ]
+    },
+    {
+      "id": "straight-17",
+      "family": "Straight",
+      "label": "Straight 17",
+      "mnemonic": "17",
+      "pockets": [
+        "17"
+      ],
+      "payout": 19,
+      "limit": 10000,
+      "anchor": [
+        12,
+        2
+      ]
+    },
+    {
+      "id": "straight-18",
+      "family": "Straight",
+      "label": "Straight 18",
+      "mnemonic": "18",
+      "pockets": [
+        "18"
+      ],
+      "payout": 19,
+      "limit": 10000,
+      "anchor": [
+        12,
+        0
+      ]
+    },
+    {
+      "id": "straight-19",
+      "family": "Straight",
+      "label": "Straight 19",
+      "mnemonic": "19",
+      "pockets": [
+        "19"
+      ],
+      "payout": 19,
+      "limit": 10000,
+      "anchor": [
+        14,
+        4
+      ]
+    },
+    {
+      "id": "straight-20",
+      "family": "Straight",
+      "label": "Straight 20",
+      "mnemonic": "20",
+      "pockets": [
+        "20"
+      ],
+      "payout": 19,
+      "limit": 10000,
+      "anchor": [
+        14,
+        2
+      ]
+    },
+    {
+      "id": "straight-21",
+      "family": "Straight",
+      "label": "Straight 21",
+      "mnemonic": "21",
+      "pockets": [
+        "21"
+      ],
+      "payout": 19,
+      "limit": 10000,
+      "anchor": [
+        14,
+        0
+      ]
+    },
+    {
+      "id": "straight-22",
+      "family": "Straight",
+      "label": "Straight 22",
+      "mnemonic": "22",
+      "pockets": [
+        "22"
+      ],
+      "payout": 19,
+      "limit": 10000,
+      "anchor": [
+        16,
+        4
+      ]
+    },
+    {
+      "id": "straight-23",
+      "family": "Straight",
+      "label": "Straight 23",
+      "mnemonic": "23",
+      "pockets": [
+        "23"
+      ],
+      "payout": 19,
+      "limit": 10000,
+      "anchor": [
+        16,
+        2
+      ]
+    },
+    {
+      "id": "straight-24",
+      "family": "Straight",
+      "label": "Straight 24",
+      "mnemonic": "24",
+      "pockets": [
+        "24"
+      ],
+      "payout": 19,
+      "limit": 10000,
+      "anchor": [
+        16,
+        0
+      ]
+    },
+    {
+      "id": "straight-25",
+      "family": "Straight",
+      "label": "Straight 25",
+      "mnemonic": "25",
+      "pockets": [
+        "25"
+      ],
+      "payout": 19,
+      "limit": 10000,
+      "anchor": [
+        18,
+        4
+      ]
+    },
+    {
+      "id": "straight-26",
+      "family": "Straight",
+      "label": "Straight 26",
+      "mnemonic": "26",
+      "pockets": [
+        "26"
+      ],
+      "payout": 19,
+      "limit": 10000,
+      "anchor": [
+        18,
+        2
+      ]
+    },
+    {
+      "id": "straight-27",
+      "family": "Straight",
+      "label": "Straight 27",
+      "mnemonic": "27",
+      "pockets": [
+        "27"
+      ],
+      "payout": 19,
+      "limit": 10000,
+      "anchor": [
+        18,
+        0
+      ]
+    },
+    {
+      "id": "straight-28",
+      "family": "Straight",
+      "label": "Straight 28",
+      "mnemonic": "28",
+      "pockets": [
+        "28"
+      ],
+      "payout": 19,
+      "limit": 10000,
+      "anchor": [
+        20,
+        4
+      ]
+    },
+    {
+      "id": "straight-29",
+      "family": "Straight",
+      "label": "Straight 29",
+      "mnemonic": "29",
+      "pockets": [
+        "29"
+      ],
+      "payout": 19,
+      "limit": 10000,
+      "anchor": [
+        20,
+        2
+      ]
+    },
+    {
+      "id": "straight-30",
+      "family": "Straight",
+      "label": "Straight 30",
+      "mnemonic": "30",
+      "pockets": [
+        "30"
+      ],
+      "payout": 19,
+      "limit": 10000,
+      "anchor": [
+        20,
+        0
+      ]
+    },
+    {
+      "id": "straight-31",
+      "family": "Straight",
+      "label": "Straight 31",
+      "mnemonic": "31",
+      "pockets": [
+        "31"
+      ],
+      "payout": 19,
+      "limit": 10000,
+      "anchor": [
+        22,
+        4
+      ]
+    },
+    {
+      "id": "straight-32",
+      "family": "Straight",
+      "label": "Straight 32",
+      "mnemonic": "32",
+      "pockets": [
+        "32"
+      ],
+      "payout": 19,
+      "limit": 10000,
+      "anchor": [
+        22,
+        2
+      ]
+    },
+    {
+      "id": "straight-33",
+      "family": "Straight",
+      "label": "Straight 33",
+      "mnemonic": "33",
+      "pockets": [
+        "33"
+      ],
+      "payout": 19,
+      "limit": 10000,
+      "anchor": [
+        22,
+        0
+      ]
+    },
+    {
+      "id": "straight-34",
+      "family": "Straight",
+      "label": "Straight 34",
+      "mnemonic": "34",
+      "pockets": [
+        "34"
+      ],
+      "payout": 19,
+      "limit": 10000,
+      "anchor": [
+        24,
+        4
+      ]
+    },
+    {
+      "id": "straight-35",
+      "family": "Straight",
+      "label": "Straight 35",
+      "mnemonic": "35",
+      "pockets": [
+        "35"
+      ],
+      "payout": 19,
+      "limit": 10000,
+      "anchor": [
+        24,
+        2
+      ]
+    },
+    {
+      "id": "straight-36",
+      "family": "Straight",
+      "label": "Straight 36",
+      "mnemonic": "36",
+      "pockets": [
+        "36"
+      ],
+      "payout": 19,
+      "limit": 10000,
+      "anchor": [
+        24,
+        0
+      ]
+    },
+    {
+      "id": "split-1-2",
+      "family": "Split",
+      "label": "Split 1/2",
+      "mnemonic": "s1/2",
+      "pockets": [
+        "1",
+        "2"
+      ],
+      "payout": 17,
+      "limit": 50000,
+      "anchor": [
+        2,
+        3
+      ]
+    },
+    {
+      "id": "split-1-4",
+      "family": "Split",
+      "label": "Split 1/4",
+      "mnemonic": "s1/4",
+      "pockets": [
+        "1",
+        "4"
+      ],
+      "payout": 17,
+      "limit": 50000,
+      "anchor": [
+        3,
+        4
+      ]
+    },
+    {
+      "id": "split-2-3",
+      "family": "Split",
+      "label": "Split 2/3",
+      "mnemonic": "s2/3",
+      "pockets": [
+        "2",
+        "3"
+      ],
+      "payout": 17,
+      "limit": 50000,
+      "anchor": [
+        2,
+        1
+      ]
+    },
+    {
+      "id": "split-2-5",
+      "family": "Split",
+      "label": "Split 2/5",
+      "mnemonic": "s2/5",
+      "pockets": [
+        "2",
+        "5"
+      ],
+      "payout": 17,
+      "limit": 50000,
+      "anchor": [
+        3,
+        2
+      ]
+    },
+    {
+      "id": "split-3-6",
+      "family": "Split",
+      "label": "Split 3/6",
+      "mnemonic": "s3/6",
+      "pockets": [
+        "3",
+        "6"
+      ],
+      "payout": 17,
+      "limit": 50000,
+      "anchor": [
+        3,
+        0
+      ]
+    },
+    {
+      "id": "split-4-5",
+      "family": "Split",
+      "label": "Split 4/5",
+      "mnemonic": "s4/5",
+      "pockets": [
+        "4",
+        "5"
+      ],
+      "payout": 17,
+      "limit": 50000,
+      "anchor": [
+        4,
+        3
+      ]
+    },
+    {
+      "id": "split-4-7",
+      "family": "Split",
+      "label": "Split 4/7",
+      "mnemonic": "s4/7",
+      "pockets": [
+        "4",
+        "7"
+      ],
+      "payout": 17,
+      "limit": 50000,
+      "anchor": [
+        5,
+        4
+      ]
+    },
+    {
+      "id": "split-5-6",
+      "family": "Split",
+      "label": "Split 5/6",
+      "mnemonic": "s5/6",
+      "pockets": [
+        "5",
+        "6"
+      ],
+      "payout": 17,
+      "limit": 50000,
+      "anchor": [
+        4,
+        1
+      ]
+    },
+    {
+      "id": "split-5-8",
+      "family": "Split",
+      "label": "Split 5/8",
+      "mnemonic": "s5/8",
+      "pockets": [
+        "5",
+        "8"
+      ],
+      "payout": 17,
+      "limit": 50000,
+      "anchor": [
+        5,
+        2
+      ]
+    },
+    {
+      "id": "split-6-9",
+      "family": "Split",
+      "label": "Split 6/9",
+      "mnemonic": "s6/9",
+      "pockets": [
+        "6",
+        "9"
+      ],
+      "payout": 17,
+      "limit": 50000,
+      "anchor": [
+        5,
+        0
+      ]
+    },
+    {
+      "id": "split-7-8",
+      "family": "Split",
+      "label": "Split 7/8",
+      "mnemonic": "s7/8",
+      "pockets": [
+        "7",
+        "8"
+      ],
+      "payout": 17,
+      "limit": 50000,
+      "anchor": [
+        6,
+        3
+      ]
+    },
+    {
+      "id": "split-7-10",
+      "family": "Split",
+      "label": "Split 7/10",
+      "mnemonic": "s7/10",
+      "pockets": [
+        "7",
+        "10"
+      ],
+      "payout": 17,
+      "limit": 50000,
+      "anchor": [
+        7,
+        4
+      ]
+    },
+    {
+      "id": "split-8-9",
+      "family": "Split",
+      "label": "Split 8/9",
+      "mnemonic": "s8/9",
+      "pockets": [
+        "8",
+        "9"
+      ],
+      "payout": 17,
+      "limit": 50000,
+      "anchor": [
+        6,
+        1
+      ]
+    },
+    {
+      "id": "split-8-11",
+      "family": "Split",
+      "label": "Split 8/11",
+      "mnemonic": "s8/11",
+      "pockets": [
+        "8",
+        "11"
+      ],
+      "payout": 17,
+      "limit": 50000,
+      "anchor": [
+        7,
+        2
+      ]
+    },
+    {
+      "id": "split-9-12",
+      "family": "Split",
+      "label": "Split 9/12",
+      "mnemonic": "s9/12",
+      "pockets": [
+        "9",
+        "12"
+      ],
+      "payout": 17,
+      "limit": 50000,
+      "anchor": [
+        7,
+        0
+      ]
+    },
+    {
+      "id": "split-10-11",
+      "family": "Split",
+      "label": "Split 10/11",
+      "mnemonic": "s10/11",
+      "pockets": [
+        "10",
+        "11"
+      ],
+      "payout": 17,
+      "limit": 50000,
+      "anchor": [
+        8,
+        3
+      ]
+    },
+    {
+      "id": "split-10-13",
+      "family": "Split",
+      "label": "Split 10/13",
+      "mnemonic": "s10/13",
+      "pockets": [
+        "10",
+        "13"
+      ],
+      "payout": 17,
+      "limit": 50000,
+      "anchor": [
+        9,
+        4
+      ]
+    },
+    {
+      "id": "split-11-12",
+      "family": "Split",
+      "label": "Split 11/12",
+      "mnemonic": "s11/12",
+      "pockets": [
+        "11",
+        "12"
+      ],
+      "payout": 17,
+      "limit": 50000,
+      "anchor": [
+        8,
+        1
+      ]
+    },
+    {
+      "id": "split-11-14",
+      "family": "Split",
+      "label": "Split 11/14",
+      "mnemonic": "s11/14",
+      "pockets": [
+        "11",
+        "14"
+      ],
+      "payout": 17,
+      "limit": 50000,
+      "anchor": [
+        9,
+        2
+      ]
+    },
+    {
+      "id": "split-12-15",
+      "family": "Split",
+      "label": "Split 12/15",
+      "mnemonic": "s12/15",
+      "pockets": [
+        "12",
+        "15"
+      ],
+      "payout": 17,
+      "limit": 50000,
+      "anchor": [
+        9,
+        0
+      ]
+    },
+    {
+      "id": "split-13-14",
+      "family": "Split",
+      "label": "Split 13/14",
+      "mnemonic": "s13/14",
+      "pockets": [
+        "13",
+        "14"
+      ],
+      "payout": 17,
+      "limit": 50000,
+      "anchor": [
+        10,
+        3
+      ]
+    },
+    {
+      "id": "split-13-16",
+      "family": "Split",
+      "label": "Split 13/16",
+      "mnemonic": "s13/16",
+      "pockets": [
+        "13",
+        "16"
+      ],
+      "payout": 17,
+      "limit": 50000,
+      "anchor": [
+        11,
+        4
+      ]
+    },
+    {
+      "id": "split-14-15",
+      "family": "Split",
+      "label": "Split 14/15",
+      "mnemonic": "s14/15",
+      "pockets": [
+        "14",
+        "15"
+      ],
+      "payout": 17,
+      "limit": 50000,
+      "anchor": [
+        10,
+        1
+      ]
+    },
+    {
+      "id": "split-14-17",
+      "family": "Split",
+      "label": "Split 14/17",
+      "mnemonic": "s14/17",
+      "pockets": [
+        "14",
+        "17"
+      ],
+      "payout": 17,
+      "limit": 50000,
+      "anchor": [
+        11,
+        2
+      ]
+    },
+    {
+      "id": "split-15-18",
+      "family": "Split",
+      "label": "Split 15/18",
+      "mnemonic": "s15/18",
+      "pockets": [
+        "15",
+        "18"
+      ],
+      "payout": 17,
+      "limit": 50000,
+      "anchor": [
+        11,
+        0
+      ]
+    },
+    {
+      "id": "split-16-17",
+      "family": "Split",
+      "label": "Split 16/17",
+      "mnemonic": "s16/17",
+      "pockets": [
+        "16",
+        "17"
+      ],
+      "payout": 17,
+      "limit": 50000,
+      "anchor": [
+        12,
+        3
+      ]
+    },
+    {
+      "id": "split-16-19",
+      "family": "Split",
+      "label": "Split 16/19",
+      "mnemonic": "s16/19",
+      "pockets": [
+        "16",
+        "19"
+      ],
+      "payout": 17,
+      "limit": 50000,
+      "anchor": [
+        13,
+        4
+      ]
+    },
+    {
+      "id": "split-17-18",
+      "family": "Split",
+      "label": "Split 17/18",
+      "mnemonic": "s17/18",
+      "pockets": [
+        "17",
+        "18"
+      ],
+      "payout": 17,
+      "limit": 50000,
+      "anchor": [
+        12,
+        1
+      ]
+    },
+    {
+      "id": "split-17-20",
+      "family": "Split",
+      "label": "Split 17/20",
+      "mnemonic": "s17/20",
+      "pockets": [
+        "17",
+        "20"
+      ],
+      "payout": 17,
+      "limit": 50000,
+      "anchor": [
+        13,
+        2
+      ]
+    },
+    {
+      "id": "split-18-21",
+      "family": "Split",
+      "label": "Split 18/21",
+      "mnemonic": "s18/21",
+      "pockets": [
+        "18",
+        "21"
+      ],
+      "payout": 17,
+      "limit": 50000,
+      "anchor": [
+        13,
+        0
+      ]
+    },
+    {
+      "id": "split-19-20",
+      "family": "Split",
+      "label": "Split 19/20",
+      "mnemonic": "s19/20",
+      "pockets": [
+        "19",
+        "20"
+      ],
+      "payout": 17,
+      "limit": 50000,
+      "anchor": [
+        14,
+        3
+      ]
+    },
+    {
+      "id": "split-19-22",
+      "family": "Split",
+      "label": "Split 19/22",
+      "mnemonic": "s19/22",
+      "pockets": [
+        "19",
+        "22"
+      ],
+      "payout": 17,
+      "limit": 50000,
+      "anchor": [
+        15,
+        4
+      ]
+    },
+    {
+      "id": "split-20-21",
+      "family": "Split",
+      "label": "Split 20/21",
+      "mnemonic": "s20/21",
+      "pockets": [
+        "20",
+        "21"
+      ],
+      "payout": 17,
+      "limit": 50000,
+      "anchor": [
+        14,
+        1
+      ]
+    },
+    {
+      "id": "split-20-23",
+      "family": "Split",
+      "label": "Split 20/23",
+      "mnemonic": "s20/23",
+      "pockets": [
+        "20",
+        "23"
+      ],
+      "payout": 17,
+      "limit": 50000,
+      "anchor": [
+        15,
+        2
+      ]
+    },
+    {
+      "id": "split-21-24",
+      "family": "Split",
+      "label": "Split 21/24",
+      "mnemonic": "s21/24",
+      "pockets": [
+        "21",
+        "24"
+      ],
+      "payout": 17,
+      "limit": 50000,
+      "anchor": [
+        15,
+        0
+      ]
+    },
+    {
+      "id": "split-22-23",
+      "family": "Split",
+      "label": "Split 22/23",
+      "mnemonic": "s22/23",
+      "pockets": [
+        "22",
+        "23"
+      ],
+      "payout": 17,
+      "limit": 50000,
+      "anchor": [
+        16,
+        3
+      ]
+    },
+    {
+      "id": "split-22-25",
+      "family": "Split",
+      "label": "Split 22/25",
+      "mnemonic": "s22/25",
+      "pockets": [
+        "22",
+        "25"
+      ],
+      "payout": 17,
+      "limit": 50000,
+      "anchor": [
+        17,
+        4
+      ]
+    },
+    {
+      "id": "split-23-24",
+      "family": "Split",
+      "label": "Split 23/24",
+      "mnemonic": "s23/24",
+      "pockets": [
+        "23",
+        "24"
+      ],
+      "payout": 17,
+      "limit": 50000,
+      "anchor": [
+        16,
+        1
+      ]
+    },
+    {
+      "id": "split-23-26",
+      "family": "Split",
+      "label": "Split 23/26",
+      "mnemonic": "s23/26",
+      "pockets": [
+        "23",
+        "26"
+      ],
+      "payout": 17,
+      "limit": 50000,
+      "anchor": [
+        17,
+        2
+      ]
+    },
+    {
+      "id": "split-24-27",
+      "family": "Split",
+      "label": "Split 24/27",
+      "mnemonic": "s24/27",
+      "pockets": [
+        "24",
+        "27"
+      ],
+      "payout": 17,
+      "limit": 50000,
+      "anchor": [
+        17,
+        0
+      ]
+    },
+    {
+      "id": "split-25-26",
+      "family": "Split",
+      "label": "Split 25/26",
+      "mnemonic": "s25/26",
+      "pockets": [
+        "25",
+        "26"
+      ],
+      "payout": 17,
+      "limit": 50000,
+      "anchor": [
+        18,
+        3
+      ]
+    },
+    {
+      "id": "split-25-28",
+      "family": "Split",
+      "label": "Split 25/28",
+      "mnemonic": "s25/28",
+      "pockets": [
+        "25",
+        "28"
+      ],
+      "payout": 17,
+      "limit": 50000,
+      "anchor": [
+        19,
+        4
+      ]
+    },
+    {
+      "id": "split-26-27",
+      "family": "Split",
+      "label": "Split 26/27",
+      "mnemonic": "s26/27",
+      "pockets": [
+        "26",
+        "27"
+      ],
+      "payout": 17,
+      "limit": 50000,
+      "anchor": [
+        18,
+        1
+      ]
+    },
+    {
+      "id": "split-26-29",
+      "family": "Split",
+      "label": "Split 26/29",
+      "mnemonic": "s26/29",
+      "pockets": [
+        "26",
+        "29"
+      ],
+      "payout": 17,
+      "limit": 50000,
+      "anchor": [
+        19,
+        2
+      ]
+    },
+    {
+      "id": "split-27-30",
+      "family": "Split",
+      "label": "Split 27/30",
+      "mnemonic": "s27/30",
+      "pockets": [
+        "27",
+        "30"
+      ],
+      "payout": 17,
+      "limit": 50000,
+      "anchor": [
+        19,
+        0
+      ]
+    },
+    {
+      "id": "split-28-29",
+      "family": "Split",
+      "label": "Split 28/29",
+      "mnemonic": "s28/29",
+      "pockets": [
+        "28",
+        "29"
+      ],
+      "payout": 17,
+      "limit": 50000,
+      "anchor": [
+        20,
+        3
+      ]
+    },
+    {
+      "id": "split-28-31",
+      "family": "Split",
+      "label": "Split 28/31",
+      "mnemonic": "s28/31",
+      "pockets": [
+        "28",
+        "31"
+      ],
+      "payout": 17,
+      "limit": 50000,
+      "anchor": [
+        21,
+        4
+      ]
+    },
+    {
+      "id": "split-29-30",
+      "family": "Split",
+      "label": "Split 29/30",
+      "mnemonic": "s29/30",
+      "pockets": [
+        "29",
+        "30"
+      ],
+      "payout": 17,
+      "limit": 50000,
+      "anchor": [
+        20,
+        1
+      ]
+    },
+    {
+      "id": "split-29-32",
+      "family": "Split",
+      "label": "Split 29/32",
+      "mnemonic": "s29/32",
+      "pockets": [
+        "29",
+        "32"
+      ],
+      "payout": 17,
+      "limit": 50000,
+      "anchor": [
+        21,
+        2
+      ]
+    },
+    {
+      "id": "split-30-33",
+      "family": "Split",
+      "label": "Split 30/33",
+      "mnemonic": "s30/33",
+      "pockets": [
+        "30",
+        "33"
+      ],
+      "payout": 17,
+      "limit": 50000,
+      "anchor": [
+        21,
+        0
+      ]
+    },
+    {
+      "id": "split-31-32",
+      "family": "Split",
+      "label": "Split 31/32",
+      "mnemonic": "s31/32",
+      "pockets": [
+        "31",
+        "32"
+      ],
+      "payout": 17,
+      "limit": 50000,
+      "anchor": [
+        22,
+        3
+      ]
+    },
+    {
+      "id": "split-31-34",
+      "family": "Split",
+      "label": "Split 31/34",
+      "mnemonic": "s31/34",
+      "pockets": [
+        "31",
+        "34"
+      ],
+      "payout": 17,
+      "limit": 50000,
+      "anchor": [
+        23,
+        4
+      ]
+    },
+    {
+      "id": "split-32-33",
+      "family": "Split",
+      "label": "Split 32/33",
+      "mnemonic": "s32/33",
+      "pockets": [
+        "32",
+        "33"
+      ],
+      "payout": 17,
+      "limit": 50000,
+      "anchor": [
+        22,
+        1
+      ]
+    },
+    {
+      "id": "split-32-35",
+      "family": "Split",
+      "label": "Split 32/35",
+      "mnemonic": "s32/35",
+      "pockets": [
+        "32",
+        "35"
+      ],
+      "payout": 17,
+      "limit": 50000,
+      "anchor": [
+        23,
+        2
+      ]
+    },
+    {
+      "id": "split-33-36",
+      "family": "Split",
+      "label": "Split 33/36",
+      "mnemonic": "s33/36",
+      "pockets": [
+        "33",
+        "36"
+      ],
+      "payout": 17,
+      "limit": 50000,
+      "anchor": [
+        23,
+        0
+      ]
+    },
+    {
+      "id": "split-34-35",
+      "family": "Split",
+      "label": "Split 34/35",
+      "mnemonic": "s34/35",
+      "pockets": [
+        "34",
+        "35"
+      ],
+      "payout": 17,
+      "limit": 50000,
+      "anchor": [
+        24,
+        3
+      ]
+    },
+    {
+      "id": "split-35-36",
+      "family": "Split",
+      "label": "Split 35/36",
+      "mnemonic": "s35/36",
+      "pockets": [
+        "35",
+        "36"
+      ],
+      "payout": 17,
+      "limit": 50000,
+      "anchor": [
+        24,
+        1
+      ]
+    },
+    {
+      "id": "split-0-1",
+      "family": "Split",
+      "label": "Split 0/1",
+      "mnemonic": "s0/1",
+      "pockets": [
+        "0",
+        "1"
+      ],
+      "payout": 17,
+      "limit": 50000,
+      "anchor": [
+        1,
+        4
+      ]
+    },
+    {
+      "id": "split-0-2",
+      "family": "Split",
+      "label": "Split 0/2",
+      "mnemonic": "s0/2",
+      "pockets": [
+        "0",
+        "2"
+      ],
+      "payout": 17,
+      "limit": 50000,
+      "anchor": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "split-0-3",
+      "family": "Split",
+      "label": "Split 0/3",
+      "mnemonic": "s0/3",
+      "pockets": [
+        "0",
+        "3"
+      ],
+      "payout": 17,
+      "limit": 50000,
+      "anchor": [
+        1,
+        0
+      ]
+    },
+    {
+      "id": "street-1",
+      "family": "Street",
+      "label": "Street 1–3",
+      "mnemonic": "st1",
+      "pockets": [
+        "1",
+        "2",
+        "3"
+      ],
+      "payout": 11,
+      "limit": 75000,
+      "anchor": [
+        2,
+        5
+      ]
+    },
+    {
+      "id": "street-4",
+      "family": "Street",
+      "label": "Street 4–6",
+      "mnemonic": "st4",
+      "pockets": [
+        "4",
+        "5",
+        "6"
+      ],
+      "payout": 11,
+      "limit": 75000,
+      "anchor": [
+        4,
+        5
+      ]
+    },
+    {
+      "id": "street-7",
+      "family": "Street",
+      "label": "Street 7–9",
+      "mnemonic": "st7",
+      "pockets": [
+        "7",
+        "8",
+        "9"
+      ],
+      "payout": 11,
+      "limit": 75000,
+      "anchor": [
+        6,
+        5
+      ]
+    },
+    {
+      "id": "street-10",
+      "family": "Street",
+      "label": "Street 10–12",
+      "mnemonic": "st10",
+      "pockets": [
+        "10",
+        "11",
+        "12"
+      ],
+      "payout": 11,
+      "limit": 75000,
+      "anchor": [
+        8,
+        5
+      ]
+    },
+    {
+      "id": "street-13",
+      "family": "Street",
+      "label": "Street 13–15",
+      "mnemonic": "st13",
+      "pockets": [
+        "13",
+        "14",
+        "15"
+      ],
+      "payout": 11,
+      "limit": 75000,
+      "anchor": [
+        10,
+        5
+      ]
+    },
+    {
+      "id": "street-16",
+      "family": "Street",
+      "label": "Street 16–18",
+      "mnemonic": "st16",
+      "pockets": [
+        "16",
+        "17",
+        "18"
+      ],
+      "payout": 11,
+      "limit": 75000,
+      "anchor": [
+        12,
+        5
+      ]
+    },
+    {
+      "id": "street-19",
+      "family": "Street",
+      "label": "Street 19–21",
+      "mnemonic": "st19",
+      "pockets": [
+        "19",
+        "20",
+        "21"
+      ],
+      "payout": 11,
+      "limit": 75000,
+      "anchor": [
+        14,
+        5
+      ]
+    },
+    {
+      "id": "street-22",
+      "family": "Street",
+      "label": "Street 22–24",
+      "mnemonic": "st22",
+      "pockets": [
+        "22",
+        "23",
+        "24"
+      ],
+      "payout": 11,
+      "limit": 75000,
+      "anchor": [
+        16,
+        5
+      ]
+    },
+    {
+      "id": "street-25",
+      "family": "Street",
+      "label": "Street 25–27",
+      "mnemonic": "st25",
+      "pockets": [
+        "25",
+        "26",
+        "27"
+      ],
+      "payout": 11,
+      "limit": 75000,
+      "anchor": [
+        18,
+        5
+      ]
+    },
+    {
+      "id": "street-28",
+      "family": "Street",
+      "label": "Street 28–30",
+      "mnemonic": "st28",
+      "pockets": [
+        "28",
+        "29",
+        "30"
+      ],
+      "payout": 11,
+      "limit": 75000,
+      "anchor": [
+        20,
+        5
+      ]
+    },
+    {
+      "id": "street-31",
+      "family": "Street",
+      "label": "Street 31–33",
+      "mnemonic": "st31",
+      "pockets": [
+        "31",
+        "32",
+        "33"
+      ],
+      "payout": 11,
+      "limit": 75000,
+      "anchor": [
+        22,
+        5
+      ]
+    },
+    {
+      "id": "street-34",
+      "family": "Street",
+      "label": "Street 34–36",
+      "mnemonic": "st34",
+      "pockets": [
+        "34",
+        "35",
+        "36"
+      ],
+      "payout": 11,
+      "limit": 75000,
+      "anchor": [
+        24,
+        5
+      ]
+    },
+    {
+      "id": "zero-street-1",
+      "family": "ZeroTrio",
+      "label": "Street 0/1/2",
+      "mnemonic": "z1",
+      "pockets": [
+        "0",
+        "1",
+        "2"
+      ],
+      "payout": 11,
+      "limit": 75000,
+      "anchor": [
+        1,
+        3
+      ]
+    },
+    {
+      "id": "zero-street-2",
+      "family": "ZeroTrio",
+      "label": "Street 0/2/3",
+      "mnemonic": "z2",
+      "pockets": [
+        "0",
+        "2",
+        "3"
+      ],
+      "payout": 11,
+      "limit": 75000,
+      "anchor": [
+        1,
+        1
+      ]
+    },
+    {
+      "id": "first-four",
+      "family": "ZeroFour",
+      "label": "First four 0/1/2/3",
+      "mnemonic": "z4",
+      "pockets": [
+        "0",
+        "1",
+        "2",
+        "3"
+      ],
+      "payout": 8,
+      "limit": 100000,
+      "anchor": [
+        1,
+        5
+      ]
+    },
+    {
+      "id": "corner-1",
+      "family": "Corner",
+      "label": "Corner 1/2/4/5",
+      "mnemonic": "c1",
+      "pockets": [
+        "1",
+        "2",
+        "4",
+        "5"
+      ],
+      "payout": 8,
+      "limit": 100000,
+      "anchor": [
+        3,
+        3
+      ]
+    },
+    {
+      "id": "corner-2",
+      "family": "Corner",
+      "label": "Corner 2/3/5/6",
+      "mnemonic": "c2",
+      "pockets": [
+        "2",
+        "3",
+        "5",
+        "6"
+      ],
+      "payout": 8,
+      "limit": 100000,
+      "anchor": [
+        3,
+        1
+      ]
+    },
+    {
+      "id": "corner-4",
+      "family": "Corner",
+      "label": "Corner 4/5/7/8",
+      "mnemonic": "c4",
+      "pockets": [
+        "4",
+        "5",
+        "7",
+        "8"
+      ],
+      "payout": 8,
+      "limit": 100000,
+      "anchor": [
+        5,
+        3
+      ]
+    },
+    {
+      "id": "corner-5",
+      "family": "Corner",
+      "label": "Corner 5/6/8/9",
+      "mnemonic": "c5",
+      "pockets": [
+        "5",
+        "6",
+        "8",
+        "9"
+      ],
+      "payout": 8,
+      "limit": 100000,
+      "anchor": [
+        5,
+        1
+      ]
+    },
+    {
+      "id": "corner-7",
+      "family": "Corner",
+      "label": "Corner 7/8/10/11",
+      "mnemonic": "c7",
+      "pockets": [
+        "7",
+        "8",
+        "10",
+        "11"
+      ],
+      "payout": 8,
+      "limit": 100000,
+      "anchor": [
+        7,
+        3
+      ]
+    },
+    {
+      "id": "corner-8",
+      "family": "Corner",
+      "label": "Corner 8/9/11/12",
+      "mnemonic": "c8",
+      "pockets": [
+        "8",
+        "9",
+        "11",
+        "12"
+      ],
+      "payout": 8,
+      "limit": 100000,
+      "anchor": [
+        7,
+        1
+      ]
+    },
+    {
+      "id": "corner-10",
+      "family": "Corner",
+      "label": "Corner 10/11/13/14",
+      "mnemonic": "c10",
+      "pockets": [
+        "10",
+        "11",
+        "13",
+        "14"
+      ],
+      "payout": 8,
+      "limit": 100000,
+      "anchor": [
+        9,
+        3
+      ]
+    },
+    {
+      "id": "corner-11",
+      "family": "Corner",
+      "label": "Corner 11/12/14/15",
+      "mnemonic": "c11",
+      "pockets": [
+        "11",
+        "12",
+        "14",
+        "15"
+      ],
+      "payout": 8,
+      "limit": 100000,
+      "anchor": [
+        9,
+        1
+      ]
+    },
+    {
+      "id": "corner-13",
+      "family": "Corner",
+      "label": "Corner 13/14/16/17",
+      "mnemonic": "c13",
+      "pockets": [
+        "13",
+        "14",
+        "16",
+        "17"
+      ],
+      "payout": 8,
+      "limit": 100000,
+      "anchor": [
+        11,
+        3
+      ]
+    },
+    {
+      "id": "corner-14",
+      "family": "Corner",
+      "label": "Corner 14/15/17/18",
+      "mnemonic": "c14",
+      "pockets": [
+        "14",
+        "15",
+        "17",
+        "18"
+      ],
+      "payout": 8,
+      "limit": 100000,
+      "anchor": [
+        11,
+        1
+      ]
+    },
+    {
+      "id": "corner-16",
+      "family": "Corner",
+      "label": "Corner 16/17/19/20",
+      "mnemonic": "c16",
+      "pockets": [
+        "16",
+        "17",
+        "19",
+        "20"
+      ],
+      "payout": 8,
+      "limit": 100000,
+      "anchor": [
+        13,
+        3
+      ]
+    },
+    {
+      "id": "corner-17",
+      "family": "Corner",
+      "label": "Corner 17/18/20/21",
+      "mnemonic": "c17",
+      "pockets": [
+        "17",
+        "18",
+        "20",
+        "21"
+      ],
+      "payout": 8,
+      "limit": 100000,
+      "anchor": [
+        13,
+        1
+      ]
+    },
+    {
+      "id": "corner-19",
+      "family": "Corner",
+      "label": "Corner 19/20/22/23",
+      "mnemonic": "c19",
+      "pockets": [
+        "19",
+        "20",
+        "22",
+        "23"
+      ],
+      "payout": 8,
+      "limit": 100000,
+      "anchor": [
+        15,
+        3
+      ]
+    },
+    {
+      "id": "corner-20",
+      "family": "Corner",
+      "label": "Corner 20/21/23/24",
+      "mnemonic": "c20",
+      "pockets": [
+        "20",
+        "21",
+        "23",
+        "24"
+      ],
+      "payout": 8,
+      "limit": 100000,
+      "anchor": [
+        15,
+        1
+      ]
+    },
+    {
+      "id": "corner-22",
+      "family": "Corner",
+      "label": "Corner 22/23/25/26",
+      "mnemonic": "c22",
+      "pockets": [
+        "22",
+        "23",
+        "25",
+        "26"
+      ],
+      "payout": 8,
+      "limit": 100000,
+      "anchor": [
+        17,
+        3
+      ]
+    },
+    {
+      "id": "corner-23",
+      "family": "Corner",
+      "label": "Corner 23/24/26/27",
+      "mnemonic": "c23",
+      "pockets": [
+        "23",
+        "24",
+        "26",
+        "27"
+      ],
+      "payout": 8,
+      "limit": 100000,
+      "anchor": [
+        17,
+        1
+      ]
+    },
+    {
+      "id": "corner-25",
+      "family": "Corner",
+      "label": "Corner 25/26/28/29",
+      "mnemonic": "c25",
+      "pockets": [
+        "25",
+        "26",
+        "28",
+        "29"
+      ],
+      "payout": 8,
+      "limit": 100000,
+      "anchor": [
+        19,
+        3
+      ]
+    },
+    {
+      "id": "corner-26",
+      "family": "Corner",
+      "label": "Corner 26/27/29/30",
+      "mnemonic": "c26",
+      "pockets": [
+        "26",
+        "27",
+        "29",
+        "30"
+      ],
+      "payout": 8,
+      "limit": 100000,
+      "anchor": [
+        19,
+        1
+      ]
+    },
+    {
+      "id": "corner-28",
+      "family": "Corner",
+      "label": "Corner 28/29/31/32",
+      "mnemonic": "c28",
+      "pockets": [
+        "28",
+        "29",
+        "31",
+        "32"
+      ],
+      "payout": 8,
+      "limit": 100000,
+      "anchor": [
+        21,
+        3
+      ]
+    },
+    {
+      "id": "corner-29",
+      "family": "Corner",
+      "label": "Corner 29/30/32/33",
+      "mnemonic": "c29",
+      "pockets": [
+        "29",
+        "30",
+        "32",
+        "33"
+      ],
+      "payout": 8,
+      "limit": 100000,
+      "anchor": [
+        21,
+        1
+      ]
+    },
+    {
+      "id": "corner-31",
+      "family": "Corner",
+      "label": "Corner 31/32/34/35",
+      "mnemonic": "c31",
+      "pockets": [
+        "31",
+        "32",
+        "34",
+        "35"
+      ],
+      "payout": 8,
+      "limit": 100000,
+      "anchor": [
+        23,
+        3
+      ]
+    },
+    {
+      "id": "corner-32",
+      "family": "Corner",
+      "label": "Corner 32/33/35/36",
+      "mnemonic": "c32",
+      "pockets": [
+        "32",
+        "33",
+        "35",
+        "36"
+      ],
+      "payout": 8,
+      "limit": 100000,
+      "anchor": [
+        23,
+        1
+      ]
+    },
+    {
+      "id": "line-1",
+      "family": "Line",
+      "label": "Line 1–6",
+      "mnemonic": "l1",
+      "pockets": [
+        "1",
+        "2",
+        "3",
+        "4",
+        "5",
+        "6"
+      ],
+      "payout": 5,
+      "limit": 150000,
+      "anchor": [
+        3,
+        5
+      ]
+    },
+    {
+      "id": "line-4",
+      "family": "Line",
+      "label": "Line 4–9",
+      "mnemonic": "l4",
+      "pockets": [
+        "4",
+        "5",
+        "6",
+        "7",
+        "8",
+        "9"
+      ],
+      "payout": 5,
+      "limit": 150000,
+      "anchor": [
+        5,
+        5
+      ]
+    },
+    {
+      "id": "line-7",
+      "family": "Line",
+      "label": "Line 7–12",
+      "mnemonic": "l7",
+      "pockets": [
+        "7",
+        "8",
+        "9",
+        "10",
+        "11",
+        "12"
+      ],
+      "payout": 5,
+      "limit": 150000,
+      "anchor": [
+        7,
+        5
+      ]
+    },
+    {
+      "id": "line-10",
+      "family": "Line",
+      "label": "Line 10–15",
+      "mnemonic": "l10",
+      "pockets": [
+        "10",
+        "11",
+        "12",
+        "13",
+        "14",
+        "15"
+      ],
+      "payout": 5,
+      "limit": 150000,
+      "anchor": [
+        9,
+        5
+      ]
+    },
+    {
+      "id": "line-13",
+      "family": "Line",
+      "label": "Line 13–18",
+      "mnemonic": "l13",
+      "pockets": [
+        "13",
+        "14",
+        "15",
+        "16",
+        "17",
+        "18"
+      ],
+      "payout": 5,
+      "limit": 150000,
+      "anchor": [
+        11,
+        5
+      ]
+    },
+    {
+      "id": "line-16",
+      "family": "Line",
+      "label": "Line 16–21",
+      "mnemonic": "l16",
+      "pockets": [
+        "16",
+        "17",
+        "18",
+        "19",
+        "20",
+        "21"
+      ],
+      "payout": 5,
+      "limit": 150000,
+      "anchor": [
+        13,
+        5
+      ]
+    },
+    {
+      "id": "line-19",
+      "family": "Line",
+      "label": "Line 19–24",
+      "mnemonic": "l19",
+      "pockets": [
+        "19",
+        "20",
+        "21",
+        "22",
+        "23",
+        "24"
+      ],
+      "payout": 5,
+      "limit": 150000,
+      "anchor": [
+        15,
+        5
+      ]
+    },
+    {
+      "id": "line-22",
+      "family": "Line",
+      "label": "Line 22–27",
+      "mnemonic": "l22",
+      "pockets": [
+        "22",
+        "23",
+        "24",
+        "25",
+        "26",
+        "27"
+      ],
+      "payout": 5,
+      "limit": 150000,
+      "anchor": [
+        17,
+        5
+      ]
+    },
+    {
+      "id": "line-25",
+      "family": "Line",
+      "label": "Line 25–30",
+      "mnemonic": "l25",
+      "pockets": [
+        "25",
+        "26",
+        "27",
+        "28",
+        "29",
+        "30"
+      ],
+      "payout": 5,
+      "limit": 150000,
+      "anchor": [
+        19,
+        5
+      ]
+    },
+    {
+      "id": "line-28",
+      "family": "Line",
+      "label": "Line 28–33",
+      "mnemonic": "l28",
+      "pockets": [
+        "28",
+        "29",
+        "30",
+        "31",
+        "32",
+        "33"
+      ],
+      "payout": 5,
+      "limit": 150000,
+      "anchor": [
+        21,
+        5
+      ]
+    },
+    {
+      "id": "line-31",
+      "family": "Line",
+      "label": "Line 31–36",
+      "mnemonic": "l31",
+      "pockets": [
+        "31",
+        "32",
+        "33",
+        "34",
+        "35",
+        "36"
+      ],
+      "payout": 5,
+      "limit": 150000,
+      "anchor": [
+        23,
+        5
+      ]
+    },
+    {
+      "id": "column-1",
+      "family": "Column",
+      "label": "Column 1",
+      "mnemonic": "co1",
+      "pockets": [
+        "1",
+        "4",
+        "7",
+        "10",
+        "13",
+        "16",
+        "19",
+        "22",
+        "25",
+        "28",
+        "31",
+        "34"
+      ],
+      "payout": 2,
+      "limit": 300000,
+      "anchor": [
+        26,
+        4
+      ]
+    },
+    {
+      "id": "dozen-1",
+      "family": "Dozen",
+      "label": "Dozen 1",
+      "mnemonic": "d1",
+      "pockets": [
+        "1",
+        "2",
+        "3",
+        "4",
+        "5",
+        "6",
+        "7",
+        "8",
+        "9",
+        "10",
+        "11",
+        "12"
+      ],
+      "payout": 2,
+      "limit": 300000,
+      "anchor": [
+        5,
+        6
+      ]
+    },
+    {
+      "id": "column-2",
+      "family": "Column",
+      "label": "Column 2",
+      "mnemonic": "co2",
+      "pockets": [
+        "2",
+        "5",
+        "8",
+        "11",
+        "14",
+        "17",
+        "20",
+        "23",
+        "26",
+        "29",
+        "32",
+        "35"
+      ],
+      "payout": 2,
+      "limit": 300000,
+      "anchor": [
+        26,
+        2
+      ]
+    },
+    {
+      "id": "dozen-2",
+      "family": "Dozen",
+      "label": "Dozen 2",
+      "mnemonic": "d2",
+      "pockets": [
+        "13",
+        "14",
+        "15",
+        "16",
+        "17",
+        "18",
+        "19",
+        "20",
+        "21",
+        "22",
+        "23",
+        "24"
+      ],
+      "payout": 2,
+      "limit": 300000,
+      "anchor": [
+        13,
+        6
+      ]
+    },
+    {
+      "id": "column-3",
+      "family": "Column",
+      "label": "Column 3",
+      "mnemonic": "co3",
+      "pockets": [
+        "3",
+        "6",
+        "9",
+        "12",
+        "15",
+        "18",
+        "21",
+        "24",
+        "27",
+        "30",
+        "33",
+        "36"
+      ],
+      "payout": 2,
+      "limit": 300000,
+      "anchor": [
+        26,
+        0
+      ]
+    },
+    {
+      "id": "dozen-3",
+      "family": "Dozen",
+      "label": "Dozen 3",
+      "mnemonic": "d3",
+      "pockets": [
+        "25",
+        "26",
+        "27",
+        "28",
+        "29",
+        "30",
+        "31",
+        "32",
+        "33",
+        "34",
+        "35",
+        "36"
+      ],
+      "payout": 2,
+      "limit": 300000,
+      "anchor": [
+        21,
+        6
+      ]
+    },
+    {
+      "id": "red",
+      "family": "Red",
+      "label": "Red",
+      "mnemonic": "r",
+      "pockets": [
+        "1",
+        "3",
+        "5",
+        "7",
+        "9",
+        "12",
+        "14",
+        "16",
+        "18",
+        "19",
+        "21",
+        "23",
+        "25",
+        "27",
+        "30",
+        "32",
+        "34",
+        "36"
+      ],
+      "payout": 1,
+      "limit": 500000,
+      "anchor": [
+        11,
+        7
+      ]
+    },
+    {
+      "id": "black",
+      "family": "Black",
+      "label": "Black",
+      "mnemonic": "b",
+      "pockets": [
+        "2",
+        "4",
+        "6",
+        "8",
+        "10",
+        "11",
+        "13",
+        "15",
+        "17",
+        "20",
+        "22",
+        "24",
+        "26",
+        "28",
+        "29",
+        "31",
+        "33",
+        "35"
+      ],
+      "payout": 1,
+      "limit": 500000,
+      "anchor": [
+        15,
+        7
+      ]
+    },
+    {
+      "id": "even",
+      "family": "Even",
+      "label": "Even",
+      "mnemonic": "e",
+      "pockets": [
+        "2",
+        "4",
+        "6",
+        "8",
+        "10",
+        "12",
+        "14",
+        "16",
+        "18",
+        "20",
+        "22",
+        "24",
+        "26",
+        "28",
+        "30",
+        "32",
+        "34",
+        "36"
+      ],
+      "payout": 1,
+      "limit": 500000,
+      "anchor": [
+        7,
+        7
+      ]
+    },
+    {
+      "id": "odd",
+      "family": "Odd",
+      "label": "Odd",
+      "mnemonic": "o",
+      "pockets": [
+        "1",
+        "3",
+        "5",
+        "7",
+        "9",
+        "11",
+        "13",
+        "15",
+        "17",
+        "19",
+        "21",
+        "23",
+        "25",
+        "27",
+        "29",
+        "31",
+        "33",
+        "35"
+      ],
+      "payout": 1,
+      "limit": 500000,
+      "anchor": [
+        19,
+        7
+      ]
+    },
+    {
+      "id": "low",
+      "family": "Low",
+      "label": "1–18",
+      "mnemonic": "lo",
+      "pockets": [
+        "1",
+        "2",
+        "3",
+        "4",
+        "5",
+        "6",
+        "7",
+        "8",
+        "9",
+        "10",
+        "11",
+        "12",
+        "13",
+        "14",
+        "15",
+        "16",
+        "17",
+        "18"
+      ],
+      "payout": 1,
+      "limit": 500000,
+      "anchor": [
+        3,
+        7
+      ]
+    },
+    {
+      "id": "high",
+      "family": "High",
+      "label": "19–36",
+      "mnemonic": "hi",
+      "pockets": [
+        "19",
+        "20",
+        "21",
+        "22",
+        "23",
+        "24",
+        "25",
+        "26",
+        "27",
+        "28",
+        "29",
+        "30",
+        "31",
+        "32",
+        "33",
+        "34",
+        "35",
+        "36"
+      ],
+      "payout": 1,
+      "limit": 500000,
+      "anchor": [
+        23,
+        7
+      ]
+    }
+  ]
+}

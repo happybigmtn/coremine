@@ -1,0 +1,78 @@
+{
+  "schema_version": 1,
+  "delivery": "Standard Blackjack five-seat overview and staged split reveals",
+  "source_baseline": "7492be88ba5854ceecb2bb4eebcd4cfad7656e59",
+  "candidate_state": "Integrated working tree; not committed by game worker",
+  "executable_sha256": "e78ac8a184fdb22e2ad47a42aadc83786cafcc43d1b00a01095987fa7cd07531",
+  "rea_version": "6.5.0",
+  "rea_cli": "/home/r/.npm/_npx/ad9a3fdbcad992c6/node_modules/rea-agents/scripts/rea.mjs",
+  "source_files_sha256": {
+    "src/blackjack/app.rs": "2cbf93e8b40e5140d5d7511e1d9ed0a2b9585281ee2f53ac9b22850b6eb8a2ab",
+    "src/blackjack/ui.rs": "9055fa3bae4b001be38d1a26ae9a67f69b2d43a6be2eff8d20f7f6b5c8cc2233",
+    "tests/blackjack.rs": "3ad16e95aaec997dc03d17254ac0bdc15c58622f3fafd48503403a7a6d0d9393",
+    "Cargo.lock": "8ec640d3698f1e550e0d4f090644a97fdb60f7361d24ae4d943bf833f3aa64bf",
+    "games/blackjack/fixtures/ordinary-five-seat-split-safe-hit-16070952.json": "9b19b69b83980a16589afdd025a293ce21d9dbd6ddab0f4b7aaafde67f48ba41"
+  },
+  "rea_evidence_id": "ev_ebeaecdad2e0a63703f6b2eecb1f7c002d77c2bda97761dffa4785623d39e298",
+  "focused_tests": {
+    "command": "cargo test --locked --offline --test blackjack",
+    "passed": 27,
+    "failed": 0
+  },
+  "clippy": {
+    "command": "cargo clippy --locked --offline --test blackjack -- -D warnings",
+    "passed": true
+  },
+  "packaged_journey": {
+    "scenario": "research/evidence/blackjack/parallel-20261014-overview/normal-five-seat-split.json",
+    "evidence": "research/evidence/blackjack/parallel-20261014-overview/normal-five-seat-split.capture.json",
+    "verification": "research/evidence/blackjack/parallel-20261014-overview/verification.json",
+    "rendered_frames": 532,
+    "checks_passed": 22,
+    "checks_failed": 0,
+    "dimensions": [
+      [
+        64,
+        22
+      ],
+      [
+        80,
+        24
+      ]
+    ],
+    "motion": "normal; source-derived finite replay; actual resize during split",
+    "capture_sha256": "1966d0d632d7001d2a91173ebbe80ca493f3e66eff89d2710beb5d75545cb46d"
+  },
+  "retained_source": [
+    "games/validation/catalog-comparison/blackjack-multiseat-evidence.json",
+    "research/evidence/catalog-comparison/blackjack-multiseat-ordinary-v3/decision-0-1-split.png",
+    "research/evidence/blackjack/ordinary-complete-v1/network.json:events[10]",
+    "research/evidence/blackjack/ordinary-complete-v1/public-decisions.png"
+  ],
+  "adaptations": [
+    "Five fixed terminal seat positions rather than rotating camera",
+    "Compact one-line overview at22rows; two lines from24rows",
+    "Opening follows each newly public player face",
+    "Split faces arrive450ms apart; duration is terminal design",
+    "Busy screens show skip/locked instead of a premature next-actor action target"
+  ],
+  "open_requirements": [
+    "Whole-game source/capture fidelity remains partial",
+    "Source Split ready wallet99400 disagrees with receipt99500; native retained99500 remains explicit",
+    "Mixed Main/PerfectPairs/21+3 and Double/Hit combinations covered synthetically here; not new browser observations",
+    "Resplit limits, split aces, insurance seat choice, general Cash Out pricing and exact source timing remain open",
+    "PaperRNG, EDGE economics and onchain authority deferred"
+  ],
+  "failures_retained": [
+    "research/evidence/blackjack/parallel-20261014-overview/failed-event-order.scenario.json",
+    "research/evidence/blackjack/parallel-20261014-overview/before-busy-label-fix",
+    "research/evidence/blackjack/parallel-20261014-overview/interim-busy-label-fix",
+    "research/evidence/blackjack/parallel-20261014-overview/before-footer-help-fix"
+  ],
+  "focused_host_tests": {
+    "command": "cargo test --locked --offline --test casino --test blackjack",
+    "blackjack_passed": 27,
+    "host_passed": 9,
+    "failed": 0
+  }
+}

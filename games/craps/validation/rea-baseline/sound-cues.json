@@ -1,0 +1,469 @@
+{
+ "source": "sound package evo-craps-rng ecasOptions.json (SHA-256 1bf1b71b1e82fc6e4799170abc2c94a85854ad9a6869b52932ec1f62969066c7; meta.version 6.3.1, hash bd0a32df); no audio was copied, durations are the atlas sample counts at 48 kHz",
+ "buses": {
+  "master": {
+   "destination": "OUTPUT"
+  },
+  "effects": {
+   "volume": 1,
+   "destination": "master"
+  },
+  "voice": {
+   "volume": 1,
+   "destination": "master"
+  },
+  "music": {
+   "volume": 1,
+   "destination": "master"
+  },
+  "CrapsMusic": {
+   "volume": 0.12589254117941673,
+   "destination": "music"
+  }
+ },
+ "music": {
+  "tracks": 8,
+  "durations_s": [
+   117.32,
+   166.684,
+   173.973,
+   184.262,
+   186.158,
+   194.718,
+   195.07,
+   198.897
+  ],
+  "bus_gain": "CrapsMusic",
+  "CrapsMusic_bus_gain_db": -18.0,
+  "default_settings_music_slider": "about 40% (desktop and phone Settings)"
+ },
+ "cues": {
+  "clickUIButton": {
+   "bus": "effects",
+   "source": "clickUIButton",
+   "source_duration_s": null,
+   "gain": null,
+   "stealer": "Debounce",
+   "event_actions": [
+    {
+     "type": "bufferPlay",
+     "args": [
+      {
+       "name": "clickUIButton"
+      }
+     ]
+    }
+   ]
+  },
+  "clickingFail": {
+   "bus": "effects",
+   "source": "clickingFail",
+   "source_duration_s": null,
+   "gain": null,
+   "stealer": "Debounce",
+   "event_actions": [
+    {
+     "type": "bufferPlay",
+     "args": [
+      {
+       "name": "clickingFail"
+      }
+     ]
+    }
+   ]
+  },
+  "repeatDouble": {
+   "bus": "effects",
+   "source": "repeatDouble",
+   "source_duration_s": null,
+   "gain": null,
+   "stealer": "Debounce",
+   "event_actions": [
+    {
+     "type": "bufferPlay",
+     "args": [
+      {
+       "name": "repeatDouble"
+      }
+     ]
+    }
+   ]
+  },
+  "undo": {
+   "bus": "effects",
+   "source": "undo",
+   "source_duration_s": null,
+   "gain": null,
+   "stealer": "Debounce",
+   "event_actions": [
+    {
+     "type": "bufferPlay",
+     "args": [
+      {
+       "name": "undo"
+      }
+     ]
+    }
+   ]
+  },
+  "openPopup": {
+   "bus": "effects",
+   "source": "openPopup",
+   "source_duration_s": null,
+   "gain": 1,
+   "stealer": "Debounce",
+   "event_actions": [
+    {
+     "type": "bufferPlay",
+     "args": [
+      {
+       "name": "openPopup",
+       "gain": 0.8
+      }
+     ]
+    }
+   ]
+  },
+  "selectChip": {
+   "bus": "effects",
+   "source": "selectChip",
+   "source_duration_s": null,
+   "gain": null,
+   "stealer": "Debounce",
+   "event_actions": [
+    {
+     "type": "bufferPlay",
+     "args": [
+      {
+       "name": "selectChip"
+      }
+     ]
+    }
+   ]
+  },
+  "placeChip": {
+   "bus": "effects",
+   "source": "placeChip",
+   "source_duration_s": null,
+   "gain": null,
+   "stealer": "Debounce",
+   "event_actions": [
+    {
+     "type": "bufferPlay",
+     "args": [
+      {
+       "name": "placeChip"
+      }
+     ]
+    }
+   ]
+  },
+  "chipstack": {
+   "bus": "effects",
+   "source": "chipstack",
+   "source_duration_s": null,
+   "gain": null,
+   "stealer": "Debounce",
+   "event_actions": [
+    {
+     "type": "bufferPlay",
+     "args": [
+      {
+       "name": "chipstack"
+      }
+     ]
+    }
+   ]
+  },
+  "placeBet": {
+   "bus": "effects",
+   "source": "placeChip",
+   "source_duration_s": null,
+   "gain": null,
+   "stealer": null,
+   "event_actions": [
+    {
+     "type": "bufferPlay",
+     "args": [
+      {
+       "name": "placeBet"
+      }
+     ]
+    }
+   ]
+  },
+  "placeBets": {
+   "bus": "effects",
+   "source": "repeatDouble",
+   "source_duration_s": null,
+   "gain": null,
+   "stealer": null,
+   "event_actions": [
+    {
+     "type": "bufferPlay",
+     "args": [
+      {
+       "name": "placeBets"
+      }
+     ]
+    }
+   ]
+  },
+  "chipWin": {
+   "bus": "effects",
+   "source": "chipstack",
+   "source_duration_s": null,
+   "gain": null,
+   "stealer": null,
+   "event_actions": [
+    {
+     "type": "bufferPlay",
+     "args": [
+      {
+       "name": "chipWin"
+      }
+     ]
+    }
+   ]
+  },
+  "win": {
+   "bus": "effects",
+   "source": "craps_win",
+   "source_duration_s": 2.971,
+   "gain": null,
+   "stealer": null,
+   "event_actions": [
+    {
+     "type": "bufferPlay",
+     "args": [
+      {
+       "name": "win"
+      }
+     ]
+    }
+   ]
+  },
+  "puckDrop": {
+   "bus": "effects",
+   "source": "craps_puckDrop",
+   "source_duration_s": 0.383,
+   "gain": null,
+   "stealer": null,
+   "event_actions": [
+    {
+     "type": "bufferPlay",
+     "args": [
+      {
+       "name": "puckDrop",
+       "gain": {
+        "param": 0,
+        "min": {
+         "in": 0,
+         "out": 0
+        },
+        "max": {
+         "in": 1,
+         "out": 1
+        },
+        "fallback": 0.45
+       }
+      }
+     ]
+    }
+   ]
+  },
+  "puckFlip": {
+   "bus": "effects",
+   "source": "craps_puckFlip",
+   "source_duration_s": 0.406,
+   "gain": 0.3,
+   "stealer": null,
+   "event_actions": [
+    {
+     "type": "bufferPlay",
+     "args": [
+      {
+       "name": "puckFlip"
+      }
+     ]
+    }
+   ]
+  },
+  "openBowl": {
+   "bus": "effects",
+   "source": "craps_openBowlWithDice",
+   "source_duration_s": 0.414,
+   "gain": 0.4,
+   "stealer": null,
+   "event_actions": [
+    {
+     "type": "bufferPlay",
+     "args": [
+      {
+       "name": "openBowl"
+      }
+     ]
+    }
+   ]
+  },
+  "flipBowlWithoutDice": {
+   "bus": "effects",
+   "source": "craps_flipBowlWithoutDice",
+   "source_duration_s": 0.604,
+   "gain": null,
+   "stealer": null,
+   "event_actions": [
+    {
+     "type": "bufferPlay",
+     "args": [
+      {
+       "name": "flipBowlWithoutDice"
+      }
+     ]
+    }
+   ]
+  },
+  "voice_placeBets": {
+   "bus": "voice",
+   "source": "voice_placeBets",
+   "source_duration_s": null,
+   "gain": 0.6309573444801932,
+   "stealer": "voice",
+   "event_actions": [
+    {
+     "type": "bufferPlay",
+     "args": [
+      {
+       "name": "voice_placeBets"
+      }
+     ]
+    }
+   ]
+  },
+  "voice_youWin": {
+   "bus": "voice",
+   "source": "voice_youWin",
+   "source_duration_s": null,
+   "gain": 0.6309573444801932,
+   "stealer": "voice",
+   "event_actions": [
+    {
+     "type": "bufferPlay",
+     "args": [
+      {
+       "name": "voice_youWin"
+      }
+     ]
+    }
+   ]
+  },
+  "tableHitEarly": {
+   "bus": "effects",
+   "container_strategy": "sequence-restart",
+   "voices": 2,
+   "gain": [
+    0.7,
+    0.8
+   ],
+   "source_durations_s": [
+    1.123,
+    1.175
+   ],
+   "event_actions": [
+    {
+     "type": "containerPlay",
+     "args": [
+      {
+       "name": "tableHitEarly"
+      }
+     ]
+    }
+   ]
+  },
+  "tableHitMid": {
+   "bus": "effects",
+   "container_strategy": "random-standard",
+   "voices": 3,
+   "gain": [
+    [
+     0.3,
+     0.5
+    ]
+   ],
+   "source_durations_s": [
+    0.993,
+    0.993,
+    1.123
+   ],
+   "event_actions": [
+    {
+     "type": "containerPlay",
+     "args": [
+      {
+       "name": "tableHitMid"
+      }
+     ]
+    }
+   ]
+  },
+  "tableHitLate": {
+   "bus": "effects",
+   "container_strategy": "random-standard",
+   "voices": 4,
+   "gain": [
+    0.3,
+    0.4
+   ],
+   "source_durations_s": [
+    0.914,
+    0.914,
+    0.94,
+    0.993
+   ],
+   "event_actions": [
+    {
+     "type": "containerPlay",
+     "args": [
+      {
+       "name": "tableHitLate"
+      }
+     ]
+    }
+   ]
+  },
+  "wallHit": {
+   "bus": "effects",
+   "container_strategy": "random-standard",
+   "voices": 4,
+   "gain": 0.6,
+   "source_durations_s": [
+    1.071,
+    1.123,
+    1.123,
+    1.202
+   ],
+   "event_actions": [
+    {
+     "type": "containerPlay",
+     "args": [
+      {
+       "name": "wallHit"
+      }
+     ]
+    }
+   ]
+  }
+ },
+ "triggers_in_client": {
+  "PlayDieSound": "dice physics events WallHit / TableHitEarly / TableHitMid / TableHitLate -> wallHit / tableHit* containers (random voice, detune and pan per hit)",
+  "PlayBowlSound": "Shoot dice bowl: openBowl when the bowl opens with dice, flipBowlWithoutDice when it closes",
+  "PlayPuckSound": "puckDrop (gain 0.6) / puckDropWeak (puckDrop at 0.3) during the 1.5 s drop; puckFlip at the end of the 0.3 s flip",
+  "PressedShootButton": "clickUIButton at 0.3",
+  "CameraAnimationEnd after StartGame": "voice_placeBets when the dealer-voice volume > 0 (desktop); on phones it plays on the first gesture after a log event",
+  "Bet": "chip sound chosen from the placed chips (placeChip / placeBets); with Keep Winning Bets the re-placed winners sound 2.5 s later",
+  "warning": "clickingFail (refusals)",
+  "ResolveGame": "win, plus voice_youWin when the dealer-voice volume > 0, only when the round is a net win (isWinner)",
+  "SetPhaseAllowsToRoll": "chipWin when there are winning chips"
+ },
+ "measured": "see cadence-bands.json rows with kind \"audio\" (press_sound, dice_first_impact_sound, dice_last_impact_sound_to_result, result_sound, late_sound)"
+}

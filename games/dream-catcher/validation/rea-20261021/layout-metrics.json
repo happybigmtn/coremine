@@ -1,0 +1,6923 @@
+{
+ "d1024-betting-booked": {
+  "viewport": [
+   1024,
+   723
+  ],
+  "page": {
+   "w": 1024,
+   "h": 768
+  },
+  "frame_offset": {
+   "x": 0,
+   "y": 45
+  },
+  "dpr": 1,
+  "canvas": {
+   "box": [
+    0,
+    73.5,
+    1024,
+    576
+   ],
+   "backing": [
+    1280,
+    720
+   ]
+  },
+  "render_scale": 1.25,
+  "roles": {
+   "history-statistic-row": {
+    "box": [
+     346.4,
+     76.5,
+     5606.6,
+     19.9
+    ],
+    "share": [
+     5.475,
+     0.028
+    ],
+    "centre": [
+     3.076,
+     0.12
+    ],
+    "text": "1 1 1 1 5 1 10 2 2 1 2 2 1 1 2 2 40 10 1",
+    "font": {
+     "size": "6.4px",
+     "weight": "400",
+     "family": "Inter, Arial, sans-serif",
+     "spacing": "normal",
+     "transform": "none"
+    },
+    "color": "rgb(255, 255, 255)",
+    "bg": null,
+    "radius": null
+   },
+   "spin-button": {
+    "box": [
+     761,
+     460.8,
+     61.4,
+     61.4
+    ],
+    "share": [
+     0.06,
+     0.085
+    ],
+    "centre": [
+     0.773,
+     0.68
+    ],
+    "text": "SPIN",
+    "font": {
+     "size": "6.66667px",
+     "weight": "400",
+     "family": "Inter, Arial, sans-serif",
+     "spacing": "normal",
+     "transform": "none"
+    },
+    "color": "rgb(255, 255, 255)",
+    "bg": null,
+    "radius": "50%"
+   },
+   "spin-button-label": {
+    "box": [
+     771.3,
+     482.5,
+     40.6,
+     17.6
+    ],
+    "share": [
+     0.04,
+     0.024
+    ],
+    "centre": [
+     0.773,
+     0.68
+    ],
+    "text": "SPIN",
+    "font": {
+     "size": "14.627px",
+     "weight": "700",
+     "family": "Inter",
+     "spacing": "normal",
+     "transform": "none"
+    },
+    "color": "rgb(255, 255, 255)",
+    "bg": null,
+    "radius": "50%"
+   },
+   "betting-grid-container": {
+    "box": [
+     292,
+     445.8,
+     440.4,
+     104.1
+    ],
+    "share": [
+     0.43,
+     0.144
+    ],
+    "centre": [
+     0.5,
+     0.689
+    ],
+    "text": "PAYS 1x 0.10 PAYS 2x 0.10 PAYS 5x 0.10 P",
+    "font": {
+     "size": "6.4px",
+     "weight": "400",
+     "family": "Inter, Arial, sans-serif",
+     "spacing": "normal",
+     "transform": "none"
+    },
+    "color": "rgb(255, 255, 255)",
+    "bg": null,
+    "radius": null
+   },
+   "bet-spot-01": {
+    "box": [
+     292,
+     445.8,
+     142.8,
+     49
+    ],
+    "share": [
+     0.139,
+     0.068
+    ],
+    "centre": [
+     0.355,
+     0.65
+    ],
+    "text": "PAYS 1x 0.10",
+    "font": {
+     "size": "6.4px",
+     "weight": "400",
+     "family": "Inter, Arial, sans-serif",
+     "spacing": "normal",
+     "transform": "none"
+    },
+    "color": "rgb(255, 255, 255)",
+    "bg": null,
+    "radius": null
+   },
+   "chip": {
+    "box": [
+     303.4,
+     456.7,
+     27.3,
+     27.3
+    ],
+    "share": [
+     0.027,
+     0.038
+    ],
+    "centre": [
+     0.31,
+     0.651
+    ],
+    "text": "0.10",
+    "font": {
+     "size": "6.4px",
+     "weight": "400",
+     "family": "Inter, Arial, sans-serif",
+     "spacing": "normal",
+     "transform": "none"
+    },
+    "color": "rgb(255, 255, 255)",
+    "bg": null,
+    "radius": "50%"
+   },
+   "chip-value": {
+    "box": [
+     310.8,
+     466.5,
+     12.5,
+     7.3
+    ],
+    "share": [
+     0.012,
+     0.01
+    ],
+    "centre": [
+     0.31,
+     0.65
+    ],
+    "text": "",
+    "font": {
+     "size": "18px",
+     "weight": "600",
+     "family": "Inter, Arial, sans-serif",
+     "spacing": "normal",
+     "transform": "none"
+    },
+    "color": "rgb(146, 146, 146)",
+    "bg": null,
+    "radius": null
+   },
+   "bet-spot-02": {
+    "box": [
+     440.8,
+     445.8,
+     142.8,
+     49
+    ],
+    "share": [
+     0.139,
+     0.068
+    ],
+    "centre": [
+     0.5,
+     0.65
+    ],
+    "text": "PAYS 2x 0.10",
+    "font": {
+     "size": "6.4px",
+     "weight": "400",
+     "family": "Inter, Arial, sans-serif",
+     "spacing": "normal",
+     "transform": "none"
+    },
+    "color": "rgb(255, 255, 255)",
+    "bg": null,
+    "radius": null
+   },
+   "bet-spot-05": {
+    "box": [
+     589.6,
+     445.8,
+     142.8,
+     49
+    ],
+    "share": [
+     0.139,
+     0.068
+    ],
+    "centre": [
+     0.646,
+     0.65
+    ],
+    "text": "PAYS 5x 0.10",
+    "font": {
+     "size": "6.4px",
+     "weight": "400",
+     "family": "Inter, Arial, sans-serif",
+     "spacing": "normal",
+     "transform": "none"
+    },
+    "color": "rgb(255, 255, 255)",
+    "bg": null,
+    "radius": null
+   },
+   "bet-spot-10": {
+    "box": [
+     292,
+     500.8,
+     142.8,
+     49
+    ],
+    "share": [
+     0.139,
+     0.068
+    ],
+    "centre": [
+     0.355,
+     0.727
+    ],
+    "text": "PAYS 10x 0.10",
+    "font": {
+     "size": "6.4px",
+     "weight": "400",
+     "family": "Inter, Arial, sans-serif",
+     "spacing": "normal",
+     "transform": "none"
+    },
+    "color": "rgb(255, 255, 255)",
+    "bg": null,
+    "radius": null
+   },
+   "bet-spot-20": {
+    "box": [
+     440.8,
+     500.8,
+     142.8,
+     49
+    ],
+    "share": [
+     0.139,
+     0.068
+    ],
+    "centre": [
+     0.5,
+     0.727
+    ],
+    "text": "PAYS 20x 0.10",
+    "font": {
+     "size": "6.4px",
+     "weight": "400",
+     "family": "Inter, Arial, sans-serif",
+     "spacing": "normal",
+     "transform": "none"
+    },
+    "color": "rgb(255, 255, 255)",
+    "bg": null,
+    "radius": null
+   },
+   "bet-spot-40": {
+    "box": [
+     589.6,
+     500.8,
+     142.8,
+     49
+    ],
+    "share": [
+     0.139,
+     0.068
+    ],
+    "centre": [
+     0.646,
+     0.727
+    ],
+    "text": "PAYS 40x 0.10",
+    "font": {
+     "size": "6.4px",
+     "weight": "400",
+     "family": "Inter, Arial, sans-serif",
+     "spacing": "normal",
+     "transform": "none"
+    },
+    "color": "rgb(255, 255, 255)",
+    "bg": null,
+    "radius": null
+   },
+   "bet-on-all-button": {
+    "box": [
+     292,
+     555.1,
+     440,
+     29.3
+    ],
+    "share": [
+     0.43,
+     0.041
+    ],
+    "centre": [
+     0.5,
+     0.788
+    ],
+    "text": "BET ON ALL",
+    "font": {
+     "size": "7.68px",
+     "weight": "400",
+     "family": "Inter, Arial, sans-serif",
+     "spacing": "normal",
+     "transform": "none"
+    },
+    "color": "rgb(255, 255, 255)",
+    "bg": null,
+    "radius": null
+   },
+   "undo-button": {
+    "box": [
+     358.2,
+     600.4,
+     28.8,
+     28.8
+    ],
+    "share": [
+     0.028,
+     0.04
+    ],
+    "centre": [
+     0.364,
+     0.85
+    ],
+    "text": "",
+    "font": {
+     "size": "13.3333px",
+     "weight": "500",
+     "family": "Inter, Arial, sans-serif",
+     "spacing": "normal",
+     "transform": "none"
+    },
+    "color": "rgba(255, 255, 255, 0.8)",
+    "bg": null,
+    "radius": "14.4px"
+   },
+   "chip-stack": {
+    "box": [
+     390.2,
+     597.4,
+     243.6,
+     34.8
+    ],
+    "share": [
+     0.238,
+     0.048
+    ],
+    "centre": [
+     0.5,
+     0.85
+    ],
+    "text": "0.10 0.50 1 5 25 100 500",
+    "font": {
+     "size": "6.4px",
+     "weight": "400",
+     "family": "Inter, Arial, sans-serif",
+     "spacing": "normal",
+     "transform": "none"
+    },
+    "color": "rgb(255, 255, 255)",
+    "bg": null,
+    "radius": null
+   },
+   "selected-chip": {
+    "box": [
+     389.2,
+     596.4,
+     36.8,
+     36.8
+    ],
+    "share": [
+     0.036,
+     0.051
+    ],
+    "centre": [
+     0.398,
+     0.85
+    ],
+    "text": "0.10",
+    "font": {
+     "size": "6.4px",
+     "weight": "400",
+     "family": "Inter, Arial, sans-serif",
+     "spacing": "normal",
+     "transform": "none"
+    },
+    "color": "rgb(255, 255, 255)",
+    "bg": null,
+    "radius": "50%"
+   },
+   "double-button": {
+    "box": [
+     637,
+     600.4,
+     28.8,
+     28.8
+    ],
+    "share": [
+     0.028,
+     0.04
+    ],
+    "centre": [
+     0.636,
+     0.85
+    ],
+    "text": "",
+    "font": {
+     "size": "13.3333px",
+     "weight": "500",
+     "family": "Inter, Arial, sans-serif",
+     "spacing": "normal",
+     "transform": "none"
+    },
+    "color": "rgba(255, 255, 255, 0.8)",
+    "bg": null,
+    "radius": "14.4px"
+   },
+   "table-name": {
+    "box": [
+     6.4,
+     81.5,
+     154.7,
+     14
+    ],
+    "share": [
+     0.151,
+     0.019
+    ],
+    "centre": [
+     0.082,
+     0.122
+    ],
+    "text": "First Person Dream Catcher",
+    "font": {
+     "size": "11.7312px",
+     "weight": "500",
+     "family": "Inter, Arial, sans-serif",
+     "spacing": "normal",
+     "transform": "none"
+    },
+    "color": "rgb(255, 255, 255)",
+    "bg": null,
+    "radius": null
+   },
+   "table-limits": {
+    "box": [
+     164.3,
+     81.5,
+     72.8,
+     14
+    ],
+    "share": [
+     0.071,
+     0.019
+    ],
+    "centre": [
+     0.196,
+     0.122
+    ],
+    "text": "$0.10\u20135,000",
+    "font": {
+     "size": "11.7312px",
+     "weight": "500",
+     "family": "Inter, Arial, sans-serif",
+     "spacing": "normal",
+     "transform": "none"
+    },
+    "color": "rgb(251, 220, 1)",
+    "bg": null,
+    "radius": null
+   },
+   "bet-limits_pin-button": {
+    "box": [
+     242.4,
+     80.5,
+     16,
+     16
+    ],
+    "share": [
+     0.016,
+     0.022
+    ],
+    "centre": [
+     0.245,
+     0.122
+    ],
+    "text": "",
+    "font": {
+     "size": "11.7312px",
+     "weight": "400",
+     "family": "Inter, Arial, sans-serif",
+     "spacing": "normal",
+     "transform": "none"
+    },
+    "color": "rgb(255, 255, 255)",
+    "bg": null,
+    "radius": null
+   },
+   "top-right-corner": {
+    "box": [
+     899.9,
+     73.5,
+     124.1,
+     35.2
+    ],
+    "share": [
+     0.121,
+     0.049
+    ],
+    "centre": [
+     0.939,
+     0.126
+    ],
+    "text": "",
+    "font": {
+     "size": "6.4px",
+     "weight": "400",
+     "family": "Inter, Arial, sans-serif",
+     "spacing": "normal",
+     "transform": "none"
+    },
+    "color": "rgb(255, 255, 255)",
+    "bg": null,
+    "radius": null
+   },
+   "volume-button": {
+    "box": [
+     907,
+     76.7,
+     25.6,
+     25.6
+    ],
+    "share": [
+     0.025,
+     0.035
+    ],
+    "centre": [
+     0.898,
+     0.124
+    ],
+    "text": "",
+    "font": {
+     "size": "13.3333px",
+     "weight": "500",
+     "family": "Inter, Arial, sans-serif",
+     "spacing": "normal",
+     "transform": "none"
+    },
+    "color": "rgba(255, 255, 255, 0.9)",
+    "bg": null,
+    "radius": "12.8px"
+   },
+   "settings-button": {
+    "box": [
+     936.4,
+     76.7,
+     25.6,
+     25.6
+    ],
+    "share": [
+     0.025,
+     0.035
+    ],
+    "centre": [
+     0.927,
+     0.124
+    ],
+    "text": "",
+    "font": {
+     "size": "13.3333px",
+     "weight": "500",
+     "family": "Inter, Arial, sans-serif",
+     "spacing": "normal",
+     "transform": "none"
+    },
+    "color": "rgba(255, 255, 255, 0.9)",
+    "bg": null,
+    "radius": "12.8px"
+   },
+   "help-button": {
+    "box": [
+     965.8,
+     76.7,
+     25.6,
+     25.6
+    ],
+    "share": [
+     0.025,
+     0.035
+    ],
+    "centre": [
+     0.956,
+     0.124
+    ],
+    "text": "",
+    "font": {
+     "size": "13.3333px",
+     "weight": "500",
+     "family": "Inter, Arial, sans-serif",
+     "spacing": "normal",
+     "transform": "none"
+    },
+    "color": "rgba(255, 255, 255, 0.9)",
+    "bg": null,
+    "radius": "12.8px"
+   },
+   "fullscreen-button": {
+    "box": [
+     995.2,
+     76.7,
+     25.6,
+     25.6
+    ],
+    "share": [
+     0.025,
+     0.035
+    ],
+    "centre": [
+     0.984,
+     0.124
+    ],
+    "text": "",
+    "font": {
+     "size": "13.3333px",
+     "weight": "500",
+     "family": "Inter, Arial, sans-serif",
+     "spacing": "normal",
+     "transform": "none"
+    },
+    "color": "rgba(255, 255, 255, 0.9)",
+    "bg": null,
+    "radius": "12.8px"
+   },
+   "balance-label": {
+    "box": [
+     3.2,
+     617.5,
+     105.1,
+     28.8
+    ],
+    "share": [
+     0.103,
+     0.04
+    ],
+    "centre": [
+     0.054,
+     0.874
+    ],
+    "text": "BALANCE $999",
+    "font": {
+     "size": "6.4px",
+     "weight": "500",
+     "family": "Inter, Arial, sans-serif",
+     "spacing": "normal",
+     "transform": "none"
+    },
+    "color": "rgba(255, 255, 255, 0.9)",
+    "bg": "rgba(26, 26, 26, 0.6)",
+    "radius": "28.8px"
+   },
+   "balance-label-title": {
+    "box": [
+     4.2,
+     621,
+     103.1,
+     9
+    ],
+    "share": [
+     0.101,
+     0.012
+    ],
+    "centre": [
+     0.054,
+     0.865
+    ],
+    "text": "BALANCE",
+    "font": {
+     "size": "7.46667px",
+     "weight": "500",
+     "family": "Inter, Arial, sans-serif",
+     "spacing": "normal",
+     "transform": "none"
+    },
+    "color": "rgba(255, 255, 255, 0.9)",
+    "bg": null,
+    "radius": null
+   },
+   "balance-label-value": {
+    "box": [
+     42.1,
+     629,
+     27.2,
+     13
+    ],
+    "share": [
+     0.027,
+     0.018
+    ],
+    "centre": [
+     0.054,
+     0.879
+    ],
+    "text": "$999",
+    "font": {
+     "size": "10.6667px",
+     "weight": "500",
+     "family": "Inter, Arial, sans-serif",
+     "spacing": "normal",
+     "transform": "none"
+    },
+    "color": "rgb(251, 220, 1)",
+    "bg": null,
+    "radius": null
+   },
+   "total-bet-label": {
+    "box": [
+     112.1,
+     617.5,
+     99.6,
+     28.8
+    ],
+    "share": [
+     0.097,
+     0.04
+    ],
+    "centre": [
+     0.158,
+     0.874
+    ],
+    "text": "TOTAL BET $0.60",
+    "font": {
+     "size": "6.4px",
+     "weight": "500",
+     "family": "Inter, Arial, sans-serif",
+     "spacing": "normal",
+     "transform": "none"
+    },
+    "color": "rgba(255, 255, 255, 0.9)",
+    "bg": "rgba(26, 26, 26, 0.6)",
+    "radius": "28.8px"
+   },
+   "total-bet-label-title": {
+    "box": [
+     113.1,
+     621,
+     97.6,
+     9
+    ],
+    "share": [
+     0.095,
+     0.012
+    ],
+    "centre": [
+     0.158,
+     0.865
+    ],
+    "text": "TOTAL BET",
+    "font": {
+     "size": "7.46667px",
+     "weight": "500",
+     "family": "Inter, Arial, sans-serif",
+     "spacing": "normal",
+     "transform": "none"
+    },
+    "color": "rgba(255, 255, 255, 0.9)",
+    "bg": null,
+    "radius": null
+   },
+   "total-bet-label-value": {
+    "box": [
+     147,
+     629,
+     29.8,
+     13
+    ],
+    "share": [
+     0.029,
+     0.018
+    ],
+    "centre": [
+     0.158,
+     0.879
+    ],
+    "text": "$0.60",
+    "font": {
+     "size": "10.6667px",
+     "weight": "500",
+     "family": "Inter, Arial, sans-serif",
+     "spacing": "normal",
+     "transform": "none"
+    },
+    "color": "rgb(251, 220, 1)",
+    "bg": null,
+    "radius": null
+   },
+   "dropdown-button": {
+    "box": [
+     959.4,
+     617.5,
+     28.8,
+     28.8
+    ],
+    "share": [
+     0.028,
+     0.04
+    ],
+    "centre": [
+     0.951,
+     0.874
+    ],
+    "text": "",
+    "font": {
+     "size": "13.3333px",
+     "weight": "500",
+     "family": "Inter, Arial, sans-serif",
+     "spacing": "normal",
+     "transform": "none"
+    },
+    "color": "rgba(255, 255, 255, 0.9)",
+    "bg": null,
+    "radius": "14.4px"
+   },
+   "autoplay-button": {
+    "box": [
+     992,
+     617.5,
+     28.8,
+     28.8
+    ],
+    "share": [
+     0.028,
+     0.04
+    ],
+    "centre": [
+     0.983,
+     0.874
+    ],
+    "text": "",
+    "font": {
+     "size": "13.3333px",
+     "weight": "500",
+     "family": "Inter, Arial, sans-serif",
+     "spacing": "normal",
+     "transform": "none"
+    },
+    "color": "rgba(255, 255, 255, 0.9)",
+    "bg": null,
+    "radius": "14.4px"
+   }
+  },
+  "derived": {
+   "board_width_share": 0.43,
+   "board_height_share": 0.144,
+   "board_top_share": 0.617,
+   "bet_spot_aspect": 2.91,
+   "bet_spot_px": [
+    142.8,
+    49
+   ],
+   "chip_diameter_px": 27.3,
+   "spin_diameter_px": 61.4,
+   "canvas_share": [
+    1.0,
+    0.797
+   ]
+  }
+ },
+ "d1024-betting-empty": {
+  "viewport": [
+   1024,
+   723
+  ],
+  "page": {
+   "w": 1024,
+   "h": 768
+  },
+  "frame_offset": {
+   "x": 0,
+   "y": 45
+  },
+  "dpr": 1,
+  "canvas": {
+   "box": [
+    0,
+    73.5,
+    1024,
+    576
+   ],
+   "backing": [
+    1280,
+    720
+   ]
+  },
+  "render_scale": 1.25,
+  "roles": {
+   "history-statistic-row": {
+    "box": [
+     346.4,
+     76.5,
+     5606.6,
+     19.9
+    ],
+    "share": [
+     5.475,
+     0.028
+    ],
+    "centre": [
+     3.076,
+     0.12
+    ],
+    "text": "1 1 1 1 5 1 10 2 2 1 2 2 1 1 2 2 40 10 1",
+    "font": {
+     "size": "6.4px",
+     "weight": "400",
+     "family": "Inter, Arial, sans-serif",
+     "spacing": "normal",
+     "transform": "none"
+    },
+    "color": "rgb(255, 255, 255)",
+    "bg": null,
+    "radius": null
+   },
+   "spin-button": {
+    "box": [
+     761,
+     460.8,
+     61.4,
+     61.4
+    ],
+    "share": [
+     0.06,
+     0.085
+    ],
+    "centre": [
+     0.773,
+     0.68
+    ],
+    "text": "REBET",
+    "font": {
+     "size": "6.66667px",
+     "weight": "400",
+     "family": "Inter, Arial, sans-serif",
+     "spacing": "normal",
+     "transform": "none"
+    },
+    "color": "rgb(255, 255, 255)",
+    "bg": null,
+    "radius": "50%"
+   },
+   "spin-button-label": {
+    "box": [
+     771.3,
+     484.7,
+     40.6,
+     13.2
+    ],
+    "share": [
+     0.04,
+     0.018
+    ],
+    "centre": [
+     0.773,
+     0.68
+    ],
+    "text": "REBET",
+    "font": {
+     "size": "10.986px",
+     "weight": "700",
+     "family": "Inter",
+     "spacing": "normal",
+     "transform": "none"
+    },
+    "color": "rgb(255, 255, 255)",
+    "bg": null,
+    "radius": "50%"
+   },
+   "betting-grid-container": {
+    "box": [
+     292,
+     445.8,
+     440.4,
+     104.1
+    ],
+    "share": [
+     0.43,
+     0.144
+    ],
+    "centre": [
+     0.5,
+     0.689
+    ],
+    "text": "PAYS 1x PAYS 2x PAYS 5x PAYS 10x PAYS 20",
+    "font": {
+     "size": "6.4px",
+     "weight": "400",
+     "family": "Inter, Arial, sans-serif",
+     "spacing": "normal",
+     "transform": "none"
+    },
+    "color": "rgb(255, 255, 255)",
+    "bg": null,
+    "radius": null
+   },
+   "bet-spot-01": {
+    "box": [
+     292,
+     445.8,
+     142.8,
+     49
+    ],
+    "share": [
+     0.139,
+     0.068
+    ],
+    "centre": [
+     0.355,
+     0.65
+    ],
+    "text": "PAYS 1x",
+    "font": {
+     "size": "6.4px",
+     "weight": "400",
+     "family": "Inter, Arial, sans-serif",
+     "spacing": "normal",
+     "transform": "none"
+    },
+    "color": "rgb(255, 255, 255)",
+    "bg": null,
+    "radius": null
+   },
+   "bet-spot-02": {
+    "box": [
+     440.8,
+     445.8,
+     142.8,
+     49
+    ],
+    "share": [
+     0.139,
+     0.068
+    ],
+    "centre": [
+     0.5,
+     0.65
+    ],
+    "text": "PAYS 2x",
+    "font": {
+     "size": "6.4px",
+     "weight": "400",
+     "family": "Inter, Arial, sans-serif",
+     "spacing": "normal",
+     "transform": "none"
+    },
+    "color": "rgb(255, 255, 255)",
+    "bg": null,
+    "radius": null
+   },
+   "bet-spot-05": {
+    "box": [
+     589.6,
+     445.8,
+     142.8,
+     49
+    ],
+    "share": [
+     0.139,
+     0.068
+    ],
+    "centre": [
+     0.646,
+     0.65
+    ],
+    "text": "PAYS 5x",
+    "font": {
+     "size": "6.4px",
+     "weight": "400",
+     "family": "Inter, Arial, sans-serif",
+     "spacing": "normal",
+     "transform": "none"
+    },
+    "color": "rgb(255, 255, 255)",
+    "bg": null,
+    "radius": null
+   },
+   "bet-spot-10": {
+    "box": [
+     292,
+     500.8,
+     142.8,
+     49
+    ],
+    "share": [
+     0.139,
+     0.068
+    ],
+    "centre": [
+     0.355,
+     0.727
+    ],
+    "text": "PAYS 10x",
+    "font": {
+     "size": "6.4px",
+     "weight": "400",
+     "family": "Inter, Arial, sans-serif",
+     "spacing": "normal",
+     "transform": "none"
+    },
+    "color": "rgb(255, 255, 255)",
+    "bg": null,
+    "radius": null
+   },
+   "bet-spot-20": {
+    "box": [
+     440.8,
+     500.8,
+     142.8,
+     49
+    ],
+    "share": [
+     0.139,
+     0.068
+    ],
+    "centre": [
+     0.5,
+     0.727
+    ],
+    "text": "PAYS 20x",
+    "font": {
+     "size": "6.4px",
+     "weight": "400",
+     "family": "Inter, Arial, sans-serif",
+     "spacing": "normal",
+     "transform": "none"
+    },
+    "color": "rgb(255, 255, 255)",
+    "bg": null,
+    "radius": null
+   },
+   "bet-spot-40": {
+    "box": [
+     589.6,
+     500.8,
+     142.8,
+     49
+    ],
+    "share": [
+     0.139,
+     0.068
+    ],
+    "centre": [
+     0.646,
+     0.727
+    ],
+    "text": "PAYS 40x",
+    "font": {
+     "size": "6.4px",
+     "weight": "400",
+     "family": "Inter, Arial, sans-serif",
+     "spacing": "normal",
+     "transform": "none"
+    },
+    "color": "rgb(255, 255, 255)",
+    "bg": null,
+    "radius": null
+   },
+   "bet-on-all-button": {
+    "box": [
+     292,
+     555.1,
+     440,
+     29.3
+    ],
+    "share": [
+     0.43,
+     0.041
+    ],
+    "centre": [
+     0.5,
+     0.788
+    ],
+    "text": "BET ON ALL",
+    "font": {
+     "size": "7.68px",
+     "weight": "400",
+     "family": "Inter, Arial, sans-serif",
+     "spacing": "normal",
+     "transform": "none"
+    },
+    "color": "rgb(255, 255, 255)",
+    "bg": null,
+    "radius": null
+   },
+   "undo-button": {
+    "box": [
+     358.2,
+     600.4,
+     28.8,
+     28.8
+    ],
+    "share": [
+     0.028,
+     0.04
+    ],
+    "centre": [
+     0.364,
+     0.85
+    ],
+    "text": "",
+    "font": {
+     "size": "13.3333px",
+     "weight": "500",
+     "family": "Inter, Arial, sans-serif",
+     "spacing": "normal",
+     "transform": "none"
+    },
+    "color": "rgba(255, 255, 255, 0.32)",
+    "bg": null,
+    "radius": "14.4px"
+   },
+   "chip-stack": {
+    "box": [
+     390.2,
+     597.4,
+     243.6,
+     34.8
+    ],
+    "share": [
+     0.238,
+     0.048
+    ],
+    "centre": [
+     0.5,
+     0.85
+    ],
+    "text": "0.10 0.50 1 5 25 100 500",
+    "font": {
+     "size": "6.4px",
+     "weight": "400",
+     "family": "Inter, Arial, sans-serif",
+     "spacing": "normal",
+     "transform": "none"
+    },
+    "color": "rgb(255, 255, 255)",
+    "bg": null,
+    "radius": null
+   },
+   "selected-chip": {
+    "box": [
+     389.2,
+     596.4,
+     36.8,
+     36.8
+    ],
+    "share": [
+     0.036,
+     0.051
+    ],
+    "centre": [
+     0.398,
+     0.85
+    ],
+    "text": "0.10",
+    "font": {
+     "size": "6.4px",
+     "weight": "400",
+     "family": "Inter, Arial, sans-serif",
+     "spacing": "normal",
+     "transform": "none"
+    },
+    "color": "rgb(255, 255, 255)",
+    "bg": null,
+    "radius": "50%"
+   },
+   "chip": {
+    "box": [
+     393.2,
+     600.4,
+     28.8,
+     28.8
+    ],
+    "share": [
+     0.028,
+     0.04
+    ],
+    "centre": [
+     0.398,
+     0.85
+    ],
+    "text": "0.10",
+    "font": {
+     "size": "6.4px",
+     "weight": "400",
+     "family": "Inter, Arial, sans-serif",
+     "spacing": "normal",
+     "transform": "none"
+    },
+    "color": "rgb(255, 255, 255)",
+    "bg": null,
+    "radius": "50%"
+   },
+   "chip-value": {
+    "box": [
+     401,
+     610.8,
+     13.2,
+     7.8
+    ],
+    "share": [
+     0.013,
+     0.011
+    ],
+    "centre": [
+     0.398,
+     0.85
+    ],
+    "text": "",
+    "font": {
+     "size": "18px",
+     "weight": "600",
+     "family": "Inter, Arial, sans-serif",
+     "spacing": "normal",
+     "transform": "none"
+    },
+    "color": "rgb(146, 146, 146)",
+    "bg": null,
+    "radius": null
+   },
+   "table-name": {
+    "box": [
+     6.4,
+     81.5,
+     154.7,
+     14
+    ],
+    "share": [
+     0.151,
+     0.019
+    ],
+    "centre": [
+     0.082,
+     0.122
+    ],
+    "text": "First Person Dream Catcher",
+    "font": {
+     "size": "11.7312px",
+     "weight": "500",
+     "family": "Inter, Arial, sans-serif",
+     "spacing": "normal",
+     "transform": "none"
+    },
+    "color": "rgb(255, 255, 255)",
+    "bg": null,
+    "radius": null
+   },
+   "table-limits": {
+    "box": [
+     164.3,
+     81.5,
+     72.8,
+     14
+    ],
+    "share": [
+     0.071,
+     0.019
+    ],
+    "centre": [
+     0.196,
+     0.122
+    ],
+    "text": "$0.10\u20135,000",
+    "font": {
+     "size": "11.7312px",
+     "weight": "500",
+     "family": "Inter, Arial, sans-serif",
+     "spacing": "normal",
+     "transform": "none"
+    },
+    "color": "rgb(251, 220, 1)",
+    "bg": null,
+    "radius": null
+   },
+   "bet-limits_pin-button": {
+    "box": [
+     242.4,
+     80.5,
+     16,
+     16
+    ],
+    "share": [
+     0.016,
+     0.022
+    ],
+    "centre": [
+     0.245,
+     0.122
+    ],
+    "text": "",
+    "font": {
+     "size": "11.7312px",
+     "weight": "400",
+     "family": "Inter, Arial, sans-serif",
+     "spacing": "normal",
+     "transform": "none"
+    },
+    "color": "rgb(255, 255, 255)",
+    "bg": null,
+    "radius": null
+   },
+   "top-right-corner": {
+    "box": [
+     899.9,
+     73.5,
+     124.1,
+     35.2
+    ],
+    "share": [
+     0.121,
+     0.049
+    ],
+    "centre": [
+     0.939,
+     0.126
+    ],
+    "text": "",
+    "font": {
+     "size": "6.4px",
+     "weight": "400",
+     "family": "Inter, Arial, sans-serif",
+     "spacing": "normal",
+     "transform": "none"
+    },
+    "color": "rgb(255, 255, 255)",
+    "bg": null,
+    "radius": null
+   },
+   "volume-button": {
+    "box": [
+     907,
+     76.7,
+     25.6,
+     25.6
+    ],
+    "share": [
+     0.025,
+     0.035
+    ],
+    "centre": [
+     0.898,
+     0.124
+    ],
+    "text": "",
+    "font": {
+     "size": "13.3333px",
+     "weight": "500",
+     "family": "Inter, Arial, sans-serif",
+     "spacing": "normal",
+     "transform": "none"
+    },
+    "color": "rgba(255, 255, 255, 0.9)",
+    "bg": null,
+    "radius": "12.8px"
+   },
+   "settings-button": {
+    "box": [
+     936.4,
+     76.7,
+     25.6,
+     25.6
+    ],
+    "share": [
+     0.025,
+     0.035
+    ],
+    "centre": [
+     0.927,
+     0.124
+    ],
+    "text": "",
+    "font": {
+     "size": "13.3333px",
+     "weight": "500",
+     "family": "Inter, Arial, sans-serif",
+     "spacing": "normal",
+     "transform": "none"
+    },
+    "color": "rgba(255, 255, 255, 0.9)",
+    "bg": null,
+    "radius": "12.8px"
+   },
+   "help-button": {
+    "box": [
+     965.8,
+     76.7,
+     25.6,
+     25.6
+    ],
+    "share": [
+     0.025,
+     0.035
+    ],
+    "centre": [
+     0.956,
+     0.124
+    ],
+    "text": "",
+    "font": {
+     "size": "13.3333px",
+     "weight": "500",
+     "family": "Inter, Arial, sans-serif",
+     "spacing": "normal",
+     "transform": "none"
+    },
+    "color": "rgba(255, 255, 255, 0.9)",
+    "bg": null,
+    "radius": "12.8px"
+   },
+   "fullscreen-button": {
+    "box": [
+     995.2,
+     76.7,
+     25.6,
+     25.6
+    ],
+    "share": [
+     0.025,
+     0.035
+    ],
+    "centre": [
+     0.984,
+     0.124
+    ],
+    "text": "",
+    "font": {
+     "size": "13.3333px",
+     "weight": "500",
+     "family": "Inter, Arial, sans-serif",
+     "spacing": "normal",
+     "transform": "none"
+    },
+    "color": "rgba(255, 255, 255, 0.9)",
+    "bg": null,
+    "radius": "12.8px"
+   },
+   "balance-label": {
+    "box": [
+     3.2,
+     617.5,
+     105.1,
+     28.8
+    ],
+    "share": [
+     0.103,
+     0.04
+    ],
+    "centre": [
+     0.054,
+     0.874
+    ],
+    "text": "BALANCE $999.60",
+    "font": {
+     "size": "6.4px",
+     "weight": "500",
+     "family": "Inter, Arial, sans-serif",
+     "spacing": "normal",
+     "transform": "none"
+    },
+    "color": "rgba(255, 255, 255, 0.9)",
+    "bg": "rgba(26, 26, 26, 0.6)",
+    "radius": "28.8px"
+   },
+   "balance-label-title": {
+    "box": [
+     4.2,
+     621,
+     103.1,
+     9
+    ],
+    "share": [
+     0.101,
+     0.012
+    ],
+    "centre": [
+     0.054,
+     0.865
+    ],
+    "text": "BALANCE",
+    "font": {
+     "size": "7.46667px",
+     "weight": "500",
+     "family": "Inter, Arial, sans-serif",
+     "spacing": "normal",
+     "transform": "none"
+    },
+    "color": "rgba(255, 255, 255, 0.9)",
+    "bg": null,
+    "radius": null
+   },
+   "balance-label-value": {
+    "box": [
+     34.1,
+     629,
+     43.3,
+     13
+    ],
+    "share": [
+     0.042,
+     0.018
+    ],
+    "centre": [
+     0.054,
+     0.879
+    ],
+    "text": "$999.60",
+    "font": {
+     "size": "10.6667px",
+     "weight": "500",
+     "family": "Inter, Arial, sans-serif",
+     "spacing": "normal",
+     "transform": "none"
+    },
+    "color": "rgb(251, 220, 1)",
+    "bg": null,
+    "radius": null
+   },
+   "total-bet-label": {
+    "box": [
+     112.1,
+     617.5,
+     99.6,
+     28.8
+    ],
+    "share": [
+     0.097,
+     0.04
+    ],
+    "centre": [
+     0.158,
+     0.874
+    ],
+    "text": "TOTAL BET $0",
+    "font": {
+     "size": "6.4px",
+     "weight": "500",
+     "family": "Inter, Arial, sans-serif",
+     "spacing": "normal",
+     "transform": "none"
+    },
+    "color": "rgba(255, 255, 255, 0.9)",
+    "bg": "rgba(26, 26, 26, 0.6)",
+    "radius": "28.8px"
+   },
+   "total-bet-label-title": {
+    "box": [
+     113.1,
+     621,
+     97.6,
+     9
+    ],
+    "share": [
+     0.095,
+     0.012
+    ],
+    "centre": [
+     0.158,
+     0.865
+    ],
+    "text": "TOTAL BET",
+    "font": {
+     "size": "7.46667px",
+     "weight": "500",
+     "family": "Inter, Arial, sans-serif",
+     "spacing": "normal",
+     "transform": "none"
+    },
+    "color": "rgba(255, 255, 255, 0.9)",
+    "bg": null,
+    "radius": null
+   },
+   "total-bet-label-value": {
+    "box": [
+     155.1,
+     629,
+     13.8,
+     13
+    ],
+    "share": [
+     0.013,
+     0.018
+    ],
+    "centre": [
+     0.158,
+     0.879
+    ],
+    "text": "$0",
+    "font": {
+     "size": "10.6667px",
+     "weight": "500",
+     "family": "Inter, Arial, sans-serif",
+     "spacing": "normal",
+     "transform": "none"
+    },
+    "color": "rgb(251, 220, 1)",
+    "bg": null,
+    "radius": null
+   },
+   "dropdown-button": {
+    "box": [
+     959.4,
+     617.5,
+     28.8,
+     28.8
+    ],
+    "share": [
+     0.028,
+     0.04
+    ],
+    "centre": [
+     0.951,
+     0.874
+    ],
+    "text": "",
+    "font": {
+     "size": "13.3333px",
+     "weight": "500",
+     "family": "Inter, Arial, sans-serif",
+     "spacing": "normal",
+     "transform": "none"
+    },
+    "color": "rgba(255, 255, 255, 0.9)",
+    "bg": null,
+    "radius": "14.4px"
+   },
+   "autoplay-button": {
+    "box": [
+     992,
+     617.5,
+     28.8,
+     28.8
+    ],
+    "share": [
+     0.028,
+     0.04
+    ],
+    "centre": [
+     0.983,
+     0.874
+    ],
+    "text": "",
+    "font": {
+     "size": "13.3333px",
+     "weight": "500",
+     "family": "Inter, Arial, sans-serif",
+     "spacing": "normal",
+     "transform": "none"
+    },
+    "color": "rgba(255, 255, 255, 0.9)",
+    "bg": null,
+    "radius": "14.4px"
+   }
+  },
+  "derived": {
+   "board_width_share": 0.43,
+   "board_height_share": 0.144,
+   "board_top_share": 0.617,
+   "bet_spot_aspect": 2.91,
+   "bet_spot_px": [
+    142.8,
+    49
+   ],
+   "chip_diameter_px": 28.8,
+   "spin_diameter_px": 61.4,
+   "canvas_share": [
+    1.0,
+    0.797
+   ]
+  }
+ },
+ "d1440-betting-booked": {
+  "viewport": [
+   1440,
+   855
+  ],
+  "page": {
+   "w": 1440,
+   "h": 900
+  },
+  "frame_offset": {
+   "x": 0,
+   "y": 45
+  },
+  "dpr": 1,
+  "canvas": {
+   "box": [
+    0,
+    22.5,
+    1440,
+    810
+   ],
+   "backing": [
+    1800,
+    1012
+   ]
+  },
+  "render_scale": 1.25,
+  "roles": {
+   "history-statistic-row": {
+    "box": [
+     464,
+     25.5,
+     8624.1,
+     30.8
+    ],
+    "share": [
+     5.989,
+     0.036
+    ],
+    "centre": [
+     3.317,
+     0.048
+    ],
+    "text": "1 1 1 5 1 10 2 2 1 2 2 1 1 2 2 40 10 1 5",
+    "font": {
+     "size": "9px",
+     "weight": "400",
+     "family": "Inter, Arial, sans-serif",
+     "spacing": "normal",
+     "transform": "none"
+    },
+    "color": "rgb(255, 255, 255)",
+    "bg": null,
+    "radius": null
+   },
+   "spin-button": {
+    "box": [
+     1070.1,
+     570,
+     86.4,
+     86.4
+    ],
+    "share": [
+     0.06,
+     0.101
+    ],
+    "centre": [
+     0.773,
+     0.717
+    ],
+    "text": "SPIN",
+    "font": {
+     "size": "9.375px",
+     "weight": "400",
+     "family": "Inter, Arial, sans-serif",
+     "spacing": "normal",
+     "transform": "none"
+    },
+    "color": "rgb(255, 255, 255)",
+    "bg": null,
+    "radius": "50%"
+   },
+   "spin-button-label": {
+    "box": [
+     1084.7,
+     600.7,
+     57.2,
+     24.4
+    ],
+    "share": [
+     0.04,
+     0.029
+    ],
+    "centre": [
+     0.773,
+     0.717
+    ],
+    "text": "SPIN",
+    "font": {
+     "size": "20.307px",
+     "weight": "700",
+     "family": "Inter",
+     "spacing": "normal",
+     "transform": "none"
+    },
+    "color": "rgb(255, 255, 255)",
+    "bg": null,
+    "radius": "50%"
+   },
+   "betting-grid-container": {
+    "box": [
+     410.5,
+     546.3,
+     619.2,
+     146.4
+    ],
+    "share": [
+     0.43,
+     0.171
+    ],
+    "centre": [
+     0.5,
+     0.725
+    ],
+    "text": "PAYS 1x 0.10 PAYS 2x 0.10 PAYS 5x 0.10 P",
+    "font": {
+     "size": "9px",
+     "weight": "400",
+     "family": "Inter, Arial, sans-serif",
+     "spacing": "normal",
+     "transform": "none"
+    },
+    "color": "rgb(255, 255, 255)",
+    "bg": null,
+    "radius": null
+   },
+   "bet-spot-01": {
+    "box": [
+     410.5,
+     546.3,
+     200.8,
+     69
+    ],
+    "share": [
+     0.139,
+     0.081
+    ],
+    "centre": [
+     0.355,
+     0.679
+    ],
+    "text": "PAYS 1x 0.10",
+    "font": {
+     "size": "9px",
+     "weight": "400",
+     "family": "Inter, Arial, sans-serif",
+     "spacing": "normal",
+     "transform": "none"
+    },
+    "color": "rgb(255, 255, 255)",
+    "bg": null,
+    "radius": null
+   },
+   "chip": {
+    "box": [
+     426.6,
+     561.6,
+     38.3,
+     38.3
+    ],
+    "share": [
+     0.027,
+     0.045
+    ],
+    "centre": [
+     0.31,
+     0.679
+    ],
+    "text": "0.10",
+    "font": {
+     "size": "9px",
+     "weight": "400",
+     "family": "Inter, Arial, sans-serif",
+     "spacing": "normal",
+     "transform": "none"
+    },
+    "color": "rgb(255, 255, 255)",
+    "bg": null,
+    "radius": "50%"
+   },
+   "chip-value": {
+    "box": [
+     436.9,
+     575.3,
+     17.6,
+     10.3
+    ],
+    "share": [
+     0.012,
+     0.012
+    ],
+    "centre": [
+     0.31,
+     0.679
+    ],
+    "text": "",
+    "font": {
+     "size": "18px",
+     "weight": "600",
+     "family": "Inter, Arial, sans-serif",
+     "spacing": "normal",
+     "transform": "none"
+    },
+    "color": "rgb(146, 146, 146)",
+    "bg": null,
+    "radius": null
+   },
+   "bet-spot-02": {
+    "box": [
+     619.7,
+     546.3,
+     200.8,
+     69
+    ],
+    "share": [
+     0.139,
+     0.081
+    ],
+    "centre": [
+     0.5,
+     0.679
+    ],
+    "text": "PAYS 2x 0.10",
+    "font": {
+     "size": "9px",
+     "weight": "400",
+     "family": "Inter, Arial, sans-serif",
+     "spacing": "normal",
+     "transform": "none"
+    },
+    "color": "rgb(255, 255, 255)",
+    "bg": null,
+    "radius": null
+   },
+   "bet-spot-05": {
+    "box": [
+     828.9,
+     546.3,
+     200.8,
+     69
+    ],
+    "share": [
+     0.139,
+     0.081
+    ],
+    "centre": [
+     0.645,
+     0.679
+    ],
+    "text": "PAYS 5x 0.10",
+    "font": {
+     "size": "9px",
+     "weight": "400",
+     "family": "Inter, Arial, sans-serif",
+     "spacing": "normal",
+     "transform": "none"
+    },
+    "color": "rgb(255, 255, 255)",
+    "bg": null,
+    "radius": null
+   },
+   "bet-spot-10": {
+    "box": [
+     410.5,
+     623.6,
+     200.8,
+     69
+    ],
+    "share": [
+     0.139,
+     0.081
+    ],
+    "centre": [
+     0.355,
+     0.77
+    ],
+    "text": "PAYS 10x 0.10",
+    "font": {
+     "size": "9px",
+     "weight": "400",
+     "family": "Inter, Arial, sans-serif",
+     "spacing": "normal",
+     "transform": "none"
+    },
+    "color": "rgb(255, 255, 255)",
+    "bg": null,
+    "radius": null
+   },
+   "bet-spot-20": {
+    "box": [
+     619.7,
+     623.6,
+     200.8,
+     69
+    ],
+    "share": [
+     0.139,
+     0.081
+    ],
+    "centre": [
+     0.5,
+     0.77
+    ],
+    "text": "PAYS 20x 0.10",
+    "font": {
+     "size": "9px",
+     "weight": "400",
+     "family": "Inter, Arial, sans-serif",
+     "spacing": "normal",
+     "transform": "none"
+    },
+    "color": "rgb(255, 255, 255)",
+    "bg": null,
+    "radius": null
+   },
+   "bet-spot-40": {
+    "box": [
+     828.9,
+     623.6,
+     200.8,
+     69
+    ],
+    "share": [
+     0.139,
+     0.081
+    ],
+    "centre": [
+     0.645,
+     0.77
+    ],
+    "text": "PAYS 40x 0.10",
+    "font": {
+     "size": "9px",
+     "weight": "400",
+     "family": "Inter, Arial, sans-serif",
+     "spacing": "normal",
+     "transform": "none"
+    },
+    "color": "rgb(255, 255, 255)",
+    "bg": null,
+    "radius": null
+   },
+   "bet-on-all-button": {
+    "box": [
+     410.5,
+     699.8,
+     619,
+     41.3
+    ],
+    "share": [
+     0.43,
+     0.048
+    ],
+    "centre": [
+     0.5,
+     0.843
+    ],
+    "text": "BET ON ALL",
+    "font": {
+     "size": "10.8px",
+     "weight": "400",
+     "family": "Inter, Arial, sans-serif",
+     "spacing": "normal",
+     "transform": "none"
+    },
+    "color": "rgb(255, 255, 255)",
+    "bg": null,
+    "radius": null
+   },
+   "undo-button": {
+    "box": [
+     498.3,
+     763.5,
+     40.5,
+     40.5
+    ],
+    "share": [
+     0.028,
+     0.047
+    ],
+    "centre": [
+     0.36,
+     0.917
+    ],
+    "text": "",
+    "font": {
+     "size": "13.3333px",
+     "weight": "500",
+     "family": "Inter, Arial, sans-serif",
+     "spacing": "normal",
+     "transform": "none"
+    },
+    "color": "rgba(255, 255, 255, 0.8)",
+    "bg": null,
+    "radius": "20.25px"
+   },
+   "chip-stack": {
+    "box": [
+     543.3,
+     758.5,
+     353.5,
+     50.5
+    ],
+    "share": [
+     0.245,
+     0.059
+    ],
+    "centre": [
+     0.5,
+     0.917
+    ],
+    "text": "0.10 0.50 1 5 25 100 500",
+    "font": {
+     "size": "9px",
+     "weight": "400",
+     "family": "Inter, Arial, sans-serif",
+     "spacing": "normal",
+     "transform": "none"
+    },
+    "color": "rgb(255, 255, 255)",
+    "bg": null,
+    "radius": null
+   },
+   "selected-chip": {
+    "box": [
+     542.3,
+     757.5,
+     52.5,
+     52.5
+    ],
+    "share": [
+     0.036,
+     0.061
+    ],
+    "centre": [
+     0.395,
+     0.917
+    ],
+    "text": "0.10",
+    "font": {
+     "size": "9px",
+     "weight": "400",
+     "family": "Inter, Arial, sans-serif",
+     "spacing": "normal",
+     "transform": "none"
+    },
+    "color": "rgb(255, 255, 255)",
+    "bg": null,
+    "radius": "50%"
+   },
+   "double-button": {
+    "box": [
+     901.3,
+     763.5,
+     40.5,
+     40.5
+    ],
+    "share": [
+     0.028,
+     0.047
+    ],
+    "centre": [
+     0.64,
+     0.917
+    ],
+    "text": "",
+    "font": {
+     "size": "13.3333px",
+     "weight": "500",
+     "family": "Inter, Arial, sans-serif",
+     "spacing": "normal",
+     "transform": "none"
+    },
+    "color": "rgba(255, 255, 255, 0.8)",
+    "bg": null,
+    "radius": "20.25px"
+   },
+   "table-name": {
+    "box": [
+     9,
+     33.6,
+     217.6,
+     20
+    ],
+    "share": [
+     0.151,
+     0.023
+    ],
+    "centre": [
+     0.082,
+     0.051
+    ],
+    "text": "First Person Dream Catcher",
+    "font": {
+     "size": "16.497px",
+     "weight": "500",
+     "family": "Inter, Arial, sans-serif",
+     "spacing": "normal",
+     "transform": "none"
+    },
+    "color": "rgb(255, 255, 255)",
+    "bg": null,
+    "radius": null
+   },
+   "table-limits": {
+    "box": [
+     231.1,
+     33.6,
+     102.4,
+     20
+    ],
+    "share": [
+     0.071,
+     0.023
+    ],
+    "centre": [
+     0.196,
+     0.051
+    ],
+    "text": "$0.10\u20135,000",
+    "font": {
+     "size": "16.497px",
+     "weight": "500",
+     "family": "Inter, Arial, sans-serif",
+     "spacing": "normal",
+     "transform": "none"
+    },
+    "color": "rgb(251, 220, 1)",
+    "bg": null,
+    "radius": null
+   },
+   "bet-limits_pin-button": {
+    "box": [
+     341,
+     32.4,
+     22.5,
+     22.5
+    ],
+    "share": [
+     0.016,
+     0.026
+    ],
+    "centre": [
+     0.245,
+     0.051
+    ],
+    "text": "",
+    "font": {
+     "size": "16.497px",
+     "weight": "400",
+     "family": "Inter, Arial, sans-serif",
+     "spacing": "normal",
+     "transform": "none"
+    },
+    "color": "rgb(255, 255, 255)",
+    "bg": null,
+    "radius": null
+   },
+   "top-right-corner": {
+    "box": [
+     1265.4,
+     22.5,
+     174.6,
+     49.5
+    ],
+    "share": [
+     0.121,
+     0.058
+    ],
+    "centre": [
+     0.939,
+     0.055
+    ],
+    "text": "",
+    "font": {
+     "size": "9px",
+     "weight": "400",
+     "family": "Inter, Arial, sans-serif",
+     "spacing": "normal",
+     "transform": "none"
+    },
+    "color": "rgb(255, 255, 255)",
+    "bg": null,
+    "radius": null
+   },
+   "volume-button": {
+    "box": [
+     1275.3,
+     27,
+     36,
+     36
+    ],
+    "share": [
+     0.025,
+     0.042
+    ],
+    "centre": [
+     0.898,
+     0.053
+    ],
+    "text": "",
+    "font": {
+     "size": "13.3333px",
+     "weight": "500",
+     "family": "Inter, Arial, sans-serif",
+     "spacing": "normal",
+     "transform": "none"
+    },
+    "color": "rgba(255, 255, 255, 0.9)",
+    "bg": null,
+    "radius": "18px"
+   },
+   "settings-button": {
+    "box": [
+     1316.7,
+     27,
+     36,
+     36
+    ],
+    "share": [
+     0.025,
+     0.042
+    ],
+    "centre": [
+     0.927,
+     0.053
+    ],
+    "text": "",
+    "font": {
+     "size": "13.3333px",
+     "weight": "500",
+     "family": "Inter, Arial, sans-serif",
+     "spacing": "normal",
+     "transform": "none"
+    },
+    "color": "rgba(255, 255, 255, 0.9)",
+    "bg": null,
+    "radius": "18px"
+   },
+   "help-button": {
+    "box": [
+     1358.1,
+     27,
+     36,
+     36
+    ],
+    "share": [
+     0.025,
+     0.042
+    ],
+    "centre": [
+     0.956,
+     0.053
+    ],
+    "text": "",
+    "font": {
+     "size": "13.3333px",
+     "weight": "500",
+     "family": "Inter, Arial, sans-serif",
+     "spacing": "normal",
+     "transform": "none"
+    },
+    "color": "rgba(255, 255, 255, 0.9)",
+    "bg": null,
+    "radius": "18px"
+   },
+   "fullscreen-button": {
+    "box": [
+     1399.5,
+     27,
+     36,
+     36
+    ],
+    "share": [
+     0.025,
+     0.042
+    ],
+    "centre": [
+     0.984,
+     0.053
+    ],
+    "text": "",
+    "font": {
+     "size": "13.3333px",
+     "weight": "500",
+     "family": "Inter, Arial, sans-serif",
+     "spacing": "normal",
+     "transform": "none"
+    },
+    "color": "rgba(255, 255, 255, 0.9)",
+    "bg": null,
+    "radius": "18px"
+   },
+   "balance-label": {
+    "box": [
+     4.5,
+     787.5,
+     147.8,
+     40.5
+    ],
+    "share": [
+     0.103,
+     0.047
+    ],
+    "centre": [
+     0.054,
+     0.945
+    ],
+    "text": "BALANCE $999.40",
+    "font": {
+     "size": "9px",
+     "weight": "500",
+     "family": "Inter, Arial, sans-serif",
+     "spacing": "normal",
+     "transform": "none"
+    },
+    "color": "rgba(255, 255, 255, 0.9)",
+    "bg": "rgba(26, 26, 26, 0.6)",
+    "radius": "40.5px"
+   },
+   "balance-label-title": {
+    "box": [
+     5.5,
+     792.4,
+     145.8,
+     12.7
+    ],
+    "share": [
+     0.101,
+     0.015
+    ],
+    "centre": [
+     0.054,
+     0.934
+    ],
+    "text": "BALANCE",
+    "font": {
+     "size": "10.5px",
+     "weight": "500",
+     "family": "Inter, Arial, sans-serif",
+     "spacing": "normal",
+     "transform": "none"
+    },
+    "color": "rgba(255, 255, 255, 0.9)",
+    "bg": null,
+    "radius": null
+   },
+   "balance-label-value": {
+    "box": [
+     47.6,
+     804.1,
+     61.6,
+     19
+    ],
+    "share": [
+     0.043,
+     0.022
+    ],
+    "centre": [
+     0.054,
+     0.952
+    ],
+    "text": "$999.40",
+    "font": {
+     "size": "15px",
+     "weight": "500",
+     "family": "Inter, Arial, sans-serif",
+     "spacing": "normal",
+     "transform": "none"
+    },
+    "color": "rgb(251, 220, 1)",
+    "bg": null,
+    "radius": null
+   },
+   "total-bet-label": {
+    "box": [
+     157.7,
+     787.5,
+     140.1,
+     40.5
+    ],
+    "share": [
+     0.097,
+     0.047
+    ],
+    "centre": [
+     0.158,
+     0.945
+    ],
+    "text": "TOTAL BET $0.60",
+    "font": {
+     "size": "9px",
+     "weight": "500",
+     "family": "Inter, Arial, sans-serif",
+     "spacing": "normal",
+     "transform": "none"
+    },
+    "color": "rgba(255, 255, 255, 0.9)",
+    "bg": "rgba(26, 26, 26, 0.6)",
+    "radius": "40.5px"
+   },
+   "total-bet-label-title": {
+    "box": [
+     158.7,
+     792.4,
+     138.1,
+     12.7
+    ],
+    "share": [
+     0.096,
+     0.015
+    ],
+    "centre": [
+     0.158,
+     0.934
+    ],
+    "text": "TOTAL BET",
+    "font": {
+     "size": "10.5px",
+     "weight": "500",
+     "family": "Inter, Arial, sans-serif",
+     "spacing": "normal",
+     "transform": "none"
+    },
+    "color": "rgba(255, 255, 255, 0.9)",
+    "bg": null,
+    "radius": null
+   },
+   "total-bet-label-value": {
+    "box": [
+     206.8,
+     804.1,
+     42,
+     19
+    ],
+    "share": [
+     0.029,
+     0.022
+    ],
+    "centre": [
+     0.158,
+     0.952
+    ],
+    "text": "$0.60",
+    "font": {
+     "size": "15px",
+     "weight": "500",
+     "family": "Inter, Arial, sans-serif",
+     "spacing": "normal",
+     "transform": "none"
+    },
+    "color": "rgb(251, 220, 1)",
+    "bg": null,
+    "radius": null
+   },
+   "dropdown-button": {
+    "box": [
+     1349.1,
+     787.5,
+     40.5,
+     40.5
+    ],
+    "share": [
+     0.028,
+     0.047
+    ],
+    "centre": [
+     0.951,
+     0.945
+    ],
+    "text": "",
+    "font": {
+     "size": "13.3333px",
+     "weight": "500",
+     "family": "Inter, Arial, sans-serif",
+     "spacing": "normal",
+     "transform": "none"
+    },
+    "color": "rgba(255, 255, 255, 0.9)",
+    "bg": null,
+    "radius": "20.25px"
+   },
+   "autoplay-button": {
+    "box": [
+     1395,
+     787.5,
+     40.5,
+     40.5
+    ],
+    "share": [
+     0.028,
+     0.047
+    ],
+    "centre": [
+     0.983,
+     0.945
+    ],
+    "text": "",
+    "font": {
+     "size": "13.3333px",
+     "weight": "500",
+     "family": "Inter, Arial, sans-serif",
+     "spacing": "normal",
+     "transform": "none"
+    },
+    "color": "rgba(255, 255, 255, 0.9)",
+    "bg": null,
+    "radius": "20.25px"
+   }
+  },
+  "derived": {
+   "board_width_share": 0.43,
+   "board_height_share": 0.171,
+   "board_top_share": 0.639,
+   "bet_spot_aspect": 2.91,
+   "bet_spot_px": [
+    200.8,
+    69
+   ],
+   "chip_diameter_px": 38.3,
+   "spin_diameter_px": 86.4,
+   "canvas_share": [
+    1.0,
+    0.947
+   ]
+  }
+ },
+ "d1440-betting-empty": {
+  "viewport": [
+   1440,
+   855
+  ],
+  "page": {
+   "w": 1440,
+   "h": 900
+  },
+  "frame_offset": {
+   "x": 0,
+   "y": 45
+  },
+  "dpr": 1,
+  "canvas": {
+   "box": [
+    0,
+    22.5,
+    1440,
+    810
+   ],
+   "backing": [
+    1800,
+    1012
+   ]
+  },
+  "render_scale": 1.25,
+  "roles": {
+   "history-statistic-row": {
+    "box": [
+     464,
+     25.5,
+     8624.1,
+     30.8
+    ],
+    "share": [
+     5.989,
+     0.036
+    ],
+    "centre": [
+     3.317,
+     0.048
+    ],
+    "text": "1 1 1 5 1 10 2 2 1 2 2 1 1 2 2 40 10 1 5",
+    "font": {
+     "size": "9px",
+     "weight": "400",
+     "family": "Inter, Arial, sans-serif",
+     "spacing": "normal",
+     "transform": "none"
+    },
+    "color": "rgb(255, 255, 255)",
+    "bg": null,
+    "radius": null
+   },
+   "spin-button": {
+    "box": [
+     1070.1,
+     570,
+     86.4,
+     86.4
+    ],
+    "share": [
+     0.06,
+     0.101
+    ],
+    "centre": [
+     0.773,
+     0.717
+    ],
+    "text": "SPIN",
+    "font": {
+     "size": "9.375px",
+     "weight": "400",
+     "family": "Inter, Arial, sans-serif",
+     "spacing": "normal",
+     "transform": "none"
+    },
+    "color": "rgb(255, 255, 255)",
+    "bg": null,
+    "radius": "50%"
+   },
+   "spin-button-label": {
+    "box": [
+     1084.7,
+     600.7,
+     57.2,
+     24.4
+    ],
+    "share": [
+     0.04,
+     0.029
+    ],
+    "centre": [
+     0.773,
+     0.717
+    ],
+    "text": "SPIN",
+    "font": {
+     "size": "20.307px",
+     "weight": "700",
+     "family": "Inter",
+     "spacing": "normal",
+     "transform": "none"
+    },
+    "color": "rgb(255, 255, 255)",
+    "bg": null,
+    "radius": "50%"
+   },
+   "status-text": {
+    "box": [
+     629.8,
+     514.8,
+     180.5,
+     24
+    ],
+    "share": [
+     0.125,
+     0.028
+    ],
+    "centre": [
+     0.5,
+     0.616
+    ],
+    "text": "PLACE YOUR BETS",
+    "font": {
+     "size": "19.8px",
+     "weight": "500",
+     "family": "Inter, Arial, sans-serif",
+     "spacing": "normal",
+     "transform": "none"
+    },
+    "color": "rgb(255, 255, 255)",
+    "bg": null,
+    "radius": null
+   },
+   "betting-grid-container": {
+    "box": [
+     410.5,
+     546.3,
+     619.2,
+     146.4
+    ],
+    "share": [
+     0.43,
+     0.171
+    ],
+    "centre": [
+     0.5,
+     0.725
+    ],
+    "text": "PAYS 1x PAYS 2x PAYS 5x PAYS 10x PAYS 20",
+    "font": {
+     "size": "9px",
+     "weight": "400",
+     "family": "Inter, Arial, sans-serif",
+     "spacing": "normal",
+     "transform": "none"
+    },
+    "color": "rgb(255, 255, 255)",
+    "bg": null,
+    "radius": null
+   },
+   "bet-spot-01": {
+    "box": [
+     410.5,
+     546.3,
+     200.8,
+     69
+    ],
+    "share": [
+     0.139,
+     0.081
+    ],
+    "centre": [
+     0.355,
+     0.679
+    ],
+    "text": "PAYS 1x",
+    "font": {
+     "size": "9px",
+     "weight": "400",
+     "family": "Inter, Arial, sans-serif",
+     "spacing": "normal",
+     "transform": "none"
+    },
+    "color": "rgb(255, 255, 255)",
+    "bg": null,
+    "radius": null
+   },
+   "bet-spot-02": {
+    "box": [
+     619.7,
+     546.3,
+     200.8,
+     69
+    ],
+    "share": [
+     0.139,
+     0.081
+    ],
+    "centre": [
+     0.5,
+     0.679
+    ],
+    "text": "PAYS 2x",
+    "font": {
+     "size": "9px",
+     "weight": "400",
+     "family": "Inter, Arial, sans-serif",
+     "spacing": "normal",
+     "transform": "none"
+    },
+    "color": "rgb(255, 255, 255)",
+    "bg": null,
+    "radius": null
+   },
+   "bet-spot-05": {
+    "box": [
+     828.9,
+     546.3,
+     200.8,
+     69
+    ],
+    "share": [
+     0.139,
+     0.081
+    ],
+    "centre": [
+     0.645,
+     0.679
+    ],
+    "text": "PAYS 5x",
+    "font": {
+     "size": "9px",
+     "weight": "400",
+     "family": "Inter, Arial, sans-serif",
+     "spacing": "normal",
+     "transform": "none"
+    },
+    "color": "rgb(255, 255, 255)",
+    "bg": null,
+    "radius": null
+   },
+   "bet-spot-10": {
+    "box": [
+     410.5,
+     623.6,
+     200.8,
+     69
+    ],
+    "share": [
+     0.139,
+     0.081
+    ],
+    "centre": [
+     0.355,
+     0.77
+    ],
+    "text": "PAYS 10x",
+    "font": {
+     "size": "9px",
+     "weight": "400",
+     "family": "Inter, Arial, sans-serif",
+     "spacing": "normal",
+     "transform": "none"
+    },
+    "color": "rgb(255, 255, 255)",
+    "bg": null,
+    "radius": null
+   },
+   "bet-spot-20": {
+    "box": [
+     619.7,
+     623.6,
+     200.8,
+     69
+    ],
+    "share": [
+     0.139,
+     0.081
+    ],
+    "centre": [
+     0.5,
+     0.77
+    ],
+    "text": "PAYS 20x",
+    "font": {
+     "size": "9px",
+     "weight": "400",
+     "family": "Inter, Arial, sans-serif",
+     "spacing": "normal",
+     "transform": "none"
+    },
+    "color": "rgb(255, 255, 255)",
+    "bg": null,
+    "radius": null
+   },
+   "bet-spot-40": {
+    "box": [
+     828.9,
+     623.6,
+     200.8,
+     69
+    ],
+    "share": [
+     0.139,
+     0.081
+    ],
+    "centre": [
+     0.645,
+     0.77
+    ],
+    "text": "PAYS 40x",
+    "font": {
+     "size": "9px",
+     "weight": "400",
+     "family": "Inter, Arial, sans-serif",
+     "spacing": "normal",
+     "transform": "none"
+    },
+    "color": "rgb(255, 255, 255)",
+    "bg": null,
+    "radius": null
+   },
+   "bet-on-all-button": {
+    "box": [
+     410.5,
+     699.8,
+     619,
+     41.3
+    ],
+    "share": [
+     0.43,
+     0.048
+    ],
+    "centre": [
+     0.5,
+     0.843
+    ],
+    "text": "BET ON ALL",
+    "font": {
+     "size": "10.8px",
+     "weight": "400",
+     "family": "Inter, Arial, sans-serif",
+     "spacing": "normal",
+     "transform": "none"
+    },
+    "color": "rgb(255, 255, 255)",
+    "bg": null,
+    "radius": null
+   },
+   "undo-button": {
+    "box": [
+     498.3,
+     763.5,
+     40.5,
+     40.5
+    ],
+    "share": [
+     0.028,
+     0.047
+    ],
+    "centre": [
+     0.36,
+     0.917
+    ],
+    "text": "",
+    "font": {
+     "size": "13.3333px",
+     "weight": "500",
+     "family": "Inter, Arial, sans-serif",
+     "spacing": "normal",
+     "transform": "none"
+    },
+    "color": "rgba(255, 255, 255, 0.32)",
+    "bg": null,
+    "radius": "20.25px"
+   },
+   "chip-stack": {
+    "box": [
+     543.3,
+     758.5,
+     353.5,
+     50.5
+    ],
+    "share": [
+     0.245,
+     0.059
+    ],
+    "centre": [
+     0.5,
+     0.917
+    ],
+    "text": "0.10 0.50 1 5 25 100 500",
+    "font": {
+     "size": "9px",
+     "weight": "400",
+     "family": "Inter, Arial, sans-serif",
+     "spacing": "normal",
+     "transform": "none"
+    },
+    "color": "rgb(255, 255, 255)",
+    "bg": null,
+    "radius": null
+   },
+   "chip": {
+    "box": [
+     548.3,
+     763.5,
+     40.5,
+     40.5
+    ],
+    "share": [
+     0.028,
+     0.047
+    ],
+    "centre": [
+     0.395,
+     0.917
+    ],
+    "text": "0.10",
+    "font": {
+     "size": "9px",
+     "weight": "400",
+     "family": "Inter, Arial, sans-serif",
+     "spacing": "normal",
+     "transform": "none"
+    },
+    "color": "rgb(255, 255, 255)",
+    "bg": null,
+    "radius": "50%"
+   },
+   "chip-value": {
+    "box": [
+     559.2,
+     778,
+     18.6,
+     10.9
+    ],
+    "share": [
+     0.013,
+     0.013
+    ],
+    "centre": [
+     0.395,
+     0.916
+    ],
+    "text": "",
+    "font": {
+     "size": "18px",
+     "weight": "600",
+     "family": "Inter, Arial, sans-serif",
+     "spacing": "normal",
+     "transform": "none"
+    },
+    "color": "rgb(146, 146, 146)",
+    "bg": null,
+    "radius": null
+   },
+   "selected-chip": {
+    "box": [
+     592.8,
+     757.5,
+     52.5,
+     52.5
+    ],
+    "share": [
+     0.036,
+     0.061
+    ],
+    "centre": [
+     0.43,
+     0.917
+    ],
+    "text": "0.50",
+    "font": {
+     "size": "9px",
+     "weight": "400",
+     "family": "Inter, Arial, sans-serif",
+     "spacing": "normal",
+     "transform": "none"
+    },
+    "color": "rgb(255, 255, 255)",
+    "bg": null,
+    "radius": "50%"
+   },
+   "double-button": {
+    "box": [
+     901.3,
+     763.5,
+     40.5,
+     40.5
+    ],
+    "share": [
+     0.028,
+     0.047
+    ],
+    "centre": [
+     0.64,
+     0.917
+    ],
+    "text": "",
+    "font": {
+     "size": "13.3333px",
+     "weight": "500",
+     "family": "Inter, Arial, sans-serif",
+     "spacing": "normal",
+     "transform": "none"
+    },
+    "color": "rgba(255, 255, 255, 0.32)",
+    "bg": null,
+    "radius": "20.25px"
+   },
+   "table-name": {
+    "box": [
+     9,
+     33.6,
+     217.6,
+     20
+    ],
+    "share": [
+     0.151,
+     0.023
+    ],
+    "centre": [
+     0.082,
+     0.051
+    ],
+    "text": "First Person Dream Catcher",
+    "font": {
+     "size": "16.497px",
+     "weight": "500",
+     "family": "Inter, Arial, sans-serif",
+     "spacing": "normal",
+     "transform": "none"
+    },
+    "color": "rgb(255, 255, 255)",
+    "bg": null,
+    "radius": null
+   },
+   "table-limits": {
+    "box": [
+     231.1,
+     33.6,
+     102.4,
+     20
+    ],
+    "share": [
+     0.071,
+     0.023
+    ],
+    "centre": [
+     0.196,
+     0.051
+    ],
+    "text": "$0.10\u20135,000",
+    "font": {
+     "size": "16.497px",
+     "weight": "500",
+     "family": "Inter, Arial, sans-serif",
+     "spacing": "normal",
+     "transform": "none"
+    },
+    "color": "rgb(251, 220, 1)",
+    "bg": null,
+    "radius": null
+   },
+   "bet-limits_pin-button": {
+    "box": [
+     341,
+     32.4,
+     22.5,
+     22.5
+    ],
+    "share": [
+     0.016,
+     0.026
+    ],
+    "centre": [
+     0.245,
+     0.051
+    ],
+    "text": "",
+    "font": {
+     "size": "16.497px",
+     "weight": "400",
+     "family": "Inter, Arial, sans-serif",
+     "spacing": "normal",
+     "transform": "none"
+    },
+    "color": "rgb(255, 255, 255)",
+    "bg": null,
+    "radius": null
+   },
+   "top-right-corner": {
+    "box": [
+     1265.4,
+     22.5,
+     174.6,
+     49.5
+    ],
+    "share": [
+     0.121,
+     0.058
+    ],
+    "centre": [
+     0.939,
+     0.055
+    ],
+    "text": "",
+    "font": {
+     "size": "9px",
+     "weight": "400",
+     "family": "Inter, Arial, sans-serif",
+     "spacing": "normal",
+     "transform": "none"
+    },
+    "color": "rgb(255, 255, 255)",
+    "bg": null,
+    "radius": null
+   },
+   "volume-button": {
+    "box": [
+     1275.3,
+     27,
+     36,
+     36
+    ],
+    "share": [
+     0.025,
+     0.042
+    ],
+    "centre": [
+     0.898,
+     0.053
+    ],
+    "text": "",
+    "font": {
+     "size": "13.3333px",
+     "weight": "500",
+     "family": "Inter, Arial, sans-serif",
+     "spacing": "normal",
+     "transform": "none"
+    },
+    "color": "rgba(255, 255, 255, 0.9)",
+    "bg": null,
+    "radius": "18px"
+   },
+   "settings-button": {
+    "box": [
+     1316.7,
+     27,
+     36,
+     36
+    ],
+    "share": [
+     0.025,
+     0.042
+    ],
+    "centre": [
+     0.927,
+     0.053
+    ],
+    "text": "",
+    "font": {
+     "size": "13.3333px",
+     "weight": "500",
+     "family": "Inter, Arial, sans-serif",
+     "spacing": "normal",
+     "transform": "none"
+    },
+    "color": "rgba(255, 255, 255, 0.9)",
+    "bg": null,
+    "radius": "18px"
+   },
+   "help-button": {
+    "box": [
+     1358.1,
+     27,
+     36,
+     36
+    ],
+    "share": [
+     0.025,
+     0.042
+    ],
+    "centre": [
+     0.956,
+     0.053
+    ],
+    "text": "",
+    "font": {
+     "size": "13.3333px",
+     "weight": "500",
+     "family": "Inter, Arial, sans-serif",
+     "spacing": "normal",
+     "transform": "none"
+    },
+    "color": "rgba(255, 255, 255, 0.9)",
+    "bg": null,
+    "radius": "18px"
+   },
+   "fullscreen-button": {
+    "box": [
+     1399.5,
+     27,
+     36,
+     36
+    ],
+    "share": [
+     0.025,
+     0.042
+    ],
+    "centre": [
+     0.984,
+     0.053
+    ],
+    "text": "",
+    "font": {
+     "size": "13.3333px",
+     "weight": "500",
+     "family": "Inter, Arial, sans-serif",
+     "spacing": "normal",
+     "transform": "none"
+    },
+    "color": "rgba(255, 255, 255, 0.9)",
+    "bg": null,
+    "radius": "18px"
+   },
+   "balance-label": {
+    "box": [
+     4.5,
+     787.5,
+     147.8,
+     40.5
+    ],
+    "share": [
+     0.103,
+     0.047
+    ],
+    "centre": [
+     0.054,
+     0.945
+    ],
+    "text": "BALANCE $1,000",
+    "font": {
+     "size": "9px",
+     "weight": "500",
+     "family": "Inter, Arial, sans-serif",
+     "spacing": "normal",
+     "transform": "none"
+    },
+    "color": "rgba(255, 255, 255, 0.9)",
+    "bg": "rgba(26, 26, 26, 0.6)",
+    "radius": "40.5px"
+   },
+   "balance-label-title": {
+    "box": [
+     5.5,
+     792.4,
+     145.8,
+     12.7
+    ],
+    "share": [
+     0.101,
+     0.015
+    ],
+    "centre": [
+     0.054,
+     0.934
+    ],
+    "text": "BALANCE",
+    "font": {
+     "size": "10.5px",
+     "weight": "500",
+     "family": "Inter, Arial, sans-serif",
+     "spacing": "normal",
+     "transform": "none"
+    },
+    "color": "rgba(255, 255, 255, 0.9)",
+    "bg": null,
+    "radius": null
+   },
+   "balance-label-value": {
+    "box": [
+     53.8,
+     804.1,
+     49.1,
+     19
+    ],
+    "share": [
+     0.034,
+     0.022
+    ],
+    "centre": [
+     0.054,
+     0.952
+    ],
+    "text": "$1,000",
+    "font": {
+     "size": "15px",
+     "weight": "500",
+     "family": "Inter, Arial, sans-serif",
+     "spacing": "normal",
+     "transform": "none"
+    },
+    "color": "rgb(251, 220, 1)",
+    "bg": null,
+    "radius": null
+   },
+   "total-bet-label": {
+    "box": [
+     157.7,
+     787.5,
+     140.1,
+     40.5
+    ],
+    "share": [
+     0.097,
+     0.047
+    ],
+    "centre": [
+     0.158,
+     0.945
+    ],
+    "text": "TOTAL BET $0",
+    "font": {
+     "size": "9px",
+     "weight": "500",
+     "family": "Inter, Arial, sans-serif",
+     "spacing": "normal",
+     "transform": "none"
+    },
+    "color": "rgba(255, 255, 255, 0.9)",
+    "bg": "rgba(26, 26, 26, 0.6)",
+    "radius": "40.5px"
+   },
+   "total-bet-label-title": {
+    "box": [
+     158.7,
+     792.4,
+     138.1,
+     12.7
+    ],
+    "share": [
+     0.096,
+     0.015
+    ],
+    "centre": [
+     0.158,
+     0.934
+    ],
+    "text": "TOTAL BET",
+    "font": {
+     "size": "10.5px",
+     "weight": "500",
+     "family": "Inter, Arial, sans-serif",
+     "spacing": "normal",
+     "transform": "none"
+    },
+    "color": "rgba(255, 255, 255, 0.9)",
+    "bg": null,
+    "radius": null
+   },
+   "total-bet-label-value": {
+    "box": [
+     218.1,
+     804.1,
+     19.3,
+     19
+    ],
+    "share": [
+     0.013,
+     0.022
+    ],
+    "centre": [
+     0.158,
+     0.952
+    ],
+    "text": "$0",
+    "font": {
+     "size": "15px",
+     "weight": "500",
+     "family": "Inter, Arial, sans-serif",
+     "spacing": "normal",
+     "transform": "none"
+    },
+    "color": "rgb(251, 220, 1)",
+    "bg": null,
+    "radius": null
+   },
+   "dropdown-button": {
+    "box": [
+     1349.1,
+     787.5,
+     40.5,
+     40.5
+    ],
+    "share": [
+     0.028,
+     0.047
+    ],
+    "centre": [
+     0.951,
+     0.945
+    ],
+    "text": "",
+    "font": {
+     "size": "13.3333px",
+     "weight": "500",
+     "family": "Inter, Arial, sans-serif",
+     "spacing": "normal",
+     "transform": "none"
+    },
+    "color": "rgba(255, 255, 255, 0.9)",
+    "bg": null,
+    "radius": "20.25px"
+   },
+   "autoplay-button": {
+    "box": [
+     1395,
+     787.5,
+     40.5,
+     40.5
+    ],
+    "share": [
+     0.028,
+     0.047
+    ],
+    "centre": [
+     0.983,
+     0.945
+    ],
+    "text": "",
+    "font": {
+     "size": "13.3333px",
+     "weight": "500",
+     "family": "Inter, Arial, sans-serif",
+     "spacing": "normal",
+     "transform": "none"
+    },
+    "color": "rgba(255, 255, 255, 0.4)",
+    "bg": null,
+    "radius": "20.25px"
+   }
+  },
+  "derived": {
+   "board_width_share": 0.43,
+   "board_height_share": 0.171,
+   "board_top_share": 0.639,
+   "bet_spot_aspect": 2.91,
+   "bet_spot_px": [
+    200.8,
+    69
+   ],
+   "chip_diameter_px": 40.5,
+   "spin_diameter_px": 86.4,
+   "canvas_share": [
+    1.0,
+    0.947
+   ]
+  }
+ },
+ "landscape-betting-booked": {
+  "viewport": [
+   844,
+   390
+  ],
+  "page": {
+   "w": 844,
+   "h": 390
+  },
+  "frame_offset": {
+   "x": 0,
+   "y": 0
+  },
+  "dpr": 3,
+  "canvas": {
+   "box": [
+    0,
+    0,
+    844,
+    390
+   ],
+   "backing": [
+    1205,
+    557
+   ]
+  },
+  "render_scale": 1.428,
+  "roles": {
+   "betting-grid-container": {
+    "box": [
+     191.5,
+     138,
+     460.8,
+     96.1
+    ],
+    "share": [
+     0.546,
+     0.246
+    ],
+    "centre": [
+     0.5,
+     0.477
+    ],
+    "text": "PAYS 1x 0.30 PAYS 2x 0.30 PAYS 5x 0.30 P",
+    "font": {
+     "size": "10px",
+     "weight": "400",
+     "family": "Inter, Arial, sans-serif",
+     "spacing": "normal",
+     "transform": "none"
+    },
+    "color": "rgb(255, 255, 255)",
+    "bg": null,
+    "radius": null
+   },
+   "bet-spot-01": {
+    "box": [
+     191.5,
+     138,
+     151,
+     46.1
+    ],
+    "share": [
+     0.179,
+     0.118
+    ],
+    "centre": [
+     0.316,
+     0.413
+    ],
+    "text": "PAYS 1x 0.30",
+    "font": {
+     "size": "10px",
+     "weight": "400",
+     "family": "Inter, Arial, sans-serif",
+     "spacing": "normal",
+     "transform": "none"
+    },
+    "color": "rgb(255, 255, 255)",
+    "bg": null,
+    "radius": null
+   },
+   "chip": {
+    "box": [
+     202.1,
+     148.3,
+     25.4,
+     25.4
+    ],
+    "share": [
+     0.03,
+     0.065
+    ],
+    "centre": [
+     0.255,
+     0.413
+    ],
+    "text": "0.30",
+    "font": {
+     "size": "10px",
+     "weight": "400",
+     "family": "Inter, Arial, sans-serif",
+     "spacing": "normal",
+     "transform": "none"
+    },
+    "color": "rgb(255, 255, 255)",
+    "bg": null,
+    "radius": "50%"
+   },
+   "chip-value": {
+    "box": [
+     208.3,
+     157.5,
+     13,
+     6.8
+    ],
+    "share": [
+     0.015,
+     0.017
+    ],
+    "centre": [
+     0.255,
+     0.413
+    ],
+    "text": "",
+    "font": {
+     "size": "18px",
+     "weight": "600",
+     "family": "Inter, Arial, sans-serif",
+     "spacing": "normal",
+     "transform": "none"
+    },
+    "color": "rgb(146, 146, 146)",
+    "bg": null,
+    "radius": null
+   },
+   "bet-spot-02": {
+    "box": [
+     346.4,
+     138,
+     151,
+     46.1
+    ],
+    "share": [
+     0.179,
+     0.118
+    ],
+    "centre": [
+     0.5,
+     0.413
+    ],
+    "text": "PAYS 2x 0.30",
+    "font": {
+     "size": "10px",
+     "weight": "400",
+     "family": "Inter, Arial, sans-serif",
+     "spacing": "normal",
+     "transform": "none"
+    },
+    "color": "rgb(255, 255, 255)",
+    "bg": null,
+    "radius": null
+   },
+   "bet-spot-05": {
+    "box": [
+     501.4,
+     138,
+     151,
+     46.1
+    ],
+    "share": [
+     0.179,
+     0.118
+    ],
+    "centre": [
+     0.684,
+     0.413
+    ],
+    "text": "PAYS 5x 0.30",
+    "font": {
+     "size": "10px",
+     "weight": "400",
+     "family": "Inter, Arial, sans-serif",
+     "spacing": "normal",
+     "transform": "none"
+    },
+    "color": "rgb(255, 255, 255)",
+    "bg": null,
+    "radius": null
+   },
+   "bet-spot-10": {
+    "box": [
+     191.5,
+     188.1,
+     151,
+     46.1
+    ],
+    "share": [
+     0.179,
+     0.118
+    ],
+    "centre": [
+     0.316,
+     0.541
+    ],
+    "text": "PAYS 10x 0.40",
+    "font": {
+     "size": "10px",
+     "weight": "400",
+     "family": "Inter, Arial, sans-serif",
+     "spacing": "normal",
+     "transform": "none"
+    },
+    "color": "rgb(255, 255, 255)",
+    "bg": null,
+    "radius": null
+   },
+   "bet-spot-20": {
+    "box": [
+     346.4,
+     188.1,
+     151,
+     46.1
+    ],
+    "share": [
+     0.179,
+     0.118
+    ],
+    "centre": [
+     0.5,
+     0.541
+    ],
+    "text": "PAYS 20x 0.40",
+    "font": {
+     "size": "10px",
+     "weight": "400",
+     "family": "Inter, Arial, sans-serif",
+     "spacing": "normal",
+     "transform": "none"
+    },
+    "color": "rgb(255, 255, 255)",
+    "bg": null,
+    "radius": null
+   },
+   "bet-spot-40": {
+    "box": [
+     501.4,
+     188.1,
+     151,
+     46.1
+    ],
+    "share": [
+     0.179,
+     0.118
+    ],
+    "centre": [
+     0.684,
+     0.541
+    ],
+    "text": "PAYS 40x 0.40",
+    "font": {
+     "size": "10px",
+     "weight": "400",
+     "family": "Inter, Arial, sans-serif",
+     "spacing": "normal",
+     "transform": "none"
+    },
+    "color": "rgb(255, 255, 255)",
+    "bg": null,
+    "radius": null
+   },
+   "bet-on-all-button": {
+    "box": [
+     191.5,
+     239,
+     461,
+     41
+    ],
+    "share": [
+     0.546,
+     0.105
+    ],
+    "centre": [
+     0.5,
+     0.665
+    ],
+    "text": "BET ON ALL",
+    "font": {
+     "size": "12px",
+     "weight": "400",
+     "family": "Inter, Arial, sans-serif",
+     "spacing": "normal",
+     "transform": "none"
+    },
+    "color": "rgb(255, 255, 255)",
+    "bg": null,
+    "radius": null
+   },
+   "spin-button": {
+    "box": [
+     734.1,
+     156,
+     80,
+     80
+    ],
+    "share": [
+     0.095,
+     0.205
+    ],
+    "centre": [
+     0.917,
+     0.503
+    ],
+    "text": "SPIN",
+    "font": {
+     "size": "9px",
+     "weight": "400",
+     "family": "Inter, Arial, sans-serif",
+     "spacing": "normal",
+     "transform": "none"
+    },
+    "color": "rgb(255, 255, 255)",
+    "bg": null,
+    "radius": "50%"
+   },
+   "spin-button-label": {
+    "box": [
+     749.1,
+     186,
+     50,
+     19.5
+    ],
+    "share": [
+     0.059,
+     0.05
+    ],
+    "centre": [
+     0.917,
+     0.502
+    ],
+    "text": "SPIN",
+    "font": {
+     "size": "19.47px",
+     "weight": "700",
+     "family": "Inter",
+     "spacing": "normal",
+     "transform": "none"
+    },
+    "color": "rgb(255, 255, 255)",
+    "bg": null,
+    "radius": "50%"
+   },
+   "speed-mode-button": {
+    "box": [
+     25,
+     77,
+     44,
+     44
+    ],
+    "share": [
+     0.052,
+     0.113
+    ],
+    "centre": [
+     0.056,
+     0.254
+    ],
+    "text": "",
+    "font": {
+     "size": "13.3333px",
+     "weight": "500",
+     "family": "Inter, Arial, sans-serif",
+     "spacing": "normal",
+     "transform": "none"
+    },
+    "color": "rgba(255, 255, 255, 0.8)",
+    "bg": null,
+    "radius": "22px"
+   },
+   "autoplay-button": {
+    "box": [
+     25,
+     296,
+     44,
+     44
+    ],
+    "share": [
+     0.052,
+     0.113
+    ],
+    "centre": [
+     0.056,
+     0.815
+    ],
+    "text": "",
+    "font": {
+     "size": "13.3333px",
+     "weight": "500",
+     "family": "Inter, Arial, sans-serif",
+     "spacing": "normal",
+     "transform": "none"
+    },
+    "color": "rgba(255, 255, 255, 0.8)",
+    "bg": null,
+    "radius": "22px"
+   },
+   "menu-button": {
+    "box": [
+     775,
+     296,
+     44,
+     44
+    ],
+    "share": [
+     0.052,
+     0.113
+    ],
+    "centre": [
+     0.944,
+     0.815
+    ],
+    "text": "",
+    "font": {
+     "size": "13.3333px",
+     "weight": "500",
+     "family": "Inter, Arial, sans-serif",
+     "spacing": "normal",
+     "transform": "none"
+    },
+    "color": "rgba(255, 255, 255, 0.8)",
+    "bg": null,
+    "radius": "22px"
+   },
+   "undo-button": {
+    "box": [
+     212.6,
+     296.1,
+     44,
+     44
+    ],
+    "share": [
+     0.052,
+     0.113
+    ],
+    "centre": [
+     0.278,
+     0.816
+    ],
+    "text": "",
+    "font": {
+     "size": "13.3333px",
+     "weight": "500",
+     "family": "Inter, Arial, sans-serif",
+     "spacing": "normal",
+     "transform": "none"
+    },
+    "color": "rgba(255, 255, 255, 0.8)",
+    "bg": null,
+    "radius": "22px"
+   },
+   "chip-stack": {
+    "box": [
+     266.6,
+     292.2,
+     310.8,
+     51.8
+    ],
+    "share": [
+     0.368,
+     0.133
+    ],
+    "centre": [
+     0.5,
+     0.816
+    ],
+    "text": "0.10 0.50 1 5 25 100",
+    "font": {
+     "size": "10px",
+     "weight": "400",
+     "family": "Inter, Arial, sans-serif",
+     "spacing": "normal",
+     "transform": "none"
+    },
+    "color": "rgb(255, 255, 255)",
+    "bg": null,
+    "radius": null
+   },
+   "selected-chip": {
+    "box": [
+     266.6,
+     292.2,
+     51.8,
+     51.8
+    ],
+    "share": [
+     0.061,
+     0.133
+    ],
+    "centre": [
+     0.347,
+     0.816
+    ],
+    "text": "0.10",
+    "font": {
+     "size": "10px",
+     "weight": "400",
+     "family": "Inter, Arial, sans-serif",
+     "spacing": "normal",
+     "transform": "none"
+    },
+    "color": "rgb(255, 255, 255)",
+    "bg": null,
+    "radius": "50%"
+   },
+   "double-button": {
+    "box": [
+     587.4,
+     296.1,
+     44,
+     44
+    ],
+    "share": [
+     0.052,
+     0.113
+    ],
+    "centre": [
+     0.722,
+     0.816
+    ],
+    "text": "",
+    "font": {
+     "size": "13.3333px",
+     "weight": "500",
+     "family": "Inter, Arial, sans-serif",
+     "spacing": "normal",
+     "transform": "none"
+    },
+    "color": "rgba(255, 255, 255, 0.8)",
+    "bg": null,
+    "radius": "22px"
+   },
+   "history-statistic-row": {
+    "box": [
+     -2.2,
+     0,
+     335.1,
+     34.7
+    ],
+    "share": [
+     0.397,
+     0.089
+    ],
+    "centre": [
+     0.196,
+     0.044
+    ],
+    "text": "2 10 1 1 5 2 1",
+    "font": {
+     "size": "10px",
+     "weight": "400",
+     "family": "Inter, Arial, sans-serif",
+     "spacing": "normal",
+     "transform": "none"
+    },
+    "color": "rgb(255, 255, 255)",
+    "bg": null,
+    "radius": null
+   },
+   "table-name": {
+    "box": [
+     581,
+     372,
+     158.4,
+     16
+    ],
+    "share": [
+     0.188,
+     0.041
+    ],
+    "centre": [
+     0.782,
+     0.974
+    ],
+    "text": "First Person Dream Catcher",
+    "font": {
+     "size": "12px",
+     "weight": "500",
+     "family": "Inter, Arial, sans-serif",
+     "spacing": "normal",
+     "transform": "none"
+    },
+    "color": "rgb(255, 255, 255)",
+    "bg": null,
+    "radius": null
+   },
+   "table-limits": {
+    "box": [
+     744.4,
+     372,
+     74.6,
+     16
+    ],
+    "share": [
+     0.088,
+     0.041
+    ],
+    "centre": [
+     0.926,
+     0.974
+    ],
+    "text": "$0.10\u20135,000",
+    "font": {
+     "size": "12px",
+     "weight": "500",
+     "family": "Inter, Arial, sans-serif",
+     "spacing": "normal",
+     "transform": "none"
+    },
+    "color": "rgb(251, 220, 1)",
+    "bg": null,
+    "radius": null
+   }
+  },
+  "derived": {
+   "board_width_share": 0.546,
+   "board_height_share": 0.246,
+   "board_top_share": 0.354,
+   "bet_spot_aspect": 3.28,
+   "bet_spot_px": [
+    151,
+    46.1
+   ],
+   "chip_diameter_px": 25.4,
+   "spin_diameter_px": 80,
+   "canvas_share": [
+    1.0,
+    1.0
+   ]
+  }
+ },
+ "landscape-betting-empty": {
+  "viewport": [
+   844,
+   345
+  ],
+  "page": {
+   "w": 844,
+   "h": 390
+  },
+  "frame_offset": {
+   "x": 0,
+   "y": 45
+  },
+  "dpr": 3,
+  "canvas": {
+   "box": [
+    0,
+    0,
+    844,
+    345
+   ],
+   "backing": [
+    1205,
+    492
+   ]
+  },
+  "render_scale": 1.428,
+  "roles": {
+   "status-text": {
+    "box": [
+     330.8,
+     76.3,
+     182.5,
+     24
+    ],
+    "share": [
+     0.216,
+     0.07
+    ],
+    "centre": [
+     0.5,
+     0.256
+    ],
+    "text": "PLACE YOUR BETS",
+    "font": {
+     "size": "20px",
+     "weight": "500",
+     "family": "Inter, Arial, sans-serif",
+     "spacing": "normal",
+     "transform": "none"
+    },
+    "color": "rgb(255, 255, 255)",
+    "bg": null,
+    "radius": null
+   },
+   "betting-grid-container": {
+    "box": [
+     223.5,
+     106,
+     396.8,
+     82.8
+    ],
+    "share": [
+     0.47,
+     0.24
+    ],
+    "centre": [
+     0.5,
+     0.427
+    ],
+    "text": "PAYS 1x PAYS 2x PAYS 5x PAYS 10x PAYS 20",
+    "font": {
+     "size": "10px",
+     "weight": "400",
+     "family": "Inter, Arial, sans-serif",
+     "spacing": "normal",
+     "transform": "none"
+    },
+    "color": "rgb(255, 255, 255)",
+    "bg": null,
+    "radius": null
+   },
+   "bet-spot-01": {
+    "box": [
+     223.5,
+     106,
+     130,
+     39.7
+    ],
+    "share": [
+     0.154,
+     0.115
+    ],
+    "centre": [
+     0.342,
+     0.365
+    ],
+    "text": "PAYS 1x",
+    "font": {
+     "size": "10px",
+     "weight": "400",
+     "family": "Inter, Arial, sans-serif",
+     "spacing": "normal",
+     "transform": "none"
+    },
+    "color": "rgb(255, 255, 255)",
+    "bg": null,
+    "radius": null
+   },
+   "bet-spot-02": {
+    "box": [
+     356.9,
+     106,
+     130,
+     39.7
+    ],
+    "share": [
+     0.154,
+     0.115
+    ],
+    "centre": [
+     0.5,
+     0.365
+    ],
+    "text": "PAYS 2x",
+    "font": {
+     "size": "10px",
+     "weight": "400",
+     "family": "Inter, Arial, sans-serif",
+     "spacing": "normal",
+     "transform": "none"
+    },
+    "color": "rgb(255, 255, 255)",
+    "bg": null,
+    "radius": null
+   },
+   "bet-spot-05": {
+    "box": [
+     490.3,
+     106,
+     130,
+     39.7
+    ],
+    "share": [
+     0.154,
+     0.115
+    ],
+    "centre": [
+     0.658,
+     0.365
+    ],
+    "text": "PAYS 5x",
+    "font": {
+     "size": "10px",
+     "weight": "400",
+     "family": "Inter, Arial, sans-serif",
+     "spacing": "normal",
+     "transform": "none"
+    },
+    "color": "rgb(255, 255, 255)",
+    "bg": null,
+    "radius": null
+   },
+   "bet-spot-10": {
+    "box": [
+     223.5,
+     149.1,
+     130,
+     39.7
+    ],
+    "share": [
+     0.154,
+     0.115
+    ],
+    "centre": [
+     0.342,
+     0.49
+    ],
+    "text": "PAYS 10x",
+    "font": {
+     "size": "10px",
+     "weight": "400",
+     "family": "Inter, Arial, sans-serif",
+     "spacing": "normal",
+     "transform": "none"
+    },
+    "color": "rgb(255, 255, 255)",
+    "bg": null,
+    "radius": null
+   },
+   "bet-spot-20": {
+    "box": [
+     356.9,
+     149.1,
+     130,
+     39.7
+    ],
+    "share": [
+     0.154,
+     0.115
+    ],
+    "centre": [
+     0.5,
+     0.49
+    ],
+    "text": "PAYS 20x",
+    "font": {
+     "size": "10px",
+     "weight": "400",
+     "family": "Inter, Arial, sans-serif",
+     "spacing": "normal",
+     "transform": "none"
+    },
+    "color": "rgb(255, 255, 255)",
+    "bg": null,
+    "radius": null
+   },
+   "bet-spot-40": {
+    "box": [
+     490.3,
+     149.1,
+     130,
+     39.7
+    ],
+    "share": [
+     0.154,
+     0.115
+    ],
+    "centre": [
+     0.658,
+     0.49
+    ],
+    "text": "PAYS 40x",
+    "font": {
+     "size": "10px",
+     "weight": "400",
+     "family": "Inter, Arial, sans-serif",
+     "spacing": "normal",
+     "transform": "none"
+    },
+    "color": "rgb(255, 255, 255)",
+    "bg": null,
+    "radius": null
+   },
+   "bet-on-all-button": {
+    "box": [
+     223.5,
+     194,
+     397,
+     41
+    ],
+    "share": [
+     0.47,
+     0.119
+    ],
+    "centre": [
+     0.5,
+     0.622
+    ],
+    "text": "BET ON ALL",
+    "font": {
+     "size": "12px",
+     "weight": "400",
+     "family": "Inter, Arial, sans-serif",
+     "spacing": "normal",
+     "transform": "none"
+    },
+    "color": "rgb(255, 255, 255)",
+    "bg": null,
+    "radius": null
+   },
+   "spin-button": {
+    "box": [
+     734.1,
+     124,
+     80,
+     80
+    ],
+    "share": [
+     0.095,
+     0.232
+    ],
+    "centre": [
+     0.917,
+     0.475
+    ],
+    "text": "SPIN",
+    "font": {
+     "size": "9px",
+     "weight": "400",
+     "family": "Inter, Arial, sans-serif",
+     "spacing": "normal",
+     "transform": "none"
+    },
+    "color": "rgb(255, 255, 255)",
+    "bg": null,
+    "radius": "50%"
+   },
+   "spin-button-label": {
+    "box": [
+     749.1,
+     154,
+     50,
+     19.5
+    ],
+    "share": [
+     0.059,
+     0.057
+    ],
+    "centre": [
+     0.917,
+     0.475
+    ],
+    "text": "SPIN",
+    "font": {
+     "size": "19.47px",
+     "weight": "700",
+     "family": "Inter",
+     "spacing": "normal",
+     "transform": "none"
+    },
+    "color": "rgb(255, 255, 255)",
+    "bg": null,
+    "radius": "50%"
+   },
+   "speed-mode-button": {
+    "box": [
+     25,
+     77,
+     44,
+     44
+    ],
+    "share": [
+     0.052,
+     0.128
+    ],
+    "centre": [
+     0.056,
+     0.287
+    ],
+    "text": "",
+    "font": {
+     "size": "13.3333px",
+     "weight": "500",
+     "family": "Inter, Arial, sans-serif",
+     "spacing": "normal",
+     "transform": "none"
+    },
+    "color": "rgba(255, 255, 255, 0.8)",
+    "bg": null,
+    "radius": "22px"
+   },
+   "autoplay-button": {
+    "box": [
+     25,
+     251,
+     44,
+     44
+    ],
+    "share": [
+     0.052,
+     0.128
+    ],
+    "centre": [
+     0.056,
+     0.791
+    ],
+    "text": "",
+    "font": {
+     "size": "13.3333px",
+     "weight": "500",
+     "family": "Inter, Arial, sans-serif",
+     "spacing": "normal",
+     "transform": "none"
+    },
+    "color": "rgba(255, 255, 255, 0.32)",
+    "bg": null,
+    "radius": "22px"
+   },
+   "menu-button": {
+    "box": [
+     775,
+     251,
+     44,
+     44
+    ],
+    "share": [
+     0.052,
+     0.128
+    ],
+    "centre": [
+     0.944,
+     0.791
+    ],
+    "text": "",
+    "font": {
+     "size": "13.3333px",
+     "weight": "500",
+     "family": "Inter, Arial, sans-serif",
+     "spacing": "normal",
+     "transform": "none"
+    },
+    "color": "rgba(255, 255, 255, 0.8)",
+    "bg": null,
+    "radius": "22px"
+   },
+   "undo-button": {
+    "box": [
+     212.6,
+     251.1,
+     44,
+     44
+    ],
+    "share": [
+     0.052,
+     0.128
+    ],
+    "centre": [
+     0.278,
+     0.792
+    ],
+    "text": "",
+    "font": {
+     "size": "13.3333px",
+     "weight": "500",
+     "family": "Inter, Arial, sans-serif",
+     "spacing": "normal",
+     "transform": "none"
+    },
+    "color": "rgba(255, 255, 255, 0.32)",
+    "bg": null,
+    "radius": "22px"
+   },
+   "chip-stack": {
+    "box": [
+     266.6,
+     247.2,
+     310.8,
+     51.8
+    ],
+    "share": [
+     0.368,
+     0.15
+    ],
+    "centre": [
+     0.5,
+     0.792
+    ],
+    "text": "0.10 0.50 1 5 25 100",
+    "font": {
+     "size": "10px",
+     "weight": "400",
+     "family": "Inter, Arial, sans-serif",
+     "spacing": "normal",
+     "transform": "none"
+    },
+    "color": "rgb(255, 255, 255)",
+    "bg": null,
+    "radius": null
+   },
+   "chip": {
+    "box": [
+     271.6,
+     252.2,
+     41.8,
+     41.8
+    ],
+    "share": [
+     0.05,
+     0.121
+    ],
+    "centre": [
+     0.347,
+     0.792
+    ],
+    "text": "0.10",
+    "font": {
+     "size": "10px",
+     "weight": "400",
+     "family": "Inter, Arial, sans-serif",
+     "spacing": "normal",
+     "transform": "none"
+    },
+    "color": "rgb(255, 255, 255)",
+    "bg": null,
+    "radius": "50%"
+   },
+   "chip-value": {
+    "box": [
+     282.9,
+     267.2,
+     19.2,
+     11.3
+    ],
+    "share": [
+     0.023,
+     0.033
+    ],
+    "centre": [
+     0.347,
+     0.791
+    ],
+    "text": "",
+    "font": {
+     "size": "18px",
+     "weight": "600",
+     "family": "Inter, Arial, sans-serif",
+     "spacing": "normal",
+     "transform": "none"
+    },
+    "color": "rgb(146, 146, 146)",
+    "bg": null,
+    "radius": null
+   },
+   "selected-chip": {
+    "box": [
+     318.4,
+     247.2,
+     51.8,
+     51.8
+    ],
+    "share": [
+     0.061,
+     0.15
+    ],
+    "centre": [
+     0.408,
+     0.792
+    ],
+    "text": "0.50",
+    "font": {
+     "size": "10px",
+     "weight": "400",
+     "family": "Inter, Arial, sans-serif",
+     "spacing": "normal",
+     "transform": "none"
+    },
+    "color": "rgb(255, 255, 255)",
+    "bg": null,
+    "radius": "50%"
+   },
+   "double-button": {
+    "box": [
+     587.4,
+     251.1,
+     44,
+     44
+    ],
+    "share": [
+     0.052,
+     0.128
+    ],
+    "centre": [
+     0.722,
+     0.792
+    ],
+    "text": "",
+    "font": {
+     "size": "13.3333px",
+     "weight": "500",
+     "family": "Inter, Arial, sans-serif",
+     "spacing": "normal",
+     "transform": "none"
+    },
+    "color": "rgba(255, 255, 255, 0.32)",
+    "bg": null,
+    "radius": "22px"
+   },
+   "history-statistic-row": {
+    "box": [
+     -2.2,
+     0,
+     335.1,
+     34.7
+    ],
+    "share": [
+     0.397,
+     0.101
+    ],
+    "centre": [
+     0.196,
+     0.05
+    ],
+    "text": "2 10 1 1 5 2 1",
+    "font": {
+     "size": "10px",
+     "weight": "400",
+     "family": "Inter, Arial, sans-serif",
+     "spacing": "normal",
+     "transform": "none"
+    },
+    "color": "rgb(255, 255, 255)",
+    "bg": null,
+    "radius": null
+   },
+   "table-name": {
+    "box": [
+     581,
+     327,
+     158.4,
+     16
+    ],
+    "share": [
+     0.188,
+     0.046
+    ],
+    "centre": [
+     0.782,
+     0.971
+    ],
+    "text": "First Person Dream Catcher",
+    "font": {
+     "size": "12px",
+     "weight": "500",
+     "family": "Inter, Arial, sans-serif",
+     "spacing": "normal",
+     "transform": "none"
+    },
+    "color": "rgb(255, 255, 255)",
+    "bg": null,
+    "radius": null
+   },
+   "table-limits": {
+    "box": [
+     744.4,
+     327,
+     74.6,
+     16
+    ],
+    "share": [
+     0.088,
+     0.046
+    ],
+    "centre": [
+     0.926,
+     0.971
+    ],
+    "text": "$0.10\u20135,000",
+    "font": {
+     "size": "12px",
+     "weight": "500",
+     "family": "Inter, Arial, sans-serif",
+     "spacing": "normal",
+     "transform": "none"
+    },
+    "color": "rgb(251, 220, 1)",
+    "bg": null,
+    "radius": null
+   }
+  },
+  "derived": {
+   "board_width_share": 0.47,
+   "board_height_share": 0.24,
+   "board_top_share": 0.307,
+   "bet_spot_aspect": 3.27,
+   "bet_spot_px": [
+    130,
+    39.7
+   ],
+   "chip_diameter_px": 41.8,
+   "spin_diameter_px": 80,
+   "canvas_share": [
+    1.0,
+    1.0
+   ]
+  }
+ },
+ "portrait-after-round": {
+  "viewport": [
+   390,
+   844
+  ],
+  "page": {
+   "w": 390,
+   "h": 844
+  },
+  "frame_offset": {
+   "x": 0,
+   "y": 0
+  },
+  "dpr": 3,
+  "canvas": {
+   "box": [
+    0,
+    0,
+    390,
+    844
+   ],
+   "backing": [
+    557,
+    1205
+   ]
+  },
+  "render_scale": 1.428,
+  "roles": {
+   "betting-grid-container": {
+    "box": [
+     10.5,
+     348.4,
+     369.3,
+     205.1
+    ],
+    "share": [
+     0.947,
+     0.243
+    ],
+    "centre": [
+     0.5,
+     0.534
+    ],
+    "text": "PAYS 1x PAYS 2x PAYS 5x PAYS 10x PAYS 20",
+    "font": {
+     "size": "10px",
+     "weight": "400",
+     "family": "Inter, Arial, sans-serif",
+     "spacing": "normal",
+     "transform": "none"
+    },
+    "color": "rgb(255, 255, 255)",
+    "bg": null,
+    "radius": null
+   },
+   "bet-spot-01": {
+    "box": [
+     10.5,
+     348.4,
+     182.1,
+     64.9
+    ],
+    "share": [
+     0.467,
+     0.077
+    ],
+    "centre": [
+     0.26,
+     0.451
+    ],
+    "text": "PAYS 1x",
+    "font": {
+     "size": "10px",
+     "weight": "400",
+     "family": "Inter, Arial, sans-serif",
+     "spacing": "normal",
+     "transform": "none"
+    },
+    "color": "rgb(255, 255, 255)",
+    "bg": null,
+    "radius": null
+   },
+   "bet-spot-02": {
+    "box": [
+     197.8,
+     348.4,
+     182.1,
+     64.9
+    ],
+    "share": [
+     0.467,
+     0.077
+    ],
+    "centre": [
+     0.741,
+     0.451
+    ],
+    "text": "PAYS 2x",
+    "font": {
+     "size": "10px",
+     "weight": "400",
+     "family": "Inter, Arial, sans-serif",
+     "spacing": "normal",
+     "transform": "none"
+    },
+    "color": "rgb(255, 255, 255)",
+    "bg": null,
+    "radius": null
+   },
+   "bet-spot-05": {
+    "box": [
+     10.5,
+     418.5,
+     182.1,
+     64.9
+    ],
+    "share": [
+     0.467,
+     0.077
+    ],
+    "centre": [
+     0.26,
+     0.534
+    ],
+    "text": "PAYS 5x",
+    "font": {
+     "size": "10px",
+     "weight": "400",
+     "family": "Inter, Arial, sans-serif",
+     "spacing": "normal",
+     "transform": "none"
+    },
+    "color": "rgb(255, 255, 255)",
+    "bg": null,
+    "radius": null
+   },
+   "bet-spot-10": {
+    "box": [
+     197.8,
+     418.5,
+     182.1,
+     64.9
+    ],
+    "share": [
+     0.467,
+     0.077
+    ],
+    "centre": [
+     0.741,
+     0.534
+    ],
+    "text": "PAYS 10x",
+    "font": {
+     "size": "10px",
+     "weight": "400",
+     "family": "Inter, Arial, sans-serif",
+     "spacing": "normal",
+     "transform": "none"
+    },
+    "color": "rgb(255, 255, 255)",
+    "bg": null,
+    "radius": null
+   },
+   "bet-spot-20": {
+    "box": [
+     10.5,
+     488.6,
+     182.1,
+     64.9
+    ],
+    "share": [
+     0.467,
+     0.077
+    ],
+    "centre": [
+     0.26,
+     0.617
+    ],
+    "text": "PAYS 20x",
+    "font": {
+     "size": "10px",
+     "weight": "400",
+     "family": "Inter, Arial, sans-serif",
+     "spacing": "normal",
+     "transform": "none"
+    },
+    "color": "rgb(255, 255, 255)",
+    "bg": null,
+    "radius": null
+   },
+   "bet-spot-40": {
+    "box": [
+     197.8,
+     488.6,
+     182.1,
+     64.9
+    ],
+    "share": [
+     0.467,
+     0.077
+    ],
+    "centre": [
+     0.741,
+     0.617
+    ],
+    "text": "PAYS 40x",
+    "font": {
+     "size": "10px",
+     "weight": "400",
+     "family": "Inter, Arial, sans-serif",
+     "spacing": "normal",
+     "transform": "none"
+    },
+    "color": "rgb(255, 255, 255)",
+    "bg": null,
+    "radius": null
+   },
+   "bet-on-all-button": {
+    "box": [
+     10.5,
+     559,
+     369,
+     41
+    ],
+    "share": [
+     0.946,
+     0.049
+    ],
+    "centre": [
+     0.5,
+     0.687
+    ],
+    "text": "BET ON ALL",
+    "font": {
+     "size": "12px",
+     "weight": "400",
+     "family": "Inter, Arial, sans-serif",
+     "spacing": "normal",
+     "transform": "none"
+    },
+    "color": "rgb(255, 255, 255)",
+    "bg": null,
+    "radius": null
+   },
+   "speed-mode-button": {
+    "box": [
+     5,
+     77,
+     44,
+     44
+    ],
+    "share": [
+     0.113,
+     0.052
+    ],
+    "centre": [
+     0.069,
+     0.117
+    ],
+    "text": "",
+    "font": {
+     "size": "13.3333px",
+     "weight": "500",
+     "family": "Inter, Arial, sans-serif",
+     "spacing": "normal",
+     "transform": "none"
+    },
+    "color": "rgba(255, 255, 255, 0.8)",
+    "bg": null,
+    "radius": "22px"
+   },
+   "autoplay-button": {
+    "box": [
+     5,
+     696,
+     44,
+     44
+    ],
+    "share": [
+     0.113,
+     0.052
+    ],
+    "centre": [
+     0.069,
+     0.851
+    ],
+    "text": "",
+    "font": {
+     "size": "13.3333px",
+     "weight": "500",
+     "family": "Inter, Arial, sans-serif",
+     "spacing": "normal",
+     "transform": "none"
+    },
+    "color": "rgba(255, 255, 255, 0.8)",
+    "bg": null,
+    "radius": "22px"
+   },
+   "menu-button": {
+    "box": [
+     341,
+     696,
+     44,
+     44
+    ],
+    "share": [
+     0.113,
+     0.052
+    ],
+    "centre": [
+     0.931,
+     0.851
+    ],
+    "text": "",
+    "font": {
+     "size": "13.3333px",
+     "weight": "500",
+     "family": "Inter, Arial, sans-serif",
+     "spacing": "normal",
+     "transform": "none"
+    },
+    "color": "rgba(255, 255, 255, 0.8)",
+    "bg": null,
+    "radius": "22px"
+   },
+   "chip-stack": {
+    "box": [
+     13.5,
+     618.2,
+     363,
+     51.8
+    ],
+    "share": [
+     0.931,
+     0.061
+    ],
+    "centre": [
+     0.5,
+     0.763
+    ],
+    "text": "0.10 0.50 1 5 25 100 500",
+    "font": {
+     "size": "10px",
+     "weight": "400",
+     "family": "Inter, Arial, sans-serif",
+     "spacing": "normal",
+     "transform": "none"
+    },
+    "color": "rgb(255, 255, 255)",
+    "bg": null,
+    "radius": null
+   },
+   "selected-chip": {
+    "box": [
+     13.5,
+     618.2,
+     51.8,
+     51.8
+    ],
+    "share": [
+     0.133,
+     0.061
+    ],
+    "centre": [
+     0.101,
+     0.763
+    ],
+    "text": "0.10",
+    "font": {
+     "size": "10px",
+     "weight": "400",
+     "family": "Inter, Arial, sans-serif",
+     "spacing": "normal",
+     "transform": "none"
+    },
+    "color": "rgb(255, 255, 255)",
+    "bg": null,
+    "radius": "50%"
+   },
+   "chip": {
+    "box": [
+     18.5,
+     623.2,
+     41.8,
+     41.8
+    ],
+    "share": [
+     0.107,
+     0.05
+    ],
+    "centre": [
+     0.101,
+     0.763
+    ],
+    "text": "0.10",
+    "font": {
+     "size": "10px",
+     "weight": "400",
+     "family": "Inter, Arial, sans-serif",
+     "spacing": "normal",
+     "transform": "none"
+    },
+    "color": "rgb(255, 255, 255)",
+    "bg": null,
+    "radius": "50%"
+   },
+   "chip-value": {
+    "box": [
+     29.8,
+     638.2,
+     19.2,
+     11.3
+    ],
+    "share": [
+     0.049,
+     0.013
+    ],
+    "centre": [
+     0.101,
+     0.763
+    ],
+    "text": "",
+    "font": {
+     "size": "18px",
+     "weight": "600",
+     "family": "Inter, Arial, sans-serif",
+     "spacing": "normal",
+     "transform": "none"
+    },
+    "color": "rgb(146, 146, 146)",
+    "bg": null,
+    "radius": null
+   },
+   "undo-button": {
+    "box": [
+     94.5,
+     695.5,
+     44,
+     44
+    ],
+    "share": [
+     0.113,
+     0.052
+    ],
+    "centre": [
+     0.299,
+     0.85
+    ],
+    "text": "",
+    "font": {
+     "size": "13.3333px",
+     "weight": "500",
+     "family": "Inter, Arial, sans-serif",
+     "spacing": "normal",
+     "transform": "none"
+    },
+    "color": "rgba(255, 255, 255, 0.32)",
+    "bg": null,
+    "radius": "22px"
+   },
+   "spin-button": {
+    "box": [
+     155,
+     676,
+     80,
+     80
+    ],
+    "share": [
+     0.205,
+     0.095
+    ],
+    "centre": [
+     0.5,
+     0.848
+    ],
+    "text": "REBET",
+    "font": {
+     "size": "9px",
+     "weight": "400",
+     "family": "Inter, Arial, sans-serif",
+     "spacing": "normal",
+     "transform": "none"
+    },
+    "color": "rgb(255, 255, 255)",
+    "bg": null,
+    "radius": "50%"
+   },
+   "spin-button-label": {
+    "box": [
+     170,
+     708,
+     50,
+     15.5
+    ],
+    "share": [
+     0.128,
+     0.018
+    ],
+    "centre": [
+     0.5,
+     0.848
+    ],
+    "text": "REBET",
+    "font": {
+     "size": "15.457px",
+     "weight": "700",
+     "family": "Inter",
+     "spacing": "normal",
+     "transform": "none"
+    },
+    "color": "rgb(255, 255, 255)",
+    "bg": null,
+    "radius": "50%"
+   },
+   "history-statistic-row": {
+    "box": [
+     0.1,
+     0,
+     2860.3,
+     28.3
+    ],
+    "share": [
+     7.334,
+     0.034
+    ],
+    "centre": [
+     3.667,
+     0.017
+    ],
+    "text": "5 2 1 1 2 10 40 1 10 1 10 5 20 1 1 2 1 2",
+    "font": {
+     "size": "10px",
+     "weight": "400",
+     "family": "Inter, Arial, sans-serif",
+     "spacing": "normal",
+     "transform": "none"
+    },
+    "color": "rgb(255, 255, 255)",
+    "bg": null,
+    "radius": null
+   },
+   "table-name": {
+    "box": [
+     147,
+     798,
+     158.4,
+     16
+    ],
+    "share": [
+     0.406,
+     0.019
+    ],
+    "centre": [
+     0.58,
+     0.955
+    ],
+    "text": "First Person Dream Catcher",
+    "font": {
+     "size": "12px",
+     "weight": "500",
+     "family": "Inter, Arial, sans-serif",
+     "spacing": "normal",
+     "transform": "none"
+    },
+    "color": "rgb(255, 255, 255)",
+    "bg": null,
+    "radius": null
+   },
+   "table-limits": {
+    "box": [
+     310.4,
+     798,
+     74.6,
+     16
+    ],
+    "share": [
+     0.191,
+     0.019
+    ],
+    "centre": [
+     0.892,
+     0.955
+    ],
+    "text": "$0.10\u20135,000",
+    "font": {
+     "size": "12px",
+     "weight": "500",
+     "family": "Inter, Arial, sans-serif",
+     "spacing": "normal",
+     "transform": "none"
+    },
+    "color": "rgb(251, 220, 1)",
+    "bg": null,
+    "radius": null
+   }
+  },
+  "derived": {
+   "board_width_share": 0.947,
+   "board_height_share": 0.243,
+   "board_top_share": 0.413,
+   "bet_spot_aspect": 2.81,
+   "bet_spot_px": [
+    182.1,
+    64.9
+   ],
+   "chip_diameter_px": 41.8,
+   "spin_diameter_px": 80,
+   "canvas_share": [
+    1.0,
+    1.0
+   ]
+  }
+ },
+ "portrait-betting-booked": {
+  "viewport": [
+   390,
+   844
+  ],
+  "page": {
+   "w": 390,
+   "h": 844
+  },
+  "frame_offset": {
+   "x": 0,
+   "y": 0
+  },
+  "dpr": 3,
+  "canvas": {
+   "box": [
+    0,
+    0,
+    390,
+    844
+   ],
+   "backing": [
+    557,
+    1205
+   ]
+  },
+  "render_scale": 1.428,
+  "roles": {
+   "betting-grid-container": {
+    "box": [
+     10.5,
+     348.4,
+     369.3,
+     205.1
+    ],
+    "share": [
+     0.947,
+     0.243
+    ],
+    "centre": [
+     0.5,
+     0.534
+    ],
+    "text": "PAYS 1x 0.10 PAYS 2x 0.10 PAYS 5x 0.10 P",
+    "font": {
+     "size": "10px",
+     "weight": "400",
+     "family": "Inter, Arial, sans-serif",
+     "spacing": "normal",
+     "transform": "none"
+    },
+    "color": "rgb(255, 255, 255)",
+    "bg": null,
+    "radius": null
+   },
+   "bet-spot-01": {
+    "box": [
+     10.5,
+     348.4,
+     182.1,
+     64.9
+    ],
+    "share": [
+     0.467,
+     0.077
+    ],
+    "centre": [
+     0.26,
+     0.451
+    ],
+    "text": "PAYS 1x 0.10",
+    "font": {
+     "size": "10px",
+     "weight": "400",
+     "family": "Inter, Arial, sans-serif",
+     "spacing": "normal",
+     "transform": "none"
+    },
+    "color": "rgb(255, 255, 255)",
+    "bg": null,
+    "radius": null
+   },
+   "chip": {
+    "box": [
+     23.2,
+     363,
+     35.6,
+     35.6
+    ],
+    "share": [
+     0.091,
+     0.042
+    ],
+    "centre": [
+     0.105,
+     0.451
+    ],
+    "text": "0.10",
+    "font": {
+     "size": "10px",
+     "weight": "400",
+     "family": "Inter, Arial, sans-serif",
+     "spacing": "normal",
+     "transform": "none"
+    },
+    "color": "rgb(255, 255, 255)",
+    "bg": null,
+    "radius": "50%"
+   },
+   "chip-value": {
+    "box": [
+     32.9,
+     375.8,
+     16.3,
+     9.6
+    ],
+    "share": [
+     0.042,
+     0.011
+    ],
+    "centre": [
+     0.105,
+     0.451
+    ],
+    "text": "",
+    "font": {
+     "size": "18px",
+     "weight": "600",
+     "family": "Inter, Arial, sans-serif",
+     "spacing": "normal",
+     "transform": "none"
+    },
+    "color": "rgb(146, 146, 146)",
+    "bg": null,
+    "radius": null
+   },
+   "bet-spot-02": {
+    "box": [
+     197.8,
+     348.4,
+     182.1,
+     64.9
+    ],
+    "share": [
+     0.467,
+     0.077
+    ],
+    "centre": [
+     0.741,
+     0.451
+    ],
+    "text": "PAYS 2x 0.10",
+    "font": {
+     "size": "10px",
+     "weight": "400",
+     "family": "Inter, Arial, sans-serif",
+     "spacing": "normal",
+     "transform": "none"
+    },
+    "color": "rgb(255, 255, 255)",
+    "bg": null,
+    "radius": null
+   },
+   "bet-spot-05": {
+    "box": [
+     10.5,
+     418.5,
+     182.1,
+     64.9
+    ],
+    "share": [
+     0.467,
+     0.077
+    ],
+    "centre": [
+     0.26,
+     0.534
+    ],
+    "text": "PAYS 5x 0.10",
+    "font": {
+     "size": "10px",
+     "weight": "400",
+     "family": "Inter, Arial, sans-serif",
+     "spacing": "normal",
+     "transform": "none"
+    },
+    "color": "rgb(255, 255, 255)",
+    "bg": null,
+    "radius": null
+   },
+   "bet-spot-10": {
+    "box": [
+     197.8,
+     418.5,
+     182.1,
+     64.9
+    ],
+    "share": [
+     0.467,
+     0.077
+    ],
+    "centre": [
+     0.741,
+     0.534
+    ],
+    "text": "PAYS 10x 0.10",
+    "font": {
+     "size": "10px",
+     "weight": "400",
+     "family": "Inter, Arial, sans-serif",
+     "spacing": "normal",
+     "transform": "none"
+    },
+    "color": "rgb(255, 255, 255)",
+    "bg": null,
+    "radius": null
+   },
+   "bet-spot-20": {
+    "box": [
+     10.5,
+     488.6,
+     182.1,
+     64.9
+    ],
+    "share": [
+     0.467,
+     0.077
+    ],
+    "centre": [
+     0.26,
+     0.617
+    ],
+    "text": "PAYS 20x 0.10",
+    "font": {
+     "size": "10px",
+     "weight": "400",
+     "family": "Inter, Arial, sans-serif",
+     "spacing": "normal",
+     "transform": "none"
+    },
+    "color": "rgb(255, 255, 255)",
+    "bg": null,
+    "radius": null
+   },
+   "bet-spot-40": {
+    "box": [
+     197.8,
+     488.6,
+     182.1,
+     64.9
+    ],
+    "share": [
+     0.467,
+     0.077
+    ],
+    "centre": [
+     0.741,
+     0.617
+    ],
+    "text": "PAYS 40x 0.10",
+    "font": {
+     "size": "10px",
+     "weight": "400",
+     "family": "Inter, Arial, sans-serif",
+     "spacing": "normal",
+     "transform": "none"
+    },
+    "color": "rgb(255, 255, 255)",
+    "bg": null,
+    "radius": null
+   },
+   "bet-on-all-button": {
+    "box": [
+     10.5,
+     559,
+     369,
+     41
+    ],
+    "share": [
+     0.946,
+     0.049
+    ],
+    "centre": [
+     0.5,
+     0.687
+    ],
+    "text": "BET ON ALL",
+    "font": {
+     "size": "12px",
+     "weight": "400",
+     "family": "Inter, Arial, sans-serif",
+     "spacing": "normal",
+     "transform": "none"
+    },
+    "color": "rgb(255, 255, 255)",
+    "bg": null,
+    "radius": null
+   },
+   "speed-mode-button": {
+    "box": [
+     5,
+     77,
+     44,
+     44
+    ],
+    "share": [
+     0.113,
+     0.052
+    ],
+    "centre": [
+     0.069,
+     0.117
+    ],
+    "text": "",
+    "font": {
+     "size": "13.3333px",
+     "weight": "500",
+     "family": "Inter, Arial, sans-serif",
+     "spacing": "normal",
+     "transform": "none"
+    },
+    "color": "rgba(255, 255, 255, 0.8)",
+    "bg": null,
+    "radius": "22px"
+   },
+   "autoplay-button": {
+    "box": [
+     5,
+     696,
+     44,
+     44
+    ],
+    "share": [
+     0.113,
+     0.052
+    ],
+    "centre": [
+     0.069,
+     0.851
+    ],
+    "text": "",
+    "font": {
+     "size": "13.3333px",
+     "weight": "500",
+     "family": "Inter, Arial, sans-serif",
+     "spacing": "normal",
+     "transform": "none"
+    },
+    "color": "rgba(255, 255, 255, 0.8)",
+    "bg": null,
+    "radius": "22px"
+   },
+   "menu-button": {
+    "box": [
+     341,
+     696,
+     44,
+     44
+    ],
+    "share": [
+     0.113,
+     0.052
+    ],
+    "centre": [
+     0.931,
+     0.851
+    ],
+    "text": "",
+    "font": {
+     "size": "13.3333px",
+     "weight": "500",
+     "family": "Inter, Arial, sans-serif",
+     "spacing": "normal",
+     "transform": "none"
+    },
+    "color": "rgba(255, 255, 255, 0.8)",
+    "bg": null,
+    "radius": "22px"
+   },
+   "chip-stack": {
+    "box": [
+     13.5,
+     618.2,
+     363,
+     51.8
+    ],
+    "share": [
+     0.931,
+     0.061
+    ],
+    "centre": [
+     0.5,
+     0.763
+    ],
+    "text": "0.10 0.50 1 5 25 100 500",
+    "font": {
+     "size": "10px",
+     "weight": "400",
+     "family": "Inter, Arial, sans-serif",
+     "spacing": "normal",
+     "transform": "none"
+    },
+    "color": "rgb(255, 255, 255)",
+    "bg": null,
+    "radius": null
+   },
+   "selected-chip": {
+    "box": [
+     13.5,
+     618.2,
+     51.8,
+     51.8
+    ],
+    "share": [
+     0.133,
+     0.061
+    ],
+    "centre": [
+     0.101,
+     0.763
+    ],
+    "text": "0.10",
+    "font": {
+     "size": "10px",
+     "weight": "400",
+     "family": "Inter, Arial, sans-serif",
+     "spacing": "normal",
+     "transform": "none"
+    },
+    "color": "rgb(255, 255, 255)",
+    "bg": null,
+    "radius": "50%"
+   },
+   "undo-button": {
+    "box": [
+     94.5,
+     695.5,
+     44,
+     44
+    ],
+    "share": [
+     0.113,
+     0.052
+    ],
+    "centre": [
+     0.299,
+     0.85
+    ],
+    "text": "",
+    "font": {
+     "size": "13.3333px",
+     "weight": "500",
+     "family": "Inter, Arial, sans-serif",
+     "spacing": "normal",
+     "transform": "none"
+    },
+    "color": "rgba(255, 255, 255, 0.8)",
+    "bg": null,
+    "radius": "22px"
+   },
+   "spin-button": {
+    "box": [
+     155,
+     676,
+     80,
+     80
+    ],
+    "share": [
+     0.205,
+     0.095
+    ],
+    "centre": [
+     0.5,
+     0.848
+    ],
+    "text": "SPIN",
+    "font": {
+     "size": "9px",
+     "weight": "400",
+     "family": "Inter, Arial, sans-serif",
+     "spacing": "normal",
+     "transform": "none"
+    },
+    "color": "rgb(255, 255, 255)",
+    "bg": null,
+    "radius": "50%"
+   },
+   "spin-button-label": {
+    "box": [
+     170,
+     706,
+     50,
+     19.5
+    ],
+    "share": [
+     0.128,
+     0.023
+    ],
+    "centre": [
+     0.5,
+     0.848
+    ],
+    "text": "SPIN",
+    "font": {
+     "size": "19.47px",
+     "weight": "700",
+     "family": "Inter",
+     "spacing": "normal",
+     "transform": "none"
+    },
+    "color": "rgb(255, 255, 255)",
+    "bg": null,
+    "radius": "50%"
+   },
+   "double-button": {
+    "box": [
+     251.5,
+     695.5,
+     44,
+     44
+    ],
+    "share": [
+     0.113,
+     0.052
+    ],
+    "centre": [
+     0.701,
+     0.85
+    ],
+    "text": "",
+    "font": {
+     "size": "13.3333px",
+     "weight": "500",
+     "family": "Inter, Arial, sans-serif",
+     "spacing": "normal",
+     "transform": "none"
+    },
+    "color": "rgba(255, 255, 255, 0.8)",
+    "bg": null,
+    "radius": "22px"
+   },
+   "history-statistic-row": {
+    "box": [
+     0.1,
+     0,
+     2860.3,
+     28.3
+    ],
+    "share": [
+     7.334,
+     0.034
+    ],
+    "centre": [
+     3.667,
+     0.017
+    ],
+    "text": "5 2 1 1 2 10 40 1 10 1 10 5 20 1 1 2 1 2",
+    "font": {
+     "size": "10px",
+     "weight": "400",
+     "family": "Inter, Arial, sans-serif",
+     "spacing": "normal",
+     "transform": "none"
+    },
+    "color": "rgb(255, 255, 255)",
+    "bg": null,
+    "radius": null
+   },
+   "table-name": {
+    "box": [
+     147,
+     798,
+     158.4,
+     16
+    ],
+    "share": [
+     0.406,
+     0.019
+    ],
+    "centre": [
+     0.58,
+     0.955
+    ],
+    "text": "First Person Dream Catcher",
+    "font": {
+     "size": "12px",
+     "weight": "500",
+     "family": "Inter, Arial, sans-serif",
+     "spacing": "normal",
+     "transform": "none"
+    },
+    "color": "rgb(255, 255, 255)",
+    "bg": null,
+    "radius": null
+   },
+   "table-limits": {
+    "box": [
+     310.4,
+     798,
+     74.6,
+     16
+    ],
+    "share": [
+     0.191,
+     0.019
+    ],
+    "centre": [
+     0.892,
+     0.955
+    ],
+    "text": "$0.10\u20135,000",
+    "font": {
+     "size": "12px",
+     "weight": "500",
+     "family": "Inter, Arial, sans-serif",
+     "spacing": "normal",
+     "transform": "none"
+    },
+    "color": "rgb(251, 220, 1)",
+    "bg": null,
+    "radius": null
+   }
+  },
+  "derived": {
+   "board_width_share": 0.947,
+   "board_height_share": 0.243,
+   "board_top_share": 0.413,
+   "bet_spot_aspect": 2.81,
+   "bet_spot_px": [
+    182.1,
+    64.9
+   ],
+   "chip_diameter_px": 35.6,
+   "spin_diameter_px": 80,
+   "canvas_share": [
+    1.0,
+    1.0
+   ]
+  }
+ },
+ "portrait-betting-empty": {
+  "viewport": [
+   390,
+   844
+  ],
+  "page": {
+   "w": 390,
+   "h": 844
+  },
+  "frame_offset": {
+   "x": 0,
+   "y": 0
+  },
+  "dpr": 3,
+  "canvas": {
+   "box": [
+    0,
+    0,
+    390,
+    844
+   ],
+   "backing": [
+    557,
+    1205
+   ]
+  },
+  "render_scale": 1.428,
+  "roles": {
+   "betting-grid-container": {
+    "box": [
+     10.5,
+     348.4,
+     369.3,
+     205.1
+    ],
+    "share": [
+     0.947,
+     0.243
+    ],
+    "centre": [
+     0.5,
+     0.534
+    ],
+    "text": "PAYS 1x PAYS 2x PAYS 5x PAYS 10x PAYS 20",
+    "font": {
+     "size": "10px",
+     "weight": "400",
+     "family": "Inter, Arial, sans-serif",
+     "spacing": "normal",
+     "transform": "none"
+    },
+    "color": "rgb(255, 255, 255)",
+    "bg": null,
+    "radius": null
+   },
+   "bet-spot-01": {
+    "box": [
+     10.5,
+     348.4,
+     182.1,
+     64.9
+    ],
+    "share": [
+     0.467,
+     0.077
+    ],
+    "centre": [
+     0.26,
+     0.451
+    ],
+    "text": "PAYS 1x",
+    "font": {
+     "size": "10px",
+     "weight": "400",
+     "family": "Inter, Arial, sans-serif",
+     "spacing": "normal",
+     "transform": "none"
+    },
+    "color": "rgb(255, 255, 255)",
+    "bg": null,
+    "radius": null
+   },
+   "bet-spot-02": {
+    "box": [
+     197.8,
+     348.4,
+     182.1,
+     64.9
+    ],
+    "share": [
+     0.467,
+     0.077
+    ],
+    "centre": [
+     0.741,
+     0.451
+    ],
+    "text": "PAYS 2x",
+    "font": {
+     "size": "10px",
+     "weight": "400",
+     "family": "Inter, Arial, sans-serif",
+     "spacing": "normal",
+     "transform": "none"
+    },
+    "color": "rgb(255, 255, 255)",
+    "bg": null,
+    "radius": null
+   },
+   "bet-spot-05": {
+    "box": [
+     10.5,
+     418.5,
+     182.1,
+     64.9
+    ],
+    "share": [
+     0.467,
+     0.077
+    ],
+    "centre": [
+     0.26,
+     0.534
+    ],
+    "text": "PAYS 5x",
+    "font": {
+     "size": "10px",
+     "weight": "400",
+     "family": "Inter, Arial, sans-serif",
+     "spacing": "normal",
+     "transform": "none"
+    },
+    "color": "rgb(255, 255, 255)",
+    "bg": null,
+    "radius": null
+   },
+   "bet-spot-10": {
+    "box": [
+     197.8,
+     418.5,
+     182.1,
+     64.9
+    ],
+    "share": [
+     0.467,
+     0.077
+    ],
+    "centre": [
+     0.741,
+     0.534
+    ],
+    "text": "PAYS 10x",
+    "font": {
+     "size": "10px",
+     "weight": "400",
+     "family": "Inter, Arial, sans-serif",
+     "spacing": "normal",
+     "transform": "none"
+    },
+    "color": "rgb(255, 255, 255)",
+    "bg": null,
+    "radius": null
+   },
+   "bet-spot-20": {
+    "box": [
+     10.5,
+     488.6,
+     182.1,
+     64.9
+    ],
+    "share": [
+     0.467,
+     0.077
+    ],
+    "centre": [
+     0.26,
+     0.617
+    ],
+    "text": "PAYS 20x",
+    "font": {
+     "size": "10px",
+     "weight": "400",
+     "family": "Inter, Arial, sans-serif",
+     "spacing": "normal",
+     "transform": "none"
+    },
+    "color": "rgb(255, 255, 255)",
+    "bg": null,
+    "radius": null
+   },
+   "bet-spot-40": {
+    "box": [
+     197.8,
+     488.6,
+     182.1,
+     64.9
+    ],
+    "share": [
+     0.467,
+     0.077
+    ],
+    "centre": [
+     0.741,
+     0.617
+    ],
+    "text": "PAYS 40x",
+    "font": {
+     "size": "10px",
+     "weight": "400",
+     "family": "Inter, Arial, sans-serif",
+     "spacing": "normal",
+     "transform": "none"
+    },
+    "color": "rgb(255, 255, 255)",
+    "bg": null,
+    "radius": null
+   },
+   "bet-on-all-button": {
+    "box": [
+     10.5,
+     559,
+     369,
+     41
+    ],
+    "share": [
+     0.946,
+     0.049
+    ],
+    "centre": [
+     0.5,
+     0.687
+    ],
+    "text": "BET ON ALL",
+    "font": {
+     "size": "12px",
+     "weight": "400",
+     "family": "Inter, Arial, sans-serif",
+     "spacing": "normal",
+     "transform": "none"
+    },
+    "color": "rgb(255, 255, 255)",
+    "bg": null,
+    "radius": null
+   },
+   "speed-mode-button": {
+    "box": [
+     5,
+     77,
+     44,
+     44
+    ],
+    "share": [
+     0.113,
+     0.052
+    ],
+    "centre": [
+     0.069,
+     0.117
+    ],
+    "text": "",
+    "font": {
+     "size": "13.3333px",
+     "weight": "500",
+     "family": "Inter, Arial, sans-serif",
+     "spacing": "normal",
+     "transform": "none"
+    },
+    "color": "rgba(255, 255, 255, 0.8)",
+    "bg": null,
+    "radius": "22px"
+   },
+   "autoplay-button": {
+    "box": [
+     5,
+     696,
+     44,
+     44
+    ],
+    "share": [
+     0.113,
+     0.052
+    ],
+    "centre": [
+     0.069,
+     0.851
+    ],
+    "text": "",
+    "font": {
+     "size": "13.3333px",
+     "weight": "500",
+     "family": "Inter, Arial, sans-serif",
+     "spacing": "normal",
+     "transform": "none"
+    },
+    "color": "rgba(255, 255, 255, 0.8)",
+    "bg": null,
+    "radius": "22px"
+   },
+   "menu-button": {
+    "box": [
+     341,
+     696,
+     44,
+     44
+    ],
+    "share": [
+     0.113,
+     0.052
+    ],
+    "centre": [
+     0.931,
+     0.851
+    ],
+    "text": "",
+    "font": {
+     "size": "13.3333px",
+     "weight": "500",
+     "family": "Inter, Arial, sans-serif",
+     "spacing": "normal",
+     "transform": "none"
+    },
+    "color": "rgba(255, 255, 255, 0.8)",
+    "bg": null,
+    "radius": "22px"
+   },
+   "chip-stack": {
+    "box": [
+     13.5,
+     618.2,
+     363,
+     51.8
+    ],
+    "share": [
+     0.931,
+     0.061
+    ],
+    "centre": [
+     0.5,
+     0.763
+    ],
+    "text": "0.10 0.50 1 5 25 100 500",
+    "font": {
+     "size": "10px",
+     "weight": "400",
+     "family": "Inter, Arial, sans-serif",
+     "spacing": "normal",
+     "transform": "none"
+    },
+    "color": "rgb(255, 255, 255)",
+    "bg": null,
+    "radius": null
+   },
+   "selected-chip": {
+    "box": [
+     13.5,
+     618.2,
+     51.8,
+     51.8
+    ],
+    "share": [
+     0.133,
+     0.061
+    ],
+    "centre": [
+     0.101,
+     0.763
+    ],
+    "text": "0.10",
+    "font": {
+     "size": "10px",
+     "weight": "400",
+     "family": "Inter, Arial, sans-serif",
+     "spacing": "normal",
+     "transform": "none"
+    },
+    "color": "rgb(255, 255, 255)",
+    "bg": null,
+    "radius": "50%"
+   },
+   "chip": {
+    "box": [
+     18.5,
+     623.2,
+     41.8,
+     41.8
+    ],
+    "share": [
+     0.107,
+     0.05
+    ],
+    "centre": [
+     0.101,
+     0.763
+    ],
+    "text": "0.10",
+    "font": {
+     "size": "10px",
+     "weight": "400",
+     "family": "Inter, Arial, sans-serif",
+     "spacing": "normal",
+     "transform": "none"
+    },
+    "color": "rgb(255, 255, 255)",
+    "bg": null,
+    "radius": "50%"
+   },
+   "chip-value": {
+    "box": [
+     29.8,
+     638.2,
+     19.2,
+     11.3
+    ],
+    "share": [
+     0.049,
+     0.013
+    ],
+    "centre": [
+     0.101,
+     0.763
+    ],
+    "text": "",
+    "font": {
+     "size": "18px",
+     "weight": "600",
+     "family": "Inter, Arial, sans-serif",
+     "spacing": "normal",
+     "transform": "none"
+    },
+    "color": "rgb(146, 146, 146)",
+    "bg": null,
+    "radius": null
+   },
+   "undo-button": {
+    "box": [
+     94.5,
+     695.5,
+     44,
+     44
+    ],
+    "share": [
+     0.113,
+     0.052
+    ],
+    "centre": [
+     0.299,
+     0.85
+    ],
+    "text": "",
+    "font": {
+     "size": "13.3333px",
+     "weight": "500",
+     "family": "Inter, Arial, sans-serif",
+     "spacing": "normal",
+     "transform": "none"
+    },
+    "color": "rgba(255, 255, 255, 0.32)",
+    "bg": null,
+    "radius": "22px"
+   },
+   "spin-button": {
+    "box": [
+     155,
+     676,
+     80,
+     80
+    ],
+    "share": [
+     0.205,
+     0.095
+    ],
+    "centre": [
+     0.5,
+     0.848
+    ],
+    "text": "REBET",
+    "font": {
+     "size": "9px",
+     "weight": "400",
+     "family": "Inter, Arial, sans-serif",
+     "spacing": "normal",
+     "transform": "none"
+    },
+    "color": "rgb(255, 255, 255)",
+    "bg": null,
+    "radius": "50%"
+   },
+   "spin-button-label": {
+    "box": [
+     170,
+     708,
+     50,
+     15.5
+    ],
+    "share": [
+     0.128,
+     0.018
+    ],
+    "centre": [
+     0.5,
+     0.848
+    ],
+    "text": "REBET",
+    "font": {
+     "size": "15.457px",
+     "weight": "700",
+     "family": "Inter",
+     "spacing": "normal",
+     "transform": "none"
+    },
+    "color": "rgb(255, 255, 255)",
+    "bg": null,
+    "radius": "50%"
+   },
+   "history-statistic-row": {
+    "box": [
+     0.1,
+     0,
+     2860.3,
+     28.3
+    ],
+    "share": [
+     7.334,
+     0.034
+    ],
+    "centre": [
+     3.667,
+     0.017
+    ],
+    "text": "5 2 1 1 2 10 40 1 10 1 10 5 20 1 1 2 1 2",
+    "font": {
+     "size": "10px",
+     "weight": "400",
+     "family": "Inter, Arial, sans-serif",
+     "spacing": "normal",
+     "transform": "none"
+    },
+    "color": "rgb(255, 255, 255)",
+    "bg": null,
+    "radius": null
+   },
+   "table-name": {
+    "box": [
+     147,
+     798,
+     158.4,
+     16
+    ],
+    "share": [
+     0.406,
+     0.019
+    ],
+    "centre": [
+     0.58,
+     0.955
+    ],
+    "text": "First Person Dream Catcher",
+    "font": {
+     "size": "12px",
+     "weight": "500",
+     "family": "Inter, Arial, sans-serif",
+     "spacing": "normal",
+     "transform": "none"
+    },
+    "color": "rgb(255, 255, 255)",
+    "bg": null,
+    "radius": null
+   },
+   "table-limits": {
+    "box": [
+     310.4,
+     798,
+     74.6,
+     16
+    ],
+    "share": [
+     0.191,
+     0.019
+    ],
+    "centre": [
+     0.892,
+     0.955
+    ],
+    "text": "$0.10\u20135,000",
+    "font": {
+     "size": "12px",
+     "weight": "500",
+     "family": "Inter, Arial, sans-serif",
+     "spacing": "normal",
+     "transform": "none"
+    },
+    "color": "rgb(251, 220, 1)",
+    "bg": null,
+    "radius": null
+   }
+  },
+  "derived": {
+   "board_width_share": 0.947,
+   "board_height_share": 0.243,
+   "board_top_share": 0.413,
+   "bet_spot_aspect": 2.81,
+   "bet_spot_px": [
+    182.1,
+    64.9
+   ],
+   "chip_diameter_px": 41.8,
+   "spin_diameter_px": 80,
+   "canvas_share": [
+    1.0,
+    1.0
+   ]
+  }
+ }
+}

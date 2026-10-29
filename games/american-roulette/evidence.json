@@ -1,0 +1,222 @@
+{
+  "schema_version": 1,
+  "game_id": "american-roulette",
+  "coverage_inheritance": "none",
+  "installed_rea": "6.2.0 schemas inspected independently from pinned6.4.0 source bb266226707135ad9f181e6c3afd6af0ef62fb22",
+  "observation_modes": {
+    "normal-demo": [
+      "double-zero-v1",
+      "mixed-v1",
+      "red-black-win-v1"
+    ],
+    "official-description": "discovery-v1/complete.state.json in-game help",
+    "tutorial": "not used",
+    "static-inference": "independently captured actual game CDN American mapper; partial analysis, not full graph",
+    "synthetic": "local uniform wheel and generated test branches; server RNG implementation not claimed"
+  },
+  "double-zero-v1": {
+    "mode": "normal-demo",
+    "frame_count": 467,
+    "duration_ms": 65054.13817299999,
+    "recording": "research/evidence/american-roulette/double-zero-v1/recording.json",
+    "recording_sha256": "b1854d5d09350f31935989fe8b735f38d01aee0b6089a0760205acce1dbff0d6",
+    "network_sha256": "585dfaf8ab1ff0409532fd995ba8078a9bae49ec822b5fd1326819e8c49d7edd",
+    "fixture": "fixtures/double-zero-loss.json",
+    "rea_ids": [
+      "ev_8d68f6a18c8fc079e2406b6bbd0eaefbb6a305ef7f8edaaedf2d415e797e1542",
+      "ev_bb3d51f9752ce3f5e447c86fa21022d2922c061a204fef35bd1a3e47ab10e206",
+      "ev_02ca5f1ffadf69f348780088148e9e75f952418b59abfd5a34e2e578fae0fcf4",
+      "ev_feec22c4833c9783f90841d062289922b64f8586e1eb07615326a2478cd65c64",
+      "ev_974771aaf423b81997f83461dbf27acd5e38c9a26f12f5cd26b00516db28a156"
+    ],
+    "initial_balance_cents": 100000,
+    "after_place_balance_cents": 99990,
+    "settled_balance_cents": 99990,
+    "fresh_result": {
+      "kind": "number",
+      "value": 17
+    },
+    "gross_return_cents": 0,
+    "net_cents": -10,
+    "speed": "default persisted setting; not claimed Normal selection",
+    "server_spots": [
+      "522"
+    ],
+    "mapping": "American source firstIDs:0\u2192362,1\u2192363,17\u2192379,00\u2192522,Red\u2192407",
+    "controls": "book0 and fresh history; result buttons may already have become hidden Disabled after table camera return; subsequent native probe tracked separately",
+    "native_replay": {
+      "public_projection": "public-projections.json#double-zero-loss",
+      "native_test": {
+        "path": "../../tests/american_roulette.rs",
+        "test": "both_independent_ordinary_fixtures_reconcile_exact_book_and_balance",
+        "fixture": "fixtures/double-zero-loss.json",
+        "scope": "USD 1000.00 -> 999.90 -> 999.90; fresh 17 defeats 00; book empty; repeated finish cannot duplicate history"
+      },
+      "candidate_validation_index": "../validation/index.json",
+      "scope": "Captured fixture replay; not full renderer, timing or browser-controls certification"
+    }
+  },
+  "mixed-v1": {
+    "mode": "normal-demo",
+    "frame_count": 812,
+    "duration_ms": 33907.141074,
+    "recording": "research/evidence/american-roulette/mixed-v1/recording.json",
+    "recording_sha256": "40657976c992a7e5cb17f698c0715a97c8868350e4acb12f7c3d9a5ecbcfdcfc",
+    "network_sha256": "59c7b80550b246b9961d9b951b7e9773b3be1f8a8e66a28b23c03cdaa3ff3118",
+    "fixture": "fixtures/mixed-loss.json",
+    "rea_ids": [
+      "ev_c7f91f41541adc56d979751b473477bfb194a36a3429a8a47a32ab5c2f860403",
+      "ev_a1a0569037ffb89f4188c404014067ba7c6cb6fec033a97ae032995985e23006",
+      "ev_0445ecf0b6bdd3fc1b3d654dc283a42f6a4c53dbb9b2b4129ee5348fd621b3cb",
+      "ev_0ea11327b80a4d38d55bde57c579c178acb1f189db337b1d8070368ac63e4c7e",
+      "ev_21602d363a35cd9339b34583ba3864aa7e03f9dd06834e38eace920aace3b010",
+      "ev_04d293baa569db9ac70a8546161ec55315f3ab21c66e23007a9d6246d0792368",
+      "ev_95ac007e4cd3e34f9f45d94131f16b25b3f5a2f4f91cbdb549154692ccb925ff",
+      "ev_a4ff6f583fdf9de719f34dfe6fd3a968ea08de204f027a363faaa0dab4315005"
+    ],
+    "initial_balance_cents": 100000,
+    "after_place_balance_cents": 99970,
+    "settled_balance_cents": 99970,
+    "fresh_result": {
+      "kind": "number",
+      "value": 6
+    },
+    "gross_return_cents": 0,
+    "net_cents": -30,
+    "speed": "Normal explicitly selected",
+    "server_spots": [
+      "362",
+      "379",
+      "407"
+    ],
+    "mapping": "American source firstIDs:0\u2192362,1\u2192363,17\u2192379,00\u2192522,Red\u2192407",
+    "controls": "Fresh history6; total0; rebet-repeat/rebet-double data-state Default at complete",
+    "native_replay": {
+      "public_projection": "public-projections.json#mixed-loss",
+      "native_test": {
+        "path": "../../tests/american_roulette.rs",
+        "test": "both_independent_ordinary_fixtures_reconcile_exact_book_and_balance",
+        "fixture": "fixtures/mixed-loss.json",
+        "scope": "USD 1000.00 -> 999.70 -> 999.70; fresh 6 defeats 0/17/Red; book empty; repeated finish cannot duplicate history"
+      },
+      "candidate_validation_index": "../validation/index.json",
+      "scope": "Captured fixture replay; not full renderer, timing or browser-controls certification"
+    }
+  },
+  "driver-exceptions": [
+    {
+      "id": "restored-controls-v1",
+      "observation_mode": "normal-demo",
+      "closure": "open-driver-failure",
+      "reason": "Resume after disconnect found product only; no launched game iframe or probe debit/undo."
+    }
+  ],
+  "red-black-win-v1": {
+    "mode": "normal-demo",
+    "closure": "complete-mixed-winning-cycle",
+    "speed": "Normal explicitly selected",
+    "frame_count": 791,
+    "duration_ms": 35879.471557,
+    "recording": "research/evidence/american-roulette/red-black-win-v1/recording.json",
+    "recording_sha256": "05ddeb36f4a8b9f9485d48c75ef1798ed8f407d499ce6fabb1097c07bf84a27f",
+    "network_sha256": "2e199144c0611eb0240d154afd810bf08ecd29934d1cd4e1d90099f1c437a5bc",
+    "fixture": "fixtures/red-black-win.json",
+    "rea_ids": [
+      "ev_0db7c9c4108a5cb80c07b7e4269ea78d0e7a35375ed09e00b79aa02c219166ec",
+      "ev_d6fa59f1bd7eba9623126cd2be703c69265caaf82b907509a2be410408766e10",
+      "ev_42914932c142f8ff9478f025e719050618914dae66fa9d22c1bd14f5f710d9cc",
+      "ev_ce3217f93affe92d7db5cec405eeb59fbd945a71b959315850908781b3e73b42",
+      "ev_f1cfcf1376be8a08d8432008baf94a8f98fccb908b7c57a9cf4221d6f034c052",
+      "ev_f8e55e1b8ec75bb60dadf1b5f07ae009bc896e25ec75a91ab2e119ee9da8deb3",
+      "ev_83aac65730ad8444a1fd98c0ae12b64ce35ed8c9bccf565c3ea706b5c3c1fae4"
+    ],
+    "native_scene_coordinates": [
+      {
+        "id": "red-place",
+        "input": "native-OOPIF-CDP-canvas",
+        "intended_target": "Red",
+        "at_ms": 15264.134309,
+        "local": {
+          "x": 0,
+          "y": 0.3125,
+          "width": 742,
+          "height": 417.375,
+          "top": 0.3125,
+          "right": 742,
+          "bottom": 417.6875,
+          "left": 0
+        },
+        "relative": {
+          "x": 0.465,
+          "y": 0.74
+        },
+        "actual": {
+          "x": 345.03000000000003,
+          "y": 309.17
+        },
+        "scope": "game/outer same-origin frame"
+      },
+      {
+        "id": "black-place",
+        "input": "native-OOPIF-CDP-canvas",
+        "intended_target": "Black",
+        "at_ms": 16851.173053,
+        "local": {
+          "x": 0,
+          "y": 0.3125,
+          "width": 742,
+          "height": 417.375,
+          "top": 0.3125,
+          "right": 742,
+          "bottom": 417.6875,
+          "left": 0
+        },
+        "relative": {
+          "x": 0.565,
+          "y": 0.74
+        },
+        "actual": {
+          "x": 419.22999999999996,
+          "y": 309.17
+        },
+        "scope": "game/outer same-origin frame"
+      }
+    ],
+    "initial_balance_cents": 100000,
+    "after_place_balance_cents": 99980,
+    "GameResult_balance_cents_pre_credit": 99980,
+    "final_UI_balance_cents": 100000,
+    "fresh_result": 11,
+    "payouts": [
+      {
+        "spot": "407",
+        "amount": 0.1,
+        "payout": 0
+      },
+      {
+        "spot": "408",
+        "amount": 0.1,
+        "payout": 0.2
+      }
+    ],
+    "gross_return_cents": 20,
+    "net_cents": 0,
+    "controls": "LAST WIN0.20 and fresh history11; actual result controls restored; data states indexed in complete.state.json",
+    "server_spots": [
+      "407",
+      "408"
+    ],
+    "mapping": "Own captured American source maps Red407, Black408",
+    "native_replay": {
+      "public_projection": "public-projections.json#red-black-win",
+      "native_test": {
+        "path": "../../tests/american_roulette.rs",
+        "test": "newly_captured_red_black_win_credits_after_precredit_game_result_balance",
+        "fixture": "fixtures/red-black-win.json",
+        "scope": "USD 1000.00 -> 999.80 -> 1000.00; fresh Black11; Red returns0c and Black returns20c; aggregate net0c"
+      },
+      "candidate_validation_index": "../validation/index.json",
+      "scope": "Captured fixture replay; not full renderer, timing or browser-controls certification"
+    }
+  }
+}

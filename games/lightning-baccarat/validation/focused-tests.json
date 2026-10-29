@@ -1,0 +1,32 @@
+{
+  "schema_version": 1,
+  "game_id": "lightning-baccarat",
+  "validation_kind": "focused external rustc --test against cached shared dependency rlibs",
+  "passed": 9,
+  "failed": 0,
+  "tests": [
+    "ordinary_mixed_capture_replays_each_debit_and_exact_settlement",
+    "boosted_banker_returns_ninety_five_percent_of_principal_not_profit",
+    "tie_pushes_return_principal_without_refunding_fee_synthetic",
+    "pair_multipliers_only_use_first_two_cards_synthetic",
+    "invalid_balance_limits_and_double_are_atomic_with_fees",
+    "late_shoe_pair_constraint_and_removal_dependency_synthetic",
+    "public_projection_and_terminal_render_do_not_leak_future_hands",
+    "menu_consumes_confirmation_repeats_and_skip_settles_once",
+    "reduced_motion_and_normal_motion_settle_the_same_capture"
+  ],
+  "source_sha256": {
+    "src/lightning_baccarat/mod.rs": "50ef5c47070a93ee3cc7ce8202435ecd517ed467e54461060fedcdfc2438c8c0",
+    "src/lightning_baccarat/rules.rs": "522e470570354fb5b15f8c91b067c6c6d348ede62005c95b59d877ce0d1ac4fd",
+    "src/lightning_baccarat/app.rs": "c79ae1f31d94960c0a05ebdf2cd4bafd72810c695e3b587cdcd5f18819defb1b",
+    "src/lightning_baccarat/ui.rs": "de3af41fd3253fc33ce21ef01a7c23c41efd2b139c58224e0f9919aac373bbc3"
+  },
+  "test_draft": "/tmp/edge-lightning-baccarat-tests.rs",
+  "test_draft_sha256": "1b6693f3556de518db9a9ae86d71daa567e10761b30c8a96ccb58af501a712ac",
+  "limitations": [
+    "Not a full package build or PTY capture",
+    "Ordinary traces and synthetic rare-branch tests are separately labelled",
+    "Root serialized Cargo/clippy/host/PTY validation pending"
+  ],
+  "private_log": "research/evidence/lightning-baccarat/environment/external-native-tests.log"
+}

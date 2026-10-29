@@ -1,0 +1,35 @@
+    Checking edge-table-server v0.1.0 (/home/edgedev/Projects/edge-worktrees/codex-craps/crates/edge-table-server)
+error: this call to `clone` can be replaced with `std::slice::from_ref`
+   --> crates/edge-table-server/tests/craps_skeleton.rs:259:49
+    |
+259 |                     self.probe_at(item, &[path, &[key.clone()]].concat(), root);
+    |                                                 ^^^^^^^^^^^^^^ help: try: `std::slice::from_ref(key)`
+    |
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.94.0/index.html#cloned_ref_to_slice_refs
+    = note: `-D clippy::cloned-ref-to-slice-refs` implied by `-D warnings`
+    = help: to override `-D warnings` add `#[allow(clippy::cloned_ref_to_slice_refs)]`
+
+error: called `map(<f>).unwrap_or_else(<g>)` on an `Option` value
+   --> crates/edge-table-server/tests/craps_skeleton.rs:565:20
+    |
+565 |           let time = records
+    |  ____________________^
+566 | |             .iter()
+567 | |             .rev()
+568 | |             .find(|record| matches!(record.command, Command::Commit { .. }))
+569 | |             .map(|record| record.time)
+570 | |             .unwrap_or_else(|| unreachable!("no commit record"));
+    | |________________________________________________________________^
+    |
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.94.0/index.html#map_unwrap_or
+    = note: `-D clippy::map-unwrap-or` implied by `-D warnings`
+    = help: to override `-D warnings` add `#[allow(clippy::map_unwrap_or)]`
+help: try
+    |
+565 ~         let time = records
+566 +             .iter()
+567 +             .rev()
+568 ~             .find(|record| matches!(record.command, Command::Commit { .. })).map_or_else(|| unreachable!("no commit record"), |record| record.time);
+    |
+
+error: could not compile `edge-table-server` (test "craps_skeleton") due to 2 previous errors

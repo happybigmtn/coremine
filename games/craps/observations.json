@@ -1,0 +1,3836 @@
+{
+  "schema_version": 1,
+  "scenarios": [
+    {
+      "scenario_id": "normal-controls-v2",
+      "observation_mode": "normal-demo",
+      "duration_ms": 10324.259059,
+      "frame_count": 170,
+      "recording_sha256": "7f23970435cb1b6385846fe853ba7246ca3400b4920bf07807100fd08777e9d3",
+      "recording_path": "../../research/evidence/craps/normal-controls-v2/recording.json",
+      "precise_v8_coverage": false,
+      "reduced_motion": "no-preference",
+      "failures": [],
+      "actions": [
+        {
+          "kind": "evidence",
+          "step": "initial",
+          "operation": "capture_web_screenshot",
+          "evidence_id": "ev_cf56a0b795e6abb03e29e83331ba1a7bfde7d0ae7269ca6a46495675e8001b72",
+          "at_ms": 1010.548833
+        },
+        {
+          "kind": "evidence",
+          "step": "initial",
+          "operation": "inspect_web_page",
+          "evidence_id": "ev_7a80e252602b65ff29bc6e1457b62ca660d93f7c384ce0fd07c9d7d02345096d",
+          "at_ms": 1707.2334730000002
+        },
+        {
+          "kind": "evidence",
+          "step": "table-hover",
+          "operation": "capture_web_screenshot",
+          "evidence_id": "ev_a82e68c1aac83bcf08e2446d86edbf4075ee41b226687dc96bd3cbca70859d3e",
+          "at_ms": 8880.718466999999
+        },
+        {
+          "kind": "evidence",
+          "step": "table-hover",
+          "operation": "inspect_web_page",
+          "evidence_id": "ev_2fc0dd3f6142c804ff44da316b44d8d03fdaeeb307912b50a98998ad45a3d5fd",
+          "at_ms": 9236.736051
+        },
+        {
+          "kind": "evidence",
+          "step": "menu",
+          "operation": "capture_web_screenshot",
+          "evidence_id": "ev_eff9b735f561107e24905aa080a1cd83a887028373dc735b1e3db8046524f984",
+          "at_ms": 9959.680056
+        },
+        {
+          "kind": "evidence",
+          "step": "menu",
+          "operation": "inspect_web_page",
+          "evidence_id": "ev_546dbbf8dda4ef63f7d1408cd52b59211aa22159ec62f77f180f226548f76fdb",
+          "at_ms": 10317.366617
+        }
+      ],
+      "capture_scope": "partial; case bindings are authoritative, scenario recording is not case closure"
+    },
+    {
+      "scenario_id": "normal-core-seven-v2",
+      "observation_mode": "normal-demo",
+      "duration_ms": 24433.334579,
+      "frame_count": 226,
+      "recording_sha256": "6e4bedd0652b03a9d68c46bca013b96fa6b4ce8ee431adf57016ce60a02da19e",
+      "recording_path": "../../research/evidence/craps/normal-core-seven-v2/recording.json",
+      "precise_v8_coverage": false,
+      "reduced_motion": "no-preference",
+      "failures": [],
+      "actions": [
+        {
+          "kind": "evidence",
+          "step": "initial",
+          "operation": "capture_web_screenshot",
+          "evidence_id": "ev_a08952369b9b17e6f65f4a3de279ae7bc43f44486a9eff07cfd2bfae1728072d",
+          "at_ms": 999.2961320000004
+        },
+        {
+          "kind": "evidence",
+          "step": "initial",
+          "operation": "inspect_web_page",
+          "evidence_id": "ev_cd37520fdc4c79a072229e15dc8f0986dbffe7670fc2926fa49e9abe9ca64c2b",
+          "at_ms": 1972.300107
+        },
+        {
+          "kind": "evidence",
+          "step": "table-ready",
+          "operation": "capture_web_screenshot",
+          "evidence_id": "ev_f16317ec9f8e97660d23b93bc2b916e16dfc75c248bbee9750e7d49bca8a32f4",
+          "at_ms": 6393.731852
+        },
+        {
+          "kind": "evidence",
+          "step": "table-ready",
+          "operation": "inspect_web_page",
+          "evidence_id": "ev_00bf2edcb6ed48067b98453004fa0c5b802f26db6f284b3d1d822ba6471084d5",
+          "at_ms": 6803.095355
+        },
+        {
+          "kind": "evidence",
+          "step": "seven-hover",
+          "operation": "capture_web_screenshot",
+          "evidence_id": "ev_44f5a85fec3e12c447c27cefdeb8d9f30d777c764d6dfb36d3a0c2cfe45d3389",
+          "at_ms": 11568.536543999999
+        },
+        {
+          "kind": "evidence",
+          "step": "seven-hover",
+          "operation": "inspect_web_page",
+          "evidence_id": "ev_1419fa85740c7feb3b5a6f3aac711dafee26fa1674adb6b67a3c55503a25c550",
+          "at_ms": 11940.353944999999
+        },
+        {
+          "kind": "evidence",
+          "step": "seven-place",
+          "operation": "capture_web_screenshot",
+          "evidence_id": "ev_b8cf489fe6d763e1d1bbee9f5a52ef2f44a57ac4a2d1a22117729e9d92b62f38",
+          "at_ms": 13788.112902
+        },
+        {
+          "kind": "evidence",
+          "step": "seven-place",
+          "operation": "inspect_web_page",
+          "evidence_id": "ev_00652bfe544116b0b474a3aee367ed2599f3b5a0106f4ae02dfc7c4aa608d01b",
+          "at_ms": 14161.542654
+        },
+        {
+          "kind": "evidence",
+          "step": "roll-ready",
+          "operation": "capture_web_screenshot",
+          "evidence_id": "ev_e10b247bc63bbee4f598402a3f4eff15052fac9b57578b29862739bbdf31a9a9",
+          "at_ms": 15066.730493
+        },
+        {
+          "kind": "evidence",
+          "step": "roll-ready",
+          "operation": "inspect_web_page",
+          "evidence_id": "ev_6fe7f88bf0bca2e703937c57ae755812e1473a2cd257bde4dcef46852f647625",
+          "at_ms": 15431.220193999998
+        },
+        {
+          "kind": "evidence",
+          "step": "submit",
+          "operation": "capture_web_screenshot",
+          "evidence_id": "ev_00d5f82ac148d5d397349e1fc08c14c03a46e6aecd1dbd0806fed43a6bab47fe",
+          "at_ms": 16661.10439
+        },
+        {
+          "kind": "evidence",
+          "step": "submit",
+          "operation": "inspect_web_page",
+          "evidence_id": "ev_df0e3450359030fbc49cd7ba0a2bccf745eb806eac2fd28c6721bfb41eedf895",
+          "at_ms": 17031.137392
+        },
+        {
+          "kind": "evidence",
+          "step": "fresh-result",
+          "operation": "capture_web_screenshot",
+          "evidence_id": "ev_5f707b64066b571a7cdb5bd1105698e0f35ab947d6cfa8d755e79359e192e64e",
+          "at_ms": 21061.793873
+        },
+        {
+          "kind": "evidence",
+          "step": "fresh-result",
+          "operation": "inspect_web_page",
+          "evidence_id": "ev_349aab1b4d86401caac36b4643e16879cf8c55e47d13da40fcf151975cdc5c50",
+          "at_ms": 21425.7042
+        },
+        {
+          "kind": "evidence",
+          "step": "betting-restored",
+          "operation": "capture_web_screenshot",
+          "evidence_id": "ev_eafca947f4ec6d653ee23577524e62e73e8687a5ebe2ae94852189114b03f80d",
+          "at_ms": 24065.198679999998
+        },
+        {
+          "kind": "evidence",
+          "step": "betting-restored",
+          "operation": "inspect_web_page",
+          "evidence_id": "ev_e72a3292922743e183843706249db03c1497bae5366b2c35f4d0cc43d468e525",
+          "at_ms": 24430.871726999998
+        }
+      ],
+      "capture_scope": "partial; case bindings are authoritative, scenario recording is not case closure"
+    },
+    {
+      "scenario_id": "normal-core-seven-v3",
+      "observation_mode": "normal-demo",
+      "duration_ms": 18552.111411,
+      "frame_count": 321,
+      "recording_sha256": "d82ee86b33b0efa69d7c7f63e73e6ebbe2a8cda094d6a50ebed7b28c0d6da799",
+      "recording_path": "../../research/evidence/craps/normal-core-seven-v3/recording.json",
+      "precise_v8_coverage": false,
+      "reduced_motion": "no-preference",
+      "failures": [],
+      "actions": [
+        {
+          "kind": "evidence",
+          "step": "initial",
+          "operation": "capture_web_screenshot",
+          "evidence_id": "ev_3f0dd26e3dd2aa5f207d8e06af980d75faa9e9c53eaec68aa7974066a61d3200",
+          "at_ms": 262.304709
+        },
+        {
+          "kind": "evidence",
+          "step": "initial",
+          "operation": "inspect_web_page",
+          "evidence_id": "ev_510d5625c3ca44af5c885431225dfcab8fc537887e5fbe6902e4fec8d3f6361f",
+          "at_ms": 726.6973419999999
+        },
+        {
+          "kind": "companion-screenshot",
+          "step": "scene-loaded",
+          "at_ms": 1293.8083549999997,
+          "sha256": "a90579a27cc7057e9bd67146f77b2d0614d79fdb2075fc8a0e5f2232225e34e7",
+          "scope": "native viewport; no REA attachment during transition"
+        },
+        {
+          "kind": "companion-screenshot",
+          "step": "table-ready",
+          "at_ms": 4876.192905,
+          "sha256": "ddf7e45e2e04a65831f1f8fc747162038cb646db4d838dc1bdfa031c0d930b3f",
+          "scope": "native viewport; no REA attachment during transition"
+        },
+        {
+          "kind": "companion-screenshot",
+          "step": "seven-hover",
+          "at_ms": 8840.256348,
+          "sha256": "5bb85cbe2b76cb15607b11318decc31cf06286dc5b601e18c4d30eecad7804ae",
+          "scope": "native viewport; no REA attachment during transition"
+        },
+        {
+          "kind": "evidence",
+          "step": "seven-place",
+          "operation": "capture_web_screenshot",
+          "evidence_id": "ev_27e9ba8ffad83545949f984e23626266b46c1123f11fb7537649cd4171d0f921",
+          "at_ms": 10140.313387
+        },
+        {
+          "kind": "evidence",
+          "step": "seven-place",
+          "operation": "inspect_web_page",
+          "evidence_id": "ev_84e2dd099ec9d46fc1ff2cd0bde0c15fbd0c9650a6e9d75a0fb205699e47de71",
+          "at_ms": 10456.81192
+        },
+        {
+          "kind": "companion-screenshot",
+          "step": "roll-ready",
+          "at_ms": 10942.042349000001,
+          "sha256": "0f313c9d452b13d696d1e8b4d35756f6ba77581123371d7c9be01497fac7e858",
+          "scope": "native viewport; no REA attachment during transition"
+        },
+        {
+          "kind": "companion-screenshot",
+          "step": "submit",
+          "at_ms": 11518.287913,
+          "sha256": "c0472a7200660446df0521b6b2f422a100d22441ae7c4470fe85055922987771",
+          "scope": "native viewport; no REA attachment during transition"
+        },
+        {
+          "kind": "companion-screenshot",
+          "step": "fresh-result",
+          "at_ms": 15020.715839,
+          "sha256": "deb20c9fa22ed5e09028796a6eded9ab49e787c1a398b0389e668129fa6c2d9d",
+          "scope": "native viewport; no REA attachment during transition"
+        },
+        {
+          "kind": "companion-screenshot",
+          "step": "betting-restored",
+          "at_ms": 17805.854701,
+          "sha256": "29c7d813465ebe3b17a3d07b062444b663b5990ab011419667e16985924c7244",
+          "scope": "native viewport; no REA attachment during transition"
+        },
+        {
+          "kind": "evidence",
+          "step": "final-rea-anchor",
+          "operation": "capture_web_screenshot",
+          "evidence_id": "ev_9c70a22d5837d20ad0172965eb8e2e76c1c77e16df8dfc72f558addd96da3a10",
+          "at_ms": 18231.709656
+        },
+        {
+          "kind": "evidence",
+          "step": "final-rea-anchor",
+          "operation": "inspect_web_page",
+          "evidence_id": "ev_3522e0efb5080b6c1163e7724b74045c12e0e595313f75ccbee8ee0afb75c512",
+          "at_ms": 18549.249309
+        }
+      ],
+      "capture_scope": "partial; case bindings are authoritative, scenario recording is not case closure"
+    },
+    {
+      "scenario_id": "normal-entry-v1",
+      "observation_mode": "normal-demo",
+      "duration_ms": 7061.128467,
+      "frame_count": 100,
+      "recording_sha256": "bf6d49c9d8259f44f91108c75cc80e6f88806e768efa86c06ab1738e0c50356e",
+      "recording_path": "../../research/evidence/craps/normal-entry-v1/recording.json",
+      "precise_v8_coverage": false,
+      "reduced_motion": "no-preference",
+      "failures": [],
+      "actions": [
+        {
+          "kind": "evidence",
+          "step": "initial",
+          "operation": "capture_web_screenshot",
+          "evidence_id": "ev_556afb1de03dceec79ea0d50cddc9c9b88e9ad433601a2a11a739ea92d9c550b",
+          "at_ms": 611.043291
+        },
+        {
+          "kind": "evidence",
+          "step": "initial",
+          "operation": "inspect_web_page",
+          "evidence_id": "ev_9863264a8373e53a53498f283f17731d02a729cf7a560e8787f35fa99f1a87ae",
+          "at_ms": 1016.312504
+        },
+        {
+          "kind": "evidence",
+          "step": "tutorial-exit",
+          "operation": "capture_web_screenshot",
+          "evidence_id": "ev_28de6f3b19b5ea35f4cf90ced7c774cbefef6d7800f89ff1f7301cff1b1674ba",
+          "at_ms": 1799.0396240000002
+        },
+        {
+          "kind": "evidence",
+          "step": "tutorial-exit",
+          "operation": "inspect_web_page",
+          "evidence_id": "ev_509e2d5189a9070fb40f3af969cf06ed4024502d981708288fa459c7a225b23e",
+          "at_ms": 2161.2828849999996
+        },
+        {
+          "kind": "evidence",
+          "step": "camera-normal",
+          "operation": "capture_web_screenshot",
+          "evidence_id": "ev_616d27c20fa3e3cc62849fd66625b364848792438c0355386763e09722eccefe",
+          "at_ms": 3816.709591
+        },
+        {
+          "kind": "evidence",
+          "step": "camera-normal",
+          "operation": "inspect_web_page",
+          "evidence_id": "ev_b946162ebaa9040e1d9cd1eb7f76ab42a78c0daddeafb0b40d706cded4fc11d6",
+          "at_ms": 4172.360847
+        },
+        {
+          "kind": "evidence",
+          "step": "place-win6",
+          "operation": "capture_web_screenshot",
+          "evidence_id": "ev_018446745e76639e014dace151e12275553e9e142bcc23e1cd190d89efb2a39f",
+          "at_ms": 4936.805805999999
+        },
+        {
+          "kind": "evidence",
+          "step": "place-win6",
+          "operation": "inspect_web_page",
+          "evidence_id": "ev_8a5cd894f36ef057e4708abec60a3a895967ff6e723aba3f0163f2f707c38856",
+          "at_ms": 5281.5165449999995
+        },
+        {
+          "kind": "evidence",
+          "step": "placed-state",
+          "operation": "capture_web_screenshot",
+          "evidence_id": "ev_fcac0cbaef3da2988697031fc1deeabe55735125a40109073357d20c9071ab25",
+          "at_ms": 6721.596374
+        },
+        {
+          "kind": "evidence",
+          "step": "placed-state",
+          "operation": "inspect_web_page",
+          "evidence_id": "ev_bd1da91189ede860630d35e38b959165150a5439d48c4cd166886623e9bd3623",
+          "at_ms": 7059.991982
+        }
+      ],
+      "capture_scope": "partial; case bindings are authoritative, scenario recording is not case closure"
+    },
+    {
+      "scenario_id": "normal-entry-v2",
+      "observation_mode": "normal-demo",
+      "duration_ms": 7230.102062,
+      "frame_count": 100,
+      "recording_sha256": "2383407a4ff6d9ca70a81d000dcc6c340da13525527906ad0f7c0574e4026974",
+      "recording_path": "../../research/evidence/craps/normal-entry-v2/recording.json",
+      "precise_v8_coverage": false,
+      "reduced_motion": "no-preference",
+      "failures": [],
+      "actions": [
+        {
+          "kind": "evidence",
+          "step": "initial",
+          "operation": "capture_web_screenshot",
+          "evidence_id": "ev_e0099f0f61d5c3e6885a16ff6054267ee40c7bcbcab62f13cba51afb01ba29b7",
+          "at_ms": 674.0904419999999
+        },
+        {
+          "kind": "evidence",
+          "step": "initial",
+          "operation": "inspect_web_page",
+          "evidence_id": "ev_fb2ded71760119259edff26f55e536e684be031f7177f1a5587f387a85f96b5b",
+          "at_ms": 1063.903995
+        },
+        {
+          "kind": "evidence",
+          "step": "tutorial-exit",
+          "operation": "capture_web_screenshot",
+          "evidence_id": "ev_b84271f97511860c04a99bee7d493d43cbdca14f7d1b1aa24420078cd8e63980",
+          "at_ms": 2041.452333
+        },
+        {
+          "kind": "evidence",
+          "step": "tutorial-exit",
+          "operation": "inspect_web_page",
+          "evidence_id": "ev_022ed9ec80477d90ce7886445f578e66bbf44010d2bc67813d86411de926c580",
+          "at_ms": 2403.552568
+        },
+        {
+          "kind": "evidence",
+          "step": "camera-normal",
+          "operation": "capture_web_screenshot",
+          "evidence_id": "ev_e5ff59652e25e485a2e9e1a81d89d1fbb42c5e271d5ba9dcd513abefeb9c6a7f",
+          "at_ms": 4025.6317440000003
+        },
+        {
+          "kind": "evidence",
+          "step": "camera-normal",
+          "operation": "inspect_web_page",
+          "evidence_id": "ev_8628167ca7f064f10a6090b3d8521131d53a0498a894a797e498bfa077618701",
+          "at_ms": 4365.8116230000005
+        },
+        {
+          "kind": "evidence",
+          "step": "place-win6",
+          "operation": "capture_web_screenshot",
+          "evidence_id": "ev_1f912a97f7ef1217dc06617b5c51760905c7a0a282a68d4a37cecbb833db8ca9",
+          "at_ms": 5080.892128
+        },
+        {
+          "kind": "evidence",
+          "step": "place-win6",
+          "operation": "inspect_web_page",
+          "evidence_id": "ev_5e887b25b0aeb3065063f7aa349252a478067e93026ce639b94269dcdf78f4d8",
+          "at_ms": 5426.605333
+        },
+        {
+          "kind": "evidence",
+          "step": "placed-state",
+          "operation": "capture_web_screenshot",
+          "evidence_id": "ev_1166d46281fdb9797ddfc65cfdb1e76170fe4812c9e1468d9687c7aebe3f95a6",
+          "at_ms": 6876.457376
+        },
+        {
+          "kind": "evidence",
+          "step": "placed-state",
+          "operation": "inspect_web_page",
+          "evidence_id": "ev_b48060c24f66f3713af5d07d05d990597937781f306b1f70caaa1dea6798297f",
+          "at_ms": 7228.362169
+        }
+      ],
+      "capture_scope": "partial; case bindings are authoritative, scenario recording is not case closure"
+    },
+    {
+      "scenario_id": "normal-manual-hover-v1",
+      "observation_mode": "normal-demo",
+      "duration_ms": 9380.218886999999,
+      "frame_count": 158,
+      "recording_sha256": "96575df6203215f9be4c4c0a3eba58f44a1a96ca23b9f2133ca2a59b5a6a06a6",
+      "recording_path": "../../research/evidence/craps/normal-manual-hover-v1/recording.json",
+      "precise_v8_coverage": false,
+      "reduced_motion": "no-preference",
+      "failures": [],
+      "actions": [
+        {
+          "kind": "evidence",
+          "step": "initial",
+          "operation": "capture_web_screenshot",
+          "evidence_id": "ev_a6c6d5f6c6788f0bdec325a4e628d8428f0ac2ec33c98686f2d3d029cff34496",
+          "at_ms": 856.5611759999999
+        },
+        {
+          "kind": "evidence",
+          "step": "initial",
+          "operation": "inspect_web_page",
+          "evidence_id": "ev_2783c0b099415e43a1a273263e313f7cc99425adfd56a272aa58609f3159e2d6",
+          "at_ms": 1251.507554
+        },
+        {
+          "kind": "evidence",
+          "step": "manual-table-hover",
+          "operation": "capture_web_screenshot",
+          "evidence_id": "ev_571ae843066b8199936e41b9c551c6c598010c5dc2485f93254858ba0c9ea6e4",
+          "at_ms": 5472.721442
+        },
+        {
+          "kind": "evidence",
+          "step": "manual-table-hover",
+          "operation": "inspect_web_page",
+          "evidence_id": "ev_7a14f0a4ebfe85508e1d9d833152ec3a5f263d24b332611734a31811b1015d66",
+          "at_ms": 5824.239457
+        },
+        {
+          "kind": "evidence",
+          "step": "manual-front-hover",
+          "operation": "capture_web_screenshot",
+          "evidence_id": "ev_e4b90275e7e1fde6a3a482afa3bd82e684348c9218b3d646b8dfa5c75b9277bb",
+          "at_ms": 9018.830688000002
+        },
+        {
+          "kind": "evidence",
+          "step": "manual-front-hover",
+          "operation": "inspect_web_page",
+          "evidence_id": "ev_dacd538ca1dc58d2a662aea3b2d01416407a1c4b57b7444ca23616f5da82f628",
+          "at_ms": 9372.188726
+        }
+      ],
+      "capture_scope": "partial; case bindings are authoritative, scenario recording is not case closure"
+    },
+    {
+      "scenario_id": "normal-manual-shoot-v1",
+      "observation_mode": "normal-demo",
+      "duration_ms": 25960.754878,
+      "frame_count": 458,
+      "recording_sha256": "1802e55a5a7a2dc8f44dd0bbe0b01d7ff6f0618fb669a7d035c22167ac3b1dd7",
+      "recording_path": "../../research/evidence/craps/normal-manual-shoot-v1/recording.json",
+      "precise_v8_coverage": false,
+      "reduced_motion": "no-preference",
+      "failures": [],
+      "actions": [
+        {
+          "kind": "evidence",
+          "step": "initial",
+          "operation": "capture_web_screenshot",
+          "evidence_id": "ev_841ee4862f26b9baff689f06caa959d31d0b7fada8411b90acb35642d6c26b87",
+          "at_ms": 1020.118146
+        },
+        {
+          "kind": "evidence",
+          "step": "initial",
+          "operation": "inspect_web_page",
+          "evidence_id": "ev_ac0954f337d2e693e0918250b364f7fa58dd6bb2596f587d07135b7f0cf36b8b",
+          "at_ms": 1413.3207340000001
+        },
+        {
+          "kind": "evidence",
+          "step": "bowl-select",
+          "operation": "capture_web_screenshot",
+          "evidence_id": "ev_957c0ec08319dc6d76443b24f5a3e1cd04fd5742ecfc281f12f9293f27c53b07",
+          "at_ms": 3015.651559
+        },
+        {
+          "kind": "evidence",
+          "step": "bowl-select",
+          "operation": "inspect_web_page",
+          "evidence_id": "ev_eb2bba8e0bf71656c61bbd6da5e3bcef682d43b0e6bcecb7e120e4417ff344cb",
+          "at_ms": 3373.070256
+        },
+        {
+          "kind": "evidence",
+          "step": "aim-ready",
+          "operation": "capture_web_screenshot",
+          "evidence_id": "ev_ea4ad1dae380ef8015ae0b85d46fa34a5bfa2f1161cfa6576946bcd08808711f",
+          "at_ms": 6524.3277960000005
+        },
+        {
+          "kind": "evidence",
+          "step": "aim-ready",
+          "operation": "inspect_web_page",
+          "evidence_id": "ev_c7e0b18daba2daa82b014be33ce3bc8ab85218073bfd74d38ad1ff9502a5c29f",
+          "at_ms": 6870.629794
+        },
+        {
+          "kind": "evidence",
+          "step": "press-drag-release",
+          "operation": "capture_web_screenshot",
+          "evidence_id": "ev_3905fb661b8d4efe7d65fe08fbe8b6a5d7df8c228b1486ff9f8af1f1f33bd939",
+          "at_ms": 7902.401117
+        },
+        {
+          "kind": "evidence",
+          "step": "press-drag-release",
+          "operation": "inspect_web_page",
+          "evidence_id": "ev_94f9dac74980124cb8a73ebda233a0b273147d2b7c405b8ac8fcae9ae58239c6",
+          "at_ms": 8241.286386
+        },
+        {
+          "kind": "evidence",
+          "step": "manual-reveal",
+          "operation": "capture_web_screenshot",
+          "evidence_id": "ev_14f91c9efa56f76abaaf1ecccbdcefaf61628942664bba47f4a0ac5cbafb82ce",
+          "at_ms": 14422.004766999999
+        },
+        {
+          "kind": "evidence",
+          "step": "manual-reveal",
+          "operation": "inspect_web_page",
+          "evidence_id": "ev_479799bcc93a4621ce4a665e44324e24290081e9961dd036d754c669ba9e5a08",
+          "at_ms": 14783.851717
+        },
+        {
+          "kind": "evidence",
+          "step": "manual-restored",
+          "operation": "capture_web_screenshot",
+          "evidence_id": "ev_f613348ab7fbacedf0820a89a8a453c44d33e1cb0882f4cd9cde8ed3eefa5c75",
+          "at_ms": 25606.278999
+        },
+        {
+          "kind": "evidence",
+          "step": "manual-restored",
+          "operation": "inspect_web_page",
+          "evidence_id": "ev_7920559de7eeeb51acb43b0542e2e766a5628f845f6f8e89fd50ff70332a4971",
+          "at_ms": 25958.066892
+        }
+      ],
+      "capture_scope": "partial; case bindings are authoritative, scenario recording is not case closure"
+    },
+    {
+      "scenario_id": "normal-manual-shoot-v2",
+      "observation_mode": "normal-demo",
+      "duration_ms": 26340.168101,
+      "frame_count": 456,
+      "recording_sha256": "b4da6166190c55c211c3ae3433f725b86b492d880a2c5961363fe8bcd031d088",
+      "recording_path": "../../research/evidence/craps/normal-manual-shoot-v2/recording.json",
+      "precise_v8_coverage": false,
+      "reduced_motion": "no-preference",
+      "failures": [],
+      "actions": [
+        {
+          "kind": "evidence",
+          "step": "initial",
+          "operation": "capture_web_screenshot",
+          "evidence_id": "ev_93bfb3e1cef10fd4e8fdabceb9da5e391f7e051bd6306de148a626cbc99acadf",
+          "at_ms": 946.993737
+        },
+        {
+          "kind": "evidence",
+          "step": "initial",
+          "operation": "inspect_web_page",
+          "evidence_id": "ev_49a50098a5d4c29d267ad007ea0645c6d92caa20bb7bcfcb1c4665f0bd8d0d0f",
+          "at_ms": 1355.706123
+        },
+        {
+          "kind": "evidence",
+          "step": "table-hover",
+          "operation": "capture_web_screenshot",
+          "evidence_id": "ev_0bc3c18c5daced71ea07c6e6ebb99c6d6cc18640907d8d1e76207c1e0df250f8",
+          "at_ms": 5474.387053
+        },
+        {
+          "kind": "evidence",
+          "step": "table-hover",
+          "operation": "inspect_web_page",
+          "evidence_id": "ev_504a7820084208dad4369bcae6992d1a9656b9eb8e9266f84bc26cef13a39f33",
+          "at_ms": 5823.3467
+        },
+        {
+          "kind": "evidence",
+          "step": "press-drag-release",
+          "operation": "capture_web_screenshot",
+          "evidence_id": "ev_6187558ba55f280042c44e0c8d3d6630182f772017510f0c910fa4b13171d127",
+          "at_ms": 8250.688691
+        },
+        {
+          "kind": "evidence",
+          "step": "press-drag-release",
+          "operation": "inspect_web_page",
+          "evidence_id": "ev_9507645db6c489ba96aa41e8757b6ef02a571af2cc5af6f8fff12ceb706d5994",
+          "at_ms": 8598.057063999999
+        },
+        {
+          "kind": "evidence",
+          "step": "manual-reveal",
+          "operation": "capture_web_screenshot",
+          "evidence_id": "ev_2280a86ab7700a08ef52271b2a8ec348090704b5b8602ee721b0f539c0e909db",
+          "at_ms": 14710.768167999999
+        },
+        {
+          "kind": "evidence",
+          "step": "manual-reveal",
+          "operation": "inspect_web_page",
+          "evidence_id": "ev_16da802b3d662cb0f456f698fc1b2180aa607dd67b1352f498313d6249f38a4f",
+          "at_ms": 15060.039225999999
+        },
+        {
+          "kind": "evidence",
+          "step": "manual-final",
+          "operation": "capture_web_screenshot",
+          "evidence_id": "ev_7ae3c8a824b06c906997154f0d03592901a97187c90bcf111d454923315456fc",
+          "at_ms": 25991.599259000002
+        },
+        {
+          "kind": "evidence",
+          "step": "manual-final",
+          "operation": "inspect_web_page",
+          "evidence_id": "ev_8012170ac30fb5629ae1ef095898c61457d52beaed97730cf76096e828aaef82",
+          "at_ms": 26338.571338
+        }
+      ],
+      "capture_scope": "partial; case bindings are authoritative, scenario recording is not case closure"
+    },
+    {
+      "scenario_id": "normal-mixed-roll-v1",
+      "observation_mode": "normal-demo",
+      "duration_ms": 17524.843389,
+      "frame_count": 326,
+      "recording_sha256": "993bef7ffd57214d7fd7faba2c54733ae150656502c50bf04ce71ce5127a3771",
+      "recording_path": "../../research/evidence/craps/normal-mixed-roll-v1/recording.json",
+      "precise_v8_coverage": false,
+      "reduced_motion": "no-preference",
+      "failures": [
+        {
+          "kind": "failure",
+          "at_ms": 16160.862022000001,
+          "error": "locator.click: Timeout 15000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('button:text-is(\\'ROLL\\')')\u001b[22m\n"
+        }
+      ],
+      "actions": [
+        {
+          "kind": "evidence",
+          "step": "initial",
+          "operation": "capture_web_screenshot",
+          "evidence_id": "ev_b6bb6af3b2d70157c349579a4e0941ccd6a7465a81fe0ed15bff3ea0093886a5",
+          "at_ms": 713.677741
+        },
+        {
+          "kind": "evidence",
+          "step": "initial",
+          "operation": "inspect_web_page",
+          "evidence_id": "ev_3bbc24c11acf4d3ef0005dc943a012ddb2d97ed803b57081aceb6d21d7559db1",
+          "at_ms": 1142.685326
+        },
+        {
+          "kind": "evidence",
+          "step": "failure",
+          "operation": "capture_web_screenshot",
+          "evidence_id": "ev_ffca216c7246b20e8f0d2ae536acadd18ae237d08237a057527a2959ca1f08be",
+          "at_ms": 17147.255882
+        },
+        {
+          "kind": "evidence",
+          "step": "failure",
+          "operation": "inspect_web_page",
+          "evidence_id": "ev_77c9fca79d4c0d3fcddf98fdfca009541d87afef79a5bfcb8bd3ddd382465a82",
+          "at_ms": 17523.061142000002
+        }
+      ],
+      "capture_scope": "partial; case bindings are authoritative, scenario recording is not case closure"
+    },
+    {
+      "scenario_id": "normal-mixed-roll-v2",
+      "observation_mode": "normal-demo",
+      "duration_ms": 24911.860514,
+      "frame_count": 450,
+      "recording_sha256": "3df8aea50a04e1c5ec0fbe31b553eec4ac1b2a6dae372ad9359a8f4942b32c34",
+      "recording_path": "../../research/evidence/craps/normal-mixed-roll-v2/recording.json",
+      "precise_v8_coverage": false,
+      "reduced_motion": "no-preference",
+      "failures": [],
+      "actions": [
+        {
+          "kind": "evidence",
+          "step": "initial",
+          "operation": "capture_web_screenshot",
+          "evidence_id": "ev_e7caa791864db67286db3a23be06f6cce8aceda1887a5ea8d4ceedb31d445b39",
+          "at_ms": 762.9987610000001
+        },
+        {
+          "kind": "evidence",
+          "step": "initial",
+          "operation": "inspect_web_page",
+          "evidence_id": "ev_5065130bce4febd0f7da852deca1870a8face46b3f26d3286e07491db0f09748",
+          "at_ms": 1178.840925
+        },
+        {
+          "kind": "evidence",
+          "step": "roll-submit",
+          "operation": "capture_web_screenshot",
+          "evidence_id": "ev_d80d84f265d8ca8fff7ea192d7d3dcaff1de47c705a0a79732d29e1fd621e9ab",
+          "at_ms": 2972.2404269999997
+        },
+        {
+          "kind": "evidence",
+          "step": "roll-submit",
+          "operation": "inspect_web_page",
+          "evidence_id": "ev_2d9594ce641b0fbc7db0a2823469ccb3622d6d839cda69bcaa544886316a92fe",
+          "at_ms": 3338.2267089999996
+        },
+        {
+          "kind": "evidence",
+          "step": "roll-running",
+          "operation": "capture_web_screenshot",
+          "evidence_id": "ev_51ef38640cc74ee31b48d35d4176664e2f25e4d4624438fcec217f6c25fdb0da",
+          "at_ms": 8257.578146
+        },
+        {
+          "kind": "evidence",
+          "step": "roll-running",
+          "operation": "inspect_web_page",
+          "evidence_id": "ev_ce8d7fe9bb277114162cee74bc873732c07e16d48362576066c2a9facfb1474e",
+          "at_ms": 8608.855436
+        },
+        {
+          "kind": "evidence",
+          "step": "roll-restored",
+          "operation": "capture_web_screenshot",
+          "evidence_id": "ev_7bcb09627776d2dd3da4c019ad152110cddb20bc9f1a818108c015a5f6a9bb55",
+          "at_ms": 24544.305192
+        },
+        {
+          "kind": "evidence",
+          "step": "roll-restored",
+          "operation": "inspect_web_page",
+          "evidence_id": "ev_f717074af7258dd1f2532330895d1bb36f3894fe7e3f40597a40ca61e05e72f9",
+          "at_ms": 24909.646223
+        }
+      ],
+      "capture_scope": "partial; case bindings are authoritative, scenario recording is not case closure"
+    },
+    {
+      "scenario_id": "normal-roster-mixed-v1",
+      "observation_mode": "normal-demo",
+      "duration_ms": 39741.032192,
+      "frame_count": 532,
+      "recording_sha256": "89eea5e0a8095cae87f7162d5716fcf89217d84d25d91097278230ba03adef2f",
+      "recording_path": "../../research/evidence/craps/normal-roster-mixed-v1/recording.json",
+      "precise_v8_coverage": false,
+      "reduced_motion": "no-preference",
+      "failures": [
+        {
+          "kind": "failure",
+          "at_ms": 38726.307693,
+          "error": "locator.click: Error: strict mode violation: locator('button:has-text(\\'ROLL\\')') resolved to 2 elements:\n    1) <button data-role=\"button\" data-state=\"Default\" class=\"A2zb9M _5vZ6S7 VQJTA7\">\u2026</button> aka getByRole('button', { name: 'ROLL', exact: true })\n    2) <button class=\"NLfP6f\">\u2026</button> aka getByRole('button', { name: 'For next roll only' })\n\nCall log:\n\u001b[2m  - waiting for locator('button:has-text(\\'ROLL\\')')\u001b[22m\n"
+        }
+      ],
+      "actions": [
+        {
+          "kind": "evidence",
+          "step": "initial",
+          "operation": "capture_web_screenshot",
+          "evidence_id": "ev_2965b80161a3586484be5d0b764d00237631f6a487562fc5e9d8dd4b987b7dde",
+          "at_ms": 704.812403
+        },
+        {
+          "kind": "evidence",
+          "step": "initial",
+          "operation": "inspect_web_page",
+          "evidence_id": "ev_c981c224000e01508e1a3b3b7a1ae1b55074be99f199f87b90307225003db734",
+          "at_ms": 1090.139714
+        },
+        {
+          "kind": "evidence",
+          "step": "win-4",
+          "operation": "capture_web_screenshot",
+          "evidence_id": "ev_3482291115ebf3c7ad7b6f0d137f61f3512dcfeece32d2107360b63f2b9aadb5",
+          "at_ms": 2051.103458
+        },
+        {
+          "kind": "evidence",
+          "step": "win-4",
+          "operation": "inspect_web_page",
+          "evidence_id": "ev_7ea533bb955d1864672d58dd53ea3c1c9a329b16b25bb0934f1051bf8097ce01",
+          "at_ms": 2398.3084010000002
+        },
+        {
+          "kind": "evidence",
+          "step": "win-5",
+          "operation": "capture_web_screenshot",
+          "evidence_id": "ev_7638d2428180ff0ee724ad9cc32cbcfdbaa2fba344a420e6c839dbabef58a0c9",
+          "at_ms": 3351.428614
+        },
+        {
+          "kind": "evidence",
+          "step": "win-5",
+          "operation": "inspect_web_page",
+          "evidence_id": "ev_40120db49c9b34fbc999ded1360814dffb6d589964636c3b9439acd6a5d844f2",
+          "at_ms": 3694.1101630000003
+        },
+        {
+          "kind": "evidence",
+          "step": "win-6",
+          "operation": "capture_web_screenshot",
+          "evidence_id": "ev_c3b2505f1f368a556cb0b449a9643e4ecfb356e670ddc61f46e3ff0d87c43271",
+          "at_ms": 4631.123557
+        },
+        {
+          "kind": "evidence",
+          "step": "win-6",
+          "operation": "inspect_web_page",
+          "evidence_id": "ev_68c35047d8c295e6be2c69af68d61a8902308d344e710e13eead6c00bee8e155",
+          "at_ms": 4981.4896340000005
+        },
+        {
+          "kind": "evidence",
+          "step": "win-8",
+          "operation": "capture_web_screenshot",
+          "evidence_id": "ev_02938bab0e7739ba97a09888c88ce38582a21a2d3c7253b425704ea6636cc307",
+          "at_ms": 5940.593142
+        },
+        {
+          "kind": "evidence",
+          "step": "win-8",
+          "operation": "inspect_web_page",
+          "evidence_id": "ev_c91a70dc3b4dc0bc0612ff79eb4ec51af9c07bffe0768ef07aba870df6a26e89",
+          "at_ms": 6319.253222
+        },
+        {
+          "kind": "evidence",
+          "step": "win-9",
+          "operation": "capture_web_screenshot",
+          "evidence_id": "ev_711bef8535617ea2c5fb12a65791036f9c62f14a50a6312d304df55296ae3922",
+          "at_ms": 7228.595397
+        },
+        {
+          "kind": "evidence",
+          "step": "win-9",
+          "operation": "inspect_web_page",
+          "evidence_id": "ev_acaa976b674b7bc3bc7c498930e76b2eb78eb6b9fde8f87c0bbdfc89ba62b93f",
+          "at_ms": 7579.856441
+        },
+        {
+          "kind": "evidence",
+          "step": "win-10",
+          "operation": "capture_web_screenshot",
+          "evidence_id": "ev_e62325cf470f7c03ca09e462c5969876f8192f80e466e65cd012fc21a7352d10",
+          "at_ms": 8469.935016
+        },
+        {
+          "kind": "evidence",
+          "step": "win-10",
+          "operation": "inspect_web_page",
+          "evidence_id": "ev_f81dd61ac6c72c1fb66016e24949684aa3b974ff9257d6361b416f802855cad0",
+          "at_ms": 8816.653626
+        },
+        {
+          "kind": "evidence",
+          "step": "lose-4",
+          "operation": "capture_web_screenshot",
+          "evidence_id": "ev_6590cdb15e9b752624578c62c882c706566836fc230e5af195318aca4dd3ba8b",
+          "at_ms": 9743.572401
+        },
+        {
+          "kind": "evidence",
+          "step": "lose-4",
+          "operation": "inspect_web_page",
+          "evidence_id": "ev_f938dc44632fd92990bb478f10638c599371c2a2c917668b4574500c781f8808",
+          "at_ms": 10091.022866
+        },
+        {
+          "kind": "evidence",
+          "step": "lose-5",
+          "operation": "capture_web_screenshot",
+          "evidence_id": "ev_f9a2e4ee573a10ef961c1f2e879c3a572599337adc564e270c3c569c8a978f99",
+          "at_ms": 11008.231511
+        },
+        {
+          "kind": "evidence",
+          "step": "lose-5",
+          "operation": "inspect_web_page",
+          "evidence_id": "ev_eb673f930cf7e8143c464656fe763cdd4013d569327b49ddd00f1c3ad413845f",
+          "at_ms": 11380.926200999998
+        },
+        {
+          "kind": "evidence",
+          "step": "lose-6",
+          "operation": "capture_web_screenshot",
+          "evidence_id": "ev_75bd614fc54966633f1e143d211efc1fa69912e06bd78787f37c274bf0917d86",
+          "at_ms": 12322.517237999999
+        },
+        {
+          "kind": "evidence",
+          "step": "lose-6",
+          "operation": "inspect_web_page",
+          "evidence_id": "ev_5312d3497a6358d0d162c77b0546de2a20311de32f8fd14d7137f9a8b40f4ba6",
+          "at_ms": 12668.130115
+        },
+        {
+          "kind": "evidence",
+          "step": "lose-8",
+          "operation": "capture_web_screenshot",
+          "evidence_id": "ev_a6efb639b505ddb1f8249daa4d59fb9cc0735ad4c2ce539b3905c06296f942fe",
+          "at_ms": 13600.863346
+        },
+        {
+          "kind": "evidence",
+          "step": "lose-8",
+          "operation": "inspect_web_page",
+          "evidence_id": "ev_e16b5069748a2881bab88a183e1e684b1244c638f67380e33908d0d1cff4a96a",
+          "at_ms": 13949.630497
+        },
+        {
+          "kind": "evidence",
+          "step": "lose-9",
+          "operation": "capture_web_screenshot",
+          "evidence_id": "ev_3428d1d37817f5e70d6ebb0771adb9e2d8df44b6384b45b46af4fb91b61b765d",
+          "at_ms": 14869.081483999998
+        },
+        {
+          "kind": "evidence",
+          "step": "lose-9",
+          "operation": "inspect_web_page",
+          "evidence_id": "ev_8b54685bafab892a16dc26ed10a8aaf29e56a359648db614e88fdc8761484d7e",
+          "at_ms": 15217.861792
+        },
+        {
+          "kind": "evidence",
+          "step": "lose-10",
+          "operation": "capture_web_screenshot",
+          "evidence_id": "ev_654ede8866c54fc49c340e95a8dd5240538de93c46f3388a6c76e0292d4efc92",
+          "at_ms": 16134.295721999999
+        },
+        {
+          "kind": "evidence",
+          "step": "lose-10",
+          "operation": "inspect_web_page",
+          "evidence_id": "ev_3b0671dd2f7021a686ff8b454f6518bf0001377459297a66965beaeaa490486d",
+          "at_ms": 16484.931187
+        },
+        {
+          "kind": "evidence",
+          "step": "hardway-4",
+          "operation": "capture_web_screenshot",
+          "evidence_id": "ev_054d9e3c16a67cfcd49cff37c963185040749d9d3841b38da7947107e7b32ada",
+          "at_ms": 17466.895342
+        },
+        {
+          "kind": "evidence",
+          "step": "hardway-4",
+          "operation": "inspect_web_page",
+          "evidence_id": "ev_75c1295b35e7c35954153f58b774a99c9a292be762f79faa8afd306bb841bbf7",
+          "at_ms": 17814.13798
+        },
+        {
+          "kind": "evidence",
+          "step": "hardway-6",
+          "operation": "capture_web_screenshot",
+          "evidence_id": "ev_d8c5221ed3ba8f5dbe75c4d8bdd4286bbfdc0c0473b86db38b1d1eef50c94b0f",
+          "at_ms": 18784.591608
+        },
+        {
+          "kind": "evidence",
+          "step": "hardway-6",
+          "operation": "inspect_web_page",
+          "evidence_id": "ev_21294bf23053783411aef178cb05f51142ab7a8747c792eb8597d347dddaaeb5",
+          "at_ms": 19134.327913999998
+        },
+        {
+          "kind": "evidence",
+          "step": "hardway-8",
+          "operation": "capture_web_screenshot",
+          "evidence_id": "ev_fd48adb3726d4bfdd644300f236328f51628ea9357f9de2560d1963b43ad947e",
+          "at_ms": 20099.705454
+        },
+        {
+          "kind": "evidence",
+          "step": "hardway-8",
+          "operation": "inspect_web_page",
+          "evidence_id": "ev_eb0af6b705b8333121f1d854702a04c14881495026b77ba5e6c23c6c7c9c5803",
+          "at_ms": 20452.362253
+        },
+        {
+          "kind": "evidence",
+          "step": "hardway-10",
+          "operation": "capture_web_screenshot",
+          "evidence_id": "ev_1171785e95ea6b45080bcc42cffe2134bca6abcfa08d9a3f7472c76e9555fe0d",
+          "at_ms": 21379.556379999998
+        },
+        {
+          "kind": "evidence",
+          "step": "hardway-10",
+          "operation": "inspect_web_page",
+          "evidence_id": "ev_9d2d70d6bd1475c6f622514b1f47d9a6a65374ed55ab5243ad95e59b4dcbaa5e",
+          "at_ms": 21727.254705
+        },
+        {
+          "kind": "evidence",
+          "step": "pass",
+          "operation": "capture_web_screenshot",
+          "evidence_id": "ev_7c42cd8fc5a84e5ad85e9a64ddffe97e0bbeeebdcb676127fb9a4f80f320397d",
+          "at_ms": 22652.781236
+        },
+        {
+          "kind": "evidence",
+          "step": "pass",
+          "operation": "inspect_web_page",
+          "evidence_id": "ev_ec19977fd74d975f810d0cfb3e1c876a260780253cb81a4e07021035c6988b5e",
+          "at_ms": 23005.27411
+        },
+        {
+          "kind": "evidence",
+          "step": "dont-pass",
+          "operation": "capture_web_screenshot",
+          "evidence_id": "ev_fd00b819b9e9d1fb9e891b24bc70b3aaaf6de1a83dc007cf42a9b25df0e17214",
+          "at_ms": 23967.521085
+        },
+        {
+          "kind": "evidence",
+          "step": "dont-pass",
+          "operation": "inspect_web_page",
+          "evidence_id": "ev_bea2a9f75118ff36ea8d444a3c074a28c0746250de7b5be610314dd6d210b27b",
+          "at_ms": 24317.131708999997
+        },
+        {
+          "kind": "evidence",
+          "step": "come",
+          "operation": "capture_web_screenshot",
+          "evidence_id": "ev_a02281fbaf53cc4331f0c4cdd2b6ec2558a7fcc82a9e6ee73257839b02696aa2",
+          "at_ms": 25227.210576999998
+        },
+        {
+          "kind": "evidence",
+          "step": "come",
+          "operation": "inspect_web_page",
+          "evidence_id": "ev_001692e76c5103f3643567228c6ce596daa405c5a530aeb64c7a5897edb9d8ac",
+          "at_ms": 25574.182305
+        },
+        {
+          "kind": "evidence",
+          "step": "dont-come",
+          "operation": "capture_web_screenshot",
+          "evidence_id": "ev_df4818c0e9f1f9a655a7fe309c286e065a4ed257b2a536d59bb84afbe1d6ea61",
+          "at_ms": 26445.356624
+        },
+        {
+          "kind": "evidence",
+          "step": "dont-come",
+          "operation": "inspect_web_page",
+          "evidence_id": "ev_d4662291356058b2e0fbacaea5bcea67a027af54ce2561238380ac250184b58e",
+          "at_ms": 26792.253374
+        },
+        {
+          "kind": "evidence",
+          "step": "field",
+          "operation": "capture_web_screenshot",
+          "evidence_id": "ev_420b41f3473dccb95b71168b79d18fc89e3788d7505ba77f2b303d40e6329ae3",
+          "at_ms": 27718.05128
+        },
+        {
+          "kind": "evidence",
+          "step": "field",
+          "operation": "inspect_web_page",
+          "evidence_id": "ev_79c98289c4d87e64e57c0499cfb2828023a41ae5ba6133fbac6c4976998343ad",
+          "at_ms": 28067.592260999998
+        },
+        {
+          "kind": "evidence",
+          "step": "seven",
+          "operation": "capture_web_screenshot",
+          "evidence_id": "ev_3b86b8e7bd09d100afafebc2b6d164bfbb501842c70c9769b7664a7214f1aba2",
+          "at_ms": 28997.082506
+        },
+        {
+          "kind": "evidence",
+          "step": "seven",
+          "operation": "inspect_web_page",
+          "evidence_id": "ev_5206ffb435379b06eb41d42e07189fc1b78fcad69714d464dc15824319749331",
+          "at_ms": 29348.952332999997
+        },
+        {
+          "kind": "evidence",
+          "step": "craps",
+          "operation": "capture_web_screenshot",
+          "evidence_id": "ev_f603cd637ef176c65ba8c250381145adba9fd84dda0bd164c815658e8f220f85",
+          "at_ms": 30285.379342
+        },
+        {
+          "kind": "evidence",
+          "step": "craps",
+          "operation": "inspect_web_page",
+          "evidence_id": "ev_5648d278ed5c66871aa016ede7beac0706e670d63997d04cce4aa1842bf9dc4d",
+          "at_ms": 30637.606139
+        },
+        {
+          "kind": "evidence",
+          "step": "two",
+          "operation": "capture_web_screenshot",
+          "evidence_id": "ev_fad2e0783896efc05ae7772b0e74a25d0b392af68eecea7ffd6e43b3d260cf53",
+          "at_ms": 31565.933761
+        },
+        {
+          "kind": "evidence",
+          "step": "two",
+          "operation": "inspect_web_page",
+          "evidence_id": "ev_d174fcd51f62764815c031030e488ad8d60b135237936596924cad3c058c452a",
+          "at_ms": 31918.779631999998
+        },
+        {
+          "kind": "evidence",
+          "step": "three",
+          "operation": "capture_web_screenshot",
+          "evidence_id": "ev_9f75297faa198cda4326189c5a1cba89803f05e2868891add1ea706a0da7efb4",
+          "at_ms": 32857.188008
+        },
+        {
+          "kind": "evidence",
+          "step": "three",
+          "operation": "inspect_web_page",
+          "evidence_id": "ev_4b863c2e77f4e9d6ea11dbc22ab253f7357ef1bf522857ad69b414a6f6cda8db",
+          "at_ms": 33212.246477
+        },
+        {
+          "kind": "evidence",
+          "step": "eleven",
+          "operation": "capture_web_screenshot",
+          "evidence_id": "ev_5ebf6fd3ad72a6b49843b9956e2b32a9c09cd061a5dfb585344ca25dd1bfc46d",
+          "at_ms": 34140.713665999996
+        },
+        {
+          "kind": "evidence",
+          "step": "eleven",
+          "operation": "inspect_web_page",
+          "evidence_id": "ev_de0acaa066edb459085ca4b3a3d3238ecc908765f4c60f5338d076702f9f34aa",
+          "at_ms": 34489.327428
+        },
+        {
+          "kind": "evidence",
+          "step": "twelve",
+          "operation": "capture_web_screenshot",
+          "evidence_id": "ev_0005ca807355fca18b03433055327d337d4959fc1c3196511cd8d4828c3aec4a",
+          "at_ms": 35460.871477
+        },
+        {
+          "kind": "evidence",
+          "step": "twelve",
+          "operation": "inspect_web_page",
+          "evidence_id": "ev_bfff1e7288a124d1fedd97adab248f2e0d2d369591606365b0816f50d53b10f1",
+          "at_ms": 35830.100406
+        },
+        {
+          "kind": "evidence",
+          "step": "ce",
+          "operation": "capture_web_screenshot",
+          "evidence_id": "ev_acb905c3e0280eb2467debe85d385cae30f372601b906ea54a68959d53d499c4",
+          "at_ms": 36801.964656
+        },
+        {
+          "kind": "evidence",
+          "step": "ce",
+          "operation": "inspect_web_page",
+          "evidence_id": "ev_d5448742c16a04edafe79115f0e89fd4e56123c7728a6791c0bc62ad074ef45e",
+          "at_ms": 37151.101574
+        },
+        {
+          "kind": "evidence",
+          "step": "mixed-before-roll",
+          "operation": "capture_web_screenshot",
+          "evidence_id": "ev_88f98239867d12aada4a10f9dac186f96bd7a8959f61cf1bed8291785b34e2aa",
+          "at_ms": 38335.353451
+        },
+        {
+          "kind": "evidence",
+          "step": "mixed-before-roll",
+          "operation": "inspect_web_page",
+          "evidence_id": "ev_d7c173fdb528d512566863491cae1f5109718e8b8f9ab8bf4091db7f3488ecf4",
+          "at_ms": 38693.345038
+        },
+        {
+          "kind": "evidence",
+          "step": "failure",
+          "operation": "capture_web_screenshot",
+          "evidence_id": "ev_fd546549c99740b00dd83407b2c9c0052dbc12f998063641346c58956c25a75a",
+          "at_ms": 39385.573448999996
+        },
+        {
+          "kind": "evidence",
+          "step": "failure",
+          "operation": "inspect_web_page",
+          "evidence_id": "ev_b2063a3e555a32a08b137d903dd05d30da964421db0608ce21a0fff4d28d7a6f",
+          "at_ms": 39737.909541
+        }
+      ],
+      "capture_scope": "partial; case bindings are authoritative, scenario recording is not case closure"
+    },
+    {
+      "scenario_id": "normal-roster-reconciled-v2",
+      "observation_mode": "normal-demo",
+      "duration_ms": 20444.305759,
+      "frame_count": 369,
+      "recording_sha256": "e5f9497e667c82282a740077985430da080c62e92a650cd6a693e75e08dac05f",
+      "recording_path": "../../research/evidence/craps/normal-roster-reconciled-v2/recording.json",
+      "precise_v8_coverage": false,
+      "reduced_motion": "no-preference",
+      "failures": [
+        {
+          "kind": "failure",
+          "at_ms": 19603.993467,
+          "error": "frame.waitForFunction: Timeout 10000ms exceeded."
+        }
+      ],
+      "actions": [
+        {
+          "kind": "evidence",
+          "step": "initial",
+          "operation": "capture_web_screenshot",
+          "evidence_id": "ev_0579d71f182608d63b7a2e3cac50d46e79f2b1bc03513e3906bedfdaa45a66ff",
+          "at_ms": 194.29720199999974
+        },
+        {
+          "kind": "evidence",
+          "step": "initial",
+          "operation": "inspect_web_page",
+          "evidence_id": "ev_4594b8c5783efd0feddad2e3e86ad44613e5017f3ebc80ffc7b9c96a44dea929",
+          "at_ms": 674.1930809999999
+        },
+        {
+          "kind": "companion-screenshot",
+          "step": "scene-loaded",
+          "at_ms": 1161.9162529999999,
+          "sha256": "5c75d2d27dcf139db7ffd7ebfdb7cf117b3ee41e6c952bd5ee82cfc9006a51da",
+          "scope": "native viewport; no REA attachment during transition"
+        },
+        {
+          "kind": "companion-screenshot",
+          "step": "table-ready",
+          "at_ms": 4715.890655000001,
+          "sha256": "fcd1d8dbdbbe8302c0077358179984eb60c3e0665e2ae5f2dc8d4fe22d16972a",
+          "scope": "native viewport; no REA attachment during transition"
+        },
+        {
+          "kind": "companion-screenshot",
+          "step": "menu",
+          "at_ms": 5170.962245000001,
+          "sha256": "70c84cfeb2c8ecd5a164cfd77d20f7e4e8358175b798df582ee095a46e929b3d",
+          "scope": "native viewport; no REA attachment during transition"
+        },
+        {
+          "kind": "companion-screenshot",
+          "step": "comeout-working",
+          "at_ms": 5576.158814,
+          "sha256": "eb2c5fa6e0f29dbc6df2533f66177871ece9963a3985d04fc020c2eca3e3f630",
+          "scope": "native viewport; no REA attachment during transition"
+        },
+        {
+          "kind": "companion-screenshot",
+          "step": "menu-close",
+          "at_ms": 5946.313321,
+          "sha256": "6371df0749d718c2571e448a43252b35a15c0002f3b4cca17e38f8042fb6bd7f",
+          "scope": "native viewport; no REA attachment during transition"
+        },
+        {
+          "kind": "evidence",
+          "step": "failure",
+          "operation": "capture_web_screenshot",
+          "evidence_id": "ev_fd6b6f9f6e6455d959eb0038037b07ef3006b678491849cb9350e191d2df5fa7",
+          "at_ms": 20117.665628
+        },
+        {
+          "kind": "evidence",
+          "step": "failure",
+          "operation": "inspect_web_page",
+          "evidence_id": "ev_97810b77b3278141d4627f275515f10e7de1922bea8af42d8a3c0f90757d9772",
+          "at_ms": 20439.507892999998
+        }
+      ],
+      "capture_scope": "partial; case bindings are authoritative, scenario recording is not case closure"
+    },
+    {
+      "scenario_id": "normal-roster-stable-v1",
+      "observation_mode": "normal-demo",
+      "duration_ms": 4084.1074559999997,
+      "frame_count": 49,
+      "recording_sha256": "003cfc38c3e4b3fb19e8939c1021c3a9828f45fb757feec641e88bf1681f5c8b",
+      "recording_path": "../../research/evidence/craps/normal-roster-stable-v1/recording.json",
+      "precise_v8_coverage": false,
+      "reduced_motion": "no-preference",
+      "failures": [
+        {
+          "kind": "failure",
+          "at_ms": 3157.711099,
+          "error": "Stake delta mismatch for craps.win.4: 0"
+        }
+      ],
+      "actions": [
+        {
+          "kind": "evidence",
+          "step": "initial",
+          "operation": "capture_web_screenshot",
+          "evidence_id": "ev_3091f1265342388489edd39c5a744f851cdf8cfe5c5b53c4001d2981d3c0edd5",
+          "at_ms": 928.8186310000001
+        },
+        {
+          "kind": "evidence",
+          "step": "initial",
+          "operation": "inspect_web_page",
+          "evidence_id": "ev_2e342184c4f175a3b87cfa0862fe2360cb1500c07447a40472e336c713d6988a",
+          "at_ms": 1327.475659
+        },
+        {
+          "kind": "evidence",
+          "step": "win.4-place",
+          "operation": "capture_web_screenshot",
+          "evidence_id": "ev_237380a062f47bfff3dd097bf6d364cf40456fe44b3ce672665c550db48a98f4",
+          "at_ms": 2801.2943960000002
+        },
+        {
+          "kind": "evidence",
+          "step": "win.4-place",
+          "operation": "inspect_web_page",
+          "evidence_id": "ev_0dc8f032c4d28b082f0d8ac8e51b8301741f8e09a183e8f41601562b435a8baa",
+          "at_ms": 3157.2532979999996
+        },
+        {
+          "kind": "evidence",
+          "step": "failure",
+          "operation": "capture_web_screenshot",
+          "evidence_id": "ev_238d933676c8b534e52c329eedf38b874126f1ea330d0a5ab69f2a77d41943b7",
+          "at_ms": 3733.8199969999996
+        },
+        {
+          "kind": "evidence",
+          "step": "failure",
+          "operation": "inspect_web_page",
+          "evidence_id": "ev_41777e7e60a48130ee3adf01e558af416ebaf2eabe3d0a13a598ae646b273bc4",
+          "at_ms": 4083.0198039999996
+        }
+      ],
+      "capture_scope": "partial; case bindings are authoritative, scenario recording is not case closure"
+    },
+    {
+      "scenario_id": "normal-roster-stable-v2",
+      "observation_mode": "normal-demo",
+      "duration_ms": 4571.244091,
+      "frame_count": 62,
+      "recording_sha256": "7731a6e130c972c7cbd31c5ef3fd7513635e0df25ae3a1612feae558453c5fa4",
+      "recording_path": "../../research/evidence/craps/normal-roster-stable-v2/recording.json",
+      "precise_v8_coverage": false,
+      "reduced_motion": "no-preference",
+      "failures": [
+        {
+          "kind": "failure",
+          "at_ms": 3580.298458,
+          "error": "Stake delta mismatch for craps.win.4: 0"
+        }
+      ],
+      "actions": [
+        {
+          "kind": "evidence",
+          "step": "initial",
+          "operation": "capture_web_screenshot",
+          "evidence_id": "ev_c7e216973d4524022dd139ce7a0ef9a8d8b5a8c4742073c9d9b49ca47897d04c",
+          "at_ms": 926.4444169999999
+        },
+        {
+          "kind": "evidence",
+          "step": "initial",
+          "operation": "inspect_web_page",
+          "evidence_id": "ev_1b49a26321c3fb3c7c9b74256d2325fb3706741e0504eb4c5b7dd9f440ed056b",
+          "at_ms": 1312.209335
+        },
+        {
+          "kind": "evidence",
+          "step": "win.4-place",
+          "operation": "capture_web_screenshot",
+          "evidence_id": "ev_16620eeb0fdefb4094a1704df33103c84f863bd4cd2ecfd18f81270a1ad0a55d",
+          "at_ms": 3232.607756
+        },
+        {
+          "kind": "evidence",
+          "step": "win.4-place",
+          "operation": "inspect_web_page",
+          "evidence_id": "ev_06a31074199193e768767d7ded01b317f216fda39fb7edc9da03060676c98687",
+          "at_ms": 3580.005058
+        },
+        {
+          "kind": "evidence",
+          "step": "failure",
+          "operation": "capture_web_screenshot",
+          "evidence_id": "ev_55b21bffc14c33d345857782d03e48e86ce844294a3bb8f8383e65a8fe94825a",
+          "at_ms": 4227.049573
+        },
+        {
+          "kind": "evidence",
+          "step": "failure",
+          "operation": "inspect_web_page",
+          "evidence_id": "ev_370a63ae1227d42bb831a87179ec90b8499f62709abf0b2d2e187aea8bb5cb25",
+          "at_ms": 4566.317154
+        }
+      ],
+      "capture_scope": "partial; case bindings are authoritative, scenario recording is not case closure"
+    },
+    {
+      "scenario_id": "normal-shoot-setup-v1",
+      "observation_mode": "normal-demo",
+      "duration_ms": 29933.388088,
+      "frame_count": 523,
+      "recording_sha256": "e9b22c8c19b9578d90a429acd773f2eafca974569aeaa84fc34c7c2e8e2d0565",
+      "recording_path": "../../research/evidence/craps/normal-shoot-setup-v1/recording.json",
+      "precise_v8_coverage": false,
+      "reduced_motion": "no-preference",
+      "failures": [
+        {
+          "kind": "failure",
+          "at_ms": 28627.150983,
+          "error": "locator.click: Timeout 20000ms exceeded.\nCall log:\n\u001b[2m  - waiting for getByRole('button', { name: /^roll$/i })\u001b[22m\n"
+        }
+      ],
+      "actions": [
+        {
+          "kind": "evidence",
+          "step": "initial",
+          "operation": "capture_web_screenshot",
+          "evidence_id": "ev_a23d9ea0d4a0a67294e2413252cf18e2bc293f4ccded757fc3288409f8dbb57a",
+          "at_ms": 995.7389229999999
+        },
+        {
+          "kind": "evidence",
+          "step": "initial",
+          "operation": "inspect_web_page",
+          "evidence_id": "ev_d5b7eee0a10fde757b8c4fd87d99cc260161f84b31b6ffe958060c7588b2b381",
+          "at_ms": 1394.616619
+        },
+        {
+          "kind": "evidence",
+          "step": "my-seven-place",
+          "operation": "capture_web_screenshot",
+          "evidence_id": "ev_91c8c8650202cfafd23ea347410c5fbe898b74474108de963346b754c5e6fb9c",
+          "at_ms": 2541.538222
+        },
+        {
+          "kind": "evidence",
+          "step": "my-seven-place",
+          "operation": "inspect_web_page",
+          "evidence_id": "ev_1119654139571c472338c19837fe258d39987783b0b22c937bfa39f34c39c8a4",
+          "at_ms": 2908.102697
+        },
+        {
+          "kind": "evidence",
+          "step": "bet-settled",
+          "operation": "capture_web_screenshot",
+          "evidence_id": "ev_64ef861b59b65a1cf7c2781b1b4e36f0acd184dc6ee4251dcc370d48e18c1c1c",
+          "at_ms": 5081.725273
+        },
+        {
+          "kind": "evidence",
+          "step": "bet-settled",
+          "operation": "inspect_web_page",
+          "evidence_id": "ev_c673c1c9798a4f2654ec6fb157c07731288ef27e57997bd1d4b68b940ec5026c",
+          "at_ms": 5423.036429000001
+        },
+        {
+          "kind": "evidence",
+          "step": "menu",
+          "operation": "capture_web_screenshot",
+          "evidence_id": "ev_9b89770fc19fc04dc80a3655bfc057b4a3b4c125d1d0c874787a39032ed59a3a",
+          "at_ms": 6133.149054
+        },
+        {
+          "kind": "evidence",
+          "step": "menu",
+          "operation": "inspect_web_page",
+          "evidence_id": "ev_d040b76770a03acb799d347cfe6248131b45460abe305ad555b9d5f23c50ec3d",
+          "at_ms": 6495.988072
+        },
+        {
+          "kind": "evidence",
+          "step": "shoot-enabled",
+          "operation": "capture_web_screenshot",
+          "evidence_id": "ev_3051668f312dbaf183b864d62b5923748ea8fd73856ac7715cee016de7ddb523",
+          "at_ms": 7182.104901000001
+        },
+        {
+          "kind": "evidence",
+          "step": "shoot-enabled",
+          "operation": "inspect_web_page",
+          "evidence_id": "ev_bc12939bd85ca453cd8812e2cf8d585335e7003b1f419e1e26dbdc4b912d3b21",
+          "at_ms": 7536.339307
+        },
+        {
+          "kind": "evidence",
+          "step": "menu-close",
+          "operation": "capture_web_screenshot",
+          "evidence_id": "ev_af4d232f1e913017dc3756e947dc9299a11838d569d3e3f9e77d7ca60befcbcf",
+          "at_ms": 8247.227793
+        },
+        {
+          "kind": "evidence",
+          "step": "menu-close",
+          "operation": "inspect_web_page",
+          "evidence_id": "ev_69173c72bc23e6b05aec81f1a8ecf779ba90c27c2b6a696af0613a2c53a63369",
+          "at_ms": 8601.721596
+        },
+        {
+          "kind": "evidence",
+          "step": "failure",
+          "operation": "capture_web_screenshot",
+          "evidence_id": "ev_6d82997f676917361f926dd78e730365a1a9bd44f51ab8af47eed468820f54f5",
+          "at_ms": 29564.946943000003
+        },
+        {
+          "kind": "evidence",
+          "step": "failure",
+          "operation": "inspect_web_page",
+          "evidence_id": "ev_a454ea4a5233238dfc9988583dd47811b62eed51d606b3fdc7d7ef9e76d7e656",
+          "at_ms": 29932.057355
+        }
+      ],
+      "capture_scope": "partial; case bindings are authoritative, scenario recording is not case closure"
+    },
+    {
+      "scenario_id": "normal-target-probe-v1",
+      "observation_mode": "normal-demo",
+      "duration_ms": 8237.330883,
+      "frame_count": 124,
+      "recording_sha256": "b8614ede25156b062d83851b6ac839e2e108941c4cb11d71411c062d91df0fd7",
+      "recording_path": "../../research/evidence/craps/normal-target-probe-v1/recording.json",
+      "precise_v8_coverage": false,
+      "reduced_motion": "no-preference",
+      "failures": [],
+      "actions": [
+        {
+          "kind": "evidence",
+          "step": "initial",
+          "operation": "capture_web_screenshot",
+          "evidence_id": "ev_53df3b66b52dae443fda9ba414ed4829895e96f51d05bdb9dbe82fa6c2b49754",
+          "at_ms": 906.84412
+        },
+        {
+          "kind": "evidence",
+          "step": "initial",
+          "operation": "inspect_web_page",
+          "evidence_id": "ev_5bfef8927bd6090a81fa4130da77cb11daa3183505622dd65e776199971ddcb2",
+          "at_ms": 1287.351574
+        },
+        {
+          "kind": "evidence",
+          "step": "comeout-working-toggle",
+          "operation": "capture_web_screenshot",
+          "evidence_id": "ev_3df37fd12f1d3f7a0f5d8eb2db38ac4f9a8af8f840450bbcfbf55b6c867fc169",
+          "at_ms": 2305.886562
+        },
+        {
+          "kind": "evidence",
+          "step": "comeout-working-toggle",
+          "operation": "inspect_web_page",
+          "evidence_id": "ev_389962f3a01968161b40d9816a4cb849319312bea6b9ebe89c69207ded6b6696",
+          "at_ms": 2668.188048
+        },
+        {
+          "kind": "evidence",
+          "step": "menu-close",
+          "operation": "capture_web_screenshot",
+          "evidence_id": "ev_317d64542c7dc72b8306517639ca02973c6027f1caeb2dc8f905587c46204c51",
+          "at_ms": 3355.545904
+        },
+        {
+          "kind": "evidence",
+          "step": "menu-close",
+          "operation": "inspect_web_page",
+          "evidence_id": "ev_8f8b7d40cc191f3950ae8390188747c2813e299f1acc58c4431678f716a5e82d",
+          "at_ms": 3702.465746
+        },
+        {
+          "kind": "evidence",
+          "step": "win4-hover",
+          "operation": "capture_web_screenshot",
+          "evidence_id": "ev_16a03419fc46d4554ee22d509270e02575592bb8fceee25b97b1bc19935738f8",
+          "at_ms": 7869.872603000001
+        },
+        {
+          "kind": "evidence",
+          "step": "win4-hover",
+          "operation": "inspect_web_page",
+          "evidence_id": "ev_3b3e3be4e52d51b2cbe8cb1fd414c199dd2ce30c3e641bcc1792acf0ddc75680",
+          "at_ms": 8236.154287000001
+        }
+      ],
+      "capture_scope": "partial; case bindings are authoritative, scenario recording is not case closure"
+    },
+    {
+      "scenario_id": "tutorial-entry-v1",
+      "observation_mode": "tutorial",
+      "duration_ms": 17937.780717,
+      "frame_count": 285,
+      "recording_sha256": "11ab625ef9e6c28a426f452e29f16b459ac682c887df66155385e44f6af5ac71",
+      "recording_path": "../../research/evidence/craps/tutorial-entry-v1/recording.json",
+      "precise_v8_coverage": false,
+      "reduced_motion": "no-preference",
+      "failures": [
+        {
+          "kind": "failure",
+          "at_ms": 16500.505178,
+          "error": "locator.click: Timeout 15000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('[data-role=\\'craps-menu-button-tutorial\\'] button')\u001b[22m\n\u001b[2m    - locator resolved to <button class=\"NLfP6f\">\u2026</button>\u001b[22m\n\u001b[2m  - attempting click action\u001b[22m\n\u001b[2m    2 \u00d7 waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m      - element is visible, enabled and stable\u001b[22m\n\u001b[2m      - scrolling into view if needed\u001b[22m\n\u001b[2m      - done scrolling\u001b[22m\n\u001b[2m      - <canvas width=\"2400\" tabindex=\"1\" height=\"1350\" class=\"NNI3PO\" touch-action=\"none\" data-role=\"game-3D-canvas\" data-engine=\"Babylon.js v9.6.2\"></canvas> from <div class=\"U0MOTW\">\u2026</div> subtree intercepts pointer events\u001b[22m\n\u001b[2m    - retrying click action\u001b[22m\n\u001b[2m    - waiting 20ms\u001b[22m\n\u001b[2m    2 \u00d7 waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m      - element is visible, enabled and stable\u001b[22m\n\u001b[2m      - scrolling into view if needed\u001b[22m\n\u001b[2m      - done scrolling\u001b[22m\n\u001b[2m      - <canvas width=\"2400\" tabindex=\"1\" height=\"1350\" class=\"NNI3PO\" touch-action=\"none\" data-role=\"game-3D-canvas\" data-engine=\"Babylon.js v9.6.2\"></canvas> from <div class=\"U0MOTW\">\u2026</div> subtree intercepts pointer events\u001b[22m\n\u001b[2m    - retrying click action\u001b[22m\n\u001b[2m      - waiting 100ms\u001b[22m\n\u001b[2m    27 \u00d7 waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m       - element is visible, enabled and stable\u001b[22m\n\u001b[2m       - scrolling into view if needed\u001b[22m\n\u001b[2m       - done scrolling\u001b[22m\n\u001b[2m       - <canvas width=\"2400\" tabindex=\"1\" height=\"1350\" class=\"NNI3PO\" touch-action=\"none\" data-role=\"game-3D-canvas\" data-engine=\"Babylon.js v9.6.2\"></canvas> from <div class=\"U0MOTW\">\u2026</div> subtree intercepts pointer events\u001b[22m\n\u001b[2m     - retrying click action\u001b[22m\n\u001b[2m       - waiting 500ms\u001b[22m\n"
+        }
+      ],
+      "actions": [
+        {
+          "kind": "evidence",
+          "step": "initial",
+          "operation": "capture_web_screenshot",
+          "evidence_id": "ev_58bb65e05a233dff01c1b5a8b76dc268171e9fa8ccec271c456e5b0923b498f4",
+          "at_ms": 942.5210750000001
+        },
+        {
+          "kind": "evidence",
+          "step": "initial",
+          "operation": "inspect_web_page",
+          "evidence_id": "ev_4766341e6c0a025dc279640569378d016ae2d0f060a8cbf25e60be42b77c387b",
+          "at_ms": 1422.6001259999998
+        },
+        {
+          "kind": "evidence",
+          "step": "failure",
+          "operation": "capture_web_screenshot",
+          "evidence_id": "ev_0e7c76ddf49149c1817430e3619de19dfb9f17d5718ef815731ea27752ed653c",
+          "at_ms": 17397.402252
+        },
+        {
+          "kind": "evidence",
+          "step": "failure",
+          "operation": "inspect_web_page",
+          "evidence_id": "ev_4a5102cb73008bf0b252589d3644e0830d67a1a7fcb951112ef1f6aa408e2311",
+          "at_ms": 17929.921388
+        }
+      ],
+      "capture_scope": "partial; case bindings are authoritative, scenario recording is not case closure"
+    },
+    {
+      "scenario_id": "tutorial-entry-v2",
+      "observation_mode": "tutorial",
+      "duration_ms": 17326.243583,
+      "frame_count": 280,
+      "recording_sha256": "0103259d9ab84c5dc138da57f985b30a24f14bdfeccf30159f0555e1847f2c59",
+      "recording_path": "../../research/evidence/craps/tutorial-entry-v2/recording.json",
+      "precise_v8_coverage": false,
+      "reduced_motion": "no-preference",
+      "failures": [
+        {
+          "kind": "failure",
+          "at_ms": 16351.315272000002,
+          "error": "locator.click: Timeout 15000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('[data-role=\\'craps-menu-button-tutorial\\']')\u001b[22m\n\u001b[2m    - locator resolved to <div class=\"NbhXv8 _-5pdAk\" data-role=\"craps-menu-button-tutorial\">\u2026</div>\u001b[22m\n\u001b[2m  - attempting click action\u001b[22m\n\u001b[2m    2 \u00d7 waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m      - element is visible, enabled and stable\u001b[22m\n\u001b[2m      - scrolling into view if needed\u001b[22m\n\u001b[2m      - done scrolling\u001b[22m\n\u001b[2m      - <canvas width=\"2400\" tabindex=\"1\" height=\"1350\" class=\"NNI3PO\" touch-action=\"none\" data-role=\"game-3D-canvas\" data-engine=\"Babylon.js v9.6.2\"></canvas> from <div class=\"U0MOTW\">\u2026</div> subtree intercepts pointer events\u001b[22m\n\u001b[2m    - retrying click action\u001b[22m\n\u001b[2m    - waiting 20ms\u001b[22m\n\u001b[2m    2 \u00d7 waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m      - element is visible, enabled and stable\u001b[22m\n\u001b[2m      - scrolling into view if needed\u001b[22m\n\u001b[2m      - done scrolling\u001b[22m\n\u001b[2m      - <canvas width=\"2400\" tabindex=\"1\" height=\"1350\" class=\"NNI3PO\" touch-action=\"none\" data-role=\"game-3D-canvas\" data-engine=\"Babylon.js v9.6.2\"></canvas> from <div class=\"U0MOTW\">\u2026</div> subtree intercepts pointer events\u001b[22m\n\u001b[2m    - retrying click action\u001b[22m\n\u001b[2m      - waiting 100ms\u001b[22m\n\u001b[2m    27 \u00d7 waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m       - element is visible, enabled and stable\u001b[22m\n\u001b[2m       - scrolling into view if needed\u001b[22m\n\u001b[2m       - done scrolling\u001b[22m\n\u001b[2m       - <canvas width=\"2400\" tabindex=\"1\" height=\"1350\" class=\"NNI3PO\" touch-action=\"none\" data-role=\"game-3D-canvas\" data-engine=\"Babylon.js v9.6.2\"></canvas> from <div class=\"U0MOTW\">\u2026</div> subtree intercepts pointer events\u001b[22m\n\u001b[2m     - retrying click action\u001b[22m\n\u001b[2m       - waiting 500ms\u001b[22m\n"
+        }
+      ],
+      "actions": [
+        {
+          "kind": "evidence",
+          "step": "initial",
+          "operation": "capture_web_screenshot",
+          "evidence_id": "ev_340b59179034904a8dc6013ca8fb95c8065610e669ae9337a7009c95d2c63f8b",
+          "at_ms": 832.555879
+        },
+        {
+          "kind": "evidence",
+          "step": "initial",
+          "operation": "inspect_web_page",
+          "evidence_id": "ev_e9116c79b8447adf327fb93b9910d9106eb909c5ce564d71cc54968c68a8ab59",
+          "at_ms": 1295.354737
+        },
+        {
+          "kind": "evidence",
+          "step": "failure",
+          "operation": "capture_web_screenshot",
+          "evidence_id": "ev_8390383bebc43b73f8faac35aab9a3725e5bd66519bb274102f624683b299de6",
+          "at_ms": 16946.783942
+        },
+        {
+          "kind": "evidence",
+          "step": "failure",
+          "operation": "inspect_web_page",
+          "evidence_id": "ev_ff1965222d0c9583b38a0e3e606a1a858dc67b070f5ad11e2a026b60539d564d",
+          "at_ms": 17322.977723999997
+        }
+      ],
+      "capture_scope": "partial; case bindings are authoritative, scenario recording is not case closure"
+    },
+    {
+      "scenario_id": "tutorial-entry-v3",
+      "observation_mode": "tutorial",
+      "duration_ms": 16414.239601,
+      "frame_count": 54,
+      "recording_sha256": "5ba9d0215a2b25ca8fadb608a4777595ce55683ff8a7fa672343d27e3933f815",
+      "recording_path": "../../research/evidence/craps/tutorial-entry-v3/recording.json",
+      "precise_v8_coverage": false,
+      "reduced_motion": "no-preference",
+      "failures": [
+        {
+          "kind": "failure",
+          "at_ms": 15732.167446000001,
+          "error": "locator.click: Timeout 15000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('[data-role=\\'craps-menu-button\\']')\u001b[22m\n\u001b[2m    - locator resolved to <button data-state=\"Default\" data-type=\"secondaryGold\" data-role=\"craps-menu-button\" class=\"A2zb9M E0dFqh VQJTA7 vc0jIT\">\u2026</button>\u001b[22m\n\u001b[2m  - attempting click action\u001b[22m\n\u001b[2m    2 \u00d7 waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m      - element is visible, enabled and stable\u001b[22m\n\u001b[2m      - scrolling into view if needed\u001b[22m\n\u001b[2m      - done scrolling\u001b[22m\n\u001b[2m      - <div class=\"Rl1ipk\" data-role=\"inactivity-message-clickable\"></div> from <div class=\"w0dwli\" data-role=\"inactivity-message-wrapper\">\u2026</div> subtree intercepts pointer events\u001b[22m\n\u001b[2m    - retrying click action\u001b[22m\n\u001b[2m    - waiting 20ms\u001b[22m\n\u001b[2m    2 \u00d7 waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m      - element is visible, enabled and stable\u001b[22m\n\u001b[2m      - scrolling into view if needed\u001b[22m\n\u001b[2m      - done scrolling\u001b[22m\n\u001b[2m      - <div class=\"Rl1ipk\" data-role=\"inactivity-message-clickable\"></div> from <div class=\"w0dwli\" data-role=\"inactivity-message-wrapper\">\u2026</div> subtree intercepts pointer events\u001b[22m\n\u001b[2m    - retrying click action\u001b[22m\n\u001b[2m      - waiting 100ms\u001b[22m\n\u001b[2m    27 \u00d7 waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m       - element is visible, enabled and stable\u001b[22m\n\u001b[2m       - scrolling into view if needed\u001b[22m\n\u001b[2m       - done scrolling\u001b[22m\n\u001b[2m       - <div class=\"Rl1ipk\" data-role=\"inactivity-message-clickable\"></div> from <div class=\"w0dwli\" data-role=\"inactivity-message-wrapper\">\u2026</div> subtree intercepts pointer events\u001b[22m\n\u001b[2m     - retrying click action\u001b[22m\n\u001b[2m       - waiting 500ms\u001b[22m\n\u001b[2m    - waiting for element to be visible, enabled and stable\u001b[22m\n"
+        }
+      ],
+      "actions": [
+        {
+          "kind": "evidence",
+          "step": "initial",
+          "operation": "capture_web_screenshot",
+          "evidence_id": "ev_56f4b6de1e01ee22687e031ba02a40538b4bb60776144dad4c15022182031fb1",
+          "at_ms": 321.85330600000003
+        },
+        {
+          "kind": "evidence",
+          "step": "initial",
+          "operation": "inspect_web_page",
+          "evidence_id": "ev_86fdc784a40cd01c88171cf6b20a3c6247222bb5d472362e389b6c930a9407f8",
+          "at_ms": 694.435003
+        },
+        {
+          "kind": "evidence",
+          "step": "failure",
+          "operation": "capture_web_screenshot",
+          "evidence_id": "ev_ab24e496f133615d3ab37a59756222fd3e615a3c6021511aad8c6512e819d8cf",
+          "at_ms": 16042.728856000002
+        },
+        {
+          "kind": "evidence",
+          "step": "failure",
+          "operation": "inspect_web_page",
+          "evidence_id": "ev_a0e5ce80f169b8b5d94274a858290684e41aa06125242063237b5179fa68c02d",
+          "at_ms": 16412.426556000002
+        }
+      ],
+      "capture_scope": "partial; case bindings are authoritative, scenario recording is not case closure"
+    },
+    {
+      "scenario_id": "tutorial-entry-v4",
+      "observation_mode": "tutorial",
+      "duration_ms": 7112.071286,
+      "frame_count": 93,
+      "recording_sha256": "9271afe3794a6ed6a59a6db5ab7e0786d03afd6b35ed2f8c8f5993807be312d9",
+      "recording_path": "../../research/evidence/craps/tutorial-entry-v4/recording.json",
+      "precise_v8_coverage": false,
+      "reduced_motion": "no-preference",
+      "actions": [
+        {
+          "kind": "evidence",
+          "step": "initial",
+          "operation": "capture_web_screenshot",
+          "evidence_id": "ev_6b0647a968c65963d20af8874e95efef29ff90d9513b071dabfac1551250c3f3",
+          "at_ms": 321.531053
+        },
+        {
+          "kind": "evidence",
+          "step": "initial",
+          "operation": "inspect_web_page",
+          "evidence_id": "ev_d17daab5c4d4701dbd9f71275118a3c5fcc1b5bd067aacd8687377935d39defc",
+          "at_ms": 695.868258
+        },
+        {
+          "kind": "evidence",
+          "step": "resume-inactivity",
+          "operation": "capture_web_screenshot",
+          "evidence_id": "ev_3202cc76e93ee23f1be456da38a0a7dc0cb2f17ea8a5f2a157ca692e7bd747bb",
+          "at_ms": 1489.7104279999999
+        },
+        {
+          "kind": "evidence",
+          "step": "resume-inactivity",
+          "operation": "inspect_web_page",
+          "evidence_id": "ev_f6dfb664e523f3b47ba58429981d5d7f8207a17c09204f6227259c34b61eca54",
+          "at_ms": 1905.9388370000001
+        },
+        {
+          "kind": "evidence",
+          "step": "menu-open",
+          "operation": "capture_web_screenshot",
+          "evidence_id": "ev_e3f6734f120a75236c4c23abcf306a19d1ec8793d49a6266ac4451e35aa8b5ad",
+          "at_ms": 2562.103472
+        },
+        {
+          "kind": "evidence",
+          "step": "menu-open",
+          "operation": "inspect_web_page",
+          "evidence_id": "ev_1aebea8537fdc6328cbb2a8774e6a84413092c2195ba6c9a5aabdd0d8e3a9bfb",
+          "at_ms": 2911.929407
+        },
+        {
+          "kind": "evidence",
+          "step": "tutorial-open",
+          "operation": "capture_web_screenshot",
+          "evidence_id": "ev_934fee5e6db7d887bd153ba4110b1788484788fef942da2384649724d8139156",
+          "at_ms": 3725.8432780000003
+        },
+        {
+          "kind": "evidence",
+          "step": "tutorial-open",
+          "operation": "inspect_web_page",
+          "evidence_id": "ev_cf646ebf13547e46bfbdc9a6ef236ee2792bcbd46572bd46897056100d9b89a4",
+          "at_ms": 4081.339006
+        },
+        {
+          "kind": "evidence",
+          "step": "tutorial-ready",
+          "operation": "capture_web_screenshot",
+          "evidence_id": "ev_178a37a9ccc3c86e426db00651bebac65837d839aeaccc9df327dc39d1499e5d",
+          "at_ms": 6770.013471
+        },
+        {
+          "kind": "evidence",
+          "step": "tutorial-ready",
+          "operation": "inspect_web_page",
+          "evidence_id": "ev_d3cf28eb531f8ad28ec6a53da3fc62bc417297219fce0a3f0130d60a42e3ca60",
+          "at_ms": 7111.09277
+        }
+      ],
+      "failures": [],
+      "capture_scope": "partial; case bindings are authoritative, scenario recording is not case closure"
+    },
+    {
+      "scenario_id": "tutorial-roster-v1",
+      "observation_mode": "tutorial",
+      "duration_ms": 32059.874380999998,
+      "frame_count": 375,
+      "recording_sha256": "5dcfe4eaf937677904e0a31daf839bdc5cbc645adf6680ead35dd1339644c847",
+      "recording_path": "../../research/evidence/craps/tutorial-roster-v1/recording.json",
+      "precise_v8_coverage": false,
+      "reduced_motion": "no-preference",
+      "actions": [
+        {
+          "kind": "evidence",
+          "step": "initial",
+          "operation": "capture_web_screenshot",
+          "evidence_id": "ev_152a4ac2e818fcb1dbd9bc041c58421b57fee4dec84afd87a741bf220c14bd93",
+          "at_ms": 723.79355
+        },
+        {
+          "kind": "evidence",
+          "step": "initial",
+          "operation": "inspect_web_page",
+          "evidence_id": "ev_8b03f6934d27c85caaad87c88894e09f93abbc87cbb60dbd078e800645c4eecc",
+          "at_ms": 1140.371557
+        },
+        {
+          "kind": "evidence",
+          "step": "win-4",
+          "operation": "capture_web_screenshot",
+          "evidence_id": "ev_7239a189211736d67fd58834057e43c339fe58396abd4896116ea7dbc221516f",
+          "at_ms": 1846.629363
+        },
+        {
+          "kind": "evidence",
+          "step": "win-4",
+          "operation": "inspect_web_page",
+          "evidence_id": "ev_083043fcdecd80d0725ad7de10e9c28745c26ed5a2f3086341882e113031d383",
+          "at_ms": 2217.949311
+        },
+        {
+          "kind": "evidence",
+          "step": "win-5",
+          "operation": "capture_web_screenshot",
+          "evidence_id": "ev_83d14eae9f3c1685cfab5efa0934941a218dd24410c01f4391fa383e6189fd2d",
+          "at_ms": 2950.695435
+        },
+        {
+          "kind": "evidence",
+          "step": "win-5",
+          "operation": "inspect_web_page",
+          "evidence_id": "ev_167a821529d8f8c22a78610d6f4270a006217a5485722ac2dab8afb36ff71513",
+          "at_ms": 3316.303137
+        },
+        {
+          "kind": "evidence",
+          "step": "win-6",
+          "operation": "capture_web_screenshot",
+          "evidence_id": "ev_137198755e63f35915572bd889cc498e84b24faa9acc721d4010bab9f499f3b9",
+          "at_ms": 4009.6699679999997
+        },
+        {
+          "kind": "evidence",
+          "step": "win-6",
+          "operation": "inspect_web_page",
+          "evidence_id": "ev_ad232f32ff20ba796090dd24600ead56b48bba361c4ff49c6f1c34816fee7fba",
+          "at_ms": 4354.036378000001
+        },
+        {
+          "kind": "evidence",
+          "step": "win-8",
+          "operation": "capture_web_screenshot",
+          "evidence_id": "ev_0351f8e656386c0f69175f45b115e2506154d119108e0c4087ac33f7e20b8420",
+          "at_ms": 5042.907479
+        },
+        {
+          "kind": "evidence",
+          "step": "win-8",
+          "operation": "inspect_web_page",
+          "evidence_id": "ev_66cbd20cd09fbec08ff760d4151830027e4fa4411ab74082957ae6bf11e1a612",
+          "at_ms": 5397.1662750000005
+        },
+        {
+          "kind": "evidence",
+          "step": "win-9",
+          "operation": "capture_web_screenshot",
+          "evidence_id": "ev_b6e9c76f5915cf494c38195989e6738d99984067bb6339a89ef891979ff619d5",
+          "at_ms": 6085.29706
+        },
+        {
+          "kind": "evidence",
+          "step": "win-9",
+          "operation": "inspect_web_page",
+          "evidence_id": "ev_3cb3291ab0085e2551dd0f06e99fa07e477d426961b9fe418d163d3da18f041f",
+          "at_ms": 6448.409528
+        },
+        {
+          "kind": "evidence",
+          "step": "win-10",
+          "operation": "capture_web_screenshot",
+          "evidence_id": "ev_742a487f0c1da6e82bf3fb3a9cf2843a7598f03bf627b3eec9793afe418f9ff5",
+          "at_ms": 7179.083663
+        },
+        {
+          "kind": "evidence",
+          "step": "win-10",
+          "operation": "inspect_web_page",
+          "evidence_id": "ev_4526b9e735e4c12b0d68aaa9b8c3cbe006d5b04f931a6072773e114913d15109",
+          "at_ms": 7543.937318
+        },
+        {
+          "kind": "evidence",
+          "step": "lose-4",
+          "operation": "capture_web_screenshot",
+          "evidence_id": "ev_3a8ed95ca6ace5c0dd5c2cf060a8973099e52bddb3f9e94a868afb31285967ed",
+          "at_ms": 8237.790210000001
+        },
+        {
+          "kind": "evidence",
+          "step": "lose-4",
+          "operation": "inspect_web_page",
+          "evidence_id": "ev_f9237f258f690ee0b33d23e3183c669116d8b7dd387ef54315904b264ebe94e5",
+          "at_ms": 8615.392867
+        },
+        {
+          "kind": "evidence",
+          "step": "lose-5",
+          "operation": "capture_web_screenshot",
+          "evidence_id": "ev_14fe1d852aeb8c8923addc461c371805f0b5b022b645ae2e674e77ec6c6c5235",
+          "at_ms": 9307.418212
+        },
+        {
+          "kind": "evidence",
+          "step": "lose-5",
+          "operation": "inspect_web_page",
+          "evidence_id": "ev_eb82cffdca93d12d8ad46d9343421458d0880e65b2f4d76627a9e063518ab881",
+          "at_ms": 9680.492195
+        },
+        {
+          "kind": "evidence",
+          "step": "lose-6",
+          "operation": "capture_web_screenshot",
+          "evidence_id": "ev_7a72edd2da4ac4828fa8424ee9ccb2300dcb6374e655027285d9bfe85aaa0d2f",
+          "at_ms": 10406.544265
+        },
+        {
+          "kind": "evidence",
+          "step": "lose-6",
+          "operation": "inspect_web_page",
+          "evidence_id": "ev_0bdd117bcec7540ccc929c06c5edfac19f6eed02fdd4191b5d99a6ca4ec10597",
+          "at_ms": 10758.907675
+        },
+        {
+          "kind": "evidence",
+          "step": "lose-8",
+          "operation": "capture_web_screenshot",
+          "evidence_id": "ev_aa645a6dd90d9a5151e3eb093f37941682d2001eda8051e8cd021abaec9809b8",
+          "at_ms": 11410.210788
+        },
+        {
+          "kind": "evidence",
+          "step": "lose-8",
+          "operation": "inspect_web_page",
+          "evidence_id": "ev_b46869aa1d164f75b501fa7e5973f4e76a16492419bcdff2528af80cd9adfeab",
+          "at_ms": 11771.738133
+        },
+        {
+          "kind": "evidence",
+          "step": "lose-9",
+          "operation": "capture_web_screenshot",
+          "evidence_id": "ev_987482a6f4668b1221f6576fa0c90f1ae97064fa9f862b74a3cbc9fe9f48128a",
+          "at_ms": 12474.554231
+        },
+        {
+          "kind": "evidence",
+          "step": "lose-9",
+          "operation": "inspect_web_page",
+          "evidence_id": "ev_b8259afb83eb338c8fc70d9e80dd1a70b31f6c1fac9002b4287b4ed8414938ce",
+          "at_ms": 12855.606067
+        },
+        {
+          "kind": "evidence",
+          "step": "lose-10",
+          "operation": "capture_web_screenshot",
+          "evidence_id": "ev_543cb1cf56e67af59438ae0bf29520f48c04eb0302ec7723bdd56d46a4fbb1d6",
+          "at_ms": 13553.183751
+        },
+        {
+          "kind": "evidence",
+          "step": "lose-10",
+          "operation": "inspect_web_page",
+          "evidence_id": "ev_2cbd9fb743c8036b49933d1e24b207aeb1534672b3d3bcad5a3443d610a14cee",
+          "at_ms": 13903.885076
+        },
+        {
+          "kind": "evidence",
+          "step": "hardway-4",
+          "operation": "capture_web_screenshot",
+          "evidence_id": "ev_e414a5461e8a4343249543bcc2f4d7b240b52eebf8fc40321ffad5487f476346",
+          "at_ms": 14553.682032
+        },
+        {
+          "kind": "evidence",
+          "step": "hardway-4",
+          "operation": "inspect_web_page",
+          "evidence_id": "ev_7c3842fff6fe2049f7a013107958b61e31f8767d7563ed3d05345343ede9ddb3",
+          "at_ms": 14920.156586000001
+        },
+        {
+          "kind": "evidence",
+          "step": "hardway-6",
+          "operation": "capture_web_screenshot",
+          "evidence_id": "ev_47eeefc16aca65136ab7645c1e4f344efde86776739370150ea52f7a0b26fd1b",
+          "at_ms": 15586.065631
+        },
+        {
+          "kind": "evidence",
+          "step": "hardway-6",
+          "operation": "inspect_web_page",
+          "evidence_id": "ev_3b3a32d2f7ae2e2a29171d892967fe0aedfb0ec16bc51b5382ccb16ba5df8564",
+          "at_ms": 15938.392149000001
+        },
+        {
+          "kind": "evidence",
+          "step": "hardway-8",
+          "operation": "capture_web_screenshot",
+          "evidence_id": "ev_4ad07c585fadc1813cb244fc15d26f44a92c957c495aab6ec4e652d5829fe3c8",
+          "at_ms": 16708.261330999998
+        },
+        {
+          "kind": "evidence",
+          "step": "hardway-8",
+          "operation": "inspect_web_page",
+          "evidence_id": "ev_15d9d4fb46e72bb80b56aeda69ffc4b803925b9802b523700372ae38b7f8d037",
+          "at_ms": 17060.668141
+        },
+        {
+          "kind": "evidence",
+          "step": "hardway-10",
+          "operation": "capture_web_screenshot",
+          "evidence_id": "ev_a877e5c3570bfb89f36f7ec0f16530453f216092e91cfa5e5a83f87fb85a4c5e",
+          "at_ms": 17794.051837
+        },
+        {
+          "kind": "evidence",
+          "step": "hardway-10",
+          "operation": "inspect_web_page",
+          "evidence_id": "ev_5b18e83b722145e699e0c04adb31b0e46bb28a00a2f7663f45389a3b17f6f687",
+          "at_ms": 18140.562063999998
+        },
+        {
+          "kind": "evidence",
+          "step": "pass",
+          "operation": "capture_web_screenshot",
+          "evidence_id": "ev_9f5cebe620214d5b745a8e3eacfa7cacf679d59bc8b9d6753e2013366feae9d6",
+          "at_ms": 18861.00762
+        },
+        {
+          "kind": "evidence",
+          "step": "pass",
+          "operation": "inspect_web_page",
+          "evidence_id": "ev_62900e811a93ddef04ad9fcbe35cb884493ed65b974037d2bd1b164b023b95b4",
+          "at_ms": 19229.902918
+        },
+        {
+          "kind": "evidence",
+          "step": "dont-pass",
+          "operation": "capture_web_screenshot",
+          "evidence_id": "ev_0c6999dde9aee237e6f3dd72de5dbc8f5e67e3b96b6054aa7600b327dfbe7593",
+          "at_ms": 20056.903238
+        },
+        {
+          "kind": "evidence",
+          "step": "dont-pass",
+          "operation": "inspect_web_page",
+          "evidence_id": "ev_196de66a2c1d5163002f29276cc543d501eb6e79676f87d66f051a98378aacf2",
+          "at_ms": 20426.403612
+        },
+        {
+          "kind": "evidence",
+          "step": "come",
+          "operation": "capture_web_screenshot",
+          "evidence_id": "ev_6bdbf18692f9df605962480e4b73e5d1ca1fd2dc39165aa53c630c65bf48813b",
+          "at_ms": 21150.058554
+        },
+        {
+          "kind": "evidence",
+          "step": "come",
+          "operation": "inspect_web_page",
+          "evidence_id": "ev_7227e32b30c02d1c42605cecec42686a1db23a172cd37bdef4f26f64359a8944",
+          "at_ms": 21499.743085
+        },
+        {
+          "kind": "evidence",
+          "step": "dont-come",
+          "operation": "capture_web_screenshot",
+          "evidence_id": "ev_fc7cf403229fe53742a3f6d90c8cbfca66d8518ad74682a31e2aa69939c916d6",
+          "at_ms": 22202.336989
+        },
+        {
+          "kind": "evidence",
+          "step": "dont-come",
+          "operation": "inspect_web_page",
+          "evidence_id": "ev_83a3e9a987a90a87c6592cd4d9f848ee6d8526fd5d7e1110eaa6cdf087dc545a",
+          "at_ms": 22558.52161
+        },
+        {
+          "kind": "evidence",
+          "step": "field",
+          "operation": "capture_web_screenshot",
+          "evidence_id": "ev_e23c21bb80af6d058598384d842d7a4c1570ef9c1a4cda03732e6e92d93082f9",
+          "at_ms": 23252.904023
+        },
+        {
+          "kind": "evidence",
+          "step": "field",
+          "operation": "inspect_web_page",
+          "evidence_id": "ev_811280c93c600e36d8170e7a0b69ac5dd1c2aec03f971bd404a475f8d992e5a9",
+          "at_ms": 23609.264537
+        },
+        {
+          "kind": "evidence",
+          "step": "seven",
+          "operation": "capture_web_screenshot",
+          "evidence_id": "ev_58880f515b5c6e36b80952309b7694ec38aa6064879ee3cf5f8051fba9562f8d",
+          "at_ms": 24399.337507999997
+        },
+        {
+          "kind": "evidence",
+          "step": "seven",
+          "operation": "inspect_web_page",
+          "evidence_id": "ev_29888944ff3460e861ff23887e7cbb181a1188ee1c601e738da4d183f1c452f2",
+          "at_ms": 24761.071530999998
+        },
+        {
+          "kind": "evidence",
+          "step": "craps",
+          "operation": "capture_web_screenshot",
+          "evidence_id": "ev_4e9d1ca94a6e0d1d3d0fade62fe442d3820ffdb6af42ea330a939811cb0ef622",
+          "at_ms": 25495.227627
+        },
+        {
+          "kind": "evidence",
+          "step": "craps",
+          "operation": "inspect_web_page",
+          "evidence_id": "ev_c92133871214c62eb91f2d3d504e811d28f5848520bbb0029b3cf4ecfbe5d3af",
+          "at_ms": 25863.458207
+        },
+        {
+          "kind": "evidence",
+          "step": "two",
+          "operation": "capture_web_screenshot",
+          "evidence_id": "ev_2d43e0947725db5e346e1ad7e88d59d95595cb1c8bb7e22ac6f774188feb941f",
+          "at_ms": 26640.766932
+        },
+        {
+          "kind": "evidence",
+          "step": "two",
+          "operation": "inspect_web_page",
+          "evidence_id": "ev_bdee6c71783a866cb89b20f12e121167da42b3bf26305f345c568a8e3e3cf35f",
+          "at_ms": 27034.077566
+        },
+        {
+          "kind": "evidence",
+          "step": "three",
+          "operation": "capture_web_screenshot",
+          "evidence_id": "ev_11db61c891fc37b42fcda4c218beff61333f79ddb9722c9b3ba2bb31bce2aa0a",
+          "at_ms": 27844.625411999998
+        },
+        {
+          "kind": "evidence",
+          "step": "three",
+          "operation": "inspect_web_page",
+          "evidence_id": "ev_db56df889cd3dfbe76aa76401b42758d8c6b9c9c06b8b3fc3bfb55cdf0582cb3",
+          "at_ms": 28244.749628999998
+        },
+        {
+          "kind": "evidence",
+          "step": "eleven",
+          "operation": "capture_web_screenshot",
+          "evidence_id": "ev_0dda1d828f765a62d03ea63914c69f851427522358836a5ae5f2cf107c73daf0",
+          "at_ms": 29112.331983999997
+        },
+        {
+          "kind": "evidence",
+          "step": "eleven",
+          "operation": "inspect_web_page",
+          "evidence_id": "ev_de7b198addd067a0e842feb459ef2a4c3bd21d4d22453cfa25305da191bd44b8",
+          "at_ms": 29497.619711
+        },
+        {
+          "kind": "evidence",
+          "step": "twelve",
+          "operation": "capture_web_screenshot",
+          "evidence_id": "ev_b0222a18a6ff66dc6db5ff987eade4fee4d18fb548c691c7425ec8e1dc132219",
+          "at_ms": 30362.997075
+        },
+        {
+          "kind": "evidence",
+          "step": "twelve",
+          "operation": "inspect_web_page",
+          "evidence_id": "ev_6fd3e1d135af80a2544cb91cde78c0e0cbcd19dfbbfaf608ff8ea8c76485aefc",
+          "at_ms": 30783.590165999998
+        },
+        {
+          "kind": "evidence",
+          "step": "ce",
+          "operation": "capture_web_screenshot",
+          "evidence_id": "ev_6646c9172a0db66e82bb062fe517f8538f3b5a7e04bc5026397df75348dfff4a",
+          "at_ms": 31659.894451999997
+        },
+        {
+          "kind": "evidence",
+          "step": "ce",
+          "operation": "inspect_web_page",
+          "evidence_id": "ev_9138ecee0fcfc9edb9ed9f29479c00b3f2273b50b19a2544749f5c1d42bfebaf",
+          "at_ms": 32054.912419
+        }
+      ],
+      "failures": [],
+      "capture_scope": "partial; case bindings are authoritative, scenario recording is not case closure"
+    },
+    {
+      "scenario_id": "tutorial-win6-fresh-v2",
+      "observation_mode": "tutorial",
+      "duration_ms": 18803.721883000002,
+      "frame_count": 310,
+      "recording_sha256": "393afcf735bc38912c041b2be60b811876dfc406c752c5d4d5c06f8e5058fc64",
+      "recording_path": "../../research/evidence/craps/tutorial-win6-fresh-v2/recording.json",
+      "precise_v8_coverage": false,
+      "reduced_motion": "no-preference",
+      "failures": [
+        {
+          "kind": "failure",
+          "at_ms": 17634.505495,
+          "error": "locator.click: Timeout 15000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('[data-role=\\'craps-menu-button-tutorial\\']')\u001b[22m\n\u001b[2m    - locator resolved to <div class=\"NbhXv8 _-5pdAk\" data-role=\"craps-menu-button-tutorial\">\u2026</div>\u001b[22m\n\u001b[2m  - attempting click action\u001b[22m\n\u001b[2m    2 \u00d7 waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m      - element is visible, enabled and stable\u001b[22m\n\u001b[2m      - scrolling into view if needed\u001b[22m\n\u001b[2m      - done scrolling\u001b[22m\n\u001b[2m      - <canvas width=\"2400\" tabindex=\"1\" height=\"1350\" class=\"NNI3PO\" touch-action=\"none\" data-role=\"game-3D-canvas\" data-engine=\"Babylon.js v9.6.2\"></canvas> from <div class=\"U0MOTW\">\u2026</div> subtree intercepts pointer events\u001b[22m\n\u001b[2m    - retrying click action\u001b[22m\n\u001b[2m    - waiting 20ms\u001b[22m\n\u001b[2m    2 \u00d7 waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m      - element is visible, enabled and stable\u001b[22m\n\u001b[2m      - scrolling into view if needed\u001b[22m\n\u001b[2m      - done scrolling\u001b[22m\n\u001b[2m      - <canvas width=\"2400\" tabindex=\"1\" height=\"1350\" class=\"NNI3PO\" touch-action=\"none\" data-role=\"game-3D-canvas\" data-engine=\"Babylon.js v9.6.2\"></canvas> from <div class=\"U0MOTW\">\u2026</div> subtree intercepts pointer events\u001b[22m\n\u001b[2m    - retrying click action\u001b[22m\n\u001b[2m      - waiting 100ms\u001b[22m\n\u001b[2m    2 \u00d7 waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m      - element is visible, enabled and stable\u001b[22m\n\u001b[2m      - scrolling into view if needed\u001b[22m\n\u001b[2m      - done scrolling\u001b[22m\n\u001b[2m      - <canvas width=\"2400\" tabindex=\"1\" height=\"1350\" class=\"NNI3PO\" touch-action=\"none\" data-role=\"game-3D-canvas\" data-engine=\"Babylon.js v9.6.2\"></canvas> from <div class=\"U0MOTW\">\u2026</div> subtree intercepts pointer events\u001b[22m\n\u001b[2m    - retrying click action\u001b[22m\n\u001b[2m      - waiting 500ms\u001b[22m\n\u001b[2m    - waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m    - element is not stable\u001b[22m\n\u001b[2m  24 \u00d7 retrying click action\u001b[22m\n\u001b[2m       - waiting 500ms\u001b[22m\n\u001b[2m       - waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m       - element is visible, enabled and stable\u001b[22m\n\u001b[2m       - scrolling into view if needed\u001b[22m\n\u001b[2m       - done scrolling\u001b[22m\n\u001b[2m       - <canvas width=\"2400\" tabindex=\"1\" height=\"1350\" class=\"NNI3PO\" touch-action=\"none\" data-role=\"game-3D-canvas\" data-engine=\"Babylon.js v9.6.2\"></canvas> from <div class=\"U0MOTW\">\u2026</div> subtree intercepts pointer events\u001b[22m\n\u001b[2m  - retrying click action\u001b[22m\n\u001b[2m    - waiting 500ms\u001b[22m\n"
+        }
+      ],
+      "actions": [
+        {
+          "kind": "evidence",
+          "step": "initial",
+          "operation": "capture_web_screenshot",
+          "evidence_id": "ev_16ab6038ad867243427c7b5e982b44b197d47345d65b1739be4ac28aa44337a9",
+          "at_ms": 483.2041270000004
+        },
+        {
+          "kind": "evidence",
+          "step": "initial",
+          "operation": "inspect_web_page",
+          "evidence_id": "ev_1768d417ae007f58326338ea4097b95ac7ebf0c714dd4c0853f8319d1bf3e282",
+          "at_ms": 1250.4468220000003
+        },
+        {
+          "kind": "evidence",
+          "step": "menu-open",
+          "operation": "capture_web_screenshot",
+          "evidence_id": "ev_f00769ca8ccd27257663a5448a65724f5f829cf9bd97dc00bcb095b0d7eb20b5",
+          "at_ms": 2252.8228140000006
+        },
+        {
+          "kind": "evidence",
+          "step": "menu-open",
+          "operation": "inspect_web_page",
+          "evidence_id": "ev_9ace80297c13d1275122198daaa388e384f1e2a0de45d8e16eca34c87d41f799",
+          "at_ms": 2623.1458079999998
+        },
+        {
+          "kind": "evidence",
+          "step": "failure",
+          "operation": "capture_web_screenshot",
+          "evidence_id": "ev_15ddf34fcc37d76ac7299ea2e6d87b6237a8f3d0df6100d74c394546ff1da062",
+          "at_ms": 18396.211791
+        },
+        {
+          "kind": "evidence",
+          "step": "failure",
+          "operation": "inspect_web_page",
+          "evidence_id": "ev_83ef21070c40e9f696e35c703af84df38348dff91ba11385896f9c4f9e9b3947",
+          "at_ms": 18800.458186
+        }
+      ],
+      "capture_scope": "partial; case bindings are authoritative, scenario recording is not case closure"
+    },
+    {
+      "scenario_id": "tutorial-win6-v1",
+      "observation_mode": "tutorial",
+      "duration_ms": 17170.959386000002,
+      "frame_count": 322,
+      "recording_sha256": "596f92aee24d8514315dab11bd8698180e9e9fb162b860b41daa1e87fc077fde",
+      "recording_path": "../../research/evidence/craps/tutorial-win6-v1/recording.json",
+      "precise_v8_coverage": false,
+      "reduced_motion": "no-preference",
+      "failures": [
+        {
+          "kind": "failure",
+          "at_ms": 16122.711197,
+          "error": "locator.click: Timeout 15000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('[data-role=\\'inactivity-message-clickable\\']')\u001b[22m\n\u001b[2m    - locator resolved to <div class=\"Rl1ipk\" data-role=\"inactivity-message-clickable\"></div>\u001b[22m\n\u001b[2m  - attempting click action\u001b[22m\n\u001b[2m    2 \u00d7 waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m      - element is visible, enabled and stable\u001b[22m\n\u001b[2m      - scrolling into view if needed\u001b[22m\n\u001b[2m      - done scrolling\u001b[22m\n\u001b[2m      - <canvas width=\"2400\" tabindex=\"1\" height=\"1350\" class=\"NNI3PO\" touch-action=\"none\" data-role=\"game-3D-canvas\" data-engine=\"Babylon.js v9.6.2\"></canvas> from <div class=\"U0MOTW\">\u2026</div> subtree intercepts pointer events\u001b[22m\n\u001b[2m    - retrying click action\u001b[22m\n\u001b[2m    - waiting 20ms\u001b[22m\n\u001b[2m    2 \u00d7 waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m      - element is visible, enabled and stable\u001b[22m\n\u001b[2m      - scrolling into view if needed\u001b[22m\n\u001b[2m      - done scrolling\u001b[22m\n\u001b[2m      - <canvas width=\"2400\" tabindex=\"1\" height=\"1350\" class=\"NNI3PO\" touch-action=\"none\" data-role=\"game-3D-canvas\" data-engine=\"Babylon.js v9.6.2\"></canvas> from <div class=\"U0MOTW\">\u2026</div> subtree intercepts pointer events\u001b[22m\n\u001b[2m    - retrying click action\u001b[22m\n\u001b[2m      - waiting 100ms\u001b[22m\n\u001b[2m    27 \u00d7 waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m       - element is visible, enabled and stable\u001b[22m\n\u001b[2m       - scrolling into view if needed\u001b[22m\n\u001b[2m       - done scrolling\u001b[22m\n\u001b[2m       - <canvas width=\"2400\" tabindex=\"1\" height=\"1350\" class=\"NNI3PO\" touch-action=\"none\" data-role=\"game-3D-canvas\" data-engine=\"Babylon.js v9.6.2\"></canvas> from <div class=\"U0MOTW\">\u2026</div> subtree intercepts pointer events\u001b[22m\n\u001b[2m     - retrying click action\u001b[22m\n\u001b[2m       - waiting 500ms\u001b[22m\n"
+        }
+      ],
+      "actions": [
+        {
+          "kind": "evidence",
+          "step": "initial",
+          "operation": "capture_web_screenshot",
+          "evidence_id": "ev_02664fe6cf0b349e4205d39ddfd9090579578b4f3360af1f4142dcf3eb13545c",
+          "at_ms": 661.382717
+        },
+        {
+          "kind": "evidence",
+          "step": "initial",
+          "operation": "inspect_web_page",
+          "evidence_id": "ev_c2810799f900e5723bfb485ea26782ee808570089a0dc948e4847072ad998d22",
+          "at_ms": 1072.699233
+        },
+        {
+          "kind": "evidence",
+          "step": "failure",
+          "operation": "capture_web_screenshot",
+          "evidence_id": "ev_d2300419b25f89ef17cfda758673c7f679c7084533029d0ec0b01868eff6f562",
+          "at_ms": 16789.019778
+        },
+        {
+          "kind": "evidence",
+          "step": "failure",
+          "operation": "inspect_web_page",
+          "evidence_id": "ev_9efa3cf443f03ac33182ad3cab861b8c92f7f0ddfad777b6487988bca8494fe1",
+          "at_ms": 17169.001153
+        }
+      ],
+      "capture_scope": "partial; case bindings are authoritative, scenario recording is not case closure"
+    },
+    {
+      "scenario_id": "tutorial-win6-v3",
+      "observation_mode": "tutorial",
+      "duration_ms": 14167.907717999999,
+      "frame_count": 230,
+      "recording_sha256": "76fa33b0191d54613105592a0cbe78a22faf4c9df4fa88cd2da0cae351cee1f5",
+      "recording_path": "../../research/evidence/craps/tutorial-win6-v3/recording.json",
+      "precise_v8_coverage": false,
+      "reduced_motion": "no-preference",
+      "actions": [
+        {
+          "kind": "evidence",
+          "step": "initial",
+          "operation": "capture_web_screenshot",
+          "evidence_id": "ev_19d05cbd0ba621974a334eca9f9c36e80d5df74d25dc326d9ed021ce22a78968",
+          "at_ms": 696.536906
+        },
+        {
+          "kind": "evidence",
+          "step": "initial",
+          "operation": "inspect_web_page",
+          "evidence_id": "ev_2204d38e1861d5914a42844f5beaafb94e8b9dc42f2c78569cb8388ad4c97190",
+          "at_ms": 1096.23903
+        },
+        {
+          "kind": "evidence",
+          "step": "menu-open",
+          "operation": "capture_web_screenshot",
+          "evidence_id": "ev_1c40287955af7a85752535eb89c943a1b294e01c51f5ac4677d37d78c3293e27",
+          "at_ms": 1953.237263
+        },
+        {
+          "kind": "evidence",
+          "step": "menu-open",
+          "operation": "inspect_web_page",
+          "evidence_id": "ev_62bd715308e2ca335c2dafdb1f7dd33a29163f5c51cab8ae662666f1cf9bf108",
+          "at_ms": 2350.652621
+        },
+        {
+          "kind": "evidence",
+          "step": "tutorial-enter",
+          "operation": "capture_web_screenshot",
+          "evidence_id": "ev_bd2fe8a2c27894a106975617eb09d32bba9b89d58b175cca0b401c9e5d8f33b6",
+          "at_ms": 3155.435575
+        },
+        {
+          "kind": "evidence",
+          "step": "tutorial-enter",
+          "operation": "inspect_web_page",
+          "evidence_id": "ev_597668267f16bde26b6575be5afda251f17bad1ee082e8ea16b868d9f6047acc",
+          "at_ms": 3500.713645
+        },
+        {
+          "kind": "evidence",
+          "step": "camera-ready",
+          "operation": "capture_web_screenshot",
+          "evidence_id": "ev_cb6324453dd3d240ab85f1997b23a0448ba9ae73ea89197f51d8df32a01126b8",
+          "at_ms": 11168.521133999999
+        },
+        {
+          "kind": "evidence",
+          "step": "camera-ready",
+          "operation": "inspect_web_page",
+          "evidence_id": "ev_75b9a8b451937836ed5df41e116be7ae9dea76b114ccc96be3782755054488a0",
+          "at_ms": 11545.846053000001
+        },
+        {
+          "kind": "evidence",
+          "step": "select-win6",
+          "operation": "capture_web_screenshot",
+          "evidence_id": "ev_b826e6d59c9c2e6a3536dd105259a9273a1f11adae1edc0bbbef2a6884fbb03b",
+          "at_ms": 12260.359687
+        },
+        {
+          "kind": "evidence",
+          "step": "select-win6",
+          "operation": "inspect_web_page",
+          "evidence_id": "ev_c9a04bb8cd025ba74215282f2bfe8c35b4ea82abf1abf0f936010b7727a4a0e8",
+          "at_ms": 12624.706438000001
+        },
+        {
+          "kind": "evidence",
+          "step": "selected-win6",
+          "operation": "capture_web_screenshot",
+          "evidence_id": "ev_aad4e61a672ee79aed468ed2c9091a2be20cf0d112de3ab409d66ade844e0996",
+          "at_ms": 13821.893385
+        },
+        {
+          "kind": "evidence",
+          "step": "selected-win6",
+          "operation": "inspect_web_page",
+          "evidence_id": "ev_cd907fb81805085597cbc5d55f9cc848576c68ba005f7ae14a95145e1b84dea9",
+          "at_ms": 14163.595175999999
+        }
+      ],
+      "failures": [],
+      "capture_scope": "partial; case bindings are authoritative, scenario recording is not case closure"
+    },
+    {
+      "scenario_id": "normal-roster-reconciled-v3",
+      "observation_mode": "normal-demo",
+      "duration_ms": 36850.184807,
+      "frame_count": 256,
+      "recording_sha256": "3ca7592f6daf4dda40b3974080329ea5711352053f02ea2b0694dccd9710c0b6",
+      "recording_path": "../../research/evidence/craps/normal-roster-reconciled-v3/recording.json",
+      "precise_v8_coverage": false,
+      "reduced_motion": "no-preference",
+      "actions": [
+        {
+          "kind": "companion-screenshot",
+          "step": "initial",
+          "at_ms": 3408.620665999999
+        },
+        {
+          "kind": "wait_for",
+          "id": "scene-loaded",
+          "at_ms": 6187.535035999999
+        },
+        {
+          "kind": "companion-screenshot",
+          "step": "scene-loaded",
+          "at_ms": 10524.372461
+        },
+        {
+          "kind": "hover",
+          "id": "table-hover",
+          "at_ms": 10611.571065999999
+        },
+        {
+          "kind": "wait_state",
+          "id": "table-ready",
+          "at_ms": 12016.256301
+        },
+        {
+          "kind": "companion-screenshot",
+          "step": "table-ready",
+          "at_ms": 13662.719521999998
+        },
+        {
+          "kind": "click",
+          "id": "menu",
+          "at_ms": 13711.221219999998
+        },
+        {
+          "kind": "companion-screenshot",
+          "step": "menu",
+          "at_ms": 14911.887970999998
+        },
+        {
+          "kind": "click",
+          "id": "comeout-working",
+          "at_ms": 14963.139471
+        },
+        {
+          "kind": "companion-screenshot",
+          "step": "comeout-working",
+          "at_ms": 15991.917252000001
+        },
+        {
+          "kind": "click",
+          "id": "menu-close",
+          "at_ms": 16035.277447999999
+        },
+        {
+          "kind": "companion-screenshot",
+          "step": "menu-close",
+          "at_ms": 17000.996047
+        },
+        {
+          "kind": "hover",
+          "id": "win.4-hover",
+          "at_ms": 17040.556217999998
+        },
+        {
+          "kind": "canvas",
+          "id": "win.4-place",
+          "at_ms": 20592.756566999997,
+          "target_id": "craps.win.4",
+          "network_target": "Win4"
+        },
+        {
+          "kind": "failure",
+          "at_ms": 30855.985966,
+          "failure": "Retained in private recording; intended action does not close coverage"
+        },
+        {
+          "kind": "evidence",
+          "step": "failure",
+          "operation": "capture_web_screenshot",
+          "evidence_id": "ev_65938ebc55f6b5676e9bbc072d2fd75e5027c084abf2209b66c16ed5138a57eb",
+          "at_ms": 34993.550669
+        },
+        {
+          "kind": "evidence",
+          "step": "failure",
+          "operation": "inspect_web_page",
+          "evidence_id": "ev_1097344d20c88f1a33c92fc4e619cf1c77c41ae4ff89bb1b4bf3ddba341b609a",
+          "at_ms": 36836.203004999996
+        }
+      ],
+      "failures": [
+        {
+          "id": null,
+          "detail": "Private failure retained; no intended-case closure"
+        }
+      ],
+      "capture_scope": "Partial; ledger case bindings are authoritative, recording alone is not case closure"
+    },
+    {
+      "scenario_id": "normal-roster-reconciled-v4",
+      "observation_mode": "normal-demo",
+      "duration_ms": 44005.718907,
+      "frame_count": 250,
+      "recording_sha256": "74b42ea302a1c353a29b3da8c915daff410ba7c931f782ce7552c6a054302591",
+      "recording_path": "../../research/evidence/craps/normal-roster-reconciled-v4/recording.json",
+      "precise_v8_coverage": false,
+      "reduced_motion": "no-preference",
+      "actions": [
+        {
+          "kind": "companion-screenshot",
+          "step": "initial",
+          "at_ms": 4179.551479
+        },
+        {
+          "kind": "wait_for",
+          "id": "scene-loaded",
+          "at_ms": 6274.350926000001
+        },
+        {
+          "kind": "companion-screenshot",
+          "step": "scene-loaded",
+          "at_ms": 8022.576526999999
+        },
+        {
+          "kind": "hover",
+          "id": "table-hover",
+          "at_ms": 8117.14309
+        },
+        {
+          "kind": "wait_state",
+          "id": "table-ready",
+          "at_ms": 8812.025031
+        },
+        {
+          "kind": "companion-screenshot",
+          "step": "table-ready",
+          "at_ms": 11261.678284
+        },
+        {
+          "kind": "click",
+          "id": "menu",
+          "at_ms": 11369.139463000001
+        },
+        {
+          "kind": "companion-screenshot",
+          "step": "menu",
+          "at_ms": 13102.610719999999
+        },
+        {
+          "kind": "click",
+          "id": "comeout-working",
+          "at_ms": 13159.608845
+        },
+        {
+          "kind": "companion-screenshot",
+          "step": "comeout-working",
+          "at_ms": 14795.066135
+        },
+        {
+          "kind": "click",
+          "id": "menu-close",
+          "at_ms": 14865.781627000002
+        },
+        {
+          "kind": "companion-screenshot",
+          "step": "menu-close",
+          "at_ms": 16424.410815000003
+        },
+        {
+          "kind": "hover",
+          "id": "win.4-hover",
+          "at_ms": 16510.965328
+        },
+        {
+          "kind": "companion-screenshot",
+          "step": "win.4-hover",
+          "at_ms": 21916.407576000005
+        },
+        {
+          "kind": "canvas",
+          "id": "win.4-place",
+          "at_ms": 21994.58247,
+          "target_id": "craps.win.4",
+          "network_target": "Win4",
+          "bet_receipt": {
+            "target": "Win4",
+            "amount": 0.5,
+            "received_at": "2026-10-12T20:37:01.725Z",
+            "network_index": 25
+          },
+          "observed_total_delta": 0.5
+        },
+        {
+          "kind": "companion-screenshot",
+          "step": "win.4-place",
+          "at_ms": 23475.774687000005
+        },
+        {
+          "kind": "hover",
+          "id": "win.5-hover",
+          "at_ms": 23599.448137
+        },
+        {
+          "kind": "canvas",
+          "id": "win.5-place",
+          "at_ms": 24061.603012,
+          "target_id": "craps.win.5",
+          "network_target": "Win5",
+          "bet_receipt": {
+            "target": "Win5",
+            "amount": 0.5,
+            "received_at": "2026-10-12T20:37:03.766Z",
+            "network_index": 30
+          },
+          "observed_total_delta": 0.5
+        },
+        {
+          "kind": "companion-screenshot",
+          "step": "win.5-place",
+          "at_ms": 25609.326915000005
+        },
+        {
+          "kind": "wait_state",
+          "id": "book-rea-anchor",
+          "at_ms": 25655.176671
+        },
+        {
+          "kind": "evidence",
+          "step": "book-rea-anchor",
+          "operation": "capture_web_screenshot",
+          "evidence_id": "ev_a8193f7a97d47203e92c394440b7778f46b9841edbc2c6f3fb7836749ea70b18",
+          "at_ms": 27829.601943
+        },
+        {
+          "kind": "evidence",
+          "step": "book-rea-anchor",
+          "operation": "inspect_web_page",
+          "evidence_id": "ev_b7f1b31bdc490bb81a5c364633f2386297a6bc61b1fb57c4846c5ba4fef32bf6",
+          "at_ms": 30139.745764
+        },
+        {
+          "kind": "roll",
+          "id": "submit",
+          "at_ms": 30266.238745000002
+        },
+        {
+          "kind": "companion-screenshot",
+          "step": "submit",
+          "at_ms": 32859.14132
+        },
+        {
+          "kind": "wait_state",
+          "id": "fresh-result",
+          "at_ms": 32976.442056
+        },
+        {
+          "kind": "companion-screenshot",
+          "step": "fresh-result",
+          "at_ms": 36188.079135
+        },
+        {
+          "kind": "wait_state",
+          "id": "betting-restored",
+          "at_ms": 36359.204155
+        },
+        {
+          "kind": "companion-screenshot",
+          "step": "betting-restored",
+          "at_ms": 40556.717943
+        },
+        {
+          "kind": "wait_state",
+          "id": "final-rea-anchor",
+          "at_ms": 40662.825623000004
+        },
+        {
+          "kind": "evidence",
+          "step": "final-rea-anchor",
+          "operation": "capture_web_screenshot",
+          "evidence_id": "ev_baf3b2d6eb217b9259293163b9619549d859f11ab56b74e2f90f18cbe637da6d",
+          "at_ms": 43364.069525
+        },
+        {
+          "kind": "evidence",
+          "step": "final-rea-anchor",
+          "operation": "inspect_web_page",
+          "evidence_id": "ev_c4003b0ffad7ce3c63699c3bfd3e21d1e7378b413fe59cb362ce330e610f993c",
+          "at_ms": 43989.502844
+        }
+      ],
+      "failures": [],
+      "capture_scope": "Partial; ledger case bindings are authoritative, recording alone is not case closure"
+    },
+    {
+      "scenario_id": "normal-roster-reconciled-v5",
+      "observation_mode": "normal-demo",
+      "duration_ms": 41806.653412,
+      "frame_count": 243,
+      "recording_sha256": "4f0c92239b36927bd54b6677c6889a39bbf54f134dc69e615d9d350da4da2443",
+      "recording_path": "../../research/evidence/craps/normal-roster-reconciled-v5/recording.json",
+      "precise_v8_coverage": false,
+      "reduced_motion": "no-preference",
+      "actions": [
+        {
+          "kind": "companion-screenshot",
+          "step": "initial",
+          "at_ms": 4364.540826000002
+        },
+        {
+          "kind": "wait_for",
+          "id": "scene-loaded",
+          "at_ms": 9600.346314
+        },
+        {
+          "kind": "companion-screenshot",
+          "step": "scene-loaded",
+          "at_ms": 15067.155642
+        },
+        {
+          "kind": "hover",
+          "id": "table-hover",
+          "at_ms": 15490.035990000002
+        },
+        {
+          "kind": "wait_state",
+          "id": "table-ready",
+          "at_ms": 17039.690878
+        },
+        {
+          "kind": "companion-screenshot",
+          "step": "table-ready",
+          "at_ms": 19431.875031000003
+        },
+        {
+          "kind": "hover",
+          "id": "win.4-hover",
+          "at_ms": 19537.998374000003
+        },
+        {
+          "kind": "companion-screenshot",
+          "step": "win.4-hover",
+          "at_ms": 26012.352025
+        },
+        {
+          "kind": "canvas",
+          "id": "win.4-place",
+          "at_ms": 26261.686888000004,
+          "target_id": "craps.win.4",
+          "network_target": "Win4"
+        },
+        {
+          "kind": "failure",
+          "at_ms": 37455.47866,
+          "failure": "Retained in private recording; intended action does not close coverage"
+        },
+        {
+          "kind": "evidence",
+          "step": "failure",
+          "operation": "capture_web_screenshot",
+          "evidence_id": "ev_9661fc2f4c946b1ee87877c91fa88fe6b3136d1a896205759783b77f04d721dc",
+          "at_ms": 40237.502985
+        },
+        {
+          "kind": "evidence",
+          "step": "failure",
+          "operation": "inspect_web_page",
+          "evidence_id": "ev_b044210e8acf93e4e9e2f8ee688688f1f481df6a6f06075bf805c3136e469dde",
+          "at_ms": 41760.638754
+        }
+      ],
+      "failures": [
+        {
+          "id": null,
+          "detail": "Private failure retained; no intended-case closure"
+        }
+      ],
+      "capture_scope": "Partial; ledger case bindings are authoritative, recording alone is not case closure"
+    },
+    {
+      "scenario_id": "normal-roster-reconciled-v6",
+      "observation_mode": "normal-demo",
+      "duration_ms": 9838.772029,
+      "frame_count": 162,
+      "recording_sha256": "2bb9142e2a42311573c3027e4de869ec492d9c5fcaee7d05767a9c7ae54858c8",
+      "recording_path": "../../research/evidence/craps/normal-roster-reconciled-v6/recording.json",
+      "precise_v8_coverage": false,
+      "reduced_motion": "no-preference",
+      "actions": [
+        {
+          "kind": "companion-screenshot",
+          "step": "initial",
+          "at_ms": 233.17668300000014
+        },
+        {
+          "kind": "wait_for",
+          "id": "scene-loaded",
+          "at_ms": 351.1050739999996
+        },
+        {
+          "kind": "companion-screenshot",
+          "step": "scene-loaded",
+          "at_ms": 1368.89478
+        },
+        {
+          "kind": "hover",
+          "id": "table-hover",
+          "at_ms": 1390.4502310000003
+        },
+        {
+          "kind": "wait_state",
+          "id": "table-ready",
+          "at_ms": 1926.5406040000003
+        },
+        {
+          "kind": "companion-screenshot",
+          "step": "table-ready",
+          "at_ms": 4610.867591
+        },
+        {
+          "kind": "click",
+          "id": "menu",
+          "at_ms": 4625.662920000001
+        },
+        {
+          "kind": "companion-screenshot",
+          "step": "menu",
+          "at_ms": 4905.371023
+        },
+        {
+          "kind": "click",
+          "id": "comeout-working",
+          "at_ms": 4930.387966
+        },
+        {
+          "kind": "companion-screenshot",
+          "step": "comeout-working",
+          "at_ms": 5254.727756
+        },
+        {
+          "kind": "click",
+          "id": "menu-close",
+          "at_ms": 5267.700410000001
+        },
+        {
+          "kind": "companion-screenshot",
+          "step": "menu-close",
+          "at_ms": 5458.876700000001
+        },
+        {
+          "kind": "hover",
+          "id": "win.4-hover",
+          "at_ms": 5469.023232000001
+        },
+        {
+          "kind": "companion-screenshot",
+          "step": "win.4-hover",
+          "at_ms": 9131.968011
+        },
+        {
+          "kind": "canvas",
+          "id": "win.4-place",
+          "at_ms": 9143.695864000001,
+          "target_id": "craps.win.4",
+          "network_target": "Win4"
+        },
+        {
+          "kind": "failure",
+          "at_ms": 9143.764927,
+          "failure": "Retained in private recording; intended action does not close coverage"
+        },
+        {
+          "kind": "evidence",
+          "step": "failure",
+          "operation": "capture_web_screenshot",
+          "evidence_id": "ev_d81a8ca044910de41ee9889363fad8aaaeb4fc351b186d180e7966a67570a0bf",
+          "at_ms": 9389.502908
+        },
+        {
+          "kind": "evidence",
+          "step": "failure",
+          "operation": "inspect_web_page",
+          "evidence_id": "ev_80ab7f5593c306089a2a895254f6b9ae75460979e6d1d078513f3f193c38d674",
+          "at_ms": 9835.151178
+        }
+      ],
+      "failures": [
+        {
+          "id": null,
+          "detail": "Private failure retained; no intended-case closure"
+        }
+      ],
+      "capture_scope": "Partial; ledger case bindings are authoritative, recording alone is not case closure"
+    },
+    {
+      "scenario_id": "normal-roster-reconciled-v7",
+      "observation_mode": "normal-demo",
+      "duration_ms": 54400.558263,
+      "frame_count": 911,
+      "recording_sha256": "43321d5e9b8b67eec062b559c4c7e695e38cc4452a217c014b4a45208570f473",
+      "recording_path": "../../research/evidence/craps/normal-roster-reconciled-v7/recording.json",
+      "precise_v8_coverage": false,
+      "reduced_motion": "no-preference",
+      "actions": [
+        {
+          "kind": "companion-screenshot",
+          "step": "initial",
+          "at_ms": 224.4340769999999
+        },
+        {
+          "kind": "wait_for",
+          "id": "scene-loaded",
+          "at_ms": 253.5301440000003
+        },
+        {
+          "kind": "companion-screenshot",
+          "step": "scene-loaded",
+          "at_ms": 447.4520390000007
+        },
+        {
+          "kind": "hover",
+          "id": "table-hover",
+          "at_ms": 485.4091560000006
+        },
+        {
+          "kind": "wait_state",
+          "id": "table-ready",
+          "at_ms": 1004.832872
+        },
+        {
+          "kind": "companion-screenshot",
+          "step": "table-ready",
+          "at_ms": 4076.030132000001
+        },
+        {
+          "kind": "click",
+          "id": "menu",
+          "at_ms": 4106.405274
+        },
+        {
+          "kind": "companion-screenshot",
+          "step": "menu",
+          "at_ms": 4355.451199
+        },
+        {
+          "kind": "click",
+          "id": "comeout-working",
+          "at_ms": 4381.039740000001
+        },
+        {
+          "kind": "companion-screenshot",
+          "step": "comeout-working",
+          "at_ms": 4835.854742
+        },
+        {
+          "kind": "click",
+          "id": "menu-close",
+          "at_ms": 4849.22764
+        },
+        {
+          "kind": "companion-screenshot",
+          "step": "menu-close",
+          "at_ms": 5121.395852000001
+        },
+        {
+          "kind": "hover",
+          "id": "win.4-hover",
+          "at_ms": 5544.858645000001
+        },
+        {
+          "kind": "companion-screenshot",
+          "step": "win.4-hover",
+          "at_ms": 9273.762579000002
+        },
+        {
+          "kind": "canvas",
+          "id": "win.4-place",
+          "at_ms": 9331.495643999999,
+          "target_id": "craps.win.4",
+          "network_target": "Win4",
+          "bet_receipt": {
+            "target": "Win4",
+            "amount": 0.5,
+            "received_at": "2026-10-12T20:50:47.271Z",
+            "network_index": 22
+          },
+          "observed_total_delta": 0.5
+        },
+        {
+          "kind": "companion-screenshot",
+          "step": "win.4-place",
+          "at_ms": 10448.746649
+        },
+        {
+          "kind": "hover",
+          "id": "win.5-hover",
+          "at_ms": 10507.865036
+        },
+        {
+          "kind": "canvas",
+          "id": "win.5-place",
+          "at_ms": 10817.767946,
+          "target_id": "craps.win.5",
+          "network_target": "Win5",
+          "bet_receipt": {
+            "target": "Win5",
+            "amount": 0.5,
+            "received_at": "2026-10-12T20:50:48.750Z",
+            "network_index": 25
+          },
+          "observed_total_delta": 0.5
+        },
+        {
+          "kind": "companion-screenshot",
+          "step": "win.5-place",
+          "at_ms": 11926.562833
+        },
+        {
+          "kind": "hover",
+          "id": "win.6-hover",
+          "at_ms": 11956.029903999999
+        },
+        {
+          "kind": "canvas",
+          "id": "win.6-place",
+          "at_ms": 12239.637152000003,
+          "target_id": "craps.win.6",
+          "network_target": "Win6",
+          "bet_receipt": {
+            "target": "Win6",
+            "amount": 0.5,
+            "received_at": "2026-10-12T20:50:50.154Z",
+            "network_index": 28
+          },
+          "observed_total_delta": 0.5
+        },
+        {
+          "kind": "companion-screenshot",
+          "step": "win.6-place",
+          "at_ms": 13325.048692
+        },
+        {
+          "kind": "hover",
+          "id": "win.8-hover",
+          "at_ms": 13366.542116
+        },
+        {
+          "kind": "canvas",
+          "id": "win.8-place",
+          "at_ms": 13662.479199000001,
+          "target_id": "craps.win.8",
+          "network_target": "Win8",
+          "bet_receipt": {
+            "target": "Win8",
+            "amount": 0.5,
+            "received_at": "2026-10-12T20:50:51.582Z",
+            "network_index": 33
+          },
+          "observed_total_delta": 0.5
+        },
+        {
+          "kind": "companion-screenshot",
+          "step": "win.8-place",
+          "at_ms": 14740.528864
+        },
+        {
+          "kind": "hover",
+          "id": "win.9-hover",
+          "at_ms": 14777.872747000001
+        },
+        {
+          "kind": "canvas",
+          "id": "win.9-place",
+          "at_ms": 15078.975311000002,
+          "target_id": "craps.win.9",
+          "network_target": "Win9",
+          "bet_receipt": {
+            "target": "Win9",
+            "amount": 0.5,
+            "received_at": "2026-10-12T20:50:52.991Z",
+            "network_index": 38
+          },
+          "observed_total_delta": 0.5
+        },
+        {
+          "kind": "companion-screenshot",
+          "step": "win.9-place",
+          "at_ms": 16155.470726
+        },
+        {
+          "kind": "hover",
+          "id": "win.10-hover",
+          "at_ms": 16194.536441
+        },
+        {
+          "kind": "canvas",
+          "id": "win.10-place",
+          "at_ms": 16494.164451,
+          "target_id": "craps.win.10",
+          "network_target": "Win10",
+          "bet_receipt": {
+            "target": "Win10",
+            "amount": 0.5,
+            "received_at": "2026-10-12T20:50:54.418Z",
+            "network_index": 41
+          },
+          "observed_total_delta": 0.5
+        },
+        {
+          "kind": "companion-screenshot",
+          "step": "win.10-place",
+          "at_ms": 17580.785197
+        },
+        {
+          "kind": "hover",
+          "id": "lose.4-hover",
+          "at_ms": 17633.446316
+        },
+        {
+          "kind": "canvas",
+          "id": "lose.4-place",
+          "at_ms": 17916.083173000003,
+          "target_id": "craps.lose.4",
+          "network_target": "Lose4",
+          "bet_receipt": {
+            "target": "Lose4",
+            "amount": 0.5,
+            "received_at": "2026-10-12T20:50:55.829Z",
+            "network_index": 44
+          },
+          "observed_total_delta": 0.5
+        },
+        {
+          "kind": "companion-screenshot",
+          "step": "lose.4-place",
+          "at_ms": 18971.741042
+        },
+        {
+          "kind": "hover",
+          "id": "lose.5-hover",
+          "at_ms": 19009.306171
+        },
+        {
+          "kind": "canvas",
+          "id": "lose.5-place",
+          "at_ms": 19322.988297,
+          "target_id": "craps.lose.5",
+          "network_target": "Lose5",
+          "bet_receipt": {
+            "target": "Lose5",
+            "amount": 0.5,
+            "received_at": "2026-10-12T20:50:57.250Z",
+            "network_index": 49
+          },
+          "observed_total_delta": 0.5
+        },
+        {
+          "kind": "companion-screenshot",
+          "step": "lose.5-place",
+          "at_ms": 20429.581319
+        },
+        {
+          "kind": "hover",
+          "id": "lose.6-hover",
+          "at_ms": 20458.145129
+        },
+        {
+          "kind": "canvas",
+          "id": "lose.6-place",
+          "at_ms": 20762.542254,
+          "target_id": "craps.lose.6",
+          "network_target": "Lose6",
+          "bet_receipt": {
+            "target": "Lose6",
+            "amount": 0.5,
+            "received_at": "2026-10-12T20:50:58.691Z",
+            "network_index": 52
+          },
+          "observed_total_delta": 0.5
+        },
+        {
+          "kind": "companion-screenshot",
+          "step": "lose.6-place",
+          "at_ms": 21862.293283000003
+        },
+        {
+          "kind": "hover",
+          "id": "lose.8-hover",
+          "at_ms": 21922.86276
+        },
+        {
+          "kind": "canvas",
+          "id": "lose.8-place",
+          "at_ms": 22235.067150000003,
+          "target_id": "craps.lose.8",
+          "network_target": "Lose8",
+          "bet_receipt": {
+            "target": "Lose8",
+            "amount": 0.5,
+            "received_at": "2026-10-12T20:51:00.164Z",
+            "network_index": 55
+          },
+          "observed_total_delta": 0.5
+        },
+        {
+          "kind": "companion-screenshot",
+          "step": "lose.8-place",
+          "at_ms": 23335.428012
+        },
+        {
+          "kind": "hover",
+          "id": "lose.9-hover",
+          "at_ms": 23373.934810000002
+        },
+        {
+          "kind": "canvas",
+          "id": "lose.9-place",
+          "at_ms": 23681.289804,
+          "target_id": "craps.lose.9",
+          "network_target": "Lose9",
+          "bet_receipt": {
+            "target": "Lose9",
+            "amount": 0.5,
+            "received_at": "2026-10-12T20:51:01.608Z",
+            "network_index": 60
+          },
+          "observed_total_delta": 0.5
+        },
+        {
+          "kind": "companion-screenshot",
+          "step": "lose.9-place",
+          "at_ms": 24743.187106
+        },
+        {
+          "kind": "hover",
+          "id": "lose.10-hover",
+          "at_ms": 24780.034595
+        },
+        {
+          "kind": "canvas",
+          "id": "lose.10-place",
+          "at_ms": 25062.689219,
+          "target_id": "craps.lose.10",
+          "network_target": "Lose10",
+          "bet_receipt": {
+            "target": "Lose10",
+            "amount": 0.5,
+            "received_at": "2026-10-12T20:51:02.978Z",
+            "network_index": 63
+          },
+          "observed_total_delta": 0.5
+        },
+        {
+          "kind": "companion-screenshot",
+          "step": "lose.10-place",
+          "at_ms": 26120.759263
+        },
+        {
+          "kind": "hover",
+          "id": "hardway.4-hover",
+          "at_ms": 26155.579019
+        },
+        {
+          "kind": "canvas",
+          "id": "hardway.4-place",
+          "at_ms": 26440.632018,
+          "target_id": "craps.hardway.4",
+          "network_target": "Hard4",
+          "bet_receipt": {
+            "target": "Hard4",
+            "amount": 0.5,
+            "received_at": "2026-10-12T20:51:04.358Z",
+            "network_index": 66
+          },
+          "observed_total_delta": 0.5
+        },
+        {
+          "kind": "companion-screenshot",
+          "step": "hardway.4-place",
+          "at_ms": 27526.435793
+        },
+        {
+          "kind": "hover",
+          "id": "hardway.6-hover",
+          "at_ms": 27561.704249000002
+        },
+        {
+          "kind": "canvas",
+          "id": "hardway.6-place",
+          "at_ms": 27854.850101,
+          "target_id": "craps.hardway.6",
+          "network_target": "Hard6",
+          "bet_receipt": {
+            "target": "Hard6",
+            "amount": 0.5,
+            "received_at": "2026-10-12T20:51:05.780Z",
+            "network_index": 69
+          },
+          "observed_total_delta": 0.5
+        },
+        {
+          "kind": "companion-screenshot",
+          "step": "hardway.6-place",
+          "at_ms": 28947.294595
+        },
+        {
+          "kind": "hover",
+          "id": "hardway.8-hover",
+          "at_ms": 29014.34796
+        },
+        {
+          "kind": "canvas",
+          "id": "hardway.8-place",
+          "at_ms": 29301.847964,
+          "target_id": "craps.hardway.8",
+          "network_target": "Hard8",
+          "bet_receipt": {
+            "target": "Hard8",
+            "amount": 0.5,
+            "received_at": "2026-10-12T20:51:07.220Z",
+            "network_index": 74
+          },
+          "observed_total_delta": 0.5
+        },
+        {
+          "kind": "companion-screenshot",
+          "step": "hardway.8-place",
+          "at_ms": 30392.423456000004
+        },
+        {
+          "kind": "hover",
+          "id": "hardway.10-hover",
+          "at_ms": 30423.64202
+        },
+        {
+          "kind": "canvas",
+          "id": "hardway.10-place",
+          "at_ms": 30723.291599000004,
+          "target_id": "craps.hardway.10",
+          "network_target": "Hard10",
+          "bet_receipt": {
+            "target": "Hard10",
+            "amount": 0.5,
+            "received_at": "2026-10-12T20:51:08.635Z",
+            "network_index": 77
+          },
+          "observed_total_delta": 0.5
+        },
+        {
+          "kind": "companion-screenshot",
+          "step": "hardway.10-place",
+          "at_ms": 31773.784757
+        },
+        {
+          "kind": "hover",
+          "id": "pass-hover",
+          "at_ms": 31807.346778,
+          "condition_phase": "off"
+        },
+        {
+          "kind": "canvas",
+          "id": "pass-place",
+          "at_ms": 32093.823243,
+          "target_id": "craps.pass",
+          "network_target": "PassLine",
+          "bet_receipt": {
+            "target": "PassLine",
+            "amount": 0.5,
+            "received_at": "2026-10-12T20:51:10.009Z",
+            "network_index": 80
+          },
+          "observed_total_delta": 0.5,
+          "condition_phase": "off"
+        },
+        {
+          "kind": "companion-screenshot",
+          "step": "pass-place",
+          "at_ms": 33176.126064000004
+        },
+        {
+          "kind": "hover",
+          "id": "dont-pass-hover",
+          "at_ms": 33223.047598000005,
+          "condition_phase": "off"
+        },
+        {
+          "kind": "canvas",
+          "id": "dont-pass-place",
+          "at_ms": 33519.453395000004,
+          "target_id": "craps.dont-pass",
+          "network_target": "DontPass",
+          "bet_receipt": {
+            "target": "DontPass",
+            "amount": 0.5,
+            "received_at": "2026-10-12T20:51:11.432Z",
+            "network_index": 85
+          },
+          "observed_total_delta": 0.5,
+          "condition_phase": "off"
+        },
+        {
+          "kind": "companion-screenshot",
+          "step": "dont-pass-place",
+          "at_ms": 34588.855964
+        },
+        {
+          "kind": "scenario-phase-skip",
+          "id": "come-hover",
+          "at_ms": 34609.102584,
+          "condition_phase": "on"
+        },
+        {
+          "kind": "scenario-phase-skip",
+          "id": "come-place",
+          "at_ms": 34644.416673,
+          "target_id": "craps.come",
+          "network_target": "Come",
+          "condition_phase": "on"
+        },
+        {
+          "kind": "scenario-phase-skip",
+          "id": "dont-come-hover",
+          "at_ms": 34680.528933,
+          "condition_phase": "on"
+        },
+        {
+          "kind": "scenario-phase-skip",
+          "id": "dont-come-place",
+          "at_ms": 34714.831288,
+          "target_id": "craps.dont-come",
+          "network_target": "DontCome",
+          "condition_phase": "on"
+        },
+        {
+          "kind": "hover",
+          "id": "field-hover",
+          "at_ms": 34757.291296
+        },
+        {
+          "kind": "canvas",
+          "id": "field-place",
+          "at_ms": 35040.433564,
+          "target_id": "craps.field",
+          "network_target": "Field",
+          "bet_receipt": {
+            "target": "Field",
+            "amount": 0.5,
+            "received_at": "2026-10-12T20:51:12.968Z",
+            "network_index": 88
+          },
+          "observed_total_delta": 0.5
+        },
+        {
+          "kind": "companion-screenshot",
+          "step": "field-place",
+          "at_ms": 36134.880958
+        },
+        {
+          "kind": "hover",
+          "id": "seven-hover",
+          "at_ms": 36166.00091
+        },
+        {
+          "kind": "canvas",
+          "id": "seven-place",
+          "at_ms": 36465.287887,
+          "target_id": "craps.seven",
+          "network_target": "Seven",
+          "bet_receipt": {
+            "target": "Seven",
+            "amount": 0.5,
+            "received_at": "2026-10-12T20:51:14.385Z",
+            "network_index": 91
+          },
+          "observed_total_delta": 0.5
+        },
+        {
+          "kind": "companion-screenshot",
+          "step": "seven-place",
+          "at_ms": 37550.099388
+        },
+        {
+          "kind": "hover",
+          "id": "craps-hover",
+          "at_ms": 37593.606615000004
+        },
+        {
+          "kind": "canvas",
+          "id": "craps-place",
+          "at_ms": 37898.359707,
+          "target_id": "craps.craps",
+          "network_target": "Craps",
+          "bet_receipt": {
+            "target": "Craps",
+            "amount": 0.5,
+            "received_at": "2026-10-12T20:51:15.826Z",
+            "network_index": 94
+          },
+          "observed_total_delta": 0.5
+        },
+        {
+          "kind": "companion-screenshot",
+          "step": "craps-place",
+          "at_ms": 38986.074917
+        },
+        {
+          "kind": "hover",
+          "id": "two-hover",
+          "at_ms": 39017.494563
+        },
+        {
+          "kind": "canvas",
+          "id": "two-place",
+          "at_ms": 39299.603344,
+          "target_id": "craps.two",
+          "network_target": "Crap2",
+          "bet_receipt": {
+            "target": "Crap2",
+            "amount": 0.5,
+            "received_at": "2026-10-12T20:51:17.218Z",
+            "network_index": 99
+          },
+          "observed_total_delta": 0.5
+        },
+        {
+          "kind": "companion-screenshot",
+          "step": "two-place",
+          "at_ms": 40380.493581
+        },
+        {
+          "kind": "hover",
+          "id": "three-hover",
+          "at_ms": 40426.084346
+        },
+        {
+          "kind": "canvas",
+          "id": "three-place",
+          "at_ms": 40730.170721,
+          "target_id": "craps.three",
+          "network_target": "Crap3",
+          "bet_receipt": {
+            "target": "Crap3",
+            "amount": 0.5,
+            "received_at": "2026-10-12T20:51:18.656Z",
+            "network_index": 102
+          },
+          "observed_total_delta": 0.5
+        },
+        {
+          "kind": "companion-screenshot",
+          "step": "three-place",
+          "at_ms": 41835.399945000005
+        },
+        {
+          "kind": "hover",
+          "id": "eleven-hover",
+          "at_ms": 41863.397077
+        },
+        {
+          "kind": "canvas",
+          "id": "eleven-place",
+          "at_ms": 42164.191189000005,
+          "target_id": "craps.eleven",
+          "network_target": "Eleven",
+          "bet_receipt": {
+            "target": "Eleven",
+            "amount": 0.5,
+            "received_at": "2026-10-12T20:51:20.081Z",
+            "network_index": 105
+          },
+          "observed_total_delta": 0.5
+        },
+        {
+          "kind": "companion-screenshot",
+          "step": "eleven-place",
+          "at_ms": 43246.744488000004
+        },
+        {
+          "kind": "hover",
+          "id": "twelve-hover",
+          "at_ms": 43282.529051
+        },
+        {
+          "kind": "canvas",
+          "id": "twelve-place",
+          "at_ms": 43565.89906,
+          "target_id": "craps.twelve",
+          "network_target": "Crap12",
+          "bet_receipt": {
+            "target": "Crap12",
+            "amount": 0.5,
+            "received_at": "2026-10-12T20:51:21.482Z",
+            "network_index": 112
+          },
+          "observed_total_delta": 0.5
+        },
+        {
+          "kind": "companion-screenshot",
+          "step": "twelve-place",
+          "at_ms": 44645.476337
+        },
+        {
+          "kind": "hover",
+          "id": "ce-hover",
+          "at_ms": 44679.594276
+        },
+        {
+          "kind": "canvas",
+          "id": "ce-place",
+          "at_ms": 44968.235658,
+          "target_id": "craps.ce",
+          "network_target": "CE",
+          "bet_receipt": {
+            "target": "CE",
+            "amount": 0.5,
+            "received_at": "2026-10-12T20:51:22.885Z",
+            "network_index": 115
+          },
+          "observed_total_delta": 0.5
+        },
+        {
+          "kind": "companion-screenshot",
+          "step": "ce-place",
+          "at_ms": 46046.021411
+        },
+        {
+          "kind": "wait_state",
+          "id": "book-rea-anchor",
+          "at_ms": 46056.864574
+        },
+        {
+          "kind": "evidence",
+          "step": "book-rea-anchor",
+          "operation": "capture_web_screenshot",
+          "evidence_id": "ev_67c10267d678fab1a983aaa31abe821c44eb84328141bd0386c65bdb46156d32",
+          "at_ms": 46431.878598
+        },
+        {
+          "kind": "evidence",
+          "step": "book-rea-anchor",
+          "operation": "inspect_web_page",
+          "evidence_id": "ev_6e44082381b30d036579744959490593658ec1d05d94dab26f45fc74001231a8",
+          "at_ms": 46889.073374
+        },
+        {
+          "kind": "roll",
+          "id": "submit",
+          "at_ms": 46902.844059
+        },
+        {
+          "kind": "companion-screenshot",
+          "step": "submit",
+          "at_ms": 47141.261544
+        },
+        {
+          "kind": "wait_state",
+          "id": "fresh-result",
+          "at_ms": 47148.42181
+        },
+        {
+          "kind": "companion-screenshot",
+          "step": "fresh-result",
+          "at_ms": 50851.607034
+        },
+        {
+          "kind": "wait_state",
+          "id": "betting-restored",
+          "at_ms": 50865.764021
+        },
+        {
+          "kind": "companion-screenshot",
+          "step": "betting-restored",
+          "at_ms": 53670.577883
+        },
+        {
+          "kind": "wait_state",
+          "id": "final-rea-anchor",
+          "at_ms": 53687.226221000004
+        },
+        {
+          "kind": "evidence",
+          "step": "final-rea-anchor",
+          "operation": "capture_web_screenshot",
+          "evidence_id": "ev_4aec7c9d1056e9df5b9fdfd02cdae868518c274eb0c4e090c5b302fd3335a79c",
+          "at_ms": 54078.730484
+        },
+        {
+          "kind": "evidence",
+          "step": "final-rea-anchor",
+          "operation": "inspect_web_page",
+          "evidence_id": "ev_329744692567368bce4e3b029e0df6ffe41298e5a17837b590924e455d3863c8",
+          "at_ms": 54396.667275
+        }
+      ],
+      "failures": [],
+      "capture_scope": "Partial; ledger case bindings are authoritative, recording alone is not case closure"
+    }
+  ],
+  "ordinary_gameplay_completed_rounds": 2,
+  "ordinary_gameplay_note": "Two fully reconciled public semantic projections, including restored controls/book. Other completed or partial raw rounds retain their narrower scopes; this is not a count of every raw roll.",
+  "ordinary_semantic_projections": [
+    "fixtures/ordinary-seven-loss-5.json",
+    "fixtures/ordinary-mixed-off-26-total-5.json"
+  ],
+  "failure_policy": "Failed, expired, wrong-target and uncompleted captures retained; never close intended cases"
+}

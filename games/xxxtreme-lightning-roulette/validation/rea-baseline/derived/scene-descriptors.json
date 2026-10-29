@@ -1,0 +1,5545 @@
+[
+ {
+  "file": "desktop.table.4c6ce9d3.babylon",
+  "sha256": "001b7e1be6d00565c4ea42a637bb32da90df4a2f9cb87d6d493dd5eb06edbc61",
+  "bytes": 1907927,
+  "shared_with_american_roulette": null,
+  "scene": {},
+  "cameras": [],
+  "lights": [],
+  "materials": [
+   {
+    "name": "rimin",
+    "customType": "BABYLON.StandardMaterial",
+    "ambient": [
+     1,
+     1,
+     1
+    ],
+    "diffuse": [
+     1,
+     1,
+     1
+    ],
+    "specular": [
+     0,
+     0,
+     0
+    ],
+    "emissive": [
+     1,
+     1,
+     1
+    ],
+    "specularPower": 25.6,
+    "diffuseTexture": {
+     "name": "rimin.jpg",
+     "level": 1,
+     "coordinatesIndex": 0,
+     "uScale": 1,
+     "vScale": -1,
+     "hasAlpha": false
+    },
+    "diffuseFresnelParameters": null,
+    "ambientTexture": null,
+    "opacityTexture": null,
+    "opacityFresnelParameters": null,
+    "reflectionTexture": null,
+    "reflectionFresnelParameters": null,
+    "emissiveTexture": {
+     "name": "rimin.jpg",
+     "level": 1,
+     "coordinatesIndex": 0,
+     "uScale": 1,
+     "vScale": -1,
+     "hasAlpha": false
+    },
+    "lightmapTexture": null,
+    "useLightmapAsShadowmap": false,
+    "emissiveFresnelParameters": null,
+    "specularTexture": null,
+    "bumpTexture": null,
+    "useSpecularOverAlpha": true,
+    "disableLighting": true,
+    "useEmissiveAsIllumination": false,
+    "linkEmissiveWithDiffuse": false,
+    "twoSidedLighting": false,
+    "useGlossinessFromSpecularMapAlpha": false,
+    "backFaceCulling": true,
+    "separateCullingPass": false,
+    "wireframe": false,
+    "alpha": 1,
+    "alphaMode": 2,
+    "maxSimultaneousLights": 4
+   },
+   {
+    "name": "table_base",
+    "customType": "BABYLON.StandardMaterial",
+    "ambient": [
+     1,
+     1,
+     1
+    ],
+    "diffuse": [
+     1,
+     1,
+     1
+    ],
+    "specular": [
+     0,
+     0,
+     0
+    ],
+    "emissive": [
+     1,
+     1,
+     1
+    ],
+    "specularPower": 25.6,
+    "diffuseTexture": {
+     "name": "base.jpg",
+     "level": 1,
+     "coordinatesIndex": 0,
+     "uScale": 1,
+     "vScale": -1,
+     "hasAlpha": false
+    },
+    "diffuseFresnelParameters": null,
+    "ambientTexture": null,
+    "opacityTexture": null,
+    "opacityFresnelParameters": null,
+    "reflectionTexture": null,
+    "reflectionFresnelParameters": null,
+    "emissiveTexture": {
+     "name": "base.jpg",
+     "level": 1,
+     "coordinatesIndex": 0,
+     "uScale": 1,
+     "vScale": -1,
+     "hasAlpha": false
+    },
+    "lightmapTexture": null,
+    "useLightmapAsShadowmap": false,
+    "emissiveFresnelParameters": null,
+    "specularTexture": null,
+    "bumpTexture": null,
+    "useSpecularOverAlpha": true,
+    "disableLighting": true,
+    "useEmissiveAsIllumination": false,
+    "linkEmissiveWithDiffuse": false,
+    "twoSidedLighting": false,
+    "useGlossinessFromSpecularMapAlpha": false,
+    "backFaceCulling": true,
+    "separateCullingPass": false,
+    "wireframe": false,
+    "alpha": 1,
+    "alphaMode": 2,
+    "maxSimultaneousLights": 4
+   },
+   {
+    "name": "table_cloth",
+    "customType": "BABYLON.StandardMaterial",
+    "ambient": [
+     1,
+     1,
+     1
+    ],
+    "diffuse": [
+     1,
+     1,
+     1
+    ],
+    "specular": [
+     0,
+     0,
+     0
+    ],
+    "emissive": [
+     1,
+     1,
+     1
+    ],
+    "specularPower": 25.6,
+    "diffuseTexture": {
+     "name": "cloth.jpg",
+     "level": 1,
+     "coordinatesIndex": 0,
+     "uScale": 1,
+     "vScale": -1,
+     "hasAlpha": false
+    },
+    "diffuseFresnelParameters": null,
+    "ambientTexture": null,
+    "opacityTexture": null,
+    "opacityFresnelParameters": null,
+    "reflectionTexture": null,
+    "reflectionFresnelParameters": null,
+    "emissiveTexture": {
+     "name": "cloth.jpg",
+     "level": 1,
+     "coordinatesIndex": 0,
+     "uScale": 1,
+     "vScale": -1,
+     "hasAlpha": false
+    },
+    "lightmapTexture": null,
+    "useLightmapAsShadowmap": false,
+    "emissiveFresnelParameters": null,
+    "specularTexture": null,
+    "bumpTexture": null,
+    "useSpecularOverAlpha": true,
+    "disableLighting": true,
+    "useEmissiveAsIllumination": false,
+    "linkEmissiveWithDiffuse": false,
+    "twoSidedLighting": false,
+    "useGlossinessFromSpecularMapAlpha": false,
+    "backFaceCulling": true,
+    "separateCullingPass": false,
+    "wireframe": false,
+    "alpha": 1,
+    "alphaMode": 2,
+    "maxSimultaneousLights": 4
+   },
+   {
+    "name": "table_logo",
+    "customType": "BABYLON.StandardMaterial",
+    "ambient": [
+     1,
+     1,
+     1
+    ],
+    "diffuse": [
+     1,
+     1,
+     1
+    ],
+    "specular": [
+     0,
+     0,
+     0
+    ],
+    "emissive": [
+     1,
+     1,
+     1
+    ],
+    "specularPower": 25.6,
+    "diffuseTexture": {
+     "name": "logo.webp",
+     "level": 1,
+     "coordinatesIndex": 0,
+     "uScale": 1,
+     "vScale": -1,
+     "hasAlpha": true
+    },
+    "diffuseFresnelParameters": null,
+    "ambientTexture": null,
+    "opacityTexture": null,
+    "opacityFresnelParameters": null,
+    "reflectionTexture": null,
+    "reflectionFresnelParameters": null,
+    "emissiveTexture": {
+     "name": "logo.webp",
+     "level": 1,
+     "coordinatesIndex": 0,
+     "uScale": 1,
+     "vScale": -1,
+     "hasAlpha": false
+    },
+    "lightmapTexture": null,
+    "useLightmapAsShadowmap": false,
+    "emissiveFresnelParameters": null,
+    "specularTexture": null,
+    "bumpTexture": null,
+    "useSpecularOverAlpha": true,
+    "disableLighting": true,
+    "useEmissiveAsIllumination": false,
+    "linkEmissiveWithDiffuse": false,
+    "twoSidedLighting": false,
+    "useGlossinessFromSpecularMapAlpha": false,
+    "backFaceCulling": true,
+    "separateCullingPass": false,
+    "wireframe": false,
+    "alpha": 1,
+    "alphaMode": 2,
+    "maxSimultaneousLights": 4,
+    "useAlphaFromDiffuseTexture": true
+   },
+   {
+    "name": "rimout",
+    "customType": "BABYLON.StandardMaterial",
+    "ambient": [
+     1,
+     1,
+     1
+    ],
+    "diffuse": [
+     1,
+     1,
+     1
+    ],
+    "specular": [
+     0,
+     0,
+     0
+    ],
+    "emissive": [
+     1,
+     1,
+     1
+    ],
+    "specularPower": 25.6,
+    "diffuseTexture": {
+     "name": "rimout.jpg",
+     "level": 1,
+     "coordinatesIndex": 0,
+     "uScale": 1,
+     "vScale": -1,
+     "hasAlpha": false
+    },
+    "diffuseFresnelParameters": null,
+    "ambientTexture": null,
+    "opacityTexture": null,
+    "opacityFresnelParameters": null,
+    "reflectionTexture": null,
+    "reflectionFresnelParameters": null,
+    "emissiveTexture": {
+     "name": "rimout.jpg",
+     "level": 1,
+     "coordinatesIndex": 0,
+     "uScale": 1,
+     "vScale": -1,
+     "hasAlpha": false
+    },
+    "lightmapTexture": null,
+    "useLightmapAsShadowmap": false,
+    "emissiveFresnelParameters": null,
+    "specularTexture": null,
+    "bumpTexture": null,
+    "useSpecularOverAlpha": true,
+    "disableLighting": true,
+    "useEmissiveAsIllumination": false,
+    "linkEmissiveWithDiffuse": false,
+    "twoSidedLighting": false,
+    "useGlossinessFromSpecularMapAlpha": false,
+    "backFaceCulling": true,
+    "separateCullingPass": false,
+    "wireframe": false,
+    "alpha": 1,
+    "alphaMode": 2,
+    "maxSimultaneousLights": 4
+   },
+   {
+    "name": "wheel",
+    "customType": "BABYLON.StandardMaterial",
+    "ambient": [
+     1,
+     1,
+     1
+    ],
+    "diffuse": [
+     1,
+     1,
+     1
+    ],
+    "specular": [
+     0,
+     0,
+     0
+    ],
+    "emissive": [
+     1,
+     1,
+     1
+    ],
+    "specularPower": 25.6,
+    "diffuseTexture": {
+     "name": "wheel.jpg",
+     "level": 1,
+     "coordinatesIndex": 0,
+     "uScale": 1,
+     "vScale": -1,
+     "hasAlpha": false
+    },
+    "diffuseFresnelParameters": null,
+    "ambientTexture": null,
+    "opacityTexture": null,
+    "opacityFresnelParameters": null,
+    "reflectionTexture": null,
+    "reflectionFresnelParameters": null,
+    "emissiveTexture": {
+     "name": "wheel.jpg",
+     "level": 1,
+     "coordinatesIndex": 0,
+     "uScale": 1,
+     "vScale": -1,
+     "hasAlpha": false
+    },
+    "lightmapTexture": null,
+    "useLightmapAsShadowmap": false,
+    "emissiveFresnelParameters": null,
+    "specularTexture": null,
+    "bumpTexture": null,
+    "useSpecularOverAlpha": true,
+    "disableLighting": true,
+    "useEmissiveAsIllumination": false,
+    "linkEmissiveWithDiffuse": false,
+    "twoSidedLighting": false,
+    "useGlossinessFromSpecularMapAlpha": false,
+    "backFaceCulling": true,
+    "separateCullingPass": false,
+    "wireframe": false,
+    "alpha": 1,
+    "alphaMode": 2,
+    "maxSimultaneousLights": 4
+   },
+   {
+    "name": "glow_wheel",
+    "customType": "BABYLON.StandardMaterial",
+    "ambient": [
+     1,
+     1,
+     1
+    ],
+    "diffuse": [
+     0.933333337,
+     0.08235294,
+     0
+    ],
+    "specular": [
+     0,
+     0,
+     0
+    ],
+    "emissive": [
+     0.933333337,
+     0.08235294,
+     0
+    ],
+    "specularPower": 25.6,
+    "diffuseTexture": null,
+    "diffuseFresnelParameters": null,
+    "ambientTexture": null,
+    "opacityTexture": {
+     "name": "x.jpg",
+     "level": 1,
+     "coordinatesIndex": 0,
+     "uScale": 1,
+     "vScale": -1,
+     "hasAlpha": true
+    },
+    "opacityFresnelParameters": null,
+    "reflectionTexture": null,
+    "reflectionFresnelParameters": null,
+    "emissiveTexture": null,
+    "lightmapTexture": null,
+    "useLightmapAsShadowmap": false,
+    "emissiveFresnelParameters": null,
+    "specularTexture": null,
+    "bumpTexture": null,
+    "useSpecularOverAlpha": true,
+    "disableLighting": true,
+    "useEmissiveAsIllumination": false,
+    "linkEmissiveWithDiffuse": false,
+    "twoSidedLighting": false,
+    "useGlossinessFromSpecularMapAlpha": false,
+    "backFaceCulling": true,
+    "separateCullingPass": false,
+    "wireframe": false,
+    "alpha": 1,
+    "alphaMode": 2,
+    "maxSimultaneousLights": 4
+   },
+   {
+    "name": "ball",
+    "customType": "BABYLON.PBRMetallicRoughnessMaterial",
+    "metallic": 0,
+    "roughness": 0.3,
+    "metallicRoughnessTexture": null,
+    "baseColor": [
+     0.5,
+     0.5,
+     0.5
+    ],
+    "baseTexture": null,
+    "disableLighting": false,
+    "invertNormalMapX": false,
+    "invertNormalMapY": false,
+    "normalTexture": null,
+    "emissive": [
+     0,
+     0,
+     0
+    ],
+    "emissiveTexture": null,
+    "occlusionStrength": 1,
+    "occlusionTexture": null,
+    "transparencyMode": 0,
+    "doubleSided": false,
+    "backFaceCulling": true,
+    "separateCullingPass": false,
+    "wireframe": false,
+    "alpha": 1,
+    "alphaMode": 2,
+    "maxSimultaneousLights": 4
+   },
+   {
+    "name": "numbers",
+    "customType": "BABYLON.StandardMaterial",
+    "ambient": [
+     1,
+     1,
+     1
+    ],
+    "diffuse": [
+     1,
+     1,
+     1
+    ],
+    "specular": [
+     0,
+     0,
+     0
+    ],
+    "emissive": [
+     1,
+     1,
+     1
+    ],
+    "specularPower": 25.6,
+    "diffuseTexture": {
+     "name": "numbers.jpg",
+     "level": 1,
+     "coordinatesIndex": 0,
+     "uScale": 1,
+     "vScale": -1,
+     "hasAlpha": false
+    },
+    "diffuseFresnelParameters": null,
+    "ambientTexture": null,
+    "opacityTexture": null,
+    "opacityFresnelParameters": null,
+    "reflectionTexture": null,
+    "reflectionFresnelParameters": null,
+    "emissiveTexture": {
+     "name": "numbers.jpg",
+     "level": 1,
+     "coordinatesIndex": 0,
+     "uScale": 1,
+     "vScale": -1,
+     "hasAlpha": false
+    },
+    "lightmapTexture": null,
+    "useLightmapAsShadowmap": false,
+    "emissiveFresnelParameters": null,
+    "specularTexture": null,
+    "bumpTexture": null,
+    "useSpecularOverAlpha": true,
+    "disableLighting": true,
+    "useEmissiveAsIllumination": false,
+    "linkEmissiveWithDiffuse": false,
+    "twoSidedLighting": false,
+    "useGlossinessFromSpecularMapAlpha": false,
+    "backFaceCulling": true,
+    "separateCullingPass": false,
+    "wireframe": false,
+    "alpha": 1,
+    "alphaMode": 2,
+    "maxSimultaneousLights": 4
+   },
+   {
+    "name": "top_wheel",
+    "customType": "BABYLON.PBRMetallicRoughnessMaterial",
+    "metallic": 0.42,
+    "roughness": 0.2,
+    "metallicRoughnessTexture": null,
+    "baseColor": [
+     1,
+     1,
+     1
+    ],
+    "baseTexture": {
+     "name": "top_wheel.jpg",
+     "level": 1,
+     "coordinatesIndex": 0,
+     "uScale": 1,
+     "vScale": -1,
+     "hasAlpha": false
+    },
+    "disableLighting": false,
+    "invertNormalMapX": false,
+    "invertNormalMapY": false,
+    "normalTexture": null,
+    "emissive": [
+     0,
+     0,
+     0
+    ],
+    "emissiveTexture": null,
+    "occlusionStrength": 1,
+    "occlusionTexture": null,
+    "transparencyMode": 0,
+    "doubleSided": true,
+    "backFaceCulling": false,
+    "separateCullingPass": false,
+    "wireframe": false,
+    "alpha": 1,
+    "alphaMode": 2,
+    "maxSimultaneousLights": 4
+   },
+   {
+    "name": "top_wheel_refl",
+    "customType": "BABYLON.PBRMetallicRoughnessMaterial",
+    "metallic": 0.42,
+    "roughness": 0.05,
+    "metallicRoughnessTexture": null,
+    "baseColor": [
+     1,
+     1,
+     1
+    ],
+    "baseTexture": {
+     "name": "top_wheel.jpg",
+     "level": 1,
+     "coordinatesIndex": 0,
+     "uScale": 1,
+     "vScale": -1,
+     "hasAlpha": false
+    },
+    "disableLighting": false,
+    "invertNormalMapX": false,
+    "invertNormalMapY": false,
+    "normalTexture": null,
+    "emissive": [
+     0,
+     0,
+     0
+    ],
+    "emissiveTexture": null,
+    "occlusionStrength": 1,
+    "occlusionTexture": null,
+    "transparencyMode": 0,
+    "doubleSided": true,
+    "backFaceCulling": false,
+    "separateCullingPass": false,
+    "wireframe": false,
+    "alpha": 1,
+    "alphaMode": 2,
+    "maxSimultaneousLights": 4
+   }
+  ],
+  "meshes": [
+   {
+    "name": "rimin",
+    "parentId": null,
+    "materialId": "2226d387-c1a2-43c7-b401-990bb3314fd3",
+    "position": [
+     0.0036,
+     0.0044,
+     0.0036
+    ],
+    "rotation": [
+     0,
+     0,
+     0
+    ],
+    "scaling": [
+     1,
+     1,
+     1
+    ],
+    "isVisible": true,
+    "isEnabled": true,
+    "instances": 0,
+    "vertices": 8871
+   },
+   {
+    "name": "base_L",
+    "parentId": null,
+    "materialId": "725691eb-30dc-4460-ab3e-1b3f0d5181d2",
+    "position": [
+     -0.0905,
+     0,
+     0.2063
+    ],
+    "rotation": [
+     0,
+     0,
+     0
+    ],
+    "scaling": [
+     1,
+     1,
+     1
+    ],
+    "isVisible": true,
+    "isEnabled": true,
+    "instances": 1,
+    "vertices": 506
+   },
+   {
+    "name": "base_L_mirror",
+    "parentId": null,
+    "materialId": "725691eb-30dc-4460-ab3e-1b3f0d5181d2",
+    "position": [
+     -0.0905,
+     -0.0046,
+     0.2063
+    ],
+    "rotation": [
+     0,
+     0,
+     0
+    ],
+    "scaling": [
+     1,
+     1,
+     1
+    ],
+    "isVisible": true,
+    "isEnabled": true,
+    "instances": 1,
+    "vertices": 42
+   },
+   {
+    "name": "cloth",
+    "parentId": null,
+    "materialId": "3ad03dfc-aaa7-4df6-8315-da3edda1d99e",
+    "position": [
+     -0.1441,
+     0.8393,
+     0.302
+    ],
+    "rotation": [
+     0,
+     0,
+     0
+    ],
+    "scaling": [
+     1,
+     1,
+     1
+    ],
+    "isVisible": true,
+    "isEnabled": true,
+    "instances": 0,
+    "vertices": 20
+   },
+   {
+    "name": "logo_table",
+    "parentId": null,
+    "materialId": "dd746b75-e743-475e-ad92-e9419df35210",
+    "position": [
+     -0.405760169,
+     0.843782961,
+     0.621171355
+    ],
+    "rotation": [
+     0,
+     0,
+     0
+    ],
+    "scaling": [
+     1,
+     1,
+     1
+    ],
+    "isVisible": true,
+    "isEnabled": true,
+    "instances": 0,
+    "vertices": 4
+   },
+   {
+    "name": "rimout",
+    "parentId": null,
+    "materialId": "6c800254-0ecd-4c81-bab8-677d638976fe",
+    "position": [
+     0.0039,
+     0,
+     0.0183
+    ],
+    "rotation": [
+     0,
+     0,
+     0
+    ],
+    "scaling": [
+     1,
+     1,
+     1
+    ],
+    "isVisible": true,
+    "isEnabled": true,
+    "instances": 0,
+    "vertices": 624
+   },
+   {
+    "name": "roulette-wheel",
+    "parentId": null,
+    "materialId": "18cee2be-ef28-4ce6-9493-63cc4178b67b",
+    "position": [
+     -0.8343635,
+     0.85831815,
+     0.06469543
+    ],
+    "rotation": [
+     0,
+     4.8e-07,
+     0
+    ],
+    "scaling": [
+     1,
+     1,
+     1
+    ],
+    "isVisible": true,
+    "isEnabled": true,
+    "instances": 0,
+    "vertices": 1765
+   },
+   {
+    "name": "X_001",
+    "parentId": "aec8e2d0-9eb0-42b8-86b2-a32d027cc56a",
+    "materialId": "18cee2be-ef28-4ce6-9493-63cc4178b67b",
+    "position": [
+     -0.00020157,
+     0.00046661,
+     0.00062194
+    ],
+    "rotation": [
+     -1.57079637,
+     -0.698132336,
+     0
+    ],
+    "scaling": [
+     0.121702127,
+     0.215713054,
+     0.121702127
+    ],
+    "isVisible": true,
+    "isEnabled": true,
+    "instances": 6,
+    "vertices": 135
+   },
+   {
+    "name": "glow_X001",
+    "parentId": "c2433db8-650b-41eb-9e12-cf90550aec6b",
+    "materialId": "001fe90c-6ff2-436e-be3e-044370751dd3",
+    "position": [
+     -0.01900482,
+     2.09979558,
+     0.01015686
+    ],
+    "rotation": [
+     0,
+     -3e-08,
+     0
+    ],
+    "scaling": [
+     8.216782,
+     4.63578749,
+     8.216782
+    ],
+    "isVisible": true,
+    "isEnabled": true,
+    "instances": 0,
+    "vertices": 4
+   },
+   {
+    "name": "glow_X002",
+    "parentId": "118f0901-1356-4628-a3f8-abc91e50d8e5",
+    "materialId": "001fe90c-6ff2-436e-be3e-044370751dd3",
+    "position": [
+     -0.03829163,
+     2.10020351,
+     0.01015747
+    ],
+    "rotation": [
+     0,
+     -3e-08,
+     3e-08
+    ],
+    "scaling": [
+     8.216783,
+     4.635788,
+     8.216782
+    ],
+    "isVisible": true,
+    "isEnabled": true,
+    "instances": 0,
+    "vertices": 4
+   },
+   {
+    "name": "glow_X003",
+    "parentId": "27e4773a-92ab-4d68-9080-cbf1e9e78a78",
+    "materialId": "001fe90c-6ff2-436e-be3e-044370751dd3",
+    "position": [
+     -0.02419983,
+     2.09825563,
+     0.01015869
+    ],
+    "rotation": [
+     0,
+     -3e-08,
+     0
+    ],
+    "scaling": [
+     8.21678448,
+     4.635789,
+     8.216784
+    ],
+    "isVisible": true,
+    "isEnabled": true,
+    "instances": 0,
+    "vertices": 4
+   },
+   {
+    "name": "glow_X004",
+    "parentId": "8abfc158-88b3-421d-b553-b0bb93cb9c80",
+    "materialId": "001fe90c-6ff2-436e-be3e-044370751dd3",
+    "position": [
+     -0.02426269,
+     2.0959878,
+     0.01015747
+    ],
+    "rotation": [
+     0,
+     0,
+     0
+    ],
+    "scaling": [
+     8.216783,
+     4.635788,
+     8.216784
+    ],
+    "isVisible": true,
+    "isEnabled": true,
+    "instances": 0,
+    "vertices": 4
+   },
+   {
+    "name": "glow_X005",
+    "parentId": "1fc35077-9216-4a29-a3c3-8b834df44b81",
+    "materialId": "001fe90c-6ff2-436e-be3e-044370751dd3",
+    "position": [
+     -0.02590027,
+     2.10088944,
+     0.01015808
+    ],
+    "rotation": [
+     0,
+     0,
+     -1e-08
+    ],
+    "scaling": [
+     8.216784,
+     4.635788,
+     8.216784
+    ],
+    "isVisible": true,
+    "isEnabled": true,
+    "instances": 0,
+    "vertices": 4
+   },
+   {
+    "name": "glow_X006",
+    "parentId": "c8468e38-6227-4d41-9ea6-54f6a9a5cec3",
+    "materialId": "001fe90c-6ff2-436e-be3e-044370751dd3",
+    "position": [
+     -0.03899445,
+     2.09477472,
+     -0.00084229
+    ],
+    "rotation": [
+     0,
+     0,
+     0
+    ],
+    "scaling": [
+     8.216784,
+     4.635788,
+     8.216784
+    ],
+    "isVisible": true,
+    "isEnabled": true,
+    "instances": 0,
+    "vertices": 4
+   },
+   {
+    "name": "glow_X007",
+    "parentId": "02f7c308-82f5-4271-9075-8340aa90b349",
+    "materialId": "001fe90c-6ff2-436e-be3e-044370751dd3",
+    "position": [
+     -0.04968552,
+     2.09764743,
+     0.01015808
+    ],
+    "rotation": [
+     0,
+     0,
+     1e-08
+    ],
+    "scaling": [
+     8.216783,
+     4.63578749,
+     8.216784
+    ],
+    "isVisible": true,
+    "isEnabled": true,
+    "instances": 0,
+    "vertices": 4
+   },
+   {
+    "name": "ball",
+    "parentId": "aec8e2d0-9eb0-42b8-86b2-a32d027cc56a",
+    "materialId": "c2d384f4-a5d1-4794-8398-ab948bbcbba5",
+    "position": [
+     -8.301e-05,
+     -0.569337547,
+     0
+    ],
+    "rotation": [
+     2e-08,
+     2e-08,
+     -7e-08
+    ],
+    "scaling": [
+     1.00000024,
+     0.999999642,
+     1.00000024
+    ],
+    "isVisible": true,
+    "isEnabled": true,
+    "instances": 0,
+    "vertices": 181
+   },
+   {
+    "name": "ball-sound_woodtrigger",
+    "parentId": "aec8e2d0-9eb0-42b8-86b2-a32d027cc56a",
+    "materialId": null,
+    "position": [
+     -8.301e-05,
+     0.04263321,
+     0
+    ],
+    "rotation": [
+     4.8e-07,
+     1.7e-07,
+     -7e-08
+    ],
+    "scaling": [
+     0.9999999,
+     0.9999996,
+     1.00000036
+    ],
+    "isVisible": true,
+    "isEnabled": true,
+    "instances": 0,
+    "vertices": 210
+   },
+   {
+    "name": "roulette-center",
+    "parentId": "aec8e2d0-9eb0-42b8-86b2-a32d027cc56a",
+    "materialId": "18cee2be-ef28-4ce6-9493-63cc4178b67b",
+    "position": [
+     -8.301e-05,
+     -0.85831815,
+     0
+    ],
+    "rotation": [
+     0,
+     0,
+     0
+    ],
+    "scaling": [
+     1,
+     1,
+     1
+    ],
+    "isVisible": true,
+    "isEnabled": true,
+    "instances": 0,
+    "vertices": 4358
+   },
+   {
+    "name": "position-roulette-turret",
+    "parentId": "1f284162-5996-4e9a-b3cf-7272963e106c",
+    "materialId": null,
+    "position": [
+     0,
+     -0.0021241,
+     0
+    ],
+    "rotation": [
+     4.8e-07,
+     -6.9e-07,
+     0
+    ],
+    "scaling": [
+     1.00000024,
+     0.999999464,
+     1.00000036
+    ],
+    "isVisible": true,
+    "isEnabled": true,
+    "instances": 0,
+    "vertices": null
+   },
+   {
+    "name": "roulette-numbers002",
+    "parentId": "1f284162-5996-4e9a-b3cf-7272963e106c",
+    "materialId": "f9388d6b-439f-4116-90e4-b6736696b8f2",
+    "position": [
+     1.991e-05,
+     0.893984556,
+     3.02e-06
+    ],
+    "rotation": [
+     -3.1e-07,
+     3.05432773,
+     1e-08
+    ],
+    "scaling": [
+     0.9999997,
+     0.999999464,
+     0.999999642
+    ],
+    "isVisible": true,
+    "isEnabled": true,
+    "instances": 0,
+    "vertices": 296
+   },
+   {
+    "name": "top_wheel",
+    "parentId": "aec8e2d0-9eb0-42b8-86b2-a32d027cc56a",
+    "materialId": "3b58a11c-7e8c-4184-bc3d-4c120ddbffe2",
+    "position": [
+     -6.325e-05,
+     0.07732071,
+     0
+    ],
+    "rotation": [
+     0,
+     0,
+     0
+    ],
+    "scaling": [
+     1,
+     1,
+     1
+    ],
+    "isVisible": true,
+    "isEnabled": true,
+    "instances": 0,
+    "vertices": 749
+   },
+   {
+    "name": "hole-0",
+    "parentId": "aec8e2d0-9eb0-42b8-86b2-a32d027cc56a",
+    "materialId": null,
+    "position": [
+     0.01794434,
+     0.03442848,
+     -0.199303925
+    ],
+    "rotation": [
+     0,
+     -4.8e-07,
+     -1.2e-07
+    ],
+    "scaling": [
+     1,
+     0.999999642,
+     1.00000024
+    ],
+    "isVisible": true,
+    "isEnabled": true,
+    "instances": 0,
+    "vertices": 30
+   },
+   {
+    "name": "top_wheel_refl",
+    "parentId": null,
+    "materialId": "8e692413-2064-4b6e-a0fd-cbf52585428f",
+    "position": [
+     -0.834426761,
+     0.935638845,
+     0.06469543
+    ],
+    "rotation": [
+     0,
+     4.8e-07,
+     0
+    ],
+    "scaling": [
+     1,
+     1,
+     1
+    ],
+    "isVisible": true,
+    "isEnabled": true,
+    "instances": 0,
+    "vertices": 640
+   }
+  ]
+ },
+ {
+  "file": "tombstone.bbec1cde.babylon",
+  "sha256": "0b902e92e6becdab97e3bd21cee4e963b00280d3ca1b995197be8f81eb83cee1",
+  "bytes": 55804,
+  "shared_with_american_roulette": null,
+  "scene": {},
+  "cameras": [],
+  "lights": [],
+  "materials": [
+   {
+    "name": "TS",
+    "customType": "BABYLON.StandardMaterial",
+    "ambient": [
+     1,
+     1,
+     1
+    ],
+    "diffuse": [
+     1,
+     1,
+     1
+    ],
+    "specular": [
+     0,
+     0,
+     0
+    ],
+    "emissive": [
+     1,
+     1,
+     1
+    ],
+    "specularPower": 25.6,
+    "diffuseTexture": {
+     "name": "tombstone.jpg",
+     "level": 1,
+     "coordinatesIndex": 0,
+     "uScale": 1,
+     "vScale": -1,
+     "hasAlpha": false
+    },
+    "diffuseFresnelParameters": null,
+    "ambientTexture": null,
+    "opacityTexture": null,
+    "opacityFresnelParameters": null,
+    "reflectionTexture": null,
+    "reflectionFresnelParameters": null,
+    "emissiveTexture": {
+     "name": "tombstone.jpg",
+     "level": 1,
+     "coordinatesIndex": 0,
+     "uScale": 1,
+     "vScale": -1,
+     "hasAlpha": false
+    },
+    "lightmapTexture": null,
+    "useLightmapAsShadowmap": false,
+    "emissiveFresnelParameters": null,
+    "specularTexture": null,
+    "bumpTexture": null,
+    "useSpecularOverAlpha": true,
+    "disableLighting": true,
+    "useEmissiveAsIllumination": false,
+    "linkEmissiveWithDiffuse": false,
+    "twoSidedLighting": false,
+    "useGlossinessFromSpecularMapAlpha": false,
+    "backFaceCulling": true,
+    "separateCullingPass": false,
+    "wireframe": false,
+    "alpha": 1,
+    "alphaMode": 2,
+    "maxSimultaneousLights": 4
+   }
+  ],
+  "meshes": [
+   {
+    "name": "tomb",
+    "parentId": null,
+    "materialId": "eff4be9a-9aa0-44f0-bec7-f04cb9a106a7",
+    "position": [
+     -0.1282,
+     1.4497,
+     0.7546
+    ],
+    "rotation": [
+     0,
+     0,
+     0
+    ],
+    "scaling": [
+     1,
+     1,
+     1
+    ],
+    "isVisible": true,
+    "isEnabled": true,
+    "instances": 0,
+    "vertices": 830
+   },
+   {
+    "name": "tomb_mult",
+    "parentId": "6991bc05-23fc-4812-aa82-ad90a7087f8e",
+    "materialId": "eff4be9a-9aa0-44f0-bec7-f04cb9a106a7",
+    "position": [
+     0,
+     -0.0001,
+     -0.0199
+    ],
+    "rotation": [
+     0,
+     0,
+     0
+    ],
+    "scaling": [
+     1,
+     1,
+     1
+    ],
+    "isVisible": true,
+    "isEnabled": true,
+    "instances": 0,
+    "vertices": 4
+   },
+   {
+    "name": "tomb_black",
+    "parentId": "6991bc05-23fc-4812-aa82-ad90a7087f8e",
+    "materialId": "eff4be9a-9aa0-44f0-bec7-f04cb9a106a7",
+    "position": [
+     0,
+     -0.0001,
+     -0.0076
+    ],
+    "rotation": [
+     0,
+     0,
+     0
+    ],
+    "scaling": [
+     1,
+     1,
+     1
+    ],
+    "isVisible": true,
+    "isEnabled": true,
+    "instances": 0,
+    "vertices": 24
+   },
+   {
+    "name": "tomb_number",
+    "parentId": "6991bc05-23fc-4812-aa82-ad90a7087f8e",
+    "materialId": "eff4be9a-9aa0-44f0-bec7-f04cb9a106a7",
+    "position": [
+     0,
+     -0.0001,
+     -0.0197
+    ],
+    "rotation": [
+     0,
+     0,
+     0
+    ],
+    "scaling": [
+     1,
+     1,
+     1
+    ],
+    "isVisible": true,
+    "isEnabled": true,
+    "instances": 0,
+    "vertices": 4
+   },
+   {
+    "name": "tomb_path",
+    "parentId": "6991bc05-23fc-4812-aa82-ad90a7087f8e",
+    "materialId": null,
+    "position": [
+     -0.0006,
+     -0.2246,
+     -0.0219
+    ],
+    "rotation": [
+     0,
+     3.1416,
+     3.1416
+    ],
+    "scaling": [
+     1,
+     1,
+     1
+    ],
+    "isVisible": false,
+    "isEnabled": false,
+    "instances": 0,
+    "vertices": 4
+   }
+  ]
+ },
+ {
+  "file": "chip.b75698dd.babylon",
+  "sha256": "2c19a276ae5a99949bccd6f7995d0ffea99f1c57c563dee3fca6225cba97337b",
+  "bytes": 25333,
+  "shared_with_american_roulette": "https://static.egcdn.com/frontend/evo/r2/models/chip.b75698dd.babylon",
+  "scene": {},
+  "cameras": [],
+  "lights": [],
+  "materials": [
+   {
+    "name": "chip-material",
+    "customType": null,
+    "specular": [
+     0.5,
+     0.5,
+     0.5
+    ]
+   }
+  ],
+  "meshes": [
+   {
+    "name": "chip",
+    "parentId": null,
+    "materialId": "277ff1ce-298c-41da-bdaa-499f687a4066",
+    "position": [
+     0,
+     0,
+     0
+    ],
+    "rotation": null,
+    "scaling": [
+     1,
+     1,
+     1
+    ],
+    "isVisible": true,
+    "isEnabled": true,
+    "instances": 0,
+    "vertices": 226
+   }
+  ]
+ },
+ {
+  "file": "desktop.room.1b98bca5.babylon",
+  "sha256": "3a8ceabfa6e2098bee082aa97c760a803634599f3e0351e00ec81b6dca40ac18",
+  "bytes": 1040065,
+  "shared_with_american_roulette": null,
+  "scene": {},
+  "cameras": [],
+  "lights": [],
+  "materials": [
+   {
+    "name": "shadow",
+    "customType": "BABYLON.StandardMaterial",
+    "ambient": [
+     1,
+     1,
+     1
+    ],
+    "diffuse": [
+     0,
+     0,
+     0
+    ],
+    "specular": [
+     0,
+     0,
+     0
+    ],
+    "emissive": [
+     0,
+     0,
+     0
+    ],
+    "specularPower": 25.6,
+    "diffuseTexture": null,
+    "diffuseFresnelParameters": null,
+    "ambientTexture": null,
+    "opacityTexture": {
+     "name": "gradient.webp",
+     "level": 1,
+     "coordinatesIndex": 0,
+     "uScale": 1,
+     "vScale": -1,
+     "hasAlpha": true
+    },
+    "opacityFresnelParameters": null,
+    "reflectionTexture": null,
+    "reflectionFresnelParameters": null,
+    "emissiveTexture": null,
+    "lightmapTexture": null,
+    "useLightmapAsShadowmap": false,
+    "emissiveFresnelParameters": null,
+    "specularTexture": null,
+    "bumpTexture": null,
+    "useSpecularOverAlpha": true,
+    "disableLighting": true,
+    "useEmissiveAsIllumination": false,
+    "linkEmissiveWithDiffuse": false,
+    "twoSidedLighting": false,
+    "useGlossinessFromSpecularMapAlpha": false,
+    "useAlphaFromDiffuseTexture": false,
+    "backFaceCulling": true,
+    "separateCullingPass": false,
+    "wireframe": false,
+    "alpha": 1,
+    "alphaMode": 2,
+    "maxSimultaneousLights": 4
+   },
+   {
+    "name": "floor",
+    "customType": "BABYLON.StandardMaterial",
+    "ambient": [
+     1,
+     1,
+     1
+    ],
+    "diffuse": [
+     1,
+     1,
+     1
+    ],
+    "specular": [
+     0,
+     0,
+     0
+    ],
+    "emissive": [
+     1,
+     1,
+     1
+    ],
+    "specularPower": 25.6,
+    "diffuseTexture": {
+     "name": "floor.webp",
+     "level": 1,
+     "coordinatesIndex": 0,
+     "uScale": 1,
+     "vScale": -1,
+     "hasAlpha": false
+    },
+    "diffuseFresnelParameters": null,
+    "ambientTexture": null,
+    "opacityTexture": null,
+    "opacityFresnelParameters": null,
+    "reflectionTexture": null,
+    "reflectionFresnelParameters": null,
+    "emissiveTexture": {
+     "name": "floor.webp",
+     "level": 1,
+     "coordinatesIndex": 0,
+     "uScale": 1,
+     "vScale": -1,
+     "hasAlpha": false
+    },
+    "lightmapTexture": null,
+    "useLightmapAsShadowmap": false,
+    "emissiveFresnelParameters": null,
+    "specularTexture": null,
+    "bumpTexture": null,
+    "useSpecularOverAlpha": true,
+    "disableLighting": true,
+    "useEmissiveAsIllumination": false,
+    "linkEmissiveWithDiffuse": false,
+    "twoSidedLighting": false,
+    "useGlossinessFromSpecularMapAlpha": false,
+    "useAlphaFromDiffuseTexture": false,
+    "backFaceCulling": true,
+    "separateCullingPass": false,
+    "wireframe": false,
+    "alpha": 1,
+    "alphaMode": 2,
+    "maxSimultaneousLights": 4
+   },
+   {
+    "name": "beam",
+    "customType": "BABYLON.StandardMaterial",
+    "ambient": [
+     1,
+     1,
+     1
+    ],
+    "diffuse": [
+     0.9411765,
+     0,
+     0
+    ],
+    "specular": [
+     0,
+     0,
+     0
+    ],
+    "emissive": [
+     0.9411765,
+     0,
+     0
+    ],
+    "specularPower": 25.6,
+    "diffuseTexture": null,
+    "diffuseFresnelParameters": null,
+    "ambientTexture": null,
+    "opacityTexture": {
+     "name": "beam.webp",
+     "level": 0.5,
+     "coordinatesIndex": 0,
+     "uScale": 1,
+     "vScale": -1,
+     "hasAlpha": true
+    },
+    "opacityFresnelParameters": null,
+    "reflectionTexture": null,
+    "reflectionFresnelParameters": null,
+    "emissiveTexture": null,
+    "lightmapTexture": null,
+    "useLightmapAsShadowmap": false,
+    "emissiveFresnelParameters": null,
+    "specularTexture": null,
+    "bumpTexture": null,
+    "useSpecularOverAlpha": true,
+    "disableLighting": true,
+    "useEmissiveAsIllumination": false,
+    "linkEmissiveWithDiffuse": false,
+    "twoSidedLighting": false,
+    "useGlossinessFromSpecularMapAlpha": false,
+    "useAlphaFromDiffuseTexture": false,
+    "backFaceCulling": true,
+    "separateCullingPass": false,
+    "wireframe": false,
+    "alpha": 1,
+    "alphaMode": 2,
+    "maxSimultaneousLights": 4
+   },
+   {
+    "name": "light",
+    "customType": "BABYLON.StandardMaterial",
+    "ambient": [
+     1,
+     1,
+     1
+    ],
+    "diffuse": [
+     1,
+     0,
+     0
+    ],
+    "specular": [
+     0,
+     0,
+     0
+    ],
+    "emissive": [
+     1,
+     0,
+     0
+    ],
+    "specularPower": 25.6,
+    "diffuseTexture": null,
+    "diffuseFresnelParameters": null,
+    "ambientTexture": null,
+    "opacityTexture": {
+     "name": "light.webp",
+     "level": 1,
+     "coordinatesIndex": 0,
+     "uScale": 1,
+     "vScale": -1,
+     "hasAlpha": true
+    },
+    "opacityFresnelParameters": null,
+    "reflectionTexture": null,
+    "reflectionFresnelParameters": null,
+    "emissiveTexture": null,
+    "lightmapTexture": null,
+    "useLightmapAsShadowmap": false,
+    "emissiveFresnelParameters": null,
+    "specularTexture": null,
+    "bumpTexture": null,
+    "useSpecularOverAlpha": true,
+    "disableLighting": true,
+    "useEmissiveAsIllumination": false,
+    "linkEmissiveWithDiffuse": false,
+    "twoSidedLighting": false,
+    "useGlossinessFromSpecularMapAlpha": false,
+    "useAlphaFromDiffuseTexture": false,
+    "backFaceCulling": true,
+    "separateCullingPass": false,
+    "wireframe": false,
+    "alpha": 1,
+    "alphaMode": 2,
+    "maxSimultaneousLights": 4
+   },
+   {
+    "name": "black",
+    "customType": "BABYLON.StandardMaterial",
+    "ambient": [
+     0,
+     0,
+     0
+    ],
+    "diffuse": [
+     0,
+     0,
+     0
+    ],
+    "specular": [
+     0,
+     0,
+     0
+    ],
+    "emissive": [
+     0,
+     0,
+     0
+    ],
+    "specularPower": 25.6,
+    "diffuseTexture": null,
+    "diffuseFresnelParameters": null,
+    "ambientTexture": null,
+    "opacityTexture": null,
+    "opacityFresnelParameters": null,
+    "reflectionTexture": null,
+    "reflectionFresnelParameters": null,
+    "emissiveTexture": null,
+    "lightmapTexture": null,
+    "useLightmapAsShadowmap": false,
+    "emissiveFresnelParameters": null,
+    "specularTexture": null,
+    "bumpTexture": null,
+    "useSpecularOverAlpha": true,
+    "disableLighting": false,
+    "useEmissiveAsIllumination": false,
+    "linkEmissiveWithDiffuse": true,
+    "twoSidedLighting": false,
+    "useGlossinessFromSpecularMapAlpha": false,
+    "useAlphaFromDiffuseTexture": false,
+    "backFaceCulling": true,
+    "separateCullingPass": false,
+    "wireframe": false,
+    "alpha": 1,
+    "alphaMode": 2,
+    "maxSimultaneousLights": 4
+   },
+   {
+    "name": "void",
+    "customType": "BABYLON.StandardMaterial",
+    "ambient": [
+     0.588,
+     0.588,
+     0.588
+    ],
+    "diffuse": [
+     1,
+     1,
+     1
+    ],
+    "specular": [
+     0,
+     0,
+     0
+    ],
+    "emissive": [
+     0,
+     0,
+     0
+    ],
+    "specularPower": 25.6,
+    "diffuseTexture": {
+     "name": "background.webp",
+     "level": 1,
+     "coordinatesIndex": 0,
+     "uScale": 1,
+     "vScale": -1,
+     "hasAlpha": false
+    },
+    "diffuseFresnelParameters": null,
+    "ambientTexture": null,
+    "opacityTexture": null,
+    "opacityFresnelParameters": null,
+    "reflectionTexture": null,
+    "reflectionFresnelParameters": null,
+    "emissiveTexture": {
+     "name": "background.webp",
+     "level": 1,
+     "coordinatesIndex": 0,
+     "uScale": 1,
+     "vScale": -1,
+     "hasAlpha": false
+    },
+    "lightmapTexture": null,
+    "useLightmapAsShadowmap": false,
+    "emissiveFresnelParameters": null,
+    "specularTexture": null,
+    "bumpTexture": null,
+    "useSpecularOverAlpha": true,
+    "disableLighting": false,
+    "useEmissiveAsIllumination": false,
+    "linkEmissiveWithDiffuse": true,
+    "twoSidedLighting": false,
+    "useGlossinessFromSpecularMapAlpha": false,
+    "useAlphaFromDiffuseTexture": false,
+    "backFaceCulling": true,
+    "separateCullingPass": false,
+    "wireframe": false,
+    "alpha": 1,
+    "alphaMode": 2,
+    "maxSimultaneousLights": 4
+   },
+   {
+    "name": "room",
+    "customType": "BABYLON.StandardMaterial",
+    "ambient": [
+     1,
+     1,
+     1
+    ],
+    "diffuse": [
+     1,
+     1,
+     1
+    ],
+    "specular": [
+     0,
+     0,
+     0
+    ],
+    "emissive": [
+     1,
+     1,
+     1
+    ],
+    "specularPower": 25.6,
+    "diffuseTexture": {
+     "name": "room.webp",
+     "level": 1,
+     "coordinatesIndex": 0,
+     "uScale": 1,
+     "vScale": -1,
+     "hasAlpha": false
+    },
+    "diffuseFresnelParameters": null,
+    "ambientTexture": null,
+    "opacityTexture": null,
+    "opacityFresnelParameters": null,
+    "reflectionTexture": null,
+    "reflectionFresnelParameters": null,
+    "emissiveTexture": {
+     "name": "room.webp",
+     "level": 1,
+     "coordinatesIndex": 0,
+     "uScale": 1,
+     "vScale": -1,
+     "hasAlpha": false
+    },
+    "lightmapTexture": null,
+    "useLightmapAsShadowmap": false,
+    "emissiveFresnelParameters": null,
+    "specularTexture": null,
+    "bumpTexture": null,
+    "useSpecularOverAlpha": true,
+    "disableLighting": true,
+    "useEmissiveAsIllumination": false,
+    "linkEmissiveWithDiffuse": false,
+    "twoSidedLighting": false,
+    "useGlossinessFromSpecularMapAlpha": false,
+    "useAlphaFromDiffuseTexture": false,
+    "backFaceCulling": true,
+    "separateCullingPass": false,
+    "wireframe": false,
+    "alpha": 1,
+    "alphaMode": 2,
+    "maxSimultaneousLights": 4
+   },
+   {
+    "name": "glow",
+    "customType": "BABYLON.StandardMaterial",
+    "ambient": [
+     1,
+     1,
+     1
+    ],
+    "diffuse": [
+     1,
+     0,
+     0
+    ],
+    "specular": [
+     0,
+     0,
+     0
+    ],
+    "emissive": [
+     1,
+     0,
+     0
+    ],
+    "specularPower": 25.6,
+    "diffuseTexture": null,
+    "diffuseFresnelParameters": null,
+    "ambientTexture": null,
+    "opacityTexture": {
+     "name": "glow.webp",
+     "level": 1,
+     "coordinatesIndex": 0,
+     "uScale": 1,
+     "vScale": -1,
+     "hasAlpha": true
+    },
+    "opacityFresnelParameters": null,
+    "reflectionTexture": null,
+    "reflectionFresnelParameters": null,
+    "emissiveTexture": null,
+    "lightmapTexture": null,
+    "useLightmapAsShadowmap": false,
+    "emissiveFresnelParameters": null,
+    "specularTexture": null,
+    "bumpTexture": null,
+    "useSpecularOverAlpha": true,
+    "disableLighting": true,
+    "useEmissiveAsIllumination": false,
+    "linkEmissiveWithDiffuse": false,
+    "twoSidedLighting": false,
+    "useGlossinessFromSpecularMapAlpha": false,
+    "useAlphaFromDiffuseTexture": false,
+    "backFaceCulling": true,
+    "separateCullingPass": false,
+    "wireframe": false,
+    "alpha": 1,
+    "alphaMode": 2,
+    "maxSimultaneousLights": 4
+   },
+   {
+    "name": "central-logo",
+    "customType": null
+   }
+  ],
+  "meshes": [
+   {
+    "name": "lrfadeout",
+    "parentId": null,
+    "materialId": "8fcd1be2-d4b8-4f6f-b448-0cbb6c52cc32",
+    "position": [
+     0.0049,
+     0,
+     3.7952
+    ],
+    "rotation": [
+     0,
+     0,
+     0
+    ],
+    "scaling": [
+     1,
+     1,
+     1
+    ],
+    "isVisible": true,
+    "isEnabled": true,
+    "instances": 0,
+    "vertices": 4
+   },
+   {
+    "name": "floor",
+    "parentId": null,
+    "materialId": null,
+    "position": [
+     -0.0003,
+     0,
+     1.4726
+    ],
+    "rotation": [
+     0,
+     0,
+     0
+    ],
+    "scaling": [
+     1,
+     1,
+     1
+    ],
+    "isVisible": true,
+    "isEnabled": true,
+    "instances": 0,
+    "vertices": null
+   },
+   {
+    "name": "floor_el_001",
+    "parentId": "0a035cf3-eb75-4d10-a912-1be1f5ff9275",
+    "materialId": "6146e1f5-0431-4dd8-984d-a15797f0010d",
+    "position": [
+     -2.9373,
+     0,
+     -3.3316
+    ],
+    "rotation": [
+     0,
+     0,
+     0
+    ],
+    "scaling": [
+     1,
+     1,
+     1
+    ],
+    "isVisible": true,
+    "isEnabled": true,
+    "instances": 89,
+    "vertices": 22
+   },
+   {
+    "name": "beam_01",
+    "parentId": null,
+    "materialId": "58d44621-fa86-4d04-ab8b-4ba88a098b9b",
+    "position": [
+     -1.3,
+     2.6086,
+     3.0333
+    ],
+    "rotation": [
+     0.7854,
+     1.5708,
+     -1.5708
+    ],
+    "scaling": [
+     1,
+     1,
+     1
+    ],
+    "isVisible": true,
+    "isEnabled": true,
+    "instances": 0,
+    "vertices": 4
+   },
+   {
+    "name": "beam_02",
+    "parentId": null,
+    "materialId": "58d44621-fa86-4d04-ab8b-4ba88a098b9b",
+    "position": [
+     -1.3,
+     2.6086,
+     3.9964
+    ],
+    "rotation": [
+     0.7854,
+     1.5708,
+     -1.5708
+    ],
+    "scaling": [
+     1,
+     1,
+     1
+    ],
+    "isVisible": true,
+    "isEnabled": true,
+    "instances": 0,
+    "vertices": 4
+   },
+   {
+    "name": "beam_03",
+    "parentId": null,
+    "materialId": "58d44621-fa86-4d04-ab8b-4ba88a098b9b",
+    "position": [
+     1.3,
+     2.6086,
+     2.964
+    ],
+    "rotation": [
+     0.7854,
+     -1.5708,
+     1.5708
+    ],
+    "scaling": [
+     1,
+     1,
+     1
+    ],
+    "isVisible": true,
+    "isEnabled": true,
+    "instances": 0,
+    "vertices": 4
+   },
+   {
+    "name": "beam_04",
+    "parentId": null,
+    "materialId": "58d44621-fa86-4d04-ab8b-4ba88a098b9b",
+    "position": [
+     1.3,
+     2.6086,
+     3.9205
+    ],
+    "rotation": [
+     0.7854,
+     -1.5708,
+     1.5708
+    ],
+    "scaling": [
+     1,
+     1,
+     1
+    ],
+    "isVisible": true,
+    "isEnabled": true,
+    "instances": 0,
+    "vertices": 4
+   },
+   {
+    "name": "light_R",
+    "parentId": null,
+    "materialId": "6d8daa8a-e7b7-4261-ac85-d8a49fc65f60",
+    "position": [
+     1.2406,
+     0.6997,
+     1.7011
+    ],
+    "rotation": [
+     -1.5708,
+     3.1416,
+     0
+    ],
+    "scaling": [
+     1,
+     -1,
+     1
+    ],
+    "isVisible": true,
+    "isEnabled": true,
+    "instances": 0,
+    "vertices": 12
+   },
+   {
+    "name": "position-door-frame",
+    "parentId": null,
+    "materialId": "8323f84c-0dc5-49a4-a821-0f2f984b0677",
+    "position": [
+     0,
+     0,
+     2.1446
+    ],
+    "rotation": [
+     0,
+     0,
+     0
+    ],
+    "scaling": [
+     1,
+     1,
+     1
+    ],
+    "isVisible": true,
+    "isEnabled": true,
+    "instances": 0,
+    "vertices": 4
+   },
+   {
+    "name": "position-table",
+    "parentId": null,
+    "materialId": "8323f84c-0dc5-49a4-a821-0f2f984b0677",
+    "position": [
+     0,
+     0,
+     0.188
+    ],
+    "rotation": [
+     0,
+     0,
+     0
+    ],
+    "scaling": [
+     1,
+     1,
+     1
+    ],
+    "isVisible": true,
+    "isEnabled": true,
+    "instances": 0,
+    "vertices": 4
+   },
+   {
+    "name": "void",
+    "parentId": null,
+    "materialId": "23c8a9d4-e528-443f-8119-ef742cff8bfa",
+    "position": [
+     0,
+     1.4084,
+     3.0568
+    ],
+    "rotation": [
+     0,
+     0,
+     0
+    ],
+    "scaling": [
+     1,
+     1,
+     1
+    ],
+    "isVisible": true,
+    "isEnabled": true,
+    "instances": 0,
+    "vertices": 24
+   },
+   {
+    "name": "wall_decor_01",
+    "parentId": null,
+    "materialId": "e7d5bf7a-a8d8-4a7f-a73e-b468a7a1a4ba",
+    "position": [
+     -2.3424,
+     1.1257,
+     0.885
+    ],
+    "rotation": [
+     0,
+     0,
+     0
+    ],
+    "scaling": [
+     1.5,
+     1.5,
+     1.5
+    ],
+    "isVisible": true,
+    "isEnabled": true,
+    "instances": 0,
+    "vertices": 640
+   },
+   {
+    "name": "X1",
+    "parentId": "39a2a0eb-437a-440a-aec1-e2d53d74cf4c",
+    "materialId": "e7d5bf7a-a8d8-4a7f-a73e-b468a7a1a4ba",
+    "position": [
+     0.0122,
+     0,
+     0.0093
+    ],
+    "rotation": [
+     0,
+     0,
+     0
+    ],
+    "scaling": [
+     1,
+     1,
+     1
+    ],
+    "isVisible": true,
+    "isEnabled": true,
+    "instances": 1,
+    "vertices": 149
+   },
+   {
+    "name": "X2",
+    "parentId": "39a2a0eb-437a-440a-aec1-e2d53d74cf4c",
+    "materialId": "e7d5bf7a-a8d8-4a7f-a73e-b468a7a1a4ba",
+    "position": [
+     0.1561,
+     0,
+     0.1808
+    ],
+    "rotation": [
+     0,
+     0,
+     0
+    ],
+    "scaling": [
+     1,
+     1,
+     1
+    ],
+    "isVisible": true,
+    "isEnabled": true,
+    "instances": 0,
+    "vertices": 149
+   },
+   {
+    "name": "X3",
+    "parentId": "39a2a0eb-437a-440a-aec1-e2d53d74cf4c",
+    "materialId": "e7d5bf7a-a8d8-4a7f-a73e-b468a7a1a4ba",
+    "position": [
+     0.3,
+     0,
+     0.3522
+    ],
+    "rotation": [
+     0,
+     0,
+     0
+    ],
+    "scaling": [
+     1,
+     1,
+     1
+    ],
+    "isVisible": true,
+    "isEnabled": true,
+    "instances": 1,
+    "vertices": 149
+   },
+   {
+    "name": "glow_01",
+    "parentId": "39a2a0eb-437a-440a-aec1-e2d53d74cf4c",
+    "materialId": "8e8a2cd1-649e-4c52-a238-58e946cc9d1f",
+    "position": [
+     0.0147,
+     0.0145,
+     0.0029
+    ],
+    "rotation": [
+     -1.5708,
+     -0.8727,
+     0
+    ],
+    "scaling": [
+     0.6667,
+     0.6667,
+     0.6667
+    ],
+    "isVisible": true,
+    "isEnabled": true,
+    "instances": 1,
+    "vertices": 4
+   },
+   {
+    "name": "wall_light_01",
+    "parentId": "39a2a0eb-437a-440a-aec1-e2d53d74cf4c",
+    "materialId": "6d8daa8a-e7b7-4261-ac85-d8a49fc65f60",
+    "position": [
+     0.0003,
+     0,
+     0.0002
+    ],
+    "rotation": [
+     0,
+     0,
+     0
+    ],
+    "scaling": [
+     1,
+     1,
+     1
+    ],
+    "isVisible": true,
+    "isEnabled": true,
+    "instances": 1,
+    "vertices": 20
+   },
+   {
+    "name": "wall_decor_02",
+    "parentId": null,
+    "materialId": "e7d5bf7a-a8d8-4a7f-a73e-b468a7a1a4ba",
+    "position": [
+     -3.0634,
+     1.1257,
+     -1.1197
+    ],
+    "rotation": [
+     0,
+     -0.6981,
+     0
+    ],
+    "scaling": [
+     1.5,
+     1.5,
+     1.5
+    ],
+    "isVisible": true,
+    "isEnabled": true,
+    "instances": 1,
+    "vertices": 640
+   },
+   {
+    "name": "wall_light_02",
+    "parentId": "68276705-7972-495d-a754-89cccdc71dbd",
+    "materialId": "6d8daa8a-e7b7-4261-ac85-d8a49fc65f60",
+    "position": [
+     0.0005,
+     0,
+     -0.0004
+    ],
+    "rotation": [
+     0,
+     0,
+     0
+    ],
+    "scaling": [
+     1,
+     1,
+     1
+    ],
+    "isVisible": true,
+    "isEnabled": true,
+    "instances": 1,
+    "vertices": 20
+   },
+   {
+    "name": "wall_decor_03",
+    "parentId": null,
+    "materialId": "e7d5bf7a-a8d8-4a7f-a73e-b468a7a1a4ba",
+    "position": [
+     2.3558,
+     1.1257,
+     0.8963
+    ],
+    "rotation": [
+     0,
+     1.7453,
+     0
+    ],
+    "scaling": [
+     1.5,
+     1.5,
+     1.5
+    ],
+    "isVisible": true,
+    "isEnabled": true,
+    "instances": 0,
+    "vertices": 640
+   },
+   {
+    "name": "X2R",
+    "parentId": "594fb32f-3c6c-41c2-b79c-a39134b21a87",
+    "materialId": "e7d5bf7a-a8d8-4a7f-a73e-b468a7a1a4ba",
+    "position": [
+     0.1561,
+     0,
+     0.1808
+    ],
+    "rotation": [
+     0,
+     0,
+     0
+    ],
+    "scaling": [
+     1,
+     1,
+     1
+    ],
+    "isVisible": true,
+    "isEnabled": true,
+    "instances": 0,
+    "vertices": 149
+   },
+   {
+    "name": "wallslr",
+    "parentId": null,
+    "materialId": "e7d5bf7a-a8d8-4a7f-a73e-b468a7a1a4ba",
+    "position": [
+     0,
+     0,
+     0
+    ],
+    "rotation": [
+     0,
+     0,
+     0
+    ],
+    "scaling": [
+     1,
+     1,
+     1
+    ],
+    "isVisible": true,
+    "isEnabled": true,
+    "instances": 0,
+    "vertices": 1234
+   },
+   {
+    "name": "columnlr",
+    "parentId": "532f0753-ae65-4d0b-b39d-04e6ccc07fc9",
+    "materialId": "e7d5bf7a-a8d8-4a7f-a73e-b468a7a1a4ba",
+    "position": [
+     -2.9772,
+     1.4396,
+     0.0124
+    ],
+    "rotation": [
+     0,
+     -1.6791,
+     0
+    ],
+    "scaling": [
+     1,
+     1,
+     1
+    ],
+    "isVisible": true,
+    "isEnabled": true,
+    "instances": 0,
+    "vertices": 8532
+   },
+   {
+    "name": "column_l1_inside",
+    "parentId": "0ca45d7c-97fa-44e6-873f-345156feffaa",
+    "materialId": "e7d5bf7a-a8d8-4a7f-a73e-b468a7a1a4ba",
+    "position": [
+     1.4264,
+     0,
+     -1.5187
+    ],
+    "rotation": [
+     0,
+     0.6369,
+     0
+    ],
+    "scaling": [
+     1,
+     1,
+     1
+    ],
+    "isVisible": true,
+    "isEnabled": true,
+    "instances": 0,
+    "vertices": 4
+   },
+   {
+    "name": "column_l2_inside",
+    "parentId": "0ca45d7c-97fa-44e6-873f-345156feffaa",
+    "materialId": "e7d5bf7a-a8d8-4a7f-a73e-b468a7a1a4ba",
+    "position": [
+     0.0008,
+     0,
+     0.0027
+    ],
+    "rotation": [
+     0,
+     0.026,
+     0
+    ],
+    "scaling": [
+     1,
+     1,
+     1
+    ],
+    "isVisible": true,
+    "isEnabled": true,
+    "instances": 0,
+    "vertices": 4
+   },
+   {
+    "name": "column_r1_inside",
+    "parentId": "0ca45d7c-97fa-44e6-873f-345156feffaa",
+    "materialId": "e7d5bf7a-a8d8-4a7f-a73e-b468a7a1a4ba",
+    "position": [
+     1.0752,
+     0,
+     -4.7503
+    ],
+    "rotation": [
+     0,
+     2.7212,
+     3.1416
+    ],
+    "scaling": [
+     1,
+     -1,
+     1
+    ],
+    "isVisible": true,
+    "isEnabled": true,
+    "instances": 0,
+    "vertices": 4
+   },
+   {
+    "name": "column_r2_inside",
+    "parentId": "0ca45d7c-97fa-44e6-873f-345156feffaa",
+    "materialId": "e7d5bf7a-a8d8-4a7f-a73e-b468a7a1a4ba",
+    "position": [
+     -0.644,
+     0,
+     -5.9299
+    ],
+    "rotation": [
+     0,
+     -2.9511,
+     -3.1416
+    ],
+    "scaling": [
+     1,
+     -1,
+     1
+    ],
+    "isVisible": true,
+    "isEnabled": true,
+    "instances": 0,
+    "vertices": 4
+   },
+   {
+    "name": "column_l1_cylinder",
+    "parentId": "532f0753-ae65-4d0b-b39d-04e6ccc07fc9",
+    "materialId": "e7d5bf7a-a8d8-4a7f-a73e-b468a7a1a4ba",
+    "position": [
+     -1.6357,
+     1.4396,
+     1.6078
+    ],
+    "rotation": [
+     0,
+     -0.9809,
+     0
+    ],
+    "scaling": [
+     1,
+     1,
+     1
+    ],
+    "isVisible": true,
+    "isEnabled": true,
+    "instances": 0,
+    "vertices": 58
+   },
+   {
+    "name": "column_r1_cylinder",
+    "parentId": "532f0753-ae65-4d0b-b39d-04e6ccc07fc9",
+    "materialId": "e7d5bf7a-a8d8-4a7f-a73e-b468a7a1a4ba",
+    "position": [
+     1.6569,
+     1.4396,
+     1.5987
+    ],
+    "rotation": [
+     0,
+     0.0663,
+     0
+    ],
+    "scaling": [
+     1,
+     1,
+     1
+    ],
+    "isVisible": true,
+    "isEnabled": true,
+    "instances": 0,
+    "vertices": 58
+   },
+   {
+    "name": "column_l2_cylinder",
+    "parentId": "532f0753-ae65-4d0b-b39d-04e6ccc07fc9",
+    "materialId": "e7d5bf7a-a8d8-4a7f-a73e-b468a7a1a4ba",
+    "position": [
+     -2.9778,
+     1.4396,
+     0.0114
+    ],
+    "rotation": [
+     0,
+     -1.6791,
+     0
+    ],
+    "scaling": [
+     1,
+     1,
+     1
+    ],
+    "isVisible": true,
+    "isEnabled": true,
+    "instances": 0,
+    "vertices": 58
+   },
+   {
+    "name": "column_r2_cylinder",
+    "parentId": "532f0753-ae65-4d0b-b39d-04e6ccc07fc9",
+    "materialId": "e7d5bf7a-a8d8-4a7f-a73e-b468a7a1a4ba",
+    "position": [
+     2.9837,
+     1.4396,
+     -0.0099
+    ],
+    "rotation": [
+     0,
+     0.7644,
+     0
+    ],
+    "scaling": [
+     1,
+     1,
+     1
+    ],
+    "isVisible": true,
+    "isEnabled": true,
+    "instances": 0,
+    "vertices": 58
+   },
+   {
+    "name": "doorlr_position",
+    "parentId": null,
+    "materialId": null,
+    "position": [
+     -0.0015,
+     1.4335,
+     1.3729
+    ],
+    "rotation": [
+     0,
+     0,
+     0
+    ],
+    "scaling": [
+     1,
+     1,
+     1
+    ],
+    "isVisible": true,
+    "isEnabled": true,
+    "instances": 0,
+    "vertices": null
+   }
+  ]
+ },
+ {
+  "file": "grid.02630bd9.babylon",
+  "sha256": "6576e4e2c3f5224b143a8e6b4aba2e5b7d39e45bc7c6cc92219244fdb33aa5c6",
+  "bytes": 127304,
+  "shared_with_american_roulette": null,
+  "scene": {},
+  "cameras": [],
+  "lights": [],
+  "materials": [],
+  "meshes": [
+   {
+    "name": "table",
+    "parentId": null,
+    "materialId": null,
+    "position": [
+     0,
+     0,
+     0
+    ],
+    "rotation": [
+     0,
+     0,
+     0
+    ],
+    "scaling": [
+     1,
+     1,
+     1
+    ],
+    "isVisible": true,
+    "isEnabled": true,
+    "instances": 0,
+    "vertices": null
+   },
+   {
+    "name": "gamegrid",
+    "parentId": "ed9fffcc-bd25-45a8-855f-34318e032bb6",
+    "materialId": null,
+    "position": [
+     0,
+     0,
+     0
+    ],
+    "rotation": [
+     0,
+     0,
+     0
+    ],
+    "scaling": [
+     1,
+     1,
+     1
+    ],
+    "isVisible": false,
+    "isEnabled": true,
+    "instances": 0,
+    "vertices": 36
+   },
+   {
+    "name": "roulette-grid-container",
+    "parentId": "0c94668e-ada9-4dd7-bf97-f70fbc8d197f",
+    "materialId": null,
+    "position": [
+     0.0665,
+     -0.0002,
+     -0.2681
+    ],
+    "rotation": [
+     0,
+     0,
+     0
+    ],
+    "scaling": [
+     1,
+     1,
+     1
+    ],
+    "isVisible": true,
+    "isEnabled": true,
+    "instances": 0,
+    "vertices": 36
+   },
+   {
+    "name": "roulette-grid",
+    "parentId": "23ee37d1-13f0-4317-b652-d83f636722b3",
+    "materialId": null,
+    "position": [
+     0,
+     0,
+     0.0036
+    ],
+    "rotation": [
+     0,
+     0,
+     0
+    ],
+    "scaling": [
+     1,
+     1,
+     1
+    ],
+    "isVisible": true,
+    "isEnabled": true,
+    "instances": 0,
+    "vertices": 6
+   },
+   {
+    "name": "camera-betting-grid",
+    "parentId": "23ee37d1-13f0-4317-b652-d83f636722b3",
+    "materialId": null,
+    "position": [
+     0.1185,
+     0.3244,
+     0.0913
+    ],
+    "rotation": [
+     0,
+     0,
+     0
+    ],
+    "scaling": [
+     1,
+     1,
+     1
+    ],
+    "isVisible": true,
+    "isEnabled": true,
+    "instances": 0,
+    "vertices": 36
+   },
+   {
+    "name": "bet-1st12",
+    "parentId": "23ee37d1-13f0-4317-b652-d83f636722b3",
+    "materialId": null,
+    "position": [
+     -0.3589,
+     0.0005,
+     -0.0969
+    ],
+    "rotation": [
+     0,
+     0,
+     0
+    ],
+    "scaling": [
+     1,
+     1,
+     1
+    ],
+    "isVisible": true,
+    "isEnabled": true,
+    "instances": 0,
+    "vertices": 6
+   },
+   {
+    "name": "bet-even",
+    "parentId": "23ee37d1-13f0-4317-b652-d83f636722b3",
+    "materialId": null,
+    "position": [
+     -0.2674,
+     0.0005,
+     -0.1731
+    ],
+    "rotation": [
+     0,
+     0,
+     0
+    ],
+    "scaling": [
+     1,
+     1,
+     1
+    ],
+    "isVisible": true,
+    "isEnabled": true,
+    "instances": 0,
+    "vertices": 6
+   },
+   {
+    "name": "bet-red",
+    "parentId": "23ee37d1-13f0-4317-b652-d83f636722b3",
+    "materialId": null,
+    "position": [
+     -0.0842,
+     0.0005,
+     -0.1731
+    ],
+    "rotation": [
+     0,
+     0,
+     0
+    ],
+    "scaling": [
+     1,
+     1,
+     1
+    ],
+    "isVisible": true,
+    "isEnabled": true,
+    "instances": 0,
+    "vertices": 6
+   },
+   {
+    "name": "bet-2",
+    "parentId": "23ee37d1-13f0-4317-b652-d83f636722b3",
+    "materialId": null,
+    "position": [
+     -0.4961,
+     0.0005,
+     0.0781
+    ],
+    "rotation": [
+     0,
+     0,
+     0
+    ],
+    "scaling": [
+     1,
+     1,
+     1
+    ],
+    "isVisible": true,
+    "isEnabled": true,
+    "instances": 0,
+    "vertices": 6
+   },
+   {
+    "name": "bet-1",
+    "parentId": "23ee37d1-13f0-4317-b652-d83f636722b3",
+    "materialId": null,
+    "position": [
+     -0.4961,
+     0.0005,
+     -0.0132
+    ],
+    "rotation": [
+     0,
+     0,
+     0
+    ],
+    "scaling": [
+     1,
+     1,
+     1
+    ],
+    "isVisible": true,
+    "isEnabled": true,
+    "instances": 0,
+    "vertices": 6
+   },
+   {
+    "name": "bet-black",
+    "parentId": "23ee37d1-13f0-4317-b652-d83f636722b3",
+    "materialId": null,
+    "position": [
+     0.099,
+     0.0005,
+     -0.1731
+    ],
+    "rotation": [
+     0,
+     0,
+     0
+    ],
+    "scaling": [
+     1,
+     1,
+     1
+    ],
+    "isVisible": true,
+    "isEnabled": true,
+    "instances": 0,
+    "vertices": 6
+   },
+   {
+    "name": "bet-5",
+    "parentId": "23ee37d1-13f0-4317-b652-d83f636722b3",
+    "materialId": null,
+    "position": [
+     -0.4046,
+     0.0005,
+     0.0781
+    ],
+    "rotation": [
+     0,
+     0,
+     0
+    ],
+    "scaling": [
+     1,
+     1,
+     1
+    ],
+    "isVisible": true,
+    "isEnabled": true,
+    "instances": 0,
+    "vertices": 6
+   },
+   {
+    "name": "bet-4",
+    "parentId": "23ee37d1-13f0-4317-b652-d83f636722b3",
+    "materialId": null,
+    "position": [
+     -0.4046,
+     0.0005,
+     -0.0132
+    ],
+    "rotation": [
+     0,
+     0,
+     0
+    ],
+    "scaling": [
+     1,
+     1,
+     1
+    ],
+    "isVisible": true,
+    "isEnabled": true,
+    "instances": 0,
+    "vertices": 6
+   },
+   {
+    "name": "bet-7",
+    "parentId": "23ee37d1-13f0-4317-b652-d83f636722b3",
+    "materialId": null,
+    "position": [
+     -0.3131,
+     0.0005,
+     -0.0132
+    ],
+    "rotation": [
+     0,
+     0,
+     0
+    ],
+    "scaling": [
+     1,
+     1,
+     1
+    ],
+    "isVisible": true,
+    "isEnabled": true,
+    "instances": 0,
+    "vertices": 6
+   },
+   {
+    "name": "bet-8",
+    "parentId": "23ee37d1-13f0-4317-b652-d83f636722b3",
+    "materialId": null,
+    "position": [
+     -0.3131,
+     0.0005,
+     0.0781
+    ],
+    "rotation": [
+     0,
+     0,
+     0
+    ],
+    "scaling": [
+     1,
+     1,
+     1
+    ],
+    "isVisible": true,
+    "isEnabled": true,
+    "instances": 0,
+    "vertices": 6
+   },
+   {
+    "name": "bet-2nd12",
+    "parentId": "23ee37d1-13f0-4317-b652-d83f636722b3",
+    "materialId": null,
+    "position": [
+     0.0075,
+     0.0005,
+     -0.0969
+    ],
+    "rotation": [
+     0,
+     0,
+     0
+    ],
+    "scaling": [
+     1,
+     1,
+     1
+    ],
+    "isVisible": true,
+    "isEnabled": true,
+    "instances": 0,
+    "vertices": 6
+   },
+   {
+    "name": "bet-odd",
+    "parentId": "23ee37d1-13f0-4317-b652-d83f636722b3",
+    "materialId": null,
+    "position": [
+     0.2821,
+     0.0005,
+     -0.1731
+    ],
+    "rotation": [
+     0,
+     0,
+     0
+    ],
+    "scaling": [
+     1,
+     1,
+     1
+    ],
+    "isVisible": true,
+    "isEnabled": true,
+    "instances": 0,
+    "vertices": 6
+   },
+   {
+    "name": "bet-11",
+    "parentId": "23ee37d1-13f0-4317-b652-d83f636722b3",
+    "materialId": null,
+    "position": [
+     -0.2215,
+     0.0005,
+     0.0781
+    ],
+    "rotation": [
+     0,
+     0,
+     0
+    ],
+    "scaling": [
+     1,
+     1,
+     1
+    ],
+    "isVisible": true,
+    "isEnabled": true,
+    "instances": 0,
+    "vertices": 6
+   },
+   {
+    "name": "bet-35",
+    "parentId": "23ee37d1-13f0-4317-b652-d83f636722b3",
+    "materialId": null,
+    "position": [
+     0.5112,
+     0.0005,
+     0.0781
+    ],
+    "rotation": [
+     0,
+     0,
+     0
+    ],
+    "scaling": [
+     1,
+     1,
+     1
+    ],
+    "isVisible": true,
+    "isEnabled": true,
+    "instances": 0,
+    "vertices": 6
+   },
+   {
+    "name": "bet-32",
+    "parentId": "23ee37d1-13f0-4317-b652-d83f636722b3",
+    "materialId": null,
+    "position": [
+     0.4196,
+     0.0005,
+     0.0781
+    ],
+    "rotation": [
+     0,
+     0,
+     0
+    ],
+    "scaling": [
+     1,
+     1,
+     1
+    ],
+    "isVisible": true,
+    "isEnabled": true,
+    "instances": 0,
+    "vertices": 6
+   },
+   {
+    "name": "bet-31",
+    "parentId": "23ee37d1-13f0-4317-b652-d83f636722b3",
+    "materialId": null,
+    "position": [
+     0.4196,
+     0.0005,
+     -0.0132
+    ],
+    "rotation": [
+     0,
+     0,
+     0
+    ],
+    "scaling": [
+     1,
+     1,
+     1
+    ],
+    "isVisible": true,
+    "isEnabled": true,
+    "instances": 0,
+    "vertices": 6
+   },
+   {
+    "name": "bet-28",
+    "parentId": "23ee37d1-13f0-4317-b652-d83f636722b3",
+    "materialId": null,
+    "position": [
+     0.3279,
+     0.0005,
+     -0.0132
+    ],
+    "rotation": [
+     0,
+     0,
+     0
+    ],
+    "scaling": [
+     1,
+     1,
+     1
+    ],
+    "isVisible": true,
+    "isEnabled": true,
+    "instances": 0,
+    "vertices": 6
+   },
+   {
+    "name": "bet-29",
+    "parentId": "23ee37d1-13f0-4317-b652-d83f636722b3",
+    "materialId": null,
+    "position": [
+     0.3279,
+     0.0005,
+     0.0781
+    ],
+    "rotation": [
+     0,
+     0,
+     0
+    ],
+    "scaling": [
+     1,
+     1,
+     1
+    ],
+    "isVisible": true,
+    "isEnabled": true,
+    "instances": 0,
+    "vertices": 6
+   },
+   {
+    "name": "bet-34",
+    "parentId": "23ee37d1-13f0-4317-b652-d83f636722b3",
+    "materialId": null,
+    "position": [
+     0.5112,
+     0.0005,
+     -0.0132
+    ],
+    "rotation": [
+     0,
+     0,
+     0
+    ],
+    "scaling": [
+     1,
+     1,
+     1
+    ],
+    "isVisible": true,
+    "isEnabled": true,
+    "instances": 0,
+    "vertices": 6
+   },
+   {
+    "name": "bet-bottom2to1",
+    "parentId": "23ee37d1-13f0-4317-b652-d83f636722b3",
+    "materialId": null,
+    "position": [
+     0.5952,
+     0.0005,
+     -0.0132
+    ],
+    "rotation": [
+     0,
+     0,
+     0
+    ],
+    "scaling": [
+     1,
+     1,
+     1
+    ],
+    "isVisible": true,
+    "isEnabled": true,
+    "instances": 0,
+    "vertices": 6
+   },
+   {
+    "name": "bet-26",
+    "parentId": "23ee37d1-13f0-4317-b652-d83f636722b3",
+    "materialId": null,
+    "position": [
+     0.2365,
+     0.0005,
+     0.0781
+    ],
+    "rotation": [
+     0,
+     0,
+     0
+    ],
+    "scaling": [
+     1,
+     1,
+     1
+    ],
+    "isVisible": true,
+    "isEnabled": true,
+    "instances": 0,
+    "vertices": 6
+   },
+   {
+    "name": "bet-25",
+    "parentId": "23ee37d1-13f0-4317-b652-d83f636722b3",
+    "materialId": null,
+    "position": [
+     0.2365,
+     0.0005,
+     -0.0132
+    ],
+    "rotation": [
+     0,
+     0,
+     0
+    ],
+    "scaling": [
+     1,
+     1,
+     1
+    ],
+    "isVisible": true,
+    "isEnabled": true,
+    "instances": 0,
+    "vertices": 6
+   },
+   {
+    "name": "bet-22",
+    "parentId": "23ee37d1-13f0-4317-b652-d83f636722b3",
+    "materialId": null,
+    "position": [
+     0.1449,
+     0.0005,
+     -0.0132
+    ],
+    "rotation": [
+     0,
+     0,
+     0
+    ],
+    "scaling": [
+     1,
+     1,
+     1
+    ],
+    "isVisible": true,
+    "isEnabled": true,
+    "instances": 0,
+    "vertices": 6
+   },
+   {
+    "name": "bet-23",
+    "parentId": "23ee37d1-13f0-4317-b652-d83f636722b3",
+    "materialId": null,
+    "position": [
+     0.1449,
+     0.0005,
+     0.0781
+    ],
+    "rotation": [
+     0,
+     0,
+     0
+    ],
+    "scaling": [
+     1,
+     1,
+     1
+    ],
+    "isVisible": true,
+    "isEnabled": true,
+    "instances": 0,
+    "vertices": 6
+   },
+   {
+    "name": "bet-from1to18",
+    "parentId": "23ee37d1-13f0-4317-b652-d83f636722b3",
+    "materialId": null,
+    "position": [
+     -0.4506,
+     0.0005,
+     -0.1731
+    ],
+    "rotation": [
+     0,
+     0,
+     0
+    ],
+    "scaling": [
+     1,
+     1,
+     1
+    ],
+    "isVisible": true,
+    "isEnabled": true,
+    "instances": 0,
+    "vertices": 6
+   },
+   {
+    "name": "bet-10",
+    "parentId": "23ee37d1-13f0-4317-b652-d83f636722b3",
+    "materialId": null,
+    "position": [
+     -0.2215,
+     0.0005,
+     -0.0132
+    ],
+    "rotation": [
+     0,
+     0,
+     0
+    ],
+    "scaling": [
+     1,
+     1,
+     1
+    ],
+    "isVisible": true,
+    "isEnabled": true,
+    "instances": 0,
+    "vertices": 6
+   },
+   {
+    "name": "bet-20",
+    "parentId": "23ee37d1-13f0-4317-b652-d83f636722b3",
+    "materialId": null,
+    "position": [
+     0.0533,
+     0.0005,
+     0.0781
+    ],
+    "rotation": [
+     0,
+     0,
+     0
+    ],
+    "scaling": [
+     1,
+     1,
+     1
+    ],
+    "isVisible": true,
+    "isEnabled": true,
+    "instances": 0,
+    "vertices": 6
+   },
+   {
+    "name": "bet-19",
+    "parentId": "23ee37d1-13f0-4317-b652-d83f636722b3",
+    "materialId": null,
+    "position": [
+     0.0533,
+     0.0005,
+     -0.0132
+    ],
+    "rotation": [
+     0,
+     0,
+     0
+    ],
+    "scaling": [
+     1,
+     1,
+     1
+    ],
+    "isVisible": true,
+    "isEnabled": true,
+    "instances": 0,
+    "vertices": 6
+   },
+   {
+    "name": "bet-16",
+    "parentId": "23ee37d1-13f0-4317-b652-d83f636722b3",
+    "materialId": null,
+    "position": [
+     -0.0384,
+     0.0005,
+     -0.0132
+    ],
+    "rotation": [
+     0,
+     0,
+     0
+    ],
+    "scaling": [
+     1,
+     1,
+     1
+    ],
+    "isVisible": true,
+    "isEnabled": true,
+    "instances": 0,
+    "vertices": 6
+   },
+   {
+    "name": "bet-17",
+    "parentId": "23ee37d1-13f0-4317-b652-d83f636722b3",
+    "materialId": null,
+    "position": [
+     -0.0384,
+     0.0005,
+     0.0781
+    ],
+    "rotation": [
+     0,
+     0,
+     0
+    ],
+    "scaling": [
+     1,
+     1,
+     1
+    ],
+    "isVisible": true,
+    "isEnabled": true,
+    "instances": 0,
+    "vertices": 6
+   },
+   {
+    "name": "bet-3rd12",
+    "parentId": "23ee37d1-13f0-4317-b652-d83f636722b3",
+    "materialId": null,
+    "position": [
+     0.3738,
+     0.0005,
+     -0.0969
+    ],
+    "rotation": [
+     0,
+     0,
+     0
+    ],
+    "scaling": [
+     1,
+     1,
+     1
+    ],
+    "isVisible": true,
+    "isEnabled": true,
+    "instances": 0,
+    "vertices": 6
+   },
+   {
+    "name": "bet-from19to36",
+    "parentId": "23ee37d1-13f0-4317-b652-d83f636722b3",
+    "materialId": null,
+    "position": [
+     0.4651,
+     0.0005,
+     -0.1731
+    ],
+    "rotation": [
+     0,
+     0,
+     0
+    ],
+    "scaling": [
+     1,
+     1,
+     1
+    ],
+    "isVisible": true,
+    "isEnabled": true,
+    "instances": 0,
+    "vertices": 6
+   },
+   {
+    "name": "bet-14",
+    "parentId": "23ee37d1-13f0-4317-b652-d83f636722b3",
+    "materialId": null,
+    "position": [
+     -0.1299,
+     0.0005,
+     0.0781
+    ],
+    "rotation": [
+     0,
+     0,
+     0
+    ],
+    "scaling": [
+     1,
+     1,
+     1
+    ],
+    "isVisible": true,
+    "isEnabled": true,
+    "instances": 0,
+    "vertices": 6
+   },
+   {
+    "name": "bet-13",
+    "parentId": "23ee37d1-13f0-4317-b652-d83f636722b3",
+    "materialId": null,
+    "position": [
+     -0.1299,
+     0.0005,
+     -0.0132
+    ],
+    "rotation": [
+     0,
+     0,
+     0
+    ],
+    "scaling": [
+     1,
+     1,
+     1
+    ],
+    "isVisible": true,
+    "isEnabled": true,
+    "instances": 0,
+    "vertices": 6
+   },
+   {
+    "name": "bet-middle2to1",
+    "parentId": "23ee37d1-13f0-4317-b652-d83f636722b3",
+    "materialId": null,
+    "position": [
+     0.5952,
+     0.0005,
+     0.0781
+    ],
+    "rotation": [
+     0,
+     0,
+     0
+    ],
+    "scaling": [
+     1,
+     1,
+     1
+    ],
+    "isVisible": true,
+    "isEnabled": true,
+    "instances": 0,
+    "vertices": 6
+   },
+   {
+    "name": "bet-36",
+    "parentId": "23ee37d1-13f0-4317-b652-d83f636722b3",
+    "materialId": null,
+    "position": [
+     0.5112,
+     0.0005,
+     0.1692
+    ],
+    "rotation": [
+     0,
+     0,
+     0
+    ],
+    "scaling": [
+     1,
+     1,
+     1
+    ],
+    "isVisible": true,
+    "isEnabled": true,
+    "instances": 0,
+    "vertices": 6
+   },
+   {
+    "name": "bet-33",
+    "parentId": "23ee37d1-13f0-4317-b652-d83f636722b3",
+    "materialId": null,
+    "position": [
+     0.4196,
+     0.0005,
+     0.1692
+    ],
+    "rotation": [
+     0,
+     0,
+     0
+    ],
+    "scaling": [
+     1,
+     1,
+     1
+    ],
+    "isVisible": true,
+    "isEnabled": true,
+    "instances": 0,
+    "vertices": 6
+   },
+   {
+    "name": "bet-30",
+    "parentId": "23ee37d1-13f0-4317-b652-d83f636722b3",
+    "materialId": null,
+    "position": [
+     0.3279,
+     0.0005,
+     0.1692
+    ],
+    "rotation": [
+     0,
+     0,
+     0
+    ],
+    "scaling": [
+     1,
+     1,
+     1
+    ],
+    "isVisible": true,
+    "isEnabled": true,
+    "instances": 0,
+    "vertices": 6
+   },
+   {
+    "name": "bet-27",
+    "parentId": "23ee37d1-13f0-4317-b652-d83f636722b3",
+    "materialId": null,
+    "position": [
+     0.2365,
+     0.0005,
+     0.1692
+    ],
+    "rotation": [
+     0,
+     0,
+     0
+    ],
+    "scaling": [
+     1,
+     1,
+     1
+    ],
+    "isVisible": true,
+    "isEnabled": true,
+    "instances": 0,
+    "vertices": 6
+   },
+   {
+    "name": "bet-21",
+    "parentId": "23ee37d1-13f0-4317-b652-d83f636722b3",
+    "materialId": null,
+    "position": [
+     0.0533,
+     0.0005,
+     0.1692
+    ],
+    "rotation": [
+     0,
+     0,
+     0
+    ],
+    "scaling": [
+     1,
+     1,
+     1
+    ],
+    "isVisible": true,
+    "isEnabled": true,
+    "instances": 0,
+    "vertices": 6
+   },
+   {
+    "name": "bet-top2to1",
+    "parentId": "23ee37d1-13f0-4317-b652-d83f636722b3",
+    "materialId": null,
+    "position": [
+     0.5952,
+     0.0005,
+     0.1692
+    ],
+    "rotation": [
+     0,
+     0,
+     0
+    ],
+    "scaling": [
+     1,
+     1,
+     1
+    ],
+    "isVisible": true,
+    "isEnabled": true,
+    "instances": 0,
+    "vertices": 6
+   },
+   {
+    "name": "bet-18",
+    "parentId": "23ee37d1-13f0-4317-b652-d83f636722b3",
+    "materialId": null,
+    "position": [
+     -0.0384,
+     0.0005,
+     0.1692
+    ],
+    "rotation": [
+     0,
+     0,
+     0
+    ],
+    "scaling": [
+     1,
+     1,
+     1
+    ],
+    "isVisible": true,
+    "isEnabled": true,
+    "instances": 0,
+    "vertices": 6
+   },
+   {
+    "name": "bet-15",
+    "parentId": "23ee37d1-13f0-4317-b652-d83f636722b3",
+    "materialId": null,
+    "position": [
+     -0.1299,
+     0.0005,
+     0.1692
+    ],
+    "rotation": [
+     0,
+     0,
+     0
+    ],
+    "scaling": [
+     1,
+     1,
+     1
+    ],
+    "isVisible": true,
+    "isEnabled": true,
+    "instances": 0,
+    "vertices": 6
+   },
+   {
+    "name": "bet-12",
+    "parentId": "23ee37d1-13f0-4317-b652-d83f636722b3",
+    "materialId": null,
+    "position": [
+     -0.2215,
+     0.0005,
+     0.1692
+    ],
+    "rotation": [
+     0,
+     0,
+     0
+    ],
+    "scaling": [
+     1,
+     1,
+     1
+    ],
+    "isVisible": true,
+    "isEnabled": true,
+    "instances": 0,
+    "vertices": 6
+   },
+   {
+    "name": "bet-9",
+    "parentId": "23ee37d1-13f0-4317-b652-d83f636722b3",
+    "materialId": null,
+    "position": [
+     -0.3131,
+     0.0005,
+     0.1692
+    ],
+    "rotation": [
+     0,
+     0,
+     0
+    ],
+    "scaling": [
+     1,
+     1,
+     1
+    ],
+    "isVisible": true,
+    "isEnabled": true,
+    "instances": 0,
+    "vertices": 6
+   },
+   {
+    "name": "bet-6",
+    "parentId": "23ee37d1-13f0-4317-b652-d83f636722b3",
+    "materialId": null,
+    "position": [
+     -0.4046,
+     0.0005,
+     0.1692
+    ],
+    "rotation": [
+     0,
+     0,
+     0
+    ],
+    "scaling": [
+     1,
+     1,
+     1
+    ],
+    "isVisible": true,
+    "isEnabled": true,
+    "instances": 0,
+    "vertices": 6
+   },
+   {
+    "name": "bet-3",
+    "parentId": "23ee37d1-13f0-4317-b652-d83f636722b3",
+    "materialId": null,
+    "position": [
+     -0.4961,
+     0.0005,
+     0.1692
+    ],
+    "rotation": [
+     0,
+     0,
+     0
+    ],
+    "scaling": [
+     1,
+     1,
+     1
+    ],
+    "isVisible": true,
+    "isEnabled": true,
+    "instances": 0,
+    "vertices": 6
+   },
+   {
+    "name": "bet-0",
+    "parentId": "23ee37d1-13f0-4317-b652-d83f636722b3",
+    "materialId": null,
+    "position": [
+     -0.588,
+     0.0005,
+     0.0779
+    ],
+    "rotation": [
+     0,
+     0,
+     0
+    ],
+    "scaling": [
+     1,
+     1,
+     1
+    ],
+    "isVisible": true,
+    "isEnabled": true,
+    "instances": 0,
+    "vertices": 12
+   },
+   {
+    "name": "bet-24",
+    "parentId": "23ee37d1-13f0-4317-b652-d83f636722b3",
+    "materialId": null,
+    "position": [
+     0.1449,
+     0.0005,
+     0.1692
+    ],
+    "rotation": [
+     0,
+     0,
+     0
+    ],
+    "scaling": [
+     1,
+     1,
+     1
+    ],
+    "isVisible": true,
+    "isEnabled": true,
+    "instances": 0,
+    "vertices": 6
+   },
+   {
+    "name": "roulette-racetrack-container",
+    "parentId": "0c94668e-ada9-4dd7-bf97-f70fbc8d197f",
+    "materialId": null,
+    "position": [
+     0,
+     0,
+     0.1535
+    ],
+    "rotation": [
+     0,
+     0,
+     0
+    ],
+    "scaling": [
+     1,
+     1,
+     1
+    ],
+    "isVisible": true,
+    "isEnabled": true,
+    "instances": 0,
+    "vertices": 36
+   },
+   {
+    "name": "camera-racetrack",
+    "parentId": "6bf490f3-9121-49a3-b0ef-c700dde79bcf",
+    "materialId": null,
+    "position": [
+     -0.0447,
+     0.3242,
+     0.0121
+    ],
+    "rotation": [
+     0,
+     0,
+     0
+    ],
+    "scaling": [
+     1,
+     1,
+     1
+    ],
+    "isVisible": true,
+    "isEnabled": true,
+    "instances": 0,
+    "vertices": 36
+   },
+   {
+    "name": "bet-special-orphelins_a_cheval",
+    "parentId": "6bf490f3-9121-49a3-b0ef-c700dde79bcf",
+    "materialId": null,
+    "position": [
+     -0.083,
+     0.0004,
+     0.0001
+    ],
+    "rotation": [
+     0,
+     0,
+     0
+    ],
+    "scaling": [
+     1,
+     1,
+     1
+    ],
+    "isVisible": true,
+    "isEnabled": true,
+    "instances": 0,
+    "vertices": 6
+   },
+   {
+    "name": "bet-special-23",
+    "parentId": "6bf490f3-9121-49a3-b0ef-c700dde79bcf",
+    "materialId": null,
+    "position": [
+     -0.359,
+     0.0004,
+     -0.0184
+    ],
+    "rotation": [
+     0,
+     0,
+     0
+    ],
+    "scaling": [
+     1,
+     1,
+     1
+    ],
+    "isVisible": true,
+    "isEnabled": true,
+    "instances": 0,
+    "vertices": 12
+   },
+   {
+    "name": "bet-special-tiers_du_cylindre",
+    "parentId": "6bf490f3-9121-49a3-b0ef-c700dde79bcf",
+    "materialId": null,
+    "position": [
+     -0.2193,
+     0.0004,
+     0.0002
+    ],
+    "rotation": [
+     0,
+     0,
+     0
+    ],
+    "scaling": [
+     1,
+     1,
+     1
+    ],
+    "isVisible": true,
+    "isEnabled": true,
+    "instances": 0,
+    "vertices": 39
+   },
+   {
+    "name": "bet-special-10",
+    "parentId": "6bf490f3-9121-49a3-b0ef-c700dde79bcf",
+    "materialId": null,
+    "position": [
+     -0.36,
+     0.0004,
+     0.0203
+    ],
+    "rotation": [
+     0,
+     0,
+     0
+    ],
+    "scaling": [
+     1,
+     1,
+     1
+    ],
+    "isVisible": true,
+    "isEnabled": true,
+    "instances": 0,
+    "vertices": 12
+   },
+   {
+    "name": "bet-special-voisins_du_zero",
+    "parentId": "6bf490f3-9121-49a3-b0ef-c700dde79bcf",
+    "materialId": null,
+    "position": [
+     0.1185,
+     0.0004,
+     0.0001
+    ],
+    "rotation": [
+     0,
+     0,
+     0
+    ],
+    "scaling": [
+     1,
+     1,
+     1
+    ],
+    "isVisible": true,
+    "isEnabled": true,
+    "instances": 0,
+    "vertices": 33
+   },
+   {
+    "name": "bet-special-26",
+    "parentId": "6bf490f3-9121-49a3-b0ef-c700dde79bcf",
+    "materialId": null,
+    "position": [
+     0.3606,
+     0.0004,
+     0.0008
+    ],
+    "rotation": [
+     0,
+     0,
+     0
+    ],
+    "scaling": [
+     1,
+     1,
+     1
+    ],
+    "isVisible": true,
+    "isEnabled": true,
+    "instances": 0,
+    "vertices": 12
+   },
+   {
+    "name": "bet-special-0",
+    "parentId": "6bf490f3-9121-49a3-b0ef-c700dde79bcf",
+    "materialId": null,
+    "position": [
+     0.3462,
+     0.0004,
+     -0.0474
+    ],
+    "rotation": [
+     0,
+     0,
+     0
+    ],
+    "scaling": [
+     1,
+     1,
+     1
+    ],
+    "isVisible": true,
+    "isEnabled": true,
+    "instances": 0,
+    "vertices": 12
+   },
+   {
+    "name": "bet-special-jeu_zero",
+    "parentId": "6bf490f3-9121-49a3-b0ef-c700dde79bcf",
+    "materialId": null,
+    "position": [
+     0.255,
+     0.0004,
+     0.0002
+    ],
+    "rotation": [
+     0,
+     0,
+     0
+    ],
+    "scaling": [
+     1,
+     1,
+     1
+    ],
+    "isVisible": true,
+    "isEnabled": true,
+    "instances": 0,
+    "vertices": 60
+   },
+   {
+    "name": "bet-special-34",
+    "parentId": "6bf490f3-9121-49a3-b0ef-c700dde79bcf",
+    "materialId": null,
+    "position": [
+     -0.0389,
+     0.0004,
+     -0.0755
+    ],
+    "rotation": [
+     0,
+     0,
+     0
+    ],
+    "scaling": [
+     1,
+     1,
+     1
+    ],
+    "isVisible": true,
+    "isEnabled": true,
+    "instances": 0,
+    "vertices": 6
+   },
+   {
+    "name": "bet-special-6",
+    "parentId": "6bf490f3-9121-49a3-b0ef-c700dde79bcf",
+    "materialId": null,
+    "position": [
+     -0.0816,
+     0.0004,
+     -0.0755
+    ],
+    "rotation": [
+     0,
+     0,
+     0
+    ],
+    "scaling": [
+     1,
+     1,
+     1
+    ],
+    "isVisible": true,
+    "isEnabled": true,
+    "instances": 0,
+    "vertices": 6
+   },
+   {
+    "name": "bet-special-17",
+    "parentId": "6bf490f3-9121-49a3-b0ef-c700dde79bcf",
+    "materialId": null,
+    "position": [
+     0.0029,
+     0.0004,
+     -0.0755
+    ],
+    "rotation": [
+     0,
+     0,
+     0
+    ],
+    "scaling": [
+     1,
+     1,
+     1
+    ],
+    "isVisible": true,
+    "isEnabled": true,
+    "instances": 0,
+    "vertices": 6
+   },
+   {
+    "name": "bet-special-25",
+    "parentId": "6bf490f3-9121-49a3-b0ef-c700dde79bcf",
+    "materialId": null,
+    "position": [
+     0.0449,
+     0.0004,
+     -0.0755
+    ],
+    "rotation": [
+     0,
+     0,
+     0
+    ],
+    "scaling": [
+     1,
+     1,
+     1
+    ],
+    "isVisible": true,
+    "isEnabled": true,
+    "instances": 0,
+    "vertices": 6
+   },
+   {
+    "name": "bet-special-2",
+    "parentId": "6bf490f3-9121-49a3-b0ef-c700dde79bcf",
+    "materialId": null,
+    "position": [
+     0.0879,
+     0.0004,
+     -0.0755
+    ],
+    "rotation": [
+     0,
+     0,
+     0
+    ],
+    "scaling": [
+     1,
+     1,
+     1
+    ],
+    "isVisible": true,
+    "isEnabled": true,
+    "instances": 0,
+    "vertices": 6
+   },
+   {
+    "name": "bet-special-21",
+    "parentId": "6bf490f3-9121-49a3-b0ef-c700dde79bcf",
+    "materialId": null,
+    "position": [
+     0.1305,
+     0.0004,
+     -0.0755
+    ],
+    "rotation": [
+     0,
+     0,
+     0
+    ],
+    "scaling": [
+     1,
+     1,
+     1
+    ],
+    "isVisible": true,
+    "isEnabled": true,
+    "instances": 0,
+    "vertices": 6
+   },
+   {
+    "name": "bet-special-4",
+    "parentId": "6bf490f3-9121-49a3-b0ef-c700dde79bcf",
+    "materialId": null,
+    "position": [
+     0.1741,
+     0.0004,
+     -0.0755
+    ],
+    "rotation": [
+     0,
+     0,
+     0
+    ],
+    "scaling": [
+     1,
+     1,
+     1
+    ],
+    "isVisible": true,
+    "isEnabled": true,
+    "instances": 0,
+    "vertices": 6
+   },
+   {
+    "name": "bet-special-19",
+    "parentId": "6bf490f3-9121-49a3-b0ef-c700dde79bcf",
+    "materialId": null,
+    "position": [
+     0.2174,
+     0.0004,
+     -0.0755
+    ],
+    "rotation": [
+     0,
+     0,
+     0
+    ],
+    "scaling": [
+     1,
+     1,
+     1
+    ],
+    "isVisible": true,
+    "isEnabled": true,
+    "instances": 0,
+    "vertices": 6
+   },
+   {
+    "name": "bet-special-27",
+    "parentId": "6bf490f3-9121-49a3-b0ef-c700dde79bcf",
+    "materialId": null,
+    "position": [
+     -0.1251,
+     0.0004,
+     -0.0755
+    ],
+    "rotation": [
+     0,
+     0,
+     0
+    ],
+    "scaling": [
+     1,
+     1,
+     1
+    ],
+    "isVisible": true,
+    "isEnabled": true,
+    "instances": 0,
+    "vertices": 6
+   },
+   {
+    "name": "bet-special-32",
+    "parentId": "6bf490f3-9121-49a3-b0ef-c700dde79bcf",
+    "materialId": null,
+    "position": [
+     0.3057,
+     0.0004,
+     -0.0749
+    ],
+    "rotation": [
+     0,
+     0,
+     0
+    ],
+    "scaling": [
+     1,
+     1,
+     1
+    ],
+    "isVisible": true,
+    "isEnabled": true,
+    "instances": 0,
+    "vertices": 15
+   },
+   {
+    "name": "bet-special-13",
+    "parentId": "6bf490f3-9121-49a3-b0ef-c700dde79bcf",
+    "materialId": null,
+    "position": [
+     -0.1681,
+     0.0004,
+     -0.0755
+    ],
+    "rotation": [
+     0,
+     0,
+     0
+    ],
+    "scaling": [
+     1,
+     1,
+     1
+    ],
+    "isVisible": true,
+    "isEnabled": true,
+    "instances": 0,
+    "vertices": 6
+   },
+   {
+    "name": "bet-special-36",
+    "parentId": "6bf490f3-9121-49a3-b0ef-c700dde79bcf",
+    "materialId": null,
+    "position": [
+     -0.2099,
+     0.0004,
+     -0.0755
+    ],
+    "rotation": [
+     0,
+     0,
+     0
+    ],
+    "scaling": [
+     1,
+     1,
+     1
+    ],
+    "isVisible": true,
+    "isEnabled": true,
+    "instances": 0,
+    "vertices": 6
+   },
+   {
+    "name": "bet-special-11",
+    "parentId": "6bf490f3-9121-49a3-b0ef-c700dde79bcf",
+    "materialId": null,
+    "position": [
+     -0.253,
+     0.0004,
+     -0.0755
+    ],
+    "rotation": [
+     0,
+     0,
+     0
+    ],
+    "scaling": [
+     1,
+     1,
+     1
+    ],
+    "isVisible": true,
+    "isEnabled": true,
+    "instances": 0,
+    "vertices": 6
+   },
+   {
+    "name": "bet-special-35",
+    "parentId": "6bf490f3-9121-49a3-b0ef-c700dde79bcf",
+    "materialId": null,
+    "position": [
+     0.3039,
+     0.0004,
+     0.0731
+    ],
+    "rotation": [
+     0,
+     0,
+     0
+    ],
+    "scaling": [
+     1,
+     1,
+     1
+    ],
+    "isVisible": true,
+    "isEnabled": true,
+    "instances": 0,
+    "vertices": 12
+   },
+   {
+    "name": "bet-special-12",
+    "parentId": "6bf490f3-9121-49a3-b0ef-c700dde79bcf",
+    "materialId": null,
+    "position": [
+     0.2584,
+     0.0004,
+     0.0756
+    ],
+    "rotation": [
+     0,
+     0,
+     0
+    ],
+    "scaling": [
+     1,
+     1,
+     1
+    ],
+    "isVisible": true,
+    "isEnabled": true,
+    "instances": 0,
+    "vertices": 6
+   },
+   {
+    "name": "bet-special-28",
+    "parentId": "6bf490f3-9121-49a3-b0ef-c700dde79bcf",
+    "materialId": null,
+    "position": [
+     0.2156,
+     0.0004,
+     0.0756
+    ],
+    "rotation": [
+     0,
+     0,
+     0
+    ],
+    "scaling": [
+     1,
+     1,
+     1
+    ],
+    "isVisible": true,
+    "isEnabled": true,
+    "instances": 0,
+    "vertices": 6
+   },
+   {
+    "name": "bet-special-7",
+    "parentId": "6bf490f3-9121-49a3-b0ef-c700dde79bcf",
+    "materialId": null,
+    "position": [
+     0.1737,
+     0.0004,
+     0.0756
+    ],
+    "rotation": [
+     0,
+     0,
+     0
+    ],
+    "scaling": [
+     1,
+     1,
+     1
+    ],
+    "isVisible": true,
+    "isEnabled": true,
+    "instances": 0,
+    "vertices": 6
+   },
+   {
+    "name": "bet-special-29",
+    "parentId": "6bf490f3-9121-49a3-b0ef-c700dde79bcf",
+    "materialId": null,
+    "position": [
+     0.1311,
+     0.0004,
+     0.0756
+    ],
+    "rotation": [
+     0,
+     0,
+     0
+    ],
+    "scaling": [
+     1,
+     1,
+     1
+    ],
+    "isVisible": true,
+    "isEnabled": true,
+    "instances": 0,
+    "vertices": 6
+   },
+   {
+    "name": "bet-special-18",
+    "parentId": "6bf490f3-9121-49a3-b0ef-c700dde79bcf",
+    "materialId": null,
+    "position": [
+     0.0883,
+     0.0004,
+     0.0756
+    ],
+    "rotation": [
+     0,
+     0,
+     0
+    ],
+    "scaling": [
+     1,
+     1,
+     1
+    ],
+    "isVisible": true,
+    "isEnabled": true,
+    "instances": 0,
+    "vertices": 6
+   },
+   {
+    "name": "bet-special-22",
+    "parentId": "6bf490f3-9121-49a3-b0ef-c700dde79bcf",
+    "materialId": null,
+    "position": [
+     0.0455,
+     0.0004,
+     0.0756
+    ],
+    "rotation": [
+     0,
+     0,
+     0
+    ],
+    "scaling": [
+     1,
+     1,
+     1
+    ],
+    "isVisible": true,
+    "isEnabled": true,
+    "instances": 0,
+    "vertices": 6
+   },
+   {
+    "name": "bet-special-9",
+    "parentId": "6bf490f3-9121-49a3-b0ef-c700dde79bcf",
+    "materialId": null,
+    "position": [
+     0.0022,
+     0.0004,
+     0.0756
+    ],
+    "rotation": [
+     0,
+     0,
+     0
+    ],
+    "scaling": [
+     1,
+     1,
+     1
+    ],
+    "isVisible": true,
+    "isEnabled": true,
+    "instances": 0,
+    "vertices": 6
+   },
+   {
+    "name": "bet-special-31",
+    "parentId": "6bf490f3-9121-49a3-b0ef-c700dde79bcf",
+    "materialId": null,
+    "position": [
+     -0.0403,
+     0.0004,
+     0.0756
+    ],
+    "rotation": [
+     0,
+     0,
+     0
+    ],
+    "scaling": [
+     1,
+     1,
+     1
+    ],
+    "isVisible": true,
+    "isEnabled": true,
+    "instances": 0,
+    "vertices": 6
+   },
+   {
+    "name": "bet-special-14",
+    "parentId": "6bf490f3-9121-49a3-b0ef-c700dde79bcf",
+    "materialId": null,
+    "position": [
+     -0.0824,
+     0.0004,
+     0.0756
+    ],
+    "rotation": [
+     0,
+     0,
+     0
+    ],
+    "scaling": [
+     1,
+     1,
+     1
+    ],
+    "isVisible": true,
+    "isEnabled": true,
+    "instances": 0,
+    "vertices": 6
+   },
+   {
+    "name": "bet-special-20",
+    "parentId": "6bf490f3-9121-49a3-b0ef-c700dde79bcf",
+    "materialId": null,
+    "position": [
+     -0.1252,
+     0.0004,
+     0.0756
+    ],
+    "rotation": [
+     0,
+     0,
+     0
+    ],
+    "scaling": [
+     1,
+     1,
+     1
+    ],
+    "isVisible": true,
+    "isEnabled": true,
+    "instances": 0,
+    "vertices": 6
+   },
+   {
+    "name": "bet-special-1",
+    "parentId": "6bf490f3-9121-49a3-b0ef-c700dde79bcf",
+    "materialId": null,
+    "position": [
+     -0.1686,
+     0.0004,
+     0.0756
+    ],
+    "rotation": [
+     0,
+     0,
+     0
+    ],
+    "scaling": [
+     1,
+     1,
+     1
+    ],
+    "isVisible": true,
+    "isEnabled": true,
+    "instances": 0,
+    "vertices": 6
+   },
+   {
+    "name": "bet-special-33",
+    "parentId": "6bf490f3-9121-49a3-b0ef-c700dde79bcf",
+    "materialId": null,
+    "position": [
+     -0.2104,
+     0.0004,
+     0.0756
+    ],
+    "rotation": [
+     0,
+     0,
+     0
+    ],
+    "scaling": [
+     1,
+     1,
+     1
+    ],
+    "isVisible": true,
+    "isEnabled": true,
+    "instances": 0,
+    "vertices": 6
+   },
+   {
+    "name": "bet-special-16",
+    "parentId": "6bf490f3-9121-49a3-b0ef-c700dde79bcf",
+    "materialId": null,
+    "position": [
+     -0.2531,
+     0.0004,
+     0.0756
+    ],
+    "rotation": [
+     0,
+     0,
+     0
+    ],
+    "scaling": [
+     1,
+     1,
+     1
+    ],
+    "isVisible": true,
+    "isEnabled": true,
+    "instances": 0,
+    "vertices": 6
+   },
+   {
+    "name": "bet-special-24",
+    "parentId": "6bf490f3-9121-49a3-b0ef-c700dde79bcf",
+    "materialId": null,
+    "position": [
+     -0.3007,
+     0.0004,
+     0.0729
+    ],
+    "rotation": [
+     0,
+     0,
+     0
+    ],
+    "scaling": [
+     1,
+     1,
+     1
+    ],
+    "isVisible": true,
+    "isEnabled": true,
+    "instances": 0,
+    "vertices": 12
+   },
+   {
+    "name": "bet-special-5",
+    "parentId": "6bf490f3-9121-49a3-b0ef-c700dde79bcf",
+    "materialId": null,
+    "position": [
+     -0.3382,
+     0.0004,
+     0.0532
+    ],
+    "rotation": [
+     0,
+     0,
+     0
+    ],
+    "scaling": [
+     1,
+     1,
+     1
+    ],
+    "isVisible": true,
+    "isEnabled": true,
+    "instances": 0,
+    "vertices": 12
+   },
+   {
+    "name": "bet-special-30",
+    "parentId": "6bf490f3-9121-49a3-b0ef-c700dde79bcf",
+    "materialId": null,
+    "position": [
+     -0.3009,
+     0.0004,
+     -0.0754
+    ],
+    "rotation": [
+     0,
+     0,
+     0
+    ],
+    "scaling": [
+     1,
+     1,
+     1
+    ],
+    "isVisible": true,
+    "isEnabled": true,
+    "instances": 0,
+    "vertices": 12
+   },
+   {
+    "name": "bet-special-15",
+    "parentId": "6bf490f3-9121-49a3-b0ef-c700dde79bcf",
+    "materialId": null,
+    "position": [
+     0.2592,
+     0.0004,
+     -0.0755
+    ],
+    "rotation": [
+     0,
+     0,
+     0
+    ],
+    "scaling": [
+     1,
+     1,
+     1
+    ],
+    "isVisible": true,
+    "isEnabled": true,
+    "instances": 0,
+    "vertices": 6
+   },
+   {
+    "name": "bet-special-8",
+    "parentId": "6bf490f3-9121-49a3-b0ef-c700dde79bcf",
+    "materialId": null,
+    "position": [
+     -0.3383,
+     0.0004,
+     -0.055
+    ],
+    "rotation": [
+     0,
+     0,
+     0
+    ],
+    "scaling": [
+     1,
+     1,
+     1
+    ],
+    "isVisible": true,
+    "isEnabled": true,
+    "instances": 0,
+    "vertices": 12
+   },
+   {
+    "name": "bet-special-3",
+    "parentId": "6bf490f3-9121-49a3-b0ef-c700dde79bcf",
+    "materialId": null,
+    "position": [
+     0.3439,
+     0.0004,
+     0.0485
+    ],
+    "rotation": [
+     0,
+     0,
+     0
+    ],
+    "scaling": [
+     1,
+     1,
+     1
+    ],
+    "isVisible": true,
+    "isEnabled": true,
+    "instances": 0,
+    "vertices": 12
+   },
+   {
+    "name": "roulette-racetrack",
+    "parentId": "6bf490f3-9121-49a3-b0ef-c700dde79bcf",
+    "materialId": null,
+    "position": [
+     0,
+     0,
+     0
+    ],
+    "rotation": [
+     0,
+     0,
+     0
+    ],
+    "scaling": [
+     1,
+     1,
+     1
+    ],
+    "isVisible": true,
+    "isEnabled": true,
+    "instances": 0,
+    "vertices": 6
+   }
+  ]
+ },
+ {
+  "file": "turret.3789fa51.babylon",
+  "sha256": "7a0450542ad56e2e6272fdbd8888be3e1e4a74eabcc62d51bcbad39018745753",
+  "bytes": 461507,
+  "shared_with_american_roulette": null,
+  "scene": {},
+  "cameras": [],
+  "lights": [],
+  "materials": [
+   {
+    "name": "roulette_turret_mat",
+    "customType": "BABYLON.PBRMetallicRoughnessMaterial",
+    "baseColor": [
+     0.8768,
+     0.8768,
+     0.8768
+    ],
+    "baseTexture": null,
+    "metallic": 1,
+    "roughness": 1,
+    "metallicRoughnessTexture": null,
+    "maxSimultaneousLights": 4,
+    "disableLighting": false,
+    "invertNormalMapX": false,
+    "invertNormalMapY": false,
+    "emissive": [
+     0,
+     0,
+     0
+    ],
+    "emissiveTexture": null,
+    "occlusionStrength": 1,
+    "occlusionTexture": null,
+    "alphaCutOff": 0.4,
+    "transparencyMode": 0,
+    "doubleSided": false,
+    "backFaceCulling": true,
+    "wireframe": false,
+    "alpha": 1,
+    "alphaMode": 2
+   }
+  ],
+  "meshes": [
+   {
+    "name": "roulette-turret",
+    "parentId": null,
+    "materialId": "7958a70a-31e7-4aaa-b0d2-623326cb3fd4",
+    "position": [
+     0,
+     0,
+     0
+    ],
+    "rotation": [
+     0,
+     0,
+     0
+    ],
+    "scaling": [
+     1,
+     1,
+     1
+    ],
+    "isVisible": true,
+    "isEnabled": true,
+    "instances": 0,
+    "vertices": 5580
+   },
+   {
+    "name": "camera-wheel",
+    "parentId": "4c306c32-4116-4ad0-8254-901f2c5a36b5",
+    "materialId": null,
+    "position": [
+     8e-05,
+     1.146617,
+     0.000123
+    ],
+    "rotation": [
+     0,
+     0,
+     0
+    ],
+    "scaling": [
+     1,
+     1,
+     1
+    ],
+    "isVisible": true,
+    "isEnabled": true,
+    "instances": 0,
+    "vertices": 36
+   }
+  ]
+ },
+ {
+  "file": "plaque.18310964.babylon",
+  "sha256": "80b312096c6196e9d83c91fa34bd15cc643ed79d4955e2f12dda1830c3ad6b86",
+  "bytes": 13346,
+  "shared_with_american_roulette": "https://static.egcdn.com/frontend/evo/r2/models/plaque.18310964.babylon",
+  "scene": {},
+  "cameras": [],
+  "lights": [],
+  "materials": [
+   {
+    "name": "highstake_mat",
+    "customType": "BABYLON.StandardMaterial",
+    "ambient": [
+     1,
+     1,
+     1
+    ],
+    "diffuse": [
+     1,
+     1,
+     1
+    ],
+    "specular": [
+     0,
+     0,
+     0
+    ],
+    "emissive": [
+     1,
+     1,
+     1
+    ],
+    "specularPower": 25.6,
+    "diffuseFresnelParameters": null,
+    "ambientTexture": null,
+    "opacityTexture": null,
+    "opacityFresnelParameters": null,
+    "reflectionTexture": null,
+    "reflectionFresnelParameters": null,
+    "lightmapTexture": null,
+    "useLightmapAsShadowmap": false,
+    "emissiveFresnelParameters": null,
+    "specularTexture": null,
+    "bumpTexture": null,
+    "useSpecularOverAlpha": true,
+    "disableLighting": true,
+    "useEmissiveAsIllumination": false,
+    "linkEmissiveWithDiffuse": false,
+    "twoSidedLighting": false,
+    "useGlossinessFromSpecularMapAlpha": false,
+    "backFaceCulling": true,
+    "separateCullingPass": false,
+    "wireframe": false,
+    "alpha": 1,
+    "alphaMode": 2,
+    "maxSimultaneousLights": 4
+   }
+  ],
+  "meshes": [
+   {
+    "name": "high-stakes-card",
+    "parentId": null,
+    "materialId": "fcfb99da-3e35-4d5c-b2a0-f5bf06104da7",
+    "position": [
+     0,
+     0,
+     0
+    ],
+    "rotation": null,
+    "scaling": [
+     1,
+     1,
+     1
+    ],
+    "isVisible": true,
+    "isEnabled": true,
+    "instances": 0,
+    "vertices": 108
+   }
+  ]
+ },
+ {
+  "file": "decisionbu.16dbdffd.babylon",
+  "sha256": "c39c68c4e973f5afa9dfe01022721f413d098b46fc5eee61d7861283711ea394",
+  "bytes": 34382,
+  "shared_with_american_roulette": "https://static.egcdn.com/frontend/evo/r2/models/decisionbu.16dbdffd.babylon",
+  "scene": {},
+  "cameras": [],
+  "lights": [],
+  "materials": [
+   {
+    "name": "button_base",
+    "customType": "BABYLON.StandardMaterial",
+    "ambient": [
+     1,
+     1,
+     1
+    ],
+    "diffuse": [
+     1,
+     1,
+     1
+    ],
+    "specular": [
+     0,
+     0,
+     0
+    ],
+    "emissive": [
+     1,
+     1,
+     1
+    ],
+    "specularPower": 25.6,
+    "diffuseTexture": {
+     "name": "button_base.webp",
+     "level": 1,
+     "coordinatesIndex": 0,
+     "uScale": 1,
+     "vScale": -1,
+     "hasAlpha": false
+    },
+    "diffuseFresnelParameters": null,
+    "ambientTexture": null,
+    "opacityTexture": null,
+    "opacityFresnelParameters": null,
+    "reflectionTexture": null,
+    "reflectionFresnelParameters": null,
+    "emissiveTexture": {
+     "name": "button_base.webp",
+     "level": 1,
+     "coordinatesIndex": 0,
+     "uScale": 1,
+     "vScale": -1,
+     "hasAlpha": false
+    },
+    "lightmapTexture": null,
+    "useLightmapAsShadowmap": false,
+    "emissiveFresnelParameters": null,
+    "specularTexture": null,
+    "bumpTexture": null,
+    "useSpecularOverAlpha": true,
+    "disableLighting": true,
+    "useEmissiveAsIllumination": false,
+    "linkEmissiveWithDiffuse": false,
+    "twoSidedLighting": false,
+    "useGlossinessFromSpecularMapAlpha": false,
+    "backFaceCulling": true,
+    "wireframe": false,
+    "alpha": 1,
+    "alphaMode": 2,
+    "maxSimultaneousLights": 4
+   }
+  ],
+  "meshes": [
+   {
+    "name": "buttonparent_dummy",
+    "parentId": null,
+    "materialId": null,
+    "position": [
+     0,
+     0,
+     0
+    ],
+    "rotation": [
+     0,
+     0,
+     0
+    ],
+    "scaling": [
+     1,
+     1,
+     1
+    ],
+    "isVisible": true,
+    "isEnabled": false,
+    "instances": 0,
+    "vertices": null
+   },
+   {
+    "name": "button",
+    "parentId": "6e85e808-c762-4ba6-a08f-148e55a9731f",
+    "materialId": null,
+    "position": [
+     0,
+     0,
+     0
+    ],
+    "rotation": [
+     0,
+     0,
+     0
+    ],
+    "scaling": [
+     1,
+     1,
+     1
+    ],
+    "isVisible": true,
+    "isEnabled": true,
+    "instances": 0,
+    "vertices": 193
+   },
+   {
+    "name": "button_frame",
+    "parentId": "6e85e808-c762-4ba6-a08f-148e55a9731f",
+    "materialId": "116e8599-326c-4c2f-9450-9206be69ebdf",
+    "position": [
+     0,
+     0,
+     0
+    ],
+    "rotation": [
+     0,
+     0,
+     0
+    ],
+    "scaling": [
+     1,
+     1,
+     1
+    ],
+    "isVisible": true,
+    "isEnabled": true,
+    "instances": 0,
+    "vertices": 205
+   }
+  ]
+ },
+ {
+  "file": "door.36c5fd4b.babylon",
+  "sha256": "e442e63e3afa5e481322816f4617f59f2cc95ed6b3c121c1217a68fabc1c019b",
+  "bytes": 411896,
+  "shared_with_american_roulette": null,
+  "scene": {},
+  "cameras": [],
+  "lights": [],
+  "materials": [
+   {
+    "name": "central_logo",
+    "customType": "BABYLON.StandardMaterial",
+    "ambient": [
+     1,
+     1,
+     1
+    ],
+    "diffuse": [
+     1,
+     1,
+     1
+    ],
+    "specular": [
+     0,
+     0,
+     0
+    ],
+    "emissive": [
+     1,
+     1,
+     1
+    ],
+    "specularPower": 25.6,
+    "diffuseTexture": {
+     "name": "central_logo.jpg",
+     "level": 1,
+     "coordinatesIndex": 0,
+     "uScale": 1,
+     "vScale": -1,
+     "hasAlpha": false
+    },
+    "diffuseFresnelParameters": null,
+    "ambientTexture": null,
+    "opacityTexture": null,
+    "opacityFresnelParameters": null,
+    "reflectionTexture": null,
+    "reflectionFresnelParameters": null,
+    "emissiveTexture": {
+     "name": "central_logo.jpg",
+     "level": 1,
+     "coordinatesIndex": 0,
+     "uScale": 1,
+     "vScale": -1,
+     "hasAlpha": false
+    },
+    "lightmapTexture": null,
+    "useLightmapAsShadowmap": false,
+    "emissiveFresnelParameters": null,
+    "specularTexture": null,
+    "bumpTexture": null,
+    "useSpecularOverAlpha": true,
+    "disableLighting": true,
+    "useEmissiveAsIllumination": false,
+    "linkEmissiveWithDiffuse": false,
+    "twoSidedLighting": false,
+    "useGlossinessFromSpecularMapAlpha": false,
+    "backFaceCulling": true,
+    "separateCullingPass": false,
+    "wireframe": false,
+    "alpha": 1,
+    "alphaMode": 2,
+    "maxSimultaneousLights": 4
+   }
+  ],
+  "meshes": [
+   {
+    "name": "room_logo",
+    "parentId": null,
+    "materialId": "8a234e3f-8cf1-4c77-bafe-ffc638c38543",
+    "position": [
+     0,
+     1.3584,
+     1.9588
+    ],
+    "rotation": [
+     0,
+     0,
+     0
+    ],
+    "scaling": [
+     1,
+     1,
+     1
+    ],
+    "isVisible": true,
+    "isEnabled": true,
+    "instances": 0,
+    "vertices": 5275
+   }
+  ]
+ },
+ {
+  "file": "roulettedo.3fd7bbac.babylon",
+  "sha256": "ef04d7d643c5b73782c1bf063ecb2a3d0a3735a419e3920ee3af9cf375316985",
+  "bytes": 88913,
+  "shared_with_american_roulette": null,
+  "scene": {},
+  "cameras": [],
+  "lights": [],
+  "materials": [
+   {
+    "name": "dolly_mat",
+    "customType": "BABYLON.PBRMetallicRoughnessMaterial",
+    "baseColor": [
+     0.7156,
+     0.5103,
+     0.1221
+    ],
+    "baseTexture": null,
+    "metallic": 1,
+    "roughness": 0.5,
+    "metallicRoughnessTexture": null,
+    "maxSimultaneousLights": 4,
+    "disableLighting": false,
+    "invertNormalMapX": false,
+    "invertNormalMapY": false,
+    "normalTexture": null,
+    "emissive": [
+     0,
+     0,
+     0
+    ],
+    "emissiveTexture": null,
+    "occlusionStrength": 1,
+    "occlusionTexture": null,
+    "alphaCutOff": 0.4,
+    "transparencyMode": 0,
+    "doubleSided": false,
+    "backFaceCulling": true,
+    "wireframe": false,
+    "alpha": 1,
+    "alphaMode": 2
+   }
+  ],
+  "meshes": [
+   {
+    "name": "dolly",
+    "parentId": null,
+    "materialId": "9ac1a436-cf6e-47db-9914-198f2f3d3151",
+    "position": [
+     0,
+     0,
+     0
+    ],
+    "rotation": [
+     0,
+     0,
+     0
+    ],
+    "scaling": [
+     1,
+     1,
+     1
+    ],
+    "isVisible": true,
+    "isEnabled": true,
+    "instances": 0,
+    "vertices": 1512
+   }
+  ]
+ }
+]

@@ -1,0 +1,78 @@
+Diff in /home/r/Coding/Evolution-wt/t34/src/economy/admission/draw.rs:109:
+ /// bound. Summing the supports is safe even when different carries induce different play.
+ fn carry_range(terms: &QuoteTerms, quotes: &QuoteService) -> Option<Range> {
+     let carry = terms.redeemed_carry()?;
+-    let law = quotes.registry().lightning_carry().house_law(carry, terms.stake).ok()?;
++    let law = quotes
++        .registry()
++        .lightning_carry()
++        .house_law(carry, terms.stake)
++        .ok()?;
+     let mut mean = 0_i128;
+     for outcome in &law {
+         let weight = i128::try_from(outcome.weight).ok()?;
+Diff in /home/r/Coding/Evolution-wt/t34/src/economy/journal/carries.rs:8:
+         exposure::OpenCarry,
+         ledger::{BookStatus, DomainError, LedgerState},
+     },
+-    quote::{carry::{CarryModel, CARRY_LIFE_EPOCHS}, types::GameId},
++    quote::{
++        carry::{CarryModel, CARRY_LIFE_EPOCHS},
++        types::GameId,
++    },
+     units::{BookId, Epoch},
+ };
+ 
+Diff in /home/r/Coding/Evolution-wt/t34/src/economy/journal/carries.rs:77:
+         }
+         let model = CarryModel::embedded().ok_or(fault(e.book, "carry model is unavailable"))?;
+         if !model.offers(e.carry.multiplier) || model.payable(e.carry).ok() != Some(e.payable) {
+-            return Err(fault(e.book, "the payable must equal the carry model's h(m)·L"));
++            return Err(fault(
++                e.book,
++                "the payable must equal the carry model's h(m)·L",
++            ));
+         }
+         if e.forfeit_at != self.carry_forfeit_epoch()? {
+             return Err(fault(
+Diff in /home/r/Coding/Evolution-wt/t34/src/lightning_blackjack/app.rs:370:
+         if let Some((carry, _)) = open {
+             self.lightning.carried_multiplier = carry.carry.multiplier.0;
+             self.lightning.eligible_limit = carry.carry.limit.0;
+-            self.lightning.allocated_lightning = self.cards.table.seats[0].stakes[0]
+-                .min(carry.carry.limit.0);
++            self.lightning.allocated_lightning =
++                self.cards.table.seats[0].stakes[0].min(carry.carry.limit.0);
+         }
+         if open.is_none() && self.lightning.eligible_limit > 0 {
+             self.lightning.forfeit();
+Diff in /home/r/Coding/Evolution-wt/t34/tests/lightning_blackjack_economics.rs:723:
+         assert!(expected.0 > 1);
+         let restored = super::App::new(12, true).with_wallet(host.wallet().clone());
+         assert_eq!(
+-            (restored.lightning.carried_multiplier, restored.lightning.eligible_limit),
++            (
++                restored.lightning.carried_multiplier,
++                restored.lightning.eligible_limit
++            ),
+             expected
+         );
+         assert_eq!(restored.carry_life, Some(7));
+Diff in /home/r/Coding/Evolution-wt/t34/tests/lightning_blackjack_economics.rs:1207:
+         let key = DrawKey::new("lightning-blackjack:shared").unwrap();
+         let first = economy.player();
+         let second = economy.open_account().unwrap();
+-        accepted(economy.submit(first, request(MAIN, Carry::NONE), &rules, key.clone()).unwrap());
++        accepted(
++            economy
++                .submit(first, request(MAIN, Carry::NONE), &rules, key.clone())
++                .unwrap(),
++        );
+         assert_eq!(
+-            economy.submit(second, request(MAIN, Carry::NONE), &rules, key).unwrap(),
++            economy
++                .submit(second, request(MAIN, Carry::NONE), &rules, key)
++                .unwrap(),
+             Commitment::Refused(RefusalReason::A5),
+             "the aggregate bound has variance 198,252,940 cents², above allowance 129,328,037"
+         );

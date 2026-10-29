@@ -1,0 +1,62 @@
+{
+  "schema": 1,
+  "game": "golden-wealth-baccarat",
+  "source": "craps_terminal::boosted_baccarat::rules::Rules",
+  "table": {
+    "stake_quantum": 100,
+    "table_limit": 525000,
+    "chips": [
+      100,
+      200,
+      500,
+      2500,
+      10000,
+      50000,
+      100000
+    ],
+    "fee_divisor": 5,
+    "profit_cap": 50000000
+  },
+  "targets": [
+    {
+      "id": "player",
+      "name": "Player",
+      "mnemonic": "p",
+      "payout": 1,
+      "printed": "1:1",
+      "limit": 200000
+    },
+    {
+      "id": "banker",
+      "name": "Banker",
+      "mnemonic": "b",
+      "payout": 1,
+      "printed": "0.95:1",
+      "limit": 200000
+    },
+    {
+      "id": "tie",
+      "name": "Tie",
+      "mnemonic": "t",
+      "payout": 5,
+      "printed": "5:1",
+      "limit": 25000
+    },
+    {
+      "id": "player_pair",
+      "name": "Player Pair",
+      "mnemonic": "pp",
+      "payout": 9,
+      "printed": "9:1",
+      "limit": 50000
+    },
+    {
+      "id": "banker_pair",
+      "name": "Banker Pair",
+      "mnemonic": "bp",
+      "payout": 9,
+      "printed": "9:1",
+      "limit": 50000
+    }
+  ]
+}

@@ -1,0 +1,58 @@
+{
+  "reviewer": "adversarial",
+  "authority": "Primary self-review; not independent qualification",
+  "depth": "deep; actor-queue/card privacy, mixed-wager accounting and persisted receipt composition",
+  "findings": [],
+  "resolved_findings": [
+    {
+      "scenario": "Equal total book on wrong seat consumes captured round",
+      "resolution": "Allfive original stake slots plus exact wallet checked beforedeal; rejection followed by corrected book uses originaloutcome",
+      "test": "multiseat_projection_rejects_actor_reallocation_draws_rows_and_wrong_books"
+    },
+    {
+      "scenario": "Aggregate-neutral different-hand receipt or draw assignment falsely qualifies",
+      "resolution": "Ordered full actor snapshots, each draw actor and each literal receipt card/principal/return/status compared; corruptions rejected"
+    },
+    {
+      "scenario": "Compact user keeps previous seat while decisions advance",
+      "resolution": "Focus follows active actor; card arrival retains actor until public reveal; reduced/normal test and actual packaged frames verify"
+    },
+    {
+      "scenario": "All six receipts disappear behind compact right pane or next book",
+      "resolution": "Shared read-only v/V ResultView with actor labels and frozen completed rows/meta; ignores wagering keys and persists nextbook"
+    },
+    {
+      "scenario": "Dealer-hole glyph detector rejects another public TS",
+      "resolution": "Retain failed global detector log/bytes; checker-onlyamendment to actualdealer rows; all233 otherguards/executable unchanged;100actualrecords rechecked"
+    },
+    {
+      "scenario": "New hint hides compacthelp",
+      "resolution": "Retain failedwholeCargo logfile/inputbytes; vreceipt hint moved to available-actions pane, originalshortfooter restored"
+    },
+    {
+      "scenario": "Reduced mode Hit color readback samples a later compactactor",
+      "resolution": "Read actualsame-actor post-Hit snapshots before Stand; checker timing only, no applicationchange"
+    }
+  ],
+  "residual_risks": [
+    "Current source ready wallet99400 remainsstale despite delayed99500transport; native retainsreceipt credit and labelsadaptation; no financially reconciled newordinaryjourney claim",
+    "GeneralCashOut pricing, Splitaces/resplit/limits and generatedDouble-after-Splitpolicy remainunqualified outsideexactcaptured offer exclusions",
+    "Explicit replayqueue doesnot recover server RNG chronology; originalphysics/audio/exactcadenceopen",
+    "Primary reviewisnot independent full-fidelityqualification; executingimagehashingnon-atomic"
+  ],
+  "testing_gaps": [
+    "All11 full-fidelity gates and everylater-stage requirement remainopen; rare/control/configuration outcomes need ordinaryevidence",
+    "v2 observednatural/push was not integratedinto thisv3 finitefixture; no inheritance"
+  ],
+  "validation": {
+    "named_tests": 199,
+    "actual_processes": 100,
+    "rendered_checks": 774,
+    "kernel_pty": 48,
+    "actual_color_readbacks": 8,
+    "guarded_inputs": 234,
+    "binary_sha256": "da58040960fe98e236cdda751c0b80eb743078c918ce0230488e52bc4442bbe4",
+    "input_digest": "7510a9ca3fbf39026747e3d58d653c4ca57ee3f3aab43cc8a25ec865ec5c04c7",
+    "old_replay_scenario_inputs_unchanged": 138
+  }
+}

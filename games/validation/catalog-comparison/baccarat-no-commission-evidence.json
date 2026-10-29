@@ -1,0 +1,851 @@
+{
+  "schema_version": 1,
+  "game_id": "baccarat",
+  "reviewer": "primary agent",
+  "source_build": "rngbaccara.regular.2a68c59a",
+  "source_sha256": "ac5702bb091187b9281c1e4d01a9d32f3d32e35a98a559483b25c29d5acf7b18",
+  "configuration": "no-commission",
+  "witness_shoe": "G",
+  "installed_REA": "6.2.0",
+  "newer_source_docs": "6.4.0; not installed executable",
+  "normal_baseline": "Attempt9: no-preference, service workers browser-default allowed; passive Network/Runtime read-only DOM/screencast; no Debugger, precise coverage, interception, source, outcome or timer patch",
+  "baseline_game_frames": 1524,
+  "total_baseline_frames": 1530,
+  "sampling": {
+    "median_gap_ms": 74,
+    "maximum_gap_ms": 1375,
+    "frames_are_timestamped": true,
+    "time_basis": "CDP arrival milliseconds",
+    "metadata_reordering": {
+      "metadata_nonmonotonic_pairs": [
+        {
+          "a": "frames/00672.jpg",
+          "b": "frames/00673.jpg",
+          "metadata_delta_ms": -3.726959228515625,
+          "arrival_delta_ms": 25
+        },
+        {
+          "a": "frames/00795.jpg",
+          "b": "frames/00796.jpg",
+          "metadata_delta_ms": -4.721879959106445,
+          "arrival_delta_ms": 43
+        },
+        {
+          "a": "frames/00820.jpg",
+          "b": "frames/00821.jpg",
+          "metadata_delta_ms": -7.576942443847656,
+          "arrival_delta_ms": 45
+        },
+        {
+          "a": "frames/01047.jpg",
+          "b": "frames/01048.jpg",
+          "metadata_delta_ms": -6.522893905639648,
+          "arrival_delta_ms": 21
+        },
+        {
+          "a": "frames/01259.jpg",
+          "b": "frames/01260.jpg",
+          "metadata_delta_ms": -3.072977066040039,
+          "arrival_delta_ms": 26
+        },
+        {
+          "a": "frames/01524.jpg",
+          "b": "frames/01525.jpg",
+          "metadata_delta_ms": -6.083011627197266,
+          "arrival_delta_ms": 19
+        }
+      ],
+      "authority": "Arrival order and all raw metadata preserved; arrival times align native pointer inputs; not exact renderer cadence"
+    },
+    "limit": "Dirty-frame screencast, normal wall time under SwiftShader contention; gaps and static idle scenes are retained; no exact cadence or frame-perfect assertion"
+  },
+  "artifact_scope": "Actual nested r3 game iframe plus full game bundle and acquired CDN scripts; no whole-app graph or server RNG reconstruction",
+  "actual_game_bundle": {
+    "url": {
+      "origin": "https://static.egcdn.com",
+      "path": "/frontend/evo/r3/js/rngbaccara.regular.2a68c59a.js"
+    },
+    "status": 200,
+    "target_id": "D791C1BBD7CA495986DC0A0AA14FD8D1",
+    "file": "cdn/ac5702bb091187b9281c1e4d01a9d32f3d32e35a98a559483b25c29d5acf7b18.js",
+    "bytes": 849203,
+    "sha256": "ac5702bb091187b9281c1e4d01a9d32f3d32e35a98a559483b25c29d5acf7b18",
+    "producer": "passive Network.getResponseBody"
+  },
+  "captured_script_records": [
+    {
+      "url": {
+        "origin": "https://static.egcdn.com",
+        "path": "/frontend/evo/r3/js/promotions.b6aca42b.js"
+      },
+      "status": 200,
+      "file": "cdn/527a5f7b9c1049fe30cd9b25be228ba72015fe0a3ffea1cbbb202a7ab13d38b1.js",
+      "bytes": 7788,
+      "sha256": "527a5f7b9c1049fe30cd9b25be228ba72015fe0a3ffea1cbbb202a7ab13d38b1",
+      "producer": "passive Network.getResponseBody"
+    },
+    {
+      "url": {
+        "origin": "https://static.egcdn.com",
+        "path": "/frontend/evo/r3/js/vendor.b64335cb.js"
+      },
+      "status": 200,
+      "file": "cdn/9281a1f6198e70f1d38ba971ee0660b1356851757560cc49f61017fde4531e70.js",
+      "bytes": 407525,
+      "sha256": "9281a1f6198e70f1d38ba971ee0660b1356851757560cc49f61017fde4531e70",
+      "producer": "passive Network.getResponseBody"
+    },
+    {
+      "url": {
+        "origin": "https://static.egcdn.com",
+        "path": "/frontend/evo/r3/js/promotions.b6aca42b.js"
+      },
+      "status": 200,
+      "file": "cdn/527a5f7b9c1049fe30cd9b25be228ba72015fe0a3ffea1cbbb202a7ab13d38b1.js",
+      "bytes": 7788,
+      "sha256": "527a5f7b9c1049fe30cd9b25be228ba72015fe0a3ffea1cbbb202a7ab13d38b1",
+      "producer": "passive Network.getResponseBody"
+    },
+    {
+      "url": {
+        "origin": "https://static.egcdn.com",
+        "path": "/frontend/evo/r3/js/vendor.b64335cb.js"
+      },
+      "status": 200,
+      "file": "cdn/9281a1f6198e70f1d38ba971ee0660b1356851757560cc49f61017fde4531e70.js",
+      "bytes": 407525,
+      "sha256": "9281a1f6198e70f1d38ba971ee0660b1356851757560cc49f61017fde4531e70",
+      "producer": "passive Network.getResponseBody"
+    },
+    {
+      "url": {
+        "origin": "https://static.egcdn.com",
+        "path": "/frontend/evo/r3/js/commons.a527ac5d.js"
+      },
+      "status": 200,
+      "file": "cdn/d2e595787d47755b86bb53b9bb8f28c3fc15bc82b857af28afa646630d69629d.js",
+      "bytes": 2518060,
+      "sha256": "d2e595787d47755b86bb53b9bb8f28c3fc15bc82b857af28afa646630d69629d",
+      "producer": "passive Network.getResponseBody"
+    },
+    {
+      "url": {
+        "origin": "https://static.egcdn.com",
+        "path": "/frontend/evo/r3/js/commons.a527ac5d.js"
+      },
+      "status": 200,
+      "file": "cdn/d2e595787d47755b86bb53b9bb8f28c3fc15bc82b857af28afa646630d69629d.js",
+      "bytes": 2518060,
+      "sha256": "d2e595787d47755b86bb53b9bb8f28c3fc15bc82b857af28afa646630d69629d",
+      "producer": "passive Network.getResponseBody"
+    },
+    {
+      "url": {
+        "origin": "https://static.egcdn.com",
+        "path": "/frontend/evo/r3/js/rngbaccara.regular.2a68c59a.js"
+      },
+      "status": 200,
+      "file": "cdn/ac5702bb091187b9281c1e4d01a9d32f3d32e35a98a559483b25c29d5acf7b18.js",
+      "bytes": 849203,
+      "sha256": "ac5702bb091187b9281c1e4d01a9d32f3d32e35a98a559483b25c29d5acf7b18",
+      "producer": "passive Network.getResponseBody"
+    },
+    {
+      "url": {
+        "origin": "https://static.egcdn.com",
+        "path": "/frontend/evo/r3/js/commons.rng.0e8f6f58.js"
+      },
+      "status": 200,
+      "file": "cdn/21dfcc8c1d92ddb734f8b3c613acf98e7e3ea6532fcf27a4694c889d66e9951a.js",
+      "bytes": 2320047,
+      "sha256": "21dfcc8c1d92ddb734f8b3c613acf98e7e3ea6532fcf27a4694c889d66e9951a",
+      "producer": "passive Network.getResponseBody"
+    },
+    {
+      "url": {
+        "origin": "https://static.egcdn.com",
+        "path": "/frontend/sound-tech/ecas-distribution/provider.3746b8f0.js"
+      },
+      "status": 200,
+      "file": "cdn/3746b8f0ddd6ee878d1855d2ac34d49d0cd39c52f86fcad89e74bc8b22863284.js",
+      "bytes": 257415,
+      "sha256": "3746b8f0ddd6ee878d1855d2ac34d49d0cd39c52f86fcad89e74bc8b22863284",
+      "producer": "passive Network.getResponseBody"
+    },
+    {
+      "url": {
+        "origin": "https://static.egcdn.com",
+        "path": "/frontend/evo/r3/js/11.379f939e.js"
+      },
+      "status": 200,
+      "file": "cdn/c32a3eae9996a029c72500dae83db7bdc11a6e8376eb3e512e0bfdaff34dfb87.js",
+      "bytes": 18481,
+      "sha256": "c32a3eae9996a029c72500dae83db7bdc11a6e8376eb3e512e0bfdaff34dfb87",
+      "producer": "passive Network.getResponseBody"
+    },
+    {
+      "url": {
+        "origin": "https://static.egcdn.com",
+        "path": "/frontend/evo/r3/js/1096.8a99973b.js"
+      },
+      "status": 200,
+      "file": "cdn/c9076227d69634de005a3423a1e87f2b3a48c3413c14a0324cddbdeb2addd662.js",
+      "bytes": 25593,
+      "sha256": "c9076227d69634de005a3423a1e87f2b3a48c3413c14a0324cddbdeb2addd662",
+      "producer": "passive Network.getResponseBody"
+    },
+    {
+      "url": {
+        "origin": "https://static.egcdn.com",
+        "path": "/frontend/evo/r3/js/901.66cd962c.js"
+      },
+      "status": 200,
+      "file": "cdn/7a5cf8ea9e8f37512e0c6c0ab55306c5bc494ce86c1df22e683c977f173739c4.js",
+      "bytes": 113561,
+      "sha256": "7a5cf8ea9e8f37512e0c6c0ab55306c5bc494ce86c1df22e683c977f173739c4",
+      "producer": "passive Network.getResponseBody"
+    },
+    {
+      "url": {
+        "origin": "https://static.egcdn.com",
+        "path": "/frontend/evo/r3/js/263.a576d118.js"
+      },
+      "status": 200,
+      "file": "cdn/e67cb03a830401e2ed231010d45f2f22e74b9726c416f2ff2782713bd9ef74fd.js",
+      "bytes": 7521,
+      "sha256": "e67cb03a830401e2ed231010d45f2f22e74b9726c416f2ff2782713bd9ef74fd",
+      "producer": "passive Network.getResponseBody"
+    },
+    {
+      "url": {
+        "origin": "https://static.egcdn.com",
+        "path": "/frontend/evo/r3/js/414.bf811d2c.js"
+      },
+      "status": 200,
+      "file": "cdn/1947045734dea57d059305f8af8a1190d97f507de49b00160dbd742ee767d693.js",
+      "bytes": 48391,
+      "sha256": "1947045734dea57d059305f8af8a1190d97f507de49b00160dbd742ee767d693",
+      "producer": "passive Network.getResponseBody"
+    },
+    {
+      "url": {
+        "origin": "https://static.egcdn.com",
+        "path": "/frontend/evo/r3/js/671.363c2801.js"
+      },
+      "status": 200,
+      "file": "cdn/6b6ca20ac864c85da9f0ce814ec279f0348b57548449333264e45e5884c83d96.js",
+      "bytes": 240987,
+      "sha256": "6b6ca20ac864c85da9f0ce814ec279f0348b57548449333264e45e5884c83d96",
+      "producer": "passive Network.getResponseBody"
+    },
+    {
+      "url": {
+        "origin": "https://static.egcdn.com",
+        "path": "/frontend/evo/r3/js/1107.4f06bc62.js"
+      },
+      "status": 200,
+      "file": "cdn/6b7f9a080628308b57a463efc381a54f649863113ad3f93bdfecff0bf965f0be.js",
+      "bytes": 746,
+      "sha256": "6b7f9a080628308b57a463efc381a54f649863113ad3f93bdfecff0bf965f0be",
+      "producer": "passive Network.getResponseBody"
+    },
+    {
+      "url": {
+        "origin": "https://static.egcdn.com",
+        "path": "/frontend/evo/r3/js/380.18a78cab.js"
+      },
+      "status": 200,
+      "file": "cdn/0e5d3effcc8440cc216804d3c3288407a6c4806fbc3281b99b79adeccb76c1f1.js",
+      "bytes": 3444,
+      "sha256": "0e5d3effcc8440cc216804d3c3288407a6c4806fbc3281b99b79adeccb76c1f1",
+      "producer": "passive Network.getResponseBody"
+    },
+    {
+      "url": {
+        "origin": "https://static.egcdn.com",
+        "path": "/frontend/evo/r3/js/484.205d011a.js"
+      },
+      "status": 200,
+      "file": "cdn/dc869ea4e254918490ea6d8c2c71381211c10144d60d4b424188b857d7215d76.js",
+      "bytes": 578,
+      "sha256": "dc869ea4e254918490ea6d8c2c71381211c10144d60d4b424188b857d7215d76",
+      "producer": "passive Network.getResponseBody"
+    },
+    {
+      "url": {
+        "origin": "https://static.egcdn.com",
+        "path": "/frontend/evo/r3/js/495.826a8b7a.js"
+      },
+      "status": 200,
+      "file": "cdn/6a82e19eb8325524dc952efdb20ad3e048e67af2d6b42137630e55d0152816b0.js",
+      "bytes": 12512,
+      "sha256": "6a82e19eb8325524dc952efdb20ad3e048e67af2d6b42137630e55d0152816b0",
+      "producer": "passive Network.getResponseBody"
+    },
+    {
+      "url": {
+        "origin": "https://static.egcdn.com",
+        "path": "/frontend/evo/r3/js/174.63a096c6.js"
+      },
+      "status": 200,
+      "file": "cdn/03ff14ed8295f33d4992b456b446e5b456fbbff8723e3c49b6deac2752d0672c.js",
+      "bytes": 9896,
+      "sha256": "03ff14ed8295f33d4992b456b446e5b456fbbff8723e3c49b6deac2752d0672c",
+      "producer": "passive Network.getResponseBody"
+    },
+    {
+      "url": {
+        "origin": "https://static.egcdn.com",
+        "path": "/frontend/evo/r3/js/182.7be660b3.js"
+      },
+      "status": 200,
+      "file": "cdn/1f55be7bd10011e46f4baab42e07ac1b22688b9de83db7a115b31c1f52632fd4.js",
+      "bytes": 77096,
+      "sha256": "1f55be7bd10011e46f4baab42e07ac1b22688b9de83db7a115b31c1f52632fd4",
+      "producer": "passive Network.getResponseBody"
+    }
+  ],
+  "ordinary_round": {
+    "initial": "G0",
+    "final": "G1",
+    "submitted_book": {
+      "Player": 25
+    },
+    "initial_balance": 1000,
+    "debit": 25,
+    "after_place": 975,
+    "player_cards": [
+      "KH",
+      "KD",
+      "KS"
+    ],
+    "banker_cards": [
+      "5D",
+      "2S"
+    ],
+    "winner": "Banker",
+    "scores": [
+      0,
+      7
+    ],
+    "gross": 0,
+    "net": -25,
+    "balance": 975,
+    "active_after": 0,
+    "request_reply_identity_matches": true,
+    "fresh_next_game_id": true,
+    "identity_boundary": "replyTo binds request ID, native first bet log binds current game cursor; current cursor differs from result nextGameId; G0->1 corroborates freshness",
+    "native_chip_acknowledgements": [
+      {
+        "network_event_index": 99,
+        "shoe": "G",
+        "book": {
+          "Player": 25
+        },
+        "amount": 25,
+        "game_id_sha256": "94277024764d0b7c6849810586a64e67611bc35072af754b8c656f9044bf2db5"
+      },
+      {
+        "network_event_index": 178,
+        "shoe": "G",
+        "book": {
+          "Player": 25
+        },
+        "amount": 25,
+        "game_id_sha256": "f261b1ac883ebcde3c5be5077e187e0f6052b92383aed088ea4ec1e8e01b3ac8"
+      },
+      {
+        "network_event_index": 182,
+        "shoe": "G",
+        "book": {},
+        "amount": -25,
+        "game_id_sha256": "f261b1ac883ebcde3c5be5077e187e0f6052b92383aed088ea4ec1e8e01b3ac8"
+      }
+    ],
+    "source_payout_rows": [
+      {
+        "spot": "Player",
+        "amount": 0.0
+      }
+    ],
+    "restored_control": "visible REBET, then actual Repeat25 and Undo refund25",
+    "shoe_count": {
+      "before": 408,
+      "after": 403,
+      "before_authority": "Derived416 minus shown7D and7 burns; after403 is actual result"
+    }
+  },
+  "pointer_readiness_limit": "Attempt9 nominal pointer_duration_ms120 field is legacy; canvas press spans fresh game frames. Actual readback/release timestamps and pressed-frame counts are retained. Two-frame readiness alone does not certify a stable camera.",
+  "capture_failures": [
+    {
+      "attempt": 1,
+      "path": "research/evidence/baccarat/rea-no-commission-20261014-v1",
+      "status": "incomplete-before-submission",
+      "inspection_scope": "Separate REA inspector enables Debugger",
+      "frame_count": 1110,
+      "paid_rounds": 0,
+      "recording_sha256": "cd9bbcb558c3a1ddcc6cd17168c33d5352ed9f322ce3e01e6d19944e7549810c",
+      "network_sha256": "2217d80434e800375df5144f2f210daad51d96b633eb1d1e088e0f5b216b3eff",
+      "producer_sha256": "08f528cb46ce0673dc9ef27e313b81a957fbfc12dab1350680450e25105ab2ad",
+      "launcher_sha256": "d80fe01f7a066084d1328d945f83fff9a71f34607401f73a86f1d7981e5f2fa5",
+      "owned_cleanup_sha256": "d0d4de37ad9dd2227aa8b28abb85f8a0cba9f09bbd53c4419e8585a0c96c7419",
+      "all_frame_and_source_hashes_verified": true,
+      "rea_inspections": [
+        {
+          "path": "research/evidence/baccarat/rea-no-commission-20261014-v1/hall-ready-rea.json",
+          "sha256": "f4f9bc08c5f90083d096891fb3f375e18b2e3751a7168a8c267764b5fb588647",
+          "evidence_id": "ev_0e51650b5e5d3bb3728850b65b302bb731762c5da6eb43296c07cbe8a407f23f",
+          "limits": [
+            "Artifact identity is unavailable for this observation.",
+            "Observation starts when REA attaches; prior network and console activity is unavailable.",
+            "Raw network headers, bodies, cookies, storage values, console objects, and WebSocket payloads are never retained; explicitly requested primitive console text is retained verbatim, while payload captures retain value-free shapes.",
+            "Source maps are reported only as declarative URLs and are not fetched.",
+            "URL-less scripts and console events without an allowed source URL are excluded because their origin cannot be proven.",
+            "Browser host platform and architecture were not observed."
+          ]
+        }
+      ],
+      "assessment": {
+        "status": "failed-before-wager",
+        "paid_rounds": 0,
+        "cause": "readiness required empty-book DEAL Default; table G shuffle/burn then camera wide without chip rack",
+        "next": "rejoin G after ordinary burn; verify visible close betting scene and chip rack before canvas coordinates",
+        "not_evidence_for": [
+          "bet rejection",
+          "settlement",
+          "terminal parity"
+        ],
+        "retained": true
+      }
+    },
+    {
+      "attempt": 2,
+      "path": "research/evidence/baccarat/rea-no-commission-20261014-v2",
+      "status": "incomplete-before-submission",
+      "inspection_scope": "Separate REA inspector enables Debugger",
+      "frame_count": 1168,
+      "paid_rounds": 0,
+      "recording_sha256": "b493e3e28a788055a5809bf4d5bea6cff3c9044d24a00f594d86ce5032061fb2",
+      "network_sha256": "c98cd0caa7c914410a57b875059b5a7675a77f7e05f7702f4a6da4928f9c945e",
+      "producer_sha256": "a8d072b5395b5c797655427578a0e922ff445b11a7f49eff7c85477b7f0e7549",
+      "launcher_sha256": "ee66b0e1a45fca90788e3a8a623d39d40ffe172a900404ba62c2f8801f71c7e4",
+      "owned_cleanup_sha256": "47d12a970fa5f5521bb87bebd350dd701c3922b3b86b501c12d3e6cd4ebf832c",
+      "all_frame_and_source_hashes_verified": true,
+      "rea_inspections": [
+        {
+          "path": "research/evidence/baccarat/rea-no-commission-20261014-v2/hall-ready-rea.json",
+          "sha256": "97dfbcb891cb4df60787fa583e52f1765e5ffc315268686810845a8e90ba3e25",
+          "evidence_id": "ev_5b0053ada570ad64344cf5490fd5ad33c097be3ee251c017659d0fe35d45f3cd",
+          "limits": [
+            "Artifact identity is unavailable for this observation.",
+            "Observation starts when REA attaches; prior network and console activity is unavailable.",
+            "Raw network headers, bodies, cookies, storage values, console objects, and WebSocket payloads are never retained; explicitly requested primitive console text is retained verbatim, while payload captures retain value-free shapes.",
+            "Source maps are reported only as declarative URLs and are not fetched.",
+            "URL-less scripts and console events without an allowed source URL are excluded because their origin cannot be proven.",
+            "Browser host platform and architecture were not observed."
+          ]
+        }
+      ],
+      "assessment": {
+        "status": "failed-before-submit",
+        "paid_rounds": 0,
+        "observed_player_stake": 25,
+        "intended_player_stake": 1,
+        "cause": "reclicking G while first camera entry completing toggled out; chip selection not acknowledged before wager",
+        "next": "no second table click; inspect stable close-table image, require native $1 selection acknowledgement before placing wager",
+        "not_evidence_for": [
+          "requested $1 placement",
+          "settlement",
+          "terminal parity"
+        ],
+        "retained": true
+      }
+    },
+    {
+      "attempt": 3,
+      "path": "research/evidence/baccarat/rea-no-commission-20261014-v3",
+      "status": "incomplete-before-submission",
+      "inspection_scope": "Separate REA inspector enables Debugger",
+      "frame_count": 910,
+      "paid_rounds": 0,
+      "recording_sha256": "529b7c9478b89ce8e8ee946003aa1a958323783c90bd9e00c34071b22ae61a1c",
+      "network_sha256": "43f448711dd6e943f005f56fffd300332027fcaaf3ad6196b15da7e5e0243ef7",
+      "producer_sha256": "bdc45ce40272561074d39e45a9ee8963033f575238a304439e76e5927329e4ac",
+      "launcher_sha256": "85c6118b867a434a0c782418a6a79224fc55edde53be8926dd159773e2309b72",
+      "owned_cleanup_sha256": "63d5cf44c3c19a8bdee90e369f672abf3aa6181894c3aa7938103e1a74c14628",
+      "all_frame_and_source_hashes_verified": true,
+      "rea_inspections": [
+        {
+          "path": "research/evidence/baccarat/rea-no-commission-20261014-v3/hall-ready-rea.json",
+          "sha256": "4fa3f247ef163a71cb90984db2f9f04e92b96a0003589066519d4f42bd5f5f69",
+          "evidence_id": "ev_6bab99758fe5dd2475569b289e252ee494d70c56c4b0862e071a4dc8361ec570",
+          "limits": [
+            "Artifact identity is unavailable for this observation.",
+            "Observation starts when REA attaches; prior network and console activity is unavailable.",
+            "Raw network headers, bodies, cookies, storage values, console objects, and WebSocket payloads are never retained; explicitly requested primitive console text is retained verbatim, while payload captures retain value-free shapes.",
+            "Source maps are reported only as declarative URLs and are not fetched.",
+            "URL-less scripts and console events without an allowed source URL are excluded because their origin cannot be proven.",
+            "Browser host platform and architecture were not observed."
+          ]
+        }
+      ],
+      "assessment": {
+        "status": "failed-before-wager",
+        "paid_rounds": 0,
+        "cause": "canvas chip click below top disc did not establish selection; telemetry predicate failed to unwrap payload; REA action snapshot overwrote inspection output",
+        "next": "top-disc chip click with correctly unwrapped acknowledgement, preserve REA output separately",
+        "not_evidence_for": [
+          "bet rejection",
+          "settlement",
+          "terminal parity"
+        ],
+        "cli_inspect_failure": "outer ok true with data.error; invalid request retained",
+        "retained": true
+      }
+    },
+    {
+      "attempt": 4,
+      "path": "research/evidence/baccarat/rea-no-commission-20261014-v4",
+      "status": "incomplete-before-submission",
+      "inspection_scope": "Separate REA inspector enables Debugger",
+      "frame_count": 995,
+      "paid_rounds": 0,
+      "recording_sha256": "5e782e479358bd39c0673de00ed196bbbc15b639ad16d5eeefd99077c76c5f98",
+      "network_sha256": "4607d2f691b1412468b19970eb47dea53c3f8fee8b0b2a536a9fc0e2f4892520",
+      "producer_sha256": "9726fc64f647069d64929d163dd1291652c00db3cda1e6635346849da833f3b4",
+      "launcher_sha256": "42b36c485dd2303fdc42beceb1ef6dc552d01d500425aa9d7d4cff3e3abd67c6",
+      "owned_cleanup_sha256": "85229c797b7debfb6905a470427ca7a53718f7c2a53be530a8ea56aceb05c77f",
+      "all_frame_and_source_hashes_verified": true,
+      "rea_inspections": [
+        {
+          "path": "research/evidence/baccarat/rea-no-commission-20261014-v4/hall-ready-rea.json",
+          "sha256": "50e6993f64fdf477dfea43ac8d61f310d25b42d846f4a5e5320c80424d559c84",
+          "evidence_id": "ev_81cc91ea3a890d8bdb47cffd804474b00c3d4cd98e5d5d84733a001d69d5d700",
+          "limits": [
+            "Artifact identity is unavailable for this observation.",
+            "Observation starts when REA attaches; prior network and console activity is unavailable.",
+            "Raw network headers, bodies, cookies, storage values, console objects, and WebSocket payloads are never retained; explicitly requested primitive console text is retained verbatim, while payload captures retain value-free shapes.",
+            "Source maps are reported only as declarative URLs and are not fetched.",
+            "URL-less scripts and console events without an allowed source URL are excluded because their origin cannot be proven.",
+            "Browser host platform and architecture were not observed."
+          ]
+        },
+        {
+          "path": "research/evidence/baccarat/rea-no-commission-20261014-v4/g-ready-rea-observation.json",
+          "sha256": "db909a6900e1efc41cc5977791821998865529756fb5743e691b569e38947d66",
+          "evidence_id": "ev_919f75c3f8d8d610bf100d2f5b16cff6adcc57a10f710afbf502411eade46346",
+          "limits": [
+            "Artifact identity is unavailable for this observation.",
+            "Observation starts when REA attaches; prior network and console activity is unavailable.",
+            "Raw network headers, bodies, cookies, storage values, console objects, and WebSocket payloads are never retained; explicitly requested primitive console text is retained verbatim, while payload captures retain value-free shapes.",
+            "Source maps are reported only as declarative URLs and are not fetched.",
+            "URL-less scripts and console events without an allowed source URL are excluded because their origin cannot be proven.",
+            "Browser host platform and architecture were not observed."
+          ]
+        }
+      ],
+      "assessment": {
+        "status": "failed-before-wager",
+        "paid_rounds": 0,
+        "cause": "$1 top-disc click did not establish selection despite observed closed scene and correct outer/canvas bounds",
+        "next": "capture acknowledged default $25 denomination with explicit intended $25 bets; chip selection stays open",
+        "not_evidence_for": [
+          "bet rejection",
+          "settlement",
+          "terminal parity"
+        ],
+        "retained": true
+      }
+    },
+    {
+      "attempt": 5,
+      "path": "research/evidence/baccarat/rea-no-commission-20261014-v5",
+      "status": "incomplete-before-submission",
+      "inspection_scope": "Separate REA inspector enables Debugger",
+      "frame_count": 1065,
+      "paid_rounds": 0,
+      "recording_sha256": "7ed2f83a79b5927336bc439003c455f023826350d6072a67a49cc6a3c2195ed7",
+      "network_sha256": "dbb35ddda268d40c620bc8d227b1adf0fa3198ddfa799b40b6a8e1bdb175e411",
+      "producer_sha256": "cabfbbb3d1a6c02f4a70d3bc0a7d82bb79c336bf5d0740e669481dc284bac3c9",
+      "launcher_sha256": "bd540c6d94ba962f378a78c7fafab718221a0180b8c8fb39ade6584de29490c8",
+      "owned_cleanup_sha256": "27b8c554465600621e057b21e10f00c9b8b76cf22d9a68b4ae94adcabb456cdb",
+      "all_frame_and_source_hashes_verified": true,
+      "rea_inspections": [
+        {
+          "path": "research/evidence/baccarat/rea-no-commission-20261014-v5/hall-ready-rea.json",
+          "sha256": "3fe2c8f5b49bb5c91e3728b46686885e710dc2fc623bf898d72c37a67db8c953",
+          "evidence_id": "ev_5e668eb8bfe3449abd9e9c9f93dcdaf6220fd54be76f64d182db3a9470fb169c",
+          "limits": [
+            "Artifact identity is unavailable for this observation.",
+            "Observation starts when REA attaches; prior network and console activity is unavailable.",
+            "Raw network headers, bodies, cookies, storage values, console objects, and WebSocket payloads are never retained; explicitly requested primitive console text is retained verbatim, while payload captures retain value-free shapes.",
+            "Source maps are reported only as declarative URLs and are not fetched.",
+            "URL-less scripts and console events without an allowed source URL are excluded because their origin cannot be proven.",
+            "Browser host platform and architecture were not observed."
+          ]
+        }
+      ],
+      "assessment": {
+        "status": "failed-before-wager",
+        "paid_rounds": 0,
+        "cause": "45-second readiness budget exhausted during ordinary new-shoe shuffle; footer and roads still outside scene",
+        "next": "one final bounded attempt with120s state readiness and acknowledged default25; campaign max9m",
+        "not_evidence_for": [
+          "unavailable No Commission",
+          "bet rejection",
+          "settlement",
+          "terminal parity"
+        ],
+        "retained": true
+      }
+    },
+    {
+      "attempt": 6,
+      "path": "research/evidence/baccarat/rea-no-commission-20261014-v6",
+      "status": "incomplete-before-submission",
+      "inspection_scope": "Separate REA inspector enables Debugger",
+      "frame_count": 1437,
+      "paid_rounds": 0,
+      "recording_sha256": "20e0547bc7c1872af251bbb4ef206968a73fd1a87a6ff5da22d51beeabc1f8e5",
+      "network_sha256": "ae0a725d4e9d7a7cb4e54b600fb1a90149766e37507a80e3115215b760bb85c6",
+      "producer_sha256": "0d87814ccf755e84e58df437b51e89fdafc74dfe25f945c2fb42962b3321c5a6",
+      "launcher_sha256": "6fa3343f57abdb2df11e21237a733085e3cfc207a69c9fdca10a2bf14df61128",
+      "owned_cleanup_sha256": "2051c46dc804c38ff1eae359da59d0b616a964d1836dfe338d52a4124db0728a",
+      "all_frame_and_source_hashes_verified": true,
+      "rea_inspections": [
+        {
+          "path": "research/evidence/baccarat/rea-no-commission-20261014-v6/hall-ready-rea.json",
+          "sha256": "89b9cea53e86dda01b3e74a9bc72fc4f4a84b59396a818bd6e64202f7633cb9f",
+          "evidence_id": "ev_fb2897ee775b0d89cae52ce954230585b5e8647aedfeb26c9f30af2cbba80d30",
+          "limits": [
+            "Artifact identity is unavailable for this observation.",
+            "Observation starts when REA attaches; prior network and console activity is unavailable.",
+            "Raw network headers, bodies, cookies, storage values, console objects, and WebSocket payloads are never retained; explicitly requested primitive console text is retained verbatim, while payload captures retain value-free shapes.",
+            "Source maps are reported only as declarative URLs and are not fetched.",
+            "URL-less scripts and console events without an allowed source URL are excluded because their origin cannot be proven.",
+            "Browser host platform and architecture were not observed."
+          ]
+        },
+        {
+          "path": "research/evidence/baccarat/rea-no-commission-20261014-v6/g-betting-rea-observation.json",
+          "sha256": "874b5f42c292035bf02260126d04b6a274d9d879cd45b718a2fc56930fe15be6",
+          "evidence_id": "ev_1187428c43b03e7e9c593a41b02958b7f42c1b1830ebcf46feb227a94ca8e1a4",
+          "limits": [
+            "Artifact identity is unavailable for this observation.",
+            "Observation starts when REA attaches; prior network and console activity is unavailable.",
+            "Raw network headers, bodies, cookies, storage values, console objects, and WebSocket payloads are never retained; explicitly requested primitive console text is retained verbatim, while payload captures retain value-free shapes.",
+            "Source maps are reported only as declarative URLs and are not fetched.",
+            "URL-less scripts and console events without an allowed source URL are excluded because their origin cannot be proven.",
+            "Browser host platform and architecture were not observed."
+          ]
+        }
+      ],
+      "assessment": {
+        "status": "failed-before-wager",
+        "paid_rounds": 0,
+        "cause": "visible close scene and acknowledged25 established, Player input had no debit or native bet log",
+        "next": "require fresh rendered frames after pointer movement before down/up; investigate asynchronous3D hit-testing without changing app timing",
+        "not_evidence_for": [
+          "No Commission wagering unavailable",
+          "settlement",
+          "terminal parity"
+        ],
+        "retained": true
+      }
+    },
+    {
+      "attempt": 7,
+      "path": "research/evidence/baccarat/rea-no-commission-20261014-v7",
+      "status": "incomplete-before-submission",
+      "inspection_scope": "Separate REA inspector enables Debugger",
+      "frame_count": 917,
+      "paid_rounds": 0,
+      "recording_sha256": "a87f9b6e76fd94b7db9ca5b9055067cb137a6381d53df1297623bfb97482fecf",
+      "network_sha256": "12aec938c3c2e60140e904c627b94567941adcb6e59d011b593ee82e5f9d6858",
+      "producer_sha256": "b259db4bba92b312c5d588b37e165d541eeb81ada5bf1a71fb2f19077b9a02d6",
+      "launcher_sha256": "7a286317db4d9476e72aa2160e8e54e0e7b93f3781c41d889ff974d5622a0cd4",
+      "owned_cleanup_sha256": "344f709b0bfbc978541a45fe8a1a4836381726a0b73f1800a71159d27f1c5cdc",
+      "all_frame_and_source_hashes_verified": true,
+      "rea_inspections": [
+        {
+          "path": "research/evidence/baccarat/rea-no-commission-20261014-v7/hall-ready-rea.json",
+          "sha256": "762eb4b51a61f90f1939a003350931b99d82b133dc5885deb3256d3b8e48f055",
+          "evidence_id": "ev_98cfd130b78767e56b8f5b7197cbbcc56df0c857e264b58aeb8ced0dec711d1e",
+          "limits": [
+            "Artifact identity is unavailable for this observation.",
+            "Observation starts when REA attaches; prior network and console activity is unavailable.",
+            "Raw network headers, bodies, cookies, storage values, console objects, and WebSocket payloads are never retained; explicitly requested primitive console text is retained verbatim, while payload captures retain value-free shapes.",
+            "Source maps are reported only as declarative URLs and are not fetched.",
+            "URL-less scripts and console events without an allowed source URL are excluded because their origin cannot be proven.",
+            "Browser host platform and architecture were not observed."
+          ]
+        },
+        {
+          "path": "research/evidence/baccarat/rea-no-commission-20261014-v7/g-betting-rea-observation.json",
+          "sha256": "bd2bdee03ea13a508c797797de8db984b1e6a81d9ac42ff3c861a8aa062f53ad",
+          "evidence_id": "ev_f348b0eaeb5a2cc243a62735c733c45c38e9d8ffa9404452cd235cdd2d7b76be",
+          "limits": [
+            "Artifact identity is unavailable for this observation.",
+            "Observation starts when REA attaches; prior network and console activity is unavailable.",
+            "Raw network headers, bodies, cookies, storage values, console objects, and WebSocket payloads are never retained; explicitly requested primitive console text is retained verbatim, while payload captures retain value-free shapes.",
+            "Source maps are reported only as declarative URLs and are not fetched.",
+            "URL-less scripts and console events without an allowed source URL are excluded because their origin cannot be proven.",
+            "Browser host platform and architecture were not observed."
+          ]
+        }
+      ],
+      "assessment": {
+        "status": "failed-before-wager",
+        "paid_rounds": 0,
+        "cause": "render-frame pointer barrier did not yield Player debit; completed REA inspector enables Debugger internally",
+        "next": "separate REA diagnostic browser from ordinary motion baseline; preserve native hit readback; no game state or timing patches",
+        "not_evidence_for": [
+          "No Commission unavailable",
+          "settlement",
+          "terminal parity"
+        ],
+        "retained": true
+      }
+    },
+    {
+      "attempt": 8,
+      "path": "research/evidence/baccarat/rea-no-commission-20261014-v8",
+      "status": "incomplete-before-submission",
+      "inspection_scope": "Passive baseline; no REA inspector or Debugger",
+      "frame_count": 1308,
+      "paid_rounds": 0,
+      "recording_sha256": "46d49235598ec6173b9b18a908e635b886177c7f7258e61626235b72a84e1f66",
+      "network_sha256": "3e34130614b8f6da0d0685c65018dc4f60ab6259e4b9bb52a32e9ebc06bf0418",
+      "producer_sha256": "ccf36a505d51ea1b622031ea538f593094b6c32cc508e20ca2272c18f93f526d",
+      "launcher_sha256": "7f3f7c1cad81eda71286fe621b6bba80bedc309254a03b61b739c0e833faed58",
+      "owned_cleanup_sha256": "6f98a3cc0a5511a243114c611b7ab78b7a7fb93b79306ca249dadbc5de786c54",
+      "all_frame_and_source_hashes_verified": true,
+      "rea_inspections": [],
+      "assessment": {
+        "status": "partial-placement-before-submit",
+        "paid_rounds": 0,
+        "accepted_intended_player": 25,
+        "failed_intended_banker": 25,
+        "next": "first bind one Player wager to fresh ordinary settlement; native press must span actual game-render frames; keep Banker coordinate/press mismatch separately open",
+        "not_evidence_for": [
+          "Banker unavailable",
+          "settlement",
+          "terminal parity"
+        ],
+        "retained": true
+      }
+    }
+  ],
+  "successful_campaign": {
+    "attempt": 9,
+    "path": "research/evidence/baccarat/rea-no-commission-20261014-v9",
+    "status": "complete-finite-player-slice",
+    "inspection_scope": "Passive baseline; no REA inspector or Debugger",
+    "frame_count": 1530,
+    "paid_rounds": 1,
+    "recording_sha256": "cc3075e30997fac398ec40a0d97b663ddaf5454a1ba1cd3b9ff2f268a6c82fc3",
+    "network_sha256": "09ecc6fe82be4faf667e43b5f7f4c78fc60bea2aab7cd52a3375b7aba1bee7fb",
+    "producer_sha256": "f870379db98589ae30bb9c194cc1e9b3a3ee27b629176c09343c1c3a1672c75d",
+    "launcher_sha256": "a8da5c77dff634f68d458252d7c42fd6be5dc91611068499f843d783986abe57",
+    "owned_cleanup_sha256": "325928f3626cec002162c121e46e66438eae2b8081a0dd5cbc226a6c6b4d8087",
+    "all_frame_and_source_hashes_verified": true,
+    "rea_inspections": [],
+    "assessment": null
+  },
+  "fixture": {
+    "path": "games/baccarat/fixtures/ordinary-no-commission-player-loss-2a68c59a.json",
+    "sha256": "ff0bc8fc9b459c7fc237d91efbebeb20b3f860e3bb0b910729c097eb155f9b28"
+  },
+  "artifacts": [
+    {
+      "path": "research/evidence/baccarat/rea-no-commission-20261014-v9/recording.json",
+      "sha256": "cc3075e30997fac398ec40a0d97b663ddaf5454a1ba1cd3b9ff2f268a6c82fc3"
+    },
+    {
+      "path": "research/evidence/baccarat/rea-no-commission-20261014-v9/network.json",
+      "sha256": "09ecc6fe82be4faf667e43b5f7f4c78fc60bea2aab7cd52a3375b7aba1bee7fb"
+    },
+    {
+      "path": "research/evidence/baccarat/rea-no-commission-20261014-v9/driver.mjs",
+      "sha256": "f870379db98589ae30bb9c194cc1e9b3a3ee27b629176c09343c1c3a1672c75d"
+    },
+    {
+      "path": "research/evidence/baccarat/rea-no-commission-20261014-v9/launch.py",
+      "sha256": "a8da5c77dff634f68d458252d7c42fd6be5dc91611068499f843d783986abe57"
+    },
+    {
+      "path": "research/evidence/baccarat/rea-no-commission-20261014-v9/binding-probe-2.json",
+      "sha256": "6be756d47ae8bf5a5db1a7c2b6104157611f90b6fa1a35a87e12bcc44d75d7d0"
+    },
+    {
+      "path": "research/evidence/baccarat/rea-no-commission-20261014-v9/g-player-round-one-protocol.json",
+      "sha256": "8e05a84b815241f52771d6b901ae4dea83cf6b9fe182b06bb3f01bf178ed36e6"
+    },
+    {
+      "path": "research/evidence/baccarat/rea-no-commission-20261014-v9/g-betting-controls-ready.json",
+      "sha256": "f85299d2675fe3c4b5fe7ed8836930cd83326f52b658beb89a1deede8d21844b"
+    },
+    {
+      "path": "research/evidence/baccarat/rea-no-commission-20261014-v9/g-betting-binding.png",
+      "sha256": "4f17e60c6bc7296180e54a4121f4a9e0caf0ddf4dea7cf12cf10f9be9237dcea"
+    },
+    {
+      "path": "research/evidence/baccarat/rea-no-commission-20261014-v9/g-player-debit.json",
+      "sha256": "baed8c5b54874b9b0dd3702ac7d83ce6a92c8537706c8ecdca2fabde06aecb7f"
+    },
+    {
+      "path": "research/evidence/baccarat/rea-no-commission-20261014-v9/g-player-twenty-five.png",
+      "sha256": "afe96455dd74dc9e06c2bbe5004b96b88239f4194be647410d7aab4f8b7985bb"
+    },
+    {
+      "path": "research/evidence/baccarat/rea-no-commission-20261014-v9/g-round-one-final.json",
+      "sha256": "02bf0900e8c396a293efbe132649cf40ca90551e30f7fb404cf0f440c21c40a4"
+    },
+    {
+      "path": "research/evidence/baccarat/rea-no-commission-20261014-v9/g-round-one-final.png",
+      "sha256": "cbb67e58ffe59f15c5df6e7dfe77cdd9506477e4beb68a9809e75fb395c5d387"
+    },
+    {
+      "path": "research/evidence/baccarat/rea-no-commission-20261014-v9/g-repeat-debit.json",
+      "sha256": "925a5c6eecdd1cb008bf6a9d65eefd3b2d6b660c2cfdaccf33cd9f8c95520ec5"
+    },
+    {
+      "path": "research/evidence/baccarat/rea-no-commission-20261014-v9/g-repeat-undo-refund.json",
+      "sha256": "397252d4110fa6411d6cc888aab771ce629c6757be5e0c83c1b3dc4e78ea7796"
+    },
+    {
+      "path": "research/evidence/baccarat/rea-no-commission-20261014-v9/ordinary-hand-review.json",
+      "sha256": "724d08ca2f2233a1fa592490233ebdd3a8245d2ddd5e4d5ddc4894d4e04fc9af"
+    },
+    {
+      "path": "research/evidence/baccarat/rea-no-commission-20261014-v9/ordinary-hand-review.png",
+      "sha256": "5c5177f2f99ea08b758379a547c3c6c472a0ca50cddc363e2f90eb400a12f178"
+    },
+    {
+      "path": "research/evidence/baccarat/rea-no-commission-20261014-v9/frame-order-assessment.json",
+      "sha256": "038da9ea52e15e4cdc3278f268567da44757822fbd134cbaa1c580c13ab4954c"
+    },
+    {
+      "path": "research/evidence/baccarat/rea-no-commission-20261014-v9/installed-browser-wrapper-schema.txt",
+      "sha256": "6cc50d96c923c39c3101b1a68b932f4e215785334eeec8ceb39235defa8aaab3"
+    },
+    {
+      "path": "research/evidence/baccarat/rea-no-commission-20261014-v9/installed-inspection-wrapper-schema.txt",
+      "sha256": "59550145c0344af46a5b29a95db2c7690ed09ff50f995b7c4465f8d7d3fe297d"
+    },
+    {
+      "path": "research/evidence/baccarat/rea-no-commission-20261014-v9/installed-browser-domain-schema.json",
+      "sha256": "53d12a8e207b0567f5c7d216de9f6a444142f81fc5794a5f24ba03a006df2946"
+    },
+    {
+      "path": "research/evidence/baccarat/rea-no-commission-20261014-v9/installed-inspection-domain-schema.json",
+      "sha256": "091b440e9c99c10253de2dcdad464b8025b0b6dd48cc5e3236b354e376c187e1"
+    }
+  ],
+  "source_only_limits": [
+    "No ordinary Banker win/half-six or Super6 placement/settlement witness",
+    "Banker/denomination coordinate failures remain open",
+    "Camera idle/reentry behavior and source duration remain open",
+    "No tutorial observation in this campaign; no H-L gameplay inheritance"
+  ]
+}

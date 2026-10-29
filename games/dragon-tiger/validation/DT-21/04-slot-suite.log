@@ -1,0 +1,391 @@
+    Finished `test` profile [unoptimized] target(s) in 31.88s
+     Running tests/dragon_tiger_book.rs (/home/edgedev/.cache/edge-targets/dragon-tiger-DT-21/debug/deps/dragon_tiger_book-94f923c39fc7aed0)
+
+running 24 tests
+test neighbours_are_not_offered_here ... ok
+test double_is_all_or_nothing ... ok
+test a_book_may_back_both_sides ... ok
+test describe_counts_the_fewest_chips ... ok
+test a_favourite_with_huge_stakes_is_refused_without_overflow ... ok
+test opens_on_the_one_chip_with_an_empty_book ... ok
+test no_displayed_string_carries_a_dollar_captured_or_a_mark ... ok
+test a_favourite_is_one_undo_step_all_or_nothing ... ok
+test place_n_chips_is_one_edit_reported_as_book_changed ... ok
+test place_refusals_are_named_and_change_nothing ... ok
+test a_quote_preview_names_the_current_balance_without_reserving_a_chip ... ok
+test a_committed_book_is_closed_to_every_edit ... ok
+test placement_after_a_deposit_and_an_undo_uses_the_new_spendable ... ok
+test clear_empties_the_book_as_one_step_and_undo_restores_it ... ok
+test remove_takes_one_chip_or_what_is_left ... ok
+test property::crate_order_for_a_chip_over_both_the_limit_and_the_balance ... ok
+test undo_with_nothing_to_undo_is_refused ... ok
+test property::double_and_favourite_over_both_the_balance_and_the_limit_name_the_balance ... ok
+test select_chip_takes_the_tables_chips_only ... ok
+test rebet_restores_the_last_book_onto_an_empty_one ... ok
+test target_facts_are_the_static_part_of_the_quote ... ok
+test undo_after_a_settle_is_refused ... ok
+test property::two_hundred_edits_then_undo_to_the_crates_cap ... ok
+test property::every_refusal_is_named_by_a_predicate_that_holds ... ok
+
+test result: ok. 24 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.38s
+
+     Running tests/dragon_tiger_checkpoint_mcp.rs (/home/edgedev/.cache/edge-targets/dragon-tiger-DT-21/debug/deps/dragon_tiger_checkpoint_mcp-d126fb7c64c4bc3b)
+
+running 4 tests
+test ultra_names_the_shared_shoe_reason_over_mcp ... ok
+test an_agent_quotes_and_deals_dragon_tie_and_suited_tie ... ok
+test the_mcp_transcript_replays_to_the_same_snapshot_and_economy_journal ... ok
+test two_servers_on_one_seed_deal_the_same_shoe_across_reopens ... ok
+
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 3.00s
+
+     Running tests/dragon_tiger_checkpoint_recovery.rs (/home/edgedev/.cache/edge-targets/dragon-tiger-DT-21/debug/deps/dragon_tiger_checkpoint_recovery-1434803f83078872)
+
+running 9 tests
+test an_opaque_unresolved_right_refuses_commit_without_touching_its_stake ... ok
+test admission_warning_allows_placement_but_refuses_before_dealing_and_writes_nothing ... ok
+test a_refused_recovery_retry_keeps_every_placement_undoable ... ok
+test a_stale_staged_deal_reports_economy_error_then_restores_the_accepted_chain ... ok
+test recovery_never_accepts_a_quote_bound_to_the_stale_shoe ... ok
+test reopening_twice_continues_the_identity_shoe_and_restores_rebet ... ok
+test an_unsettled_hand_does_not_claim_financial_completion ... ok
+test an_incompatible_unit_never_resumes_or_settles_a_recovery_right_on_open ... ok
+test pending_payment_refuses_the_next_commit_until_resume_succeeds ... ok
+
+test result: ok. 9 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 2.08s
+
+     Running tests/dragon_tiger_checkpoint_round.rs (/home/edgedev/.cache/edge-targets/dragon-tiger-DT-21/debug/deps/dragon_tiger_checkpoint_round-6b1ccdb44c818916)
+
+running 3 tests
+test the_table_is_listed_open_with_the_shared_shoe_reason ... ok
+test opening_reports_the_unit_the_roster_and_a_fresh_shoe ... ok
+test a_hand_deals_dragon_then_tiger_and_settles_every_target ... ok
+
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.63s
+
+     Running tests/dragon_tiger_disclosures.rs (/home/edgedev/.cache/edge-targets/dragon-tiger-DT-21/debug/deps/dragon_tiger_disclosures-98ec1ac242a61e62)
+
+running 5 tests
+test a_book_past_admissions_room_is_warned_and_the_placement_is_accepted ... ok
+test a_fresh_shoe_with_an_empty_book_discloses_nothing ... ok
+test each_target_the_selected_chip_would_be_refused_on_is_served_with_the_tables_words ... ok
+test a_book_holding_a_tie_leg_is_served_the_ties_earn_no_edge_note ... ok
+test after_the_first_hand_of_a_shoe_the_suited_tie_is_served_its_disclosure ... ok
+
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.41s
+
+     Running tests/dragon_tiger_favourites.rs (/home/edgedev/.cache/edge-targets/dragon-tiger-DT-21/debug/deps/dragon_tiger_favourites-53c4ce7b70b1e6dc)
+
+running 7 tests
+test a_favourite_names_the_targets_it_backs_in_the_felts_order ... ok
+test a_book_at_the_limits_is_described_and_one_step_over_is_refused_by_its_limit ... ok
+test a_full_book_lists_every_spot_in_table_order_with_its_stake_and_limit ... ok
+test an_empty_book_has_no_spots_no_total_and_no_chips ... ok
+test a_book_saves_lists_and_places_again_as_one_edit ... ok
+test a_favourite_over_the_balance_is_refused_whole ... ok
+test a_favourite_over_a_limit_is_refused_whole ... ok
+
+test result: ok. 7 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/dragon_tiger_hand_fixtures.rs (/home/edgedev/.cache/edge-targets/dragon-tiger-DT-21/debug/deps/dragon_tiger_hand_fixtures-474fca0a564506b8)
+
+running 3 tests
+test dragon_tiger::every_fixture_stake_is_legal ... ok
+test dragon_tiger::the_browser_fixture_hands_are_what_the_producer_emits ... ok
+test dragon_tiger::the_fixture_carries_the_minimum_half_back_and_the_three_loss_book ... ok
+
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/dragon_tiger_listing.rs (/home/edgedev/.cache/edge-targets/dragon-tiger-DT-21/debug/deps/dragon_tiger_listing-47fcc9da6f0d2a81)
+
+running 1 test
+test walking_skeleton_opens_the_registered_table ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.21s
+
+     Running tests/dragon_tiger_mcp.rs (/home/edgedev/.cache/edge-targets/dragon-tiger-DT-21/debug/deps/dragon_tiger_mcp-3ec49f5e82e7db48)
+
+running 5 tests
+test listing_explains_the_shared_shoe_and_current_core_refusals_write_no_money ... ok
+test an_agent_opens_places_quotes_and_reads_one_accounted_hand ... ok
+test five_hundred_real_binary_hands_keep_transcript_audit_and_served_files_private ... FAILED
+test a_transcript_with_two_reopens_replays_the_same_snapshot_and_economy_journal ... ok
+test two_servers_on_one_seed_deal_the_same_cards_and_shoes_across_reopens ... ok
+
+failures:
+
+---- five_hundred_real_binary_hands_keep_transcript_audit_and_served_files_private stdout ----
+
+thread 'five_hundred_real_binary_hands_keep_transcript_audit_and_served_files_private' (2790231) panicked at crates/edge-table-server/tests/support/mod.rs:197:9:
+assertion `left == right` failed: commit failed: {"error":{"code":-32000,"message":"Table Server unreachable: no response"},"id":24,"jsonrpc":"2.0"}
+  left: Null
+ right: false
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+
+failures:
+    five_hundred_real_binary_hands_keep_transcript_audit_and_served_files_private
+
+test result: FAILED. 4 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 3.41s
+
+error: test failed, to rerun pass `-p edge-table-server --test dragon_tiger_mcp`
+     Running tests/dragon_tiger_outcome.rs (/home/edgedev/.cache/edge-targets/dragon-tiger-DT-21/debug/deps/dragon_tiger_outcome-53c215d95116ed01)
+
+running 7 tests
+test dragon_tiger::a_card_outside_the_deck_or_an_invalid_stake_is_refused ... ok
+test dragon_tiger::a_suited_tie_repeats_the_hand_with_every_return_and_the_totals ... ok
+test dragon_tiger::an_outcome_whose_winner_disagrees_with_its_cards_is_not_read ... ok
+test dragon_tiger::court_cards_and_aces_print_as_letters ... ok
+test dragon_tiger::a_plain_tie_loses_the_suited_tie_bet ... ok
+test dragon_tiger::the_outcome_reads_back_to_the_roads_hand ... ok
+test dragon_tiger::hand_numbers_stop_at_the_shoes_208th_hand ... ok
+
+test result: ok. 7 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/dragon_tiger_probe.rs (/home/edgedev/.cache/edge-targets/dragon-tiger-DT-21/debug/deps/dragon_tiger_probe-dfcec2bab16481da)
+
+running 4 tests
+test worked_tie_fixtures_have_half_back_and_overlapping_tie_returns ... ok
+test ten_thousand_server_hands_have_no_internal_settlement_failure ... FAILED
+test five_hundred_hands_preserve_hidden_shoe_order_quotes_and_reopen has been running for over 60 seconds
+test one_thousand_seeded_hands_pay_every_target_as_the_rust_rules_and_economy has been running for over 60 seconds
+test five_hundred_hands_preserve_hidden_shoe_order_quotes_and_reopen ... ok
+test one_thousand_seeded_hands_pay_every_target_as_the_rust_rules_and_economy ... ok
+
+failures:
+
+---- ten_thousand_server_hands_have_no_internal_settlement_failure stdout ----
+
+thread 'ten_thousand_server_hands_have_no_internal_settlement_failure' (2790421) panicked at crates/edge-table-server/src/hooks.rs:562:23:
+attempt to multiply with overflow
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+
+failures:
+    ten_thousand_server_hands_have_no_internal_settlement_failure
+
+test result: FAILED. 3 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 237.93s
+
+error: test failed, to rerun pass `-p edge-table-server --test dragon_tiger_probe`
+     Running tests/dragon_tiger_protocol.rs (/home/edgedev/.cache/edge-targets/dragon-tiger-DT-21/debug/deps/dragon_tiger_protocol-7c185ac7ef986528)
+
+running 1 test
+test cards_land_concealed_then_turn_in_dragon_tiger_order ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.24s
+
+     Running tests/dragon_tiger_public_files.rs (/home/edgedev/.cache/edge-targets/dragon-tiger-DT-21/debug/deps/dragon_tiger_public_files-f631da2c9068f967)
+
+running 1 test
+test five_hundred_real_mcp_hands_keep_transcripts_audits_and_served_files_public ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 59.77s
+
+     Running tests/dragon_tiger_recovered_balance.rs (/home/edgedev/.cache/edge-targets/dragon-tiger-DT-21/debug/deps/dragon_tiger_recovered_balance-59ac8b65face54af)
+
+running 1 test
+test a_refused_wager_after_another_tables_owed_book_pays_serves_the_recovered_balance ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.24s
+
+     Running tests/dragon_tiger_recovery.rs (/home/edgedev/.cache/edge-targets/dragon-tiger-DT-21/debug/deps/dragon_tiger_recovery-20fc18d3007dbf08)
+
+running 12 tests
+test opening_after_an_unsettled_hand_emits_only_its_missing_financial_tail ... ignored, waits on DT-02 seam request R1 (S3 owner): TableServer::open publishes the slot's opening_steps() financial tail (settled naming the recovered book, with its charge; credited) and the recovered balance
+test an_opaque_unresolved_dragon_book_requires_recovery_and_cannot_write_again ... ok
+test an_economy_refusal_preserves_book_shoe_and_the_entire_journal ... ok
+test a_withdrawal_and_a_deposit_republish_the_refusals_they_change ... ok
+test an_economy_error_before_first_acceptance_preserves_the_original_shoe_for_retry ... ok
+test opening_recovers_an_unsettled_hand_and_its_shoe_without_replaying_the_outcome ... ok
+test settling_an_owed_hand_republishes_the_compose_disclosures_of_the_balance_it_pays ... ok
+test an_unsettled_hand_does_not_claim_payment_or_reopen_betting ... ok
+test placement_beyond_the_economys_room_is_warned_and_only_refused_at_commit ... ok
+test an_unsettled_hand_settles_on_the_sessions_next_read_and_reopens_without_replaying_the_outcome ... ok
+test a_stale_staged_deal_reports_economy_error_then_restores_before_the_next_commit ... ok
+test two_reopens_continue_the_shoe_and_rebet_the_last_receipts_book ... ok
+
+test result: ok. 11 passed; 0 failed; 1 ignored; 0 measured; 0 filtered out; finished in 0.55s
+
+     Running tests/dragon_tiger_roads.rs (/home/edgedev/.cache/edge-targets/dragon-tiger-DT-21/debug/deps/dragon_tiger_roads-afb46ccf18b9b01c)
+
+running 20 tests
+test dragon_tiger::a_continued_shoe_leaves_the_missing_hands_empty_on_the_bead_road ... ok
+test dragon_tiger::a_new_shoe_clears_the_bead_road ... ok
+test dragon_tiger::a_long_streak_turns_its_tail_right_along_the_bottom_row ... ok
+test dragon_tiger::a_streak_that_has_turned_right_stays_on_its_row ... ok
+test dragon_tiger::a_streak_turns_right_above_an_earlier_tail ... ok
+test dragon_tiger::a_tie_after_a_gap_waits_for_the_next_bead_instead_of_crossing_the_gap ... ok
+test dragon_tiger::bead_road_fills_six_rows_column_by_column_in_hand_order ... ok
+test dragon_tiger::big_road_gives_each_streak_its_own_column ... ok
+test dragon_tiger::a_whole_208_hand_shoe_reads_back_from_the_big_road_in_streaks ... ok
+test dragon_tiger::a_whole_208_hand_shoe_fills_the_bead_road_hand_by_hand ... ok
+test dragon_tiger::no_hand_leaves_both_roads_empty ... ok
+test dragon_tiger::ties_at_the_shoe_start_are_held_until_the_first_dragon_or_tiger_hand ... ok
+test dragon_tiger::the_roads_serialize_to_one_fixed_structure ... ok
+test dragon_tiger::ties_mid_streak_mark_the_last_bead_with_their_count_and_suit ... ok
+test dragon_tiger::a_window_shorter_than_the_shoe_draws_only_the_hands_it_holds ... ok
+test dragon_tiger::missing_hands_put_a_gap_mark_on_the_big_road_and_restart_the_streaks_after_it ... ok
+test dragon_tiger::hands_older_than_the_kept_window_are_never_read ... ok
+test dragon_tiger::ties_held_when_a_gap_comes_stay_before_the_gap_mark ... ok
+test dragon_tiger::the_roads_read_the_newest_shoe_out_of_the_longest_window ... ok
+test dragon_tiger::no_tail_descends_after_turning_in_many_dealt_shoes ... ok
+
+test result: ok. 20 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.04s
+
+     Running tests/dragon_tiger_roster.rs (/home/edgedev/.cache/edge-targets/dragon-tiger-DT-21/debug/deps/dragon_tiger_roster-863b728cba87c173)
+
+running 7 tests
+test every_target_carries_its_hit_polygon_on_the_felt ... ok
+test agrees_with_the_rule_crate ... ok
+test carries_the_tables_stake_rules_and_chips ... ok
+test names_payouts_and_limits_are_the_tables ... ok
+test lists_the_four_targets_in_felt_order_with_the_crates_serde_names ... ok
+test spatial_neighbours_follow_the_felt ... ok
+test the_checked_in_artifact_is_current ... ok
+
+test result: ok. 7 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/dragon_tiger_round.rs (/home/edgedev/.cache/edge-targets/dragon-tiger-DT-21/debug/deps/dragon_tiger_round-6f6846bab07ab1f9)
+
+running 3 tests
+test the_table_is_listed_open_with_the_shared_shoe_reason ... ok
+test opening_reports_the_unit_the_roster_and_a_fresh_shoe ... ok
+test a_hand_deals_dragon_then_tiger_and_settles_every_target ... ok
+
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.23s
+
+     Running tests/dragon_tiger_served_statistics.rs (/home/edgedev/.cache/edge-targets/dragon-tiger-DT-21/debug/deps/dragon_tiger_served_statistics-d872f7399f56e7e8)
+
+running 6 tests
+test dragon_tiger::a_continued_shoe_shows_a_gap_not_invented_hands ... ok
+test dragon_tiger::the_unseen_view_gives_the_cards_remaining ... ok
+test dragon_tiger::a_hand_beyond_the_shoes_208_is_skipped_and_counted_with_figures_unchanged ... ok
+test dragon_tiger::a_new_shoe_clears_the_roads ... ok
+test dragon_tiger::malformed_history_is_skipped_and_counted_never_invented ... ok
+test dragon_tiger::statistics_over_a_scripted_40_hand_session_equal_the_golden_fixture ... ok
+
+test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+
+     Running tests/dragon_tiger_shoe.rs (/home/edgedev/.cache/edge-targets/dragon-tiger-DT-21/debug/deps/dragon_tiger_shoe-b167d918017f02e7)
+
+running 5 tests
+test worked_rank_and_suited_ties_keep_the_rules_half_return_and_overlap ... ok
+test a_searched_seed_forces_a_suited_tie_through_the_economy ... ok
+test five_hundred_hands_share_the_staged_quote_shoe_and_rebuild_across_reopens ... ok
+test one_thousand_seeded_full_books_match_rules_and_economic_settlement has been running for over 60 seconds
+test ten_thousand_hands_settle_without_an_internal_failure has been running for over 60 seconds
+test ten_thousand_hands_settle_without_an_internal_failure ... FAILED
+test one_thousand_seeded_full_books_match_rules_and_economic_settlement ... ok
+
+failures:
+
+---- ten_thousand_hands_settle_without_an_internal_failure stdout ----
+
+thread 'ten_thousand_hands_settle_without_an_internal_failure' (2796692) panicked at crates/edge-table-server/src/hooks.rs:562:23:
+attempt to multiply with overflow
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+
+failures:
+    ten_thousand_hands_settle_without_an_internal_failure
+
+test result: FAILED. 4 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 154.93s
+
+error: test failed, to rerun pass `-p edge-table-server --test dragon_tiger_shoe`
+     Running tests/dragon_tiger_standby_mcp.rs (/home/edgedev/.cache/edge-targets/dragon-tiger-DT-21/debug/deps/dragon_tiger_standby_mcp-493e56064699d9c9)
+
+running 5 tests
+test project_serves_the_shared_shoe_reason_without_journaling ... ok
+test ultra_serves_the_shared_shoe_reason_without_journaling ... ok
+test an_agent_opens_quotes_and_deals_dragon_tie_and_suited_tie ... ok
+test transcript_replays_the_continued_shoe_to_the_same_snapshot_and_economy_journal ... ok
+test twin_servers_on_one_seed_deal_the_same_continued_shoe_and_canonical_journal ... ok
+
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.53s
+
+     Running tests/dragon_tiger_standby_probe.rs (/home/edgedev/.cache/edge-targets/dragon-tiger-DT-21/debug/deps/dragon_tiger_standby_probe-fde5441b86849bb4)
+
+running 1 test
+test five_hundred_hands_preserve_shoe_order_quote_composition_and_privacy_across_reopens has been running for over 60 seconds
+test five_hundred_hands_preserve_shoe_order_quote_composition_and_privacy_across_reopens ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 69.83s
+
+     Running tests/dragon_tiger_standby_recovery.rs (/home/edgedev/.cache/edge-targets/dragon-tiger-DT-21/debug/deps/dragon_tiger_standby_recovery-ef62df0d76d0f11c)
+
+running 21 tests
+test a_recovered_open_publishes_only_the_financial_tail_and_the_recovered_balance ... ignored, waits on DT-02 seam request R1 (S3 owner): TableServer::open publishes the slot's opening_steps() financial tail (settled naming the recovered book, with its charge; credited) and the recovered balance
+test a_recovered_open_serves_the_paid_balance_and_the_continued_shoe_without_replaying_the_hand ... ok
+test hand_numbers_outside_one_to_two_hundred_and_eight_are_invalid_outcomes ... ok
+test a_unit_other_than_one_hundred_atomic_units_per_chip_cannot_play_or_write ... ok
+test a_hand_committed_while_one_is_owed_is_refused_without_paying_the_owed_one ... ok
+test an_opaque_accepted_book_blocks_commit_without_another_deal_or_write ... ok
+test admission_refusal_keeps_the_book_and_shoe_and_writes_nothing ... ok
+test another_tables_owed_book_is_settled_before_a_hand_else_payable_owed ... ok
+test the_server_reports_the_rule_models_one_unit_default_chip_on_open ... ignored, waits on DT-02 seam request R3 (S3 owner): TableInfo names the game's default chip; TableOpened selects the first rail chip today
+test an_accepted_hand_left_by_an_economy_error_is_never_paid_by_a_commit_that_cannot_publish_it ... ok
+test a_recovered_open_carries_the_book_gross_rows_and_balance_of_its_tail ... ok
+test forced_unsettled_restores_the_accepted_after_state_and_never_reveals_twice ... ok
+test an_owed_hand_caught_up_returns_its_financial_tail_and_disclosures ... ok
+test an_owed_hand_keeps_bets_closed_while_commit_and_deal_refuse_and_nothing_is_journaled ... ok
+test no_recovery_opens_a_fresh_shoe_without_writing_the_economy ... ok
+test tooltip_after_undo_uses_the_current_wallet_balance_instead_of_the_saved_table_balance ... ok
+test a_durable_settled_prefix_finishes_only_finalization_and_restores_the_shoe ... ok
+test running_suited_tie_quotes_stay_unpriced_with_zero_edge_and_live_admission ... ok
+test public_quotes_warn_before_admission_refusal_keeps_the_book_and_shoe ... ok
+test stale_prepared_deal_errors_then_restores_the_latest_economy_continuation ... ok
+test open_table_twice_restores_the_identity_shoe_and_the_last_book_for_rebet ... ok
+
+test result: ok. 19 passed; 0 failed; 2 ignored; 0 measured; 0 filtered out; finished in 1.10s
+
+     Running tests/dragon_tiger_standby_round.rs (/home/edgedev/.cache/edge-targets/dragon-tiger-DT-21/debug/deps/dragon_tiger_standby_round-fb043c9157a5fd36)
+
+running 4 tests
+test a_searched_origin_seed_serves_a_real_suited_tie_paying_both_tie_bets ... ok
+test transcript_replay_and_twin_servers_preserve_the_chain_across_two_reopens ... ok
+test one_thousand_seeded_hands_match_the_rust_settlement_and_economy_gross has been running for over 60 seconds
+test ten_thousand_accepted_hands_have_no_internal_settlement_failure has been running for over 60 seconds
+test ten_thousand_accepted_hands_have_no_internal_settlement_failure ... FAILED
+test one_thousand_seeded_hands_match_the_rust_settlement_and_economy_gross ... ok
+
+failures:
+
+---- ten_thousand_accepted_hands_have_no_internal_settlement_failure stdout ----
+
+thread 'ten_thousand_accepted_hands_have_no_internal_settlement_failure' (2800698) panicked at crates/edge-table-server/src/hooks.rs:562:23:
+attempt to multiply with overflow
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+
+failures:
+    ten_thousand_accepted_hands_have_no_internal_settlement_failure
+
+test result: FAILED. 3 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 243.46s
+
+error: test failed, to rerun pass `-p edge-table-server --test dragon_tiger_standby_round`
+     Running tests/dragon_tiger_statistics.rs (/home/edgedev/.cache/edge-targets/dragon-tiger-DT-21/debug/deps/dragon_tiger_statistics-8e537a5a9e226e53)
+
+running 6 tests
+test dragon_tiger::a_repeated_hand_counts_once_and_its_newest_record_wins_as_on_the_roads ... ok
+test dragon_tiger::no_hands_gives_zero_figures_and_empty_roads ... ok
+test dragon_tiger::cards_left_by_rank_come_from_the_unseen_view ... ok
+test dragon_tiger::the_longest_streaks_run_through_ties_but_not_across_a_gap ... ok
+test dragon_tiger::the_session_totals_continue_across_shoes_and_earlier_shoes_are_one_line_each ... ok
+test dragon_tiger::counts_each_result_and_its_share_of_the_hands ... ok
+
+test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/slot_boundary.rs (/home/edgedev/.cache/edge-targets/dragon-tiger-DT-21/debug/deps/slot_boundary-baf199d120443865)
+
+running 3 tests
+test every_game_but_american_roulette_has_a_server_slot_directory ... ok
+test the_boundary_check_finds_a_mention_and_spares_what_is_allowed ... ok
+test no_file_outside_a_games_slot_names_that_game ... ok
+
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.60s
+
+error: 4 targets failed:
+    `-p edge-table-server --test dragon_tiger_mcp`
+    `-p edge-table-server --test dragon_tiger_probe`
+    `-p edge-table-server --test dragon_tiger_shoe`
+    `-p edge-table-server --test dragon_tiger_standby_round`

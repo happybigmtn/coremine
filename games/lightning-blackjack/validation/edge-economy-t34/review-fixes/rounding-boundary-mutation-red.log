@@ -1,0 +1,22 @@
+   Compiling edge-math v0.1.0 (/home/r/Coding/Evolution-wt/t34/crates/edge-math)
+    Finished `test` profile [unoptimized] target(s) in 1.31s
+     Running tests/law.rs (target-local/debug/deps/law-9f5c55ef36316c2e)
+
+running 1 test
+test fractional_gain_cumulant_preserves_sub_atomic_potential ... FAILED
+
+failures:
+
+---- fractional_gain_cumulant_preserves_sub_atomic_potential stdout ----
+
+thread 'fractional_gain_cumulant_preserves_sub_atomic_potential' (180173) panicked at crates/edge-math/tests/law.rs:102:5:
+directed-up cumulant: -1242968766479431
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+
+failures:
+    fractional_gain_cumulant_preserves_sub_atomic_potential
+
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 10 filtered out; finished in 0.00s
+
+error: test failed, to rerun pass `-p edge-math --test law`

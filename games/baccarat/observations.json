@@ -1,0 +1,484 @@
+{
+  "schema_version": 1,
+  "rea_evidence": [
+    {
+      "operation": "inspect_web_page",
+      "evidence_id": "ev_0d578a2264f27564eea6e8d2a85faf2cb41ea973ecc8c07715d744e29bcd433a",
+      "path": "research/evidence/baccarat/rea-discovery/page.json",
+      "scope": "parentpage; actualiframeCDNcaptureseparate"
+    },
+    {
+      "operation": "capture_web_screenshot",
+      "evidence_id": "ev_8c7a3bdee9cb934f51f00c40f68fec57d79da4fd239c2e1e5da9623a441b359f",
+      "path": "research/evidence/baccarat/rea-discovery/viewport.json"
+    }
+  ],
+  "captures": [
+    {
+      "capture_id": "discovery-v1",
+      "observation_mode": "normal-demo",
+      "root": "research/evidence/baccarat/discovery-v1",
+      "recording_sha256": "b71a777e60ecea11b634af199681973fe80c7bda40e39eb4b3800642d0444dcb",
+      "frame_count": 209,
+      "duration_seconds": 32.101,
+      "steps": [
+        "entry",
+        "final"
+      ],
+      "failure": null,
+      "closure": "partial; no blanket behavioral closure"
+    },
+    {
+      "capture_id": "discovery-v2",
+      "observation_mode": "normal-demo",
+      "root": "research/evidence/baccarat/discovery-v2",
+      "recording_sha256": "2f480ec71f0e0c3d39c3b0fe5ecac8c1eb40ac55865768027b4cb28184511ba2",
+      "frame_count": 357,
+      "duration_seconds": 37.882,
+      "steps": [
+        "entry",
+        "final"
+      ],
+      "failure": null,
+      "closure": "partial; no blanket behavioral closure"
+    },
+    {
+      "capture_id": "ordinary-player-v1",
+      "observation_mode": "normal-demo",
+      "root": "research/evidence/baccarat/ordinary-player-v1",
+      "recording_sha256": "7aa6c30e0db12ff3cc6bdcd2cae70fe26b542a59431cacf366f76677b6c16c13",
+      "frame_count": 1087,
+      "duration_seconds": 61.056,
+      "steps": [
+        "entry",
+        "demo-dismissed",
+        "table-A-joined",
+        "chip-one",
+        "player-placed",
+        "deal-submitted"
+      ],
+      "failure": {
+        "message": "locator.waitFor: Timeout 45000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('[data-role=\"repeat-button\"]') to be visible\u001b[22m\n",
+        "at": "2026-10-12T20:48:48.169Z"
+      },
+      "closure": "partial; no blanket behavioral closure"
+    },
+    {
+      "capture_id": "ordinary-player-v2",
+      "observation_mode": "normal-demo",
+      "root": "research/evidence/baccarat/ordinary-player-v2",
+      "recording_sha256": "248579cd4439ab21268a4b1806fe17beaa0b562289f48ab66f1208a3c02a3c04",
+      "frame_count": 495,
+      "duration_seconds": 30.548,
+      "steps": [
+        "entry",
+        "demo-dismissed",
+        "table-A-joined",
+        "chip-one",
+        "player-placed",
+        "deal-submitted",
+        "failure-final"
+      ],
+      "failure": {
+        "message": "frame.waitForFunction: Timeout 15000ms exceeded.",
+        "at": "2026-10-12T20:51:07.579Z"
+      },
+      "closure": "partial; no blanket behavioral closure"
+    },
+    {
+      "capture_id": "ordinary-player-v3",
+      "observation_mode": "normal-demo",
+      "root": "research/evidence/baccarat/ordinary-player-v3",
+      "recording_sha256": "aa63af9138bd7691d0d6e09de5fa70d0c3bcd1af0050169b1292c2fd54f7537a",
+      "frame_count": 490,
+      "duration_seconds": 28.754,
+      "steps": [
+        "entry",
+        "demo-dismissed",
+        "table-A-joined",
+        "chip-one",
+        "failure-final"
+      ],
+      "failure": {
+        "message": "frame.waitForFunction: Timeout 15000ms exceeded.",
+        "at": "2026-10-12T20:52:06.858Z"
+      },
+      "closure": "partial; no blanket behavioral closure"
+    },
+    {
+      "capture_id": "ordinary-player-v4",
+      "observation_mode": "normal-demo",
+      "root": "research/evidence/baccarat/ordinary-player-v4",
+      "recording_sha256": "8ea38514d8f0a471d67166f149c8577db7db7c5217a801afd072895766286fb0",
+      "frame_count": 341,
+      "duration_seconds": 21.908,
+      "steps": [
+        "entry",
+        "demo-dismissed",
+        "table-joined",
+        "chip-one",
+        "player-placed",
+        "deal-submitted",
+        "controls-restored",
+        "rebet-confirmed",
+        "undo-restored",
+        "final"
+      ],
+      "failure": null,
+      "closure": "verified named single-round contract"
+    },
+    {
+      "capture_id": "ordinary-roster-mixed-v1",
+      "observation_mode": "normal-demo",
+      "root": "research/evidence/baccarat/ordinary-roster-mixed-v1",
+      "recording_sha256": "8c61b40306179f175dd2d335f9fc885747fe776f4a3bfeada161d83e79823471",
+      "frame_count": 513,
+      "duration_seconds": 30.919,
+      "steps": [
+        "entry",
+        "demo-dismissed",
+        "table-joined",
+        "chip-one",
+        "player-placed",
+        "banker-placed",
+        "tie-placed",
+        "failure-final"
+      ],
+      "failure": {
+        "message": "frame.waitForFunction: Timeout 15000ms exceeded.",
+        "at": "2026-10-12T20:55:50.393Z"
+      },
+      "closure": "partial; no blanket behavioral closure"
+    },
+    {
+      "capture_id": "table-discovery-v1",
+      "observation_mode": "normal-demo",
+      "root": "research/evidence/baccarat/table-discovery-v1",
+      "recording_sha256": "98c5d7165889401c54309ff2394f33fb5176f8744fffd710c7fb57ee74f987ac",
+      "frame_count": 412,
+      "duration_seconds": 37.284,
+      "steps": [
+        "entry",
+        "demo-dismissed",
+        "table-A-joined",
+        "help",
+        "final"
+      ],
+      "failure": null,
+      "closure": "partial; no blanket behavioral closure"
+    },
+    {
+      "capture_id": "baccarat-frame-binding-v1",
+      "observation_mode": "normal-demo",
+      "root": "research/evidence/catalog-comparison/baccarat-frame-binding-v1",
+      "recording_sha256": "c8306330b5f8a2068cce55f64b808b96d94f6888a502881ad0963a80f5f4173c",
+      "network_sha256": "7a54daa25eafee5520e02a371168de1af46be3a2c6b6e1c8be96b565e35326d2",
+      "frame_count": 1298,
+      "closure": "No accepted paid-round closure; retained qualification failure",
+      "paid_rounds": 0,
+      "producer": "companion CDP browser driver; not REA browser scenario",
+      "all_frame_and_source_hashes_verified": true,
+      "full_recording_sampling": {
+        "frames": 1298,
+        "maximum_gap_ms": 19849.497,
+        "median_gap_ms": 225.031,
+        "gaps_above_250ms": 374
+      }
+    },
+    {
+      "capture_id": "baccarat-cap-ordinary-v3",
+      "observation_mode": "normal-demo",
+      "root": "research/evidence/catalog-comparison/baccarat-cap-ordinary-v3",
+      "recording_sha256": "184c449ec24148213d04a93e3467df311c8597a33a9cf7fc877a3f8cf2e44378",
+      "network_sha256": "323c6302911a9344284ed32dbdea043af69b7b0f8c40d8332e86b24d2b58c06e",
+      "frame_count": 202,
+      "closure": "No accepted paid-round closure; retained qualification failure",
+      "paid_rounds": 0,
+      "producer": "companion CDP browser driver; not REA browser scenario",
+      "all_frame_and_source_hashes_verified": true,
+      "full_recording_sampling": {
+        "frames": 202,
+        "maximum_gap_ms": 1219.67,
+        "median_gap_ms": 52.82,
+        "gaps_above_250ms": 16
+      }
+    },
+    {
+      "capture_id": "baccarat-cap-ordinary-v4",
+      "observation_mode": "normal-demo",
+      "root": "research/evidence/catalog-comparison/baccarat-cap-ordinary-v4",
+      "recording_sha256": "9074715c5a2427236dc7846bad7880b0d768c79bf543de8fb37c6319af91d13f",
+      "network_sha256": "0e2d68d15ea67541422c4d174b9ef1c8a3ba442169e110aad2201cc2dac195f1",
+      "frame_count": 279,
+      "closure": "Named Player/PerfectPair half-cap mixed loss, Player-only third card, debit/submission/settlement/restored controls",
+      "paid_rounds": 1,
+      "producer": "companion CDP browser driver; not REA browser scenario",
+      "all_frame_and_source_hashes_verified": true,
+      "full_recording_sampling": {
+        "frames": 279,
+        "maximum_gap_ms": 1030.496,
+        "median_gap_ms": 144.637,
+        "gaps_above_250ms": 72
+      }
+    }
+  ],
+  "source_artifacts": [
+    {
+      "url": {
+        "origin": "https://static.egcdn.com",
+        "path": "/frontend/evo/r2/js/promotions.5f601da3.js"
+      },
+      "status": 200,
+      "file": "cdn/4774a132470cbe9b845d7daf8befe4b145ba0073b71e0a4185f1582736747599.js",
+      "bytes": 7789,
+      "sha256": "4774a132470cbe9b845d7daf8befe4b145ba0073b71e0a4185f1582736747599",
+      "producer": "passive Network.getResponseBody"
+    },
+    {
+      "url": {
+        "origin": "https://static.egcdn.com",
+        "path": "/frontend/evo/r2/js/vendor.96edc5b8.js"
+      },
+      "status": 200,
+      "file": "cdn/f12e37714db70a0b5bdc1383096aa8520de94ed6308cc3834f205ff9584e705d.js",
+      "bytes": 407504,
+      "sha256": "f12e37714db70a0b5bdc1383096aa8520de94ed6308cc3834f205ff9584e705d",
+      "producer": "passive Network.getResponseBody"
+    },
+    {
+      "url": {
+        "origin": "https://static.egcdn.com",
+        "path": "/frontend/evo/r2/js/commons.10c9b41f.js"
+      },
+      "status": 200,
+      "file": "cdn/6de9ab8cb7082d88b3ad950aa2de7151d364a9b7e7c68f56b7e359195bc42f3a.js",
+      "bytes": 2499414,
+      "sha256": "6de9ab8cb7082d88b3ad950aa2de7151d364a9b7e7c68f56b7e359195bc42f3a",
+      "producer": "passive Network.getResponseBody"
+    },
+    {
+      "url": {
+        "origin": "https://static.egcdn.com",
+        "path": "/frontend/evo/r2/js/vendor.96edc5b8.js"
+      },
+      "status": 200,
+      "file": "cdn/f12e37714db70a0b5bdc1383096aa8520de94ed6308cc3834f205ff9584e705d.js",
+      "bytes": 407504,
+      "sha256": "f12e37714db70a0b5bdc1383096aa8520de94ed6308cc3834f205ff9584e705d",
+      "producer": "passive Network.getResponseBody"
+    },
+    {
+      "url": {
+        "origin": "https://static.egcdn.com",
+        "path": "/frontend/evo/r2/js/promotions.5f601da3.js"
+      },
+      "status": 200,
+      "file": "cdn/4774a132470cbe9b845d7daf8befe4b145ba0073b71e0a4185f1582736747599.js",
+      "bytes": 7789,
+      "sha256": "4774a132470cbe9b845d7daf8befe4b145ba0073b71e0a4185f1582736747599",
+      "producer": "passive Network.getResponseBody"
+    },
+    {
+      "url": {
+        "origin": "https://static.egcdn.com",
+        "path": "/frontend/evo/r2/js/commons.10c9b41f.js"
+      },
+      "status": 200,
+      "file": "cdn/6de9ab8cb7082d88b3ad950aa2de7151d364a9b7e7c68f56b7e359195bc42f3a.js",
+      "bytes": 2499414,
+      "sha256": "6de9ab8cb7082d88b3ad950aa2de7151d364a9b7e7c68f56b7e359195bc42f3a",
+      "producer": "passive Network.getResponseBody"
+    },
+    {
+      "url": {
+        "origin": "https://static.egcdn.com",
+        "path": "/frontend/evo/r2/js/rngbaccara.regular.f73e7557.js"
+      },
+      "status": 200,
+      "file": "cdn/61bd704692d9676293532420b9bef9dfd7f826cbade8317ff7614475f8fc9f59.js",
+      "bytes": 848899,
+      "sha256": "61bd704692d9676293532420b9bef9dfd7f826cbade8317ff7614475f8fc9f59",
+      "producer": "passive Network.getResponseBody"
+    },
+    {
+      "url": {
+        "origin": "https://static.egcdn.com",
+        "path": "/frontend/evo/r2/js/commons.rng.bafa111f.js"
+      },
+      "status": 200,
+      "file": "cdn/6a7c0e2a7d50c3e96c3b0691abc0be612f1df34633e78227d06f64da33353143.js",
+      "bytes": 2320170,
+      "sha256": "6a7c0e2a7d50c3e96c3b0691abc0be612f1df34633e78227d06f64da33353143",
+      "producer": "passive Network.getResponseBody"
+    },
+    {
+      "url": {
+        "origin": "https://static.egcdn.com",
+        "path": "/frontend/sound-tech/ecas-distribution/provider.3746b8f0.js"
+      },
+      "status": 200,
+      "file": "cdn/3746b8f0ddd6ee878d1855d2ac34d49d0cd39c52f86fcad89e74bc8b22863284.js",
+      "bytes": 257415,
+      "sha256": "3746b8f0ddd6ee878d1855d2ac34d49d0cd39c52f86fcad89e74bc8b22863284",
+      "producer": "passive Network.getResponseBody"
+    },
+    {
+      "url": {
+        "origin": "https://static.egcdn.com",
+        "path": "/frontend/evo/r2/js/695.0faf6ec0.js"
+      },
+      "status": 200,
+      "file": "cdn/cd89faeebc09848bbc5d53b24882e4dbfb6cdf13316a7d4eef52a0436e42fe31.js",
+      "bytes": 18492,
+      "sha256": "cd89faeebc09848bbc5d53b24882e4dbfb6cdf13316a7d4eef52a0436e42fe31",
+      "producer": "passive Network.getResponseBody"
+    },
+    {
+      "url": {
+        "origin": "https://static.egcdn.com",
+        "path": "/frontend/evo/r2/js/63.6f4ad399.js"
+      },
+      "status": 200,
+      "file": "cdn/6b5f432acba40a728b23088fc63bb6ca9e3d18736a2ef1b4f7b89cfd9debc514.js",
+      "bytes": 25569,
+      "sha256": "6b5f432acba40a728b23088fc63bb6ca9e3d18736a2ef1b4f7b89cfd9debc514",
+      "producer": "passive Network.getResponseBody"
+    },
+    {
+      "url": {
+        "origin": "https://static.egcdn.com",
+        "path": "/frontend/evo/r2/js/725.d1d892f6.js"
+      },
+      "status": 200,
+      "file": "cdn/3b800a8dabaa7a036bad714dab6a4e8e7540cf9e1cc139666e47e487c326cd01.js",
+      "bytes": 113546,
+      "sha256": "3b800a8dabaa7a036bad714dab6a4e8e7540cf9e1cc139666e47e487c326cd01",
+      "producer": "passive Network.getResponseBody"
+    },
+    {
+      "url": {
+        "origin": "https://static.egcdn.com",
+        "path": "/frontend/evo/r2/js/532.517aec43.js"
+      },
+      "status": 200,
+      "file": "cdn/3f5b1b43561b9800f7650bc6372d47d04cd29f49fa5ec4631646bc0571e793be.js",
+      "bytes": 7518,
+      "sha256": "3f5b1b43561b9800f7650bc6372d47d04cd29f49fa5ec4631646bc0571e793be",
+      "producer": "passive Network.getResponseBody"
+    },
+    {
+      "url": {
+        "origin": "https://static.egcdn.com",
+        "path": "/frontend/evo/r2/js/686.6edaee26.js"
+      },
+      "status": 200,
+      "file": "cdn/273b5bce1d43edf423b457c761b9985ad03cfb01a5b6ab0f946c2ca76e4107c0.js",
+      "bytes": 48363,
+      "sha256": "273b5bce1d43edf423b457c761b9985ad03cfb01a5b6ab0f946c2ca76e4107c0",
+      "producer": "passive Network.getResponseBody"
+    },
+    {
+      "url": {
+        "origin": "https://static.egcdn.com",
+        "path": "/frontend/evo/r2/js/962.71a04934.js"
+      },
+      "status": 200,
+      "file": "cdn/83932502af57693c2790ab31edcad497d7fe5e8f0a0043949197ac27e3fd7df1.js",
+      "bytes": 240946,
+      "sha256": "83932502af57693c2790ab31edcad497d7fe5e8f0a0043949197ac27e3fd7df1",
+      "producer": "passive Network.getResponseBody"
+    },
+    {
+      "url": {
+        "origin": "https://static.egcdn.com",
+        "path": "/frontend/evo/r2/js/229.c57e4783.js"
+      },
+      "status": 200,
+      "file": "cdn/4d4e872ddf87c8147547c1d12c202f933bc7d514002fb351e9e4c754c7795dab.js",
+      "bytes": 3448,
+      "sha256": "4d4e872ddf87c8147547c1d12c202f933bc7d514002fb351e9e4c754c7795dab",
+      "producer": "passive Network.getResponseBody"
+    },
+    {
+      "url": {
+        "origin": "https://static.egcdn.com",
+        "path": "/frontend/evo/r2/js/760.ce198779.js"
+      },
+      "status": 200,
+      "file": "cdn/2c9dda0753dd03911a20e9a182dcb549dbc7d88be79d503f6dc6a06ecd826561.js",
+      "bytes": 12507,
+      "sha256": "2c9dda0753dd03911a20e9a182dcb549dbc7d88be79d503f6dc6a06ecd826561",
+      "producer": "passive Network.getResponseBody"
+    },
+    {
+      "url": {
+        "origin": "https://static.egcdn.com",
+        "path": "/frontend/evo/r2/js/281.406255a9.js"
+      },
+      "status": 200,
+      "file": "cdn/21705b42c77585df88307ef4ab133551d1c31843258aac8e77a4641850aa4492.js",
+      "bytes": 743,
+      "sha256": "21705b42c77585df88307ef4ab133551d1c31843258aac8e77a4641850aa4492",
+      "producer": "passive Network.getResponseBody"
+    },
+    {
+      "url": {
+        "origin": "https://static.egcdn.com",
+        "path": "/frontend/evo/r2/js/349.26655511.js"
+      },
+      "status": 200,
+      "file": "cdn/f0f5d928732024a567d8e95330f5fa574daa48c795abdfb8d26fd527adeb50d0.js",
+      "bytes": 577,
+      "sha256": "f0f5d928732024a567d8e95330f5fa574daa48c795abdfb8d26fd527adeb50d0",
+      "producer": "passive Network.getResponseBody"
+    },
+    {
+      "url": {
+        "origin": "https://static.egcdn.com",
+        "path": "/frontend/evo/r2/js/502.fd1e5ccf.js"
+      },
+      "status": 200,
+      "file": "cdn/113466e65dfd95cd9e6ac2220c4a38f39a7b55cb077c305b0ad4a582123861f9.js",
+      "bytes": 9890,
+      "sha256": "113466e65dfd95cd9e6ac2220c4a38f39a7b55cb077c305b0ad4a582123861f9",
+      "producer": "passive Network.getResponseBody"
+    },
+    {
+      "url": {
+        "origin": "https://static.egcdn.com",
+        "path": "/frontend/evo/r2/js/596.a9ac8bcf.js"
+      },
+      "status": 200,
+      "file": "cdn/7cb4106eff5a1488f1116372d20bb25395d5ad1bf5a0bb0e3150245f7c4244e7.js",
+      "bytes": 77092,
+      "sha256": "7cb4106eff5a1488f1116372d20bb25395d5ad1bf5a0bb0e3150245f7c4244e7",
+      "producer": "passive Network.getResponseBody"
+    },
+    {
+      "url": {
+        "origin": "https://static.egcdn.com",
+        "path": "/frontend/evo/r2/js/help.common.b704caa5.js"
+      },
+      "status": 200,
+      "file": "cdn/78697459a38a881964775f0d26ce695e22649b7335a5bd23a75cc389b7a8c4d2.js",
+      "bytes": 130620,
+      "sha256": "78697459a38a881964775f0d26ce695e22649b7335a5bd23a75cc389b7a8c4d2",
+      "producer": "passive Network.getResponseBody"
+    },
+    {
+      "url": {
+        "origin": "https://static.egcdn.com",
+        "path": "/frontend/evo/r2/js/help.rng-baccarat.7e0479ad.js"
+      },
+      "status": 200,
+      "file": "cdn/fb8486ddc6362f8bd30935b6e6bc3661fc3730448388e086cbb26f70cfd00362.js",
+      "bytes": 1473442,
+      "sha256": "fb8486ddc6362f8bd30935b6e6bc3661fc3730448388e086cbb26f70cfd00362",
+      "producer": "passive Network.getResponseBody"
+    }
+  ],
+  "additional_source_artifacts": {
+    "evidence_index": "games/validation/catalog-comparison/baccarat-ordinary-cap-evidence.json",
+    "scope": "52e67a61 actual game/CDN; historical f73e7557 bytes retained unchanged"
+  }
+}

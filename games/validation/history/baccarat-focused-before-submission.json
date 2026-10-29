@@ -1,0 +1,37 @@
+{
+  "schema_version": 1,
+  "game_id": "baccarat",
+  "scope": "Focused source verification; root packaged binary evidence is separate",
+  "commands": [
+    {
+      "command": "cargo test --offline --locked --test baccarat",
+      "exit_code": 0,
+      "named_tests": 14,
+      "passed": 14,
+      "failed": 0,
+      "ignored": 0,
+      "filtered": 0
+    },
+    {
+      "command": "cargo clippy --offline --locked --all-targets -- -D warnings",
+      "exit_code": 0
+    }
+  ],
+  "source_sha256": {
+    "src/baccarat/app.rs": "38597dcd06e419a2df2e41971247f078ce1a7fac5d95b65395e7c94df01ef097",
+    "src/baccarat/capture.rs": "ee475b466b62c76f2b452324d8165650a4009c343a89387d30284448efc73c10",
+    "src/baccarat/mod.rs": "26b6d8fe987b426184dd772a935e96a32f58b79d96e4a13a2e6de9a3a85db4f9",
+    "src/baccarat/rules.rs": "611036e03c38f70f92ada07ccafc0fc7efe72d7c50dccf173a10859bef1f1481",
+    "src/baccarat/ui.rs": "136cdc97e0f5ffd1759b57fb10d92416f4211a8a04bc9aa714c6c5a52d9addd2",
+    "tests/baccarat.rs": "ee516f9ae5e1beef061272ae444661f26e5f39b12afe167c7454a3cc2555eca4"
+  },
+  "lockfile_sha256": "8ec640d3698f1e550e0d4f090644a97fdb60f7361d24ae4d943bf833f3aa64bf",
+  "capture_fixture_sha256": "ea68e42f7534fb423b399e7b85391251f1c7f6e01d5282620b04b44464e97c18",
+  "cross_medium_method": "native keyboard semantic projection and recorded-hand reveal-order checkpoints; not browser/terminal pixel equality",
+  "packaged_pty": "Root verifier owns exact executable binding and process evidence",
+  "candidate_git_sha": null,
+  "git_state": "Initial uncommitted checkout; no fabricated candidate SHA",
+  "completion": "Playable partial pack, full parity open",
+  "subsequent_host_validation": "../../validation/index.json",
+  "snapshot_scope_note": "These source hashes describe the agent handoff before host UI integration. Use the suite index for the final candidate."
+}

@@ -1,0 +1,25 @@
+{
+  "schema_version": 1,
+  "game_id": "blackjack",
+  "fixture_id": "ordinary-stand-loss-001",
+  "observation_mode": "normal-demo",
+  "seat": 2,
+  "initial_balance_cents": 100000,
+  "stake_cents": 100,
+  "after_place_balance_cents": 99900,
+  "player_cards": [
+    "KH",
+    "3H"
+  ],
+  "dealer_cards": [
+    "QS",
+    "QD"
+  ],
+  "decisions": [
+    "stand"
+  ],
+  "gross_cents": 0,
+  "net_cents": -100,
+  "final_balance_cents": 99900,
+  "evidence_id": "BJ-NORMAL-001"
+}

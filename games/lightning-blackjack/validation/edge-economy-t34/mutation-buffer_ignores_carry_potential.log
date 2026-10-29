@@ -1,0 +1,22 @@
+   Compiling craps-terminal v0.1.0 (/home/r/Coding/Evolution-wt/t34)
+    Finished `test` profile [unoptimized] target(s) in 22.44s
+     Running tests/lightning_blackjack_economics.rs (target-local/debug/deps/lightning_blackjack_economics-cf37fb209c48ae83)
+
+running 1 test
+test carry::hourly_buffer_uses_the_drawn_carrys_potential_adjusted_law ... FAILED
+
+failures:
+
+---- carry::hourly_buffer_uses_the_drawn_carrys_potential_adjusted_law stdout ----
+
+thread 'carry::hourly_buffer_uses_the_drawn_carrys_potential_adjusted_law' (93876) panicked at tests/lightning_blackjack_economics.rs:1254:13:
+hourly variance must price the paid carry: 575964.0673763044 vs 105018.65684823498
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+
+failures:
+    carry::hourly_buffer_uses_the_drawn_carrys_potential_adjusted_law
+
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 38 filtered out; finished in 0.99s
+
+error: test failed, to rerun pass `--test lightning_blackjack_economics`

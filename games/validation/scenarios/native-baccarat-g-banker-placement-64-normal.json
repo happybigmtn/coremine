@@ -1,0 +1,53 @@
+{
+  "executable": "/home/r/Coding/Evolution/target/debug/evolution-terminal",
+  "arguments": [
+    "--game",
+    "baccarat",
+    "--theme",
+    "casino"
+  ],
+  "working_directory": "/home/r/Coding/Evolution",
+  "environment": {
+    "TERM": "xterm-256color",
+    "COLORTERM": "truecolor",
+    "NO_COLOR": "",
+    "XDG_CONFIG_HOME": "/tmp/edge-native-baccarat-g-banker-placement-64-normal"
+  },
+  "terminal": {
+    "columns": 64,
+    "rows": 22,
+    "scrollback": 100
+  },
+  "events": [
+    {
+      "at_ms": 150,
+      "type": "input",
+      "data": "c"
+    },
+    {
+      "at_ms": 300,
+      "type": "input",
+      "data": "i5\r"
+    },
+    {
+      "at_ms": 650,
+      "type": "input",
+      "data": "bb\r"
+    },
+    {
+      "at_ms": 1200,
+      "type": "input",
+      "data": "q"
+    }
+  ],
+  "timeout_ms": 5000,
+  "idle_timeout_ms": 20000,
+  "settle_ms": 150,
+  "limits": {
+    "output_bytes": 15000000,
+    "files": 100,
+    "file_bytes": 1000000,
+    "processes": 100,
+    "filesystem_depth": 2
+  }
+}

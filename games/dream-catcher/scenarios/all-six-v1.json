@@ -1,0 +1,105 @@
+{
+  "id": "all-six-v1",
+  "actions": [
+    {
+      "kind": "wait_for",
+      "selector": "[data-role=loading-screen]",
+      "state": "hidden",
+      "timeout": 60000,
+      "id": "ready"
+    },
+    {
+      "kind": "click",
+      "selector": "[data-role=toast-close]",
+      "id": "notice-dismissed"
+    },
+    {
+      "kind": "click",
+      "selector": "[data-role=chip][data-value=\"0.1\"]",
+      "id": "ten-cent-chip",
+      "rea": true
+    },
+    {
+      "kind": "click",
+      "selector": "[data-role=bet-spot-01]",
+      "id": "place-1"
+    },
+    {
+      "kind": "total",
+      "value": 0.1,
+      "id": "debit-1",
+      "rea": true
+    },
+    {
+      "kind": "click",
+      "selector": "[data-role=bet-spot-02]",
+      "id": "place-2"
+    },
+    {
+      "kind": "total",
+      "value": 0.2,
+      "id": "debit-2",
+      "rea": true
+    },
+    {
+      "kind": "click",
+      "selector": "[data-role=bet-spot-05]",
+      "id": "place-5"
+    },
+    {
+      "kind": "total",
+      "value": 0.3,
+      "id": "debit-5",
+      "rea": true
+    },
+    {
+      "kind": "click",
+      "selector": "[data-role=bet-spot-10]",
+      "id": "place-10"
+    },
+    {
+      "kind": "total",
+      "value": 0.4,
+      "id": "debit-10",
+      "rea": true
+    },
+    {
+      "kind": "click",
+      "selector": "[data-role=bet-spot-20]",
+      "id": "place-20"
+    },
+    {
+      "kind": "total",
+      "value": 0.5,
+      "id": "debit-20",
+      "rea": true
+    },
+    {
+      "kind": "click",
+      "selector": "[data-role=bet-spot-40]",
+      "id": "place-40"
+    },
+    {
+      "kind": "total",
+      "value": 0.6,
+      "id": "debit-40",
+      "rea": true
+    },
+    {
+      "kind": "click",
+      "selector": "[data-role=spin-button]",
+      "id": "spin"
+    },
+    {
+      "kind": "network",
+      "type": "GameResult",
+      "id": "fresh-result",
+      "rea": true
+    },
+    {
+      "kind": "betting_ready",
+      "id": "betting-restored",
+      "rea": true
+    }
+  ]
+}

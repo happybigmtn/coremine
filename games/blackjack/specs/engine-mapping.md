@@ -1,0 +1,9 @@
+# Authority boundary
+
+The standard Blackjack slice owns offline local rules, balances and a shuffled eight-deck card source for exploration. Those rules include explicit unresolved assumptions; it is not an authenticated Evolution server or a PaperRNG adapter. A recorded ordinary replay contains only its sanitized card/decision/settlement trace and rejects malformed fixtures, exhaustion and alternate decisions without random fallback.
+
+PaperRNG/papertrade economics, expected-cost EDGE credits, analytical pricing/independent Monte Carlo, reserves/distributions, global statistics, multiplayer/100-agent simulation, real network presence, wallets and onchain behavior are deferred behind the all-eleven reference-client delivery gate and later product phases. No current static RTP metadata becomes an economic calculation or default accounting policy.
+
+Future integration must compare exact rules: main and side wager roster, split/insurance/cash-out authority, payout rounding, minimum stake/limits, shoe strategy, public reveal/commit order, multi-hand correlation, cancellation/refunds and economics event lifetime. Reference presentation and evidence do not override any future authoritative engine. Each differing bet/configuration gets a documented translation and independent acceptance state.
+
+Cash Out is a supplied quoted gross return, not an ordinary win or fixed surrender percentage. The local quote binds round/seat/hand/principal/public cards and upcard; accepting credits once and closes only that hand. It does not derive pricing from the hidden dealer card or authenticate an external provider. A future engine must supply its own legal, fresh quote and authoritative acceptance/receipt. The captured163c quote and advertised96.8% Cash Out RTP are insufficient to derive per-wager expected cost or EDGE credits. Lightning fee/carry behavior remains separately owned and opted out.

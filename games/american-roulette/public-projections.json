@@ -1,0 +1,145 @@
+{
+  "schema_version": 1,
+  "game_id": "american-roulette",
+  "observation_mode": "terminal-replay-of-normal-demo",
+  "candidate_validation_index": "../validation/index.json",
+  "status": "Native replay tests exist and parent reported passing; the root index alone binds an admitted exact source/binary candidate. Scenario definitions are not execution evidence.",
+  "limits": [
+    "These projections verify the captured ordinary fixture only; capture closure is unchanged.",
+    "No tutorial, help, static inference or synthetic fixture becomes ordinary coverage.",
+    "The focused App replay tests exercise typed placement and finish; keyboard process journeys, reveal pacing, rendered controls and cleanup require root candidate process/semantic-frame evidence.",
+    "Fixture digests bind public fixture content; they do not authenticate private browser evidence or prove full Evolution parity."
+  ],
+  "projections": {
+    "double-zero-loss": {
+      "capture_evidence": "evidence.json#double-zero-v1",
+      "fixture": "fixtures/double-zero-loss.json",
+      "fixture_sha256": "cce38934c7ace8b44c1e5ea729ffd7a768e7c64cd764d053c8e77a13a071d65f",
+      "native_test": {
+        "path": "../../tests/american_roulette.rs",
+        "test": "both_independent_ordinary_fixtures_reconcile_exact_book_and_balance",
+        "fixture": "fixtures/double-zero-loss.json",
+        "scope": "USD 1000.00 -> 999.90 -> 999.90; fresh 17 defeats 00; book empty; repeated finish cannot duplicate history"
+      },
+      "expected_projection": {
+        "initial_balance_cents": 100000,
+        "book": [
+          {
+            "bet": {
+              "kind": "straight",
+              "value": {
+                "kind": "double-zero"
+              }
+            },
+            "stake_cents": 10
+          }
+        ],
+        "after_place_balance_cents": 99990,
+        "fresh_round": {
+          "number": {
+            "kind": "number",
+            "value": 17
+          }
+        },
+        "gross_return_cents": 0,
+        "net_cents": -10,
+        "final_balance_cents": 99990
+      },
+      "candidate_validation_index": "../validation/index.json"
+    },
+    "mixed-loss": {
+      "capture_evidence": "evidence.json#mixed-v1",
+      "fixture": "fixtures/mixed-loss.json",
+      "fixture_sha256": "cd44ba9f8cc2fbbe9203ed0aaa0f2ef65e6c39d4d67f3a29ffbec12c239d8736",
+      "native_test": {
+        "path": "../../tests/american_roulette.rs",
+        "test": "both_independent_ordinary_fixtures_reconcile_exact_book_and_balance",
+        "fixture": "fixtures/mixed-loss.json",
+        "scope": "USD 1000.00 -> 999.70 -> 999.70; fresh 6 defeats 0/17/Red; book empty; repeated finish cannot duplicate history"
+      },
+      "expected_projection": {
+        "initial_balance_cents": 100000,
+        "book": [
+          {
+            "bet": {
+              "kind": "straight",
+              "value": {
+                "kind": "number",
+                "value": 0
+              }
+            },
+            "stake_cents": 10
+          },
+          {
+            "bet": {
+              "kind": "straight",
+              "value": {
+                "kind": "number",
+                "value": 17
+              }
+            },
+            "stake_cents": 10
+          },
+          {
+            "bet": {
+              "kind": "red"
+            },
+            "stake_cents": 10
+          }
+        ],
+        "after_place_balance_cents": 99970,
+        "fresh_round": {
+          "number": {
+            "kind": "number",
+            "value": 6
+          }
+        },
+        "gross_return_cents": 0,
+        "net_cents": -30,
+        "final_balance_cents": 99970
+      },
+      "candidate_validation_index": "../validation/index.json",
+      "keyboard_process_scenario": "../validation/scenarios/native-american-roulette-capture.json"
+    },
+    "red-black-win": {
+      "capture_evidence": "evidence.json#red-black-win-v1",
+      "fixture": "fixtures/red-black-win.json",
+      "fixture_sha256": "d3c00872b5069096d0ce6a55374061be4d1eb0023c251a80ea601edd7406f339",
+      "native_test": {
+        "path": "../../tests/american_roulette.rs",
+        "test": "newly_captured_red_black_win_credits_after_precredit_game_result_balance",
+        "fixture": "fixtures/red-black-win.json",
+        "scope": "USD 1000.00 -> 999.80 -> 1000.00; fresh Black11; Red returns0c and Black returns20c; aggregate net0c"
+      },
+      "expected_projection": {
+        "initial_balance_cents": 100000,
+        "book": [
+          {
+            "bet": {
+              "kind": "red"
+            },
+            "stake_cents": 10
+          },
+          {
+            "bet": {
+              "kind": "black"
+            },
+            "stake_cents": 10
+          }
+        ],
+        "after_place_balance_cents": 99980,
+        "fresh_round": {
+          "number": {
+            "kind": "number",
+            "value": 11
+          }
+        },
+        "gross_return_cents": 20,
+        "net_cents": 0,
+        "final_balance_cents": 100000
+      },
+      "candidate_validation_index": "../validation/index.json",
+      "keyboard_process_scenario": "../validation/scenarios/native-american-roulette-winning-capture.json"
+    }
+  }
+}

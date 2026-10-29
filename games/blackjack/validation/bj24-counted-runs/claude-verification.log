@@ -1,0 +1,71 @@
+# Claude builder verification, 2026-10-22T23:06:02Z, branch g/blackjack/BJ-24 rebased on origin/games/blackjack@951577a35
+# wrapper: nice -n 15 ionice -c3, CARGO_BUILD_JOBS=3, CARGO_TARGET_DIR=~/.cache/edge-bj/BJ-24
+
+## red: Codex test commit b86fb5458 (tests only, base code)
+test a_multichip_placement_removes_one_original_chip_and_undoes_as_one_edit ... ok
+test remove_takes_the_targets_last_chip_regardless_of_the_selected_chip ... ok
+test remove_after_a_mixed_chip_double_takes_the_last_repeated_chip_and_undo_keeps_edit_boundaries ... FAILED
+test undo_is_refused_whole_if_a_withdrawal_makes_the_old_book_unaffordable ... ok
+test remove_after_a_capped_double_takes_the_last_chip_of_its_largest_first_decomposition ... FAILED
+test remove_after_a_favourite_takes_one_chip_and_undo_restores_the_whole_favourite ... FAILED
+test removing_the_last_main_chip_under_sides_is_atomic_and_preserves_undo ... ok
+test remove_after_a_rebet_takes_one_chip_and_undo_restores_the_whole_rebet ... FAILED
+test result: FAILED. 4 passed; 4 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.28s
+
+## base origin/games/blackjack@294d5327c: craps_journey + slot_boundary
+test the_transcript_replays_to_the_same_snapshot_and_journal_with_books_renumbered ... ok
+test two_servers_on_one_seed_roll_the_same_dice_from_table_chance ... ok
+test an_agent_plays_a_pass_line_through_its_point_over_mcp ... FAILED
+assertion `left == right` failed: fold of 0 events differs from the served snapshot after commit
+test result: FAILED. 2 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.89s
+test every_game_but_american_roulette_has_a_server_slot_directory ... ok
+test the_boundary_check_finds_a_mention_and_spares_what_is_allowed ... ok
+test no_file_outside_a_games_slot_names_that_game ... FAILED
+crates/edge-table-server/tests/quote_reasons.rs:109: names blackjack ("Blackjack")
+crates/edge-table-server/tests/quote_reasons.rs:112: names blackjack ("blackjack")
+crates/edge-table-server/tests/quote_reasons.rs:113: names blackjack ("blackjack")
+web/journeys/watch.journey.ts:71: names dragon-tiger ("Dragon Tiger")
+web/journeys/watch.journey.ts:71: names craps ("Craps")
+web/src/shell/drawers-view.test.tsx:115: names dragon-tiger ("Dragon Tiger")
+web/src/shell/seating.test.ts:200: names dragon-tiger ("Dragon Tiger")
+web/src/shell/seating.test.ts:200: names craps ("Craps")
+web/src/shell/session.test.ts:470: names dragon-tiger ("Dragon Tiger")
+web/src/shell/session.test.ts:470: names craps ("Craps")
+test result: FAILED. 2 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.44s
+
+## branch: fmt --check, clippy -p edge-table-server -D warnings
+fmt=0
+clippy=0
+test=101
+
+## branch: cargo test -p edge-table-server --no-fail-fast
+79 targets, passed 452, failed 1, ignored 7
+test no_file_outside_a_games_slot_names_that_game ... FAILED
+crates/edge-table-server/tests/quote_reasons.rs:109: names blackjack ("Blackjack")
+crates/edge-table-server/tests/quote_reasons.rs:112: names blackjack ("blackjack")
+crates/edge-table-server/tests/quote_reasons.rs:113: names blackjack ("blackjack")
+web/journeys/watch.journey.ts:71: names dragon-tiger ("Dragon Tiger")
+web/journeys/watch.journey.ts:71: names craps ("Craps")
+web/src/shell/drawers-view.test.tsx:115: names dragon-tiger ("Dragon Tiger")
+web/src/shell/seating.test.ts:200: names dragon-tiger ("Dragon Tiger")
+web/src/shell/seating.test.ts:200: names craps ("Craps")
+web/src/shell/session.test.ts:470: names dragon-tiger ("Dragon Tiger")
+web/src/shell/session.test.ts:470: names craps ("Craps")
+test games::blackjack::module::tests::maximum_book_and_undo_storage_scale_with_runs_instead_of_chip_count ... ok
+     Running tests/blackjack_book_edits.rs (/home/edgedev/.cache/edge-bj/BJ-24/debug/deps/blackjack_book_edits-9d964b164a9630d4)
+test an_agent_plays_a_pass_line_through_its_point_over_mcp ... ok
+slot_boundary mention list identical to base: yes (diff empty)
+
+## BJ-02 parity journey (flat, port 4378, web built with node v22.23.2 vite build)
+ Test Files  1 passed (1)
+      Tests  1 passed | 3 skipped (4)
+
+## screenshots (sha256)
+f5b76bd66a1fbad95509e1ccfceaf5ce3074f645ff422cb4c11a5a5038acc45f  betting-flat.png
+d50c472657740383ce786f9e963be825c92082cc901403bef33f59e48637d07e  hand1-offers-flat.png
+a7e690b75d7ed7b85a07e89e28aeb8a001ce413295f30848e8841197368300aa  hand1-result-flat.png
+97d8e324c873c887955ad544339f2b3d3d70966daf0764e25da33f1cb857b8dd  hand2-offers-flat.png
+62b360f4d7aceebaa025aa0f7edf8cd6f2cb7017b205a6483464e89bf873576e  hand2-result-flat.png
+ea24cb56a9644e7e7848fad2bd4a1c44569cf9bc8c50b5670b98c7309677e30c  hand2-split-offers-flat.png
+fa176d0b1629c4a90d051f9b6b33186b2f871e46d09c485f731afb709ba0c090  hand3-offers-flat.png
+61e7054d681dc9c97b8e5dde83a0cf6887def6d0d9784e344c82a1ba52a823bb  hand3-result-flat.png

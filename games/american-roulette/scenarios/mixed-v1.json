@@ -1,0 +1,70 @@
+{
+  "id": "mixed-v1",
+  "actions": [
+    {
+      "kind": "wait_for",
+      "selector": "[data-role=loading-screen]",
+      "state": "hidden",
+      "timeout": 60000,
+      "id": "ready"
+    },
+    {
+      "kind": "click",
+      "selector": "[data-role=toast-close]",
+      "id": "notice-dismissed"
+    },
+    {
+      "kind": "click",
+      "selector": "[data-role=dropdown-button]",
+      "id": "speed-options"
+    },
+    {
+      "kind": "text_click",
+      "text": "Normal",
+      "id": "normal-speed",
+      "rea": true
+    },
+    {
+      "kind": "frame_canvas",
+      "x": 0.22,
+      "y": 0.54,
+      "target": "Straight Zero 0",
+      "total": 0.1,
+      "id": "single-zero-place",
+      "rea": true
+    },
+    {
+      "kind": "frame_canvas",
+      "x": 0.49,
+      "y": 0.47,
+      "target": "Straight17",
+      "total": 0.2,
+      "id": "straight-17-place",
+      "rea": true
+    },
+    {
+      "kind": "frame_canvas",
+      "x": 0.465,
+      "y": 0.74,
+      "target": "Red",
+      "total": 0.3,
+      "id": "red-place",
+      "rea": true
+    },
+    {
+      "kind": "press",
+      "key": "Space",
+      "id": "spin"
+    },
+    {
+      "kind": "network",
+      "type": "GameResult",
+      "id": "fresh-result"
+    },
+    {
+      "kind": "round_ready",
+      "id": "settled-ready",
+      "rea": true
+    }
+  ]
+}

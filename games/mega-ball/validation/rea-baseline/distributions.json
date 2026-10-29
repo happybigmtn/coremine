@@ -1,0 +1,10 @@
+{
+ "schema_version": 2,
+ "status": "no measured distributions: no round was timed on this node (cadence-bands.json capture_attempt)",
+ "profiles": {
+  "fast/desktop": {},
+  "normal/desktop": {},
+  "slow/desktop": {}
+ },
+ "refill": "tools/aggregate.py RAW_DIR . writes full distributions (n, min, p10, median, p90, max, mean, sd) per beat from a timed campaign"
+}

@@ -1,0 +1,136 @@
+{
+ "source": "GameResult.history of the public demo table rng-rt-xxxtreme1 as served at 1792612070322 (epoch ms) in landscape-normal-c1; the newest 501 rounds, including this campaign's own; demo RNG, not recovered weights",
+ "rounds": 501,
+ "branch": {
+  "chain": 86,
+  "base": 261,
+  "double": 154
+ },
+ "yellow_count": {
+  "1": 18,
+  "2": 142,
+  "3": 288,
+  "4": 47,
+  "5": 6
+ },
+ "lucky_total_count": {
+  "1": 12,
+  "2": 94,
+  "3": 201,
+  "4": 34,
+  "5": 5,
+  "6": 84,
+  "7": 41,
+  "8": 25,
+  "9": 3,
+  "10": 2
+ },
+ "chain_numbers_count": {
+  "0": 346,
+  "2": 6,
+  "3": 52,
+  "4": 54,
+  "5": 29,
+  "6": 11,
+  "7": 1,
+  "8": 2
+ },
+ "chain_sources_count": {
+  "0": 346,
+  "1": 20,
+  "2": 94,
+  "3": 41
+ },
+ "double_strike_count": {
+  "0": 347,
+  "1": 118,
+  "2": 31,
+  "3": 4,
+  "4": 1
+ },
+ "yellow_multipliers_undoubled": {
+  "50": 338,
+  "100": 712,
+  "150": 62,
+  "200": 85,
+  "250": 3,
+  "300": 12,
+  "350": 4,
+  "400": 5,
+  "500": 23
+ },
+ "chain_multipliers_undoubled": {
+  "50": 165,
+  "100": 335,
+  "150": 22,
+  "200": 28,
+  "300": 3,
+  "350": 1,
+  "500": 8
+ },
+ "double_first_components": {
+  "50": 63,
+  "100": 78,
+  "150": 25,
+  "200": 16,
+  "250": 2,
+  "350": 2,
+  "400": 1,
+  "500": 9
+ },
+ "base_values_all_selections": {
+  "50": 566,
+  "100": 1125,
+  "150": 109,
+  "200": 129,
+  "250": 5,
+  "300": 15,
+  "350": 7,
+  "400": 6,
+  "500": 40
+ },
+ "ball_on_a_lightning_number": 53,
+ "double_strike_components": {
+  "50+550=600": 30,
+  "50+650=700": 14,
+  "50+950=1000": 15,
+  "50+1450=1500": 2,
+  "50+1950=2000": 2,
+  "100+500=600": 39,
+  "100+600=700": 17,
+  "100+900=1000": 17,
+  "100+1400=1500": 4,
+  "100+1900=2000": 1,
+  "150+450=600": 13,
+  "150+550=700": 3,
+  "150+850=1000": 6,
+  "150+1350=1500": 3,
+  "200+400=600": 9,
+  "200+500=700": 3,
+  "200+800=1000": 2,
+  "200+1300=1500": 1,
+  "200+1800=2000": 1,
+  "250+350=600": 1,
+  "250+450=700": 1,
+  "350+250=600": 2,
+  "400+200=600": 1,
+  "500+100=600": 5,
+  "500+200=700": 2,
+  "500+500=1000": 1,
+  "500+1000=1500": 1
+ },
+ "double_strike_total_multiplier": {
+  "600": 100,
+  "700": 40,
+  "1000": 41,
+  "1500": 11,
+  "2000": 4
+ },
+ "notes": [
+  "luckySplits maps a number to two additive components; the paid straight multiplier is their sum (CM capture: 100+500 paid 600x). luckyNumbers lists that SUMMED multiplier for a doubled number (derived/rounds.jsonl: all 35 captured doubles, e.g. 15 at 1000x with components [50,950]); its base value is the first component, luckySplits[number][0]",
+  "yellow = luckyNumbers minus chain targets; chain sources are yellow numbers that start a red chain. Doubled numbers occur among both yellow selections and chain targets (12 of the 35 captured doubles were chain targets)",
+  "yellow_multipliers_undoubled and chain_multipliers_undoubled are CONDITIONAL on no double strike: they hold 1,244 of 1,384 yellow and 562 of 618 chain selections; the 196 missing samples are the doubled numbers",
+  "double_first_components holds those 196 doubled numbers' base values (first component of double_strike_components); base_values_all_selections = the two undoubled histograms + double_first_components, one sample per lightning selection (2,002). The yellow/chain split of the 196 doubled base values is not recoverable from these aggregates: it needs re-extraction from the private raw history (landscape-normal-c1 GameResult.history), which is not on every node",
+  "tools/check_history.py checks these counts"
+ ]
+}

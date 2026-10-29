@@ -1,0 +1,96 @@
+{
+  "schema_version": 4,
+  "game_id": "blackjack",
+  "fixture_id": "ordinary-hit-bust-16070952",
+  "observation_mode": "normal-demo",
+  "evidence_id": "BJ-HIT-BUST-16070952-001",
+  "seat": 2,
+  "initial_balance_cents": 100000,
+  "stake_cents": 100,
+  "after_place_balance_cents": 99900,
+  "player_cards": [
+    "TD",
+    "4H"
+  ],
+  "player_draw_cards": [
+    "KS"
+  ],
+  "dealer_cards": [
+    "JH",
+    "3H"
+  ],
+  "draw_sequence": [
+    "TD",
+    "JH",
+    "4H",
+    "3H",
+    "KS"
+  ],
+  "decisions": [
+    "hit"
+  ],
+  "additional_stake_cents": 0,
+  "after_decision_balance_cents": 99900,
+  "gross_cents": 0,
+  "net_cents": -100,
+  "final_balance_cents": 99900,
+  "settlement_rows": [
+    {
+      "bet": "Main",
+      "stake_cents": 100,
+      "gross_cents": 0,
+      "multiplier": 0
+    }
+  ],
+  "public_opening": {
+    "player_total": 14,
+    "dealer_upcard": "JH",
+    "dealer_hole": null,
+    "available_decisions": [
+      "Hit",
+      "Stand",
+      "Double",
+      "EarlyCashOut"
+    ],
+    "split_enabled": false,
+    "cash_out_gross_cents": 46,
+    "cash_out_accepted": false
+  },
+  "provenance": {
+    "source_sha256": "005c511cb1fc6dfca0ba4063770b8fe72565524c3474b5ef43de1b81e035398f",
+    "network_sha256": "72f58cc9056c897e73b287232eafe12838d3b415b725b2fb558a7f5af49f9d5b",
+    "recording_sha256": "b0b72453a1a6c76aa2aa2694276e9e0f431be5ac8dbc94ea37ce0768c49b1fd4",
+    "indices": {
+      "place": 177,
+      "place_debit": 179,
+      "opening": 180,
+      "hit": 199,
+      "result_balance": 201,
+      "resolved": 202
+    },
+    "same_observed_websocket": true,
+    "same_accepted_main_bet_identity": true,
+    "limitations": [
+      "Native explicit queue reserves eventual hole privately; it is not recovered server RNG chronology",
+      "Actual source Hit only; no Split, safe Hit or Hit21 witness",
+      "No dealer draw after all player hands bust; one seat/one hand/one Main only",
+      "Native displays the captured46c opening quote; alternative acceptance requires its own evidence; no general pricing algorithm",
+      "Native450/550/1200ms timings and local repeat/undo are adaptations; exact source cadence not certified"
+    ]
+  },
+  "cash_out_offer": {
+    "seat": 2,
+    "hand": 0,
+    "stake_cents": 100,
+    "gross_cents": 46,
+    "eligible": true,
+    "dealer_hole_revealed": false,
+    "public_cards": [
+      "TD",
+      "4H",
+      "JH"
+    ],
+    "decision": "EarlyCashOut",
+    "phase": "player-decision-opening"
+  }
+}

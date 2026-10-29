@@ -1,0 +1,134 @@
+{
+  "schema_version": 1,
+  "game_id": "american-roulette",
+  "baseline_commit": "539a859",
+  "candidate_sha256": "67c1d240aa6462aca07b4fc91609f6cdd5b02181851fe2a147dd120aee3a1e5c",
+  "status": "coherent column-label clarification source ready; v2 preview predecessor; common check pending",
+  "observation_modes": [
+    "normal-demo retained source",
+    "terminal-design",
+    "synthetic native verification"
+  ],
+  "source_cases_added": 0,
+  "impact": {
+    "layout_input_context_help": true,
+    "motion": "existing accepted-chip cue anchors changed;300ms clock unchanged",
+    "disclosure_settlement_clock": "unchanged",
+    "required": "affected normal/reduced at64x22 and132x40 with cue-stage resize"
+  },
+  "reference": {
+    "index": "games/validation/catalog-comparison/american-canvas-rebet-evidence.json",
+    "source_sha256": "35474f95ce7a87192a1954435b38749b613a83a3f142d0b54e7238d2314878c3",
+    "frame_selection": "research/evidence/american-roulette/parallel-20261014-grid/reference-frame-selection.json",
+    "inspected_contact": "research/evidence/american-roulette/parallel-20261014-grid/reference-contact.png",
+    "reviewer": "/root/roulette_delivery self-review",
+    "observations": [
+      "red felt, separate00 above0, three rows of12 numbers",
+      "five separate chips at5/17/20/22/32",
+      "greenSpin distinct from blueRebet",
+      "camera pulls back during spin"
+    ],
+    "critical_arrival_gaps_ms": {
+      "placement": 372,
+      "pullback": 462
+    }
+  },
+  "baseline_host": {
+    "evidence": "research/evidence/american-roulette/parallel-20261014-grid/baseline-host-rea65.json",
+    "evidence_id": "ev_c8618a3f55cb3144c421f2bfeae7e1f921e944451a7057288eb4e46940ac1d41",
+    "executable_sha256": "0245dc171dec88f8b5d430f38fadd65e1594805915f87ba85eb1dc72927ee5cc",
+    "observed": "Right17\u219218 then hostl18\u219219; existing hostvim works but follows linear roster; compact help exit/reserveSpin explanations clipped"
+  },
+  "focused": {
+    "command": "cargo test --test american_roulette --test american_roulette_grid",
+    "status": "new label-vs-menu regression and refreshed exact label expectations await coordinator common checks; no workerCargo",
+    "noncompiling": "rustfmt --check pass",
+    "failed_log": "research/evidence/orchestration/craps-relocation-focused.log",
+    "failure_findings": [
+      "Cue assertion uses row+1 now outside compact number rect; locate actual chip glyph to test unchanged color contract",
+      "Column assertion demands second row despite full exact amount on first row",
+      "Real compact outside-width risk:8-cell region cannot fit Blk/High10000; widen outside regions before retest"
+    ],
+    "repair": "outside regions use full inner width to preserve10000 amounts; cue assertion locates actual chip within target; column amounts accepted complete on one or more rows",
+    "new_grid_initial": "coordinator confirmed6new grid tests pass before repair",
+    "passed_before_final_label": 26,
+    "passed_log": "research/evidence/orchestration/shared-rendering-first-compile.log"
+  },
+  "packaged": {
+    "status": "v2 normal wide/compact placement/resize:26finite assertions pass; process exit0/cleanupverified/untruncated; preview only",
+    "color_profile": {
+      "TERM": "xterm-256color",
+      "COLORTERM": "truecolor",
+      "NO_COLOR": "",
+      "theme": "casino"
+    },
+    "preview_review": "research/evidence/american-roulette/parallel-20261014-grid/preview-review.json",
+    "preview_capture": "research/evidence/american-roulette/parallel-20261014-grid/preview-normal64-rea65.json",
+    "candidate_sha256": "67c1d240aa6462aca07b4fc91609f6cdd5b02181851fe2a147dd120aee3a1e5c",
+    "v2_review": "research/evidence/american-roulette/parallel-20261014-grid/wide-preview-review.json",
+    "v2_evidence_id": "ev_bdca7614fcb73f5d51ae15fa003bed449235044052ea5074aa79313768b383cd",
+    "v2_candidate_sha256": "67c1d240aa6462aca07b4fc91609f6cdd5b02181851fe2a147dd120aee3a1e5c",
+    "prior_failed_preview_preserved": "research/evidence/american-roulette/parallel-20261014-grid/preview-normal64-rea65.json"
+  },
+  "source_sha256": {
+    "src/american_roulette/mod.rs": "9466c8a394837d29ae505fe691eb1afdbf2063c6adbbd06806906d5a8301820f",
+    "src/american_roulette/rules.rs": "13013837cd52bcbee9cceeb54c2ea26b23da18d746db05b1de677bd4b54f2d6c",
+    "src/american_roulette/capture.rs": "84ed6e695912747781d55c57f8f81a25f52fbdb0c6743897d3ddff8e3b01e121",
+    "src/american_roulette/app.rs": "98be2f20dded6b404d3b77918fbac9d508528171ec5107da7632c272f0cdadae",
+    "src/american_roulette/ui.rs": "48543964128c5a4df7a2e778f9e0a57f1a47d35de38435db9dc04522a5253549",
+    "src/american_roulette/grid.rs": "f75ef23d397f41355602e71981fca4e4d6e2a13d3fcc9891c66d1723d3ccbf30",
+    "src/american_roulette/board.rs": "6fa3b63b8997a7f3c14d431a4494189779d3cd250b7432dbc9bbdb6af3330fc9",
+    "tests/american_roulette.rs": "4c2d01c992021c42f5485cbba3cbaad846de8f5f396a04b1403be22af286ab26",
+    "tests/american_roulette_grid.rs": "914f6586b3eea30b79f06c0acbbea37694a5bcd6d69036109d990f8d4638dfe4"
+  },
+  "completion": {
+    "source_capture": "partial unchanged",
+    "specification": "partial adaptation documented",
+    "terminal": "partial; current column/guide label revision not yet captured; earlier v2 placement evidence retained",
+    "engine": "deferred"
+  },
+  "open": [
+    "V2 reduced-motion/full affected journey matrix and source motion/composition gaps; first-preview cleanup failure remains historical",
+    "Coordinated focused Cargo pass",
+    "Chip-flight/collection paths, camera/perspective and wheel deceleration",
+    "All source targets/advanced control/payout branches remain partial"
+  ],
+  "capability_use": [
+    {
+      "question": "Does the actual host normalize vim and show coherent spatial focus/help?",
+      "tool_schema": "REA6.5 capture-process actual installed process scenario domain",
+      "input": "research/evidence/american-roulette/parallel-20261014-grid/baseline-host-scenario.json",
+      "advertised": true,
+      "available": true,
+      "execution": "exit0/untruncated retained baseline Evidence",
+      "usable_finding": "Hostvim works; American current arrows traverse roster and compact help clips",
+      "limitation": "Baseline0245 only; no current-grid packaged claim",
+      "next_action": "commonbuild process matrix and ANSI inspection"
+    },
+    {
+      "question": "What source geometry and reserve/Spin contract should be preserved?",
+      "tool_schema": "existing REA6.2 ordinary source campaign plus private recorder; no new calls",
+      "input": "games/validation/catalog-comparison/american-canvas-rebet-evidence.json",
+      "advertised": "historical producer identity retained",
+      "available": "retained indexed bytes read and rehashed",
+      "execution": "six selected actual frames inspected",
+      "usable_finding": "own American0/00 and five local chips; camera pullback; Rebet reserves/Spin submits",
+      "limitation": "372/462ms critical-arrival gaps; no exact chip trajectory or source timing closure",
+      "next_action": "compare current native geometry/cue frames; keep omitted camera/wheel paths open"
+    },
+    {
+      "question": "Do new grid changes need another graph/provider?",
+      "tool_schema": "REA6.5 JS application/runtime capabilities unused",
+      "input": "retained own typed roster and source-bound fixture identities",
+      "advertised": true,
+      "available": "not newly exercised",
+      "execution": "not invoked because this batch does not change economics or resolve a new static/runtime rule hypothesis",
+      "usable_finding": null,
+      "limitation": "all existing source unknowns remain open",
+      "next_action": "select exact own source ranges only if a decision-changing membership/rules uncertainty appears"
+    }
+  ],
+  "palette": "Actual v2 ANSI self-reviewed: red felt/dark-red pockets/green zeros and continuous light grid; original color-role adaptation, no pixel parity",
+  "visual_revision": "research/evidence/american-roulette/parallel-20261014-grid/visual-revision.json",
+  "column_label_revision": "research/evidence/american-roulette/parallel-20261014-grid/column-label-revision.json"
+}

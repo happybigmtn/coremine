@@ -1,0 +1,25 @@
+   Compiling craps-terminal v0.1.0 (/home/r/Coding/Evolution-wt/t34)
+error[E0308]: mismatched types
+    --> tests/lightning_blackjack_economics.rs:1261:73
+     |
+1261 |             let implied_variance = i128::try_from(allowance).unwrap() - room.0;
+     |                                                                         ^^^^^^ expected `i128`, found `u128`
+
+error[E0277]: cannot subtract `u128` from `i128`
+    --> tests/lightning_blackjack_economics.rs:1261:71
+     |
+1261 |             let implied_variance = i128::try_from(allowance).unwrap() - room.0;
+     |                                                                       ^ no implementation for `i128 - u128`
+     |
+     = help: the trait `Sub<u128>` is not implemented for `i128`
+     = help: the following other types implement trait `Sub<Rhs>`:
+               `&i128` implements `Sub<i128>`
+               `&i128` implements `Sub`
+               `i128` implements `Sub<&i128>`
+               `i128` implements `Sub<zerocopy::byteorder::I128<O>>`
+               `i128` implements `Sub`
+
+Some errors have detailed explanations: E0277, E0308.
+For more information about an error, try `rustc --explain E0277`.
+error: could not compile `craps-terminal` (test "lightning_blackjack_economics") due to 2 previous errors
+warning: build failed, waiting for other jobs to finish...

@@ -1,0 +1,28 @@
+[package]
+name = "hidden-card-gate"
+version = "0.1.0"
+edition = "2021"
+rust-version = "1.94.1"
+description = "B7 hidden-card attack set over a trait-level private-domain model (ONCHAIN §8.2)"
+license = "MIT"
+publish = false
+
+[dependencies]
+thiserror = "=2.0.21"
+
+[lints.clippy]
+pedantic = { level = "warn", priority = -1 }
+unwrap_used = "deny"
+expect_used = "warn"
+panic = "deny"
+panic_in_result_fn = "deny"
+unimplemented = "deny"
+allow_attributes = "deny"
+dbg_macro = "deny"
+todo = "deny"
+print_stdout = "deny"
+print_stderr = "deny"
+exit = "deny"
+mem_forget = "deny"
+module_name_repetitions = "allow"
+similar_names = "allow"

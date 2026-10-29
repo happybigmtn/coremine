@@ -1,0 +1,24 @@
+   Compiling craps-terminal v0.1.0 (/home/r/Coding/Evolution-wt/t34)
+    Finished `test` profile [unoptimized] target(s) in 7.50s
+     Running tests/lightning_blackjack_economics.rs (target-local/debug/deps/lightning_blackjack_economics-cf37fb209c48ae83)
+
+running 1 test
+test carry::quotes_and_policy_disclose_the_seven_epoch_carry_life ... FAILED
+
+failures:
+
+---- carry::quotes_and_policy_disclose_the_seven_epoch_carry_life stdout ----
+
+thread 'carry::quotes_and_policy_disclose_the_seven_epoch_carry_life' (36244) panicked at tests/lightning_blackjack_economics.rs:1031:9:
+assertion `left == right` failed
+  left: Null
+ right: 7
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+
+failures:
+    carry::quotes_and_policy_disclose_the_seven_epoch_carry_life
+
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 30 filtered out; finished in 0.10s
+
+error: test failed, to rerun pass `--test lightning_blackjack_economics`

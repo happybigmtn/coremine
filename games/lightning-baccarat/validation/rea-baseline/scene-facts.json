@@ -1,0 +1,3920 @@
+{
+ "schema": 1,
+ "source": "read-only dump of the live Babylon scene (tools/scene.mjs) through the canvas React fiber; properties only, no geometry or texture copied",
+ "captures": {
+  "desktop-1440x900": {
+   "evidence": "raw/explore/scene-1440.json",
+   "engine": {
+    "version": "9.6.2",
+    "webgl": 2,
+    "hardwareScaling": 1,
+    "render": [
+     1440,
+     810
+    ],
+    "fps": 11.7087
+   },
+   "camera": {
+    "cls": "ArcRotateCamera",
+    "name": "ArcCamera",
+    "fov": 0.5632,
+    "fovMode": 0,
+    "minZ": 0.4,
+    "maxZ": 10000,
+    "alpha": 4.7124,
+    "beta": 0.9699,
+    "radius": 1.9227,
+    "target": [
+     0,
+     0.6313,
+     0.1534
+    ],
+    "position": [
+     0,
+     1.7184,
+     -1.4325
+    ],
+    "wrapperDefaultTweenDuration": 0.5,
+    "currentTarget": "tableFocus"
+   },
+   "cameraTargets": {
+    "roomFocus": {
+     "target": [
+      0,
+      0.754,
+      0.8
+     ],
+     "alpha": 4.7124,
+     "beta": 1.3963,
+     "radius": 5.4,
+     "animateFrom": {
+      "tableIdle": {
+       "duration": 5,
+       "easing": "T",
+       "easingFuncMode": 0,
+       "easingMode": 2,
+       "inTangent": [
+        0,
+        0,
+        0
+       ],
+       "outTangent": [
+        0,
+        -0.005,
+        0
+       ]
+      },
+      "tableFocus": {
+       "duration": 5,
+       "easing": "T",
+       "easingFuncMode": 0,
+       "easingMode": 2,
+       "inTangent": [
+        0,
+        0,
+        0
+       ],
+       "outTangent": [
+        0,
+        -0.005,
+        0
+       ]
+      }
+     }
+    },
+    "tableFocus": {
+     "target": [
+      0,
+      0.61,
+      0.1
+     ],
+     "alpha": 4.7124,
+     "beta": 1.0412,
+     "radius": 1.9259,
+     "animateFrom": {
+      "roomFocus": {
+       "duration": 5,
+       "easing": "T",
+       "easingFuncMode": 2,
+       "easingMode": 2,
+       "inTangent": [
+        0,
+        -0.005,
+        0
+       ],
+       "outTangent": [
+        0,
+        0,
+        0
+       ]
+      },
+      "tableDealing": {
+       "duration": 1.5,
+       "easing": "T",
+       "easingFuncMode": 2,
+       "easingMode": 2
+      },
+      "tableWin": {
+       "duration": 1.5,
+       "easing": "T",
+       "easingFuncMode": 0,
+       "easingMode": 2
+      },
+      "tableIdle": {
+       "duration": 0.5
+      }
+     }
+    },
+    "tableIdle": {
+     "target": [
+      0,
+      0.9699,
+      -0.0093
+     ],
+     "alpha": 4.7124,
+     "beta": 1.3133,
+     "radius": 4.4836,
+     "animateFrom": {
+      "tableFocus": {
+       "duration": 15,
+       "easing": "T",
+       "easingFuncMode": 0,
+       "easingMode": 2
+      }
+     }
+    },
+    "tableDealing": {
+     "target": [
+      0,
+      0.65,
+      0.2
+     ],
+     "alpha": 4.7124,
+     "beta": 0.9076,
+     "radius": 1.9199,
+     "animateFrom": {
+      "tableFocus": {
+       "duration": 2,
+       "easing": "T",
+       "easingFuncMode": 2,
+       "easingMode": 2
+      }
+     }
+    },
+    "tableWin": {
+     "target": [
+      0,
+      0.65,
+      0.2
+     ],
+     "alpha": 4.7124,
+     "beta": 0.9076,
+     "radius": 1.9199,
+     "animateFrom": {
+      "tableDealing": {
+       "duration": 0.8,
+       "easing": "T",
+       "easingFuncMode": 0,
+       "easingMode": 2
+      }
+     }
+    }
+   },
+   "scene": {
+    "clearColor": [
+     0,
+     0,
+     0,
+     1
+    ],
+    "ambientColor": [
+     0,
+     0,
+     0
+    ],
+    "environmentIntensity": 1,
+    "environmentTexture": "default.33dd9d1f.env",
+    "fog": 0,
+    "postProcessesEnabled": true,
+    "shadowsEnabled": true
+   },
+   "imageProcessing": {
+    "enabled": true,
+    "toneMappingEnabled": false,
+    "toneMappingType": 0,
+    "exposure": 1,
+    "contrast": 1,
+    "vignetteEnabled": false,
+    "colorCurvesEnabled": false,
+    "colorGradingEnabled": false
+   },
+   "effectLayers": [
+    {
+     "name": "lightningGlowLayer",
+     "cls": "GlowLayer",
+     "intensity": 1.2,
+     "blurKernelSize": 32
+    }
+   ],
+   "postProcesses": [
+    "fadeInOut",
+    "fadeInOut"
+   ],
+   "particleSystems": [
+    "lightningGoLiveParticles"
+   ],
+   "lights": [
+    {
+     "name": "Light.Main",
+     "cls": "HemisphericLight",
+     "intensity": 1,
+     "diffuse": [
+      1,
+      1,
+      1
+     ],
+     "specular": [
+      1,
+      1,
+      1
+     ],
+     "groundColor": [
+      0,
+      0,
+      0
+     ],
+     "direction": [
+      0,
+      1,
+      -1.1
+     ],
+     "range": null,
+     "enabled": true,
+     "shadow": false
+    },
+    {
+     "name": "Light.Shadow",
+     "cls": "SpotLight",
+     "intensity": 0.3,
+     "diffuse": [
+      1,
+      1,
+      1
+     ],
+     "specular": [
+      0,
+      0,
+      0
+     ],
+     "direction": [
+      0,
+      -1,
+      -0.499
+     ],
+     "position": [
+      0,
+      4.2,
+      2
+     ],
+     "angle": 0.6318,
+     "exponent": 0,
+     "range": null,
+     "enabled": true,
+     "shadow": true
+    }
+   ],
+   "shadows": [
+    {
+     "light": "Light.Shadow",
+     "cls": "ShadowGenerator",
+     "mapSize": {
+      "width": 1024,
+      "height": 1024
+     },
+     "usePCF": true,
+     "filteringQuality": 0,
+     "bias": 0.0001,
+     "darkness": 0,
+     "casters": 83
+    }
+   ],
+   "materials": [
+    {
+     "name": "default material",
+     "cls": "StandardMaterial",
+     "alpha": 1,
+     "backFaceCulling": true,
+     "diffuseColor": [
+      1,
+      1,
+      1
+     ],
+     "emissiveColor": [
+      0,
+      0,
+      0
+     ],
+     "specularColor": [
+      1,
+      1,
+      1
+     ],
+     "ambientColor": [
+      0,
+      0,
+      0
+     ],
+     "roughness": 0,
+     "specularPower": 64,
+     "disableLighting": false
+    },
+    {
+     "name": "cardholder",
+     "cls": "StandardMaterial",
+     "alpha": 1,
+     "backFaceCulling": true,
+     "diffuseColor": [
+      1,
+      1,
+      1
+     ],
+     "emissiveColor": [
+      1,
+      1,
+      1
+     ],
+     "specularColor": [
+      0,
+      0,
+      0
+     ],
+     "ambientColor": [
+      1,
+      1,
+      1
+     ],
+     "roughness": 0,
+     "specularPower": 25.6,
+     "disableLighting": true,
+     "diffuseTexture": "cardholder.webp",
+     "emissiveTexture": "cardholder.webp",
+     "opacityTexture": "cardholder_opacity.jpg"
+    },
+    {
+     "name": "cardshoe",
+     "cls": "StandardMaterial",
+     "alpha": 1,
+     "backFaceCulling": true,
+     "diffuseColor": [
+      1,
+      1,
+      1
+     ],
+     "emissiveColor": [
+      1,
+      1,
+      1
+     ],
+     "specularColor": [
+      0,
+      0,
+      0
+     ],
+     "ambientColor": [
+      1,
+      1,
+      1
+     ],
+     "roughness": 0,
+     "specularPower": 25.6,
+     "disableLighting": true,
+     "diffuseTexture": "cardshoe.jpg",
+     "emissiveTexture": "cardshoe.jpg",
+     "opacityTexture": "cardshoe_opacity.jpg"
+    },
+    {
+     "name": "cardstack",
+     "cls": "StandardMaterial",
+     "alpha": 1,
+     "backFaceCulling": true,
+     "diffuseColor": [
+      1,
+      1,
+      1
+     ],
+     "emissiveColor": [
+      1,
+      1,
+      1
+     ],
+     "specularColor": [
+      0,
+      0,
+      0
+     ],
+     "ambientColor": [
+      1,
+      1,
+      1
+     ],
+     "roughness": 0,
+     "specularPower": 25.6,
+     "disableLighting": true,
+     "diffuseTexture": "cardstack.jpg",
+     "emissiveTexture": "cardstack.jpg"
+    },
+    {
+     "name": "default",
+     "cls": "PBRMetallicRoughnessMaterial",
+     "alpha": 1,
+     "backFaceCulling": true,
+     "emissiveColor": [
+      0,
+      0,
+      0
+     ],
+     "metallic": 0,
+     "roughness": 0,
+     "disableLighting": false,
+     "clearCoat": false
+    },
+    {
+     "name": "cardshoe_mechanism_inner",
+     "cls": "StandardMaterial",
+     "alpha": 1,
+     "backFaceCulling": false,
+     "diffuseColor": [
+      0.0392,
+      0.0392,
+      0.0392
+     ],
+     "emissiveColor": [
+      0.0392,
+      0.0392,
+      0.0392
+     ],
+     "specularColor": [
+      0,
+      0,
+      0
+     ],
+     "ambientColor": [
+      1,
+      1,
+      1
+     ],
+     "roughness": 0,
+     "specularPower": 25.6,
+     "disableLighting": true
+    },
+    {
+     "name": "riffle_deck_sides",
+     "cls": "PBRMetallicRoughnessMaterial",
+     "alpha": 1,
+     "backFaceCulling": true,
+     "emissiveColor": [
+      0,
+      0,
+      0
+     ],
+     "metallic": 0,
+     "roughness": 0.4,
+     "disableLighting": false,
+     "clearCoat": false
+    },
+    {
+     "name": "card-back-material",
+     "cls": "StandardMaterial",
+     "alpha": 1,
+     "backFaceCulling": true,
+     "diffuseColor": [
+      1,
+      1,
+      1
+     ],
+     "emissiveColor": [
+      1,
+      1,
+      1
+     ],
+     "specularColor": [
+      0,
+      0,
+      0
+     ],
+     "ambientColor": [
+      0,
+      0,
+      0
+     ],
+     "roughness": 0,
+     "specularPower": 64,
+     "disableLighting": false,
+     "diffuseTexture": "back.0e760503.webp"
+    },
+    {
+     "name": "cardstack_mat",
+     "cls": "PBRMetallicRoughnessMaterial",
+     "alpha": 1,
+     "backFaceCulling": true,
+     "emissiveColor": [
+      0,
+      0,
+      0
+     ],
+     "metallic": 0,
+     "roughness": 0.4,
+     "disableLighting": false,
+     "clearCoat": false
+    },
+    {
+     "name": "chip-material",
+     "cls": "StandardMaterial",
+     "alpha": 1,
+     "backFaceCulling": true,
+     "diffuseColor": [
+      1,
+      1,
+      1
+     ],
+     "emissiveColor": [
+      0,
+      0,
+      0
+     ],
+     "specularColor": [
+      0.5,
+      0.5,
+      0.5
+     ],
+     "ambientColor": [
+      0,
+      0,
+      0
+     ],
+     "roughness": 0,
+     "specularPower": 64,
+     "disableLighting": false
+    },
+    {
+     "name": "chipstack_glow",
+     "cls": "StandardMaterial",
+     "alpha": 1,
+     "backFaceCulling": true,
+     "diffuseColor": [
+      0,
+      0,
+      0
+     ],
+     "emissiveColor": [
+      0.9882,
+      0.8863,
+      0.3373
+     ],
+     "specularColor": [
+      0,
+      0,
+      0
+     ],
+     "ambientColor": [
+      1,
+      1,
+      1
+     ],
+     "roughness": 0,
+     "specularPower": 25.6,
+     "disableLighting": true,
+     "opacityTexture": "chipstack_gradient.webp"
+    },
+    {
+     "name": "highstake_mat",
+     "cls": "StandardMaterial",
+     "alpha": 1,
+     "backFaceCulling": true,
+     "diffuseColor": [
+      1,
+      1,
+      1
+     ],
+     "emissiveColor": [
+      1,
+      1,
+      1
+     ],
+     "specularColor": [
+      0,
+      0,
+      0
+     ],
+     "ambientColor": [
+      1,
+      1,
+      1
+     ],
+     "roughness": 0,
+     "specularPower": 25.6,
+     "disableLighting": true,
+     "diffuseTexture": "highstake_mat-texture-undefined"
+    },
+    {
+     "name": "cutcard",
+     "cls": "StandardMaterial",
+     "alpha": 1,
+     "backFaceCulling": true,
+     "diffuseColor": [
+      0,
+      0,
+      0
+     ],
+     "emissiveColor": [
+      1,
+      0.0353,
+      0
+     ],
+     "specularColor": [
+      1,
+      1,
+      1
+     ],
+     "ambientColor": [
+      0,
+      0,
+      0
+     ],
+     "roughness": 1,
+     "specularPower": 64,
+     "disableLighting": true,
+     "diffuseTexture": "cutting_card_d.webp"
+    },
+    {
+     "name": "five_spots_grid",
+     "cls": "StandardMaterial",
+     "alpha": 1,
+     "backFaceCulling": true,
+     "diffuseColor": [
+      0,
+      0,
+      0
+     ],
+     "emissiveColor": [
+      1,
+      0,
+      0
+     ],
+     "specularColor": [
+      0,
+      0,
+      0
+     ],
+     "ambientColor": [
+      1,
+      1,
+      1
+     ],
+     "roughness": 0,
+     "specularPower": 25.6,
+     "disableLighting": true,
+     "opacityTexture": "five_spots_grid.jpg"
+    },
+    {
+     "name": "highlight_Banker_4-5-6",
+     "cls": "StandardMaterial",
+     "alpha": 1,
+     "backFaceCulling": true,
+     "diffuseColor": [
+      1,
+      1,
+      1
+     ],
+     "emissiveColor": [
+      1,
+      0.4275,
+      0.3098
+     ],
+     "specularColor": [
+      0,
+      0,
+      0
+     ],
+     "ambientColor": [
+      1,
+      1,
+      1
+     ],
+     "roughness": 0,
+     "specularPower": 25.6,
+     "disableLighting": true,
+     "opacityTexture": "highlight_main_3-4-5-6.jpg"
+    },
+    {
+     "name": "highlight_tie",
+     "cls": "StandardMaterial",
+     "alpha": 1,
+     "backFaceCulling": true,
+     "diffuseColor": [
+      1,
+      1,
+      1
+     ],
+     "emissiveColor": [
+      1,
+      0.4275,
+      0.3098
+     ],
+     "specularColor": [
+      0,
+      0,
+      0
+     ],
+     "ambientColor": [
+      1,
+      1,
+      1
+     ],
+     "roughness": 0,
+     "specularPower": 25.6,
+     "disableLighting": true,
+     "opacityTexture": "highlight_tie.jpg"
+    },
+    {
+     "name": "highlight_BankerPair",
+     "cls": "StandardMaterial",
+     "alpha": 1,
+     "backFaceCulling": true,
+     "diffuseColor": [
+      1,
+      1,
+      1
+     ],
+     "emissiveColor": [
+      1,
+      0.4275,
+      0.3098
+     ],
+     "specularColor": [
+      0,
+      0,
+      0
+     ],
+     "ambientColor": [
+      1,
+      1,
+      1
+     ],
+     "roughness": 0,
+     "specularPower": 25.6,
+     "disableLighting": true,
+     "opacityTexture": "highlight_side.jpg"
+    },
+    {
+     "name": "highlight_Player_4-5-6",
+     "cls": "StandardMaterial",
+     "alpha": 1,
+     "backFaceCulling": true,
+     "diffuseColor": [
+      1,
+      1,
+      1
+     ],
+     "emissiveColor": [
+      1,
+      0.4275,
+      0.3098
+     ],
+     "specularColor": [
+      0,
+      0,
+      0
+     ],
+     "ambientColor": [
+      1,
+      1,
+      1
+     ],
+     "roughness": 0,
+     "specularPower": 25.6,
+     "disableLighting": true,
+     "opacityTexture": "highlight_main_3-4-5-6.jpg"
+    },
+    {
+     "name": "highlight_PlayerPair",
+     "cls": "StandardMaterial",
+     "alpha": 1,
+     "backFaceCulling": true,
+     "diffuseColor": [
+      1,
+      1,
+      1
+     ],
+     "emissiveColor": [
+      1,
+      0.4275,
+      0.3098
+     ],
+     "specularColor": [
+      0,
+      0,
+      0
+     ],
+     "ambientColor": [
+      1,
+      1,
+      1
+     ],
+     "roughness": 0,
+     "specularPower": 25.6,
+     "disableLighting": true,
+     "opacityTexture": "highlight_side.jpg"
+    },
+    {
+     "name": "tombstone",
+     "cls": "StandardMaterial",
+     "alpha": 1,
+     "backFaceCulling": true,
+     "diffuseColor": [
+      1,
+      1,
+      1
+     ],
+     "emissiveColor": [
+      1,
+      1,
+      1
+     ],
+     "specularColor": [
+      0,
+      0,
+      0
+     ],
+     "ambientColor": [
+      1,
+      1,
+      1
+     ],
+     "roughness": 0,
+     "specularPower": 25.6,
+     "disableLighting": true,
+     "diffuseTexture": "tombstone.83f72cf4.webp"
+    },
+    {
+     "name": "banker_tag",
+     "cls": "StandardMaterial",
+     "alpha": 0.4,
+     "backFaceCulling": true,
+     "diffuseColor": [
+      1,
+      0.7765,
+      0.7529
+     ],
+     "emissiveColor": [
+      1,
+      0.7765,
+      0.7529
+     ],
+     "specularColor": [
+      0,
+      0,
+      0
+     ],
+     "ambientColor": [
+      1,
+      1,
+      1
+     ],
+     "roughness": 0,
+     "specularPower": 25.6,
+     "disableLighting": true,
+     "opacityTexture": "tagbankere.cdc16eab.webp"
+    },
+    {
+     "name": "table",
+     "cls": "StandardMaterial",
+     "alpha": 1,
+     "backFaceCulling": true,
+     "diffuseColor": [
+      1,
+      1,
+      1
+     ],
+     "emissiveColor": [
+      0,
+      0,
+      0
+     ],
+     "specularColor": [
+      0,
+      0,
+      0
+     ],
+     "ambientColor": [
+      1,
+      1,
+      1
+     ],
+     "roughness": 0,
+     "specularPower": 25.6,
+     "disableLighting": false,
+     "diffuseTexture": "table.f9aa77f9.webp"
+    },
+    {
+     "name": "player_tag",
+     "cls": "StandardMaterial",
+     "alpha": 0.4,
+     "backFaceCulling": true,
+     "diffuseColor": [
+      1,
+      0.7765,
+      0.7529
+     ],
+     "emissiveColor": [
+      1,
+      0.7765,
+      0.7529
+     ],
+     "specularColor": [
+      0,
+      0,
+      0
+     ],
+     "ambientColor": [
+      1,
+      1,
+      1
+     ],
+     "roughness": 0,
+     "specularPower": 25.6,
+     "disableLighting": true,
+     "opacityTexture": "tagplayere.a51f9aa3.webp"
+    },
+    {
+     "name": "table_logo",
+     "cls": "StandardMaterial",
+     "alpha": 1,
+     "backFaceCulling": true,
+     "diffuseColor": [
+      1,
+      1,
+      1
+     ],
+     "emissiveColor": [
+      1,
+      1,
+      1
+     ],
+     "specularColor": [
+      0,
+      0,
+      0
+     ],
+     "ambientColor": [
+      1,
+      1,
+      1
+     ],
+     "roughness": 0,
+     "specularPower": 25.6,
+     "disableLighting": true,
+     "diffuseTexture": "tablelogoa.05cfa70c.webp"
+    },
+    {
+     "name": "table_rim",
+     "cls": "StandardMaterial",
+     "alpha": 1,
+     "backFaceCulling": true,
+     "diffuseColor": [
+      1,
+      1,
+      1
+     ],
+     "emissiveColor": [
+      0,
+      0,
+      0
+     ],
+     "specularColor": [
+      0,
+      0,
+      0
+     ],
+     "ambientColor": [
+      1,
+      1,
+      1
+     ],
+     "roughness": 0,
+     "specularPower": 25.6,
+     "disableLighting": false,
+     "diffuseTexture": "tablerim.296726aa.webp"
+    },
+    {
+     "name": "shadow_fake",
+     "cls": "StandardMaterial",
+     "alpha": 1,
+     "backFaceCulling": true,
+     "diffuseColor": [
+      0,
+      0,
+      0
+     ],
+     "emissiveColor": [
+      0,
+      0,
+      0
+     ],
+     "specularColor": [
+      0,
+      0,
+      0
+     ],
+     "ambientColor": [
+      1,
+      1,
+      1
+     ],
+     "roughness": 0,
+     "specularPower": 25.6,
+     "disableLighting": true,
+     "opacityTexture": "shadow_opacity.webp"
+    },
+    {
+     "name": "room",
+     "cls": "StandardMaterial",
+     "alpha": 1,
+     "backFaceCulling": true,
+     "diffuseColor": [
+      1,
+      1,
+      1
+     ],
+     "emissiveColor": [
+      1,
+      1,
+      1
+     ],
+     "specularColor": [
+      0,
+      0,
+      0
+     ],
+     "ambientColor": [
+      1,
+      1,
+      1
+     ],
+     "roughness": 0,
+     "specularPower": 25.6,
+     "disableLighting": true,
+     "diffuseTexture": "room.a0be7731.webp"
+    },
+    {
+     "name": "floor_glance",
+     "cls": "StandardMaterial",
+     "alpha": 0.8,
+     "backFaceCulling": true,
+     "diffuseColor": [
+      0,
+      0,
+      0
+     ],
+     "emissiveColor": [
+      0,
+      0,
+      0
+     ],
+     "specularColor": [
+      0,
+      0,
+      0
+     ],
+     "ambientColor": [
+      1,
+      1,
+      1
+     ],
+     "roughness": 0,
+     "specularPower": 25.6,
+     "disableLighting": true
+    },
+    {
+     "name": "background",
+     "cls": "StandardMaterial",
+     "alpha": 1,
+     "backFaceCulling": true,
+     "diffuseColor": [
+      1,
+      1,
+      1
+     ],
+     "emissiveColor": [
+      1,
+      1,
+      1
+     ],
+     "specularColor": [
+      0,
+      0,
+      0
+     ],
+     "ambientColor": [
+      1,
+      1,
+      1
+     ],
+     "roughness": 0,
+     "specularPower": 25.6,
+     "disableLighting": true,
+     "diffuseTexture": "background.3d994205.webp",
+     "emissiveTexture": "background.3d994205.webp"
+    },
+    {
+     "name": "floor_lines",
+     "cls": "StandardMaterial",
+     "alpha": 1,
+     "backFaceCulling": true,
+     "diffuseColor": [
+      1,
+      1,
+      1
+     ],
+     "emissiveColor": [
+      0.8745,
+      0.6039,
+      0.3647
+     ],
+     "specularColor": [
+      0,
+      0,
+      0
+     ],
+     "ambientColor": [
+      1,
+      1,
+      1
+     ],
+     "roughness": 0,
+     "specularPower": 25.6,
+     "disableLighting": true,
+     "emissiveTexture": "floorlines.fb1db8d4.webp"
+    },
+    {
+     "name": "logo",
+     "cls": "StandardMaterial",
+     "alpha": 1,
+     "backFaceCulling": true,
+     "diffuseColor": [
+      1,
+      1,
+      1
+     ],
+     "emissiveColor": [
+      1,
+      1,
+      1
+     ],
+     "specularColor": [
+      0,
+      0,
+      0
+     ],
+     "ambientColor": [
+      1,
+      1,
+      1
+     ],
+     "roughness": 0,
+     "specularPower": 25.6,
+     "disableLighting": true,
+     "diffuseTexture": "logoa.98b6b20d.webp"
+    },
+    {
+     "name": "shadowOnlyMaterial",
+     "cls": "ShadowOnlyMaterial",
+     "alpha": 0.2,
+     "backFaceCulling": true
+    },
+    {
+     "name": "betSpot.Banker-mat",
+     "cls": "StandardMaterial",
+     "alpha": 0.7,
+     "backFaceCulling": true,
+     "diffuseColor": [
+      1,
+      1,
+      1
+     ],
+     "emissiveColor": [
+      0.9137,
+      0.9137,
+      0.9137
+     ],
+     "specularColor": [
+      1,
+      1,
+      1
+     ],
+     "ambientColor": [
+      0,
+      0,
+      0
+     ],
+     "roughness": 0,
+     "specularPower": 64,
+     "disableLighting": false,
+     "opacityTexture": "betSpot.Banker"
+    },
+    {
+     "name": "payouts.0.95:1-mat",
+     "cls": "StandardMaterial",
+     "alpha": 0.4,
+     "backFaceCulling": true,
+     "diffuseColor": [
+      1,
+      1,
+      1
+     ],
+     "emissiveColor": [
+      0.9137,
+      0.9137,
+      0.9137
+     ],
+     "specularColor": [
+      1,
+      1,
+      1
+     ],
+     "ambientColor": [
+      0,
+      0,
+      0
+     ],
+     "roughness": 0,
+     "specularPower": 64,
+     "disableLighting": false,
+     "opacityTexture": "payouts.0.95:1"
+    },
+    {
+     "name": "betSpot.Tie-mat",
+     "cls": "StandardMaterial",
+     "alpha": 0.7,
+     "backFaceCulling": true,
+     "diffuseColor": [
+      1,
+      1,
+      1
+     ],
+     "emissiveColor": [
+      0.9137,
+      0.9137,
+      0.9137
+     ],
+     "specularColor": [
+      1,
+      1,
+      1
+     ],
+     "ambientColor": [
+      0,
+      0,
+      0
+     ],
+     "roughness": 0,
+     "specularPower": 64,
+     "disableLighting": false,
+     "opacityTexture": "betSpot.Tie"
+    },
+    {
+     "name": "payouts.5:1-mat",
+     "cls": "StandardMaterial",
+     "alpha": 0.4,
+     "backFaceCulling": true,
+     "diffuseColor": [
+      1,
+      1,
+      1
+     ],
+     "emissiveColor": [
+      0.9137,
+      0.9137,
+      0.9137
+     ],
+     "specularColor": [
+      1,
+      1,
+      1
+     ],
+     "ambientColor": [
+      0,
+      0,
+      0
+     ],
+     "roughness": 0,
+     "specularPower": 64,
+     "disableLighting": false,
+     "opacityTexture": "payouts.5:1"
+    },
+    {
+     "name": "betSpot.BankerPair-mat",
+     "cls": "StandardMaterial",
+     "alpha": 0.7,
+     "backFaceCulling": true,
+     "diffuseColor": [
+      1,
+      1,
+      1
+     ],
+     "emissiveColor": [
+      0.9137,
+      0.9137,
+      0.9137
+     ],
+     "specularColor": [
+      1,
+      1,
+      1
+     ],
+     "ambientColor": [
+      0,
+      0,
+      0
+     ],
+     "roughness": 0,
+     "specularPower": 64,
+     "disableLighting": false,
+     "opacityTexture": "betSpot.BankerPair"
+    },
+    {
+     "name": "payouts.9:1-mat",
+     "cls": "StandardMaterial",
+     "alpha": 0.4,
+     "backFaceCulling": true,
+     "diffuseColor": [
+      1,
+      1,
+      1
+     ],
+     "emissiveColor": [
+      0.9137,
+      0.9137,
+      0.9137
+     ],
+     "specularColor": [
+      1,
+      1,
+      1
+     ],
+     "ambientColor": [
+      0,
+      0,
+      0
+     ],
+     "roughness": 0,
+     "specularPower": 64,
+     "disableLighting": false,
+     "opacityTexture": "payouts.9:1"
+    },
+    {
+     "name": "betSpot.Player-mat",
+     "cls": "StandardMaterial",
+     "alpha": 0.7,
+     "backFaceCulling": true,
+     "diffuseColor": [
+      1,
+      1,
+      1
+     ],
+     "emissiveColor": [
+      0.9137,
+      0.9137,
+      0.9137
+     ],
+     "specularColor": [
+      1,
+      1,
+      1
+     ],
+     "ambientColor": [
+      0,
+      0,
+      0
+     ],
+     "roughness": 0,
+     "specularPower": 64,
+     "disableLighting": false,
+     "opacityTexture": "betSpot.Player"
+    },
+    {
+     "name": "payouts.1:1-mat",
+     "cls": "StandardMaterial",
+     "alpha": 0.4,
+     "backFaceCulling": true,
+     "diffuseColor": [
+      1,
+      1,
+      1
+     ],
+     "emissiveColor": [
+      0.9137,
+      0.9137,
+      0.9137
+     ],
+     "specularColor": [
+      1,
+      1,
+      1
+     ],
+     "ambientColor": [
+      0,
+      0,
+      0
+     ],
+     "roughness": 0,
+     "specularPower": 64,
+     "disableLighting": false,
+     "opacityTexture": "payouts.1:1"
+    },
+    {
+     "name": "betSpot.PlayerPair-mat",
+     "cls": "StandardMaterial",
+     "alpha": 0.7,
+     "backFaceCulling": true,
+     "diffuseColor": [
+      1,
+      1,
+      1
+     ],
+     "emissiveColor": [
+      0.9137,
+      0.9137,
+      0.9137
+     ],
+     "specularColor": [
+      1,
+      1,
+      1
+     ],
+     "ambientColor": [
+      0,
+      0,
+      0
+     ],
+     "roughness": 0,
+     "specularPower": 64,
+     "disableLighting": false,
+     "opacityTexture": "betSpot.PlayerPair"
+    },
+    {
+     "name": "deck-straight--1cardstack_mat",
+     "cls": "PBRMetallicRoughnessMaterial",
+     "alpha": 1,
+     "backFaceCulling": true,
+     "emissiveColor": [
+      0,
+      0,
+      0
+     ],
+     "metallic": 0,
+     "roughness": 0.4,
+     "disableLighting": false,
+     "clearCoat": false
+    },
+    {
+     "name": "deck-straight--2cardstack_mat",
+     "cls": "PBRMetallicRoughnessMaterial",
+     "alpha": 1,
+     "backFaceCulling": true,
+     "emissiveColor": [
+      0,
+      0,
+      0
+     ],
+     "metallic": 0,
+     "roughness": 0.4,
+     "disableLighting": false,
+     "clearCoat": false
+    },
+    {
+     "name": "sprite-lightning-material-lightning-column",
+     "cls": "ShaderMaterial",
+     "alpha": 1,
+     "backFaceCulling": true
+    },
+    {
+     "name": "multiplier-\u2066\u2066$\u20690.20\u2069-mat",
+     "cls": "StandardMaterial",
+     "alpha": 1,
+     "backFaceCulling": true,
+     "diffuseColor": [
+      1,
+      1,
+      1
+     ],
+     "emissiveColor": [
+      1,
+      1,
+      1
+     ],
+     "specularColor": [
+      1,
+      1,
+      1
+     ],
+     "ambientColor": [
+      0,
+      0,
+      0
+     ],
+     "roughness": 0,
+     "specularPower": 64,
+     "disableLighting": true,
+     "diffuseTexture": "multiplier-\u2066\u2066$\u20690.20\u2069"
+    },
+    {
+     "name": "multiplier-2x-mat",
+     "cls": "StandardMaterial",
+     "alpha": 1,
+     "backFaceCulling": true,
+     "diffuseColor": [
+      1,
+      1,
+      1
+     ],
+     "emissiveColor": [
+      1,
+      1,
+      1
+     ],
+     "specularColor": [
+      1,
+      1,
+      1
+     ],
+     "ambientColor": [
+      0,
+      0,
+      0
+     ],
+     "roughness": 0,
+     "specularPower": 64,
+     "disableLighting": true,
+     "diffuseTexture": "multiplier-2x"
+    },
+    {
+     "name": "multiplier-5x-mat",
+     "cls": "StandardMaterial",
+     "alpha": 1,
+     "backFaceCulling": true,
+     "diffuseColor": [
+      1,
+      1,
+      1
+     ],
+     "emissiveColor": [
+      1,
+      1,
+      1
+     ],
+     "specularColor": [
+      1,
+      1,
+      1
+     ],
+     "ambientColor": [
+      0,
+      0,
+      0
+     ],
+     "roughness": 0,
+     "specularPower": 64,
+     "disableLighting": true,
+     "diffuseTexture": "multiplier-5x"
+    },
+    {
+     "name": "lightning-spot-mat-#000000-#faeea2",
+     "cls": "StandardMaterial",
+     "alpha": 1,
+     "backFaceCulling": true,
+     "diffuseColor": [
+      0,
+      0,
+      0
+     ],
+     "emissiveColor": [
+      0.9804,
+      0.9333,
+      0.6353
+     ],
+     "specularColor": [
+      0,
+      0,
+      0
+     ],
+     "ambientColor": [
+      0,
+      0,
+      0
+     ],
+     "roughness": 0,
+     "specularPower": 64,
+     "disableLighting": false,
+     "opacityTexture": "iWkAABA3U1AFeIW5AAD+5rUAAAAAAA=="
+    },
+    {
+     "name": "multiplier-8x-mat",
+     "cls": "StandardMaterial",
+     "alpha": 1,
+     "backFaceCulling": true,
+     "diffuseColor": [
+      1,
+      1,
+      1
+     ],
+     "emissiveColor": [
+      1,
+      1,
+      1
+     ],
+     "specularColor": [
+      1,
+      1,
+      1
+     ],
+     "ambientColor": [
+      0,
+      0,
+      0
+     ],
+     "roughness": 0,
+     "specularPower": 64,
+     "disableLighting": true,
+     "diffuseTexture": "multiplier-8x"
+    },
+    {
+     "name": "multiplier-4x-mat",
+     "cls": "StandardMaterial",
+     "alpha": 1,
+     "backFaceCulling": true,
+     "diffuseColor": [
+      1,
+      1,
+      1
+     ],
+     "emissiveColor": [
+      1,
+      1,
+      1
+     ],
+     "specularColor": [
+      1,
+      1,
+      1
+     ],
+     "ambientColor": [
+      0,
+      0,
+      0
+     ],
+     "roughness": 0,
+     "specularPower": 64,
+     "disableLighting": true,
+     "diffuseTexture": "multiplier-4x"
+    },
+    {
+     "name": "multiplier-80x-mat",
+     "cls": "StandardMaterial",
+     "alpha": 1,
+     "backFaceCulling": true,
+     "diffuseColor": [
+      1,
+      1,
+      1
+     ],
+     "emissiveColor": [
+      1,
+      1,
+      1
+     ],
+     "specularColor": [
+      1,
+      1,
+      1
+     ],
+     "ambientColor": [
+      0,
+      0,
+      0
+     ],
+     "roughness": 0,
+     "specularPower": 64,
+     "disableLighting": true,
+     "diffuseTexture": "multiplier-80x"
+    },
+    {
+     "name": "multiplier-3x-mat",
+     "cls": "StandardMaterial",
+     "alpha": 1,
+     "backFaceCulling": true,
+     "diffuseColor": [
+      1,
+      1,
+      1
+     ],
+     "emissiveColor": [
+      1,
+      1,
+      1
+     ],
+     "specularColor": [
+      1,
+      1,
+      1
+     ],
+     "ambientColor": [
+      0,
+      0,
+      0
+     ],
+     "roughness": 0,
+     "specularPower": 64,
+     "disableLighting": true,
+     "diffuseTexture": "multiplier-3x"
+    },
+    {
+     "name": "multiplier-72x-mat",
+     "cls": "StandardMaterial",
+     "alpha": 1,
+     "backFaceCulling": true,
+     "diffuseColor": [
+      1,
+      1,
+      1
+     ],
+     "emissiveColor": [
+      1,
+      1,
+      1
+     ],
+     "specularColor": [
+      1,
+      1,
+      1
+     ],
+     "ambientColor": [
+      0,
+      0,
+      0
+     ],
+     "roughness": 0,
+     "specularPower": 64,
+     "disableLighting": true,
+     "diffuseTexture": "multiplier-72x"
+    },
+    {
+     "name": "multiplier-40x-mat",
+     "cls": "StandardMaterial",
+     "alpha": 1,
+     "backFaceCulling": true,
+     "diffuseColor": [
+      1,
+      1,
+      1
+     ],
+     "emissiveColor": [
+      1,
+      1,
+      1
+     ],
+     "specularColor": [
+      1,
+      1,
+      1
+     ],
+     "ambientColor": [
+      0,
+      0,
+      0
+     ],
+     "roughness": 0,
+     "specularPower": 64,
+     "disableLighting": true,
+     "diffuseTexture": "multiplier-40x"
+    },
+    {
+     "name": "multiplier-20x-mat",
+     "cls": "StandardMaterial",
+     "alpha": 1,
+     "backFaceCulling": true,
+     "diffuseColor": [
+      1,
+      1,
+      1
+     ],
+     "emissiveColor": [
+      1,
+      1,
+      1
+     ],
+     "specularColor": [
+      1,
+      1,
+      1
+     ],
+     "ambientColor": [
+      0,
+      0,
+      0
+     ],
+     "roughness": 0,
+     "specularPower": 64,
+     "disableLighting": true,
+     "diffuseTexture": "multiplier-20x"
+    }
+   ],
+   "lightning_material_colours": [
+    "lightningMaterial-rgba0.9607843137254902;0.6313725490196078;0.36470588235294116;0",
+    "lightningMaterial-rgba0.9607843137254902;0.6313725490196078;0.36470588235294116;0.0016000000000000003",
+    "lightningMaterial-rgba0.9607843137254902;0.6313725490196078;0.36470588235294116;0.025600000000000005",
+    "\u2026"
+   ],
+   "mesh_name_groups": {
+    "#": 3,
+    "#-chipStack-Banker-bet-top-chip": 1,
+    "#-chipStack-BankerPair-bet-top-chip": 1,
+    "#-chipStack-Player-bet-top-chip": 1,
+    "#-chipStack-PlayerPair-bet-top-chip": 1,
+    "#-chipStack-Tie-bet-top-chip": 1,
+    "#-table#.chip-selector-chip-stack-#-chipStackItem-#-#": 29,
+    "Banker": 1,
+    "Banker.highlight": 1,
+    "Banker.name": 1,
+    "Banker.payout": 1,
+    "BankerPair": 1,
+    "BankerPair.highlight": 1,
+    "BankerPair.name": 1,
+    "BankerPair.payout": 1,
+    "FiveSpots": 1,
+    "Player": 1,
+    "Player.highlight": 1,
+    "Player.name": 1,
+    "Player.payout": 1,
+    "PlayerPair": 1,
+    "PlayerPair.highlight": 1,
+    "PlayerPair.name": 1,
+    "PlayerPair.payout": 1,
+    "Tie": 1,
+    "Tie.highlight": 1,
+    "Tie.name": 1,
+    "Tie.payout": 1,
+    "Tombstone-lightning": 2,
+    "Tombstone-lightning.lightning_L_#": 14,
+    "Tombstone-lightning.lightning_R_#": 14,
+    "Tombstone-lightning.lightning_charge": 2,
+    "Tombstone-lightning.lightning_end": 2,
+    "Tombstone-lightning.lightning_start": 2,
+    "Tombstone-lightning.tombstone_card": 2,
+    "Tombstone-lightning.tombstone_emblem": 2,
+    "Tombstone-lightning.tombstone_frame_L": 2,
+    "Tombstone-lightning.tombstone_frame_R": 2,
+    "Tombstone-lightning.tombstone_holder": 2,
+    "Tombstone-lightning.tombstone_text": 2,
+    "bac_cloth": 1,
+    "bac_table#": 1,
+    "bac_table#.back-cutcard": 1,
+    "bac_table#.front-cutcard": 1,
+    "background": 1,
+    "banker_tag": 1,
+    "betSpot.Banker#": 1,
+    "betSpot.BankerPair#": 1,
+    "betSpot.Player#": 1,
+    "betSpot.PlayerPair#": 1,
+    "betSpot.Tie#": 1,
+    "black_part_high_position": 1,
+    "black_part_low_position": 1,
+    "cameraTarget": 1,
+    "card-#D-back-#": 1,
+    "card-#D-front-#": 1,
+    "card-#H-back-#": 2,
+    "card-#H-front-#": 2,
+    "card-#S-back-#": 1,
+    "card-#S-front-#": 1,
+    "card-container-#D-#": 1,
+    "card-container-#H-#": 2,
+    "card-container-#S-#": 1,
+    "card_banker_#": 3,
+    "card_deck_position": 1,
+    "card_gather": 1,
+    "card_ontable_position": 1,
+    "card_player_#": 3,
+    "card_position": 1,
+    "card_static_number": 1,
+    "card_static_number_elastic": 1,
+    "card_static_rear": 1,
+    "card_static_rear_elastic": 1,
+    "cardholder": 1,
+    "cardholder_deck": 1,
+    "cardholder_deck.deck-straight-top-part": 1,
+    "cardshoe": 1,
+    "cardshoe_inside": 1,
+    "cardshoe_mechanism": 1,
+    "cardshoe_mechanism_inner": 1,
+    "ceiling_lines#": 4,
+    "chip": 1,
+    "chip-#-ChipGroup.ChipSelectorDisabled": 7,
+    "chip-#-ChipGroup.Moving": 7,
+    "chip-#-ChipGroup.Standard": 7,
+    "chipStack-Banker-bet": 1,
+    "chipStack-BankerPair-bet": 1,
+    "chipStack-Player-bet": 1,
+    "chipStack-PlayerPair-bet": 1,
+    "chipStack-Tie-bet": 1,
+    "column_#": 8,
+    "column_glass#": 8,
+    "column_screen#": 8,
+    "column_shadow_l": 1,
+    "column_shadow_l#": 1,
+    "column_shadow_r": 1,
+    "column_shadow_r#": 1,
+    "cutAnimationButton": 1,
+    "deck-straight--#": 3,
+    "deck-straight--#.deck-straight-top-part": 2,
+    "deck-straight-top-part": 1,
+    "floor_glance": 1,
+    "floor_lines": 1,
+    "grid": 1,
+    "high-stakes-card": 1,
+    "left_score_landscape": 1,
+    "left_score_landscape_mobile": 1,
+    "left_score_portrait": 1,
+    "lightning-lines-#-#": 3,
+    "lightning_L_#": 7,
+    "lightning_R_#": 7,
+    "lightning_charge": 1,
+    "lightning_end": 1,
+    "lightning_start": 1,
+    "logo": 1,
+    "multiplier-#x#": 2,
+    "multiplier-\u2066\u2066$\u2069#.#\u2069#": 50,
+    "panel_front_l": 1,
+    "panel_front_r": 1,
+    "payouts.#.#:#c#f#f-e#e-#a#-#b#-#b#a#c#": 1,
+    "payouts.#:##": 2,
+    "payouts.#:#d#-#a#-#-#c-#c#": 1,
+    "payouts.#:#f#f#b#c-#ff#-#be-#-bcab#b#fab#": 1,
+    "planeShadow": 1,
+    "player_tag": 1,
+    "position-cardholder": 1,
+    "position-cardshoe": 1,
+    "position-cutcard-#": 2,
+    "position-deck-assemble": 1,
+    "position-deck-part-left": 1,
+    "position-deck-part-right": 1,
+    "position-grid": 1,
+    "position-riffle-shufle-left": 1,
+    "position-riffle-shufle-right": 1,
+    "position-riffle-split-left": 1,
+    "position-riffle-split-right": 1,
+    "position_chipstack": 1,
+    "position_tombstone": 1,
+    "projection_table_light#": 4,
+    "riffle-straight--#": 6,
+    "riffle-straight--#.riffle_deck_mesh": 5,
+    "riffle_deck_mesh": 1,
+    "right_score_landscape": 1,
+    "right_score_landscape_mobile": 1,
+    "right_score_portrait": 1,
+    "shadow_fake": 1,
+    "shadow_fake#": 1,
+    "skip_cut_buttons": 1,
+    "table#.chip-selector": 1,
+    "table#.chip-selector-button-#": 6,
+    "table#.chip-selector-chip-stack-#": 6,
+    "table#.chip-selector-disabled-#": 6,
+    "table#.chip-selector.selected-stack-cylinder": 1,
+    "table_logo": 1,
+    "table_pivot_#": 1,
+    "table_refl_L": 1,
+    "table_refl_R": 1,
+    "table_rim#": 1,
+    "table_rim_metal_l": 1,
+    "table_rim_metal_r": 1,
+    "tombstone": 1,
+    "tombstone_card": 1,
+    "tombstone_emblem": 1,
+    "tombstone_frame_L": 1,
+    "tombstone_frame_R": 1,
+    "tombstone_holder": 1,
+    "tombstone_text": 1,
+    "wall_L": 1,
+    "wall_end_L": 1,
+    "wall_end_L#": 1,
+    "wall_end_R": 1,
+    "wall_end_R#": 1,
+    "wall_front_L#": 1,
+    "wall_front_R": 1,
+    "wall_front_R#": 1,
+    "wall_side#": 8,
+    "win_message": 1,
+    "window_central": 1,
+    "window_central#": 1,
+    "window_l": 1,
+    "window_l#": 1,
+    "window_r": 1,
+    "window_r#": 1
+   }
+  },
+  "phone-portrait-390x844-dpr3": {
+   "evidence": "raw/portrait-launch/scene-390.json",
+   "engine": {
+    "version": "9.6.2",
+    "webgl": 2,
+    "hardwareScaling": 0.7,
+    "render": [
+     557,
+     1205
+    ],
+    "fps": 59.8922
+   },
+   "camera": {
+    "cls": "ArcRotateCamera",
+    "name": "ArcCamera",
+    "fov": 0.7854,
+    "fovMode": 0,
+    "minZ": 0.4,
+    "maxZ": 10000,
+    "alpha": 4.7124,
+    "beta": 0.5236,
+    "radius": 1.8399,
+    "target": [
+     0,
+     0.6616,
+     -0.1034
+    ],
+    "position": [
+     0,
+     2.255,
+     -1.0233
+    ],
+    "wrapperDefaultTweenDuration": 0.5,
+    "currentTarget": "tableFocus"
+   },
+   "cameraTargets": {
+    "roomFocus": {
+     "target": [
+      0,
+      0.6616,
+      -0.1034
+     ],
+     "alpha": 4.7124,
+     "beta": 0.5236,
+     "radius": 5.4,
+     "animateFrom": {}
+    },
+    "tableFocus": {
+     "target": [
+      0,
+      0.6616,
+      -0.1034
+     ],
+     "alpha": 4.7124,
+     "beta": 0.5236,
+     "radius": 1.8399,
+     "animateFrom": {
+      "roomFocus": {
+       "duration": 5,
+       "easing": "T",
+       "easingFuncMode": 0,
+       "easingMode": 2,
+       "inTangent": [
+        0,
+        -0.005,
+        0
+       ],
+       "outTangent": [
+        0,
+        0,
+        0
+       ]
+      },
+      "tableIdle": {
+       "duration": 0.5
+      },
+      "tableDealing": {
+       "duration": 1.5,
+       "easing": "T",
+       "easingFuncMode": 0,
+       "easingMode": 2
+      },
+      "tableWin": {
+       "duration": 1.5,
+       "easing": "T",
+       "easingFuncMode": 2,
+       "easingMode": 2
+      }
+     }
+    },
+    "tableDealing": {
+     "target": [
+      0,
+      0.6616,
+      0.0766
+     ],
+     "alpha": 4.7124,
+     "beta": 0.2618,
+     "radius": 1.5088,
+     "animateFrom": {
+      "tableFocus": {
+       "duration": 1,
+       "easing": "T",
+       "easingFuncMode": 2,
+       "easingMode": 2
+      }
+     }
+    },
+    "tableIdle": {
+     "target": [
+      0,
+      0.6616,
+      -0.1034
+     ],
+     "alpha": 4.7124,
+     "beta": 0.5236,
+     "radius": 1.8399,
+     "animateFrom": {
+      "tableFocus": {
+       "duration": 6,
+       "easing": "T",
+       "easingFuncMode": 0,
+       "easingMode": 2
+      }
+     }
+    },
+    "tableWin": {
+     "target": [
+      0,
+      0.6616,
+      0.0766
+     ],
+     "alpha": 4.7124,
+     "beta": 0.2618,
+     "radius": 1.5088,
+     "animateFrom": {
+      "tableDealing": {
+       "duration": 0.8,
+       "easing": "T",
+       "easingFuncMode": 0,
+       "easingMode": 2
+      }
+     }
+    }
+   },
+   "scene": {
+    "clearColor": [
+     0,
+     0,
+     0,
+     1
+    ],
+    "ambientColor": [
+     0,
+     0,
+     0
+    ],
+    "environmentIntensity": 1,
+    "environmentTexture": "default.33dd9d1f.env",
+    "fog": 0,
+    "postProcessesEnabled": true,
+    "shadowsEnabled": true
+   },
+   "imageProcessing": {
+    "enabled": true,
+    "toneMappingEnabled": false,
+    "toneMappingType": 0,
+    "exposure": 1,
+    "contrast": 1,
+    "vignetteEnabled": false,
+    "colorCurvesEnabled": false,
+    "colorGradingEnabled": false
+   },
+   "effectLayers": [],
+   "postProcesses": [
+    "fadeInOut",
+    "fadeInOut"
+   ],
+   "particleSystems": [
+    "lightningGoLiveParticles"
+   ],
+   "lights": [
+    {
+     "name": "Light.Main",
+     "cls": "HemisphericLight",
+     "intensity": 1,
+     "diffuse": [
+      1,
+      1,
+      1
+     ],
+     "specular": [
+      1,
+      1,
+      1
+     ],
+     "groundColor": [
+      0,
+      0,
+      0
+     ],
+     "direction": [
+      0,
+      1,
+      -1.1
+     ],
+     "range": null,
+     "enabled": true,
+     "shadow": false
+    },
+    {
+     "name": "Light.Shadow",
+     "cls": "SpotLight",
+     "intensity": 0.3,
+     "diffuse": [
+      1,
+      1,
+      1
+     ],
+     "specular": [
+      0,
+      0,
+      0
+     ],
+     "direction": [
+      0,
+      -1,
+      -0.499
+     ],
+     "position": [
+      0,
+      4.2,
+      2
+     ],
+     "angle": 0.6318,
+     "exponent": 0,
+     "range": null,
+     "enabled": true,
+     "shadow": true
+    }
+   ],
+   "shadows": [
+    {
+     "light": "Light.Shadow",
+     "cls": "ShadowGenerator",
+     "mapSize": {
+      "width": 1024,
+      "height": 1024
+     },
+     "usePCF": true,
+     "filteringQuality": 0,
+     "bias": 0.0001,
+     "darkness": 0,
+     "casters": 64
+    }
+   ],
+   "materials": [
+    {
+     "name": "default material",
+     "cls": "StandardMaterial",
+     "alpha": 1,
+     "backFaceCulling": true,
+     "diffuseColor": [
+      1,
+      1,
+      1
+     ],
+     "emissiveColor": [
+      0,
+      0,
+      0
+     ],
+     "specularColor": [
+      1,
+      1,
+      1
+     ],
+     "ambientColor": [
+      0,
+      0,
+      0
+     ],
+     "roughness": 0,
+     "specularPower": 64,
+     "disableLighting": false
+    },
+    {
+     "name": "cardholder",
+     "cls": "StandardMaterial",
+     "alpha": 1,
+     "backFaceCulling": true,
+     "diffuseColor": [
+      1,
+      1,
+      1
+     ],
+     "emissiveColor": [
+      1,
+      1,
+      1
+     ],
+     "specularColor": [
+      0,
+      0,
+      0
+     ],
+     "ambientColor": [
+      1,
+      1,
+      1
+     ],
+     "roughness": 0,
+     "specularPower": 25.6,
+     "disableLighting": true,
+     "diffuseTexture": "cardholder.webp",
+     "emissiveTexture": "cardholder.webp",
+     "opacityTexture": "cardholder_opacity.jpg"
+    },
+    {
+     "name": "cardshoe",
+     "cls": "StandardMaterial",
+     "alpha": 1,
+     "backFaceCulling": true,
+     "diffuseColor": [
+      1,
+      1,
+      1
+     ],
+     "emissiveColor": [
+      1,
+      1,
+      1
+     ],
+     "specularColor": [
+      0,
+      0,
+      0
+     ],
+     "ambientColor": [
+      1,
+      1,
+      1
+     ],
+     "roughness": 0,
+     "specularPower": 25.6,
+     "disableLighting": true,
+     "diffuseTexture": "cardshoe.jpg",
+     "emissiveTexture": "cardshoe.jpg",
+     "opacityTexture": "cardshoe_opacity.jpg"
+    },
+    {
+     "name": "cardstack",
+     "cls": "StandardMaterial",
+     "alpha": 1,
+     "backFaceCulling": true,
+     "diffuseColor": [
+      1,
+      1,
+      1
+     ],
+     "emissiveColor": [
+      1,
+      1,
+      1
+     ],
+     "specularColor": [
+      0,
+      0,
+      0
+     ],
+     "ambientColor": [
+      1,
+      1,
+      1
+     ],
+     "roughness": 0,
+     "specularPower": 25.6,
+     "disableLighting": true,
+     "diffuseTexture": "cardstack.jpg",
+     "emissiveTexture": "cardstack.jpg"
+    },
+    {
+     "name": "default",
+     "cls": "PBRMetallicRoughnessMaterial",
+     "alpha": 1,
+     "backFaceCulling": true,
+     "emissiveColor": [
+      0,
+      0,
+      0
+     ],
+     "metallic": 0,
+     "roughness": 0,
+     "disableLighting": false,
+     "clearCoat": false
+    },
+    {
+     "name": "cardshoe_mechanism_inner",
+     "cls": "StandardMaterial",
+     "alpha": 1,
+     "backFaceCulling": false,
+     "diffuseColor": [
+      0.0392,
+      0.0392,
+      0.0392
+     ],
+     "emissiveColor": [
+      0.0392,
+      0.0392,
+      0.0392
+     ],
+     "specularColor": [
+      0,
+      0,
+      0
+     ],
+     "ambientColor": [
+      1,
+      1,
+      1
+     ],
+     "roughness": 0,
+     "specularPower": 25.6,
+     "disableLighting": true
+    },
+    {
+     "name": "cardstack_mat",
+     "cls": "PBRMetallicRoughnessMaterial",
+     "alpha": 1,
+     "backFaceCulling": true,
+     "emissiveColor": [
+      0,
+      0,
+      0
+     ],
+     "metallic": 0,
+     "roughness": 0.4,
+     "disableLighting": false,
+     "clearCoat": false
+    },
+    {
+     "name": "chip-material",
+     "cls": "StandardMaterial",
+     "alpha": 1,
+     "backFaceCulling": true,
+     "diffuseColor": [
+      1,
+      1,
+      1
+     ],
+     "emissiveColor": [
+      0,
+      0,
+      0
+     ],
+     "specularColor": [
+      0.5,
+      0.5,
+      0.5
+     ],
+     "ambientColor": [
+      0,
+      0,
+      0
+     ],
+     "roughness": 0,
+     "specularPower": 64,
+     "disableLighting": false
+    },
+    {
+     "name": "chipstack_glow",
+     "cls": "StandardMaterial",
+     "alpha": 1,
+     "backFaceCulling": true,
+     "diffuseColor": [
+      0,
+      0,
+      0
+     ],
+     "emissiveColor": [
+      0.9882,
+      0.8863,
+      0.3373
+     ],
+     "specularColor": [
+      0,
+      0,
+      0
+     ],
+     "ambientColor": [
+      1,
+      1,
+      1
+     ],
+     "roughness": 0,
+     "specularPower": 25.6,
+     "disableLighting": true,
+     "opacityTexture": "chipstack_gradient.webp"
+    },
+    {
+     "name": "highstake_mat",
+     "cls": "StandardMaterial",
+     "alpha": 1,
+     "backFaceCulling": true,
+     "diffuseColor": [
+      1,
+      1,
+      1
+     ],
+     "emissiveColor": [
+      1,
+      1,
+      1
+     ],
+     "specularColor": [
+      0,
+      0,
+      0
+     ],
+     "ambientColor": [
+      1,
+      1,
+      1
+     ],
+     "roughness": 0,
+     "specularPower": 25.6,
+     "disableLighting": true
+    },
+    {
+     "name": "cutcard",
+     "cls": "StandardMaterial",
+     "alpha": 1,
+     "backFaceCulling": true,
+     "diffuseColor": [
+      0,
+      0,
+      0
+     ],
+     "emissiveColor": [
+      1,
+      0.0353,
+      0
+     ],
+     "specularColor": [
+      1,
+      1,
+      1
+     ],
+     "ambientColor": [
+      0,
+      0,
+      0
+     ],
+     "roughness": 1,
+     "specularPower": 64,
+     "disableLighting": true,
+     "diffuseTexture": "cutting_card_d.webp"
+    },
+    {
+     "name": "five_spots_grid",
+     "cls": "StandardMaterial",
+     "alpha": 1,
+     "backFaceCulling": true,
+     "diffuseColor": [
+      0,
+      0,
+      0
+     ],
+     "emissiveColor": [
+      1,
+      0,
+      0
+     ],
+     "specularColor": [
+      0,
+      0,
+      0
+     ],
+     "ambientColor": [
+      1,
+      1,
+      1
+     ],
+     "roughness": 0,
+     "specularPower": 25.6,
+     "disableLighting": true,
+     "opacityTexture": "five_spots_grid.jpg"
+    },
+    {
+     "name": "highlight_Banker_4-5-6",
+     "cls": "StandardMaterial",
+     "alpha": 1,
+     "backFaceCulling": true,
+     "diffuseColor": [
+      1,
+      1,
+      1
+     ],
+     "emissiveColor": [
+      1,
+      1,
+      1
+     ],
+     "specularColor": [
+      0,
+      0,
+      0
+     ],
+     "ambientColor": [
+      1,
+      1,
+      1
+     ],
+     "roughness": 0,
+     "specularPower": 25.6,
+     "disableLighting": true,
+     "opacityTexture": "highlight_main_3-4-5-6.jpg"
+    },
+    {
+     "name": "highlight_tie",
+     "cls": "StandardMaterial",
+     "alpha": 1,
+     "backFaceCulling": true,
+     "diffuseColor": [
+      1,
+      1,
+      1
+     ],
+     "emissiveColor": [
+      1,
+      1,
+      1
+     ],
+     "specularColor": [
+      0,
+      0,
+      0
+     ],
+     "ambientColor": [
+      1,
+      1,
+      1
+     ],
+     "roughness": 0,
+     "specularPower": 25.6,
+     "disableLighting": true,
+     "opacityTexture": "highlight_tie.jpg"
+    },
+    {
+     "name": "highlight_BankerPair",
+     "cls": "StandardMaterial",
+     "alpha": 1,
+     "backFaceCulling": true,
+     "diffuseColor": [
+      1,
+      1,
+      1
+     ],
+     "emissiveColor": [
+      1,
+      1,
+      1
+     ],
+     "specularColor": [
+      0,
+      0,
+      0
+     ],
+     "ambientColor": [
+      1,
+      1,
+      1
+     ],
+     "roughness": 0,
+     "specularPower": 25.6,
+     "disableLighting": true,
+     "opacityTexture": "highlight_side.jpg"
+    },
+    {
+     "name": "highlight_Player_4-5-6",
+     "cls": "StandardMaterial",
+     "alpha": 1,
+     "backFaceCulling": true,
+     "diffuseColor": [
+      1,
+      1,
+      1
+     ],
+     "emissiveColor": [
+      1,
+      1,
+      1
+     ],
+     "specularColor": [
+      0,
+      0,
+      0
+     ],
+     "ambientColor": [
+      1,
+      1,
+      1
+     ],
+     "roughness": 0,
+     "specularPower": 25.6,
+     "disableLighting": true,
+     "opacityTexture": "highlight_main_3-4-5-6.jpg"
+    },
+    {
+     "name": "highlight_PlayerPair",
+     "cls": "StandardMaterial",
+     "alpha": 1,
+     "backFaceCulling": true,
+     "diffuseColor": [
+      1,
+      1,
+      1
+     ],
+     "emissiveColor": [
+      1,
+      1,
+      1
+     ],
+     "specularColor": [
+      0,
+      0,
+      0
+     ],
+     "ambientColor": [
+      1,
+      1,
+      1
+     ],
+     "roughness": 0,
+     "specularPower": 25.6,
+     "disableLighting": true,
+     "opacityTexture": "highlight_side.jpg"
+    },
+    {
+     "name": "tombstone",
+     "cls": "StandardMaterial",
+     "alpha": 1,
+     "backFaceCulling": true,
+     "diffuseColor": [
+      1,
+      1,
+      1
+     ],
+     "emissiveColor": [
+      1,
+      1,
+      1
+     ],
+     "specularColor": [
+      0,
+      0,
+      0
+     ],
+     "ambientColor": [
+      1,
+      1,
+      1
+     ],
+     "roughness": 0,
+     "specularPower": 25.6,
+     "disableLighting": true,
+     "diffuseTexture": "tombstonel.1dd7a81c.webp"
+    },
+    {
+     "name": "riffle_deck_sides",
+     "cls": "PBRMetallicRoughnessMaterial",
+     "alpha": 1,
+     "backFaceCulling": true,
+     "emissiveColor": [
+      0,
+      0,
+      0
+     ],
+     "metallic": 0,
+     "roughness": 0.4,
+     "disableLighting": false,
+     "clearCoat": false
+    },
+    {
+     "name": "card-back-material",
+     "cls": "StandardMaterial",
+     "alpha": 1,
+     "backFaceCulling": true,
+     "diffuseColor": [
+      1,
+      1,
+      1
+     ],
+     "emissiveColor": [
+      1,
+      1,
+      1
+     ],
+     "specularColor": [
+      0,
+      0,
+      0
+     ],
+     "ambientColor": [
+      0,
+      0,
+      0
+     ],
+     "roughness": 0,
+     "specularPower": 64,
+     "disableLighting": false,
+     "diffuseTexture": "back.0e760503.webp"
+    },
+    {
+     "name": "banker_tag",
+     "cls": "StandardMaterial",
+     "alpha": 0.4,
+     "backFaceCulling": true,
+     "diffuseColor": [
+      1,
+      0.7765,
+      0.7529
+     ],
+     "emissiveColor": [
+      1,
+      0.7765,
+      0.7529
+     ],
+     "specularColor": [
+      0,
+      0,
+      0
+     ],
+     "ambientColor": [
+      1,
+      1,
+      1
+     ],
+     "roughness": 0,
+     "specularPower": 25.6,
+     "disableLighting": true,
+     "opacityTexture": "tagbankere.cdc16eab.webp"
+    },
+    {
+     "name": "table",
+     "cls": "StandardMaterial",
+     "alpha": 1,
+     "backFaceCulling": true,
+     "diffuseColor": [
+      1,
+      1,
+      1
+     ],
+     "emissiveColor": [
+      0,
+      0,
+      0
+     ],
+     "specularColor": [
+      0,
+      0,
+      0
+     ],
+     "ambientColor": [
+      1,
+      1,
+      1
+     ],
+     "roughness": 0,
+     "specularPower": 25.6,
+     "disableLighting": false,
+     "diffuseTexture": "tablelq.ca3915df.webp"
+    },
+    {
+     "name": "player_tag",
+     "cls": "StandardMaterial",
+     "alpha": 0.4,
+     "backFaceCulling": true,
+     "diffuseColor": [
+      1,
+      0.7765,
+      0.7529
+     ],
+     "emissiveColor": [
+      1,
+      0.7765,
+      0.7529
+     ],
+     "specularColor": [
+      0,
+      0,
+      0
+     ],
+     "ambientColor": [
+      1,
+      1,
+      1
+     ],
+     "roughness": 0,
+     "specularPower": 25.6,
+     "disableLighting": true,
+     "opacityTexture": "tagplayere.a51f9aa3.webp"
+    },
+    {
+     "name": "table_logo",
+     "cls": "StandardMaterial",
+     "alpha": 1,
+     "backFaceCulling": true,
+     "diffuseColor": [
+      1,
+      1,
+      1
+     ],
+     "emissiveColor": [
+      1,
+      1,
+      1
+     ],
+     "specularColor": [
+      0,
+      0,
+      0
+     ],
+     "ambientColor": [
+      1,
+      1,
+      1
+     ],
+     "roughness": 0,
+     "specularPower": 25.6,
+     "disableLighting": true,
+     "diffuseTexture": "tablelogoa.05cfa70c.webp"
+    },
+    {
+     "name": "table_rim",
+     "cls": "StandardMaterial",
+     "alpha": 1,
+     "backFaceCulling": true,
+     "diffuseColor": [
+      1,
+      1,
+      1
+     ],
+     "emissiveColor": [
+      0,
+      0,
+      0
+     ],
+     "specularColor": [
+      0,
+      0,
+      0
+     ],
+     "ambientColor": [
+      1,
+      1,
+      1
+     ],
+     "roughness": 0,
+     "specularPower": 25.6,
+     "disableLighting": false,
+     "diffuseTexture": "tablerimlq.57336434.webp"
+    },
+    {
+     "name": "shadow_fake",
+     "cls": "StandardMaterial",
+     "alpha": 1,
+     "backFaceCulling": true,
+     "diffuseColor": [
+      0,
+      0,
+      0
+     ],
+     "emissiveColor": [
+      0,
+      0,
+      0
+     ],
+     "specularColor": [
+      0,
+      0,
+      0
+     ],
+     "ambientColor": [
+      1,
+      1,
+      1
+     ],
+     "roughness": 0,
+     "specularPower": 25.6,
+     "disableLighting": true,
+     "opacityTexture": "shadow_opacity.webp"
+    },
+    {
+     "name": "room",
+     "cls": "StandardMaterial",
+     "alpha": 1,
+     "backFaceCulling": true,
+     "diffuseColor": [
+      1,
+      1,
+      1
+     ],
+     "emissiveColor": [
+      1,
+      1,
+      1
+     ],
+     "specularColor": [
+      0,
+      0,
+      0
+     ],
+     "ambientColor": [
+      1,
+      1,
+      1
+     ],
+     "roughness": 0,
+     "specularPower": 25.6,
+     "disableLighting": true,
+     "diffuseTexture": "roomlq.a6672362.webp"
+    },
+    {
+     "name": "floor_glance",
+     "cls": "StandardMaterial",
+     "alpha": 0.8,
+     "backFaceCulling": true,
+     "diffuseColor": [
+      0,
+      0,
+      0
+     ],
+     "emissiveColor": [
+      0,
+      0,
+      0
+     ],
+     "specularColor": [
+      0,
+      0,
+      0
+     ],
+     "ambientColor": [
+      1,
+      1,
+      1
+     ],
+     "roughness": 0,
+     "specularPower": 25.6,
+     "disableLighting": true
+    },
+    {
+     "name": "background",
+     "cls": "StandardMaterial",
+     "alpha": 1,
+     "backFaceCulling": true,
+     "diffuseColor": [
+      1,
+      1,
+      1
+     ],
+     "emissiveColor": [
+      1,
+      1,
+      1
+     ],
+     "specularColor": [
+      0,
+      0,
+      0
+     ],
+     "ambientColor": [
+      1,
+      1,
+      1
+     ],
+     "roughness": 0,
+     "specularPower": 25.6,
+     "disableLighting": true,
+     "diffuseTexture": "background.3d994205.webp",
+     "emissiveTexture": "background.3d994205.webp"
+    },
+    {
+     "name": "floor_lines",
+     "cls": "StandardMaterial",
+     "alpha": 1,
+     "backFaceCulling": true,
+     "diffuseColor": [
+      1,
+      1,
+      1
+     ],
+     "emissiveColor": [
+      0.8745,
+      0.6039,
+      0.3647
+     ],
+     "specularColor": [
+      0,
+      0,
+      0
+     ],
+     "ambientColor": [
+      1,
+      1,
+      1
+     ],
+     "roughness": 0,
+     "specularPower": 25.6,
+     "disableLighting": true,
+     "emissiveTexture": "floorlines.fb1db8d4.webp"
+    },
+    {
+     "name": "logo",
+     "cls": "StandardMaterial",
+     "alpha": 1,
+     "backFaceCulling": true,
+     "diffuseColor": [
+      1,
+      1,
+      1
+     ],
+     "emissiveColor": [
+      1,
+      1,
+      1
+     ],
+     "specularColor": [
+      0,
+      0,
+      0
+     ],
+     "ambientColor": [
+      1,
+      1,
+      1
+     ],
+     "roughness": 0,
+     "specularPower": 25.6,
+     "disableLighting": true,
+     "diffuseTexture": "logoa.98b6b20d.webp"
+    },
+    {
+     "name": "shadowOnlyMaterial",
+     "cls": "ShadowOnlyMaterial",
+     "alpha": 0.2,
+     "backFaceCulling": true
+    },
+    {
+     "name": "betSpot.Banker-mat",
+     "cls": "StandardMaterial",
+     "alpha": 0.7,
+     "backFaceCulling": true,
+     "diffuseColor": [
+      1,
+      1,
+      1
+     ],
+     "emissiveColor": [
+      0.9137,
+      0.9137,
+      0.9137
+     ],
+     "specularColor": [
+      1,
+      1,
+      1
+     ],
+     "ambientColor": [
+      0,
+      0,
+      0
+     ],
+     "roughness": 0,
+     "specularPower": 64,
+     "disableLighting": false,
+     "opacityTexture": "betSpot.Banker"
+    },
+    {
+     "name": "payouts.0.95:1-mat",
+     "cls": "StandardMaterial",
+     "alpha": 0.4,
+     "backFaceCulling": true,
+     "diffuseColor": [
+      1,
+      1,
+      1
+     ],
+     "emissiveColor": [
+      0.9137,
+      0.9137,
+      0.9137
+     ],
+     "specularColor": [
+      1,
+      1,
+      1
+     ],
+     "ambientColor": [
+      0,
+      0,
+      0
+     ],
+     "roughness": 0,
+     "specularPower": 64,
+     "disableLighting": false,
+     "opacityTexture": "payouts.0.95:1"
+    },
+    {
+     "name": "betSpot.Tie-mat",
+     "cls": "StandardMaterial",
+     "alpha": 0.7,
+     "backFaceCulling": true,
+     "diffuseColor": [
+      1,
+      1,
+      1
+     ],
+     "emissiveColor": [
+      0.9137,
+      0.9137,
+      0.9137
+     ],
+     "specularColor": [
+      1,
+      1,
+      1
+     ],
+     "ambientColor": [
+      0,
+      0,
+      0
+     ],
+     "roughness": 0,
+     "specularPower": 64,
+     "disableLighting": false,
+     "opacityTexture": "betSpot.Tie"
+    },
+    {
+     "name": "payouts.5:1-mat",
+     "cls": "StandardMaterial",
+     "alpha": 0.4,
+     "backFaceCulling": true,
+     "diffuseColor": [
+      1,
+      1,
+      1
+     ],
+     "emissiveColor": [
+      0.9137,
+      0.9137,
+      0.9137
+     ],
+     "specularColor": [
+      1,
+      1,
+      1
+     ],
+     "ambientColor": [
+      0,
+      0,
+      0
+     ],
+     "roughness": 0,
+     "specularPower": 64,
+     "disableLighting": false,
+     "opacityTexture": "payouts.5:1"
+    },
+    {
+     "name": "betSpot.BankerPair-mat",
+     "cls": "StandardMaterial",
+     "alpha": 0.7,
+     "backFaceCulling": true,
+     "diffuseColor": [
+      1,
+      1,
+      1
+     ],
+     "emissiveColor": [
+      0.9137,
+      0.9137,
+      0.9137
+     ],
+     "specularColor": [
+      1,
+      1,
+      1
+     ],
+     "ambientColor": [
+      0,
+      0,
+      0
+     ],
+     "roughness": 0,
+     "specularPower": 64,
+     "disableLighting": false,
+     "opacityTexture": "betSpot.BankerPair"
+    },
+    {
+     "name": "payouts.9:1-mat",
+     "cls": "StandardMaterial",
+     "alpha": 0.4,
+     "backFaceCulling": true,
+     "diffuseColor": [
+      1,
+      1,
+      1
+     ],
+     "emissiveColor": [
+      0.9137,
+      0.9137,
+      0.9137
+     ],
+     "specularColor": [
+      1,
+      1,
+      1
+     ],
+     "ambientColor": [
+      0,
+      0,
+      0
+     ],
+     "roughness": 0,
+     "specularPower": 64,
+     "disableLighting": false,
+     "opacityTexture": "payouts.9:1"
+    },
+    {
+     "name": "betSpot.Player-mat",
+     "cls": "StandardMaterial",
+     "alpha": 0.7,
+     "backFaceCulling": true,
+     "diffuseColor": [
+      1,
+      1,
+      1
+     ],
+     "emissiveColor": [
+      0.9137,
+      0.9137,
+      0.9137
+     ],
+     "specularColor": [
+      1,
+      1,
+      1
+     ],
+     "ambientColor": [
+      0,
+      0,
+      0
+     ],
+     "roughness": 0,
+     "specularPower": 64,
+     "disableLighting": false,
+     "opacityTexture": "betSpot.Player"
+    },
+    {
+     "name": "payouts.1:1-mat",
+     "cls": "StandardMaterial",
+     "alpha": 0.4,
+     "backFaceCulling": true,
+     "diffuseColor": [
+      1,
+      1,
+      1
+     ],
+     "emissiveColor": [
+      0.9137,
+      0.9137,
+      0.9137
+     ],
+     "specularColor": [
+      1,
+      1,
+      1
+     ],
+     "ambientColor": [
+      0,
+      0,
+      0
+     ],
+     "roughness": 0,
+     "specularPower": 64,
+     "disableLighting": false,
+     "opacityTexture": "payouts.1:1"
+    },
+    {
+     "name": "betSpot.PlayerPair-mat",
+     "cls": "StandardMaterial",
+     "alpha": 0.7,
+     "backFaceCulling": true,
+     "diffuseColor": [
+      1,
+      1,
+      1
+     ],
+     "emissiveColor": [
+      0.9137,
+      0.9137,
+      0.9137
+     ],
+     "specularColor": [
+      1,
+      1,
+      1
+     ],
+     "ambientColor": [
+      0,
+      0,
+      0
+     ],
+     "roughness": 0,
+     "specularPower": 64,
+     "disableLighting": false,
+     "opacityTexture": "betSpot.PlayerPair"
+    },
+    {
+     "name": "deck-straight--1cardstack_mat",
+     "cls": "PBRMetallicRoughnessMaterial",
+     "alpha": 1,
+     "backFaceCulling": true,
+     "emissiveColor": [
+      0,
+      0,
+      0
+     ],
+     "metallic": 0,
+     "roughness": 0.4,
+     "disableLighting": false,
+     "clearCoat": false
+    },
+    {
+     "name": "deck-straight--2cardstack_mat",
+     "cls": "PBRMetallicRoughnessMaterial",
+     "alpha": 1,
+     "backFaceCulling": true,
+     "emissiveColor": [
+      0,
+      0,
+      0
+     ],
+     "metallic": 0,
+     "roughness": 0.4,
+     "disableLighting": false,
+     "clearCoat": false
+    },
+    {
+     "name": "sprite-lightning-material-lightning-column",
+     "cls": "ShaderMaterial",
+     "alpha": 1,
+     "backFaceCulling": true
+    },
+    {
+     "name": "multiplier-\u2066\u2066$\u20690.20\u2069-mat",
+     "cls": "StandardMaterial",
+     "alpha": 1,
+     "backFaceCulling": true,
+     "diffuseColor": [
+      1,
+      1,
+      1
+     ],
+     "emissiveColor": [
+      1,
+      1,
+      1
+     ],
+     "specularColor": [
+      1,
+      1,
+      1
+     ],
+     "ambientColor": [
+      0,
+      0,
+      0
+     ],
+     "roughness": 0,
+     "specularPower": 64,
+     "disableLighting": true,
+     "diffuseTexture": "multiplier-\u2066\u2066$\u20690.20\u2069"
+    },
+    {
+     "name": "multiplier-2x-mat",
+     "cls": "StandardMaterial",
+     "alpha": 1,
+     "backFaceCulling": true,
+     "diffuseColor": [
+      1,
+      1,
+      1
+     ],
+     "emissiveColor": [
+      1,
+      1,
+      1
+     ],
+     "specularColor": [
+      1,
+      1,
+      1
+     ],
+     "ambientColor": [
+      0,
+      0,
+      0
+     ],
+     "roughness": 0,
+     "specularPower": 64,
+     "disableLighting": true,
+     "diffuseTexture": "multiplier-2x"
+    },
+    {
+     "name": "multiplier-4x-mat",
+     "cls": "StandardMaterial",
+     "alpha": 1,
+     "backFaceCulling": true,
+     "diffuseColor": [
+      1,
+      1,
+      1
+     ],
+     "emissiveColor": [
+      1,
+      1,
+      1
+     ],
+     "specularColor": [
+      1,
+      1,
+      1
+     ],
+     "ambientColor": [
+      0,
+      0,
+      0
+     ],
+     "roughness": 0,
+     "specularPower": 64,
+     "disableLighting": true,
+     "diffuseTexture": "multiplier-4x"
+    },
+    {
+     "name": "multiplier-3x-mat",
+     "cls": "StandardMaterial",
+     "alpha": 1,
+     "backFaceCulling": true,
+     "diffuseColor": [
+      1,
+      1,
+      1
+     ],
+     "emissiveColor": [
+      1,
+      1,
+      1
+     ],
+     "specularColor": [
+      1,
+      1,
+      1
+     ],
+     "ambientColor": [
+      0,
+      0,
+      0
+     ],
+     "roughness": 0,
+     "specularPower": 64,
+     "disableLighting": true,
+     "diffuseTexture": "multiplier-3x"
+    },
+    {
+     "name": "multiplier-5x-mat",
+     "cls": "StandardMaterial",
+     "alpha": 1,
+     "backFaceCulling": true,
+     "diffuseColor": [
+      1,
+      1,
+      1
+     ],
+     "emissiveColor": [
+      1,
+      1,
+      1
+     ],
+     "specularColor": [
+      1,
+      1,
+      1
+     ],
+     "ambientColor": [
+      0,
+      0,
+      0
+     ],
+     "roughness": 0,
+     "specularPower": 64,
+     "disableLighting": true,
+     "diffuseTexture": "multiplier-5x"
+    },
+    {
+     "name": "multiplier-8x-mat",
+     "cls": "StandardMaterial",
+     "alpha": 1,
+     "backFaceCulling": true,
+     "diffuseColor": [
+      1,
+      1,
+      1
+     ],
+     "emissiveColor": [
+      1,
+      1,
+      1
+     ],
+     "specularColor": [
+      1,
+      1,
+      1
+     ],
+     "ambientColor": [
+      0,
+      0,
+      0
+     ],
+     "roughness": 0,
+     "specularPower": 64,
+     "disableLighting": true,
+     "diffuseTexture": "multiplier-8x"
+    },
+    {
+     "name": "multiplier-\u2066\u2066$\u20690.12\u2069-mat",
+     "cls": "StandardMaterial",
+     "alpha": 1,
+     "backFaceCulling": true,
+     "diffuseColor": [
+      1,
+      1,
+      1
+     ],
+     "emissiveColor": [
+      1,
+      1,
+      1
+     ],
+     "specularColor": [
+      1,
+      1,
+      1
+     ],
+     "ambientColor": [
+      0,
+      0,
+      0
+     ],
+     "roughness": 0,
+     "specularPower": 64,
+     "disableLighting": true,
+     "diffuseTexture": "multiplier-\u2066\u2066$\u20690.12\u2069"
+    },
+    {
+     "name": "lightning-spot-mat-#000000-#faeea2",
+     "cls": "StandardMaterial",
+     "alpha": 1,
+     "backFaceCulling": true,
+     "diffuseColor": [
+      0,
+      0,
+      0
+     ],
+     "emissiveColor": [
+      0.9804,
+      0.9333,
+      0.6353
+     ],
+     "specularColor": [
+      0,
+      0,
+      0
+     ],
+     "ambientColor": [
+      0,
+      0,
+      0
+     ],
+     "roughness": 0,
+     "specularPower": 64,
+     "disableLighting": false,
+     "opacityTexture": "iWkAABA3U1AFeIW5AAD+5rUAAAAAAA=="
+    },
+    {
+     "name": "multiplier-25x-mat",
+     "cls": "StandardMaterial",
+     "alpha": 1,
+     "backFaceCulling": true,
+     "diffuseColor": [
+      1,
+      1,
+      1
+     ],
+     "emissiveColor": [
+      1,
+      1,
+      1
+     ],
+     "specularColor": [
+      1,
+      1,
+      1
+     ],
+     "ambientColor": [
+      0,
+      0,
+      0
+     ],
+     "roughness": 0,
+     "specularPower": 64,
+     "disableLighting": true,
+     "diffuseTexture": "multiplier-25x"
+    }
+   ],
+   "lightning_material_colours": [
+    "lightningMaterial-rgba0.9607843137254902;0.6313725490196078;0.36470588235294116;0",
+    "lightningMaterial-rgba0.9607843137254902;0.6313725490196078;0.36470588235294116;0.0016000000000000003",
+    "lightningMaterial-rgba0.9607843137254902;0.6313725490196078;0.36470588235294116;0.025600000000000005",
+    "\u2026"
+   ],
+   "mesh_name_groups": {
+    "#": 1,
+    "#-chipStack-Banker-bet-top-chip": 1,
+    "#-chipStack-BankerPair-bet-top-chip": 1,
+    "#-chipStack-Player-bet-top-chip": 1,
+    "#-chipStack-PlayerPair-bet-top-chip": 1,
+    "#-chipStack-Tie-bet-top-chip": 1,
+    "#-table#.chip-selector-chip-stack-#-chipStackItem-#-#": 27,
+    "Banker": 1,
+    "Banker.highlight": 1,
+    "Banker.name": 1,
+    "Banker.payout": 1,
+    "BankerPair": 1,
+    "BankerPair.highlight": 1,
+    "BankerPair.name": 1,
+    "BankerPair.payout": 1,
+    "FiveSpots": 1,
+    "Player": 1,
+    "Player.highlight": 1,
+    "Player.name": 1,
+    "Player.payout": 1,
+    "PlayerPair": 1,
+    "PlayerPair.highlight": 1,
+    "PlayerPair.name": 1,
+    "PlayerPair.payout": 1,
+    "Tie": 1,
+    "Tie.highlight": 1,
+    "Tie.name": 1,
+    "Tie.payout": 1,
+    "bac_cloth": 1,
+    "bac_table#": 1,
+    "bac_table#.back-cutcard": 1,
+    "bac_table#.front-cutcard": 1,
+    "background": 1,
+    "banker_tag": 1,
+    "betSpot.Banker#": 1,
+    "betSpot.BankerPair#": 1,
+    "betSpot.Player#": 1,
+    "betSpot.PlayerPair#": 1,
+    "betSpot.Tie#": 1,
+    "black_part_high_position": 1,
+    "black_part_low_position": 1,
+    "cameraTarget": 1,
+    "card_banker_#": 3,
+    "card_deck_position": 1,
+    "card_gather": 1,
+    "card_ontable_position": 1,
+    "card_player_#": 3,
+    "card_position": 1,
+    "card_static_number": 1,
+    "card_static_number_elastic": 1,
+    "card_static_rear": 1,
+    "card_static_rear_elastic": 1,
+    "cardholder": 1,
+    "cardholder_deck": 1,
+    "cardholder_deck.deck-straight-top-part": 1,
+    "cardshoe": 1,
+    "cardshoe_inside": 1,
+    "cardshoe_mechanism": 1,
+    "cardshoe_mechanism_inner": 1,
+    "ceiling_lines#": 4,
+    "chip": 1,
+    "chip-#-ChipGroup.ChipSelectorDisabled": 7,
+    "chip-#-ChipGroup.Moving": 7,
+    "chip-#-ChipGroup.Standard": 7,
+    "chipStack-Banker-bet": 1,
+    "chipStack-BankerPair-bet": 1,
+    "chipStack-Player-bet": 1,
+    "chipStack-PlayerPair-bet": 1,
+    "chipStack-Tie-bet": 1,
+    "column_#": 8,
+    "column_glass#": 8,
+    "column_screen#": 8,
+    "column_shadow_l": 1,
+    "column_shadow_l#": 1,
+    "column_shadow_r": 1,
+    "column_shadow_r#": 1,
+    "cutAnimationButton": 1,
+    "deck-straight--#": 3,
+    "deck-straight--#.deck-straight-top-part": 2,
+    "deck-straight-top-part": 1,
+    "floor_glance": 1,
+    "floor_lines": 1,
+    "grid": 1,
+    "high-stakes-card": 1,
+    "left_score_landscape": 1,
+    "left_score_landscape_mobile": 1,
+    "left_score_portrait": 1,
+    "lightning-lines-#-#": 1,
+    "lightning_L_#": 7,
+    "lightning_R_#": 7,
+    "lightning_charge": 1,
+    "lightning_end": 1,
+    "lightning_start": 1,
+    "logo": 1,
+    "multiplier-\u2066\u2066$\u2069#.#\u2069#": 60,
+    "panel_front_l": 1,
+    "panel_front_r": 1,
+    "payouts.#.#:#d#dca-bf#f-#b#c-#-#e#e#": 1,
+    "payouts.#:##": 2,
+    "payouts.#:#f#a#e-#b#b-#df#-a#-e#c#e#d#ad": 1,
+    "payouts.#:#f#e-#d-#-a#f-#e#d#": 1,
+    "planeShadow": 1,
+    "player_tag": 1,
+    "position-cardholder": 1,
+    "position-cardshoe": 1,
+    "position-cutcard-#": 2,
+    "position-deck-assemble": 1,
+    "position-deck-part-left": 1,
+    "position-deck-part-right": 1,
+    "position-grid": 1,
+    "position-riffle-shufle-left": 1,
+    "position-riffle-shufle-right": 1,
+    "position-riffle-split-left": 1,
+    "position-riffle-split-right": 1,
+    "position_chipstack": 1,
+    "position_tombstone": 1,
+    "projection_table_light#": 4,
+    "riffle-straight--#": 6,
+    "riffle-straight--#.riffle_deck_mesh": 5,
+    "riffle_deck_mesh": 1,
+    "right_score_landscape": 1,
+    "right_score_landscape_mobile": 1,
+    "right_score_portrait": 1,
+    "shadow_fake": 1,
+    "shadow_fake#": 1,
+    "skip_cut_buttons": 1,
+    "table#.chip-selector": 1,
+    "table#.chip-selector-button-#": 6,
+    "table#.chip-selector-chip-stack-#": 6,
+    "table#.chip-selector-disabled-#": 6,
+    "table#.chip-selector.selected-stack-cylinder": 1,
+    "table_logo": 1,
+    "table_pivot_#": 1,
+    "table_refl_L": 1,
+    "table_refl_R": 1,
+    "table_rim#": 1,
+    "table_rim_metal_l": 1,
+    "table_rim_metal_r": 1,
+    "tombstone": 1,
+    "tombstone_card": 1,
+    "tombstone_emblem": 1,
+    "tombstone_frame_L": 1,
+    "tombstone_frame_R": 1,
+    "tombstone_text": 1,
+    "wall_L": 1,
+    "wall_end_L": 1,
+    "wall_end_L#": 1,
+    "wall_end_R": 1,
+    "wall_end_R#": 1,
+    "wall_front_L#": 1,
+    "wall_front_R": 1,
+    "wall_front_R#": 1,
+    "wall_side#": 8,
+    "win_message": 1,
+    "window_central": 1,
+    "window_central#": 1,
+    "window_l": 1,
+    "window_l#": 1,
+    "window_r": 1,
+    "window_r#": 1
+   }
+  }
+ }
+}

@@ -1,0 +1,28 @@
+{
+  "schema_version": 1,
+  "implementation_commit": "a4b96bad1a41529e350d561877a79543eb0e9a03",
+  "binary_sha256": "8048018228d6e37dfdc8474f5732050d39ed24740a098ff75685a648883e59d0",
+  "source_and_tests_digest": "499e37b45e4be5d162b5a09c7e81f4e8078afb60b06a760d8c90d2d15b6a7961",
+  "digest_algorithm": "SHA256 of sorted file-to-SHA256 map serialized as compact canonical JSON",
+  "guarded_input_count": 321,
+  "all_guarded_git_blobs_match": true,
+  "all_guarded_working_bytes_match": true,
+  "source_index": {
+    "path": "games/validation/catalog-comparison/craps-dice-impact-observations.json",
+    "sha256": "64e71acb492c414c1a9b47a6815b7fb86a0db55c5e8378c007e252e71e3c88c9"
+  },
+  "admission": {
+    "path": "games/validation/catalog-comparison/craps-dice-impact-admission.json",
+    "sha256": "608899212d0d4679fa0754fc74de6b8102937738202b78f88bac3171d8c6e1af"
+  },
+  "stable_executable": "target/evolution-terminal-verified",
+  "previous_executable": "target/evolution-terminal-before-dice-impact-c0870e71",
+  "independent_copy_verified": true,
+  "validation": "284tests/strictClippy/build,40freshactualREAprocesses,417semanticchecks,59SGRreadbacks,48kernelTTYcases",
+  "completion_states": {
+    "capture": "Existing independent6bbff49963/1325verified,1262open; no new browser case closure",
+    "specification": "Source-anchored bounded dice, clock, outline impact and chip origins mapped; full pack partial",
+    "terminal": "Named slice qualified; cadence/camera/compact origins and full eleven-game fidelity open",
+    "engine_integration": "Deferred; no PaperRNG/EDGE/onchain changes"
+  }
+}

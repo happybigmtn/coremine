@@ -1,0 +1,63 @@
+{
+  "schema_version": 1,
+  "binary_sha256": "8733f1ac03f430c752e3f4e3ad522853083cc4ecf9f57ddfb77c5b2fa46df444",
+  "guarded_inputs": 294,
+  "named_tests": 257,
+  "actual_rea_processes": 145,
+  "semantic_frame_checks": 1109,
+  "recorded_vt_projections": 36136,
+  "independent_pty_cases": 48,
+  "actual_sgr_readbacks": 16,
+  "historical_fixture_scenario_files_unchanged": 153,
+  "independent_visual_delta_reviews": [
+    {
+      "games": [
+        "baccarat"
+      ],
+      "path": "../../research/evidence/visual-parity-cards-v1/baccarat-successor-v3/report.md",
+      "sha256": "d1519de230e6f1b1764ebe6d80a8e47ab7c5ba0a1aae5cffe7c9528e94145922",
+      "scope": "Independent actual native delta against own source observations; full fidelity remains open"
+    },
+    {
+      "games": [
+        "dream-catcher"
+      ],
+      "path": "../../research/evidence/visual-parity-wheels-craps-v1/next-dream/successor-v3/private-report.md",
+      "sha256": "2ce7aafec8626f2cb69687cce1b3e0192b1646058611e87350abce9c3540c59e",
+      "scope": "Independent actual native delta against own source observations; full fidelity remains open"
+    },
+    {
+      "games": [
+        "dragon-tiger",
+        "mega-ball",
+        "craps"
+      ],
+      "path": "../../research/evidence/visual-parity-dragon-mega-v1/corrections-v3/corrections-delta-review.json",
+      "sha256": "cf8b2e263c9efd5ce7252b7c9c6159b51c686e3361a10e8d8b0d2feaabbbfd54",
+      "scope": "Independent actual native delta against own source observations; full fidelity remains open"
+    }
+  ],
+  "actual_color_records": [
+    {
+      "path": "../../research/evidence/terminal/catalog-visual-corrections-v3/native-card-color-readback.json",
+      "sha256": "1f84220b81a66573af3dbb1fd1058ffa8e4f9b022ff82291244d998d6fd72241"
+    },
+    {
+      "path": "../../research/evidence/terminal/catalog-visual-corrections-v3/native-natural-color-readback.json",
+      "sha256": "fc7878357aa24048aa8f9d48ccc9b1c4a1c0b26f192b9de21bcdb193aeaf48b8"
+    },
+    {
+      "path": "../../research/evidence/terminal/catalog-visual-corrections-v3/native-tiger-color-readback.json",
+      "sha256": "6fa0de2b3c6f975cec385911416d4c2b2850ed4da1abdf8e218ac5dc9f3df2f4"
+    }
+  ],
+  "verifier_revision": "../../research/evidence/terminal/catalog-visual-corrections-v3/verifier-revision.json",
+  "candidate_comparison": {
+    "path": "../../research/evidence/terminal/catalog-visual-corrections-v3/comparison-matched-environment.json",
+    "sha256": "fd27e7dfac1444150e792b00f8d71511ba32df19f9263c89786e84a772b69478",
+    "authority": "analyst-inference",
+    "scope": "Fresh matching terminal scenario/environment with predecessor; no cross-medium or full equivalence claim"
+  },
+  "report": "../../docs/visual-parity-corrections.md",
+  "status": "Bounded native and selected visual corrections verified; all-eleven fullvisual/exhaustive payout gates open; engine/economics deferred"
+}

@@ -1,0 +1,71 @@
+{
+  "about": "Seam S4 acceptance: Blackjack's rounds that wait for the player. Each stage lists the public event kinds a reply carries, in order; '*' marks a run of zero or more events of the named kind, and kinds outside a stage's 'ignore' list must appear exactly as listed. The S8 browser journeys read the same stages. Card spots and actions follow BJ ADR 0001.",
+  "book": {"chip": 100, "target": "hand-1.main", "chips": 2, "stake": 200},
+  "actions": [
+    {"id": "hit", "key": "h"},
+    {"id": "stand", "key": "s"},
+    {"id": "double", "key": "d"},
+    {"id": "split", "key": "p"},
+    {"id": "insurance", "key": "y"},
+    {"id": "no_insurance", "key": "n"}
+  ],
+  "stages": {
+    "deal_to_decision": {
+      "ignore": ["game_state", "shoe"],
+      "kinds": ["committed", "accepted", "dealt", "dealt", "dealt", "dealt", "offered"],
+      "dealt": [["hand-1/1", 0, "up"], ["dealer", 0, "up"], ["hand-1/1", 1, "up"], ["dealer", 1, "down"]],
+      "offers": ["hit", "stand", "double"],
+      "revision": 0
+    },
+    "hit_and_continue": {
+      "ignore": ["game_state", "shoe"],
+      "kinds": ["decided", "dealt", "offered"],
+      "dealt": [["hand-1/1", 2, "up"]],
+      "revision": 1
+    },
+    "stand_to_settlement": {
+      "ignore": ["game_state", "shoe"],
+      "kinds": ["decided", "turned", "dealt*", "outcome_determined", "settled", "credited"],
+      "turned": [["dealer", 1]]
+    },
+    "double_to_settlement": {
+      "ignore": ["game_state", "shoe"],
+      "kinds": ["decided", "stake_added", "dealt", "turned", "dealt*", "outcome_determined", "settled", "credited"],
+      "stake_kind": "double"
+    },
+    "split": {
+      "ignore": ["game_state", "shoe"],
+      "kinds": ["decided", "stake_added", "dealt*", "offered*", "turned*", "outcome_determined*", "settled*", "credited*"],
+      "stake_kind": "split",
+      "new_hand": "hand-1/2"
+    },
+    "insurance_offer": {
+      "ignore": ["game_state", "shoe"],
+      "kinds": ["committed", "accepted", "dealt", "dealt", "dealt", "dealt", "offered"],
+      "offers": ["insurance", "no_insurance"],
+      "insurance_stake": 100
+    },
+    "insurance_taken": {
+      "ignore": ["game_state", "shoe"],
+      "kinds": ["decided", "stake_added", "offered*", "turned*", "dealt*", "outcome_determined*", "settled*", "credited*"],
+      "stake_kind": "insurance",
+      "amount": 100
+    },
+    "insurance_declined": {
+      "ignore": ["game_state", "shoe"],
+      "kinds": ["decided", "offered*", "turned*", "dealt*", "outcome_determined*", "settled*", "credited*"]
+    }
+  },
+  "refusals_while_deciding": [
+    {"command": {"commit": {"quote_id": null}}, "rule": "commit_in_flight"},
+    {"command": {"deposit": {"amount": 100}}, "rule": "bets_closed"},
+    {"command": {"withdraw": {"amount": 100}}, "rule": "bets_closed"},
+    {"command": {"open_table": {"game": "blackjack"}}, "rule": "round_in_flight"}
+  ],
+  "refused_decisions": [
+    {"name": "cash_out is not in the vocabulary", "action": "cash_out", "target": "hand-1/1", "revision": "current", "rule": "not_offered"},
+    {"name": "a hand that is not on its turn", "action": "hit", "target": "hand-2/1", "revision": "current", "rule": "not_offered"},
+    {"name": "insurance without an ace up", "action": "insurance", "target": null, "revision": "current", "rule": "not_offered"},
+    {"name": "an offer of an earlier revision", "action": "stand", "target": "hand-1/1", "revision": "previous", "rule": "stale_revision"}
+  ]
+}

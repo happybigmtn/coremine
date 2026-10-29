@@ -1,0 +1,30 @@
+warning: using `clone` on type `Settled` which implements the `Copy` trait
+   --> crates/edge-table-server/src/games/craps/roll.rs:463:57
+    |
+463 |                 EconomicEvent::Settled(settled) => Some(settled.clone()),
+    |                                                         ^^^^^^^^^^^^^^^ help: try dereferencing it: `*settled`
+    |
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.94.0/index.html#clone_on_copy
+    = note: `#[warn(clippy::clone_on_copy)]` on by default
+
+warning: `edge-table-server` (lib test) generated 1 warning (1 duplicate)
+warning: `edge-table-server` (lib) generated 1 warning (run `cargo clippy --fix --lib -p edge-table-server` to apply 1 suggestion)
+warning: this creates an owned instance just for comparison
+   --> crates/edge-table-server/tests/craps_owed.rs:336:43
+    |
+336 |         .find(|event| event["book_id"] == book.to_string())
+    |                                           ^^^^^^^^^^^^^^^^ help: try: `book`
+    |
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.94.0/index.html#cmp_owned
+    = note: `#[warn(clippy::cmp_owned)]` on by default
+
+warning: this creates an owned instance just for comparison
+   --> crates/edge-table-server/tests/craps_owed.rs:390:46
+    |
+390 |             .all(|event| event["book_id"] != book.to_string()),
+    |                                              ^^^^^^^^^^^^^^^^ help: try: `book`
+    |
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.94.0/index.html#cmp_owned
+
+warning: `edge-table-server` (test "craps_owed") generated 2 warnings (run `cargo clippy --fix --test "craps_owed" -p edge-table-server` to apply 2 suggestions)
+    Finished `dev` profile [unoptimized] target(s) in 1m 51s

@@ -1,0 +1,570 @@
+{
+  "schema_version": 1,
+  "case_id": "BJ-CASHOUT-NORMAL-001",
+  "game_id": "blackjack",
+  "variant_id": "standard",
+  "observation_mode": "normal-demo",
+  "scope": "One ordinary center-seat Main cash-out acceptance after declining insurance",
+  "completion_states": {
+    "capture": "verified for this scoped witness; game-wide capture partial",
+    "specification": "factual addendum complete for witness; pricing/eligibility branches partial",
+    "terminal_validation": "not run; current native model omits cash-out; root integration pending",
+    "engine_integration": "deferred; no PaperRNG/economics/onchain changes"
+  },
+  "campaign_bounds": {
+    "max_active_browser_ms": 900000,
+    "observed_total_active_browser_ms": 247882,
+    "fresh_owned_profiles": 2,
+    "max_fresh_profiles": 2,
+    "actual_hands": 1,
+    "max_actual_hands": 8,
+    "stop_reason": "Decisive ordinary acceptance, settlement, normal-motion and restored-control witness obtained"
+  },
+  "environment": {
+    "browser": "Chromium151.0.7922.137",
+    "driver": "Playwright-core companion plus passive CDP collector",
+    "cdp_port": 9357,
+    "viewport_css": {
+      "width": 1280,
+      "height": 1000
+    },
+    "device_scale_factor": 2,
+    "reduced_motion": "no-preference",
+    "service_workers": "allow normal application behavior",
+    "timing_patches": false,
+    "outcome_patches": false,
+    "request_interception": false,
+    "v8_instrumentation": false,
+    "official_entry": "https://games.evolution.com/first-person/first-person-blackjack/",
+    "actual_game_origin": "https://showcase.evo-games.com",
+    "actual_game_path": "/frontend/evo/r2/",
+    "sources_origin": "https://static.egcdn.com",
+    "provider": "ordinary authorized demo; no account/session URLs exported"
+  },
+  "rea_provenance": {
+    "installed_version": "6.2.0",
+    "newer_source_docs_version": "6.4.0 separate",
+    "cli_schema": "CLI argument wrapper is not scenario-domain contract",
+    "installed_domain_checked": true,
+    "baseline_executor": "companion browser, not REA capture_browser_scenario",
+    "reason": "Installed actions have no coordinate/drag/hover/video/frame selector action; canvas placement and timestamped frames use companion",
+    "schema_validation": {
+      "path": "research/evidence/catalog-comparison/blackjack-cashout/installed-schema-validation.json",
+      "sha256": "0f22fccef1dd08d003c954b5363a6dddf5b3793c7944e29cc5ede3b635ec3386",
+      "bytes": 1244
+    },
+    "installed_domain_sources": [
+      {
+        "path": "research/evidence/catalog-comparison/blackjack-cashout/installed-browserScenario.js",
+        "sha256": "3a9058807797950ed3d5a7d95387690edf5d1fee01ed9f9722b1c2d31122179d",
+        "bytes": 3777
+      },
+      {
+        "path": "research/evidence/catalog-comparison/blackjack-cashout/installed-browserScenarioValues.js",
+        "sha256": "8b76f72390bb37a93d604d1a444da7dc739d1a62838918d9c1e90327606f2ea9",
+        "bytes": 8814
+      }
+    ],
+    "rea_browser_execution_claimed": false
+  },
+  "actual_client_script": {
+    "origin": "https://static.egcdn.com",
+    "path": "/frontend/evo/r2/js/rngblackja.horizon.24fe2bb4.js",
+    "sha256": "e3dbcbc63c110b6f003e9ff01c1f1586b55fe6a5fbb0e9d4449c7b4fe34a3819",
+    "bytes": 1060189,
+    "status": 200,
+    "producer": "passive Network.getResponseBody",
+    "private_path": "research/evidence/catalog-comparison/blackjack-cashout/session-2/cdn/e3dbcbc63c110b6f003e9ff01c1f1586b55fe6a5fbb0e9d4449c7b4fe34a3819.js"
+  },
+  "capture_sources": {
+    "script_bodies": 20,
+    "body_gaps": 0,
+    "websocket_events": 134,
+    "dropped_events": 0
+  },
+  "accounting_cents": {
+    "initial": 100000,
+    "Main_principal": 100,
+    "stake_debit": 100,
+    "after_place": 99900,
+    "insurance_debit": 0,
+    "additional_cash_out_debit_observed": 0,
+    "offered_gross": 163,
+    "credited_gross": 163,
+    "net": 63,
+    "final": 100063,
+    "wallet_versions": [
+      1,
+      2,
+      3
+    ],
+    "fee_policy": "No separately itemized additional fee observed. Embedded quote margin and general pricing unknown."
+  },
+  "public_state": {
+    "player_cards": [
+      "JS",
+      "QS"
+    ],
+    "player_total": 20,
+    "dealer_upcard": "AS",
+    "dealer_hole_card": null,
+    "dealer_hole_revealed": false,
+    "insurance_proposed": true,
+    "phase": "insurance"
+  },
+  "offer": {
+    "seat": 2,
+    "hand": 0,
+    "decision": "EarlyCashOut",
+    "phase": "player-decision-after-insurance-decline",
+    "gross_cents": 163,
+    "stake_cents": 100,
+    "rate_decimal": "1.63",
+    "rate_field": "earlyCashOutRate",
+    "eligible": true,
+    "dealer_hole_revealed": false,
+    "separate_fee_cents_observed": 0,
+    "embedded_pricing_margin": "unknown; not a fee-formula witness",
+    "public_cards": [
+      "JS",
+      "QS",
+      "AS"
+    ]
+  },
+  "acceptance": {
+    "request_type": "MakeDecision",
+    "decision_type": "EarlyCashOut",
+    "amount_parameter_sent": false,
+    "second_confirmation_observed": false,
+    "final_hand_status": "EarlyCashOut",
+    "final_decisions_made": [
+      "EarlyCashOut"
+    ],
+    "payout_multiplier_decimal": "1.63",
+    "gross_cents": 163
+  },
+  "transport_final_cards": [
+    "AS",
+    "8H"
+  ],
+  "round_binding": {
+    "fresh_game_matches_initial_current_game_id": true,
+    "next_game_identity_differs": true,
+    "accepted_bet_identity_matches_decision_and_resolved": true,
+    "Resolved_contains_game_id": false,
+    "association": "Same live socket and unique accepted hand, stable private betId, uninterrupted typed decision flow; no other PlaceBets or hand in session",
+    "private_identifiers_exported": false
+  },
+  "events": {
+    "initial_state": {
+      "index": 10,
+      "type": "State",
+      "received_at": "2026-10-13T03:58:32.299Z",
+      "direction": "webSocketFrameReceived"
+    },
+    "place_bets": {
+      "index": 27,
+      "type": "PlaceBets",
+      "received_at": "2026-10-13T03:58:58.687Z",
+      "direction": "webSocketFrameSent"
+    },
+    "stake_debit": {
+      "index": 29,
+      "type": "balanceUpdated",
+      "received_at": "2026-10-13T03:58:59.113Z",
+      "direction": "webSocketFrameReceived"
+    },
+    "public_game": {
+      "index": 30,
+      "type": "Game",
+      "received_at": "2026-10-13T03:58:59.254Z",
+      "direction": "webSocketFrameReceived"
+    },
+    "decline_insurance": {
+      "index": 47,
+      "type": "MakeInsurance",
+      "received_at": "2026-10-13T03:59:27.978Z",
+      "direction": "webSocketFrameSent"
+    },
+    "cash_out_offer": {
+      "index": 49,
+      "type": "DecisionMaking",
+      "received_at": "2026-10-13T03:59:28.234Z",
+      "direction": "webSocketFrameReceived"
+    },
+    "cash_out_acceptance": {
+      "index": 87,
+      "type": "MakeDecision",
+      "received_at": "2026-10-13T04:00:47.626Z",
+      "direction": "webSocketFrameSent"
+    },
+    "settlement_credit": {
+      "index": 89,
+      "type": "balanceUpdated",
+      "received_at": "2026-10-13T04:00:48.083Z",
+      "direction": "webSocketFrameReceived"
+    },
+    "resolved": {
+      "index": 90,
+      "type": "Resolved",
+      "received_at": "2026-10-13T04:00:48.505Z",
+      "direction": "webSocketFrameReceived"
+    }
+  },
+  "motion": {
+    "continuous_timestamped_frames": 1358,
+    "first_timestamp": 1791863908.450736,
+    "last_timestamp": 1791864137.737118,
+    "recorder": "CDP JPEG quality65 everyNthFrame3 variable cadence; not fixed-FPS video",
+    "recording": {
+      "path": "research/evidence/catalog-comparison/blackjack-cashout/session-2/recording.json",
+      "sha256": "718da05be39af6fe5c18b37e4237afccf8805a967751a9354a82395b71acc9df",
+      "bytes": 230398
+    },
+    "representatives": [
+      {
+        "meaning": "Current betting scene and Main placement action",
+        "path": "research/evidence/catalog-comparison/blackjack-cashout/session-2/frames/00199.jpg",
+        "timestamp": 1791863934.678918,
+        "sha256": "46bcd6115d05196561e02065f206a595f7f4306f3bca8df8d97d28368430a2eb"
+      },
+      {
+        "meaning": "Offer and face-down dealer card before accepted request response",
+        "path": "research/evidence/catalog-comparison/blackjack-cashout/session-2/frames/01250.jpg",
+        "timestamp": 1791864047.936714,
+        "sha256": "85094e46f944cd0315557460289d816119b6668981bf084a78d7aa5ba452cf03"
+      },
+      {
+        "meaning": "Cash Out badge and payout chip, dealer hole still face-down",
+        "path": "research/evidence/catalog-comparison/blackjack-cashout/session-2/frames/01257.jpg",
+        "timestamp": 1791864052.335762,
+        "sha256": "b46d89a105fb77b5c0f22d829bbd8a61d14e7bd2a4ad938ad5734889aad630b9"
+      },
+      {
+        "meaning": "After acceptance: visible dealer8H/19 and credited wallet",
+        "path": "research/evidence/catalog-comparison/blackjack-cashout/session-2/frames/01264.jpg",
+        "timestamp": 1791864058.087612,
+        "sha256": "ba10d67306c3290703179c68697587d86a8a76945ece9f881118de7a77997237"
+      },
+      {
+        "meaning": "CASH OUT $1.63 banner",
+        "path": "research/evidence/catalog-comparison/blackjack-cashout/session-2/frames/01268.jpg",
+        "timestamp": 1791864058.867658,
+        "sha256": "412ab8b2c41a27a75c76382a5d18a36e33155dd9c59428d2089039b2a5fb79f2"
+      },
+      {
+        "meaning": "Wagers/cards clearing",
+        "path": "research/evidence/catalog-comparison/blackjack-cashout/session-2/frames/01278.jpg",
+        "timestamp": 1791864060.853336,
+        "sha256": "7a13ab7408dd7f52ae6bdb07deacdf8b951bac5aad7e69777d6492c858b4b441"
+      },
+      {
+        "meaning": "PLACE YOUR BETS and restored REBET/chips with1000.63 wallet",
+        "path": "research/evidence/catalog-comparison/blackjack-cashout/session-2/frames/01290.jpg",
+        "timestamp": 1791864065.092852,
+        "sha256": "edd5a65003432bce20c17fea67db14b6fcce2cc2b66424e3fbeab8962b01df68"
+      },
+      {
+        "meaning": "Restored REBET persists",
+        "path": "research/evidence/catalog-comparison/blackjack-cashout/session-2/frames/01305.jpg",
+        "timestamp": 1791864074.561642,
+        "sha256": "abcf64e7873559f72ce20b466981b0983b35cfadfcb8a21de7a9548cf7399288"
+      }
+    ],
+    "timing_note": "Representative frame times bound information ordering; no claim of exact intrinsic browser effect durations from action command time."
+  },
+  "controls": {
+    "executed": [
+      "official consent",
+      "official age gate",
+      "official launch",
+      "current-scene canvas center Main placement",
+      "Deal",
+      "No insurance",
+      "Cash Out"
+    ],
+    "observed_not_executed": [
+      "Hit",
+      "Stand",
+      "Double",
+      "Split",
+      "restored REBET",
+      "restored chip presets"
+    ],
+    "restored_control_proof": "frame01290 visibly shows REBET, chips, PLACE YOUR BETS; later DOM snapshot also provides REBET rectangle. Later screenshot catches idle camera fade; DOM rectangle alone is not visibility proof."
+  },
+  "fixture_proposal": {
+    "path": "research/evidence/catalog-comparison/blackjack-cashout/ordinary-cashout-acceptance-001.json",
+    "sha256": "7258752964116479eea53d004fceb6699b847cc55bf1872b5f758947a13304f0",
+    "bytes": 4479,
+    "loader_support": "Current CaptureFixture::validate requires schema1 and decisions==[stand]; proposed schema2 must be deliberately extended and revalidated",
+    "compatible_base_fields": [
+      "game_id",
+      "fixture_id",
+      "observation_mode",
+      "seat",
+      "initial_balance_cents",
+      "stake_cents",
+      "after_place_balance_cents",
+      "player_cards",
+      "dealer_cards",
+      "gross_cents",
+      "net_cents",
+      "final_balance_cents"
+    ],
+    "required_additions": [
+      "insurance decision sequence",
+      "per-hand public-only cash-out quote",
+      "EarlyCashOut decision/status and direct gross receipt",
+      "dealer hole visibility gates",
+      "captured quote amount vs final transport cards"
+    ],
+    "card_queue": [
+      "JS",
+      "AS",
+      "QS",
+      "8H"
+    ],
+    "must_not_coerce_to_stand": true
+  },
+  "requirements": [
+    {
+      "id": "BJ-CO-01",
+      "description": "Expose captured offer163cents only after insurance-decline response while hole unknown",
+      "evidence": [
+        "event49",
+        "failure-final.json/png"
+      ]
+    },
+    {
+      "id": "BJ-CO-02",
+      "description": "Accept EarlyCashOut once; consume provider quote without an amount request parameter",
+      "evidence": [
+        "event87",
+        "event90"
+      ]
+    },
+    {
+      "id": "BJ-CO-03",
+      "description": "Use Cash Out terminal result rather than ordinary Win (20vs19 Stand would incorrectly pay200cents)",
+      "evidence": [
+        "event90",
+        "frame01268"
+      ]
+    },
+    {
+      "id": "BJ-CO-04",
+      "description": "Credit163cents without second stake debit; gross163/net63/final100063",
+      "evidence": [
+        "events29/89/90",
+        "frame01264"
+      ]
+    },
+    {
+      "id": "BJ-CO-05",
+      "description": "Keep8H hidden through offer/acceptance, reveal after acceptance as recorded",
+      "evidence": [
+        "Game30",
+        "DecisionMaking49",
+        "frame01250",
+        "frame01257",
+        "frame01264"
+      ]
+    },
+    {
+      "id": "BJ-CO-06",
+      "description": "Restore betting/REBET after cash-out animation",
+      "evidence": [
+        "frame01290",
+        "r1-settled-ready.json"
+      ]
+    }
+  ],
+  "unresolved": [
+    "General quote pricing and rounding",
+    "Cash-out offer updates after Hit",
+    "Eligibility after Split/Double/natural/dealer Blackjack",
+    "Multi-seat and side-wager coexistence",
+    "Acceptance timeout/retry/idempotency",
+    "Quote expiry/versioning",
+    "Cash-out loss/principal-only offers",
+    "Restored REBET execution after cash-out"
+  ],
+  "diagnostics": [
+    {
+      "scope": "startup session1",
+      "status": "incomplete round attempt",
+      "detail": "Non-PTY stdin closed at initialization; startup evidence flushed with zero actual hands. The second fresh profile used a PTY."
+    },
+    {
+      "scope": "insurance readiness",
+      "status": "driver failed / ordinary action succeeded",
+      "detail": "After native No, driver waited45s for Game/Resolved but actual response was DecisionMaking event49. Preserved failure JSON and failure-final snapshot show legitimate subsequent offer; no second insurance request or provider patch."
+    },
+    {
+      "scope": "cleanup",
+      "status": "driver cleanup interrupted after flush",
+      "detail": "Network and recording were flushed and browser9357listener gone; residual Node cleanup waited, then owned PTY interrupted. Browser capture already stopped at230968ms."
+    },
+    {
+      "scope": "installed schema",
+      "status": "diagnostic command errors preserved",
+      "detail": "Unsupported --schema-json returned UNKNOWN. --schema default emitted nonJSON formatting; --schema --format json yields CLI argument wrapper only. Direct installed domain source and successful domain parse checks retained separately. Initial wrongly shaped domain input and toJSONSchema transform conversion failed; neither invoked browser actions."
+    },
+    {
+      "scope": "additional read-only connection",
+      "status": "inspection gap",
+      "detail": "New Playwright connection did not reconstruct existing OOP iframe; direct attached iframe default Runtime world returned empty text. Existing original companion context retained correct game DOM. No reload or state mutation used."
+    }
+  ],
+  "artifact_bindings": [
+    {
+      "path": "research/evidence/catalog-comparison/blackjack-cashout/session-2/network.json",
+      "sha256": "a6901e9f7f6f443631ef0272c1645cb5004dde2aa5acccfc3bbfee88b920f7cd",
+      "bytes": 126144
+    },
+    {
+      "path": "research/evidence/catalog-comparison/blackjack-cashout/session-2/recording.json",
+      "sha256": "718da05be39af6fe5c18b37e4237afccf8805a967751a9354a82395b71acc9df",
+      "bytes": 230398
+    },
+    {
+      "path": "research/evidence/catalog-comparison/blackjack-cashout/session-2/entry.json",
+      "sha256": "03ad33fc0405f436e89ce0b2c8f6126fdbb44bf69bd07fb0afadd4243c5609d6",
+      "bytes": 31520
+    },
+    {
+      "path": "research/evidence/catalog-comparison/blackjack-cashout/session-2/entry.png",
+      "sha256": "286ce05939c52952567d2e2aee5119c8a5ab3e13710bab0ee82d0df641a3c0df",
+      "bytes": 647435
+    },
+    {
+      "path": "research/evidence/catalog-comparison/blackjack-cashout/session-2/r1-placed.json",
+      "sha256": "261dca4219aa70b8c2bf2171a7c1ece78d65c1542f46f01133c3864c07bd2a77",
+      "bytes": 29492
+    },
+    {
+      "path": "research/evidence/catalog-comparison/blackjack-cashout/session-2/r1-placed.png",
+      "sha256": "86fbc81b3997e07fb06bba487a9f01056a9bc922a0785e6d953fa70fc69bb93e",
+      "bytes": 653929
+    },
+    {
+      "path": "research/evidence/catalog-comparison/blackjack-cashout/session-2/r1-public-opening.json",
+      "sha256": "d3597c356d6974d3c30c773029b63216d2875f100eb101db45f5440b65aefbb0",
+      "bytes": 26449
+    },
+    {
+      "path": "research/evidence/catalog-comparison/blackjack-cashout/session-2/r1-public-opening.png",
+      "sha256": "a34ac3cbc49e1bd2a5bacf78ecd8e0c62dc2dd2e8ea2df7a8b028e3764780eb7",
+      "bytes": 645070
+    },
+    {
+      "path": "research/evidence/catalog-comparison/blackjack-cashout/session-2/failure-final.json",
+      "sha256": "98a1a4316e0e318939c9cb3c3dac1ba374a10fa495368a018d15d7132406b713",
+      "bytes": 27154
+    },
+    {
+      "path": "research/evidence/catalog-comparison/blackjack-cashout/session-2/failure-final.png",
+      "sha256": "c441d85ab958c3fb5e5185246e8e774a788bad13d4ecc552c98ece91038afdb3",
+      "bytes": 641706
+    },
+    {
+      "path": "research/evidence/catalog-comparison/blackjack-cashout/session-2/r1-after-cashout.json",
+      "sha256": "75eb9fdfb3d2b8339f0aef4184848c69c6c7ed4458e7e42b54cf0a1006b29d9a",
+      "bytes": 27150
+    },
+    {
+      "path": "research/evidence/catalog-comparison/blackjack-cashout/session-2/r1-after-cashout.png",
+      "sha256": "d52a761b1bbbf9ddc862ae1e1d83b68f61f9fbb6b190677d904fd459bfdd36af",
+      "bytes": 639512
+    },
+    {
+      "path": "research/evidence/catalog-comparison/blackjack-cashout/session-2/r1-settled-ready.json",
+      "sha256": "6a8eda96fd7b82c5620f330fa667926f33d37d4bce829e21554af11fbd253af1",
+      "bytes": 30948
+    },
+    {
+      "path": "research/evidence/catalog-comparison/blackjack-cashout/session-2/r1-settled-ready.png",
+      "sha256": "790ae301d40cd7a528dcc9cf24f24c0ad02d82d24fa9d181c20b5adc1ac8d85c",
+      "bytes": 655164
+    }
+  ],
+  "driver": {
+    "path": "research/evidence/catalog-comparison/blackjack-cashout/capture-driver.mjs",
+    "sha256": "b38843f8e78a588c03c1cbb3584650caef487246847d128e09da17a20d2235ef",
+    "bytes": 10195
+  },
+  "native_source_review_bindings": [
+    {
+      "path": "src/blackjack/capture.rs",
+      "sha256": "0e3c75fd7135d6fd76c1bca58448b5b5f0c08f72a5b062a1f4c6f96a6a29041d",
+      "bytes": 3142
+    },
+    {
+      "path": "src/blackjack/rules.rs",
+      "sha256": "d28653cb69a193448e96bc0ddf5e3fd3f312ac95b2a8ff1ebce3f8d1d9955ea3",
+      "bytes": 21055
+    },
+    {
+      "path": "src/blackjack/app.rs",
+      "sha256": "6924feb32a56fed1a7d698739295a3f9f169a1c2ce5a76f904b987c67a44edb3",
+      "bytes": 22769
+    }
+  ],
+  "configuration_observation": {
+    "number_of_decks": 8,
+    "seats": 5,
+    "features": [
+      "21+3",
+      "PerfectPair"
+    ],
+    "early_cash_out_rtp_advertised": 96.8,
+    "auto_resolve_wait_seconds_advertised": 1200,
+    "authority": "Captured State10 metadata; RTP and timeout are configuration observations, not independently verified pricing or timeout behavior"
+  },
+  "native_integration_review": {
+    "mode": "read-only source guidance; no native execution or code edits",
+    "proposed_quote_source": "Recorded public DecisionMaking49 fixed gross163; no general pricing policy",
+    "base_accounting": "Consume quote once, issue exact receipt through result(), close live hand stake, skip closed hand in later settle",
+    "post_acceptance_privacy": "Existing Dealer clock gate reveals8H only after acceptance; no new low-dealer cashout drawing policy claimed",
+    "lightning_boundary": "Own menu/keys omitCashOut; defaultquote absent; explicit wrapper gating recommended if newsharedinstaller iscallable; no fee/carry inheritance",
+    "fixture_loader": "Proposed schema2 plus successful decisioncursor; schema1 Stand remainsunchanged",
+    "reviewed_files": [
+      {
+        "path": "src/blackjack/capture.rs",
+        "sha256": "0e3c75fd7135d6fd76c1bca58448b5b5f0c08f72a5b062a1f4c6f96a6a29041d",
+        "bytes": 3142
+      },
+      {
+        "path": "src/blackjack/rules.rs",
+        "sha256": "d28653cb69a193448e96bc0ddf5e3fd3f312ac95b2a8ff1ebce3f8d1d9955ea3",
+        "bytes": 21055
+      },
+      {
+        "path": "src/blackjack/app.rs",
+        "sha256": "6924feb32a56fed1a7d698739295a3f9f169a1c2ce5a76f904b987c67a44edb3",
+        "bytes": 22769
+      },
+      {
+        "path": "src/blackjack/ui.rs",
+        "sha256": "a89f77f66e02e00ec2fadfdbc8c78f4de22853b3de93d67aa881a7d5044df1e7",
+        "bytes": 12577
+      },
+      {
+        "path": "src/lightning_blackjack/rules.rs",
+        "sha256": "15ebc05a5b058c8f1a812ba1549105ab9b000475b050d8e91eb6766448c2ec96",
+        "bytes": 4122
+      },
+      {
+        "path": "src/lightning_blackjack/app.rs",
+        "sha256": "4f8947bb47e6260fc1d444ea7b6f92abf78ddc70a05973cbb9b382f79f1a529d",
+        "bytes": 11255
+      },
+      {
+        "path": "src/lightning_blackjack/capture.rs",
+        "sha256": "7ac83036b0d96c207c583dbf23958ac0ebe264443b16f793808e854076a65f55",
+        "bytes": 3671
+      }
+    ]
+  }
+}

@@ -1,0 +1,60 @@
+{
+ "schema_version": 2,
+ "status": "no DOM dump on this node (demo refused for jurisdiction); figures below are the first campaign's as written in the research document, and bundle configuration",
+ "viewports": {
+  "1440x900": {
+   "game_frame": {
+    "w": 1440,
+    "h": 855
+   },
+   "canvas": {
+    "w": 1440,
+    "h": 810,
+    "share_h_of_frame": 0.947
+   },
+   "result_tile": {
+    "w": 331,
+    "h": 108,
+    "share_w": 0.23,
+    "share_h": 0.12
+   },
+   "source": "reported",
+   "quotes": [
+    "1440×810 inside the 1440×855 game frame at 1440×900",
+    "331×108 px at 1440×900"
+   ]
+  },
+  "1024x768": {
+   "source": "unmeasured"
+  },
+  "390x844": {
+   "source": "unmeasured",
+   "configured": "camera viewport 1.5x the canvas height (bundle-facts.json camera.phone_portrait.viewport); speed under Menu > Settings > Game speed"
+  },
+  "844x390": {
+   "source": "unmeasured",
+   "configured": "phone landscape betting pose target (0, 125, 10), beta 77 (camera.desktop_and_landscape.betting_default_phone_landscape)"
+  }
+ },
+ "configured": {
+  "enhanced_card_layout_above_cards": 100,
+  "max_cards": 400,
+  "ball_colours_default": [
+   "#ffdb00",
+   "#04c64c",
+   "#bbbbbb"
+  ],
+  "refusal_tooltip_ms": 1800
+ },
+ "hud_named_in_document": [
+  "HUD ball list (two rows of ten, header Balls left / Mega Ball / Recent Multipliers)",
+  "expected-balls strip above the cards",
+  "cards (re-sorted, best first and largest)",
+  "TOTAL WIN under the cards",
+  "result tile centred over the drum",
+  "bottom-left TOTAL BET / LAST WIN pill",
+  "bundles 1/10/25/100, UNDO, card value -/+, PLAY/REPEAT",
+  "speed menu bottom right (desktop)"
+ ],
+ "roles": "data-role names that a capture should dump: tools/layout_summary.py KEY"
+}

@@ -1,0 +1,161 @@
+{
+  "schema_version": 2,
+  "schema_status": "proposed factual evidence extension; current schema1 Stand validator does not support this fixture",
+  "game_id": "blackjack",
+  "fixture_id": "ordinary-cashout-acceptance-001",
+  "observation_mode": "normal-demo",
+  "evidence_id": "BJ-CASHOUT-NORMAL-001",
+  "seat": 2,
+  "initial_balance_cents": 100000,
+  "stake_cents": 100,
+  "after_place_balance_cents": 99900,
+  "player_cards": [
+    "JS",
+    "QS"
+  ],
+  "dealer_cards": [
+    "AS",
+    "8H"
+  ],
+  "decisions": [
+    "decline-insurance",
+    "early-cash-out"
+  ],
+  "gross_cents": 163,
+  "net_cents": 63,
+  "final_balance_cents": 100063,
+  "public_opening": {
+    "player_cards": [
+      "JS",
+      "QS"
+    ],
+    "player_total": 20,
+    "dealer_upcard": "AS",
+    "dealer_hole_card": null,
+    "dealer_hole_revealed": false,
+    "insurance_proposed": true,
+    "phase": "insurance"
+  },
+  "insurance": {
+    "decision": "decline",
+    "request_type": "MakeInsurance",
+    "insure": false,
+    "additional_debit_cents": 0,
+    "response_type": "DecisionMaking",
+    "insurance_proposed_after": false
+  },
+  "cash_out_offer": {
+    "seat": 2,
+    "hand": 0,
+    "decision": "EarlyCashOut",
+    "phase": "player-decision-after-insurance-decline",
+    "gross_cents": 163,
+    "stake_cents": 100,
+    "rate_decimal": "1.63",
+    "rate_field": "earlyCashOutRate",
+    "eligible": true,
+    "dealer_hole_revealed": false,
+    "separate_fee_cents_observed": 0,
+    "embedded_pricing_margin": "unknown; not a fee-formula witness",
+    "public_cards": [
+      "JS",
+      "QS",
+      "AS"
+    ]
+  },
+  "cash_out_acceptance": {
+    "request_type": "MakeDecision",
+    "decision_type": "EarlyCashOut",
+    "amount_parameter_sent": false,
+    "second_confirmation_observed": false,
+    "final_hand_status": "EarlyCashOut",
+    "final_decisions_made": [
+      "EarlyCashOut"
+    ],
+    "payout_multiplier_decimal": "1.63",
+    "gross_cents": 163
+  },
+  "final_transport_dealer_cards": [
+    "AS",
+    "8H"
+  ],
+  "dealer_hole_visibility": {
+    "pre_acceptance": "unknown / card back; Game and DecisionMaking hidden field empty",
+    "post_acceptance": "8H available in Resolved; later visibly revealed in frame01264",
+    "native_requirement": "Never reveal8H or calculate offer from it before acceptance; keep cash-out result distinct from ordinary Win"
+  },
+  "replay_card_queue_proposal": [
+    "JS",
+    "AS",
+    "QS",
+    "8H"
+  ],
+  "restored_controls": {
+    "rebet": "visible, not clicked",
+    "chips": "visible, not clicked after acceptance",
+    "place_your_bets": "visible",
+    "last_win_cents": 163
+  },
+  "evidence_events": {
+    "initial_state": {
+      "index": 10,
+      "type": "State",
+      "received_at": "2026-10-13T03:58:32.299Z",
+      "direction": "webSocketFrameReceived"
+    },
+    "place_bets": {
+      "index": 27,
+      "type": "PlaceBets",
+      "received_at": "2026-10-13T03:58:58.687Z",
+      "direction": "webSocketFrameSent"
+    },
+    "stake_debit": {
+      "index": 29,
+      "type": "balanceUpdated",
+      "received_at": "2026-10-13T03:58:59.113Z",
+      "direction": "webSocketFrameReceived"
+    },
+    "public_game": {
+      "index": 30,
+      "type": "Game",
+      "received_at": "2026-10-13T03:58:59.254Z",
+      "direction": "webSocketFrameReceived"
+    },
+    "decline_insurance": {
+      "index": 47,
+      "type": "MakeInsurance",
+      "received_at": "2026-10-13T03:59:27.978Z",
+      "direction": "webSocketFrameSent"
+    },
+    "cash_out_offer": {
+      "index": 49,
+      "type": "DecisionMaking",
+      "received_at": "2026-10-13T03:59:28.234Z",
+      "direction": "webSocketFrameReceived"
+    },
+    "cash_out_acceptance": {
+      "index": 87,
+      "type": "MakeDecision",
+      "received_at": "2026-10-13T04:00:47.626Z",
+      "direction": "webSocketFrameSent"
+    },
+    "settlement_credit": {
+      "index": 89,
+      "type": "balanceUpdated",
+      "received_at": "2026-10-13T04:00:48.083Z",
+      "direction": "webSocketFrameReceived"
+    },
+    "resolved": {
+      "index": 90,
+      "type": "Resolved",
+      "received_at": "2026-10-13T04:00:48.505Z",
+      "direction": "webSocketFrameReceived"
+    }
+  },
+  "limitations": [
+    "Fixed captured quote only; pricing and rounding for other stakes/cards remain unknown",
+    "No cash-out-after-Hit/Split/Double or mixed-side-book coverage",
+    "No current native fixture validation or packaged cash-out execution claimed",
+    "Restored REBET visible but not executed"
+  ]
+}

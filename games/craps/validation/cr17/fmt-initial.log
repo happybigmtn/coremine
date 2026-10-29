@@ -1,0 +1,160 @@
+Diff in /home/edgedev/Projects/edge-worktrees/codex-craps/crates/edge-table-server/src/games/craps/module.rs:243:
+     fn plan_quote(&self) -> Result<QuoteView, Refusal> {
+         let table = self.table()?;
+         let seat = table.seat();
+[31m-        let failed = |error: &dyn std::fmt::Display| {
+[m[31m-            Refusal::new("backend_error", error.to_string(), None)
+[m[31m-        };
+[m[32m+        let failed =
+[m[32m+            |error: &dyn std::fmt::Display| Refusal::new("backend_error", error.to_string(), None);
+[m         let quotes = seat.preview_books(table.table()).map_err(|e| failed(&e))?;
+         if quotes.is_empty() {
+             return Err(Refusal::new(
+Diff in /home/edgedev/Projects/edge-worktrees/codex-craps/crates/edge-table-server/src/games/craps/module.rs:265:
+         let mut credit = Ratio::ZERO;
+         for quote in &quotes {
+             let terms = &quote.terms;
+[31m-            stake = stake.checked_add(terms.stake.0).ok_or_else(|| failed(&"quote stake overflow"))?;
+[m[31m-            fees = fees.checked_add(terms.fees.0).ok_or_else(|| failed(&"quote fees overflow"))?;
+[m[31m-            max_profit = max_profit.checked_add(terms.max_profit.0).ok_or_else(|| failed(&"quote maximum profit overflow"))?;
+[m[32m+            stake = stake
+[m[32m+                .checked_add(terms.stake.0)
+[m[32m+                .ok_or_else(|| failed(&"quote stake overflow"))?;
+[m[32m+            fees = fees
+[m[32m+                .checked_add(terms.fees.0)
+[m[32m+                .ok_or_else(|| failed(&"quote fees overflow"))?;
+[m[32m+            max_profit = max_profit
+[m[32m+                .checked_add(terms.max_profit.0)
+[m[32m+                .ok_or_else(|| failed(&"quote maximum profit overflow"))?;
+[m             cost = match (cost, terms.pricing.cost()) {
+                 (Some(total), Some(next)) => Some(total.checked_add(next).map_err(|e| failed(&e))?),
+                 _ => None,
+Diff in /home/edgedev/Projects/edge-worktrees/codex-craps/crates/edge-table-server/src/games/craps/module.rs:274:
+             };
+             credit = credit.checked_add(terms.credit).map_err(|e| failed(&e))?;
+         }
+[31m-        let admissibility = match seat.preflight_books(table.table()).map_err(|e| failed(&e))? {
+[m[32m+        let admissibility = match seat
+[m[32m+            .preflight_books(table.table())
+[m[32m+            .map_err(|e| failed(&e))?
+[m[32m+        {
+[m             None => Admissibility::Ok,
+             Some(refused) => Admissibility::Refused(BackendRefusal {
+                 reason: refusal_reason(refused.reason).into(),
+Diff in /home/edgedev/Projects/edge-worktrees/codex-craps/crates/edge-table-server/src/server.rs:567:
+         if self.held.is_some() {
+             0
+         } else {
+[31m-            self.table.as_ref().map_or(1, |table| table.admission_books())
+[m[32m+            self.table
+[m[32m+                .as_ref()
+[m[32m+                .map_or(1, |table| table.admission_books())
+[m         }
+     }
+
+Diff in /home/edgedev/Projects/edge-worktrees/codex-craps/crates/edge-table-server/tests/craps_cadence.rs:330:
+ #[test]
+ fn the_opened_table_serves_crapss_cadence_table() {
+     let mut s = server(3);
+[31m-    let opened = run(&mut s, Command::OpenTable { game: "craps".into() });
+[m[32m+    let opened = run(
+[m[32m+        &mut s,
+[m[32m+        Command::OpenTable {
+[m[32m+            game: "craps".into(),
+[m[32m+        },
+[m[32m+    );
+[m     let cadence = &opened["state"]["table"]["cadence"];
+     assert_eq!(cadence, &cadence::table(), "{opened}");
+     // Read independently: the served desktop Result band is the capture's.
+Diff in /home/edgedev/Projects/edge-worktrees/codex-craps/crates/edge-table-server/tests/craps_cadence.rs:352:
+ /// the server for its transcript.
+ fn served_rolls(seed: u8) -> (TableServer, BTreeSet<&'static str>) {
+     let mut s = server(seed);
+[31m-    run(&mut s, Command::OpenTable { game: "craps".into() });
+[m[32m+    run(
+[m[32m+        &mut s,
+[m[32m+        Command::OpenTable {
+[m[32m+            game: "craps".into(),
+[m[32m+        },
+[m[32m+    );
+[m     run(&mut s, Command::SelectChip { value: 500 });
+     let mut seen = BTreeSet::new();
+     for _ in 0..40 {
+Diff in /home/edgedev/Projects/edge-worktrees/codex-craps/crates/edge-table-server/tests/craps_cadence.rs:359:
+         if !s.snapshot().book.contains_key("craps.pass") {
+[31m-            run(&mut s, Command::Place { target: "craps.pass".into(), chips: 1 });
+[m[32m+            run(
+[m[32m+                &mut s,
+[m[32m+                Command::Place {
+[m[32m+                    target: "craps.pass".into(),
+[m[32m+                    chips: 1,
+[m[32m+                },
+[m[32m+            );
+[m         }
+         if !s.snapshot().book.contains_key("craps.field") {
+[31m-            run(&mut s, Command::Place { target: "craps.field".into(), chips: 1 });
+[m[32m+            run(
+[m[32m+                &mut s,
+[m[32m+                Command::Place {
+[m[32m+                    target: "craps.field".into(),
+[m[32m+                    chips: 1,
+[m[32m+                },
+[m[32m+            );
+[m         }
+         let reply = run(&mut s, Command::Commit { quote_id: None });
+         assert!(reply["ok"].is_object(), "{reply}");
+Diff in /home/edgedev/Projects/edge-worktrees/codex-craps/crates/edge-table-server/tests/craps_cadence.rs:367:
+         let committed = events_of(&reply, "committed");
+[31m-        let at = committed[0]["at"].as_u64().unwrap_or_else(|| unreachable!("{reply}"));
+[m[32m+        let at = committed[0]["at"]
+[m[32m+            .as_u64()
+[m[32m+            .unwrap_or_else(|| unreachable!("{reply}"));
+[m         let intent = committed[0]["intent"].to_string();
+         // Independent of the module: the window and holds are the ticket's numbers.
+         let result = at + cadence::result_offset_ms(&intent);
+Diff in /home/edgedev/Projects/edge-worktrees/codex-craps/crates/edge-table-server/tests/craps_cadence.rs:379:
+             .iter()
+             .map(|e| e["net"].as_i64().unwrap_or_default())
+             .sum();
+[31m-        let (branch, hold) = if net > 0 { ("win", 4181) } else { ("no_win", 3844) };
+[m[32m+        let (branch, hold) = if net > 0 {
+[m[32m+            ("win", 4181)
+[m[32m+        } else {
+[m[32m+            ("no_win", 3844)
+[m[32m+        };
+[m         let carry: Vec<_> = events_of(&reply, "book_changed")
+             .into_iter()
+             .filter(|e| e["command"] == "carry")
+Diff in /home/edgedev/Projects/edge-worktrees/codex-craps/crates/edge-table-server/tests/craps_cadence.rs:425:
+     let mut replayed = server_on(5, &clock);
+     transcript::replay(&records, &mut replayed, &clock)
+         .unwrap_or_else(|e| unreachable!("replay: {e}"));
+[31m-    assert_eq!(transcript::canonical_journal(replayed.transcript()), canonical);
+[m[32m+    assert_eq!(
+[m[32m+        transcript::canonical_journal(replayed.transcript()),
+[m[32m+        canonical
+[m[32m+    );
+[m     assert_eq!(
+         serde_json::to_value(replayed.snapshot()).unwrap_or_default(),
+         serde_json::to_value(served.snapshot()).unwrap_or_default()
+Diff in /home/edgedev/Projects/edge-worktrees/codex-craps/crates/edge-table-server/tests/craps_skeleton.rs:358:
+     }
+     assert_eq!(refused["state"]["book"], json!({"craps.two": 50_000}));
+     for field in ["history", "last_roll", "rolls", "point"] {
+[31m-        assert_eq!(refused["state"]["game"][field], before["state"]["game"][field]);
+[m[32m+        assert_eq!(
+[m[32m+            refused["state"]["game"][field],
+[m[32m+            before["state"]["game"][field]
+[m[32m+        );
+[m     }
+     let mut remaining = DemoTable::default();
+     remaining.place(Bet::Two, 50_000).unwrap();
+Diff in /home/edgedev/Projects/edge-worktrees/codex-craps/crates/edge-table-server/tests/craps_skeleton.rs:365:
+[31m-    let numbers: std::collections::BTreeMap<_, _> =
+[m[31m-        (2..=12).map(|total| (total, remaining.net_for(total))).collect();
+[m[32m+    let numbers: std::collections::BTreeMap<_, _> = (2..=12)
+[m[32m+        .map(|total| (total, remaining.net_for(total)))
+[m[32m+        .collect();
+[m     assert_eq!(refused["state"]["game"]["numbers"], json!(numbers));
+     assert_eq!(
+         refused["state"]["balance"].as_i64(),

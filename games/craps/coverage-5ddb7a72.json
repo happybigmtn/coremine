@@ -1,0 +1,86 @@
+{
+  "schema_version": 1,
+  "game_id": "craps",
+  "variant_id": "craps.usd.rngcraps-5ddb7a72",
+  "source_build": "rngcraps.5ddb7a72",
+  "source_sha256": "9887a144bcebc7aa505257bd737cf184e8294f95be94f9ad7de9c1b7ee77595d",
+  "agenda_reference": "coverage.json",
+  "roster_scope": "Five selected obligations only; full enabled roster not established.",
+  "normal_demo_closure_requires_normal_demo_witness": true,
+  "tutorial_does_not_close_normal_demo": true,
+  "synthetic_does_not_close_browser_coverage": true,
+  "cases": [
+    {
+      "case_id": "craps.control.keep-winners.operate.normal-demo",
+      "target_id": "craps.control.keep-winners",
+      "closure": "open",
+      "observation_mode": "normal-demo",
+      "source_build": "rngcraps.5ddb7a72",
+      "source_sha256": "9887a144bcebc7aa505257bd737cf184e8294f95be94f9ad7de9c1b7ee77595d",
+      "evidence": [
+        "../validation/catalog-comparison/craps-keep-winners-pose-followup.json"
+      ],
+      "next_evidence": "Setting is on; still need a paid winning round proving retained-wager behavior."
+    },
+    {
+      "case_id": "craps.control.keep-winners.availability.normal-demo",
+      "target_id": "craps.control.keep-winners",
+      "closure": "open",
+      "observation_mode": "normal-demo",
+      "source_build": "rngcraps.5ddb7a72",
+      "source_sha256": "9887a144bcebc7aa505257bd737cf184e8294f95be94f9ad7de9c1b7ee77595d",
+      "evidence": [
+        "../validation/catalog-comparison/craps-keep-winners-pose-followup.json"
+      ],
+      "next_evidence": "Menu observed; availability across active, rolling and settled phases is unverified."
+    },
+    {
+      "case_id": "craps.control.keep-winners.persistence.normal-demo",
+      "target_id": "craps.control.keep-winners",
+      "closure": "open",
+      "observation_mode": "normal-demo",
+      "source_build": "rngcraps.5ddb7a72",
+      "source_sha256": "9887a144bcebc7aa505257bd737cf184e8294f95be94f9ad7de9c1b7ee77595d",
+      "evidence": [
+        "../validation/catalog-comparison/craps-keep-winners-pose-followup.json"
+      ],
+      "next_evidence": "Need paid rounds and official re-entry with independently attributable setting state."
+    },
+    {
+      "case_id": "craps.win.4.place.normal-demo",
+      "target_id": "craps.win.4",
+      "closure": "open",
+      "observation_mode": "normal-demo",
+      "source_build": "rngcraps.5ddb7a72",
+      "source_sha256": "9887a144bcebc7aa505257bd737cf184e8294f95be94f9ad7de9c1b7ee77595d",
+      "evidence": [
+        "../validation/catalog-comparison/craps-keep-winners-pose-followup.json"
+      ],
+      "next_evidence": "Fresh close-table pose, semantic Win4 acceptance and exact50c debit."
+    },
+    {
+      "case_id": "craps.journey.keep-winners.settlement.normal-demo",
+      "target_id": "craps.control.keep-winners",
+      "closure": "open",
+      "observation_mode": "normal-demo",
+      "source_build": "rngcraps.5ddb7a72",
+      "source_sha256": "9887a144bcebc7aa505257bd737cf184e8294f95be94f9ad7de9c1b7ee77595d",
+      "evidence": [
+        "../validation/catalog-comparison/craps-keep-winners-pose-followup.json"
+      ],
+      "next_evidence": "Accepted wager through fresh round, outcome, retention, exact balance and ready controls."
+    }
+  ],
+  "closure_counts": {
+    "verified": 0,
+    "open": 5
+  },
+  "unresolved_questions": [
+    {
+      "question_id": "Q-CAMERA-POSE-5DDB7A72",
+      "state": "open",
+      "question": "Which passive public condition reliably establishes the close betting camera pose immediately before native target input?",
+      "evidence": "../validation/catalog-comparison/craps-keep-winners-pose-followup.json"
+    }
+  ]
+}

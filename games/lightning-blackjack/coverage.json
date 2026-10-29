@@ -1,0 +1,1576 @@
+{
+  "schema_version": 1,
+  "game_id": "lightning-blackjack",
+  "case_count": 96,
+  "counts": {
+    "unique_clean_ordinary_journeys": 1,
+    "evidence_bound_behaviors": 16,
+    "tutorial": 0,
+    "open_behaviors": 80,
+    "integrated_ordinary_fixture_files": 5,
+    "new_scoped_two_round_ordinary_journeys": 1
+  },
+  "completion": {
+    "capture": "partial; exact additional two-hand earn/above-limit-spend loss chain captured",
+    "specification": "partial; typed allocation/chip/fee/limit/public and historical carry mapping linked",
+    "terminal": "10focused-tests; captured partial-loss journey integrated. Current packaged admission separately bound in ../validation/index.json; full parity open",
+    "engine_integration": "deferred"
+  },
+  "priorities": [
+    {
+      "priority": "P0",
+      "groups": [
+        "wagers",
+        "journeys",
+        "controls"
+      ],
+      "purpose": "Receipt-bound ordinary fee cycle, invalid costs, cancel/refund and restored controls."
+    },
+    {
+      "priority": "P1",
+      "groups": [
+        "lightning",
+        "decisions"
+      ],
+      "purpose": "Actual next-round LightningMain receipt/payout, independent split/double/insurance and carryover policies."
+    }
+  ],
+  "cases": [
+    {
+      "case_id": "lbj.wagers.main.enablement",
+      "group": "wagers",
+      "target": "main",
+      "behavior": "enablement",
+      "capture": "verified",
+      "specification": "verified",
+      "terminal": "named-capture-fixture-test-and-packaged-slice-pass",
+      "engine_integration": "deferred",
+      "mode": "normal-demo",
+      "evidence_ids": [
+        "LBJ-NORMAL-001"
+      ],
+      "fixture_id": "ordinary-main-win-carry6-001",
+      "observation_mode": "normal-demo",
+      "terminal_state": "verified-capture-linked",
+      "native_test_links": [
+        {
+          "path": "../../tests/lightning_blackjack.rs",
+          "test": "ordinary_fee_win_receipt_reconciles_and_awards_future_six_times",
+          "fixture": "fixtures/ordinary-main-win-carry6-001.json",
+          "scope": "Recorded ordinary single-seat journey, booked costs, player/dealer public gate, settlement and carry where applicable. Exact clock/camera and other decisions remain open."
+        }
+      ],
+      "implementation_digest": "cdc56e38f8ccfd4be9f9bb9d529cda6bc9ae563056a2ca4db448f17949c7a3f0",
+      "candidate_validation": "../validation/index.json"
+    },
+    {
+      "case_id": "lbj.wagers.main.stake-debit",
+      "group": "wagers",
+      "target": "main",
+      "behavior": "stake-debit",
+      "capture": "verified",
+      "specification": "verified",
+      "terminal": "named-capture-fixture-test-and-packaged-slice-pass",
+      "engine_integration": "deferred",
+      "mode": "normal-demo",
+      "evidence_ids": [
+        "LBJ-NORMAL-001"
+      ],
+      "fixture_id": "ordinary-main-win-carry6-001",
+      "observation_mode": "normal-demo",
+      "terminal_state": "verified-capture-linked",
+      "native_test_links": [
+        {
+          "path": "../../tests/lightning_blackjack.rs",
+          "test": "ordinary_fee_win_receipt_reconciles_and_awards_future_six_times",
+          "fixture": "fixtures/ordinary-main-win-carry6-001.json",
+          "scope": "Recorded ordinary single-seat journey, booked costs, player/dealer public gate, settlement and carry where applicable. Exact clock/camera and other decisions remain open."
+        }
+      ],
+      "implementation_digest": "cdc56e38f8ccfd4be9f9bb9d529cda6bc9ae563056a2ca4db448f17949c7a3f0",
+      "candidate_validation": "../validation/index.json"
+    },
+    {
+      "case_id": "lbj.wagers.main.add-chip",
+      "group": "wagers",
+      "target": "main",
+      "behavior": "add-chip",
+      "capture": "open",
+      "specification": "open",
+      "terminal": "open",
+      "engine_integration": "deferred",
+      "mode": null,
+      "evidence_ids": [],
+      "observation_mode": null
+    },
+    {
+      "case_id": "lbj.wagers.main.loss",
+      "group": "wagers",
+      "target": "main",
+      "behavior": "loss",
+      "capture": "open",
+      "specification": "open",
+      "terminal": "open",
+      "engine_integration": "deferred",
+      "mode": null,
+      "evidence_ids": [],
+      "observation_mode": null
+    },
+    {
+      "case_id": "lbj.wagers.main.win",
+      "group": "wagers",
+      "target": "main",
+      "behavior": "win",
+      "capture": "verified",
+      "specification": "verified",
+      "terminal": "named-capture-fixture-test-and-packaged-slice-pass",
+      "engine_integration": "deferred",
+      "mode": "normal-demo",
+      "evidence_ids": [
+        "LBJ-NORMAL-001"
+      ],
+      "fixture_id": "ordinary-main-win-carry6-001",
+      "observation_mode": "normal-demo",
+      "terminal_state": "verified-capture-linked",
+      "native_test_links": [
+        {
+          "path": "../../tests/lightning_blackjack.rs",
+          "test": "ordinary_fee_win_receipt_reconciles_and_awards_future_six_times",
+          "fixture": "fixtures/ordinary-main-win-carry6-001.json",
+          "scope": "Recorded ordinary single-seat journey, booked costs, player/dealer public gate, settlement and carry where applicable. Exact clock/camera and other decisions remain open."
+        }
+      ],
+      "implementation_digest": "cdc56e38f8ccfd4be9f9bb9d529cda6bc9ae563056a2ca4db448f17949c7a3f0",
+      "candidate_validation": "../validation/index.json"
+    },
+    {
+      "case_id": "lbj.wagers.main.cancel",
+      "group": "wagers",
+      "target": "main",
+      "behavior": "cancel",
+      "capture": "open",
+      "specification": "open",
+      "terminal": "open",
+      "engine_integration": "deferred",
+      "mode": null,
+      "evidence_ids": [],
+      "observation_mode": null
+    },
+    {
+      "case_id": "lbj.wagers.main.limits",
+      "group": "wagers",
+      "target": "main",
+      "behavior": "limits",
+      "capture": "open",
+      "specification": "open",
+      "terminal": "open",
+      "engine_integration": "deferred",
+      "mode": null,
+      "evidence_ids": [],
+      "observation_mode": null
+    },
+    {
+      "case_id": "lbj.wagers.main.insufficient-balance",
+      "group": "wagers",
+      "target": "main",
+      "behavior": "insufficient-balance",
+      "capture": "open",
+      "specification": "open",
+      "terminal": "open",
+      "engine_integration": "deferred",
+      "mode": null,
+      "evidence_ids": [],
+      "observation_mode": null
+    },
+    {
+      "case_id": "lbj.wagers.lightning-main.enablement",
+      "group": "wagers",
+      "target": "lightning-main",
+      "behavior": "enablement",
+      "capture": "open",
+      "specification": "open",
+      "terminal": "open",
+      "engine_integration": "deferred",
+      "mode": null,
+      "evidence_ids": [],
+      "observation_mode": null
+    },
+    {
+      "case_id": "lbj.wagers.lightning-main.stake-debit",
+      "group": "wagers",
+      "target": "lightning-main",
+      "behavior": "stake-debit",
+      "capture": "open",
+      "specification": "open",
+      "terminal": "open",
+      "engine_integration": "deferred",
+      "mode": null,
+      "evidence_ids": [],
+      "observation_mode": null
+    },
+    {
+      "case_id": "lbj.wagers.lightning-main.add-chip",
+      "group": "wagers",
+      "target": "lightning-main",
+      "behavior": "add-chip",
+      "capture": "open",
+      "specification": "open",
+      "terminal": "open",
+      "engine_integration": "deferred",
+      "mode": null,
+      "evidence_ids": [],
+      "observation_mode": null
+    },
+    {
+      "case_id": "lbj.wagers.lightning-main.loss",
+      "group": "wagers",
+      "target": "lightning-main",
+      "behavior": "loss",
+      "capture": "open",
+      "specification": "open",
+      "terminal": "open",
+      "engine_integration": "deferred",
+      "mode": null,
+      "evidence_ids": [],
+      "observation_mode": null
+    },
+    {
+      "case_id": "lbj.wagers.lightning-main.win",
+      "group": "wagers",
+      "target": "lightning-main",
+      "behavior": "win",
+      "capture": "open",
+      "specification": "open",
+      "terminal": "open",
+      "engine_integration": "deferred",
+      "mode": null,
+      "evidence_ids": [],
+      "observation_mode": null
+    },
+    {
+      "case_id": "lbj.wagers.lightning-main.cancel",
+      "group": "wagers",
+      "target": "lightning-main",
+      "behavior": "cancel",
+      "capture": "open",
+      "specification": "open",
+      "terminal": "open",
+      "engine_integration": "deferred",
+      "mode": null,
+      "evidence_ids": [],
+      "observation_mode": null
+    },
+    {
+      "case_id": "lbj.wagers.lightning-main.limits",
+      "group": "wagers",
+      "target": "lightning-main",
+      "behavior": "limits",
+      "capture": "open",
+      "specification": "open",
+      "terminal": "open",
+      "engine_integration": "deferred",
+      "mode": null,
+      "evidence_ids": [],
+      "observation_mode": null
+    },
+    {
+      "case_id": "lbj.wagers.lightning-main.insufficient-balance",
+      "group": "wagers",
+      "target": "lightning-main",
+      "behavior": "insufficient-balance",
+      "capture": "open",
+      "specification": "open",
+      "terminal": "open",
+      "engine_integration": "deferred",
+      "mode": null,
+      "evidence_ids": [],
+      "observation_mode": null
+    },
+    {
+      "case_id": "lbj.wagers.automatic-fee.enablement",
+      "group": "wagers",
+      "target": "automatic-fee",
+      "behavior": "enablement",
+      "capture": "verified",
+      "specification": "verified",
+      "terminal": "named-capture-fixture-test-and-packaged-slice-pass",
+      "engine_integration": "deferred",
+      "mode": "normal-demo",
+      "evidence_ids": [
+        "LBJ-NORMAL-001"
+      ],
+      "fixture_id": "ordinary-main-win-carry6-001",
+      "observation_mode": "normal-demo",
+      "terminal_state": "verified-capture-linked",
+      "native_test_links": [
+        {
+          "path": "../../tests/lightning_blackjack.rs",
+          "test": "ordinary_fee_win_receipt_reconciles_and_awards_future_six_times",
+          "fixture": "fixtures/ordinary-main-win-carry6-001.json",
+          "scope": "Recorded ordinary single-seat journey, booked costs, player/dealer public gate, settlement and carry where applicable. Exact clock/camera and other decisions remain open."
+        }
+      ],
+      "implementation_digest": "cdc56e38f8ccfd4be9f9bb9d529cda6bc9ae563056a2ca4db448f17949c7a3f0",
+      "candidate_validation": "../validation/index.json"
+    },
+    {
+      "case_id": "lbj.wagers.automatic-fee.stake-debit",
+      "group": "wagers",
+      "target": "automatic-fee",
+      "behavior": "stake-debit",
+      "capture": "verified",
+      "specification": "verified",
+      "terminal": "named-capture-fixture-test-and-packaged-slice-pass",
+      "engine_integration": "deferred",
+      "mode": "normal-demo",
+      "evidence_ids": [
+        "LBJ-NORMAL-001"
+      ],
+      "fixture_id": "ordinary-main-win-carry6-001",
+      "observation_mode": "normal-demo",
+      "terminal_state": "verified-capture-linked",
+      "native_test_links": [
+        {
+          "path": "../../tests/lightning_blackjack.rs",
+          "test": "ordinary_fee_win_receipt_reconciles_and_awards_future_six_times",
+          "fixture": "fixtures/ordinary-main-win-carry6-001.json",
+          "scope": "Recorded ordinary single-seat journey, booked costs, player/dealer public gate, settlement and carry where applicable. Exact clock/camera and other decisions remain open."
+        }
+      ],
+      "implementation_digest": "cdc56e38f8ccfd4be9f9bb9d529cda6bc9ae563056a2ca4db448f17949c7a3f0",
+      "candidate_validation": "../validation/index.json"
+    },
+    {
+      "case_id": "lbj.wagers.automatic-fee.add-chip",
+      "group": "wagers",
+      "target": "automatic-fee",
+      "behavior": "add-chip",
+      "capture": "open",
+      "specification": "open",
+      "terminal": "open",
+      "engine_integration": "deferred",
+      "mode": null,
+      "evidence_ids": [],
+      "observation_mode": null
+    },
+    {
+      "case_id": "lbj.wagers.automatic-fee.loss",
+      "group": "wagers",
+      "target": "automatic-fee",
+      "behavior": "loss",
+      "capture": "verified",
+      "specification": "verified",
+      "terminal": "named-capture-fixture-test-and-packaged-slice-pass",
+      "engine_integration": "deferred",
+      "mode": "normal-demo",
+      "evidence_ids": [
+        "LBJ-NORMAL-001"
+      ],
+      "fixture_id": "ordinary-main-win-carry6-001",
+      "observation_mode": "normal-demo",
+      "terminal_state": "verified-capture-linked",
+      "native_test_links": [
+        {
+          "path": "../../tests/lightning_blackjack.rs",
+          "test": "ordinary_fee_win_receipt_reconciles_and_awards_future_six_times",
+          "fixture": "fixtures/ordinary-main-win-carry6-001.json",
+          "scope": "Recorded ordinary single-seat journey, booked costs, player/dealer public gate, settlement and carry where applicable. Exact clock/camera and other decisions remain open."
+        }
+      ],
+      "implementation_digest": "cdc56e38f8ccfd4be9f9bb9d529cda6bc9ae563056a2ca4db448f17949c7a3f0",
+      "candidate_validation": "../validation/index.json"
+    },
+    {
+      "case_id": "lbj.wagers.automatic-fee.win",
+      "group": "wagers",
+      "target": "automatic-fee",
+      "behavior": "win",
+      "capture": "open",
+      "specification": "open",
+      "terminal": "open",
+      "engine_integration": "deferred",
+      "mode": null,
+      "evidence_ids": [],
+      "observation_mode": null
+    },
+    {
+      "case_id": "lbj.wagers.automatic-fee.cancel",
+      "group": "wagers",
+      "target": "automatic-fee",
+      "behavior": "cancel",
+      "capture": "open",
+      "specification": "open",
+      "terminal": "open",
+      "engine_integration": "deferred",
+      "mode": null,
+      "evidence_ids": [],
+      "observation_mode": null
+    },
+    {
+      "case_id": "lbj.wagers.automatic-fee.limits",
+      "group": "wagers",
+      "target": "automatic-fee",
+      "behavior": "limits",
+      "capture": "open",
+      "specification": "open",
+      "terminal": "open",
+      "engine_integration": "deferred",
+      "mode": null,
+      "evidence_ids": [],
+      "observation_mode": null
+    },
+    {
+      "case_id": "lbj.wagers.automatic-fee.insufficient-balance",
+      "group": "wagers",
+      "target": "automatic-fee",
+      "behavior": "insufficient-balance",
+      "capture": "open",
+      "specification": "open",
+      "terminal": "open",
+      "engine_integration": "deferred",
+      "mode": null,
+      "evidence_ids": [],
+      "observation_mode": null
+    },
+    {
+      "case_id": "lbj.decisions.hand.stand",
+      "group": "decisions",
+      "target": "hand",
+      "behavior": "stand",
+      "capture": "verified",
+      "specification": "verified",
+      "terminal": "named-capture-fixture-test-and-packaged-slice-pass",
+      "engine_integration": "deferred",
+      "mode": "normal-demo",
+      "evidence_ids": [
+        "LBJ-NORMAL-001"
+      ],
+      "fixture_id": "ordinary-main-win-carry6-001",
+      "observation_mode": "normal-demo",
+      "terminal_state": "verified-capture-linked",
+      "native_test_links": [
+        {
+          "path": "../../tests/lightning_blackjack.rs",
+          "test": "ordinary_fee_win_receipt_reconciles_and_awards_future_six_times",
+          "fixture": "fixtures/ordinary-main-win-carry6-001.json",
+          "scope": "Recorded ordinary single-seat journey, booked costs, player/dealer public gate, settlement and carry where applicable. Exact clock/camera and other decisions remain open."
+        }
+      ],
+      "implementation_digest": "cdc56e38f8ccfd4be9f9bb9d529cda6bc9ae563056a2ca4db448f17949c7a3f0",
+      "candidate_validation": "../validation/index.json"
+    },
+    {
+      "case_id": "lbj.decisions.hand.hit-safe",
+      "group": "decisions",
+      "target": "hand",
+      "behavior": "hit-safe",
+      "capture": "open",
+      "specification": "open",
+      "terminal": "open",
+      "engine_integration": "deferred",
+      "mode": null,
+      "evidence_ids": [],
+      "observation_mode": null
+    },
+    {
+      "case_id": "lbj.decisions.hand.hit-21",
+      "group": "decisions",
+      "target": "hand",
+      "behavior": "hit-21",
+      "capture": "open",
+      "specification": "open",
+      "terminal": "open",
+      "engine_integration": "deferred",
+      "mode": null,
+      "evidence_ids": [],
+      "observation_mode": null
+    },
+    {
+      "case_id": "lbj.decisions.hand.hit-bust",
+      "group": "decisions",
+      "target": "hand",
+      "behavior": "hit-bust",
+      "capture": "open",
+      "specification": "open",
+      "terminal": "open",
+      "engine_integration": "deferred",
+      "mode": null,
+      "evidence_ids": [],
+      "observation_mode": null
+    },
+    {
+      "case_id": "lbj.decisions.hand.double",
+      "group": "decisions",
+      "target": "hand",
+      "behavior": "double",
+      "capture": "open",
+      "specification": "open",
+      "terminal": "open",
+      "engine_integration": "deferred",
+      "mode": null,
+      "evidence_ids": [],
+      "observation_mode": null,
+      "attempt_evidence": "../validation/catalog-comparison/lightning-blackjack-new-build-discovery.json",
+      "next_evidence": "Resolve source/driver canvas reservation on2c10175d; obtain exact accepted Main/Fee + Double + settlement/wallet/control chain; do not inherit b946f860 receipts."
+    },
+    {
+      "case_id": "lbj.decisions.hand.split",
+      "group": "decisions",
+      "target": "hand",
+      "behavior": "split",
+      "capture": "open",
+      "specification": "open",
+      "terminal": "open",
+      "engine_integration": "deferred",
+      "mode": null,
+      "evidence_ids": [],
+      "observation_mode": null
+    },
+    {
+      "case_id": "lbj.decisions.hand.split-aces",
+      "group": "decisions",
+      "target": "hand",
+      "behavior": "split-aces",
+      "capture": "open",
+      "specification": "open",
+      "terminal": "open",
+      "engine_integration": "deferred",
+      "mode": null,
+      "evidence_ids": [],
+      "observation_mode": null
+    },
+    {
+      "case_id": "lbj.decisions.hand.resplit",
+      "group": "decisions",
+      "target": "hand",
+      "behavior": "resplit",
+      "capture": "open",
+      "specification": "open",
+      "terminal": "open",
+      "engine_integration": "deferred",
+      "mode": null,
+      "evidence_ids": [],
+      "observation_mode": null
+    },
+    {
+      "case_id": "lbj.decisions.hand.split-limit",
+      "group": "decisions",
+      "target": "hand",
+      "behavior": "split-limit",
+      "capture": "open",
+      "specification": "open",
+      "terminal": "open",
+      "engine_integration": "deferred",
+      "mode": null,
+      "evidence_ids": [],
+      "observation_mode": null
+    },
+    {
+      "case_id": "lbj.decisions.hand.insurance-decline",
+      "group": "decisions",
+      "target": "hand",
+      "behavior": "insurance-decline",
+      "capture": "open",
+      "specification": "open",
+      "terminal": "open",
+      "engine_integration": "deferred",
+      "mode": null,
+      "evidence_ids": [],
+      "observation_mode": null
+    },
+    {
+      "case_id": "lbj.decisions.hand.insurance-win",
+      "group": "decisions",
+      "target": "hand",
+      "behavior": "insurance-win",
+      "capture": "open",
+      "specification": "open",
+      "terminal": "open",
+      "engine_integration": "deferred",
+      "mode": null,
+      "evidence_ids": [],
+      "observation_mode": null
+    },
+    {
+      "case_id": "lbj.decisions.hand.insurance-loss",
+      "group": "decisions",
+      "target": "hand",
+      "behavior": "insurance-loss",
+      "capture": "open",
+      "specification": "open",
+      "terminal": "open",
+      "engine_integration": "deferred",
+      "mode": null,
+      "evidence_ids": [],
+      "observation_mode": null
+    },
+    {
+      "case_id": "lbj.decisions.hand.even-money",
+      "group": "decisions",
+      "target": "hand",
+      "behavior": "even-money",
+      "capture": "open",
+      "specification": "open",
+      "terminal": "open",
+      "engine_integration": "deferred",
+      "mode": null,
+      "evidence_ids": [],
+      "observation_mode": null
+    },
+    {
+      "case_id": "lbj.decisions.hand.surrender-discovery",
+      "group": "decisions",
+      "target": "hand",
+      "behavior": "surrender-discovery",
+      "capture": "open",
+      "specification": "open",
+      "terminal": "open",
+      "engine_integration": "deferred",
+      "mode": null,
+      "evidence_ids": [],
+      "observation_mode": null
+    },
+    {
+      "case_id": "lbj.decisions.hand.cashout-discovery",
+      "group": "decisions",
+      "target": "hand",
+      "behavior": "cashout-discovery",
+      "capture": "open",
+      "specification": "open",
+      "terminal": "open",
+      "engine_integration": "deferred",
+      "mode": null,
+      "evidence_ids": [],
+      "observation_mode": null
+    },
+    {
+      "case_id": "lbj.decisions.hand.dealer-natural",
+      "group": "decisions",
+      "target": "hand",
+      "behavior": "dealer-natural",
+      "capture": "open",
+      "specification": "open",
+      "terminal": "open",
+      "engine_integration": "deferred",
+      "mode": null,
+      "evidence_ids": [],
+      "observation_mode": null
+    },
+    {
+      "case_id": "lbj.decisions.hand.player-natural",
+      "group": "decisions",
+      "target": "hand",
+      "behavior": "player-natural",
+      "capture": "open",
+      "specification": "open",
+      "terminal": "open",
+      "engine_integration": "deferred",
+      "mode": null,
+      "evidence_ids": [],
+      "observation_mode": null
+    },
+    {
+      "case_id": "lbj.decisions.hand.dealer-soft17",
+      "group": "decisions",
+      "target": "hand",
+      "behavior": "dealer-soft17",
+      "capture": "open",
+      "specification": "open",
+      "terminal": "open",
+      "engine_integration": "deferred",
+      "mode": null,
+      "evidence_ids": [],
+      "observation_mode": null
+    },
+    {
+      "case_id": "lbj.decisions.hand.dealer-draw",
+      "group": "decisions",
+      "target": "hand",
+      "behavior": "dealer-draw",
+      "capture": "verified",
+      "specification": "verified",
+      "terminal": "named-capture-fixture-test-and-packaged-slice-pass",
+      "engine_integration": "deferred",
+      "mode": "normal-demo",
+      "evidence_ids": [
+        "LBJ-NORMAL-001"
+      ],
+      "fixture_id": "ordinary-main-win-carry6-001",
+      "observation_mode": "normal-demo",
+      "terminal_state": "verified-capture-linked",
+      "native_test_links": [
+        {
+          "path": "../../tests/lightning_blackjack.rs",
+          "test": "ordinary_fee_win_receipt_reconciles_and_awards_future_six_times",
+          "fixture": "fixtures/ordinary-main-win-carry6-001.json",
+          "scope": "Recorded ordinary single-seat journey, booked costs, player/dealer public gate, settlement and carry where applicable. Exact clock/camera and other decisions remain open."
+        }
+      ],
+      "implementation_digest": "cdc56e38f8ccfd4be9f9bb9d529cda6bc9ae563056a2ca4db448f17949c7a3f0",
+      "candidate_validation": "../validation/index.json"
+    },
+    {
+      "case_id": "lbj.decisions.hand.push",
+      "group": "decisions",
+      "target": "hand",
+      "behavior": "push",
+      "capture": "open",
+      "specification": "open",
+      "terminal": "open",
+      "engine_integration": "deferred",
+      "mode": null,
+      "evidence_ids": [],
+      "observation_mode": null
+    },
+    {
+      "case_id": "lbj.decisions.hand.decision-timeout",
+      "group": "decisions",
+      "target": "hand",
+      "behavior": "decision-timeout",
+      "capture": "open",
+      "specification": "open",
+      "terminal": "open",
+      "engine_integration": "deferred",
+      "mode": null,
+      "evidence_ids": [],
+      "observation_mode": null
+    },
+    {
+      "case_id": "lbj.lightning.carry.quote-arrival",
+      "group": "lightning",
+      "target": "carry",
+      "behavior": "quote-arrival",
+      "capture": "open",
+      "specification": "open",
+      "terminal": "open",
+      "engine_integration": "deferred",
+      "mode": null,
+      "evidence_ids": [],
+      "observation_mode": null
+    },
+    {
+      "case_id": "lbj.lightning.carry.score17",
+      "group": "lightning",
+      "target": "carry",
+      "behavior": "score17",
+      "capture": "verified",
+      "specification": "verified",
+      "terminal": "fixture-bound-keyboard-and-rendered-checks; exact packaged admission separately bound",
+      "engine_integration": "deferred",
+      "mode": "normal-demo",
+      "evidence_ids": [
+        "LBJ-PARTIAL-LOSS-001"
+      ],
+      "observation_mode": "normal-demo",
+      "source_sha256": "a626d25059f3adc0014f4128297db2a04729790d6c104541901df4a28f70f594",
+      "capture_evidence": "../validation/catalog-comparison/lightning-partial-followup.json",
+      "fixture_id": "ordinary-earned-two-mixed-loss-journey-001",
+      "terminal_state": "verified-capture-linked",
+      "native_test_links": [
+        {
+          "path": "../../tests/lightning_blackjack.rs",
+          "test": "ordinary_two_round_keyboard_journey_earns_carry_then_separates_each_chip_and_loss",
+          "fixture": "fixtures/ordinary-earned-two-mixed-loss-journey-001.json",
+          "scope": "Two ordinary Stand hands in one keyboard session; earned2x/$1 limit, two independently checked$1 debits, distinct qualified/ordinary chip regions, consumed-vs-next carry, loss credit/restored controls. Both sizes and normal/reduced. Local rebet/undo is a separate synthetic follow-on."
+        }
+      ],
+      "terminal_public_projection": "public-projections.json#ordinary-earned-two-mixed-loss-journey-001",
+      "requirement_scope": "One soft17 win earns2x with100c eligibility; following200c principal comprises100c ordinary +100c qualified with200c fee, then zero gross/negative400c net. No mixed positive/natural/push allocation closure.",
+      "next_evidence": "Independently capture mixed win/natural/push, fractional amounts, split/double, source rebet/reload and motion cadence",
+      "implementation_digest": "cdc56e38f8ccfd4be9f9bb9d529cda6bc9ae563056a2ca4db448f17949c7a3f0",
+      "candidate_validation": "../validation/index.json"
+    },
+    {
+      "case_id": "lbj.lightning.carry.score18",
+      "group": "lightning",
+      "target": "carry",
+      "behavior": "score18",
+      "capture": "open",
+      "specification": "open",
+      "terminal": "open",
+      "engine_integration": "deferred",
+      "mode": null,
+      "evidence_ids": [],
+      "observation_mode": null
+    },
+    {
+      "case_id": "lbj.lightning.carry.score19",
+      "group": "lightning",
+      "target": "carry",
+      "behavior": "score19",
+      "capture": "open",
+      "specification": "open",
+      "terminal": "open",
+      "engine_integration": "deferred",
+      "mode": null,
+      "evidence_ids": [],
+      "observation_mode": null
+    },
+    {
+      "case_id": "lbj.lightning.carry.score20",
+      "group": "lightning",
+      "target": "carry",
+      "behavior": "score20",
+      "capture": "verified",
+      "specification": "verified",
+      "terminal": "named-capture-fixture-test-and-packaged-slice-pass",
+      "engine_integration": "deferred",
+      "mode": "normal-demo",
+      "evidence_ids": [
+        "LBJ-NORMAL-001"
+      ],
+      "fixture_id": "ordinary-main-win-carry6-001",
+      "observation_mode": "normal-demo",
+      "terminal_state": "verified-capture-linked",
+      "native_test_links": [
+        {
+          "path": "../../tests/lightning_blackjack.rs",
+          "test": "ordinary_fee_win_receipt_reconciles_and_awards_future_six_times",
+          "fixture": "fixtures/ordinary-main-win-carry6-001.json",
+          "scope": "Recorded ordinary single-seat journey, booked costs, player/dealer public gate, settlement and carry where applicable. Exact clock/camera and other decisions remain open."
+        }
+      ],
+      "implementation_digest": "cdc56e38f8ccfd4be9f9bb9d529cda6bc9ae563056a2ca4db448f17949c7a3f0",
+      "candidate_validation": "../validation/index.json"
+    },
+    {
+      "case_id": "lbj.lightning.carry.score21",
+      "group": "lightning",
+      "target": "carry",
+      "behavior": "score21",
+      "capture": "open",
+      "specification": "open",
+      "terminal": "open",
+      "engine_integration": "deferred",
+      "mode": null,
+      "evidence_ids": [],
+      "observation_mode": null
+    },
+    {
+      "case_id": "lbj.lightning.carry.natural-quote",
+      "group": "lightning",
+      "target": "carry",
+      "behavior": "natural-quote",
+      "capture": "open",
+      "specification": "open",
+      "terminal": "open",
+      "engine_integration": "deferred",
+      "mode": null,
+      "evidence_ids": [],
+      "observation_mode": null
+    },
+    {
+      "case_id": "lbj.lightning.carry.loss-reset",
+      "group": "lightning",
+      "target": "carry",
+      "behavior": "loss-reset",
+      "capture": "verified",
+      "specification": "verified",
+      "terminal": "fixture-bound-keyboard-and-rendered-checks; exact packaged admission separately bound",
+      "engine_integration": "deferred",
+      "mode": "normal-demo",
+      "evidence_ids": [
+        "LBJ-PARTIAL-LOSS-001"
+      ],
+      "observation_mode": "normal-demo",
+      "source_sha256": "a626d25059f3adc0014f4128297db2a04729790d6c104541901df4a28f70f594",
+      "capture_evidence": "../validation/catalog-comparison/lightning-partial-followup.json",
+      "fixture_id": "ordinary-earned-two-mixed-loss-journey-001",
+      "terminal_state": "verified-capture-linked",
+      "native_test_links": [
+        {
+          "path": "../../tests/lightning_blackjack.rs",
+          "test": "ordinary_two_round_keyboard_journey_earns_carry_then_separates_each_chip_and_loss",
+          "fixture": "fixtures/ordinary-earned-two-mixed-loss-journey-001.json",
+          "scope": "Two ordinary Stand hands in one keyboard session; earned2x/$1 limit, two independently checked$1 debits, distinct qualified/ordinary chip regions, consumed-vs-next carry, loss credit/restored controls. Both sizes and normal/reduced. Local rebet/undo is a separate synthetic follow-on."
+        }
+      ],
+      "terminal_public_projection": "public-projections.json#ordinary-earned-two-mixed-loss-journey-001",
+      "requirement_scope": "One soft17 win earns2x with100c eligibility; following200c principal comprises100c ordinary +100c qualified with200c fee, then zero gross/negative400c net. No mixed positive/natural/push allocation closure.",
+      "next_evidence": "Independently capture mixed win/natural/push, fractional amounts, split/double, source rebet/reload and motion cadence",
+      "implementation_digest": "cdc56e38f8ccfd4be9f9bb9d529cda6bc9ae563056a2ca4db448f17949c7a3f0",
+      "candidate_validation": "../validation/index.json"
+    },
+    {
+      "case_id": "lbj.lightning.carry.push-retention",
+      "group": "lightning",
+      "target": "carry",
+      "behavior": "push-retention",
+      "capture": "open",
+      "specification": "open",
+      "terminal": "open",
+      "engine_integration": "deferred",
+      "mode": null,
+      "evidence_ids": [],
+      "observation_mode": null
+    },
+    {
+      "case_id": "lbj.lightning.carry.stake-below-limit",
+      "group": "lightning",
+      "target": "carry",
+      "behavior": "stake-below-limit",
+      "capture": "open",
+      "specification": "open",
+      "terminal": "open",
+      "engine_integration": "deferred",
+      "mode": null,
+      "evidence_ids": [],
+      "observation_mode": null
+    },
+    {
+      "case_id": "lbj.lightning.carry.stake-at-limit",
+      "group": "lightning",
+      "target": "carry",
+      "behavior": "stake-at-limit",
+      "capture": "open",
+      "specification": "open",
+      "terminal": "open",
+      "engine_integration": "deferred",
+      "mode": null,
+      "evidence_ids": [],
+      "observation_mode": null
+    },
+    {
+      "case_id": "lbj.lightning.carry.stake-above-limit",
+      "group": "lightning",
+      "target": "carry",
+      "behavior": "stake-above-limit",
+      "capture": "verified",
+      "specification": "verified",
+      "terminal": "fixture-bound-keyboard-and-rendered-checks; exact packaged admission separately bound",
+      "engine_integration": "deferred",
+      "mode": "normal-demo",
+      "evidence_ids": [
+        "LBJ-PARTIAL-LOSS-001"
+      ],
+      "observation_mode": "normal-demo",
+      "source_sha256": "a626d25059f3adc0014f4128297db2a04729790d6c104541901df4a28f70f594",
+      "capture_evidence": "../validation/catalog-comparison/lightning-partial-followup.json",
+      "fixture_id": "ordinary-earned-two-mixed-loss-journey-001",
+      "terminal_state": "verified-capture-linked",
+      "native_test_links": [
+        {
+          "path": "../../tests/lightning_blackjack.rs",
+          "test": "ordinary_two_round_keyboard_journey_earns_carry_then_separates_each_chip_and_loss",
+          "fixture": "fixtures/ordinary-earned-two-mixed-loss-journey-001.json",
+          "scope": "Two ordinary Stand hands in one keyboard session; earned2x/$1 limit, two independently checked$1 debits, distinct qualified/ordinary chip regions, consumed-vs-next carry, loss credit/restored controls. Both sizes and normal/reduced. Local rebet/undo is a separate synthetic follow-on."
+        }
+      ],
+      "terminal_public_projection": "public-projections.json#ordinary-earned-two-mixed-loss-journey-001",
+      "requirement_scope": "One soft17 win earns2x with100c eligibility; following200c principal comprises100c ordinary +100c qualified with200c fee, then zero gross/negative400c net. No mixed positive/natural/push allocation closure.",
+      "next_evidence": "Independently capture mixed win/natural/push, fractional amounts, split/double, source rebet/reload and motion cadence",
+      "implementation_digest": "cdc56e38f8ccfd4be9f9bb9d529cda6bc9ae563056a2ca4db448f17949c7a3f0",
+      "candidate_validation": "../validation/index.json"
+    },
+    {
+      "case_id": "lbj.lightning.carry.mixed-main-and-lightning",
+      "group": "lightning",
+      "target": "carry",
+      "behavior": "mixed-main-and-lightning",
+      "capture": "verified",
+      "specification": "verified",
+      "terminal": "fixture-bound-keyboard-and-rendered-checks; exact packaged admission separately bound",
+      "engine_integration": "deferred",
+      "mode": "normal-demo",
+      "evidence_ids": [
+        "LBJ-PARTIAL-LOSS-001"
+      ],
+      "observation_mode": "normal-demo",
+      "source_sha256": "a626d25059f3adc0014f4128297db2a04729790d6c104541901df4a28f70f594",
+      "capture_evidence": "../validation/catalog-comparison/lightning-partial-followup.json",
+      "fixture_id": "ordinary-earned-two-mixed-loss-journey-001",
+      "terminal_state": "verified-capture-linked",
+      "native_test_links": [
+        {
+          "path": "../../tests/lightning_blackjack.rs",
+          "test": "ordinary_two_round_keyboard_journey_earns_carry_then_separates_each_chip_and_loss",
+          "fixture": "fixtures/ordinary-earned-two-mixed-loss-journey-001.json",
+          "scope": "Two ordinary Stand hands in one keyboard session; earned2x/$1 limit, two independently checked$1 debits, distinct qualified/ordinary chip regions, consumed-vs-next carry, loss credit/restored controls. Both sizes and normal/reduced. Local rebet/undo is a separate synthetic follow-on."
+        }
+      ],
+      "terminal_public_projection": "public-projections.json#ordinary-earned-two-mixed-loss-journey-001",
+      "requirement_scope": "One soft17 win earns2x with100c eligibility; following200c principal comprises100c ordinary +100c qualified with200c fee, then zero gross/negative400c net. No mixed positive/natural/push allocation closure.",
+      "next_evidence": "Independently capture mixed win/natural/push, fractional amounts, split/double, source rebet/reload and motion cadence",
+      "implementation_digest": "cdc56e38f8ccfd4be9f9bb9d529cda6bc9ae563056a2ca4db448f17949c7a3f0",
+      "candidate_validation": "../validation/index.json"
+    },
+    {
+      "case_id": "lbj.lightning.carry.mixed-split",
+      "group": "lightning",
+      "target": "carry",
+      "behavior": "mixed-split",
+      "capture": "open",
+      "specification": "open",
+      "terminal": "open",
+      "engine_integration": "deferred",
+      "mode": null,
+      "evidence_ids": [],
+      "observation_mode": null
+    },
+    {
+      "case_id": "lbj.lightning.carry.mixed-double",
+      "group": "lightning",
+      "target": "carry",
+      "behavior": "mixed-double",
+      "capture": "open",
+      "specification": "open",
+      "terminal": "open",
+      "engine_integration": "deferred",
+      "mode": null,
+      "evidence_ids": [],
+      "observation_mode": null
+    },
+    {
+      "case_id": "lbj.lightning.carry.multiplied-win",
+      "group": "lightning",
+      "target": "carry",
+      "behavior": "multiplied-win",
+      "capture": "open",
+      "specification": "open",
+      "terminal": "open",
+      "engine_integration": "deferred",
+      "mode": null,
+      "evidence_ids": [],
+      "observation_mode": null
+    },
+    {
+      "case_id": "lbj.lightning.carry.multiplied-natural",
+      "group": "lightning",
+      "target": "carry",
+      "behavior": "multiplied-natural",
+      "capture": "open",
+      "specification": "open",
+      "terminal": "open",
+      "engine_integration": "deferred",
+      "mode": null,
+      "evidence_ids": [],
+      "observation_mode": null
+    },
+    {
+      "case_id": "lbj.lightning.carry.multiplied-loss",
+      "group": "lightning",
+      "target": "carry",
+      "behavior": "multiplied-loss",
+      "capture": "verified",
+      "specification": "verified",
+      "terminal": "fixture-bound-keyboard-and-rendered-checks; exact packaged admission separately bound",
+      "engine_integration": "deferred",
+      "mode": "normal-demo",
+      "evidence_ids": [
+        "LBJ-PARTIAL-LOSS-001"
+      ],
+      "observation_mode": "normal-demo",
+      "source_sha256": "a626d25059f3adc0014f4128297db2a04729790d6c104541901df4a28f70f594",
+      "capture_evidence": "../validation/catalog-comparison/lightning-partial-followup.json",
+      "fixture_id": "ordinary-earned-two-mixed-loss-journey-001",
+      "terminal_state": "verified-capture-linked",
+      "native_test_links": [
+        {
+          "path": "../../tests/lightning_blackjack.rs",
+          "test": "ordinary_two_round_keyboard_journey_earns_carry_then_separates_each_chip_and_loss",
+          "fixture": "fixtures/ordinary-earned-two-mixed-loss-journey-001.json",
+          "scope": "Two ordinary Stand hands in one keyboard session; earned2x/$1 limit, two independently checked$1 debits, distinct qualified/ordinary chip regions, consumed-vs-next carry, loss credit/restored controls. Both sizes and normal/reduced. Local rebet/undo is a separate synthetic follow-on."
+        }
+      ],
+      "terminal_public_projection": "public-projections.json#ordinary-earned-two-mixed-loss-journey-001",
+      "requirement_scope": "One soft17 win earns2x with100c eligibility; following200c principal comprises100c ordinary +100c qualified with200c fee, then zero gross/negative400c net. No mixed positive/natural/push allocation closure.",
+      "next_evidence": "Independently capture mixed win/natural/push, fractional amounts, split/double, source rebet/reload and motion cadence",
+      "implementation_digest": "cdc56e38f8ccfd4be9f9bb9d529cda6bc9ae563056a2ca4db448f17949c7a3f0",
+      "candidate_validation": "../validation/index.json"
+    },
+    {
+      "case_id": "lbj.lightning.carry.next-limit",
+      "group": "lightning",
+      "target": "carry",
+      "behavior": "next-limit",
+      "capture": "verified",
+      "specification": "verified",
+      "terminal": "named-capture-fixture-test-and-packaged-slice-pass",
+      "engine_integration": "deferred",
+      "mode": "normal-demo",
+      "evidence_ids": [
+        "LBJ-NORMAL-001"
+      ],
+      "fixture_id": "ordinary-main-win-carry6-001",
+      "observation_mode": "normal-demo",
+      "terminal_state": "verified-capture-linked",
+      "native_test_links": [
+        {
+          "path": "../../tests/lightning_blackjack.rs",
+          "test": "ordinary_fee_win_receipt_reconciles_and_awards_future_six_times",
+          "fixture": "fixtures/ordinary-main-win-carry6-001.json",
+          "scope": "Recorded ordinary single-seat journey, booked costs, player/dealer public gate, settlement and carry where applicable. Exact clock/camera and other decisions remain open."
+        }
+      ],
+      "implementation_digest": "cdc56e38f8ccfd4be9f9bb9d529cda6bc9ae563056a2ca4db448f17949c7a3f0",
+      "candidate_validation": "../validation/index.json"
+    },
+    {
+      "case_id": "lbj.lightning.carry.cancel-rebet",
+      "group": "lightning",
+      "target": "carry",
+      "behavior": "cancel-rebet",
+      "capture": "open",
+      "specification": "open",
+      "terminal": "open",
+      "engine_integration": "deferred",
+      "mode": null,
+      "evidence_ids": [],
+      "observation_mode": null
+    },
+    {
+      "case_id": "lbj.lightning.carry.reload-persistence",
+      "group": "lightning",
+      "target": "carry",
+      "behavior": "reload-persistence",
+      "capture": "open",
+      "specification": "open",
+      "terminal": "open",
+      "engine_integration": "deferred",
+      "mode": null,
+      "evidence_ids": [],
+      "observation_mode": null
+    },
+    {
+      "case_id": "lbj.lightning.carry.quote-generation-distribution",
+      "group": "lightning",
+      "target": "carry",
+      "behavior": "quote-generation-distribution",
+      "capture": "open",
+      "specification": "open",
+      "terminal": "open",
+      "engine_integration": "deferred",
+      "mode": null,
+      "evidence_ids": [],
+      "observation_mode": null
+    },
+    {
+      "case_id": "lbj.lightning.carry.winning-strike-motion",
+      "group": "lightning",
+      "target": "carry",
+      "behavior": "winning-strike-motion",
+      "capture": "open",
+      "specification": "open",
+      "terminal": "open",
+      "engine_integration": "deferred",
+      "mode": null,
+      "evidence_ids": [],
+      "observation_mode": null
+    },
+    {
+      "case_id": "lbj.lightning.carry.selected-tombstone-motion",
+      "group": "lightning",
+      "target": "carry",
+      "behavior": "selected-tombstone-motion",
+      "capture": "open",
+      "specification": "open",
+      "terminal": "open",
+      "engine_integration": "deferred",
+      "mode": null,
+      "evidence_ids": [],
+      "observation_mode": null
+    },
+    {
+      "case_id": "lbj.controls.table.six-chips",
+      "group": "controls",
+      "target": "table",
+      "behavior": "six-chips",
+      "capture": "open",
+      "specification": "open",
+      "terminal": "open",
+      "engine_integration": "deferred",
+      "mode": null,
+      "evidence_ids": [],
+      "observation_mode": null
+    },
+    {
+      "case_id": "lbj.controls.table.chip-enabled-states",
+      "group": "controls",
+      "target": "table",
+      "behavior": "chip-enabled-states",
+      "capture": "open",
+      "specification": "open",
+      "terminal": "open",
+      "engine_integration": "deferred",
+      "mode": null,
+      "evidence_ids": [],
+      "observation_mode": null
+    },
+    {
+      "case_id": "lbj.controls.table.undo",
+      "group": "controls",
+      "target": "table",
+      "behavior": "undo",
+      "capture": "open",
+      "specification": "open",
+      "terminal": "open",
+      "engine_integration": "deferred",
+      "mode": null,
+      "evidence_ids": [],
+      "observation_mode": null
+    },
+    {
+      "case_id": "lbj.controls.table.clear",
+      "group": "controls",
+      "target": "table",
+      "behavior": "clear",
+      "capture": "open",
+      "specification": "open",
+      "terminal": "open",
+      "engine_integration": "deferred",
+      "mode": null,
+      "evidence_ids": [],
+      "observation_mode": null
+    },
+    {
+      "case_id": "lbj.controls.table.double-book",
+      "group": "controls",
+      "target": "table",
+      "behavior": "double-book",
+      "capture": "open",
+      "specification": "open",
+      "terminal": "open",
+      "engine_integration": "deferred",
+      "mode": null,
+      "evidence_ids": [],
+      "observation_mode": null
+    },
+    {
+      "case_id": "lbj.controls.table.repeat",
+      "group": "controls",
+      "target": "table",
+      "behavior": "repeat",
+      "capture": "open",
+      "specification": "open",
+      "terminal": "open",
+      "engine_integration": "deferred",
+      "mode": null,
+      "evidence_ids": [],
+      "observation_mode": null
+    },
+    {
+      "case_id": "lbj.controls.table.repeat-insufficient",
+      "group": "controls",
+      "target": "table",
+      "behavior": "repeat-insufficient",
+      "capture": "open",
+      "specification": "open",
+      "terminal": "open",
+      "engine_integration": "deferred",
+      "mode": null,
+      "evidence_ids": [],
+      "observation_mode": null
+    },
+    {
+      "case_id": "lbj.controls.table.deal-lock",
+      "group": "controls",
+      "target": "table",
+      "behavior": "deal-lock",
+      "capture": "open",
+      "specification": "open",
+      "terminal": "open",
+      "engine_integration": "deferred",
+      "mode": null,
+      "evidence_ids": [],
+      "observation_mode": null
+    },
+    {
+      "case_id": "lbj.controls.table.normal-reveal",
+      "group": "controls",
+      "target": "table",
+      "behavior": "normal-reveal",
+      "capture": "open",
+      "specification": "open",
+      "terminal": "open",
+      "engine_integration": "deferred",
+      "mode": null,
+      "evidence_ids": [],
+      "observation_mode": null
+    },
+    {
+      "case_id": "lbj.controls.table.reduced-parity",
+      "group": "controls",
+      "target": "table",
+      "behavior": "reduced-parity",
+      "capture": "open",
+      "specification": "open",
+      "terminal": "open",
+      "engine_integration": "deferred",
+      "mode": null,
+      "evidence_ids": [],
+      "observation_mode": null
+    },
+    {
+      "case_id": "lbj.controls.table.hole-privacy",
+      "group": "controls",
+      "target": "table",
+      "behavior": "hole-privacy",
+      "capture": "open",
+      "specification": "open",
+      "terminal": "open",
+      "engine_integration": "deferred",
+      "mode": null,
+      "evidence_ids": [],
+      "observation_mode": null
+    },
+    {
+      "case_id": "lbj.controls.table.resize",
+      "group": "controls",
+      "target": "table",
+      "behavior": "resize",
+      "capture": "open",
+      "specification": "open",
+      "terminal": "open",
+      "engine_integration": "deferred",
+      "mode": null,
+      "evidence_ids": [],
+      "observation_mode": null
+    },
+    {
+      "case_id": "lbj.controls.table.keyboard-b",
+      "group": "controls",
+      "target": "table",
+      "behavior": "keyboard-b",
+      "capture": "open",
+      "specification": "open",
+      "terminal": "open",
+      "engine_integration": "deferred",
+      "mode": null,
+      "evidence_ids": [],
+      "observation_mode": null
+    },
+    {
+      "case_id": "lbj.controls.table.keyboard-i",
+      "group": "controls",
+      "target": "table",
+      "behavior": "keyboard-i",
+      "capture": "open",
+      "specification": "open",
+      "terminal": "open",
+      "engine_integration": "deferred",
+      "mode": null,
+      "evidence_ids": [],
+      "observation_mode": null
+    },
+    {
+      "case_id": "lbj.controls.table.selector-session",
+      "group": "controls",
+      "target": "table",
+      "behavior": "selector-session",
+      "capture": "open",
+      "specification": "open",
+      "terminal": "open",
+      "engine_integration": "deferred",
+      "mode": null,
+      "evidence_ids": [],
+      "observation_mode": null
+    },
+    {
+      "case_id": "lbj.controls.table.theme",
+      "group": "controls",
+      "target": "table",
+      "behavior": "theme",
+      "capture": "open",
+      "specification": "open",
+      "terminal": "open",
+      "engine_integration": "deferred",
+      "mode": null,
+      "evidence_ids": [],
+      "observation_mode": null
+    },
+    {
+      "case_id": "lbj.controls.table.help",
+      "group": "controls",
+      "target": "table",
+      "behavior": "help",
+      "capture": "open",
+      "specification": "open",
+      "terminal": "open",
+      "engine_integration": "deferred",
+      "mode": null,
+      "evidence_ids": [],
+      "observation_mode": null
+    },
+    {
+      "case_id": "lbj.controls.table.history",
+      "group": "controls",
+      "target": "table",
+      "behavior": "history",
+      "capture": "open",
+      "specification": "open",
+      "terminal": "open",
+      "engine_integration": "deferred",
+      "mode": null,
+      "evidence_ids": [],
+      "observation_mode": null
+    },
+    {
+      "case_id": "lbj.controls.table.sound",
+      "group": "controls",
+      "target": "table",
+      "behavior": "sound",
+      "capture": "open",
+      "specification": "open",
+      "terminal": "open",
+      "engine_integration": "deferred",
+      "mode": null,
+      "evidence_ids": [],
+      "observation_mode": null
+    },
+    {
+      "case_id": "lbj.controls.table.settings",
+      "group": "controls",
+      "target": "table",
+      "behavior": "settings",
+      "capture": "open",
+      "specification": "open",
+      "terminal": "open",
+      "engine_integration": "deferred",
+      "mode": null,
+      "evidence_ids": [],
+      "observation_mode": null
+    },
+    {
+      "case_id": "lbj.journeys.user.entry-age-launch",
+      "group": "journeys",
+      "target": "user",
+      "behavior": "entry-age-launch",
+      "capture": "open",
+      "specification": "open",
+      "terminal": "open",
+      "engine_integration": "deferred",
+      "mode": null,
+      "evidence_ids": [],
+      "observation_mode": null
+    },
+    {
+      "case_id": "lbj.journeys.user.main-fee-stand-win",
+      "group": "journeys",
+      "target": "user",
+      "behavior": "main-fee-stand-win",
+      "capture": "verified",
+      "specification": "verified",
+      "terminal": "named-capture-fixture-test-and-packaged-slice-pass",
+      "engine_integration": "deferred",
+      "mode": "normal-demo",
+      "evidence_ids": [
+        "LBJ-NORMAL-001"
+      ],
+      "fixture_id": "ordinary-main-win-carry6-001",
+      "observation_mode": "normal-demo",
+      "terminal_state": "verified-capture-linked",
+      "native_test_links": [
+        {
+          "path": "../../tests/lightning_blackjack.rs",
+          "test": "ordinary_fee_win_receipt_reconciles_and_awards_future_six_times",
+          "fixture": "fixtures/ordinary-main-win-carry6-001.json",
+          "scope": "Recorded ordinary single-seat journey, booked costs, player/dealer public gate, settlement and carry where applicable. Exact clock/camera and other decisions remain open."
+        }
+      ],
+      "implementation_digest": "cdc56e38f8ccfd4be9f9bb9d529cda6bc9ae563056a2ca4db448f17949c7a3f0",
+      "candidate_validation": "../validation/index.json"
+    },
+    {
+      "case_id": "lbj.journeys.user.main-fee-stand-loss",
+      "group": "journeys",
+      "target": "user",
+      "behavior": "main-fee-stand-loss",
+      "capture": "open",
+      "specification": "open",
+      "terminal": "open",
+      "engine_integration": "deferred",
+      "mode": null,
+      "evidence_ids": [],
+      "observation_mode": null
+    },
+    {
+      "case_id": "lbj.journeys.user.two-round-carry",
+      "group": "journeys",
+      "target": "user",
+      "behavior": "two-round-carry",
+      "capture": "open",
+      "specification": "open",
+      "terminal": "open",
+      "engine_integration": "deferred",
+      "mode": null,
+      "evidence_ids": [],
+      "observation_mode": null
+    },
+    {
+      "case_id": "lbj.journeys.user.two-round-loss-reset",
+      "group": "journeys",
+      "target": "user",
+      "behavior": "two-round-loss-reset",
+      "capture": "open",
+      "specification": "open",
+      "terminal": "open",
+      "engine_integration": "deferred",
+      "mode": null,
+      "evidence_ids": [],
+      "observation_mode": null
+    },
+    {
+      "case_id": "lbj.journeys.user.partial-cancel",
+      "group": "journeys",
+      "target": "user",
+      "behavior": "partial-cancel",
+      "capture": "open",
+      "specification": "open",
+      "terminal": "open",
+      "engine_integration": "deferred",
+      "mode": null,
+      "evidence_ids": [],
+      "observation_mode": null
+    },
+    {
+      "case_id": "lbj.journeys.user.low-balance",
+      "group": "journeys",
+      "target": "user",
+      "behavior": "low-balance",
+      "capture": "open",
+      "specification": "open",
+      "terminal": "open",
+      "engine_integration": "deferred",
+      "mode": null,
+      "evidence_ids": [],
+      "observation_mode": null
+    }
+  ],
+  "exceptions": [
+    {
+      "topic": "standard five seats/side bets",
+      "status": "not-applicable",
+      "reason": "Own State seats1/features[]; no standard coverage inheritance."
+    },
+    {
+      "topic": "100%fee and no extra split/double fee",
+      "status": "partial",
+      "reason": "Automatic base fee receipt verified; extra decision branch still open."
+    },
+    {
+      "topic": "upcoming quote generation",
+      "status": "unresolved",
+      "reason": "Local demo reuses one observed table; probabilities/RNG not reconstructed."
+    },
+    {
+      "topic": "mixed/natural multiplied payout",
+      "status": "unresolved",
+      "reason": "Current local policy hypothesis must be replaced/confirmed by receipts."
+    },
+    {
+      "topic": "cashout/surrender/even-money",
+      "status": "unresolved",
+      "reason": "Current ordinary offer excludes cashout/surrender; broader global absence not proven."
+    }
+  ],
+  "latest_discovery": {
+    "campaign_id": "LBJ-DISCOVERY-2C-20261014",
+    "evidence": "../validation/catalog-comparison/lightning-blackjack-new-build-discovery.json",
+    "source_sha256": "34339f93ba14d8122eb964180f2586ec51116fa5581f1ff2ef163dffe81e03ec",
+    "status": "failed-before-accepted-wager; no coverage closure",
+    "new_verified_cases": 0,
+    "paid_rounds": 0,
+    "diagnostic_evidence": "../validation/catalog-comparison/lightning-blackjack-input-diagnostic.json",
+    "input_status": "trusted calibrated canvas input observed, no reservation; handler/mesh path unresolved"
+  }
+}

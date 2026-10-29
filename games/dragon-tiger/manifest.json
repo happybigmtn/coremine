@@ -1,0 +1,75 @@
+{
+  "schema_version": 1,
+  "game_id": "dragon-tiger",
+  "title": "First Person Dragon Tiger",
+  "entry_url": "https://games.evolution.com/first-person/first-person-dragon-tiger/",
+  "capture_date": "2026-10-12",
+  "variant_id": "dragon-tiger.usd-standard",
+  "primary_sha256": "b82a20838bb49402d2de4949f3764262f617b55bf6a2ef0fc15e60d43779d93b",
+  "currency": "USD",
+  "locale": "en",
+  "initial_balance_cents": 100000,
+  "initial_shoe_round": 10,
+  "initial_cards_left": 385,
+  "cut_card_position": 104,
+  "coefficient_reductions": {},
+  "bet_roster": [
+    "dragon",
+    "tiger",
+    "tie",
+    "suited_tie"
+  ],
+  "denominations_cents": [
+    50,
+    100,
+    200,
+    500,
+    2500,
+    10000,
+    50000
+  ],
+  "default_chip_cents": 100,
+  "chip_evidence": "Independent passive CLIENT_BET_CHIP in mixed-v1",
+  "coverage_inheritance": "none",
+  "states": {
+    "capture": "partial: independent9a7 Tiger journey and two-round Tiger/Dragon ordinary controls sequence; shuffle initiation only",
+    "specification": "partial: exact source/evidence/native mappings and unresolved questions",
+    "terminal": "named literal behavioral slices only; visual fidelity failed/open",
+    "engine_integration": "deferred; no economics, onchain or PaperRNG changes"
+  },
+  "adaptations": [
+    "Compressed 2500 ms animation preserves captured face order",
+    "Local eight-deck shoe has no burn and reshuffles at exhaustion; cut and burn journey open",
+    "Last public hand remains visible after settlement",
+    "Atomic limit rejection replaces unverified increment clipping"
+  ],
+  "unresolved": [
+    "Ordinary Suited Tie and simultaneous Tie payout",
+    "Full roads and probes",
+    "Cut, shuffle and skip",
+    "Free-hand batches",
+    "History, settings and recovery"
+  ],
+  "browser": "Owned CDP 9332 headless Chromium, normal motion, service workers allowed, passive CDP, SwiftShader; wall times are not production timing claims",
+  "rea_installed": "6.2.0",
+  "rea_source_docs": "6.4.0 bb266226707135ad9f181e6c3afd6af0ef62fb22",
+  "current_reference_variant": {
+    "variant_id": "dragon-tiger.usd-standard.9a7ef72b",
+    "source_build": "rngdragont.regular.9a7ef72b.js",
+    "source_sha256": "c7aa461bff5e78e097552b16fcb20d33b89944d4ead45ec72fe1f83e24d2611d",
+    "coverage": "coverage-9a7ef72b.json",
+    "verified_cases": 44,
+    "required_cases": 135,
+    "open_cases": 91,
+    "ordinary_journeys": 2,
+    "evidence": "../validation/catalog-comparison/dragon-tiger-controls-evidence.json",
+    "coverage_inheritance": "none",
+    "candidate_binding": {
+      "binary_sha256": "9bc27fbcc045a7fd5a4d2ff812b36994aafc0f4f09c62bf018d1d07124d98d37",
+      "source_and_tests_digest": "d621e1782cbfdf95fd4e61f47eec11f40c385be22e8c29e38945e27a2997c7af",
+      "validation": "../validation/index.json",
+      "scope": "named literal behavioral slices only; visual fidelity failed/open",
+      "visual_review": "../../docs/visual-parity-run.md"
+    }
+  }
+}

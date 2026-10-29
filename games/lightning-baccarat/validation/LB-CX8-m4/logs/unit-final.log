@@ -1,0 +1,13 @@
+npm notice run edge-web@0.1.0 npx
+npm notice run 'vitest' run --project unit --maxWorkers=4 src/games/lightning-baccarat
+(!) Your Vite config uses features that are unsupported by `configLoader: 'native'`, which is planned to become the default in a future major version of Vite:
+  - import "./journeys/wait" without a file extension (vite.config.ts:2:25). Add the file extension
+Set `VITE_CONFIG_NATIVE_IGNORE_WARNING=true` to suppress this warning.
+
+ RUN  v5.0.5 /home/r/fleet-m4/lightning-baccarat/wt/web
+
+
+ Test Files  27 passed (27)
+      Tests  200 passed (200)
+   Start at  00:08:43
+   Duration  2.78s (tests 49%, environment 27%, transform 11%, import 11%, worker 1%)

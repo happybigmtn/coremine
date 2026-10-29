@@ -1,0 +1,139 @@
+#!/usr/bin/env python3
+"""A stand-in for `node` running the pinned Coremine worker (CM-09's stub journey).
+
+Invoked exactly as the Mine view invokes the pinned worker:
+    stub-node --import tsx client/worker.ts start|resume|status|stop --config FILE
+it speaks the worker's command interface: one JSON status document (NativeWorkerStatusV1)
+on stdout and exit code 0, 1 or 2. Like the real worker it refuses before anything starts
+when the keypair file is not a private regular file, judged by lstat alone (it never opens
+the file), and `stop` writes a stop request into the state root and waits for the worker to
+exit. Each call appends its argv and cwd to `<config dir>/stub-calls.jsonl`.
+"""
+import json
+import os
+import signal
+import stat
+import sys
+import time
+
+
+def emit(code, document):
+    document = {"version": 1, "family": "solana", **document}
+    sys.stdout.write(json.dumps(document) + "\n")
+    sys.stdout.flush()
+    sys.exit(code)
+
+
+def refused(reason, detail):
+    emit(2, {"status": "refused", "reason": reason, "detail": detail})
+
+
+argv = sys.argv[1:]
+if argv[:3] != ["--import", "tsx", "client/worker.ts"] or len(argv) != 6 or argv[4] != "--config":
+    refused("invalid_arguments", "usage: worker.ts start|resume|status|stop --config <file>")
+action, config_path = argv[3], argv[5]
+try:
+    with open(config_path, encoding="utf8") as handle:
+        config = json.load(handle)
+except (OSError, ValueError):
+    refused("invalid_config", "the config file is missing or is not JSON")
+base = os.path.dirname(os.path.abspath(config_path))
+with open(os.path.join(base, "stub-calls.jsonl"), "a", encoding="utf8") as calls:
+    calls.write(json.dumps({"argv": argv, "cwd": os.getcwd()}) + "\n")
+root = os.path.join(base, config["stateRoot"])
+state_file = os.path.join(root, "worker-state-v1.json")
+pid_file = os.path.join(root, "stub-running.pid")
+request = os.path.join(root, "stop-request-v1.json")
+
+
+def alive():
+    try:
+        with open(pid_file, encoding="utf8") as handle:
+            pid = int(handle.read())
+        os.kill(pid, 0)
+        return True
+    except (OSError, ValueError):
+        return False
+
+
+def preflight():
+    path = os.path.join(base, config["keypairPath"])
+    try:
+        info = os.lstat(path)
+    except OSError:
+        refused("invalid_keypair", "the keypair file is missing")
+    if not stat.S_ISREG(info.st_mode) or info.st_uid != os.getuid() or info.st_mode & 0o077:
+        refused("keypair_permissions",
+                "the keypair file must be a regular file owned by this user with mode 0600 or stricter")
+
+
+identity = {"currency": config["currency"], "recipient": config["recipient"],
+            "payer": config.get("stubPayer", "Payer1111111111111111111111111111111111111"), "stateRoot": root}
+
+if action in ("start", "resume"):
+    stopping = []
+    signal.signal(signal.SIGTERM, lambda *_: stopping.append(True))
+    # Like the real worker's chain preflight, which waits out busy endpoints before the state
+    # root exists; SIGTERM during it is a stop, not a refusal.
+    deadline = time.time() + float(config.get("stubPreflightSeconds", 0))
+    while time.time() < deadline and not stopping:
+        time.sleep(0.05)
+    if stopping:
+        emit(0, {"status": "stopped", "reason": "stop_requested", **identity})
+    preflight()
+    if action == "resume" and not os.path.exists(state_file):
+        refused("no_worker_state", "the state root holds no worker state to resume; use start")
+    if alive():
+        refused("state_root_locked", "another worker holds the state root")
+    os.makedirs(root, mode=0o700, exist_ok=True)
+    if not os.path.exists(state_file):
+        with open(state_file, "w", encoding="utf8") as handle:
+            json.dump({"epochs": config.get("stubEpochs", [])}, handle)
+    if os.path.exists(request):
+        os.remove(request)
+    if "stubFailDetail" in config:
+        detail = config["stubFailDetail"].replace("{rpc}", config["rpcUrls"][0])
+        emit(1, {"status": "failed", "reason": "mining_failed", "detail": detail, **identity})
+    with open(pid_file, "w", encoding="utf8") as handle:
+        handle.write(str(os.getpid()))
+    sys.stderr.write(json.dumps({"progress": {"phase": "mining", "journey": "0001", "state": "committed",
+                                              "epochNumber": "7"}}) + "\n")
+    sys.stderr.flush()
+    while not stopping and not os.path.exists(request):
+        time.sleep(0.05)
+    os.remove(pid_file)
+    emit(0, {"status": "stopped", "reason": "stop_requested", **identity})
+
+if action == "status":
+    if not os.path.exists(state_file):
+        refused("no_worker_state", "the state root holds no worker state; use start")
+    with open(state_file, encoding="utf8") as handle:
+        epochs = json.load(handle)["epochs"]
+    running = alive()
+    current = {"journey": "0001", "epochNumber": "7"} if running else None
+    emit(0, {"status": "running" if running else "stopped", **identity, "currentEpoch": current,
+             "active": [current] if current else [], "epochs": epochs,
+             "totals": {"epochsCollected": len(epochs), "epochsExpired": 0, "transactions": 0,
+                        "failedTransactions": 0, "feeLamports": "0",
+                        "rewardTokens": str(1_000_000_000 * len(epochs))},
+             "budget": {"balanceLamports": "2500000000", "reserveLamports": "1000000",
+                        "budgetLeftLamports": "2499000000", "epochRequirementLamports": "111300000",
+                        "newEpochFunded": True}})
+
+if action == "stop":
+    if not os.path.isdir(root):
+        emit(0, {"status": "stopped", "reason": "not_running", "stateRoot": root})
+    requested = False
+    deadline = time.time() + 10
+    while alive():
+        with open(request, "w", encoding="utf8") as handle:
+            handle.write("{}")
+        requested = True
+        if time.time() > deadline:
+            emit(1, {"status": "failed", "reason": "stop_timeout", "stateRoot": root})
+        time.sleep(0.05)
+    if os.path.exists(request):
+        os.remove(request)
+    emit(0, {"status": "stopped", "reason": "stop_requested" if requested else "not_running", "stateRoot": root})
+
+refused("invalid_arguments", "usage: worker.ts start|resume|status|stop --config <file>")

@@ -1,0 +1,934 @@
+{
+  "schema_version": 1,
+  "game_id": "craps",
+  "scope": "Source-bound native chip precision, gross-win emphasis and center-only effects; finite regressions, not complete reconstruction",
+  "git_state": "Uncommitted candidate; committed binding follows separately",
+  "binary_sha256": "20ce6b89796b70a413006772fd9b851a6eee7b5bff462af3929b90d13edde3c3",
+  "source_and_tests_digest": "cdc56e38f8ccfd4be9f9bb9d529cda6bc9ae563056a2ca4db448f17949c7a3f0",
+  "guarded_inputs": 296,
+  "all_guarded_inputs_match": true,
+  "source_index": "craps-core-mixed-11-evidence.json",
+  "source_index_sha256": "172c64083cc4ea9179546c6c2880f4c71e34f2a4cb78088ce74cd2add76185fd",
+  "source_mode": "normal-demo, retained witness; no new browser capture or source closure",
+  "tests": {
+    "named_passes": 261,
+    "strict_all_target_clippy": "pass",
+    "locked_offline_build": "pass",
+    "red_regressions_retained": true
+  },
+  "native": {
+    "retained_suite_REA_processes": 145,
+    "retained_suite_rendered_frames": 35981,
+    "retained_suite_semantic_checks": 1109,
+    "additional_REA_processes": 12,
+    "additional_rendered_frames": 2168,
+    "additional_semantic_checks": 112,
+    "actual_color_readbacks": 12,
+    "kernel_TTY_lifecycle_cases": 48,
+    "total_REA_processes": 157,
+    "partial_terminal_chunks_indexed": 221,
+    "projection_boundary": "Complete native draw ends in cursor-hide; every raw chunk retained, all partial sequences indexed. No arbitrary accounting normalization."
+  },
+  "obligations": [
+    {
+      "id": "NATIVE-CRAPS-CHIP-PRECISION",
+      "source_cases": [
+        "craps.field.place.normal-demo"
+      ],
+      "owner": "src/ui.rs",
+      "state": "verified-scoped",
+      "verifier": "tests/craps_mixed_field_capture.rs and twelve actual mixed REA processes"
+    },
+    {
+      "id": "NATIVE-CRAPS-GROSS-WIN-REVEAL",
+      "source_cases": [
+        "craps.field.total-11.normal-demo",
+        "craps.seven.total-11.normal-demo",
+        "craps.craps.total-11.normal-demo"
+      ],
+      "owner": "src/ui.rs / src/app.rs",
+      "state": "verified-scoped-with-header-and-timing-adaptations",
+      "verifier": "tests/craps_mixed_field_capture.rs; focused-admission.json"
+    },
+    {
+      "id": "NATIVE-CRAPS-NET-STYLE",
+      "owner": "src/ui.rs / src/app.rs",
+      "state": "verified-scoped",
+      "verifier": "native-win-color-readback.json, twelve actual colored readbacks"
+    },
+    {
+      "id": "NATIVE-CRAPS-TRAVEL-ALIGNMENT",
+      "owner": "src/ui.rs",
+      "state": "verified-native-regression",
+      "verifier": "tests/journeys.rs::come_chip_travels_once_without_duplicate_stakes_or_motion_accounting; native contract journey suite"
+    }
+  ],
+  "adaptations": [
+    "Source foreground win plate becomes an accented centered stage title, preserving dice, point and net together at64x22",
+    "Native1s reveal/1.4s settlement/2.4s restore remain explicit local durations; exact source cadence and camera motion are open",
+    "Compact board remains paginated; three simultaneous source spots are not all visible on one compact page",
+    "Winner strip reports the settled total gross return only when at least one settlement is Win; unseen mixed push/Win source labels remain unverified"
+  ],
+  "completion_states": {
+    "capture": "Existing ordinary mixed witness rehashed;28/1325 in independent newer-build ledger; full game partial",
+    "specification": "Named source behavior mapped; deliberate adaptations and unresolved movement/timing explicit",
+    "terminal_validation": "Named corrective slice and retained145-process suite pass; complete visual fidelity open",
+    "engine_integration": "Deferred; local simulator/replay only"
+  },
+  "artifacts": [
+    {
+      "path": "research/evidence/terminal/craps-reveal-correction-v3/focused-admission.json",
+      "sha256": "bc36944ab337b11d7fb749fbb515318408bcceeeeeee2b8230c951a68a833c10"
+    },
+    {
+      "path": "research/evidence/terminal/craps-reveal-correction-v3/source-recheck.json",
+      "sha256": "93542024d11daf1a2d94aca65c392c6c21c791b5a0d792bbee2329bc9db00e0c"
+    },
+    {
+      "path": "research/evidence/terminal/craps-reveal-correction-v3/native-win-color-readback.json",
+      "sha256": "fc1549a78772eecde8eff034d9153fb7447f05c78b23ada319a1d159f52fee5d"
+    },
+    {
+      "path": "research/evidence/terminal/craps-reveal-correction-v3/verify-focused.py",
+      "sha256": "425c72826237ca2802af0b60e178710f283a74533cb5fb36bdffd62cc50d9acb"
+    },
+    {
+      "path": "research/evidence/terminal/craps-reveal-correction-v3/read-colors.mjs",
+      "sha256": "50fd246fea3ab6eb67e4ad832350cc3b4a6a93dc572acc7111638bc1fa1eddc7"
+    },
+    {
+      "path": "research/evidence/terminal/craps-reveal-correction-v3/export-cells.mjs",
+      "sha256": "4b62d726f22442efd0fec41677eb14ba8ed2582f426c32e06fd653f921d5947a"
+    },
+    {
+      "path": "research/evidence/terminal/craps-reveal-correction-v3/actual-color-cells-64.json",
+      "sha256": "0a476235f92aa935f0922d298f2b161c6e983f8bf9fbbef3cd55a023deb62a8f"
+    },
+    {
+      "path": "research/evidence/terminal/craps-reveal-correction-v3/actual-color-cells-132.json",
+      "sha256": "b7771c35d1eb1d945354934964e2065dc55ab5bde7262203bd0207811e136173"
+    },
+    {
+      "path": "research/evidence/terminal/craps-reveal-correction-v3/actual-color-winner-64.png",
+      "sha256": "d3558042b810e27c847b188335abd8549fe0b9ced90a7bfa76fa04d1a087caeb"
+    },
+    {
+      "path": "research/evidence/terminal/craps-reveal-correction-v3/actual-color-winner-132.png",
+      "sha256": "9a4f65ff706f16147e7dc1520a9c4ab5f611cb9112b147f39889e87d2bc16c07"
+    },
+    {
+      "path": "research/evidence/terminal/craps-reveal-correction-v3/theme-restart.svg",
+      "sha256": "cec07752120f729dc0f805c2d317c6576703095b7d44cca774e3a1b8bfec36d6"
+    }
+  ],
+  "primary_review": {
+    "path": "craps-reveal-correction-review.json",
+    "sha256": "ec7c40c52745be28b4b7fdc5986cb3a65e1bf1bc75c1e60f51e753be6baf3260"
+  },
+  "limitations": [
+    "No independent reviewer or supported cross-medium REA reconstruction closure",
+    "No new source payouts, normal Rebet/Undo or variant coverage established",
+    "All eleven faithful clients precede economics and production/onchain integration"
+  ],
+  "focused_processes": [
+    {
+      "scenario": "core-mixed-64-normal.json",
+      "evidence_id": "ev_61821852ccdabf76ba4c14ea4906b7a7b91fd00161ec5e2b1eb4324d00ed9937",
+      "scenario_sha256": "4ffd227fc3e981629f7fa6ec4d89dda93afdd227ca2f0e0008feb3ee65b59538",
+      "record_sha256": "533aa076402048401f104fe016107e916eb3dc2f7935f244b4b0612e8b82a223",
+      "rendered_frames": 174,
+      "complete_draw_frames": 169,
+      "partial_draw_sequences": [
+        0,
+        1,
+        122,
+        141,
+        173
+      ],
+      "exit": {
+        "code": 0,
+        "signal": 0,
+        "reason": "exited"
+      },
+      "cleanup": {
+        "owned_process_group": "verified",
+        "temporary_root": "removed"
+      }
+    },
+    {
+      "scenario": "core-mixed-64-reduced.json",
+      "evidence_id": "ev_204f3ec664839a8cce5ea5f01bd0d9e0c72a546a7374a51f2799caefe3560a4c",
+      "scenario_sha256": "8d9d3e02e29446811fd8abb109fb4770464bb17d4b841e625daeeff461cd72bf",
+      "record_sha256": "b3a34b9f7b66a4ff80fcc817445d43c9df61fcd0e290e990f870348510956657",
+      "rendered_frames": 173,
+      "complete_draw_frames": 169,
+      "partial_draw_sequences": [
+        0,
+        121,
+        140,
+        172
+      ],
+      "exit": {
+        "code": 0,
+        "signal": 0,
+        "reason": "exited"
+      },
+      "cleanup": {
+        "owned_process_group": "verified",
+        "temporary_root": "removed",
+        "unverified_processes": [
+          {
+            "pid": 769792,
+            "reason": "EACCES: permission denied, open '/proc/769792/environ'"
+          }
+        ]
+      }
+    },
+    {
+      "scenario": "core-mixed-131-normal.json",
+      "evidence_id": "ev_d1098b733e73fb85f9b3da341059a01bf11c1fdaa91ab02f947b7d40b346f5dc",
+      "scenario_sha256": "d08552ddb3829e1aa38a2294fdea20df69b68b648563f5d91353436560592ae9",
+      "record_sha256": "f2feaa227635e8b6325bc0e63337edafacd3ea2f93b65b80e7a7d8eb4e1b0762",
+      "rendered_frames": 172,
+      "complete_draw_frames": 159,
+      "partial_draw_sequences": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        80,
+        119,
+        120,
+        121,
+        139,
+        140,
+        141,
+        171
+      ],
+      "exit": {
+        "code": 0,
+        "signal": 0,
+        "reason": "exited"
+      },
+      "cleanup": {
+        "owned_process_group": "verified",
+        "temporary_root": "removed"
+      }
+    },
+    {
+      "scenario": "core-mixed-132-normal.json",
+      "evidence_id": "ev_6b216b93a0667d917d70ecba5490a63665b841f686b20f1b330114f66108617e",
+      "scenario_sha256": "a386a848a41373b1db9b91c28b4f6da9f0ac93c958e59fe6470c3bf144247f82",
+      "record_sha256": "49aa6b4f08475c3c1e75954b064ab7e42f0c0bfc5b5c15a7e0267cb64662b5e9",
+      "rendered_frames": 173,
+      "complete_draw_frames": 159,
+      "partial_draw_sequences": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        80,
+        119,
+        120,
+        121,
+        139,
+        140,
+        141,
+        142,
+        172
+      ],
+      "exit": {
+        "code": 0,
+        "signal": 0,
+        "reason": "exited"
+      },
+      "cleanup": {
+        "owned_process_group": "verified",
+        "temporary_root": "removed"
+      }
+    },
+    {
+      "scenario": "core-mixed-132-reduced.json",
+      "evidence_id": "ev_0f70edb075219111e6d982c41fe68627799386827652f85f74d34f5835465afb",
+      "scenario_sha256": "0f00b9cf60132266802cfcbce9819a0ed9ad865c7df6f4dc743eb8b04b1554e4",
+      "record_sha256": "b791cc9da2b4978058ff90b3f1690e69e454636d2b6ac700afa8b6126691d0ab",
+      "rendered_frames": 173,
+      "complete_draw_frames": 159,
+      "partial_draw_sequences": [
+        0,
+        1,
+        2,
+        3,
+        38,
+        118,
+        119,
+        120,
+        138,
+        139,
+        140,
+        141,
+        142,
+        172
+      ],
+      "exit": {
+        "code": 0,
+        "signal": 0,
+        "reason": "exited"
+      },
+      "cleanup": {
+        "owned_process_group": "verified",
+        "temporary_root": "removed"
+      }
+    },
+    {
+      "scenario": "core-mixed-133-normal.json",
+      "evidence_id": "ev_34f1cbb9c99939f342bf9883e51d857c761534ee0c54eb70fe33dc48ac84777e",
+      "scenario_sha256": "5499f566e118c84f66ff1a4d49196d841aeecd266f8ee358bf1c1eac6154611a",
+      "record_sha256": "83475bac07dddc7ef89c5de504f4d1207fb4a0ee79f8ab51382d1ef75b107635",
+      "rendered_frames": 170,
+      "complete_draw_frames": 159,
+      "partial_draw_sequences": [
+        0,
+        1,
+        2,
+        3,
+        79,
+        118,
+        119,
+        120,
+        138,
+        139,
+        140
+      ],
+      "exit": {
+        "code": 0,
+        "signal": 0,
+        "reason": "exited"
+      },
+      "cleanup": {
+        "owned_process_group": "verified",
+        "temporary_root": "removed"
+      }
+    },
+    {
+      "scenario": "core-color-64-normal.json",
+      "evidence_id": "ev_73bd46b30806dfcd20f584c08e7116b14ec0ab08eb01d82ba91ec4e1326c5025",
+      "scenario_sha256": "15d3b9718fb85f69d9052dab84f3ffbab2d155dcd5ad55786368b36de67fbb67",
+      "record_sha256": "e118f10950b3dcde2baf792c436928027d8783ce531ab9231fd2543e462c6189",
+      "rendered_frames": 177,
+      "complete_draw_frames": 169,
+      "partial_draw_sequences": [
+        0,
+        41,
+        43,
+        45,
+        84,
+        125,
+        144,
+        145
+      ],
+      "exit": {
+        "code": 0,
+        "signal": 0,
+        "reason": "exited"
+      },
+      "cleanup": {
+        "owned_process_group": "verified",
+        "temporary_root": "removed"
+      }
+    },
+    {
+      "scenario": "core-color-64-reduced.json",
+      "evidence_id": "ev_6f2fd097c1e5e7f96a9a2c8fd67ba7314287fa7ddd6072b33557f8f71a139538",
+      "scenario_sha256": "b1b967c01a1d16550ab332c61d59b74c5b0c3c92b5fa5b926d26515140b7960b",
+      "record_sha256": "9b67b1fda46512eeb31b0caf69f1bcaf483d412036b79741ad50bea253c3a249",
+      "rendered_frames": 177,
+      "complete_draw_frames": 168,
+      "partial_draw_sequences": [
+        0,
+        1,
+        2,
+        3,
+        31,
+        43,
+        126,
+        144,
+        145
+      ],
+      "exit": {
+        "code": 0,
+        "signal": 0,
+        "reason": "exited"
+      },
+      "cleanup": {
+        "owned_process_group": "verified",
+        "temporary_root": "removed"
+      }
+    },
+    {
+      "scenario": "core-color-131-normal.json",
+      "evidence_id": "ev_c3ece5fc3887e58606a0b929cab4e4ea5356f1fc7409e7aa94e3a05fd61d4a7c",
+      "scenario_sha256": "eb795b626fcb630924a338cc8eb02306a144e1797ec26fa4c06b0902d25f472e",
+      "record_sha256": "81a3b70fbb496027110eaf1f2d7a81c640bddcfe2de29f14530b7f6e25fde0f3",
+      "rendered_frames": 198,
+      "complete_draw_frames": 159,
+      "partial_draw_sequences": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        31,
+        42,
+        53,
+        55,
+        57,
+        59,
+        61,
+        63,
+        65,
+        67,
+        102,
+        103,
+        142,
+        143,
+        144,
+        145,
+        163,
+        164,
+        165,
+        174,
+        185,
+        197
+      ],
+      "exit": {
+        "code": 0,
+        "signal": 0,
+        "reason": "exited"
+      },
+      "cleanup": {
+        "owned_process_group": "verified",
+        "temporary_root": "removed",
+        "unverified_processes": [
+          {
+            "pid": 772210,
+            "reason": "EACCES: permission denied, open '/proc/772210/environ'"
+          }
+        ]
+      }
+    },
+    {
+      "scenario": "core-color-132-normal.json",
+      "evidence_id": "ev_f6d316b0ae6f366b9920063a2dce7c68ae0076cea29bdea350d20e7a622e9d74",
+      "scenario_sha256": "243be6e508e041c95868c354f517fa1bc39733ad67bfc2c9bc232e4ce8ee3735",
+      "record_sha256": "4c096d88d5a5e7708f089465457ec727a6f66900adca833005c13b9abff3b321",
+      "rendered_frames": 190,
+      "complete_draw_frames": 159,
+      "partial_draw_sequences": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        24,
+        35,
+        46,
+        48,
+        50,
+        52,
+        54,
+        56,
+        58,
+        60,
+        95,
+        96,
+        135,
+        136,
+        137,
+        155,
+        156,
+        157,
+        166,
+        177,
+        189
+      ],
+      "exit": {
+        "code": 0,
+        "signal": 0,
+        "reason": "exited"
+      },
+      "cleanup": {
+        "owned_process_group": "verified",
+        "temporary_root": "removed"
+      }
+    },
+    {
+      "scenario": "core-color-132-reduced.json",
+      "evidence_id": "ev_5eee3e07a4064e76765aab19e8dd3ed74ceab6bcf77b319b19fa2df34de42ed6",
+      "scenario_sha256": "1a2c19b36cbd031b196c16a7a0c7eb3c5bcfc664a0658b2bda6ee70e7274b93a",
+      "record_sha256": "fdb1661f87f3fdcf8aedb71ec20422176d186a7cda273d927a15e2b5691422b1",
+      "rendered_frames": 191,
+      "complete_draw_frames": 159,
+      "partial_draw_sequences": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        29,
+        40,
+        51,
+        52,
+        132,
+        133,
+        134,
+        135,
+        153,
+        154,
+        155,
+        156,
+        157,
+        158,
+        167,
+        178,
+        190
+      ],
+      "exit": {
+        "code": 0,
+        "signal": 0,
+        "reason": "exited"
+      },
+      "cleanup": {
+        "owned_process_group": "verified",
+        "temporary_root": "removed"
+      }
+    },
+    {
+      "scenario": "core-color-133-normal.json",
+      "evidence_id": "ev_ca1edde17e8715d6cdf4db70da28132ee966e28db6e1ea7acd65920e3cbc32d9",
+      "scenario_sha256": "ca2b2a718a4026036090ce6b32f8036641a6e07e6743a87a9a6c4bf472b959c2",
+      "record_sha256": "be512e2ff252c1393824449ad97eff29d7ebf3482994634e527b9bdee93e3bb1",
+      "rendered_frames": 200,
+      "complete_draw_frames": 159,
+      "partial_draw_sequences": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        32,
+        43,
+        54,
+        56,
+        58,
+        60,
+        62,
+        64,
+        66,
+        68,
+        103,
+        104,
+        143,
+        144,
+        145,
+        163,
+        164,
+        165,
+        166,
+        167,
+        176,
+        187,
+        199
+      ],
+      "exit": {
+        "code": 0,
+        "signal": 0,
+        "reason": "exited"
+      },
+      "cleanup": {
+        "owned_process_group": "verified",
+        "temporary_root": "removed"
+      }
+    }
+  ],
+  "actual_color_witnesses": [
+    {
+      "scenario": "core-color-64-normal.json",
+      "record_sha256": "e118f10950b3dcde2baf792c436928027d8783ce531ab9231fd2543e462c6189",
+      "first_public_win": {
+        "sequence": 85,
+        "at_ms": 2620,
+        "cells": [
+          {
+            "label": "YOU WIN $1.00",
+            "x": 20,
+            "y": 4,
+            "rgb": [
+              218,
+              184,
+              113
+            ]
+          },
+          {
+            "label": "-$0.50",
+            "x": 50,
+            "y": 6,
+            "rgb": [
+              220,
+              105,
+              92
+            ]
+          }
+        ]
+      },
+      "stable_win": {
+        "sequence": 109,
+        "at_ms": 3430,
+        "cells": [
+          {
+            "label": "YOU WIN $1.00",
+            "x": 20,
+            "y": 4,
+            "rgb": [
+              218,
+              184,
+              113
+            ]
+          },
+          {
+            "label": "-$0.50",
+            "x": 50,
+            "y": 6,
+            "rgb": [
+              220,
+              105,
+              92
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "scenario": "core-color-64-reduced.json",
+      "record_sha256": "9b67b1fda46512eeb31b0caf69f1bcaf483d412036b79741ad50bea253c3a249",
+      "first_public_win": {
+        "sequence": 44,
+        "at_ms": 1200,
+        "cells": [
+          {
+            "label": "YOU WIN $1.00",
+            "x": 20,
+            "y": 4,
+            "rgb": [
+              218,
+              184,
+              113
+            ]
+          },
+          {
+            "label": "-$0.50",
+            "x": 50,
+            "y": 6,
+            "rgb": [
+              220,
+              105,
+              92
+            ]
+          }
+        ]
+      },
+      "stable_win": {
+        "sequence": 68,
+        "at_ms": 2010,
+        "cells": [
+          {
+            "label": "YOU WIN $1.00",
+            "x": 20,
+            "y": 4,
+            "rgb": [
+              218,
+              184,
+              113
+            ]
+          },
+          {
+            "label": "-$0.50",
+            "x": 50,
+            "y": 6,
+            "rgb": [
+              220,
+              105,
+              92
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "scenario": "core-color-131-normal.json",
+      "record_sha256": "81a3b70fbb496027110eaf1f2d7a81c640bddcfe2de29f14530b7f6e25fde0f3",
+      "first_public_win": {
+        "sequence": 104,
+        "at_ms": 2620,
+        "cells": [
+          {
+            "label": "YOU WIN $1.00",
+            "x": 53,
+            "y": 4,
+            "rgb": [
+              218,
+              184,
+              113
+            ]
+          },
+          {
+            "label": "-$0.50",
+            "x": 106,
+            "y": 6,
+            "rgb": [
+              220,
+              105,
+              92
+            ]
+          }
+        ]
+      },
+      "stable_win": {
+        "sequence": 127,
+        "at_ms": 3430,
+        "cells": [
+          {
+            "label": "YOU WIN $1.00",
+            "x": 53,
+            "y": 4,
+            "rgb": [
+              218,
+              184,
+              113
+            ]
+          },
+          {
+            "label": "-$0.50",
+            "x": 106,
+            "y": 6,
+            "rgb": [
+              220,
+              105,
+              92
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "scenario": "core-color-132-normal.json",
+      "record_sha256": "4c096d88d5a5e7708f089465457ec727a6f66900adca833005c13b9abff3b321",
+      "first_public_win": {
+        "sequence": 97,
+        "at_ms": 2620,
+        "cells": [
+          {
+            "label": "YOU WIN $1.00",
+            "x": 54,
+            "y": 4,
+            "rgb": [
+              218,
+              184,
+              113
+            ]
+          },
+          {
+            "label": "-$0.50",
+            "x": 107,
+            "y": 6,
+            "rgb": [
+              220,
+              105,
+              92
+            ]
+          }
+        ]
+      },
+      "stable_win": {
+        "sequence": 120,
+        "at_ms": 3430,
+        "cells": [
+          {
+            "label": "YOU WIN $1.00",
+            "x": 54,
+            "y": 4,
+            "rgb": [
+              218,
+              184,
+              113
+            ]
+          },
+          {
+            "label": "-$0.50",
+            "x": 107,
+            "y": 6,
+            "rgb": [
+              220,
+              105,
+              92
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "scenario": "core-color-132-reduced.json",
+      "record_sha256": "fdb1661f87f3fdcf8aedb71ec20422176d186a7cda273d927a15e2b5691422b1",
+      "first_public_win": {
+        "sequence": 53,
+        "at_ms": 1200,
+        "cells": [
+          {
+            "label": "YOU WIN $1.00",
+            "x": 54,
+            "y": 4,
+            "rgb": [
+              218,
+              184,
+              113
+            ]
+          },
+          {
+            "label": "-$0.50",
+            "x": 107,
+            "y": 6,
+            "rgb": [
+              220,
+              105,
+              92
+            ]
+          }
+        ]
+      },
+      "stable_win": {
+        "sequence": 76,
+        "at_ms": 2010,
+        "cells": [
+          {
+            "label": "YOU WIN $1.00",
+            "x": 54,
+            "y": 4,
+            "rgb": [
+              218,
+              184,
+              113
+            ]
+          },
+          {
+            "label": "-$0.50",
+            "x": 107,
+            "y": 6,
+            "rgb": [
+              220,
+              105,
+              92
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "scenario": "core-color-133-normal.json",
+      "record_sha256": "be512e2ff252c1393824449ad97eff29d7ebf3482994634e527b9bdee93e3bb1",
+      "first_public_win": {
+        "sequence": 105,
+        "at_ms": 2620,
+        "cells": [
+          {
+            "label": "YOU WIN $1.00",
+            "x": 54,
+            "y": 4,
+            "rgb": [
+              218,
+              184,
+              113
+            ]
+          },
+          {
+            "label": "-$0.50",
+            "x": 108,
+            "y": 6,
+            "rgb": [
+              220,
+              105,
+              92
+            ]
+          }
+        ]
+      },
+      "stable_win": {
+        "sequence": 128,
+        "at_ms": 3430,
+        "cells": [
+          {
+            "label": "YOU WIN $1.00",
+            "x": 54,
+            "y": 4,
+            "rgb": [
+              218,
+              184,
+              113
+            ]
+          },
+          {
+            "label": "-$0.50",
+            "x": 108,
+            "y": 6,
+            "rgb": [
+              220,
+              105,
+              92
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}

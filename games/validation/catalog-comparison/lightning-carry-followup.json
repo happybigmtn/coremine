@@ -1,0 +1,589 @@
+{
+  "schema_version": 1,
+  "game_id": "lightning-blackjack",
+  "finding_id": "AUD-004",
+  "status": "Scoped ordinary full-qualified carry-loss5x and carry-win2x captured and native replay matched; full variant parity remains partial",
+  "capture_completion": "two complete ordinary earn→spend chains, loss and positive multiplier payout; exact6x spend and other branches open",
+  "specification_completion": "evidence-linked follow-up requirements below; main game specification/ledger intentionally unchanged",
+  "terminal_validation_completion": "two fixture-byte-bound installedREA6.2 keyboard/native replay captures pass20semantic checks on frozen root follow-up binary; no complete continuous native earn→spend test or full package admission",
+  "engine_integration_completion": "deferred; no PaperRNG/EDGE/onchain authority",
+  "historical_audit_binary_sha256": "32cda6a4508dc4665038c07e67d25f352760ca3b8308bb258f0bdd4fd5982825",
+  "followup_native_binary_sha256": "788a6f34a551e56c161bd7552289fbfd9eb1140e4aa5c513d8fda4d59215f14c",
+  "investigation_bound": {
+    "maximum_active_browser_minutes": 15,
+    "maximum_fresh_sessions": 3,
+    "actual_fresh_sessions": 2,
+    "actual_rounds": 8,
+    "stop_reason": "Full-qualified ordinary carry loss and positive payout obtained; no further rarity search",
+    "historical_session": "Port9333 no longer running; no historical earned6x token/state was recreated",
+    "driver_path": "research/evidence/catalog-comparison/lightning-carry/carry-driver.mjs",
+    "driver_sha256": "f113a92dc2b02de23fc3a0a07cdfc7fad7207e800edbfffe12d77950a171c5d3"
+  },
+  "installed_schema_boundary": {
+    "installed_REA_version": "6.2.0",
+    "installed_domain_schema": "research/evidence/catalog-comparison/environment/processScenarioSchema.json",
+    "schema_sha256": "0af597c6366ba298f04ef460176685ff1a0ae4442aca097250066890ebb9ad9c",
+    "newer_source_docs_version": "6.4.0, not used as installed capability authority",
+    "baseline_browser": "Companion actual iframe/CDN/native inputs; no fresh REA webpage inspection was mixed into ordinary baseline",
+    "native_failure_preserved": "v1 submitted manifest-only executable_sha256 as input and was rejected as unknown_argument before process launch. Both original failure envelopes remain; v2 omits the field, freezes/cross-checks actual binary externally and captures fixture bytes."
+  },
+  "witnesses": [
+    {
+      "witness_id": "LBJ-CARRY-LOSS-001",
+      "observation_class": "ordinary gameplay",
+      "session": "session-1",
+      "rounds_retained": 4,
+      "earn_round": 3,
+      "spend_round": 4,
+      "earned_multiplier": 5,
+      "eligible_principal_cents": 100,
+      "starting_balance_cents": 99600,
+      "placed_principal_cents": 100,
+      "mandatory_fee_cents": 100,
+      "debit_cents": 200,
+      "after_place_balance_cents": 99400,
+      "fresh_round_identity_verified_privately": true,
+      "submitted_targets": [
+        {
+          "betSpot": "LightningMain",
+          "amount": 1
+        },
+        {
+          "betSpot": "LightningFee",
+          "amount": 1
+        }
+      ],
+      "accepted_targets": [
+        {
+          "spot": "LightningMain",
+          "amount": 1,
+          "status": "Accepted"
+        },
+        {
+          "spot": "LightningFee",
+          "amount": 1,
+          "status": "Accepted"
+        }
+      ],
+      "stand_event_index": 99,
+      "principal_result": [
+        {
+          "spot": "LightningMain",
+          "amount": 1,
+          "status": "Accepted",
+          "payout": {
+            "multiplier": 0,
+            "winAmount": 0
+          }
+        },
+        {
+          "spot": "LightningFee",
+          "amount": 1,
+          "status": "Accepted",
+          "payout": {
+            "multiplier": 0,
+            "winAmount": 0
+          }
+        }
+      ],
+      "gross_cents": 0,
+      "net_cents": -200,
+      "final_balance_cents": 99400,
+      "new_multiplier": null,
+      "new_eligible_cents": 0,
+      "incoming_game_quotes": [
+        2,
+        3,
+        4,
+        5,
+        8,
+        12
+      ],
+      "balance_receipts": [
+        {
+          "event_index": 89,
+          "type": "balanceUpdated",
+          "amounts": [
+            994.0
+          ],
+          "currency": "USD",
+          "received_at": "2026-10-13T02:03:15.433Z"
+        },
+        {
+          "event_index": 101,
+          "type": "balanceUpdated",
+          "amounts": [
+            994.0
+          ],
+          "currency": "USD",
+          "received_at": "2026-10-13T02:03:22.771Z"
+        }
+      ],
+      "event_bindings": {
+        "earn_place": 64,
+        "earn_game": 67,
+        "earn_resolved": 75,
+        "spend_place": 87,
+        "spend_game": 90,
+        "spend_resolved": 102
+      },
+      "restored_controls": "Visible enabled REBET after fresh Resolved and expected final balance; source shows TOTAL BET0 after loss, LAST WIN3 after win",
+      "fixture_path": "research/evidence/catalog-comparison/lightning-carry/ordinary-carried-five-loss-001.json",
+      "fixture_sha256": "294c84a204af6ca330cad694a8a0618f2224952b0cd653229ec693cfd10d7057",
+      "scene_and_timeline": {
+        "place": [
+          {
+            "name": "r4-main-place",
+            "input": "native-canvas-click",
+            "scene": "lightning-single-seat-betting-current-canvas",
+            "box": {
+              "x": 88.328125,
+              "y": 303.40625,
+              "width": 741.328125,
+              "height": 417
+            },
+            "xy": [
+              458.9921875,
+              595.30625
+            ],
+            "intended_target": "Main $1 principal plus mandatory equal fee; carry routing must be receipt-proven",
+            "at": 1791856991923,
+            "network_before": 85
+          }
+        ],
+        "public-decision": [
+          {
+            "name": "r4-public-3-25",
+            "at": 1791856999638,
+            "input": "readonly-DOM-and-screenshot"
+          }
+        ],
+        "settled-ready": [
+          {
+            "name": "r4-settled-ready",
+            "at": 1791857013321,
+            "input": "readonly-DOM-and-screenshot"
+          }
+        ]
+      },
+      "network_path": "research/evidence/catalog-comparison/lightning-carry/session-1/network.json",
+      "network_sha256": "df92f46533ff89a512e625b228c19fc680a8720c9408b0478837b28b3f1654f7",
+      "recording_path": "research/evidence/catalog-comparison/lightning-carry/session-1/recording.json",
+      "recording_sha256": "19533714ff9ce19412bc9b88d87ed0329af760e6582da501491ee238841fdfd7",
+      "frame_count": 975,
+      "frame_duration_seconds": 105.88448905944824,
+      "maximum_frame_gap_seconds": 1.0928001403808594,
+      "every_frame_sha_verified": true,
+      "source": {
+        "url": {
+          "origin": "https://static.egcdn.com",
+          "path": "/frontend/evo/r2/js/rngblackja.lightning.b946f860.js"
+        },
+        "sha256": "a626d25059f3adc0014f4128297db2a04729790d6c104541901df4a28f70f594",
+        "bytes": 1060195,
+        "private_path": "research/evidence/catalog-comparison/lightning-carry/session-1/cdn/a626d25059f3adc0014f4128297db2a04729790d6c104541901df4a28f70f594.js"
+      },
+      "baseline": {
+        "reduced_motion": "no-preference",
+        "service_workers": "allow owned Chromium profile",
+        "debugger_pauses": false,
+        "V8_timing_instrumentation": false,
+        "request_synthesis": false,
+        "outcome_replacement": false,
+        "canvas_geometry": "Each placement uses current actual canvas box, scene-relative center(.5,.7), followed by expected debit/total and accepted target receipts",
+        "readiness": "Loading hidden, visible enabled native controls, fresh Game/Resolved receipt, public decision, final balance plus restored controls; fixed100ms pointer hold only"
+      }
+    },
+    {
+      "witness_id": "LBJ-CARRY-WIN-001",
+      "observation_class": "ordinary gameplay",
+      "session": "session-2",
+      "rounds_retained": 4,
+      "earn_round": 3,
+      "spend_round": 4,
+      "earned_multiplier": 2,
+      "eligible_principal_cents": 100,
+      "starting_balance_cents": 99600,
+      "placed_principal_cents": 100,
+      "mandatory_fee_cents": 100,
+      "debit_cents": 200,
+      "after_place_balance_cents": 99400,
+      "fresh_round_identity_verified_privately": true,
+      "submitted_targets": [
+        {
+          "betSpot": "LightningMain",
+          "amount": 1
+        },
+        {
+          "betSpot": "LightningFee",
+          "amount": 1
+        }
+      ],
+      "accepted_targets": [
+        {
+          "spot": "LightningMain",
+          "amount": 1,
+          "status": "Accepted"
+        },
+        {
+          "spot": "LightningFee",
+          "amount": 1,
+          "status": "Accepted"
+        }
+      ],
+      "stand_event_index": 99,
+      "principal_result": [
+        {
+          "spot": "LightningMain",
+          "amount": 1,
+          "status": "Accepted",
+          "payout": {
+            "multiplier": 3,
+            "winAmount": 3
+          }
+        },
+        {
+          "spot": "LightningFee",
+          "amount": 1,
+          "status": "Accepted",
+          "payout": {
+            "multiplier": 0,
+            "winAmount": 0
+          }
+        }
+      ],
+      "gross_cents": 300,
+      "net_cents": 100,
+      "final_balance_cents": 99700,
+      "new_multiplier": 6,
+      "new_eligible_cents": 100,
+      "incoming_game_quotes": [
+        2,
+        4,
+        5,
+        6,
+        10,
+        15
+      ],
+      "balance_receipts": [
+        {
+          "event_index": 89,
+          "type": "balanceUpdated",
+          "amounts": [
+            994.0
+          ],
+          "currency": "USD",
+          "received_at": "2026-10-13T02:06:05.194Z"
+        },
+        {
+          "event_index": 101,
+          "type": "balanceUpdated",
+          "amounts": [
+            997.0
+          ],
+          "currency": "USD",
+          "received_at": "2026-10-13T02:06:12.679Z"
+        }
+      ],
+      "event_bindings": {
+        "earn_place": 64,
+        "earn_game": 67,
+        "earn_resolved": 75,
+        "spend_place": 87,
+        "spend_game": 90,
+        "spend_resolved": 102
+      },
+      "restored_controls": "Visible enabled REBET after fresh Resolved and expected final balance; source shows TOTAL BET0 after loss, LAST WIN3 after win",
+      "fixture_path": "research/evidence/catalog-comparison/lightning-carry/ordinary-carried-two-win-001.json",
+      "fixture_sha256": "40e35488e9cc310af4dc39ad6321d2efa5160a3fe16b9785a15f10885326afb3",
+      "scene_and_timeline": {
+        "place": [
+          {
+            "name": "r4-main-place",
+            "input": "native-canvas-click",
+            "scene": "lightning-single-seat-betting-current-canvas",
+            "box": {
+              "x": 88.328125,
+              "y": 303.40625,
+              "width": 741.328125,
+              "height": 417
+            },
+            "xy": [
+              458.9921875,
+              595.30625
+            ],
+            "intended_target": "Main $1 principal plus mandatory equal fee; carry routing must be receipt-proven",
+            "at": 1791857161599,
+            "network_before": 85
+          }
+        ],
+        "public-decision": [
+          {
+            "name": "r4-public-3-25",
+            "at": 1791857169485,
+            "input": "readonly-DOM-and-screenshot"
+          }
+        ],
+        "settled-ready": [
+          {
+            "name": "r4-settled-ready",
+            "at": 1791857188348,
+            "input": "readonly-DOM-and-screenshot"
+          }
+        ]
+      },
+      "network_path": "research/evidence/catalog-comparison/lightning-carry/session-2/network.json",
+      "network_sha256": "bc343cd1dcf288df0df0ddcc8ed69323669b6083ae3b0535d8939617fd62f032",
+      "recording_path": "research/evidence/catalog-comparison/lightning-carry/session-2/recording.json",
+      "recording_sha256": "32b3049dc9575bfc794d8cedd4956c5f343b04e02bf25f6927a66f8e7420dd63",
+      "frame_count": 1066,
+      "frame_duration_seconds": 111.04923820495605,
+      "maximum_frame_gap_seconds": 0.9666650295257568,
+      "every_frame_sha_verified": true,
+      "source": {
+        "url": {
+          "origin": "https://static.egcdn.com",
+          "path": "/frontend/evo/r2/js/rngblackja.lightning.b946f860.js"
+        },
+        "sha256": "a626d25059f3adc0014f4128297db2a04729790d6c104541901df4a28f70f594",
+        "bytes": 1060195,
+        "private_path": "research/evidence/catalog-comparison/lightning-carry/session-2/cdn/a626d25059f3adc0014f4128297db2a04729790d6c104541901df4a28f70f594.js"
+      },
+      "baseline": {
+        "reduced_motion": "no-preference",
+        "service_workers": "allow owned Chromium profile",
+        "debugger_pauses": false,
+        "V8_timing_instrumentation": false,
+        "request_synthesis": false,
+        "outcome_replacement": false,
+        "canvas_geometry": "Each placement uses current actual canvas box, scene-relative center(.5,.7), followed by expected debit/total and accepted target receipts",
+        "readiness": "Loading hidden, visible enabled native controls, fresh Game/Resolved receipt, public decision, final balance plus restored controls; fixed100ms pointer hold only"
+      }
+    }
+  ],
+  "native_replay": [
+    {
+      "label": "five-loss",
+      "observation_class": "ordinary-capture-linked native replay; deterministic recorded cards and initial carry state",
+      "capture_path": "research/evidence/catalog-comparison/lightning-carry/native-five-loss-v2-capture.json",
+      "capture_sha256": "985fd3eacf8da4d7e34d88c2a16a5ec2169d285d572b620023cd241fdc42b2df",
+      "evidence_id": "ev_2312ac3a27d697698f4f2e70f89a981a72f2425af3a00a4f705cbce032496345",
+      "REA_version": "6.2.0",
+      "binary_sha256": "788a6f34a551e56c161bd7552289fbfd9eb1140e4aa5c513d8fda4d59215f14c",
+      "exit": {
+        "code": 0,
+        "signal": 0,
+        "reason": "exited"
+      },
+      "truncated": false,
+      "fixture_sha_before": "294c84a204af6ca330cad694a8a0618f2224952b0cd653229ec693cfd10d7057",
+      "fixture_sha_after": "294c84a204af6ca330cad694a8a0618f2224952b0cd653229ec693cfd10d7057",
+      "rendered_frames": 275,
+      "semantic_checks": [
+        {
+          "at_ms": 500,
+          "text": "Balance $994.00",
+          "passed": true
+        },
+        {
+          "at_ms": 500,
+          "text": "active $2.00",
+          "passed": true
+        },
+        {
+          "at_ms": 500,
+          "text": "Lightning portion $1.00",
+          "passed": true
+        },
+        {
+          "at_ms": 7100,
+          "text": "Balance $994.00",
+          "passed": true
+        },
+        {
+          "at_ms": 7100,
+          "text": "returned $0.00",
+          "passed": true
+        },
+        {
+          "at_ms": 7100,
+          "text": "net -$2.00",
+          "passed": true
+        },
+        {
+          "at_ms": 7100,
+          "text": "Carry 1x",
+          "passed": true
+        },
+        {
+          "at_ms": 7100,
+          "text": "qualifies up to $0.00",
+          "passed": true
+        },
+        {
+          "at_ms": 7100,
+          "text": "LOSS",
+          "passed": true
+        },
+        {
+          "at_ms": 7100,
+          "text": "Lightning Fee",
+          "passed": true
+        }
+      ],
+      "cleanup": {
+        "owned_process_group": "verified",
+        "temporary_root": "removed"
+      },
+      "scope": "b→m→Enter debit/fee/qualified portion, Space public opening, s Stand, visible final finances/carry and q. Producer earn hand is not replayed continuously before the spend hand; full native earn→spend handoff remains unvalidated. Scheduled native inputs are checked against rendered frame state; browser input/readiness is state-based."
+    },
+    {
+      "label": "two-win",
+      "observation_class": "ordinary-capture-linked native replay; deterministic recorded cards and initial carry state",
+      "capture_path": "research/evidence/catalog-comparison/lightning-carry/native-two-win-v2-capture.json",
+      "capture_sha256": "9e9251935c35fa0cb6ae80a041ba28b2b4ca15925eb26da12b7e45868ae6672b",
+      "evidence_id": "ev_558d022eeb1011dc940cfef3048c7f11da5c857e13bf2ac8dba0de296e501b72",
+      "REA_version": "6.2.0",
+      "binary_sha256": "788a6f34a551e56c161bd7552289fbfd9eb1140e4aa5c513d8fda4d59215f14c",
+      "exit": {
+        "code": 0,
+        "signal": 0,
+        "reason": "exited"
+      },
+      "truncated": false,
+      "fixture_sha_before": "40e35488e9cc310af4dc39ad6321d2efa5160a3fe16b9785a15f10885326afb3",
+      "fixture_sha_after": "40e35488e9cc310af4dc39ad6321d2efa5160a3fe16b9785a15f10885326afb3",
+      "rendered_frames": 279,
+      "semantic_checks": [
+        {
+          "at_ms": 500,
+          "text": "Balance $994.00",
+          "passed": true
+        },
+        {
+          "at_ms": 500,
+          "text": "active $2.00",
+          "passed": true
+        },
+        {
+          "at_ms": 500,
+          "text": "Lightning portion $1.00",
+          "passed": true
+        },
+        {
+          "at_ms": 7120,
+          "text": "Balance $997.00",
+          "passed": true
+        },
+        {
+          "at_ms": 7120,
+          "text": "returned $3.00",
+          "passed": true
+        },
+        {
+          "at_ms": 7120,
+          "text": "net $1.00",
+          "passed": true
+        },
+        {
+          "at_ms": 7120,
+          "text": "Carry 6x",
+          "passed": true
+        },
+        {
+          "at_ms": 7120,
+          "text": "qualifies up to $1.00",
+          "passed": true
+        },
+        {
+          "at_ms": 7120,
+          "text": "WIN",
+          "passed": true
+        },
+        {
+          "at_ms": 7120,
+          "text": "Lightning Fee",
+          "passed": true
+        }
+      ],
+      "cleanup": {
+        "owned_process_group": "verified",
+        "temporary_root": "removed"
+      },
+      "scope": "b→m→Enter debit/fee/qualified portion, Space public opening, s Stand, visible final finances/carry and q. Producer earn hand is not replayed continuously before the spend hand; full native earn→spend handoff remains unvalidated. Scheduled native inputs are checked against rendered frame state; browser input/readiness is state-based."
+    }
+  ],
+  "requirement_mapping": [
+    {
+      "requirement_id": "LBJ.CARRY.ORDINARY.FULL_QUALIFIED_ALLOCATE",
+      "related_ledger_case": "lbj.lightning.carry.stake-at-limit",
+      "captured_fact": "With prior paidFee$1 and carried5x/2x, intended$1 routes entirely to accepted LightningMain$1, fee$1, no ordinary Main portion; debit$2",
+      "native_equivalent": "src/lightning_blackjack/app.rs:place allocates eligible principal; src/lightning_blackjack/rules.rs:freeze carries it into round",
+      "verifier": "Both placed replay frames show active$2/qualified$1 and match accepted source receipts",
+      "scope": "one denomination/limit, not all stake-boundary cases"
+    },
+    {
+      "requirement_id": "LBJ.CARRY.ORDINARY.LOSS_CLEAR",
+      "related_ledger_cases": [
+        "lbj.lightning.carry.multiplied-loss",
+        "lbj.lightning.carry.loss-reset"
+      ],
+      "captured_fact": "5x-qualified$1 loses; gross0,fee0, balance994, result multiplier/paidFee null; REBET restored",
+      "native_equivalent": "src/lightning_blackjack/rules.rs:settle clears carry to1/eligible0; retained fee row and visible net−2",
+      "verifier": "ev_2312ac3a27d697698f4f2e70f89a981a72f2425af3a00a4f705cbce032496345",
+      "scope": "Stand hard18 loss only; later cancel/rebet/reload/push and exact6x loss not covered"
+    },
+    {
+      "requirement_id": "LBJ.CARRY.ORDINARY.WIN_PROFIT_MULTIPLE",
+      "related_ledger_cases": [
+        "lbj.lightning.carry.multiplied-win",
+        "lbj.lightning.carry.next-limit",
+        "lbj.lightning.carry.score20"
+      ],
+      "captured_fact": "2x-qualified$1 wins hard20 against bust25; gross3 = principal1+profit2, fee0; net after$1fee +1; balance997; next6x eligible1",
+      "native_equivalent": "src/lightning_blackjack/rules.rs:settle adds eligible×multiplier−baseprofit, earns score20 quote and fee-derived next limit",
+      "verifier": "ev_558d022eeb1011dc940cfef3048c7f11da5c857e13bf2ac8dba0de296e501b72",
+      "scope": "full-qualified standard win/one hand; natural/mixed/split/double/insurance excluded"
+    },
+    {
+      "requirement_id": "LBJ.CARRY.QUOTE_VARIABILITY",
+      "related_ledger_cases": [
+        "lbj.lightning.carry.quote-arrival",
+        "lbj.lightning.carry.quote-generation-distribution"
+      ],
+      "captured_fact": "Four distinct six-quote arrays occur in the eight ordinary hands; old observed array is not constant",
+      "native_equivalent": "Capture replay next_quotes supports actual arrays; default OBSERVED_QUOTES remains local approximation",
+      "verifier": "All8Game/Resolved receipts; source hash identity retained",
+      "scope": "Presence/variability only; no probability/RTP/independence/house-edge inference"
+    }
+  ],
+  "interaction_animation_mapping": {
+    "placement": "Actual board chip and multiplier at center→native Main+qualified-portion chip row/fee, successful debit verified",
+    "carry_award": "Visible5x aftersession1round3 and6x aftersession2round4→native Carry badge and eligible limit",
+    "opening": "Public player cards/dealer upcard, hidden fieldempty→native staged opening; normal timestamps retained",
+    "decision": "Native visible Stand→keyboard s or context decision popup",
+    "settlement": "Actual freshResolved/balance then enabledREBET→native per-hand result/fee row, balance/gross/net/carry; full animation crispness/event timing comparison still open",
+    "adaptation": "Terminal labels full qualified principal Main plus separate Lightning portion; source receipt calls that portion LightningMain. Compressed card timings remain deliberate adaptation."
+  },
+  "unresolved_cases": [
+    "lbj.lightning.carry.stake-below-limit",
+    "lbj.lightning.carry.stake-above-limit",
+    "lbj.lightning.carry.mixed-main-and-lightning",
+    "lbj.lightning.carry.mixed-split",
+    "lbj.lightning.carry.mixed-double",
+    "lbj.lightning.carry.push-retention",
+    "lbj.lightning.carry.multiplied-natural",
+    "lbj.lightning.carry.cancel-rebet",
+    "lbj.lightning.carry.reload-persistence",
+    "lbj.lightning.carry.quote-generation-distribution",
+    "lbj.lightning.carry.winning-strike-motion",
+    "lbj.lightning.carry.selected-tombstone-motion"
+  ],
+  "next_decisive_actions": [
+    "Root may integrate sanitized fixtures into the game pack and add focused named case links; admit those new inputs in candidate guard. No source/ledger/Git edits were made here.",
+    "Add a continuous native earn→spend keyboard replay/event verifier, because current one-round fixtures initialize carried state from actual prior receipts.",
+    "Next independent ordinary slice: above/below-limit accepted Main/LightningMain mix and cent allocation; then natural/push/split/double/insurance/cancel/rebet/reload. Do not extrapolate2x-win to all multiplier values or recover quote probabilities from8hands.",
+    "Keep historical all-eleven audit and existing suite index immutable; record new full-package candidate admission separately."
+  ],
+  "local_issue_reference": ".scratch/edge-suite/issues/07-lightning-blackjack.md"
+}

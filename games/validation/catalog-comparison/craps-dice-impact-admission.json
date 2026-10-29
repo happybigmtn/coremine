@@ -1,0 +1,563 @@
+{
+  "schema_version": 1,
+  "game_id": "craps",
+  "git_state": "Qualified candidate; committed binding follows separately",
+  "binary_sha256": "8048018228d6e37dfdc8474f5732050d39ed24740a098ff75685a648883e59d0",
+  "source_and_tests_digest": "499e37b45e4be5d162b5a09c7e81f4e8078afb60b06a760d8c90d2d15b6a7961",
+  "guarded_input_count": 321,
+  "all_guarded_inputs_match": true,
+  "source_build": "rngcraps.6bbff499",
+  "source_index": "craps-working-mixed-evidence.json",
+  "source_index_sha256": "7eaf32db9c727856fcd5e8a6a2bd62286a915f73e41bbd850b8f498b722abfff",
+  "source_frames": 4516,
+  "actual_ordinary_rounds": 3,
+  "attempts": 6,
+  "failed_attempts_retained": 5,
+  "new_source_verified_cases": [],
+  "tests": {
+    "named_passes": 284,
+    "strict_all_target_clippy": "pass",
+    "locked_offline_build": "pass"
+  },
+  "native": {
+    "actual_REA_processes": 40,
+    "working_journeys": 4,
+    "rerun_predecessors": 40,
+    "semantic_checks": 417,
+    "rendered_frames": 11240,
+    "actual_color_frame_readbacks": 59,
+    "kernel_TTY_cases": 48,
+    "transient_snapshots": 748
+  },
+  "completion_states": {
+    "capture": "Existing independent6bbff49963/1325verified,1262open; no new ordinary browser case closure",
+    "specification": "Baseline roll frames mapped to bounded clock/geometry/impact equivalents; camera and source cadence remain open",
+    "terminal_validation": "284tests/40freshREAprocesses/417checks/59SGR/48TTYpass; full eleven-game parity open",
+    "engine_integration": "Deferred; no PaperRNG/EDGE/onchain changes"
+  },
+  "adaptations": [
+    "Cosmetic dice use elapsed time and conceal the chosen outcome until existing1s public reveal",
+    "Independent horizontal convergence; taller132x40 dice use9x5 rounded faces; compact keeps9x3 faces",
+    "Short board rows retain number-lane odds; inline chips supply exact flight origins",
+    "220ms TachyonFX outline impact; face pips remain white and legacy sweep/fade stays on separate caption",
+    "Existing1.4s settlement/2.4s restore retained; source camera/physical collection/cadence remain open"
+  ],
+  "primary_review": {
+    "path": "craps-dice-impact-review.json",
+    "sha256": "4500ae3a5a0073abd07bedcfd08b6622fa80e0834cc4cdcb536451ba1b31eeea"
+  },
+  "artifacts": [
+    {
+      "path": "research/evidence/terminal/craps-dice-impact-v1/132-impact.png",
+      "sha256": "4139e0db066e2237e22c477917bdb772b094f9717a3ad26e37ffbb477d57a672"
+    },
+    {
+      "path": "research/evidence/terminal/craps-dice-impact-v1/132-settled-win.png",
+      "sha256": "058d729c4587291843c9263f9f208cdeadd9898aa6131bb15efef1f14bcce5cf"
+    },
+    {
+      "path": "research/evidence/terminal/craps-dice-impact-v1/64-impact.png",
+      "sha256": "c83849d04ff646d043ca3e1bf9e3e58f4654e813dbf8e7eafa517941afca0953"
+    },
+    {
+      "path": "research/evidence/terminal/craps-dice-impact-v1/64-settled-win.png",
+      "sha256": "88a3adfa789ff864e5aef01a62c3fc7206a56f0ac8c73d5165ea3bc7b5df70be"
+    },
+    {
+      "path": "research/evidence/terminal/craps-dice-impact-v1/board-admission.json",
+      "sha256": "598570d79c137d7d02a98529784e852dd81373c676c9d67624c83e3c59fd0e6d"
+    },
+    {
+      "path": "research/evidence/terminal/craps-dice-impact-v1/board-verifier.log",
+      "sha256": "96cad906050456d900b74f005973d01b6fe777b4ea2369b3c3eefb23c3fd21c1"
+    },
+    {
+      "path": "research/evidence/terminal/craps-dice-impact-v1/candidate-before.json",
+      "sha256": "1e8ceca930e4edf1edca10d7895caa7d2634f125edc8e6fbebecb41b30dd522e"
+    },
+    {
+      "path": "research/evidence/terminal/craps-dice-impact-v1/capture.py",
+      "sha256": "29c3ea372efd14e075a4a444be2ba38cf7f1931f2dbc528aca435abda7b739ef"
+    },
+    {
+      "path": "research/evidence/terminal/craps-dice-impact-v1/cargo-build.log",
+      "sha256": "a11a1de8037a032bda7e33f88e31dc898d0129cfe94956add639cd289d2ce985"
+    },
+    {
+      "path": "research/evidence/terminal/craps-dice-impact-v1/cargo-clippy.log",
+      "sha256": "246baaa8d63b3c818e4f4431aa6a0cd444c89ad2ae2d3d520e4fee12ee912cad"
+    },
+    {
+      "path": "research/evidence/terminal/craps-dice-impact-v1/cargo-test.log",
+      "sha256": "e77926bba25f99684c31cc29f86ca38a6b740e632f8c024dee1577c564437562"
+    },
+    {
+      "path": "research/evidence/terminal/craps-dice-impact-v1/commands.json",
+      "sha256": "cbb795bc647bceaa0bae614a2b8c18433b53f3d01ce5e904ca47527fe7759aa9"
+    },
+    {
+      "path": "research/evidence/terminal/craps-dice-impact-v1/core-color-131-normal.command.log",
+      "sha256": "90087c4d1fba45648adf9819e2e140a5120dec31d146fe0c446900699de5a7d1"
+    },
+    {
+      "path": "research/evidence/terminal/craps-dice-impact-v1/core-color-131-normal.json",
+      "sha256": "135474e8f0e7814a16189e6e403f2a2d7d7b64f2ff14d5b53611e84929ccb654"
+    },
+    {
+      "path": "research/evidence/terminal/craps-dice-impact-v1/core-color-132-normal.command.log",
+      "sha256": "dcfa7691b26f82720db16ef9420231c78060ddfd8a93157df33c80326ddba8ec"
+    },
+    {
+      "path": "research/evidence/terminal/craps-dice-impact-v1/core-color-132-normal.json",
+      "sha256": "084f82f102daf02c4e5bff3d1c336d48e3c535b85e92eefe2c729cc51893dd8f"
+    },
+    {
+      "path": "research/evidence/terminal/craps-dice-impact-v1/core-color-132-reduced.command.log",
+      "sha256": "de2a3a7f6a07a9ba5803f9332de56900dfa6a05bb95e913de03134c95f53fbfc"
+    },
+    {
+      "path": "research/evidence/terminal/craps-dice-impact-v1/core-color-132-reduced.json",
+      "sha256": "efe10167c29e27905155520ebde1196576ced302548b081fde10e58001d98110"
+    },
+    {
+      "path": "research/evidence/terminal/craps-dice-impact-v1/core-color-133-normal.command.log",
+      "sha256": "c3c981289cd02850c89612e1b73229b13fef2ea97ff77ba49232f9bd10877fb2"
+    },
+    {
+      "path": "research/evidence/terminal/craps-dice-impact-v1/core-color-133-normal.json",
+      "sha256": "3c030ffe0b164a132b19626c173d39c7e66dd3732aed5ec84c1ec8a11ea8b170"
+    },
+    {
+      "path": "research/evidence/terminal/craps-dice-impact-v1/core-color-64-normal.command.log",
+      "sha256": "13ccd869f1f5f7172d47d2b987222cbf5ac9710507691052f07c281a1dd6ecfb"
+    },
+    {
+      "path": "research/evidence/terminal/craps-dice-impact-v1/core-color-64-normal.json",
+      "sha256": "61e87b0b3202108b449590ccfb26b977b03754690b511e9a3546744821b57cee"
+    },
+    {
+      "path": "research/evidence/terminal/craps-dice-impact-v1/core-color-64-reduced.command.log",
+      "sha256": "224f0a213c1320c03e3a5c43b1b32020813f4038c4367c304adb2fb17fda1e14"
+    },
+    {
+      "path": "research/evidence/terminal/craps-dice-impact-v1/core-color-64-reduced.json",
+      "sha256": "a223d0097948e3fcf9d17ad3fdb57d2720da6fae6dbdc8ccf5823ba337002e0f"
+    },
+    {
+      "path": "research/evidence/terminal/craps-dice-impact-v1/core-unselected-132-normal.command.log",
+      "sha256": "e7877e73c63693ec62b7c39a3f63b6ede9b20d95bf60cd7cb11ba7d0bbaf3b0a"
+    },
+    {
+      "path": "research/evidence/terminal/craps-dice-impact-v1/core-unselected-132-normal.json",
+      "sha256": "8a3f61a35e7232f32f33a301492330dfb033bde00a3e1c3ea5bc83578215d3dc"
+    },
+    {
+      "path": "research/evidence/terminal/craps-dice-impact-v1/dark-admission.json",
+      "sha256": "03ae3e8018c678d56a62b224cf8785cdf095959e2c9aae1e3e339d80af826a2a"
+    },
+    {
+      "path": "research/evidence/terminal/craps-dice-impact-v1/dark-color-readback.json",
+      "sha256": "5a61ac521b5b384116c748999d2dee25cdbdb169bef151bf81ba916e4168d8ae"
+    },
+    {
+      "path": "research/evidence/terminal/craps-dice-impact-v1/dark-verifier.log",
+      "sha256": "1d94ac7e4ec21a3ad1979646183d7f980d1f5050444c50bc620eec5a494be605"
+    },
+    {
+      "path": "research/evidence/terminal/craps-dice-impact-v1/draw_boundaries.py",
+      "sha256": "a46276ba4c7a7ee61de0b16f0c769a4aaaac9cff15ea24ddddc8641821527246"
+    },
+    {
+      "path": "research/evidence/terminal/craps-dice-impact-v1/expanded-stage-failed-test.log",
+      "sha256": "cb23b9d62de77c75612237bb5706458a9252a8a46fdc8ade1a475278aba3948d"
+    },
+    {
+      "path": "research/evidence/terminal/craps-dice-impact-v1/focused-admission.json",
+      "sha256": "5a7c393b9ff51d51218e21b03a76d2d1657a7eedd38271adc784edf3dc960631"
+    },
+    {
+      "path": "research/evidence/terminal/craps-dice-impact-v1/focused-verifier.log",
+      "sha256": "e9a9aafe0546140147b711c32ace8424fb722f5ac5145d4defd2958ae26883a3"
+    },
+    {
+      "path": "research/evidence/terminal/craps-dice-impact-v1/historical-current-index.json",
+      "sha256": "342ec9d93b73c563b155ef119e76c9beb603a5bdd56315bb8b7f5b9db3b5364b"
+    },
+    {
+      "path": "research/evidence/terminal/craps-dice-impact-v1/historical-full-index.json",
+      "sha256": "4a7dffaa54fa300ee68308ba35da174171086281d91bdfb10b3d3a6631981fd4"
+    },
+    {
+      "path": "research/evidence/terminal/craps-dice-impact-v1/impact-readback.json",
+      "sha256": "0bcc77070c4873101a91aa517636d300415bf1c02c2a6a1e334073cbb205469a"
+    },
+    {
+      "path": "research/evidence/terminal/craps-dice-impact-v1/inline-origin-failed-test.log",
+      "sha256": "820b006ff2145fe5002113d358c58c2f265c226ae66b3e1170ca1039145b64fb"
+    },
+    {
+      "path": "research/evidence/terminal/craps-dice-impact-v1/inputs-before.json",
+      "sha256": "985fa0e23f2d6c11942745850f0be60eba98c6bee4ae80be4c08b81e49d2ac6f"
+    },
+    {
+      "path": "research/evidence/terminal/craps-dice-impact-v1/kernel-TTY.log",
+      "sha256": "2ab196b6d4097cf1832b2ebdef2edb030ca8d0f0a4735f16808b9080644f1860"
+    },
+    {
+      "path": "research/evidence/terminal/craps-dice-impact-v1/motion-resize.command.log",
+      "sha256": "64067103c33a2ca89bb054320015284d7d6f1e17db7ce1f7b26f72b648ca3adf"
+    },
+    {
+      "path": "research/evidence/terminal/craps-dice-impact-v1/motion-resize.json",
+      "sha256": "82137a8dc5f998b3096b6fbbff85c0e6bb231052975d25ce2a3bc5c050695b63"
+    },
+    {
+      "path": "research/evidence/terminal/craps-dice-impact-v1/motion-skip.command.log",
+      "sha256": "b15991292777ace330c8ebf25191c90abbc83343869e048eb26f5aa7c450de6a"
+    },
+    {
+      "path": "research/evidence/terminal/craps-dice-impact-v1/motion-skip.json",
+      "sha256": "8e19fa1c6cfa40898d708163db8d1398dc1e6e1e1d64fc7724fdcf24112d80a0"
+    },
+    {
+      "path": "research/evidence/terminal/craps-dice-impact-v1/native-color-readback.json",
+      "sha256": "cd572b53ad7754b57c6d7420d9f4e024c5f3462826e3e8ff9a9d2c195291c3da"
+    },
+    {
+      "path": "research/evidence/terminal/craps-dice-impact-v1/native-craps-board-wait-132-normal.command.log",
+      "sha256": "8be3dd6a36f2f42ad94b3632f8f35ca302e81dc589135f547da7a28e060ac84f"
+    },
+    {
+      "path": "research/evidence/terminal/craps-dice-impact-v1/native-craps-board-wait-132-normal.json",
+      "sha256": "f9a43e753140f4ebd232f6c0b14def599f2e8ed1de8874c6921a76561dbb41fc"
+    },
+    {
+      "path": "research/evidence/terminal/craps-dice-impact-v1/native-craps-board-wait-132-reduced.command.log",
+      "sha256": "075c44f6cede782ac62cd5c1dd2d574c3148571991abccb7e8182b63a652d2cf"
+    },
+    {
+      "path": "research/evidence/terminal/craps-dice-impact-v1/native-craps-board-wait-132-reduced.json",
+      "sha256": "6bb138fbbbc6e403f63d0d54e068125a50dc0b24cda0bf1daea51838ee17e2d9"
+    },
+    {
+      "path": "research/evidence/terminal/craps-dice-impact-v1/native-craps-board-wait-64-normal.command.log",
+      "sha256": "9220a4e3f603f757a6dcc170a1dd09d266b8c92996c96d2976569cb15a321da2"
+    },
+    {
+      "path": "research/evidence/terminal/craps-dice-impact-v1/native-craps-board-wait-64-normal.json",
+      "sha256": "1b42fe3ef3206ef96778e0899a8bccb0ae6fb058ee18dc8536ad024f8bf1a11e"
+    },
+    {
+      "path": "research/evidence/terminal/craps-dice-impact-v1/native-craps-board-wait-64-reduced.command.log",
+      "sha256": "79b7ab688a6954121647346f1fd09a4aa484c19c3013d2704155653062d25097"
+    },
+    {
+      "path": "research/evidence/terminal/craps-dice-impact-v1/native-craps-board-wait-64-reduced.json",
+      "sha256": "e8ccc4b49fd7a3ac125e7a381ade4ceba8060ba497a1b4da10ead985555c735a"
+    },
+    {
+      "path": "research/evidence/terminal/craps-dice-impact-v1/native-craps-dark-odds-loss-132-normal.command.log",
+      "sha256": "99d3fe4e1737533edcc221e4d04267153f0e68530fb4b349496d4a842149aed6"
+    },
+    {
+      "path": "research/evidence/terminal/craps-dice-impact-v1/native-craps-dark-odds-loss-132-normal.json",
+      "sha256": "b46b0a6214743cee66ac77f817f5fd047efa66b1e587bac89a05a7c6757c0ff7"
+    },
+    {
+      "path": "research/evidence/terminal/craps-dice-impact-v1/native-craps-dark-odds-loss-132-reduced.command.log",
+      "sha256": "eeb8be7aacd08333a396428cb4a47c4e5af535c18d41ea1f837a2b1221ffcfea"
+    },
+    {
+      "path": "research/evidence/terminal/craps-dice-impact-v1/native-craps-dark-odds-loss-132-reduced.json",
+      "sha256": "62fd08dab5ff5b955288bff1e3a2ad5c1605f15069a0f7922a80f35cde7edfe5"
+    },
+    {
+      "path": "research/evidence/terminal/craps-dice-impact-v1/native-craps-dark-odds-loss-64-normal.command.log",
+      "sha256": "147919737c85f7491f203b3775327c7f4673c969b13d234fe3272047037d214b"
+    },
+    {
+      "path": "research/evidence/terminal/craps-dice-impact-v1/native-craps-dark-odds-loss-64-normal.json",
+      "sha256": "e936b15a288289ad0291aa3bfa0dd59f158c8235b9edc85aca63109ca98fe6d6"
+    },
+    {
+      "path": "research/evidence/terminal/craps-dice-impact-v1/native-craps-dark-odds-loss-64-reduced.command.log",
+      "sha256": "ec4a8b7f9f0ed2ce85d73173d7a35cddbbdbed4452c0da17ef19d93ee0c09766"
+    },
+    {
+      "path": "research/evidence/terminal/craps-dice-impact-v1/native-craps-dark-odds-loss-64-reduced.json",
+      "sha256": "8394f16488f845e1db7474b7b8be8e304a3c4dec43db5448260d022125b4a99c"
+    },
+    {
+      "path": "research/evidence/terminal/craps-dice-impact-v1/native-craps-dark-odds-win-132-normal.command.log",
+      "sha256": "d4a00f4577686096aec942982dd6bbc7f16377352d898a6b513d3c0adea83cbf"
+    },
+    {
+      "path": "research/evidence/terminal/craps-dice-impact-v1/native-craps-dark-odds-win-132-normal.json",
+      "sha256": "c35e0993f4e3a62233c751b3da69865bcfaffe2d5e4ccf5b5a3c8533673c02bf"
+    },
+    {
+      "path": "research/evidence/terminal/craps-dice-impact-v1/native-craps-dark-odds-win-132-reduced.command.log",
+      "sha256": "328e4dec2e5336938c959d5b713e596ff9c33e633902420b75bb4a083840c035"
+    },
+    {
+      "path": "research/evidence/terminal/craps-dice-impact-v1/native-craps-dark-odds-win-132-reduced.json",
+      "sha256": "b69fecd81e00228bca5a228202cefdbc4590c04de4bfc93a6b68e88b3d16b115"
+    },
+    {
+      "path": "research/evidence/terminal/craps-dice-impact-v1/native-craps-dark-odds-win-64-normal.command.log",
+      "sha256": "5515978dead224a8c01c2ef342194194e115decfb16b37ef05ca7833593ffa5b"
+    },
+    {
+      "path": "research/evidence/terminal/craps-dice-impact-v1/native-craps-dark-odds-win-64-normal.json",
+      "sha256": "e9de70219c865d39a43ef6eaa42d8f73f24b9acd8f78f5260d9a2160f8f1568b"
+    },
+    {
+      "path": "research/evidence/terminal/craps-dice-impact-v1/native-craps-dark-odds-win-64-reduced.command.log",
+      "sha256": "b6435a45fe932e8613e1bd99d5f5d577b8f826fac7bff5f9abe3d4bb6e6b5a53"
+    },
+    {
+      "path": "research/evidence/terminal/craps-dice-impact-v1/native-craps-dark-odds-win-64-reduced.json",
+      "sha256": "e46db2bf26160f4bef13f66f2ed085d001db8f40efaf8029e2c5edb9fcc717b0"
+    },
+    {
+      "path": "research/evidence/terminal/craps-dice-impact-v1/native-craps-dual-odds5-132-normal.command.log",
+      "sha256": "4640aa760d2f63c236255f0ed0b9c4b5713a894c512f803002fbc57597674a70"
+    },
+    {
+      "path": "research/evidence/terminal/craps-dice-impact-v1/native-craps-dual-odds5-132-normal.json",
+      "sha256": "81e9673fa0892a0ac91945a10fa63240c1945545d2073fcd70d38179ce548316"
+    },
+    {
+      "path": "research/evidence/terminal/craps-dice-impact-v1/native-craps-dual-odds5-132-reduced.command.log",
+      "sha256": "8181a9294b9fa75d4f6dec24a2f4c1a1eb55009ff2a9b16cacbec3bd95f94d5d"
+    },
+    {
+      "path": "research/evidence/terminal/craps-dice-impact-v1/native-craps-dual-odds5-132-reduced.json",
+      "sha256": "c5d15db0eb0f8ef87abc8f19a80f5dfad8540cb89e4aa6b6ae7a94d19dc0c6d4"
+    },
+    {
+      "path": "research/evidence/terminal/craps-dice-impact-v1/native-craps-dual-odds5-64-normal.command.log",
+      "sha256": "ebe52643588251d8c85553ac9cdf9a3da3fafa4d7f0c97f1f611eb8a022d3d0d"
+    },
+    {
+      "path": "research/evidence/terminal/craps-dice-impact-v1/native-craps-dual-odds5-64-normal.json",
+      "sha256": "bb26446fcbf1b7b957b86a4f97e17f5e5b0d75608186400cede2486db746a2ad"
+    },
+    {
+      "path": "research/evidence/terminal/craps-dice-impact-v1/native-craps-dual-odds5-64-reduced.command.log",
+      "sha256": "cd768fca196880446d24a9a904721eafd4bb57cbc928a7bfccf4fd52eea80d07"
+    },
+    {
+      "path": "research/evidence/terminal/craps-dice-impact-v1/native-craps-dual-odds5-64-reduced.json",
+      "sha256": "46b8003fd6e1bba13ccdbcc1b3a9f2088d2446c1cff4cebb7864fa4962c534e5"
+    },
+    {
+      "path": "research/evidence/terminal/craps-dice-impact-v1/native-craps-working-132-normal.command.log",
+      "sha256": "bb7d476c38506c2d6deec06632ebd8c150b84bd7a8519b5b3e6d6f46192e9c6c"
+    },
+    {
+      "path": "research/evidence/terminal/craps-dice-impact-v1/native-craps-working-132-normal.json",
+      "sha256": "5cf90d5eb5a8aad3194e5a8d5c55eb5ae09d483130e011377075b3424f70f82d"
+    },
+    {
+      "path": "research/evidence/terminal/craps-dice-impact-v1/native-craps-working-132-reduced.command.log",
+      "sha256": "48e7346b2e404197478b23bca5dc22b0218229565be4c8700f3fbacf4941e490"
+    },
+    {
+      "path": "research/evidence/terminal/craps-dice-impact-v1/native-craps-working-132-reduced.json",
+      "sha256": "1e10b7919cfb5be408026e5e185381cb38ae6da6dfe5157437ce74caca6ac006"
+    },
+    {
+      "path": "research/evidence/terminal/craps-dice-impact-v1/native-craps-working-64-normal.command.log",
+      "sha256": "1dc7e106b20deb519e9e656a2403d0458b3f03780c842c81be82335110bb1137"
+    },
+    {
+      "path": "research/evidence/terminal/craps-dice-impact-v1/native-craps-working-64-normal.json",
+      "sha256": "bf4858c1b9403420e2e350063eb483b6149b3efdc60f95b473ad07fc850a50ff"
+    },
+    {
+      "path": "research/evidence/terminal/craps-dice-impact-v1/native-craps-working-64-reduced.command.log",
+      "sha256": "ddf88e1f8229cb3a6fc6245b5fd9fd3a86004b9648010aed1e56f3419693929c"
+    },
+    {
+      "path": "research/evidence/terminal/craps-dice-impact-v1/native-craps-working-64-reduced.json",
+      "sha256": "790b2d3de8ef4ecc529d088fa42f7b377c31822d430da609746bd40e030910c5"
+    },
+    {
+      "path": "research/evidence/terminal/craps-dice-impact-v1/native-vim-american-roulette.command.log",
+      "sha256": "531cf8b31e110417ba05d43f68d136faea74d928f5020816992e11f38a247de9"
+    },
+    {
+      "path": "research/evidence/terminal/craps-dice-impact-v1/native-vim-american-roulette.json",
+      "sha256": "f89e1eabcc2bab2cd89e03b03be7d286ca48688731eca39c02cf1afc43fec44e"
+    },
+    {
+      "path": "research/evidence/terminal/craps-dice-impact-v1/native-vim-baccarat.command.log",
+      "sha256": "1a458de4ecb30f1da39a555a8c234cbb0075436b070f4fc3708d5605f363c964"
+    },
+    {
+      "path": "research/evidence/terminal/craps-dice-impact-v1/native-vim-baccarat.json",
+      "sha256": "f3c36d25e0bd684d91c67f1e5a7e939123974f325bedd2ca6c3d57ad77e8461b"
+    },
+    {
+      "path": "research/evidence/terminal/craps-dice-impact-v1/native-vim-blackjack.command.log",
+      "sha256": "6ea4ad8cef6decc4edacc551bb91bebf656e1c2789df843ea81478e133026329"
+    },
+    {
+      "path": "research/evidence/terminal/craps-dice-impact-v1/native-vim-blackjack.json",
+      "sha256": "e61ad62dafcfcada050b3fe16622c3a0e9a620ce3166349c72dbd64761ac0ddd"
+    },
+    {
+      "path": "research/evidence/terminal/craps-dice-impact-v1/native-vim-craps.command.log",
+      "sha256": "09b4d738e7074b20500bd1ec6f314853597d9c094035824e0398ee0a6c2adb9f"
+    },
+    {
+      "path": "research/evidence/terminal/craps-dice-impact-v1/native-vim-craps.json",
+      "sha256": "c95864d6ce267ef66643858d5cf30c6f79e7abd04450c409f6077ec081838cfe"
+    },
+    {
+      "path": "research/evidence/terminal/craps-dice-impact-v1/native-vim-dragon-tiger.command.log",
+      "sha256": "152db069361636a138218dcc411932507acb4e6c9362049c572d0f95fe25436e"
+    },
+    {
+      "path": "research/evidence/terminal/craps-dice-impact-v1/native-vim-dragon-tiger.json",
+      "sha256": "f3c4dccccf0f549377526a79be5a58e2584f44abbef934dc05773567ac476c07"
+    },
+    {
+      "path": "research/evidence/terminal/craps-dice-impact-v1/native-vim-dream-catcher.command.log",
+      "sha256": "75c7b966ff9b7f8b2af4b1db1078dd4904aa93986f005035895e0b24eaa81af6"
+    },
+    {
+      "path": "research/evidence/terminal/craps-dice-impact-v1/native-vim-dream-catcher.json",
+      "sha256": "75baeea405b9f3c02998e16f578122a5940966020f7cb1d494a7f08148f6c55d"
+    },
+    {
+      "path": "research/evidence/terminal/craps-dice-impact-v1/native-vim-golden-wealth-baccarat.command.log",
+      "sha256": "5f75097120b94ee660ff770e28babd02d170eca8dbfcc2285ad0dee39184a724"
+    },
+    {
+      "path": "research/evidence/terminal/craps-dice-impact-v1/native-vim-golden-wealth-baccarat.json",
+      "sha256": "5d982bac8b3fc4f92be77e28b8910b0f4fe13d16a5a707344381c8ba7863431d"
+    },
+    {
+      "path": "research/evidence/terminal/craps-dice-impact-v1/native-vim-lightning-baccarat.command.log",
+      "sha256": "f444fea3b8b17bd1bd565857775710a1487f019a0644814cdddaa061dac0c017"
+    },
+    {
+      "path": "research/evidence/terminal/craps-dice-impact-v1/native-vim-lightning-baccarat.json",
+      "sha256": "061b1996618c6071e469fe7022dccad76a448fa7b8c33c6089633a800eadba41"
+    },
+    {
+      "path": "research/evidence/terminal/craps-dice-impact-v1/native-vim-lightning-blackjack.command.log",
+      "sha256": "45b51ad7c62045f69b95283bef06b8b1c4a5387bff570d57b2a19a93b6a683a1"
+    },
+    {
+      "path": "research/evidence/terminal/craps-dice-impact-v1/native-vim-lightning-blackjack.json",
+      "sha256": "35d1388c57514ed7be17507b4b6054241f2c659014d87fa1116b77a7624f07bd"
+    },
+    {
+      "path": "research/evidence/terminal/craps-dice-impact-v1/native-vim-mega-ball.command.log",
+      "sha256": "c21faf6cb3456860447c1732efe5bafa3ddf4887b74a5e14f83f444ffa2a7390"
+    },
+    {
+      "path": "research/evidence/terminal/craps-dice-impact-v1/native-vim-mega-ball.json",
+      "sha256": "d747c72058278cec73f4dcd0f562021da080f0623686f5bcf2122015d4d9b955"
+    },
+    {
+      "path": "research/evidence/terminal/craps-dice-impact-v1/native-vim-xxxtreme-lightning-roulette.command.log",
+      "sha256": "ea8afe6fb417ec9e3df366c8ffc01e0c802d7c8e7739647b76e1ed682ac77c00"
+    },
+    {
+      "path": "research/evidence/terminal/craps-dice-impact-v1/native-vim-xxxtreme-lightning-roulette.json",
+      "sha256": "ba5d4c988a66b1a38c960d0a6ec1d273917d90f2481456e3b8ff975a1c535093"
+    },
+    {
+      "path": "research/evidence/terminal/craps-dice-impact-v1/pre-correction-test.json",
+      "sha256": "3dcc880d1ca618118440e0d0399bc287cc82539dd673fa3a65aafb15bcf8bb49"
+    },
+    {
+      "path": "research/evidence/terminal/craps-dice-impact-v1/pre-correction-test.log",
+      "sha256": "185425227c9809712285ae322794bdd6fc3f1a10f31f03d75fa6ad1b726bbe50"
+    },
+    {
+      "path": "research/evidence/terminal/craps-dice-impact-v1/preview-index.json",
+      "sha256": "4af797d2268ea8aff259b0d7d5b352ea125088ff4fd8ef64228c17ea0296ec7b"
+    },
+    {
+      "path": "research/evidence/terminal/craps-dice-impact-v1/process-commands.json",
+      "sha256": "d2b019abcdf8860c768bd8e23d1deb95d8c9668e5d0c10373d42c7434ac6d23a"
+    },
+    {
+      "path": "research/evidence/terminal/craps-dice-impact-v1/publish.py",
+      "sha256": "51ce640d257da9502f0cb0930b73e6b50c47515ad4b55fce18321b486f6fa13a"
+    },
+    {
+      "path": "research/evidence/terminal/craps-dice-impact-v1/read-colors.log",
+      "sha256": "6f5b0d4e9bf84050b46a6793743b1afde1133fb03f1f6bcd065ca45e5095b3ae"
+    },
+    {
+      "path": "research/evidence/terminal/craps-dice-impact-v1/read-colors.mjs",
+      "sha256": "57e0cc75f38219c9054c5226eac7bcab14bc1f664c54cecbe60636bfd6e8853b"
+    },
+    {
+      "path": "research/evidence/terminal/craps-dice-impact-v1/read-dark-colors.log",
+      "sha256": "4ceb34a0848d956264e150b5b5a085aee258d5f0d7e73a4e376ec1d7d13334b9"
+    },
+    {
+      "path": "research/evidence/terminal/craps-dice-impact-v1/read-dark-colors.mjs",
+      "sha256": "477ddaa6076e1c5170f4839b23141770b2a390d5a37b0670bbc6415294b581a7"
+    },
+    {
+      "path": "research/evidence/terminal/craps-dice-impact-v1/read-impact.log",
+      "sha256": "ad7c1017f7de46f163b884799c89d47e5a3588ef4124cedbb6af7a748108f956"
+    },
+    {
+      "path": "research/evidence/terminal/craps-dice-impact-v1/read-impact.mjs",
+      "sha256": "99f47cf5a7ffeb349b0c36c00b4c5541afa70db33812213741c4fcbeee0d4d75"
+    },
+    {
+      "path": "research/evidence/terminal/craps-dice-impact-v1/regression-admission.json",
+      "sha256": "556902af7682a9d03c73ef49b2e19ff0b184cec7893856033df24c2b5b954689"
+    },
+    {
+      "path": "research/evidence/terminal/craps-dice-impact-v1/regressions-verifier.log",
+      "sha256": "22ad9bbe08f17d4e53e02b554a51062a0c4c3b8a303c964494c9b2eeff7419ac"
+    },
+    {
+      "path": "research/evidence/terminal/craps-dice-impact-v1/selected-regressions.json",
+      "sha256": "a64fcca112c078e576f443765955060c5de92a0e73434b29d72df980bced0599"
+    },
+    {
+      "path": "research/evidence/terminal/craps-dice-impact-v1/verify-board.py",
+      "sha256": "f79751d79ad7b9abbd71fce20908c4e3b1036e313fa561a3519708af43554667"
+    },
+    {
+      "path": "research/evidence/terminal/craps-dice-impact-v1/verify-dark.py",
+      "sha256": "e27f680ef82bdd37e1edecc9ad838c8f80b78bf663c6a6a31a4948cad627e275"
+    },
+    {
+      "path": "research/evidence/terminal/craps-dice-impact-v1/verify-focused.py",
+      "sha256": "2bb5384343a872a3ce1f32679c7ba559b2654f9e4a67b5dd439603f3fa8e129c"
+    },
+    {
+      "path": "research/evidence/terminal/craps-dice-impact-v1/verify-regressions.py",
+      "sha256": "13ef5fa69f8a3b49f9897614684cc936fb6d86f45549833d32ee7c241ab46b95"
+    },
+    {
+      "path": "research/evidence/terminal/craps-dice-impact-v1/verify-working.py",
+      "sha256": "3bf81243e1757201072e8cc56f51c307590225c554261e85d7cfbfb855825e16"
+    },
+    {
+      "path": "research/evidence/terminal/craps-dice-impact-v1/working-admission.json",
+      "sha256": "f085fc64c8f28d880dfaa0bdd5c60f755d2f1ff21360474ffd31caf34885b2a8"
+    },
+    {
+      "path": "research/evidence/terminal/craps-dice-impact-v1/working-verifier.log",
+      "sha256": "051fe1f75049c1ebb43c97cd534b740f4fded022a61cee1174f4f60aa75d34f7"
+    }
+  ],
+  "source_observations": {
+    "path": "craps-dice-impact-observations.json",
+    "sha256": "64e71acb492c414c1a9b47a6815b7fb86a0db55c5e8378c007e252e71e3c88c9"
+  }
+}

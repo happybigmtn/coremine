@@ -1,0 +1,231 @@
+{
+  "id": "tutorial-roster-v1",
+  "mode": "tutorial",
+  "geometry_reference": "tutorial-win6-v3/selected-win6.png; camera fixed; reacquire canvas rect before each action; verify exact heading",
+  "actions": [
+    {
+      "id": "win-4",
+      "kind": "canvas",
+      "target_id": "craps.win.4",
+      "x": 0.292,
+      "y": 0.375,
+      "expected_heading": "PLACE TO WIN 4"
+    },
+    {
+      "id": "win-5",
+      "kind": "canvas",
+      "target_id": "craps.win.5",
+      "x": 0.348,
+      "y": 0.375,
+      "expected_heading": "PLACE TO WIN 5"
+    },
+    {
+      "id": "win-6",
+      "kind": "canvas",
+      "target_id": "craps.win.6",
+      "x": 0.408,
+      "y": 0.375,
+      "expected_heading": "PLACE TO WIN 6"
+    },
+    {
+      "id": "win-8",
+      "kind": "canvas",
+      "target_id": "craps.win.8",
+      "x": 0.465,
+      "y": 0.375,
+      "expected_heading": "PLACE TO WIN 8"
+    },
+    {
+      "id": "win-9",
+      "kind": "canvas",
+      "target_id": "craps.win.9",
+      "x": 0.525,
+      "y": 0.375,
+      "expected_heading": "PLACE TO WIN 9"
+    },
+    {
+      "id": "win-10",
+      "kind": "canvas",
+      "target_id": "craps.win.10",
+      "x": 0.583,
+      "y": 0.375,
+      "expected_heading": "PLACE TO WIN 10"
+    },
+    {
+      "id": "lose-4",
+      "kind": "canvas",
+      "target_id": "craps.lose.4",
+      "x": 0.292,
+      "y": 0.238,
+      "expected_heading": "PLACE TO LOSE 4"
+    },
+    {
+      "id": "lose-5",
+      "kind": "canvas",
+      "target_id": "craps.lose.5",
+      "x": 0.348,
+      "y": 0.238,
+      "expected_heading": "PLACE TO LOSE 5"
+    },
+    {
+      "id": "lose-6",
+      "kind": "canvas",
+      "target_id": "craps.lose.6",
+      "x": 0.408,
+      "y": 0.238,
+      "expected_heading": "PLACE TO LOSE 6"
+    },
+    {
+      "id": "lose-8",
+      "kind": "canvas",
+      "target_id": "craps.lose.8",
+      "x": 0.465,
+      "y": 0.238,
+      "expected_heading": "PLACE TO LOSE 8"
+    },
+    {
+      "id": "lose-9",
+      "kind": "canvas",
+      "target_id": "craps.lose.9",
+      "x": 0.525,
+      "y": 0.238,
+      "expected_heading": "PLACE TO LOSE 9"
+    },
+    {
+      "id": "lose-10",
+      "kind": "canvas",
+      "target_id": "craps.lose.10",
+      "x": 0.583,
+      "y": 0.238,
+      "expected_heading": "PLACE TO LOSE 10"
+    },
+    {
+      "id": "hardway-4",
+      "kind": "canvas",
+      "target_id": "craps.hardway.4",
+      "x": 0.665,
+      "y": 0.235,
+      "expected_heading": "HARD 4"
+    },
+    {
+      "id": "hardway-6",
+      "kind": "canvas",
+      "target_id": "craps.hardway.6",
+      "x": 0.75,
+      "y": 0.235,
+      "expected_heading": "HARD 6"
+    },
+    {
+      "id": "hardway-8",
+      "kind": "canvas",
+      "target_id": "craps.hardway.8",
+      "x": 0.665,
+      "y": 0.347,
+      "expected_heading": "HARD 8"
+    },
+    {
+      "id": "hardway-10",
+      "kind": "canvas",
+      "target_id": "craps.hardway.10",
+      "x": 0.75,
+      "y": 0.347,
+      "expected_heading": "HARD 10"
+    },
+    {
+      "id": "pass",
+      "kind": "canvas",
+      "target_id": "craps.pass",
+      "x": 0.18,
+      "y": 0.45,
+      "expected_heading": "PASS LINE"
+    },
+    {
+      "id": "dont-pass",
+      "kind": "canvas",
+      "target_id": "craps.dont-pass",
+      "x": 0.225,
+      "y": 0.45,
+      "expected_heading": "DON\u2019T PASS"
+    },
+    {
+      "id": "come",
+      "kind": "canvas",
+      "target_id": "craps.come",
+      "x": 0.46,
+      "y": 0.45,
+      "expected_heading": "COME"
+    },
+    {
+      "id": "dont-come",
+      "kind": "canvas",
+      "target_id": "craps.dont-come",
+      "x": 0.285,
+      "y": 0.46,
+      "expected_heading": "DON\u2019T COME"
+    },
+    {
+      "id": "field",
+      "kind": "canvas",
+      "target_id": "craps.field",
+      "x": 0.465,
+      "y": 0.56,
+      "expected_heading": "FIELD"
+    },
+    {
+      "id": "seven",
+      "kind": "canvas",
+      "target_id": "craps.seven",
+      "x": 0.67,
+      "y": 0.45,
+      "expected_heading": "SEVEN"
+    },
+    {
+      "id": "craps",
+      "kind": "canvas",
+      "target_id": "craps.craps",
+      "x": 0.753,
+      "y": 0.45,
+      "expected_heading": "CRAPS"
+    },
+    {
+      "id": "two",
+      "kind": "canvas",
+      "target_id": "craps.two",
+      "x": 0.675,
+      "y": 0.56,
+      "expected_heading": "CRAP 2"
+    },
+    {
+      "id": "three",
+      "kind": "canvas",
+      "target_id": "craps.three",
+      "x": 0.76,
+      "y": 0.56,
+      "expected_heading": "CRAP 3"
+    },
+    {
+      "id": "eleven",
+      "kind": "canvas",
+      "target_id": "craps.eleven",
+      "x": 0.68,
+      "y": 0.66,
+      "expected_heading": "ELEVEN"
+    },
+    {
+      "id": "twelve",
+      "kind": "canvas",
+      "target_id": "craps.twelve",
+      "x": 0.77,
+      "y": 0.66,
+      "expected_heading": "CRAP 12"
+    },
+    {
+      "id": "ce",
+      "kind": "canvas",
+      "target_id": "craps.ce",
+      "x": 0.73,
+      "y": 0.762,
+      "expected_heading": "C \u00b7 E"
+    }
+  ]
+}

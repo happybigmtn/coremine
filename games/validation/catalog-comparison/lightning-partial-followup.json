@@ -1,0 +1,553 @@
+{
+  "schema_version": 1,
+  "game_id": "lightning-blackjack",
+  "audit_finding_id": "AUD-004",
+  "status": "Scoped ordinary above-limit mixed Main/LightningMain allocation and losing settlement captured; matching native two-chip journey verified",
+  "completion": {
+    "capture": "Complete scoped two-hand ordinary earn→above-limit spend/loss chain; other partial-book outcomes open",
+    "specification": "Evidence-linked addendum below; main game specification and ledger unchanged",
+    "terminal_validation": "Focused native two-chip placement/Stand/loss matches frozen current binary; initialized carry, continuous native handoff/full package admission pending",
+    "engine_integration": "Deferred; no PaperRNG/EDGE/onchain authority"
+  },
+  "investigation_bound": {
+    "maximum_active_browser_minutes": 10,
+    "maximum_fresh_sessions": 2,
+    "actual_fresh_sessions": 1,
+    "actual_rounds": 2,
+    "stop_reason": "Decisive above-limit allocation plus complete ordinary loss obtained; no second session or winning chase",
+    "driver_path": "research/evidence/catalog-comparison/lightning-partial/partial-driver.mjs",
+    "driver_sha256": "e2f3178a578465fe239dd7403c436e11ef099aa84f0013826d2cedb2cdc565c9"
+  },
+  "ordinary_witness": {
+    "observation_mode": "normal-demo",
+    "witness_id": "LBJ-PARTIAL-LOSS-001",
+    "earning_round": {
+      "starting_balance_cents": 100000,
+      "principal_cents": 100,
+      "fee_cents": 100,
+      "gross_cents": 200,
+      "final_balance_cents": 100000,
+      "player_cards": [
+        "AC",
+        "6C"
+      ],
+      "player_soft_score": 17,
+      "dealer_cards": [
+        "2S",
+        "4H",
+        "7D",
+        "2D",
+        "KD"
+      ],
+      "dealer_total": 25,
+      "decision": "Stand",
+      "multiplier": 2,
+      "eligible_cents": 100,
+      "receipt_indices": {
+        "place": 20,
+        "game": 24,
+        "resolved": 35
+      }
+    },
+    "spend_round": {
+      "starting_balance_cents": 100000,
+      "intended_principal_cents": 200,
+      "qualified_eligible_cents": 100,
+      "per_chip": [
+        {
+          "chip": 1,
+          "added_principal_cents": 100,
+          "visible_balance_cents": 99800,
+          "visible_total_cents": 200,
+          "dom_path": "research/evidence/catalog-comparison/lightning-partial/session-1/r2-placed-chip1.json",
+          "dom_sha256": "bd4a68be9b54bf05ce3df47dab30686595a36d23e20e5c3f09fe4b7144d7c0cb",
+          "screenshot_path": "research/evidence/catalog-comparison/lightning-partial/session-1/r2-placed-chip1.png",
+          "screenshot_sha256": "23f1790485febb3e788fdaa872696fb51f12f328176751de333ac939d146c43d"
+        },
+        {
+          "chip": 2,
+          "added_principal_cents": 100,
+          "visible_balance_cents": 99600,
+          "visible_total_cents": 400,
+          "dom_path": "research/evidence/catalog-comparison/lightning-partial/session-1/r2-placed-chip2.json",
+          "dom_sha256": "7d6fd716298a8ebf58a41765ba063ea6086d889c916ff2deb92c2a5cb44811e8",
+          "screenshot_path": "research/evidence/catalog-comparison/lightning-partial/session-1/r2-placed-chip2.png",
+          "screenshot_sha256": "05beb1ae4af72a28e5cd4e8f18a744d1fdc42420ae3ef844a85ad1402495089d"
+        }
+      ],
+      "debit_cents": 400,
+      "after_place_balance_cents": 99600,
+      "submitted_bets": [
+        {
+          "betSpot": "Main",
+          "amount": 1
+        },
+        {
+          "betSpot": "LightningMain",
+          "amount": 1
+        },
+        {
+          "betSpot": "LightningFee",
+          "amount": 2
+        }
+      ],
+      "accepted_bets": [
+        {
+          "spot": "Main",
+          "amount": 1,
+          "status": "Accepted"
+        },
+        {
+          "spot": "LightningMain",
+          "amount": 1,
+          "status": "Accepted"
+        },
+        {
+          "spot": "LightningFee",
+          "amount": 2,
+          "status": "Accepted"
+        }
+      ],
+      "settled_bets": [
+        {
+          "spot": "Main",
+          "amount": 1,
+          "status": "Accepted",
+          "payout": {
+            "multiplier": 0,
+            "winAmount": 0
+          }
+        },
+        {
+          "spot": "LightningMain",
+          "amount": 1,
+          "status": "Accepted",
+          "payout": {
+            "multiplier": 0,
+            "winAmount": 0
+          }
+        },
+        {
+          "spot": "LightningFee",
+          "amount": 2,
+          "status": "Accepted",
+          "payout": {
+            "multiplier": 0,
+            "winAmount": 0
+          }
+        }
+      ],
+      "public_player_cards": [
+        "2C",
+        "8D"
+      ],
+      "public_dealer_cards": [
+        "KC",
+        "2H",
+        "3C",
+        "6H"
+      ],
+      "player_total": 10,
+      "dealer_total": 21,
+      "decision": "Stand",
+      "gross_cents": 0,
+      "net_cents": -400,
+      "final_balance_cents": 99600,
+      "result_multiplier": null,
+      "result_eligible_cents": 0,
+      "incoming_quotes": [
+        2,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "fresh_round_identity_verified_privately": true,
+      "hidden_dealer_field_empty_in_initial_Game": true,
+      "receipt_indices": {
+        "place": 52,
+        "debit_balance": 54,
+        "game": 55,
+        "stand": 60,
+        "final_balance": 62,
+        "resolved": 63
+      },
+      "balance_receipts": [
+        {
+          "event_index": 54,
+          "currency": "USD",
+          "amounts": [
+            996.0
+          ]
+        },
+        {
+          "event_index": 62,
+          "currency": "USD",
+          "amounts": [
+            996.0
+          ]
+        }
+      ],
+      "restored_controls": "Expected balance $996 and visible enabled REBET/TOTAL BET0; no subsequent rebet execution claimed",
+      "spatial_observation": "After second chip, source shows separate qualified $1 and ordinary $1 chip positions, with Lightning limit reached tooltip."
+    },
+    "baseline": {
+      "reduced_motion": "no-preference",
+      "service_workers": "normal/allow owned Chromium profile",
+      "passive_network_screencast": true,
+      "no_outcome_request_session_synthesis": true,
+      "no_debugger_pause_V8_timing_changes": true,
+      "canvas_coordinates": "Each chip uses current actual canvas rectangle at (.5,.7) in identified betting scene; visible balance changes checked after each chip; intended typed amounts verified against accepted Game",
+      "readiness": "Loading/control/public decision/fresh response/balance readiness; no fixed round-duration waits; 100ms native pointer hold",
+      "frames": 613,
+      "every_frame_sha_verified": true,
+      "duration_seconds": 69.86203980445862,
+      "max_interframe_gap_seconds": 0.6382510662078857,
+      "network_dropped_events": 0
+    },
+    "source": {
+      "path": {
+        "origin": "https://static.egcdn.com",
+        "path": "/frontend/evo/r2/js/rngblackja.lightning.b946f860.js"
+      },
+      "sha256": "a626d25059f3adc0014f4128297db2a04729790d6c104541901df4a28f70f594",
+      "bytes": 1060195,
+      "private_file": "research/evidence/catalog-comparison/lightning-partial/session-1/cdn/a626d25059f3adc0014f4128297db2a04729790d6c104541901df4a28f70f594.js"
+    },
+    "network_path": "research/evidence/catalog-comparison/lightning-partial/session-1/network.json",
+    "network_sha256": "0bc95a3883d84f3596d60d3af8a6d470417ffa835f6677704597bd6bb93db6c1",
+    "recording_path": "research/evidence/catalog-comparison/lightning-partial/session-1/recording.json",
+    "recording_sha256": "ea546bf1ed84f1dcf1cb7f5d604dbc7673fd122cec82ede18ca9fefac970183e"
+  },
+  "fixture": {
+    "path": "research/evidence/catalog-comparison/lightning-partial/ordinary-above-limit-mixed-loss-001.json",
+    "sha256": "7b71f27e342cfef83d31f1376248ae062857300f1d5a426731ba9ac2157bc6e9",
+    "data": {
+      "schema_version": 1,
+      "game_id": "lightning-blackjack",
+      "fixture_id": "ordinary-above-limit-mixed-loss-001",
+      "observation_mode": "normal-demo",
+      "initial_balance_cents": 100000,
+      "stake_cents": 200,
+      "fee_cents": 200,
+      "after_place_balance_cents": 99600,
+      "player_cards": [
+        "2C",
+        "8D"
+      ],
+      "dealer_cards": [
+        "KC",
+        "2H",
+        "3C",
+        "6H"
+      ],
+      "decisions": [
+        "stand"
+      ],
+      "current_multiplier": 2,
+      "initial_eligible_cents": 100,
+      "next_quotes": [
+        2,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "next_multiplier": null,
+      "next_eligible_cents": 0,
+      "gross_cents": 0,
+      "net_cents": -400,
+      "final_balance_cents": 99600
+    }
+  },
+  "native_replay": [
+    {
+      "capture_path": "research/evidence/catalog-comparison/lightning-partial/native-mixed-capture.json",
+      "capture_sha256": "d306460baaaf031ce3fea7e700b4500e3877a053e604f77d0749f553f6b4f048",
+      "evidence_id": "ev_4075eda74d08141cb4759a0107f41c9eacd1050c8014b06ba8fa97d0e3cc1bef",
+      "binary_sha256": "1d25241be80c93a2dc9f77936a9a5bb0e660655e4f23c44d1415f044bad49e21",
+      "REA_version": "6.2.0",
+      "exit": {
+        "code": 0,
+        "signal": 0,
+        "reason": "exited"
+      },
+      "truncated": false,
+      "fixture_sha_before": "7b71f27e342cfef83d31f1376248ae062857300f1d5a426731ba9ac2157bc6e9",
+      "fixture_sha_after": "7b71f27e342cfef83d31f1376248ae062857300f1d5a426731ba9ac2157bc6e9",
+      "cleanup": {
+        "owned_process_group": "verified",
+        "temporary_root": "removed",
+        "unverified_processes": [
+          {
+            "pid": 3874006,
+            "reason": "EACCES: permission denied, open '/proc/3874006/environ'"
+          }
+        ]
+      },
+      "rendered_frames": 286,
+      "exact_two_chip_journey": false,
+      "semantic_checks": [
+        {
+          "at_ms": 810,
+          "text": "Balance $996.00",
+          "passed": true
+        },
+        {
+          "at_ms": 810,
+          "text": "active $4.00",
+          "passed": true
+        },
+        {
+          "at_ms": 810,
+          "text": "Main $2.00 · qualified $1.00 · fee $2.00",
+          "passed": true
+        },
+        {
+          "at_ms": 810,
+          "text": "Lightning portion $1.00",
+          "passed": true
+        },
+        {
+          "at_ms": 810,
+          "text": "Carry 2x",
+          "passed": true
+        },
+        {
+          "at_ms": 7320,
+          "text": "Balance $996.00",
+          "passed": true
+        },
+        {
+          "at_ms": 7320,
+          "text": "active $0.00",
+          "passed": true
+        },
+        {
+          "at_ms": 7320,
+          "text": "returned $0.00",
+          "passed": true
+        },
+        {
+          "at_ms": 7320,
+          "text": "net -$4.00",
+          "passed": true
+        },
+        {
+          "at_ms": 7320,
+          "text": "Carry 1x",
+          "passed": true
+        },
+        {
+          "at_ms": 7320,
+          "text": "qualifies up to $0.00",
+          "passed": true
+        },
+        {
+          "at_ms": 7320,
+          "text": "LOSS · stake $2.00",
+          "passed": true
+        },
+        {
+          "at_ms": 7320,
+          "text": "Lightning Fee · stake $2.00",
+          "passed": true
+        },
+        {
+          "at_ms": 7320,
+          "text": "Public dealer total 21",
+          "passed": true
+        }
+      ],
+      "scope": "Recorded spend hand initialized with prior 2x/$1 eligibility from actual preceding receipt. Two-chip capture mirrors repeated $1 additions; original capture uses one $2 chip. Continuous native earn→spend handoff and later rebet/undo/recovery remain unvalidated."
+    },
+    {
+      "capture_path": "research/evidence/catalog-comparison/lightning-partial/native-two-chip-capture.json",
+      "capture_sha256": "a4159a6b464024ea347ae49e19f746037dcbf1287128763257f1a7a7b80ea1a1",
+      "evidence_id": "ev_0c5da91fe459fd3a5699d7e044209845c3bebcbe70192516b9a930d16ccacaad",
+      "binary_sha256": "1d25241be80c93a2dc9f77936a9a5bb0e660655e4f23c44d1415f044bad49e21",
+      "REA_version": "6.2.0",
+      "exit": {
+        "code": 0,
+        "signal": 0,
+        "reason": "exited"
+      },
+      "truncated": false,
+      "fixture_sha_before": "7b71f27e342cfef83d31f1376248ae062857300f1d5a426731ba9ac2157bc6e9",
+      "fixture_sha_after": "7b71f27e342cfef83d31f1376248ae062857300f1d5a426731ba9ac2157bc6e9",
+      "cleanup": {
+        "owned_process_group": "verified",
+        "temporary_root": "removed",
+        "unverified_processes": [
+          {
+            "pid": 3876942,
+            "reason": "EACCES: permission denied, open '/proc/3876942/environ'"
+          }
+        ]
+      },
+      "rendered_frames": 287,
+      "exact_two_chip_journey": true,
+      "semantic_checks": [
+        {
+          "at_ms": 500,
+          "text": "Balance $998.00",
+          "passed": true
+        },
+        {
+          "at_ms": 500,
+          "text": "active $2.00",
+          "passed": true
+        },
+        {
+          "at_ms": 500,
+          "text": "Main $1.00 · qualified $1.00 · fee $1.00",
+          "passed": true
+        },
+        {
+          "at_ms": 500,
+          "text": "Lightning portion $1.00",
+          "passed": true
+        },
+        {
+          "at_ms": 800,
+          "text": "Balance $996.00",
+          "passed": true
+        },
+        {
+          "at_ms": 800,
+          "text": "active $4.00",
+          "passed": true
+        },
+        {
+          "at_ms": 800,
+          "text": "Main $2.00 · qualified $1.00 · fee $2.00",
+          "passed": true
+        },
+        {
+          "at_ms": 800,
+          "text": "Lightning portion $1.00",
+          "passed": true
+        },
+        {
+          "at_ms": 800,
+          "text": "Carry 2x",
+          "passed": true
+        },
+        {
+          "at_ms": 7310,
+          "text": "Balance $996.00",
+          "passed": true
+        },
+        {
+          "at_ms": 7310,
+          "text": "active $0.00",
+          "passed": true
+        },
+        {
+          "at_ms": 7310,
+          "text": "returned $0.00",
+          "passed": true
+        },
+        {
+          "at_ms": 7310,
+          "text": "net -$4.00",
+          "passed": true
+        },
+        {
+          "at_ms": 7310,
+          "text": "Carry 1x",
+          "passed": true
+        },
+        {
+          "at_ms": 7310,
+          "text": "qualifies up to $0.00",
+          "passed": true
+        },
+        {
+          "at_ms": 7310,
+          "text": "LOSS · stake $2.00",
+          "passed": true
+        },
+        {
+          "at_ms": 7310,
+          "text": "Lightning Fee · stake $2.00",
+          "passed": true
+        },
+        {
+          "at_ms": 7310,
+          "text": "Public dealer total 21",
+          "passed": true
+        }
+      ],
+      "scope": "Recorded spend hand initialized with prior 2x/$1 eligibility from actual preceding receipt. Two-chip capture mirrors repeated $1 additions; original capture uses one $2 chip. Continuous native earn→spend handoff and later rebet/undo/recovery remain unvalidated."
+    }
+  ],
+  "schema_boundary": {
+    "installed_REA": "6.2.0",
+    "installed_domain_schema": "research/evidence/catalog-comparison/environment/processScenarioSchema.json",
+    "schema_sha256": "0af597c6366ba298f04ef460176685ff1a0ae4442aca097250066890ebb9ad9c",
+    "newer_6_4_source_docs_not_capability_authority": true,
+    "browser_baseline": "Companion actual iframe/CDN capture; fresh REA webpage inspection not mixed into baseline"
+  },
+  "historical_audit_binary_sha256": "32cda6a4508dc4665038c07e67d25f352760ca3b8308bb258f0bdd4fd5982825",
+  "followup_native_binary_sha256": "1d25241be80c93a2dc9f77936a9a5bb0e660655e4f23c44d1415f044bad49e21",
+  "requirements": [
+    {
+      "requirement_id": "LBJ.PARTIAL.ABOVE_LIMIT_SPLIT",
+      "ledger_cases": [
+        "lbj.lightning.carry.stake-above-limit",
+        "lbj.lightning.carry.mixed-main-and-lightning"
+      ],
+      "fact": "A $2 principal above prior $1 eligible routes exactly $1 Main + $1 LightningMain",
+      "native_equivalent": "src/lightning_blackjack/app.rs:place/allocated_lightning; aggregate Main $2 plus qualified $1",
+      "evidence": "Source Game55 and two-chip native frames500/800",
+      "scope": "$2/$1 limit,2x,one hand; no other amounts/fractions asserted"
+    },
+    {
+      "requirement_id": "LBJ.PARTIAL.FEE_FULL_PRINCIPAL",
+      "ledger_cases": [
+        "lbj.lightning.carry.stake-above-limit"
+      ],
+      "fact": "Automatic $2 fee on total $2 principal including qualified $1; two $2 debits and accepted LightningFee2",
+      "native_equivalent": "pending_fee sums both $1 additions; visible fee1 then2",
+      "evidence": "Per-chip source DOM/screenshots, Game55 and native checks"
+    },
+    {
+      "requirement_id": "LBJ.PARTIAL.MIXED_LOSS_CLEAR",
+      "ledger_cases": [
+        "lbj.lightning.carry.multiplied-loss",
+        "lbj.lightning.carry.loss-reset"
+      ],
+      "fact": "Main1/LightningMain1/fee2 all zero gross; balance996, null carry/paidFee and restored REBET",
+      "native_equivalent": "Principal2 loss net−2 plus fee2 net−2; next1x eligible0",
+      "evidence": "Resolved63/balance62 and settled native frame7300",
+      "scope": "Stand hard10 loss; positive/natural/push/split/double policies open"
+    },
+    {
+      "requirement_id": "LBJ.PARTIAL.TWO_CHIP_SPATIAL",
+      "ledger_cases": [
+        "lbj.lightning.carry.mixed-main-and-lightning"
+      ],
+      "fact": "Actual board separates qualified/unqualified $1 chips when limit reached",
+      "native_equivalent": "Two $1 keyboard edits verified; aggregate Main2/qualified1 lacks explicit adjacent qualified1/unqualified1 regions",
+      "evidence": "research/evidence/catalog-comparison/lightning-partial/session-1/r2-placed-chip2.png",
+      "classification": "Presentation adaptation/gap; spatial parity open"
+    }
+  ],
+  "open": [
+    "Partial-book winning/natural/push payouts and multiplier basis",
+    "Other above/below-limit amounts, fractions and rounding",
+    "Split/double/insurance/cancel/rebet/reload and profile persistence",
+    "Continuous native earn→spend handoff and full candidate admission",
+    "Source chip-region separation/limit feedback and impact/timing crispness",
+    "Quote distribution/RTP/house edge"
+  ],
+  "next_decisive_actions": [
+    "Root can integrate sanitized fixture and limited case facts, bind input hashes and retain scoped verifier links; no existing ledger/source/Git edits were made here.",
+    "Provide explicit qualified/unqualified chip presentation and limit feedback within shared keyboard grammar.",
+    "Next ordinary slice may be a mixed winning receipt; do not infer natural/push/split/double proportions from this losing book."
+  ],
+  "issue_reference": ".scratch/edge-suite/issues/07-lightning-blackjack.md"
+}
