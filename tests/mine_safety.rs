@@ -921,11 +921,18 @@ fn a_config_directory_that_cannot_hold_the_anchor_refuses_a_launch() {
     let player = stub_player("safety-anchor-unwritable", &rpc, WALLET);
     // The stub logs its calls beside the config; with that directory read-only the stub
     // could not run, which is fine: nothing may run.
+    struct Writable(PathBuf);
+    impl Drop for Writable {
+        // Restored pass or fail, so the scratch directory can always be removed.
+        fn drop(&mut self) {
+            let _ = fs::set_permissions(&self.0, fs::Permissions::from_mode(0o700));
+        }
+    }
+    let _restore = Writable(player.worker.clone());
     fs::set_permissions(&player.worker, fs::Permissions::from_mode(0o500)).unwrap();
     let mut mine = open(&player.profile);
-    let refused = mine.request(MineCommand::Start).unwrap_err();
-    fs::set_permissions(&player.worker, fs::Permissions::from_mode(0o700)).unwrap();
-    assert_eq!(refused.reason, "run_anchor_unwritable");
+    let refused = mine.request(MineCommand::Start);
+    assert_eq!(refused.unwrap_err().reason, "run_anchor_unwritable");
     assert!(!mine.started_alive());
     assert!(!record_path(&player).exists());
     assert!(stub_calls(&player).is_empty());
