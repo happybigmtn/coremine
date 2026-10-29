@@ -79,11 +79,11 @@ fn diagnostic_selects_monorepo_and_recovered_legacy_without_selecting_runtime() 
         Path::new(env!("CARGO_MANIFEST_DIR")).join("components/coremine/solana-r2")
     );
     assert_eq!(
-        legacy.run(MineCommand::Stop).unwrap().1.get_current_dir(),
+        legacy.run(MineCommand::Stop).unwrap().2.get_current_dir(),
         Some(fixture.0.join("solana").as_path())
     );
     assert_eq!(
-        mono.run(MineCommand::Stop).unwrap().1.get_current_dir(),
+        mono.run(MineCommand::Stop).unwrap().2.get_current_dir(),
         Some(
             Path::new(env!("CARGO_MANIFEST_DIR"))
                 .join("solana")

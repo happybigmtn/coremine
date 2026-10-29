@@ -28,12 +28,8 @@ pub use worker::{WorkerReport, WorkerState};
 
 use serde::Deserialize;
 use std::{
-    fs::{self, File, OpenOptions},
-    io,
-    os::unix::{
-        fs::{DirBuilderExt, OpenOptionsExt},
-        process::CommandExt,
-    },
+    fs::{self, OpenOptions},
+    os::unix::{fs::OpenOptionsExt, process::CommandExt},
     path::{Path, PathBuf},
     process::{Child, Command, Stdio},
     sync::{
@@ -43,6 +39,9 @@ use std::{
     thread,
     time::Duration,
 };
+
+/// How long a `stop` that could not be routed waits for the signalled worker it started.
+const STOP_WAIT: Duration = Duration::from_secs(15);
 
 /// Where the worker package sits in the profile's checkout. A profile selects it explicitly
 /// (`"layout"`); without one it is the legacy checkout, as before the r2 monorepo existed.
@@ -391,7 +390,13 @@ impl Mine {
     /// `run_owner_ambiguous` when the run directory's run cannot be told to belong to this
     /// profile (an unrecorded earlier run under a non-legacy profile, or an active run of
     /// another config); `run_layout_conflict` for a `start` from another package while the
-    /// recorded run is active. Nothing runs and nothing is written on any refusal.
+    /// recorded run is active; `run_moved` when the config's active run is recorded in
+    /// another run directory, and `run_anchor_invalid` when where it is recorded cannot be
+    /// read; `run_busy` when another controller holds the run past the lock wait, and
+    /// `run_lock_unavailable` or `run_anchor_unwritable` when the run cannot be locked or
+    /// anchored. Nothing runs and nothing is written on any refusal, with one exception: a
+    /// `stop` that cannot be routed while a worker this view started still runs signals that
+    /// worker, and only it (no package is run), and reports so as the stop's result.
     pub fn request(&mut self, command: MineCommand) -> Result<(), MineRefusal> {
         if !self
             .pin
@@ -408,7 +413,7 @@ impl Mine {
         match command {
             MineCommand::Status => {
                 if !self.reading {
-                    let (_, run) = self.run(MineCommand::Status)?;
+                    let (_, _, run) = self.run(MineCommand::Status)?;
                     self.reading = true;
                     self.read(run);
                 }
@@ -418,7 +423,10 @@ impl Mine {
                 if self.stopping {
                     return Err(refusal("busy", "a stop is already running"));
                 }
-                let (binding, run) = self.run(MineCommand::Stop)?;
+                let (binding, routed, run) = match self.run(MineCommand::Stop) {
+                    Ok(routed) => routed,
+                    Err(refused) => return self.stop_started(refused),
+                };
                 self.stopping = true;
                 let sender = self.sender.clone();
                 let secrets = self.secrets();
@@ -427,7 +435,13 @@ impl Mine {
                 thread::spawn(move || {
                     let report = output(run).redact(&secrets);
                     if report.state == WorkerState::Stopped {
-                        run::stopped(&run_directory, &binding, &pin);
+                        run::stopped(
+                            &run_directory,
+                            &binding.config,
+                            &binding,
+                            routed.as_deref(),
+                            &pin,
+                        );
                     }
                     // A worker still in its preflight has no state root for `stop` to find.
                     if report.reason.as_deref() == Some("not_running") {
@@ -447,11 +461,84 @@ impl Mine {
         rpc_urls(&self.profile.config)
     }
 
-    /// Which package `command` runs in; see [`Mine::request`].
-    fn route(&self, command: MineCommand) -> Result<run::Binding, MineRefusal> {
+    /// A `stop` that cannot be routed: a worker this view started is still its own to end,
+    /// whatever the record says, so it alone is sent the worker's stop signal. No package is
+    /// run and no record is written; without such a worker the refusal stands.
+    fn stop_started(&mut self, refused: MineRefusal) -> Result<(), MineRefusal> {
+        let Some(child) = self.child.clone().filter(|_| self.started_alive) else {
+            return Err(refused);
+        };
+        self.stopping = true;
+        let sender = self.sender.clone();
+        thread::spawn(move || {
+            terminate(&child);
+            let deadline = std::time::Instant::now() + STOP_WAIT;
+            let exited = loop {
+                let status = child
+                    .lock()
+                    .unwrap_or_else(PoisonError::into_inner)
+                    .try_wait();
+                match status {
+                    Ok(Some(_)) => break true,
+                    Ok(None) if std::time::Instant::now() < deadline => {
+                        thread::sleep(Duration::from_millis(50));
+                    }
+                    _ => break false,
+                }
+            };
+            let mut report = WorkerReport::local(
+                if exited {
+                    "started_worker_signalled"
+                } else {
+                    "stop_timeout"
+                },
+                format!(
+                    "{}: the run cannot be routed, so no worker command ran; the worker this \
+                     view started was sent its stop signal{} and the run record was left as \
+                     it is",
+                    refused.reason,
+                    if exited {
+                        " and exited"
+                    } else {
+                        " but still runs"
+                    }
+                ),
+            );
+            if exited {
+                report.state = WorkerState::Stopped;
+            }
+            let _ = sender.send(Event::Finished(MineCommand::Stop, report));
+        });
+        Ok(())
+    }
+
+    /// Takes the run's locks; see [`run::lock`].
+    fn lock(&self, mode: run::Mode) -> Result<run::Guard, MineRefusal> {
+        run::lock(&self.profile.run_directory, &self.profile.config, mode).map_err(|reason| {
+            refusal(
+                reason,
+                match reason {
+                    "run_busy" => "another controller is changing this run; nothing was run",
+                    "run_anchor_unwritable" => {
+                        "the worker config's directory cannot hold the run's anchor, so a later \
+                         controller could lose this run; nothing was run"
+                    }
+                    _ => "the run directory's lock cannot be taken; nothing was run",
+                },
+            )
+        })
+    }
+
+    /// Which package `command` runs in, and the record it was routed by; see
+    /// [`Mine::request`]. Called under `guard`.
+    fn route(
+        &self,
+        guard: &run::Guard,
+        command: MineCommand,
+    ) -> Result<(run::Binding, Option<Vec<u8>>), MineRefusal> {
         let selected = run::Binding::of(&self.profile);
         let run_directory = &self.profile.run_directory;
-        let record = run::read(run_directory, &self.pin).map_err(|reason| {
+        let found = run::read(run_directory, &self.pin).map_err(|reason| {
             refusal(
                 reason,
                 format!(
@@ -461,7 +548,18 @@ impl Mine {
                 ),
             )
         })?;
-        let Some(record) = record else {
+        run::moved(guard, &self.pin).map_err(|(reason, elsewhere)| {
+            refusal(
+                reason,
+                format!(
+                    "this worker config's last run is recorded in {} and may still be \
+                     active; select that run directory to drive or stop it; nothing was run",
+                    elsewhere.display()
+                ),
+            )
+        })?;
+        let routed = found.as_ref().map(|found| found.bytes.clone());
+        let Some(record) = found.map(|found| found.record) else {
             if selected.layout != MineSourceLayout::LegacyCheckout
                 && run::unrecorded_evidence(run_directory)
             {
@@ -472,7 +570,7 @@ impl Mine {
                      stop it",
                 ));
             }
-            return Ok(selected);
+            return Ok((selected, None));
         };
         if record.binding.config != selected.config {
             if record.state == run::RunState::Active {
@@ -481,10 +579,12 @@ impl Mine {
                     "the run directory's active run uses another worker config",
                 ));
             }
-            return Ok(selected);
+            return Ok((selected, routed));
         }
         match command {
-            MineCommand::Status | MineCommand::Stop | MineCommand::Resume => Ok(record.binding),
+            MineCommand::Status | MineCommand::Stop | MineCommand::Resume => {
+                Ok((record.binding, routed))
+            }
             MineCommand::Start => {
                 if record.state == run::RunState::Active && record.binding != selected {
                     return Err(refusal(
@@ -497,14 +597,18 @@ impl Mine {
                         ),
                     ));
                 }
-                Ok(selected)
+                Ok((selected, routed))
             }
         }
     }
 
-    /// The worker command for `command`, routed to its run's package.
-    fn run(&mut self, command: MineCommand) -> Result<(run::Binding, Command), MineRefusal> {
-        let binding = self.route(command)?;
+    /// The worker command for `command`, routed to its run's package under `guard`.
+    fn command(
+        &mut self,
+        guard: &run::Guard,
+        command: MineCommand,
+    ) -> Result<(run::Binding, Option<Vec<u8>>, Command), MineRefusal> {
+        let (binding, routed) = self.route(guard, command)?;
         self.routed = Some(binding.layout);
         let run = worker::command(
             &self.pin,
@@ -513,7 +617,17 @@ impl Mine {
             &binding.config,
             command.action(),
         );
-        Ok((binding, run))
+        Ok((binding, routed, run))
+    }
+
+    /// A `status` or `stop` command, routed under the run's locks, which it does not hold
+    /// while it runs: its completion re-checks the record it was routed by.
+    fn run(
+        &mut self,
+        command: MineCommand,
+    ) -> Result<(run::Binding, Option<Vec<u8>>, Command), MineRefusal> {
+        let guard = self.lock(run::Mode::Read)?;
+        self.command(&guard, command)
     }
 
     fn read(&self, run: Command) {
@@ -560,44 +674,43 @@ impl Mine {
                 ),
             ));
         }
-        let (binding, run) = self.run(command)?;
-        let open = |path: &Path, append: bool| -> io::Result<File> {
-            OpenOptions::new()
-                .create(true)
-                .write(true)
-                .append(append)
-                .truncate(!append)
-                .mode(0o600)
-                .open(path)
-        };
+        // Routing, binding the record and spawning form one decision: no other controller
+        // may route between them.
+        let guard = self.lock(run::Mode::Launch)?;
+        let (binding, _, mut run) = self.command(&guard, command)?;
         let run_directory = self.profile.run_directory.clone();
         let pin = self.pin.clone();
-        let mut run = run;
-        let launched = fs::DirBuilder::new()
-            .recursive(true)
-            .mode(0o700)
-            .create(&run_directory)
-            .and_then(|()| run::begin(&run_directory, &binding, &pin))
-            .and_then(|launch| {
-                let spawned = (|| {
-                    let result = run_directory.join("last-start.json");
-                    let stdout = open(&result, false)?;
-                    let stderr = open(&run_directory.join("worker.log"), true)?;
-                    let child = run
-                        .stdout(Stdio::from(stdout))
-                        .stderr(Stdio::from(stderr))
-                        .process_group(0)
-                        .spawn()?;
-                    Ok((child, result))
-                })();
-                match spawned {
-                    Ok((child, result)) => Ok((child, result, launch)),
-                    Err(error) => {
-                        run::abandon(&run_directory, &launch, &pin);
-                        Err(error)
-                    }
+        let launched = run::begin(&guard, &binding, &pin).and_then(|launch| {
+            let spawned = (|| {
+                // This launch's own exit document: another launch's never reads as its.
+                let result = run_directory.join(format!("launch-{}.json", launch.id));
+                let stdout = OpenOptions::new()
+                    .write(true)
+                    .create_new(true)
+                    .mode(0o600)
+                    .open(&result)?;
+                let stderr = OpenOptions::new()
+                    .create(true)
+                    .append(true)
+                    .mode(0o600)
+                    .open(run_directory.join("worker.log"))?;
+                let child = run
+                    .stdout(Stdio::from(stdout))
+                    .stderr(Stdio::from(stderr))
+                    .process_group(0)
+                    .spawn()?;
+                Ok((child, result))
+            })();
+            match spawned {
+                Ok((child, result)) => Ok((child, result, launch)),
+                Err(error) => {
+                    // Never spawned, so provably without effect: the record goes back.
+                    run::abandon(&guard, &launch, &pin);
+                    Err(error)
                 }
-            });
+            }
+        });
+        drop(guard);
         let (child, result, launch) = match launched {
             Ok(launched) => launched,
             Err(error) => {
@@ -626,14 +739,20 @@ impl Mine {
                     Err(_) => break None,
                 }
             };
-            let stdout = fs::read_to_string(result).unwrap_or_default();
+            let stdout = fs::read_to_string(&result).unwrap_or_default();
+            let _ = fs::remove_file(&result);
             let report = WorkerReport::parse(&stdout, code).redact(&secrets);
-            match report.state {
-                // The worker never took the run: the record goes back as it was.
-                WorkerState::Refused => run::abandon(&run_directory, &launch, &pin),
-                WorkerState::Stopped => run::stopped(&run_directory, &binding, &pin),
-                // Failed, or no document: something of the run may remain; `stop` settles it.
-                _ => {}
+            // Only this launch's own `stopped` settles its run, and only while the record is
+            // still the one it wrote. Refused, failed or no document: the worker ran and may
+            // have changed its state root, so the run stays bound until a `stop` settles it.
+            if report.state == WorkerState::Stopped {
+                run::stopped(
+                    &run_directory,
+                    &binding.config,
+                    &binding,
+                    Some(&launch.written),
+                    &pin,
+                );
             }
             let _ = sender.send(Event::Finished(command, report));
         });
@@ -669,7 +788,7 @@ impl Mine {
                     self.record(command, report);
                     // Whatever finished, the state root changed: read it again.
                     if !self.reading {
-                        if let Ok((_, run)) = self.run(MineCommand::Status) {
+                        if let Ok((_, _, run)) = self.run(MineCommand::Status) {
                             self.reading = true;
                             self.read(run);
                         }

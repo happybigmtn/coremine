@@ -125,6 +125,12 @@ fn record(player: &Player) -> Value {
     serde_json::from_str(&fs::read_to_string(record_path(player)).unwrap()).unwrap()
 }
 
+/// A record without its launch id, which every launch writes anew.
+fn without_launch(mut record: Value) -> Value {
+    record.as_object_mut().unwrap().remove("launch");
+    record
+}
+
 /// A fresh `status` read; returns its report.
 fn status(mine: &mut Mine) -> craps_terminal::mine::WorkerReport {
     settle(mine, SETTLE, |mine| mine.pending().is_none());
@@ -250,12 +256,14 @@ fn a_restarted_controller_on_a_switched_profile_keeps_the_running_legacy_run() {
     assert!(!second.started_alive());
 
     // Resume belongs to the recorded run, so it goes to the legacy package, where the
-    // worker's own lock refuses it; the record is put back exactly as it was.
-    let recorded = fs::read(record_path(&player)).unwrap();
+    // worker's own lock refuses it. A refusal does not prove the worker did nothing, so the
+    // run stays bound, active, to the same legacy package (under the resume's launch).
+    let recorded = without_launch(record(&player));
     second.request(MineCommand::Resume).unwrap();
     let resumed = launch_exit(&mut second, MineCommand::Resume);
     assert_eq!(resumed.reason.as_deref(), Some("state_root_locked"));
-    assert_eq!(fs::read(record_path(&player)).unwrap(), recorded);
+    assert_eq!(without_launch(record(&player)), recorded);
+    assert_eq!(record(&player)["state"], "active");
     assert_eq!(stub_pid(&player), pid, "the legacy worker was not touched");
     assert!(stub_running(&player.worker));
 
@@ -606,7 +614,20 @@ fn a_start_that_cannot_launch_restores_the_record_and_commands_recover() {
     assert_eq!(fs::read(record_path(&player)).unwrap(), recorded);
     assert_eq!(stub_calls(&player).len(), before);
 
-    // The same holds when the worker runs but refuses before starting (its preflight).
+    // Status and resume still recover the recorded legacy run, from a restarted controller.
+    drop(r2);
+    let mut r2 = open(&player);
+    assert_eq!(status(&mut r2).state, WorkerState::Stopped);
+    launch(&mut r2, &player, MineCommand::Resume);
+    assert_eq!(stop(&mut r2).state, WorkerState::Stopped);
+    launch_exit(&mut r2, MineCommand::Resume);
+    let seen = actions(&player)[before..].to_vec();
+    assert_eq!(commands(&seen), ["resume", "stop"]);
+    assert!(seen.iter().all(|(_, cwd)| cwd == &legacy), "{seen:?}");
+
+    // A worker that ran and then refused is different: whether it changed the state root
+    // first cannot be told, so the r2 launch keeps the run, active, instead of handing it
+    // back to the stopped legacy record.
     fs::create_dir_all(r2_dir(&player)).unwrap();
     let keypair = player.worker.join("id.json");
     use std::os::unix::fs::PermissionsExt;
@@ -614,19 +635,32 @@ fn a_start_that_cannot_launch_restores_the_record_and_commands_recover() {
     r2.request(MineCommand::Start).unwrap();
     let refused = launch_exit(&mut r2, MineCommand::Start);
     assert_eq!(refused.reason.as_deref(), Some("keypair_permissions"));
-    assert_eq!(fs::read(record_path(&player)).unwrap(), recorded);
+    assert_eq!(record(&player)["layout"], "r2-monorepo");
+    assert_eq!(record(&player)["state"], "active");
     fs::set_permissions(&keypair, fs::Permissions::from_mode(0o600)).unwrap();
-
-    // Status and resume still recover the recorded legacy run, from a restarted controller.
-    drop(r2);
-    let mut r2 = open(&player);
-    assert_eq!(status(&mut r2).state, WorkerState::Stopped);
-    launch(&mut r2, &player, MineCommand::Resume);
-    assert_eq!(stop(&mut r2).state, WorkerState::Stopped);
+    set_profile(&player, "layout", None);
+    let mut legacy_profile = open(&player);
+    assert_eq!(
+        legacy_profile.request(MineCommand::Start).unwrap_err().reason,
+        "run_layout_conflict"
+    );
+    // A stop routed to the r2 package settles it; only then may legacy start again.
+    assert_eq!(stop(&mut legacy_profile).state, WorkerState::Stopped);
+    assert_eq!(record(&player)["state"], "stopped");
+    launch(&mut legacy_profile, &player, MineCommand::Start);
+    assert_eq!(stop(&mut legacy_profile).state, WorkerState::Stopped);
     let seen = actions(&player)[before..].to_vec();
-    assert_eq!(commands(&seen), ["start", "resume", "stop"]);
-    assert_eq!(seen[0], ("start".to_owned(), canonical(&r2_dir(&player))));
-    assert!(seen[1..].iter().all(|(_, cwd)| cwd == &legacy), "{seen:?}");
+    assert_eq!(
+        commands(&seen),
+        ["resume", "stop", "start", "stop", "start", "stop"]
+    );
+    let r2 = canonical(&r2_dir(&player));
+    let in_r2: Vec<&str> = seen
+        .iter()
+        .filter(|(action, cwd)| action != "status" && cwd == &r2)
+        .map(|(action, _)| action.as_str())
+        .collect();
+    assert_eq!(in_r2, ["start", "stop"], "{seen:?}");
 }
 
 #[test]
@@ -641,9 +675,9 @@ fn a_first_start_that_cannot_launch_leaves_a_stopped_record_for_its_layout() {
         mine.result(MineCommand::Start).unwrap().reason.as_deref(),
         Some("worker_unavailable")
     );
-    // The failed launch left last-start.json behind; the record keeps that from reading as
-    // an unrecorded legacy run, and says nothing runs.
-    assert!(player.dir.join("mine-run/last-start.json").exists());
+    // The failed launch left worker.log behind; the record keeps that from reading as an
+    // unrecorded legacy run, and says nothing runs.
+    assert!(player.dir.join("mine-run/worker.log").exists());
     assert_eq!(record(&player)["layout"], "r2-monorepo");
     assert_eq!(record(&player)["state"], "stopped");
     // Its status is still the r2 package's to answer, even to a legacy profile: while the
