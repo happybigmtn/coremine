@@ -836,13 +836,23 @@ fn a_changed_run_directory_refuses_while_the_anchored_run_is_active() {
 fn an_unreadable_anchor_refuses_every_command_and_runs_nothing() {
     let rpc = StubRpc::start(0);
     let player = stub_player("safety-anchor-invalid", &rpc, WALLET);
-    for (name, bytes) in [
-        ("garbage", "not json".to_owned()),
+    let config = player.worker.join("worker.json");
+    for (name, bytes, reason) in [
+        ("garbage", "not json".to_owned(), "run_anchor_invalid"),
         (
             "other-config",
             json!({ "version": 1, "config": player.dir.join("other.json"),
                     "runDirectory": run_directory(&player), "launch": "ab" })
             .to_string(),
+            "run_anchor_invalid",
+        ),
+        (
+            // A well-formed anchor whose run directory's record was removed by hand.
+            "record-removed",
+            json!({ "version": 1, "config": config,
+                    "runDirectory": player.dir.join("gone"), "launch": "ab" })
+            .to_string(),
+            "run_owner_ambiguous",
         ),
     ] {
         fs::write(player.worker.join("worker.json.mine-anchor"), bytes).unwrap();
@@ -855,7 +865,7 @@ fn an_unreadable_anchor_refuses_every_command_and_runs_nothing() {
         ] {
             assert_eq!(
                 mine.request(command).unwrap_err().reason,
-                "run_anchor_invalid",
+                reason,
                 "{name} {command:?}"
             );
         }

@@ -549,13 +549,21 @@ impl Mine {
             )
         })?;
         run::moved(guard, &self.pin).map_err(|(reason, elsewhere)| {
+            let elsewhere = elsewhere.display();
             refusal(
                 reason,
-                format!(
-                    "this worker config's last run is recorded in {} and may still be \
-                     active; select that run directory to drive or stop it; nothing was run",
-                    elsewhere.display()
-                ),
+                if reason == "run_anchor_invalid" {
+                    format!(
+                        "{elsewhere} cannot be read as this worker config's anchor, so where \
+                         its last run is recorded cannot be told; nothing was run"
+                    )
+                } else {
+                    format!(
+                        "this worker config's last run is recorded in {elsewhere} and may \
+                         still be active; select that run directory to drive or stop it; \
+                         nothing was run"
+                    )
+                },
             )
         })?;
         let routed = found.as_ref().map(|found| found.bytes.clone());
