@@ -641,7 +641,10 @@ fn a_start_that_cannot_launch_restores_the_record_and_commands_recover() {
     set_profile(&player, "layout", None);
     let mut legacy_profile = open(&player);
     assert_eq!(
-        legacy_profile.request(MineCommand::Start).unwrap_err().reason,
+        legacy_profile
+            .request(MineCommand::Start)
+            .unwrap_err()
+            .reason,
         "run_layout_conflict"
     );
     // A stop routed to the r2 package settles it; only then may legacy start again.
