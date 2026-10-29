@@ -344,11 +344,20 @@ pub(super) fn lock(run_directory: &Path, config: &Path, mode: Mode) -> Result<Gu
             .create(run_directory)
             .map_err(|_| "run_lock_unavailable")?;
     }
-    if mode != Mode::Read || run_directory.is_dir() {
-        let file =
-            lock_file(&run_directory.join(RECORD_LOCK)).map_err(|_| "run_lock_unavailable")?;
-        acquire(&file, deadline)?;
-        locks.push(file);
+    match (
+        run_directory
+            .is_dir()
+            .then(|| lock_file(&run_directory.join(RECORD_LOCK))),
+        mode,
+    ) {
+        (Some(Ok(file)), _) => {
+            acquire(&file, deadline)?;
+            locks.push(file);
+        }
+        // A read routes by a record replaced only whole, so it can do without the lock of a
+        // run directory it cannot write (where no launch could have written either).
+        (_, Mode::Read) => {}
+        _ => return Err("run_lock_unavailable"),
     }
     let mut anchored = false;
     if let Some((_, path)) = anchor_paths(config) {
@@ -399,7 +408,9 @@ pub(super) fn moved(guard: &Guard, pin: &worker::Pin) -> Result<(), (&'static st
         return Ok(());
     }
     match read(&anchor.run_directory, pin) {
-        Ok(None) => Ok(()),
+        // Every launch leaves a record where it anchors; one gone was removed by hand, and
+        // what ran there cannot be told.
+        Ok(None) => Err(("run_owner_ambiguous", anchor.run_directory)),
         Ok(Some(found))
             if found.record.state == RunState::Stopped
                 || found.record.binding.config != guard.config =>
