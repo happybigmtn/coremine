@@ -44,13 +44,13 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from mine_epoch import AGAIN, NOT_UNDER_A_ROOT, ZERO_ADDRESS, Refused, Run, as_hex, options, say, selector
 from eth_abi import decode, encode
-from eth_utils import keccak, to_checksum_address
+from eth_utils import to_checksum_address
+from perp_services import mine_interface
 from perp_services.chain_view import RpcError
 from perp_services.sending_chains import AGGREGATOR, allowed
 from perp_services.transaction_sender import NotSent
 
-LEAVES_RECORDED = as_hex(keccak(text='LeavesRecorded(uint256,bytes32,bytes32[])'))
-ROOT_RECORDED = as_hex(keccak(text='RootRecorded(uint256,bytes32,bytes32)'))
+LEAVES_RECORDED, ROOT_RECORDED = as_hex(mine_interface.LEAVES_RECORDED), as_hex(mine_interface.ROOT_RECORDED)
 LONGEST_PATH = 24
 FALLBACK_CUTOFF_SECONDS = 300      # docs/specs/prrp/relayer-and-services.md, section 9
 
@@ -78,31 +78,6 @@ def ask(url, path, body=None):
     except (OSError, ValueError, urllib.error.URLError) as error:
         return dict(code='unavailable', sent='nothing_sent', detail=f'no answer: {type(error).__name__}')
     return answer if type(answer) is dict else dict(code='unavailable', sent='nothing_sent', detail='not an object')
-
-
-def rebuilt_path(commitments, position):
-    """The path of the commitment at `position` in the tree `recordLeaves` computes (token-and-mining.md,
-    section 3.5): leaf i is hash(0x00 ‖ commitment i), the row is extended with 32 zero bytes up to the next
-    power of two, and neighbours are paired left to right with hash(0x01 ‖ left ‖ right)."""
-    row = [keccak(b'\x00' + commitment) for commitment in commitments]
-    width = 1
-    while width < len(row):
-        width *= 2
-    row += [bytes(32)] * (width - len(row))
-    path = []
-    while len(row) > 1:
-        path.append(row[position ^ 1])
-        row = [keccak(b'\x01' + left + right) for left, right in zip(row[::2], row[1::2])]
-        position >>= 1
-    return path
-
-
-def root_of(commitment, position, path):
-    """The root a commitment reaches by its position and path, as the mine reads them."""
-    node = keccak(b'\x00' + commitment)
-    for level, sibling in enumerate(path):
-        node = keccak(b'\x01' + (sibling + node if position >> level & 1 else node + sibling))
-    return node
 
 
 class Relayed(Run):
@@ -254,7 +229,7 @@ class Relayed(Run):
             if word in listed:
                 position = listed.index(word)
                 return self.checked(number, commitment, bytes.fromhex(root[2:]), position,
-                                    rebuilt_path(listed, position), 'chain', where)
+                                    mine_interface.leaf_path(listed, position), 'chain', where)
         recorded, = self.call('commitmentRecorded(uint256,bytes32)', ['uint256', 'bytes32'], [number, word], ['bool'])
         if recorded:        # somebody recorded it directly
             self.say('committed', epoch=number, commitment=commitment, tip=str(self.tip), payee=self.payee,
@@ -315,7 +290,7 @@ class Relayed(Run):
         """Check a position and a path against a root the mine shows recorded, by this program's own arithmetic
         and by the mine's own reading. Says `committed` and returns the proof's four values, or None."""
         word = bytes.fromhex(commitment[2:])
-        if len(path) > LONGEST_PATH or not 0 <= position < 1 << len(path) or root_of(word, position, path) != root:
+        if len(path) > LONGEST_PATH or not 0 <= position < 1 << len(path) or mine_interface.root_of(word, position, path) != root:
             return None
         ((recorded,), (under,)), block = self.read([
             ('rootRecorded(uint256,bytes32)', ['uint256', 'bytes32'], [number, root], ['bool']),

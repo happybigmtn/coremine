@@ -33,50 +33,20 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from eth_abi import decode, encode
 from eth_account import Account
-from eth_utils import keccak
 from perp_services.chain_settings import InvalidChainSettings, load_chain_settings
 from perp_services.chain_view import ChainViewError, RpcError, http_rpc
 from perp_services.sending_chains import NotAdmitted, admit
 from perp_services.endpoint_comparison import ComparisonError, EndpointComparison, EndpointsDisagree, Refusal
 from perp_services.transaction_sender import ONE_SHOT, NotSent, Sender, Sent
+from perp_services import mine_interface as mine_reads
+# The mine's interface, declared once in perp_services/mine_interface.py; named here as the drivers use it.
+from perp_services.mine_interface import (COLLECTED, DUE, EPOCH, EPOCH_STARTED, FINAL, FIX_SEED, INTERFACE_VERSION,  # noqa: F401
+                                          LATEST, NOT_STARTED, NOT_UNDER_A_ROOT, NOTHING, PROOF, PROOF_WINDOW,
+                                          REFUSALS, SEED_PENDING, START_EPOCH, STATES, VOID, WORK_WINDOW, selector)
 
-INTERFACE_VERSION = 2      # the mine's interface version this program was built for
 COMPUTER = Path(__file__).resolve().parent / 'build' / 'perp-miner'
 ZERO_ADDRESS = '0x' + '00' * 20
 ZERO_WORD = '0x' + '00' * 32
-
-# The mine's states and the steps of advance, as `latest()` reports them.
-NOT_STARTED, SEED_PENDING, WORK_WINDOW, PROOF_WINDOW, FINAL, VOID = range(6)
-STATES = ('not_started', 'seed_pending', 'work_window', 'proof_window', 'final', 'void')
-NOTHING, FIX_SEED, START_EPOCH = range(3)
-DUE = ('nothing', 'fix_seed', 'start_epoch')
-
-LATEST = ['uint256', 'bytes32', 'uint256', 'uint256', 'uint256', 'uint8', 'uint8']
-EPOCH = ['uint64', 'uint64', 'uint256', 'uint256', 'bytes32', 'bytes32', 'bytes32', 'bytes32', 'uint256', 'uint256']
-PROOF = '(uint256,address,bytes,bytes,uint16,uint256,address,bool,bytes32,uint256,bytes32[],bytes)'
-EPOCH_STARTED = keccak(text='EpochStarted(uint256,uint256,uint256,uint256,uint256)')
-COLLECTED = keccak(text='Collected(uint256,address,uint256,uint256,address,address)')
-NOT_UNDER_A_ROOT = (False, bytes(32), 0, [])     # how a proof names a commitment recorded directly
-
-# The mine's refusals by the code of docs/specs/prrp/interfaces.md, section 4.
-REFUSALS = {keccak(text=signature)[:4]: code for signature, code in {
-    'WorkWindowClosed(uint256,uint256)': 'work_window_closed',
-    'SeedNotAvailable(uint256)': 'seed_not_available',
-    'EpochNotStarted(uint256)': 'seed_not_available',
-    'EpochVoid(uint256)': 'epoch_void',
-    'ClaimAlreadyVerified(uint256,address)': 'already_verified',
-    'NotInProofWindow(uint256,uint8)': 'outside_proof_window',
-    'TipAboveMaximum(uint256,uint256)': 'tip_above_maximum',
-    'TipNotAuthorized()': 'tip_not_authorized',
-    'CommitmentMissing(uint256,bytes32)': 'commitment_missing',
-    'ResultNot256Bytes(uint256)': 'proof_invalid',
-    'ProofValueNot256Bytes(uint256)': 'proof_invalid',
-    'ResultOutOfRange()': 'proof_invalid',
-    'ProofValueOutOfRange()': 'proof_invalid',
-    'BaseZeroOrOne()': 'proof_invalid',
-    'CandidateNotPrime(uint256)': 'proof_invalid',
-    'ProofEquationNotSatisfied()': 'proof_invalid',
-}.items()}
 
 AGAIN = object()   # the seed changed: what was computed is discarded and the epoch is looked at afresh
 
@@ -104,10 +74,6 @@ def authorize_tip(chain_id, mine, epoch, tip, payee, recipient, signer=None):
 def say(step, **fields):
     """Print one step as a JSON line."""
     print(json.dumps(dict(step=step, **fields)), flush=True)
-
-
-def selector(signature):
-    return keccak(text=signature)[:4]
 
 
 def private_directory(path):
@@ -251,10 +217,9 @@ class Run:
 
     def latest(self, wait=True):
         """The latest epoch as the mine reports it, with the timestamp of the block the answer is from."""
-        (answer,), block = self.read([('latest()', [], [], LATEST)], wait)
-        number, seed, start, commit_deadline, proof_deadline, state, due = answer
-        return dict(number=number, seed=as_hex(seed), start=start, commit_deadline=commit_deadline,
-                    proof_deadline=proof_deadline, state=state, due=due, block_number=block.block_number,
+        (answer,), block = self.read([mine_reads.latest()], wait)
+        fields = mine_reads.latest_fields(answer)
+        return dict(fields, seed=as_hex(fields['seed']), block_number=block.block_number,
                     block_timestamp=block.block_timestamp)
 
     def identity(self, number):
@@ -263,7 +228,7 @@ class Run:
         The hash is asked of every endpoint and believed only if all give the same one.
         """
         while True:
-            start_block, _, _, _, _, _, seed, _, _, _ = self.call('epoch(uint256)', ['uint256'], [number], EPOCH)
+            start_block, _, _, _, _, _, seed, _, _, _ = self.read([mine_reads.epoch(number)])[0][0]
             try:
                 headers = [rpc('eth_getBlockByNumber', [hex(start_block), False]) for rpc in self.rpcs]
             except (RpcError, OSError):
@@ -531,9 +496,8 @@ class Run:
                  *membership, self.tip_authorization)
         del released
         receipt = self.send('prove', f'prove({PROOF})', [PROOF], [proof], until=proof_deadline)
-        state, tip, paid_to = self.call('claim(uint256,address)', ['uint256', 'address'], [number, self.recipient],
-                                        ['uint8', 'uint256', 'address'])
-        if state == 0:
+        state, tip, paid_to = self.read([mine_reads.claim(number, self.recipient)])[0][0]
+        if state == mine_reads.NO_CLAIM:
             if receipt is None:
                 raise self.unknown('the mine holds no verified claim for the recipient')
             raise Refused('proof_invalid', 'the mine holds no verified claim for the recipient', sent='sent_known')
@@ -541,7 +505,7 @@ class Run:
 
         # Anyone may collect once the proof deadline has passed.
         while True:
-            (final, reward), = self.read([('rewardOf(uint256)', ['uint256'], [number], ['bool', 'uint256'])])[0]
+            (final, reward), = self.read([mine_reads.reward_of(number)])[0]
             if final:
                 break
             self.waiting('epoch_not_final', 'next_block', 'the proof deadline has not passed',
@@ -550,11 +514,9 @@ class Run:
         receipt = self.send('collect', 'collect(uint256,address)', ['uint256', 'address'], [number, self.recipient])
         paid = [decode(['uint256', 'uint256', 'address'], bytes.fromhex(log['data'][2:]))[1]
                 for log in (receipt or {}).get('logs', ()) if bytes.fromhex(log['topics'][0][2:]) == COLLECTED]
-        (state, _, _), (balance,) = self.read([
-            ('claim(uint256,address)', ['uint256', 'address'], [number, self.recipient],
-             ['uint8', 'uint256', 'address']),
-            ('balanceOf(address)', ['address'], [self.recipient], ['uint256'], self.token)])[0]
-        if state != 2:
+        (state, _, _), (balance,) = self.read([mine_reads.claim(number, self.recipient),
+                                               mine_reads.balance_of(self.token, self.recipient)])[0]
+        if state != mine_reads.COLLECTED_CLAIM:
             if receipt is None:
                 raise self.unknown('the reward is not collected')
             raise Refused('refused_on_chain', 'the reward is not collected', sent='sent_known')
@@ -566,8 +528,7 @@ class Run:
         under a root, the root, the position and the path; or AGAIN when the seed changed meanwhile."""
         receipt = self.send('record_commitment', 'recordCommitment(uint256,bytes32)', ['uint256', 'bytes32'],
                             [number, bytes.fromhex(result['commitment'][2:])], until=commit_deadline)
-        recorded, = self.call('commitmentRecorded(uint256,bytes32)', ['uint256', 'bytes32'],
-                              [number, bytes.fromhex(result['commitment'][2:])], ['bool'])
+        (recorded,), = self.read([mine_reads.commitment_recorded(number, bytes.fromhex(result['commitment'][2:]))])[0]
         if not recorded:
             if self.seed_changed(number, identity, result):
                 return AGAIN

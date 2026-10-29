@@ -41,6 +41,10 @@
   import it, and use `EndpointComparison.settled_through()` instead when they
   move onto Coremine's `perp_services`. `sending_chains.endpoint_allowed` is
   `allowed(url, RPC, CONFIGURED)`.
+- Consolidate the EVM mine interface: `perp_services/mine_interface.py` declares
+  the mine's version, states, events, refusals, typed reads and `recordLeaves`
+  tree once for the miners and aggregator. Tests check the declarations against
+  the contract source and exercise the tree.
 - Rewrite the README as what Coremine is, deploying a coin and starting the
   worker on EVM and Solana (scratch ticket 08). The modulus trust warning comes
   before any command; the status narrative it carried moved unchanged to

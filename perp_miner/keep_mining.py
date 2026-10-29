@@ -59,23 +59,15 @@ from mine_epoch import (EPOCH_STARTED, FIX_SEED, PROOF, REFUSALS, SEED_PENDING, 
 from mine_epoch import say
 from worker_state import ChainAnswers, Totals, WorkerDirectory, job_record, new_state, restart
 from eth_abi import decode, encode
-from eth_utils import keccak
 from perp_services.chain_view import ChainViewError, RpcError
 from perp_services.endpoint_comparison import Refusal
+from perp_services import mine_interface as mine_reads
+from perp_services.mine_interface import COLLECTED, COLLECTION_SKIPPED, PROOF_SKIPPED, SKIPS
 from perp_services.transaction_sender import NotSent, Pricing
 
 MINE = f'mine((uint256,bytes32),{PROOF},(uint256,address)[])'
 NO_COMMITMENT = (0, bytes(32))
 NO_PROOF = (0, ZERO_ADDRESS, b'', b'', 0, 0, ZERO_ADDRESS, False, bytes(32), 0, [], b'')
-PROOF_SKIPPED = keccak(text='ProofSkipped(uint256,address,uint256,bytes4)')
-COLLECTION_SKIPPED = keccak(text='CollectionSkipped(uint256,address,uint256,bytes4)')
-COLLECTED = keccak(text='Collected(uint256,address,uint256,uint256,address,address)')
-SKIPS = REFUSALS | {keccak(text=signature)[:4]: code for signature, code in {
-    'EpochNotFinal(uint256,uint8)': 'epoch_not_final',
-    'NoVerifiedClaim(uint256,address)': 'no_verified_claim',
-    'AlreadyCollected(uint256,address)': 'already_collected',
-    'ItemGasBelowMinimum()': 'item_gas_below_minimum',
-}.items()}
 
 # What the parts of one `mine` call use on the built mine, rounded up from the record of ticket 202
 # (docs/tickets/perp/202-mine-one-transaction-an-epoch.md): a start of an epoch 119,461, the first collection
@@ -384,11 +376,9 @@ class Mining(Run):
             if saved['over'] or saved['dead']:
                 continue
             number, commitment = saved['epoch'], saved['commitment']
-            reads = [('claim(uint256,address)', ['uint256', 'address'], [number, self.recipient],
-                      ['uint8', 'uint256', 'address'])]
+            reads = [mine_reads.claim(number, self.recipient)]
             if commitment is not None:
-                reads.append(('commitmentRecorded(uint256,bytes32)', ['uint256', 'bytes32'],
-                              [number, bytes.fromhex(commitment[2:])], ['bool']))
+                reads.append(mine_reads.commitment_recorded(number, bytes.fromhex(commitment[2:])))
             identity, answered = self.identity(number), self.read(reads)[0]
             decided = restart(saved, ChainAnswers(identity, bool(answered[0][0]),
                                                   answered[1][0] if commitment is not None else None), latest)
@@ -473,9 +463,8 @@ class Mining(Run):
         """Claims the recipient holds from before this run, verified and not collected."""
         epochs = range(max(1, number - self.args.look_back + 1), number + 1)
         if epochs:
-            states = self.read([('claim(uint256,address)', ['uint256', 'address'], [epoch, self.recipient],
-                                 ['uint8', 'uint256', 'address']) for epoch in epochs])[0]
-            self.outstanding = {epoch for epoch, (state, _, _) in zip(epochs, states) if state == 1}
+            states = self.read([mine_reads.claim(epoch, self.recipient) for epoch in epochs])[0]
+            self.outstanding = {epoch for epoch, (state, _, _) in zip(epochs, states) if state == mine_reads.VERIFIED}
         self.say('outstanding', epochs=sorted(self.outstanding), looked_back=len(epochs))
 
     def read_from(self, block_number, calls):
@@ -798,7 +787,7 @@ class Mining(Run):
         epochs = sorted(self.outstanding - carried)
         if not epochs:
             return []
-        rewards = self.read([('rewardOf(uint256)', ['uint256'], [epoch], ['bool', 'uint256']) for epoch in epochs])[0]
+        rewards = self.read([mine_reads.reward_of(epoch) for epoch in epochs])[0]
         return [epoch for epoch, (final, _) in zip(epochs, rewards) if final][:self.collections]
 
     def send_mine(self, proving, committing, collections, reason, latest):
@@ -1046,8 +1035,7 @@ class Mining(Run):
             return
         job.commit_tx = None
         commitment = job.result['commitment']
-        recorded, = self.read_from(block, [('commitmentRecorded(uint256,bytes32)', ['uint256', 'bytes32'],
-                                            [job.number, bytes.fromhex(commitment[2:])], ['bool'])])[0]
+        recorded, = self.read_from(block, [mine_reads.commitment_recorded(job.number, bytes.fromhex(commitment[2:]))])[0]
         if recorded:
             job.committed = True
             self.say('committed', epoch=job.number, commitment=commitment, tip='0', payee=ZERO_ADDRESS)
@@ -1060,9 +1048,7 @@ class Mining(Run):
         if job.over:
             return
         job.proof_tx = None
-        state, tip, paid_to = self.read_from(block, [('claim(uint256,address)', ['uint256', 'address'],
-                                                      [job.number, self.recipient],
-                                                      ['uint8', 'uint256', 'address'])])[0]
+        state, tip, paid_to = self.read_from(block, [mine_reads.claim(job.number, self.recipient)])[0]
         if state:
             job.over = True
             self.forget(job)
@@ -1073,12 +1059,11 @@ class Mining(Run):
                         'the mine holds no verified claim for the recipient')
 
     def after_collections(self, epochs, logs, block):
-        states = self.read_from(block, [('claim(uint256,address)', ['uint256', 'address'], [epoch, self.recipient],
-                                         ['uint8', 'uint256', 'address']) for epoch in epochs]
-                                + [('balanceOf(address)', ['address'], [self.recipient], ['uint256'], self.token)])
+        states = self.read_from(block, [mine_reads.claim(epoch, self.recipient) for epoch in epochs]
+                                + [mine_reads.balance_of(self.token, self.recipient)])
         (balance,) = states.pop()
         for epoch, (state, _, _) in zip(epochs, states):
-            if state != 2:
+            if state != mine_reads.COLLECTED_CLAIM:
                 self.say('collection_skipped', epoch=epoch, recipient=self.recipient,
                     code=self.skipped(logs, COLLECTION_SKIPPED, epoch) or 'not_collected')
                 continue
