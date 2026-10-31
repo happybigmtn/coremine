@@ -189,6 +189,10 @@ worker. Every step is saved in the state
 root, so a killed worker resumes without re-sending a transaction or losing a
 claim. Without `epochLimit`, the worker mines until it is stopped.
 
+To compare local program builds with worker pins and reference IDLs, see the
+[worker CLI reference](docs/worker-cli.md#check-builds-against-worker-pins). The offline
+checks do not establish that an IDL describes a build or that a live program matches.
+
 See [the Solana client guide](docs/native-solana-client.md).
 
 ### Deploy to a network

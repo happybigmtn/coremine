@@ -16,6 +16,74 @@ node --import tsx client/worker.ts start|resume|status|stop|quote --config <work
 | `stop` | Asks the running worker to stop between steps and waits up to two minutes for it to exit. |
 | `quote` | Reads fees, rent and finished epochs, then reports cadence options. Loads no keypair, signs nothing and opens no journey. |
 
+## Check builds against worker pins
+
+From `solana`, compare local Mine and Gate builds with a deployment record and worker
+manifest. Supply each program's code-space length in bytes, excluding the loader's
+45-byte ProgramData metadata. This example uses the lengths recorded for the historical
+r2 deployment in the [independent review](reviews/2026-10-21-independent-review.md)
+and [r2 release notes](releases/v1.0.0-devnet.md).
+
+```sh
+node --import tsx tools/check-worker-build.ts \
+  --deployment deployments/devnet-r2.json \
+  --manifest deployments/devnet-r2-manifest.json \
+  --mining-build target/deploy/solana.so \
+  --gate-build target/deploy/coremine_token_gate.so \
+  --mining-code-space 682456 \
+  --gate-code-space 127264
+```
+
+The command supports upgradeable loader v3 pins. It hashes each build after zero padding
+to the supplied code-space length, compares the result with the manifest's code pin,
+and checks the deployment's program IDs against this tree's worker IDLs. The JSON output
+records the build and IDL hashes. The equivalent npm script is
+`npm --silent run check:worker-build --`, followed by the same arguments.
+
+To also compare the worker IDLs with a pair of reference JSON IDLs, add both
+`--mining-reference-idl <path>` and `--gate-reference-idl <path>` to the command. To compare
+only the IDLs, run the following command from `solana`:
+
+```sh
+npm --silent run check:worker-idl -- \
+  --mining-reference-idl /tmp/reference-mine.json \
+  --gate-reference-idl /tmp/reference-gate.json
+```
+
+The IDL-only mode requires both paths and refuses deployment, manifest, build, and code-space
+arguments. It reads no deployment, manifest, or ELF files. The comparison checks both complete
+JSON objects, including instruction discriminators, account order and flags, type layouts,
+documentation, metadata, and unknown fields. Object key order and JSON formatting do not affect
+the comparison. This is stricter than ABI compatibility, so a documentation-only difference
+causes a refusal.
+
+The output identifies `mode` as `build-pins` or `idl-only`, `buildPins` as `matched` or
+`not_checked`, and `idlComparison` as `matched` or `not_checked`. A matched IDL comparison
+records the reference files' raw-byte SHA-256 hashes in `referenceIdlSha256`, alongside the
+worker IDL hashes in `idlSha256`. Equivalent JSON files with different formatting can have
+different hashes. Exit code 0 means the checks named in the output matched. Exit code 2 means
+the input or a comparison was refused. Exit code 1 means an unexpected failure.
+
+Generate reference IDLs from the source revision whose interfaces you want to compare, in a
+separate checkout so the worker IDLs stay intact. For this tree, `solana/rust-toolchain.toml`
+selects Rust 1.97.1 and `solana/Anchor.toml` selects Anchor CLI 2.0.0-rc.2 with IDL resolution
+enabled and lint skipping disabled. With that toolchain and the source revision's locked
+dependencies available locally, the commands from its `solana` directory are:
+
+```sh
+anchor idl build -p solana --out /tmp/reference-mine.json -- --lib --offline --locked
+anchor idl build -p coremine_token_gate --out /tmp/reference-gate.json -- --lib --offline --locked
+```
+
+Record the source revision, lockfile, toolchain, and generation settings with any reference
+IDLs you use. The checker accepts caller-provided files and does not establish their provenance.
+
+Neither an IDL match nor a build-pin match proves that an IDL describes an ELF build, that the
+supplied manifest is trusted, or that a live program matches the manifest. Every successful
+output therefore reports `abiCompatibility` and `liveDeployment` as `unverified`. The command
+does not validate the manifest's other account pins or loader metadata. Those checks require
+separate release provenance and worker admission evidence.
+
 ## Config
 
 | Field | Meaning |

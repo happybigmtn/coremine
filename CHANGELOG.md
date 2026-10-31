@@ -2,6 +2,13 @@
 
 ## Unreleased
 
+- Add an offline check for matching local Mine and Gate builds to worker code pins.
+  The check can also compare both worker IDLs with caller-provided reference JSON files, alone
+  or alongside the build pins. ABI and live deployment compatibility remain unverified.
+  See [the worker CLI reference](docs/worker-cli.md#check-builds-against-worker-pins).
+- Keep the Gate IDL's Mine PDA program bytes synchronized when program IDs change, and
+  handle program-ID swaps without overwriting either replacement.
+
 - 2026-10-28: source and deployment descriptors consistently name devnet Mine
   `268W6TkyreGKyVjEzk4K5DuTCkHa6LuFwP5i1UFgxDNm` and Gate
   `B1kRq3cphfz2eBeBkDQoyUy6m2EBjzuTjnGeEk2tHZqU`. Independent read-only genesis/account/ProgramData

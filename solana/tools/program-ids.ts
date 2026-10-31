@@ -11,7 +11,7 @@ import { parseArgs } from "node:util";
 import { readFile, writeFile } from "node:fs/promises";
 import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
-import { address } from "@solana/kit";
+import { address, getAddressEncoder } from "@solana/kit";
 
 const USAGE = "usage: program-ids.ts --mining <address> --gate <address> [--root <solana directory>]";
 class Refused extends Error {
@@ -45,6 +45,46 @@ function options(argv: ReadonlyArray<string>) {
 
 const count = (text: string, item: string) => text.split(item).length - 1;
 
+function gateMiningBytes(text: string, file: string): unknown {
+  const invalid = () => new Refused("unexpected_source", `${file} has an unexpected currency PDA program`);
+  let idl: unknown;
+  try {
+    const source = file.endsWith(".ts")
+      ? text.split("export type CoremineTokenGate = ")[1]?.replace(/;\s*$/, "")
+      : text;
+    if (source === undefined) throw invalid();
+    idl = JSON.parse(source);
+  } catch { throw invalid(); }
+  const isRecord = (value: unknown): value is Record<string, unknown> =>
+    typeof value === "object" && value !== null && !Array.isArray(value);
+  if (!isRecord(idl) || !Array.isArray(idl.instructions)) throw invalid();
+  const name = file.endsWith(".json") ? "initialize_supply_v2" : "initializeSupplyV2";
+  const instructions = idl.instructions.filter((instruction: unknown) => isRecord(instruction) && instruction.name === name);
+  const instruction = instructions[0];
+  if (instructions.length !== 1 || !isRecord(instruction) || !Array.isArray(instruction.accounts)) throw invalid();
+  const accounts = instruction.accounts.filter((account: unknown) => isRecord(account) && account.name === "currency");
+  const account = accounts[0];
+  if (accounts.length !== 1 || !isRecord(account) || !isRecord(account.pda)
+    || !isRecord(account.pda.program) || account.pda.program.kind !== "const") throw invalid();
+  return account.pda.program.value;
+}
+
+function updateGateMiningId(text: string, file: string, fromBytes: Array<number>, toBytes: Array<number>) {
+  const invalid = () => new Refused("unexpected_source", `${file} does not hold the current mining ID in its currency PDA`);
+  if (JSON.stringify(gateMiningBytes(text, file)) !== JSON.stringify(fromBytes)) throw invalid();
+  const pattern = new RegExp(`\\[\\s*${fromBytes.join("\\s*,\\s*")}\\s*\\]`, "g");
+  const matches = Array.from(text.matchAll(pattern));
+  if (matches.length !== 1) throw invalid();
+  const array = matches[0]![0];
+  const replace = (bytes: Array<number>) => {
+    let index = 0;
+    return text.replace(array, array.replace(/\d+/g, () => String(bytes[index++])));
+  };
+  const marker = fromBytes.map(() => -1);
+  if (JSON.stringify(gateMiningBytes(replace(marker), file)) !== JSON.stringify(marker)) throw invalid();
+  return replace(toBytes);
+}
+
 async function setProgramIds(argv: ReadonlyArray<string>) {
   const wanted = options(argv);
   const current = async (file: string) => {
@@ -52,6 +92,9 @@ async function setProgramIds(argv: ReadonlyArray<string>) {
     catch { throw new Refused("unexpected_source", `${file} holds no program address`); }
   };
   const from = { mining: await current("idl/coremine.json"), gate: await current("idl/token-gate.json") };
+  const encoder = getAddressEncoder();
+  const fromBytes = Array.from(encoder.encode(from.mining));
+  const toBytes = Array.from(encoder.encode(address(wanted.mining)));
   const updates = [];
   for (const location of LOCATIONS) {
     const path = join(wanted.root, location.file);
@@ -61,8 +104,11 @@ async function setProgramIds(argv: ReadonlyArray<string>) {
     if (count(text, from.mining) !== location.mining || count(text, from.gate) !== location.gate)
       throw new Refused("unexpected_source",
         `${location.file} does not hold the current mining and Gate IDs exactly where expected`);
+    if (location.file === "idl/token-gate.json" || location.file === "idl/token-gate.ts")
+      text = updateGateMiningId(text, location.file, fromBytes, toBytes);
     updates.push({ path, file: location.file,
-      text: text.replaceAll(from.mining, wanted.mining).replaceAll(from.gate, wanted.gate) });
+      text: text.replace(new RegExp(`${from.mining}|${from.gate}`, "g"),
+        (current) => current === from.mining ? wanted.mining : wanted.gate) });
   }
   // Written only once every file has been checked.
   for (const update of updates) await writeFile(update.path, update.text);
