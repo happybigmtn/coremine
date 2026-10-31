@@ -141,7 +141,7 @@ fn native_bank_accounts(bank: &LiteSVM, params: &Value) -> Result<Value, Value> 
 const ADMISSION_INSTALLATION_SLOT: u64 = 447_552_000;
 
 /// The independent source of a program's code pin: a fixed hash identifying a LiteSVM-embedded
-/// artifact, or the path (under solana/) of the exact-source build artifact this fixture installed,
+/// artifact, or the path of the exact-source build artifact this fixture installed,
 /// which the client process reads and hashes itself before any RPC.
 enum ArtifactPin {
     Fixed(&'static str),
@@ -256,9 +256,9 @@ fn native_admission_inputs(
     json!({"version":1,"payer":payer.to_string(),"genesis":solana_keccak_hasher::Hash::new_from_array([7;32]).to_string(),
     "programs":{
         "mining":native_admission_program_input(bank,solana::ID,upgradeable,
-            include_bytes!("../../../target/deploy/solana.so"),ArtifactPin::Built("target/deploy/solana.so")),
+            include_bytes!(concat!(env!("COREMINE_EMBEDDED_SBF_DIR"), "/solana.so")),ArtifactPin::Built(concat!(env!("COREMINE_ARTIFACT_DIR"), "/solana.so"))),
         "gate":native_admission_program_input(bank,coremine_token_gate::ID,upgradeable,
-            include_bytes!("../../../target/deploy/coremine_token_gate.so"),ArtifactPin::Built("target/deploy/coremine_token_gate.so")),
+            include_bytes!(concat!(env!("COREMINE_EMBEDDED_SBF_DIR"), "/coremine_token_gate.so")),ArtifactPin::Built(concat!(env!("COREMINE_ARTIFACT_DIR"), "/coremine_token_gate.so"))),
         "token":native_admission_program_input(bank,token,token_loader,&token_code,ArtifactPin::Fixed(token_sha)),
         "associated":native_admission_program_input(bank,associated,solana_sdk_ids::bpf_loader::id(),&associated_code,
             ArtifactPin::Fixed("6804554e69fd3a58caa191dc4a58f4c67223d30ca28ab8987f39fc18d2f7374d"))
@@ -1138,12 +1138,30 @@ fn native_worker_named_copper_profile_two_epochs_with_kill_and_resume() {
         .run();
 }
 fn run_native_client_scenario(scenario: Scenario) {
+    let check_dirs = [
+        "COREMINE_TEST_SBF_DIR",
+        "COREMINE_TEST_IDL_DIR",
+        "COREMINE_TEST_RESULT_DIR",
+    ];
+    if check_dirs
+        .iter()
+        .any(|name| std::env::var_os(name).is_some())
+    {
+        for name in check_dirs.into_iter().chain(["COREMINE_TEST_MINER_DIR"]) {
+            let path =
+                std::env::var_os(name).expect("all current-build test directories are required");
+            assert!(
+                std::path::Path::new(&path).is_absolute(),
+                "{name} must be absolute"
+            );
+        }
+    }
     println!(
         "{}",
         json!({"native_artifact_sha256":{
-            "current_solana.so":common::sha256_hex(include_bytes!("../../../target/deploy/solana.so")),
-            "current_coremine_token_gate.so":common::sha256_hex(include_bytes!("../../../target/deploy/coremine_token_gate.so")),
-            "current_coremine_advance_proxy.so":common::sha256_hex(include_bytes!("../../../target/deploy/coremine_advance_proxy.so"))
+            "current_solana.so":common::sha256_hex(include_bytes!(concat!(env!("COREMINE_EMBEDDED_SBF_DIR"), "/solana.so"))),
+            "current_coremine_token_gate.so":common::sha256_hex(include_bytes!(concat!(env!("COREMINE_EMBEDDED_SBF_DIR"), "/coremine_token_gate.so"))),
+            "current_coremine_advance_proxy.so":common::sha256_hex(include_bytes!(concat!(env!("COREMINE_EMBEDDED_SBF_DIR"), "/coremine_advance_proxy.so")))
         }})
     );
     let root = std::path::Path::new(env!("CARGO_MANIFEST_DIR"))
@@ -1166,12 +1184,19 @@ fn run_native_client_scenario(scenario: Scenario) {
     static MINER_BUILD: std::sync::Once = std::sync::Once::new();
     if !bootstrap && !admission {
         MINER_BUILD.call_once(|| {
-            assert!(Command::new("make")
-                .args(["-s", "-C", "perp_miner"])
-                .current_dir(root.parent().unwrap())
-                .status()
-                .unwrap()
-                .success());
+            let mut make = Command::new("make");
+            make.args(["-s", "-C", "perp_miner"])
+                .current_dir(root.parent().unwrap());
+            if let Some(dir) = std::env::var_os("COREMINE_TEST_MINER_DIR") {
+                assert!(
+                    std::path::Path::new(&dir).is_absolute(),
+                    "COREMINE_TEST_MINER_DIR must be absolute"
+                );
+                let mut build = std::ffi::OsString::from("BUILD=");
+                build.push(dir);
+                make.arg(build);
+            }
+            assert!(make.status().unwrap().success());
         });
     }
     let mut svm = LiteSVM::new();
@@ -1203,18 +1228,24 @@ fn run_native_client_scenario(scenario: Scenario) {
     }
     svm.add_program(
         coremine_token_gate::ID,
-        include_bytes!("../../../target/deploy/coremine_token_gate.so"),
+        include_bytes!(concat!(
+            env!("COREMINE_EMBEDDED_SBF_DIR"),
+            "/coremine_token_gate.so"
+        )),
     )
     .unwrap();
     svm.add_program(
         solana::id(),
-        include_bytes!("../../../target/deploy/solana.so"),
+        include_bytes!(concat!(env!("COREMINE_EMBEDDED_SBF_DIR"), "/solana.so")),
     )
     .unwrap();
     if scenario.authority == Authority::Pda {
         svm.add_program(
             anchor_lang::Address::new_from_array([37; 32]),
-            include_bytes!("../../../target/deploy/coremine_advance_proxy.so"),
+            include_bytes!(concat!(
+                env!("COREMINE_EMBEDDED_SBF_DIR"),
+                "/coremine_advance_proxy.so"
+            )),
         )
         .unwrap();
     }

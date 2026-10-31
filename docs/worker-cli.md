@@ -16,6 +16,28 @@ node --import tsx client/worker.ts start|resume|status|stop|quote --config <work
 | `stop` | Asks the running worker to stop between steps and waits up to two minutes for it to exit. |
 | `quote` | Reads fees, rent and finished epochs, then reports cadence options. Loads no keypair, signs nothing and opens no journey. |
 
+## Test the current worker build
+
+Install the locked Node dependencies and use Rust 1.97.1, Anchor CLI 2.0.0-rc.2,
+`cargo-build-sbf` 4.4.0, platform tools v1.57, a C compiler, and GMP. Cache the
+locked Cargo dependencies before running the offline test. From the repository root, run:
+
+```sh
+npm --prefix solana run test:worker-build
+```
+
+The command generates both JSON IDLs and TypeScript type helpers from this source, compares
+them with the checked-in files, and typechecks the client. It builds Mine, Gate, and the
+test-only advance proxy in a private directory, then runs the existing Classic Token worker
+journey in LiteSVM. The test checks
+the actual worker admission pins against the built Mine and Gate binaries and generated
+IDLs before starting the worker. It reports the checker result, artifact hashes, tool
+versions, and a digest of selected source inputs. Keep source files unchanged while it runs.
+
+The pins are created for the local test bank. They do not identify an independently trusted
+release or a deployed program. The journey exercises selected instructions and does not prove
+the full ABI or historical compatibility. No live deployment is checked.
+
 ## Check builds against worker pins
 
 From `solana`, compare local Mine and Gate builds with a deployment record and worker

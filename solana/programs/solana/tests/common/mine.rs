@@ -41,12 +41,15 @@ impl Mine {
         svm.airdrop(&payer.pubkey(), 5_000_000_000).unwrap();
         svm.add_program(
             coremine_token_gate::ID,
-            include_bytes!("../../../../target/deploy/coremine_token_gate.so"),
+            include_bytes!(concat!(
+                env!("COREMINE_EMBEDDED_SBF_DIR"),
+                "/coremine_token_gate.so"
+            )),
         )
         .unwrap();
         svm.add_program(
             solana::id(),
-            include_bytes!("../../../../target/deploy/solana.so"),
+            include_bytes!(concat!(env!("COREMINE_EMBEDDED_SBF_DIR"), "/solana.so")),
         )
         .unwrap();
         time(&mut svm, 100, 10);
@@ -82,7 +85,10 @@ impl Mine {
         self.svm
             .add_program(
                 ADVANCE_PROXY,
-                include_bytes!("../../../../target/deploy/coremine_advance_proxy.so"),
+                include_bytes!(concat!(
+                    env!("COREMINE_EMBEDDED_SBF_DIR"),
+                    "/coremine_advance_proxy.so"
+                )),
             )
             .unwrap();
         self

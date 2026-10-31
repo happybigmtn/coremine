@@ -28,6 +28,7 @@
     "check": "tsc --noEmit",
     "test": "node --import tsx --test tests/*.test.ts",
     "test:svm": "cargo +1.97.1 test --test native_client -- --nocapture",
+    "test:worker-build": "bash tools/test-worker-build.sh",
     "check:worker-build": "node --import tsx tools/check-worker-build.ts",
     "check:worker-idl": "node --import tsx tools/check-worker-build.ts --idl-only",
     "prepare:deployment": "node --import tsx tools/prepare-deployment.ts",

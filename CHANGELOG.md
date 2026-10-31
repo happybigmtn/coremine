@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Add a local worker build test that compares generated IDLs and program pins before a
+  LiteSVM worker journey. See [the worker build test](docs/worker-cli.md#test-the-current-worker-build).
 - Add an offline check for matching local Mine and Gate builds to worker code pins.
   The check can also compare both worker IDLs with caller-provided reference JSON files, alone
   or alongside the build pins. ABI and live deployment compatibility remain unverified.

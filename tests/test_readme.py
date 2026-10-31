@@ -73,6 +73,8 @@ EXERCISED = {
     'forge test --root contracts/perp --offline': ('contracts/perp/foundry.toml', '[profile.default]'),
     'npm --prefix solana run check': ('solana/package.json', '"check": "tsc --noEmit"'),
     'npm --prefix solana test': ('solana/package.json', '"test": "node --import tsx --test tests/*.test.ts"'),
+    'npm --prefix solana run test:worker-build':
+        ('solana/tools/test-worker-build.sh', 'native_worker_classic_two_epochs_with_kill_and_resume'),
     'cargo +1.97.1 test --manifest-path solana/Cargo.toml --test native_client -- --nocapture':
         ('solana/programs/solana/tests/native_client.rs',
          'fn native_worker_named_copper_profile_two_epochs_with_kill_and_resume'),
@@ -166,7 +168,7 @@ class ReadmeCommandTests(unittest.TestCase):
     def test_every_npm_script_the_readme_runs_is_defined(self):
         scripts = json.loads((ROOT / 'solana/package.json').read_text())['scripts']
         for command in readme_commands():
-            match = re.match(r'npm --prefix solana (?:--silent )?run ([\w:]+)', command)
+            match = re.match(r'npm --prefix solana (?:--silent )?run ([\w:-]+)', command)
             if match:
                 self.assertIn(match.group(1), scripts, command)
 

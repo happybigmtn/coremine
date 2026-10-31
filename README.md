@@ -239,8 +239,13 @@ uv run python -B -m unittest discover -s tests -v
 forge test --root contracts/perp --offline
 npm --prefix solana run check
 npm --prefix solana test
+npm --prefix solana run test:worker-build
 cargo +1.97.1 test --manifest-path solana/Cargo.toml --test native_client -- --nocapture
 ```
+
+The worker build test requires the pinned Anchor and Solana build tools and cached dependencies.
+It builds the current programs and runs one worker journey in LiteSVM. See the
+[worker build test](docs/worker-cli.md#test-the-current-worker-build).
 
 `tests/test_readme.py` checks that a test or the smoke script exercises every
 command in this README.

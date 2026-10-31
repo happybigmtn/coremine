@@ -7,8 +7,8 @@ import { createHash } from "node:crypto";
 import { createServer, type IncomingMessage, type ServerResponse } from "node:http";
 import { spawn, spawnSync } from "node:child_process";
 import { createInterface } from "node:readline";
-import { lstat, mkdir, readdir, readFile, rm, writeFile } from "node:fs/promises";
-import { join } from "node:path";
+import { lstat, mkdir, readdir, readFile, realpath, rm, writeFile } from "node:fs/promises";
+import { isAbsolute, join, resolve } from "node:path";
 import { type AddressInfo } from "node:net";
 import {
   address,
@@ -36,8 +36,13 @@ import { createdCurrencyAdmissionV1, prepareNativeDeployment } from "../client/d
 import { PROGRAM, TOKEN_GATE, type NativeDeploymentAdmissionV1, type NativeExecutablePinV1 } from "../client/native-client.js";
 import { executablePinFromChainV1 } from "../client/executable-pin.js";
 import { advanceModeFromEnv, leBigInt, planAdvance, PRIME_RANGE } from "../client/advance-planner.js";
+import { assertWorkerManifestMatches, checkWorkerBuildFixture, workerBuildConfig } from "./native_worker_build_check.js";
 
 const [phase, directory, tokenArgument] = process.argv.slice(2) as [string, string, string];
+const buildCheck = workerBuildConfig(process.env);
+const minerDir = process.env.COREMINE_TEST_MINER_DIR;
+if (minerDir !== undefined) assert.ok(isAbsolute(minerDir), "COREMINE_TEST_MINER_DIR must be absolute");
+const minerExecutable = minerDir === undefined ? join(process.cwd(), "../perp_miner/build/perp-miner") : join(minerDir, "perp-miner");
 // The named profile under configs/ that the run deploys; the example profile unless the driver names another.
 const profileName = process.env.COREMINE_SOLANA_PROFILE ?? "example-local-profile";
 if (!/^[a-z0-9-]+$/.test(profileName)) throw new Error(`Unexpected profile name ${profileName}`);
@@ -94,14 +99,19 @@ type TrustedProgram = { program: string; owner: string; artifactSha256?: string;
   accountBase64: string; programData?: { address: string; accountBase64: string; upgradeAuthority: null } };
 /** LiteSVM's embedded programs carry fixed artifact hashes; the locally built ones name the exact-source
  * build artifact the bank fixture installed, which this process reads and hashes itself. */
-async function artifactSha256(item: TrustedProgram): Promise<string> {
+async function artifactSha256(item: TrustedProgram, role: "mining" | "gate" | "token" | "associated"): Promise<string> {
   assert.ok((item.artifact === undefined) !== (item.artifactSha256 === undefined), "exactly one artifact pin source");
   if (item.artifactSha256 !== undefined) return item.artifactSha256;
-  assert.match(item.artifact!, /^target\/deploy\/[a-z_]+\.so$/);
-  return createHash("sha256").update(await readFile(join(process.cwd(), item.artifact!))).digest("hex");
+  assert.ok(item.artifact);
+  if (buildCheck) {
+    assert.ok(role === "mining" || role === "gate");
+    assert.equal(item.artifact, join(await realpath(buildCheck.sbfDir),
+      role === "mining" ? "solana.so" : "coremine_token_gate.so"));
+  } else assert.match(item.artifact, /^target\/deploy\/[a-z_]+\.so$/);
+  return createHash("sha256").update(await readFile(resolve(item.artifact))).digest("hex");
 }
 /** Executable pins from the host-provisioned artifact inputs, never from the RPC being admitted. */
-async function trustedPrograms(): Promise<NativeDeploymentAdmissionV1["programs"]> {
+async function trustedPrograms() {
   const path = join(directory, "trusted-deployment-inputs.json");
   const stat = await lstat(path);
   assert.ok(stat.isFile() && (stat.mode & 0o077) === 0);
@@ -115,7 +125,7 @@ async function trustedPrograms(): Promise<NativeDeploymentAdmissionV1["programs"
   const pin = async (role: keyof typeof inputs.programs, expected: Address): Promise<NativeExecutablePinV1> => {
     const item = inputs.programs[role];
     assert.equal(item.program, expected);
-    const artifact = await artifactSha256(item);
+    const artifact = await artifactSha256(item, role);
     assert.match(artifact, /^[0-9a-f]{64}$/);
     assert.equal(sha(item.codeBase64), `0x${artifact}`, "installed code matches its pinned artifact");
     const owner = address(item.owner);
@@ -126,8 +136,8 @@ async function trustedPrograms(): Promise<NativeDeploymentAdmissionV1["programs"
     assert.equal(computed.codeSha256, `0x${artifact}`, "the computed code pin is the artifact's hash");
     return computed;
   };
-  return { mining: await pin("mining", PROGRAM), gate: await pin("gate", TOKEN_GATE),
-    token: await pin("token", tokenProgram), associated: await pin("associated", ASSOCIATED) };
+  return { inputs, programs: { mining: await pin("mining", PROGRAM), gate: await pin("gate", TOKEN_GATE),
+    token: await pin("token", tokenProgram), associated: await pin("associated", ASSOCIATED) } };
 }
 
 if (phase === "worker-setup") {
@@ -147,9 +157,15 @@ if (phase === "worker-setup") {
   // As tools/deployment-manifest.ts does: the created currency's pin, its earliest start
   // anchored at creation (G-1) and every other field as prepared.
   const created = (await program.account.nativeCurrency.fetch(prepared.currency)).data;
-  await writeFile(join(worker, "deployment.json"), JSON.stringify({ ...prepared.admission,
-    immutableCurrencySha256: createdCurrencyAdmissionV1(prepared, created), programs: await trustedPrograms() }),
-  { mode: 0o600 });
+  const trusted = await trustedPrograms();
+  const manifest = { ...prepared.admission, immutableCurrencySha256: createdCurrencyAdmissionV1(prepared, created),
+    programs: trusted.programs };
+  const manifestPath = join(worker, "deployment.json");
+  await writeFile(manifestPath, JSON.stringify(manifest), { mode: 0o600 });
+  if (buildCheck) {
+    const result = await checkWorkerBuildFixture({ config: buildCheck, manifestPath, manifest, programs: trusted.inputs.programs });
+    process.stderr.write(`${JSON.stringify({ worker_build_check: result })}\n`);
+  }
   await control("testResult", [{ phase, result: { currency: prepared.currency } }]);
   input.close(); process.exit(0);
 }
@@ -197,7 +213,7 @@ async function configure(name: string, change: { config?: Record<string, unknown
     recipient: signer.address, deploymentManifest: `${name}-deployment.json`,
     budget: { maximumFeeLamports: "100000", maximumRentLamports: "100000000", reserveLamports: "1000000",
       maximumPriorityMicroLamports: "0", ...change.budget },
-    minerExecutable: join(process.cwd(), "../perp_miner/build/perp-miner"), stateRoot: `${name}-state`,
+    minerExecutable, stateRoot: `${name}-state`,
     pollIntervalMs: "20", ...change.config };
   const path = join(worker, `${name}.json`);
   await writeFile(path, JSON.stringify(config), { mode: 0o600 });
@@ -269,9 +285,10 @@ if [ -e "${worker}/hold-miner" ]; then
   echo $$ > "${worker}/held-miner.pid.tmp" && mv "${worker}/held-miner.pid.tmp" "${worker}/held-miner.pid"
   wait
 fi
-exec "${join(process.cwd(), "../perp_miner/build/perp-miner")}" "$@"
+exec "${minerExecutable}" "$@"
 `, { mode: 0o700 });
 const config = await configure("mining", { config: { epochLimit: EPOCHS.toString(), minerExecutable: heldMiner } });
+if (buildCheck) await assertWorkerManifestMatches(join(worker, "deployment.json"), join(worker, "mining-deployment.json"));
 const journeys = join(worker, "mining-state", "journeys");
 const readJson = <T>(path: string) => readFile(path, "utf8").then((text) => JSON.parse(text) as T, () => undefined);
 const completedActions = async (path: string) =>
