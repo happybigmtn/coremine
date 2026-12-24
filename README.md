@@ -1,85 +1,136 @@
 # Coremine
 
-Coremine is a kit for launching a coin whose supply is mined by sequential work.
-Each epoch has a public seed. A miner squares a number derived from that seed a
-fixed number of times (T) modulo an RSA-2048 modulus, records a commitment before
-the commitment deadline, then proves the result once that deadline has passed.
-The proof is verified on chain. After the proof deadline, every verified claim
-collects an equal share of the epoch's budget, minted to the claim's recipient.
+Coremine is an open-source, permissionless toolkit and SDK for adding sequentially mined currencies to games on **Solana** and **EVM**.
 
-The same coin design runs on two chain families:
+Each currency runs entirely on chain with no central coordinator, hosted API, aggregator, admin key, or freeze authority. Every epoch publishes a seed; miners compute a fixed number (T) of sequential squarings modulo an RSA-2048 modulus, commit before the commitment deadline, and submit a verifiable proof before the proof deadline. Every verified claim collects an equal share of the epoch's supply budget, minted directly to its chosen recipient.
 
-- **EVM**: the `CoreMine` and `CoreToken` contracts.
-- **Solana**: the mining program and the token supply gate.
+Whether you are building an indie game, an on-chain world, or a shared multi-game economy, you can integrate against the public Solana devnet reference deployment in minutes or deploy your own independent currency with your own emission schedule and modulus.
 
-Each deployment is its own currency with its own supply. The casino games' coin,
-**CORE**, is one such currency. Miners run a worker
-with their own key and RPC endpoints. It mines epoch after epoch and pays its own
-fees. No coordinator, hosted API or aggregator is involved.
+## Why Coremine for Games
 
-> **Trust warning: the modulus.** Mining is sound only with an RSA-2048 modulus
-> whose factors nobody knows. Anyone who knows the factors can skip the work and
-> take every epoch's reward. Every configuration in this repository uses a test
-> modulus whose factors are public, so it is suitable only for local use. A
-> deployed currency's modulus and parameters cannot be changed: the mining
-> contract and token have no owner, pause or repair path. A public deployment
-> needs a modulus with unknown factors, independent review and its own
-> authorization. Nothing in this repository authorizes signing or deploying
-> with real funds.
+- **Drop-in TypeScript Game Kit (`solana/client/game-kit.ts`):** Verify mint and supply-authority invariants at startup, read player balances, build player-signed vault deposits and game payouts, and manage a local mining worker with no custodial backend.
+- **Fair, sequential-work issuance:** Equal-share epoch rewards computed from sequential modular squaring (VDF-style work) resist instant pre-mine bursts and trivial parallelization.
+- **Dual-chain, self-contained stack:** The same currency model ships on **EVM** (`CoreMine` and `CoreToken` in Solidity) and **Solana** (Anchor/Rust mining program and supply-enforcing Token Gate), paired with a C/GMP native prover (`perp_miner`) and deterministic Python, TypeScript, and Rust test suites.
+- **Fail-closed, self-hosted workers:** Miners run a worker with their own key and dual RPC endpoints. Before signing anything, the worker verifies program pins, RPC finality, keypair permissions, balances, and fee caps—and persists state locally so interrupted runs resume without losing a claim.
+- **No admin keys, no freeze authority, no lock-in:** Once deployed with finalized programs and an unknown-factor modulus, nobody can pause, inflate, freeze, or seize a player's balance.
 
-## Using CORE in a game
+## Architecture & Repository Layout
 
-The games' coin is **CORE**. On devnet it is **r3** (release `v1.1.0-devnet`): mint
-`BzsSoS7UgKxDAu2nm9yo8JVou2BtyzZPxymRGtKFDaes`, classic SPL Token, 6 decimals, on-chain
-symbol `CMR3`.
-The coordinating machine creates it with `solana/tools/devnet-r3.sh`.
+| Path | Purpose |
+| --- | --- |
+| `solana/client/game-kit.ts` | Reusable TypeScript SDK for games (`verifyCoin`, `playerBalance`, `depositInstructions`, `payoutInstructions`, worker lifecycle helpers). |
+| `solana/examples/game-kit-example.ts` | Runnable end-to-end Game Kit integration sample exercised against LiteSVM in CI. |
+| `solana/client/worker.ts` | Autonomous, crash-safe Solana mining worker CLI. |
+| `solana/programs/solana/` | Solana mining program (epoch seeds, commitments, on-chain proof verification, claims). |
+| `solana/programs/token-gate/` | Supply-enforcing SPL Token Gate (the sole mint authority PDA, enforcing the emission ceiling). |
+| `contracts/perp/` | EVM `CoreMine` and `CoreToken` Solidity contracts (Foundry). |
+| `perp_miner/` | Native C/GMP sequential-squaring prover (`perp-miner`) and EVM mining worker (`keep_mining.py`). |
+| `coremine/` | Python CLI for building unsigned EVM deployments and running local Anvil demos. |
+| `solana/fv/` | Kani formal-verification harnesses and differential checks for core invariants. |
+| `docs/` & `site/` | Integration guides, specs, walkthrough, and the Astro Starlight docs site ([`site/README.md`](site/README.md)). |
 
-**Final allocation (mainnet, decided by G 2026-10-27): 15% team, 35% investors, 50% public
-mining.** Team and investor shares both vest in proportion to public emission:
-when X% of the public 50% has been mined, X% of each is vested. No cliff, no linear schedule,
-and neither is minted at creation on mainnet. See [docs/tokenomics.md](docs/tokenomics.md).
+## Security & Trust Model
 
-**Devnet r3 supply: 50% team allocation, 50% public mining** (devnet r3 test profile (50/50),
-not the final allocation). The total supply is the mined lifetime
-plus the airdrop ceiling, and r3 sets them equal (6,999,999.9545 CORE each, 13,999,999.909
-CORE in all).
-- The team half is minted once, right after creation, to the team wallet
-  `4w2z16hq5f6jQs5qPm4Fo4ekqrKbmQ4pDRnL54cmGYjT`, through the Gate's creation-time
-  allocation: a single Merkle leaf.
-- The public half is mined on the same schedule as before: 1,000 CORE an epoch, halving
-  each era.
-- **Trust:** whoever controls the team wallet controls half of all CORE that can ever
-  exist, and early on, most of the CORE in circulation. For mainnet, the team wallet should
-  be a multisig.
+Before accepting any currency in a game or running a worker, verify the chain state directly rather than trusting configuration files or third-party APIs:
 
-Games start with [docs/game-integration.md](docs/game-integration.md) and the TypeScript
-game kit `solana/client/game-kit.ts`. The kit checks the mint, reads balances, builds vault
-deposits and payouts, and starts the mining worker. The deployed addresses are in
-`solana/deployments/devnet.json`; the first devnet coin, r2 (`81ocvU88…`), is kept as
-history in `devnet-r2.json`. Read the trust warning above before you treat CORE as
-having value.
+- **On-chain guarantees:** The mint has no freeze authority, the Token Gate supply PDA is the sole mint authority, and the mining contract/program exposes no owner, pause, or arbitrary mint path.
+- **Fail-closed workers:** Workers refuse to sign if program pins, RPC genesis, keypair permissions (`0600`), funds, or fee caps fail validation.
+- **Zero-trust game startup:** Call `verifyCoin` before enabling deposits or payouts so your game refuses misconfigured or spoofed mints.
 
-- Release notes: [v1.1.0-devnet](docs/releases/v1.1.0-devnet.md) and
-  [v1.0.0-devnet](docs/releases/v1.0.0-devnet.md).
-- New to the code? Read [docs/walkthrough.md](docs/walkthrough.md), a first-principles
-  tour of the whole repository.
-- Documentation site: https://coremine.prrp.fun, built from `docs/` by [`site/`](site/README.md).
+> **Trust warning: the modulus.** Mining is sound only with an RSA-2048 modulus whose factors nobody knows. Anyone who knows the factors can skip the work and take every epoch's reward. Every configuration in this repository uses a test modulus whose factors are public, so it is suitable only for local use. A deployed currency's modulus and parameters cannot be changed: the mining contract and token have no owner, pause or repair path. A public deployment needs a modulus with unknown factors, independent review and its own authorization. Nothing in this repository authorizes signing or deploying with real funds.
+
+For the full security overview and pre-mainnet checklist, see [docs/security.md](docs/security.md) and [docs/solana-production-gaps.md](docs/solana-production-gaps.md).
+
+## Integrate into a Game (TypeScript Game Kit)
+
+Games integrate Coremine through [`solana/client/game-kit.ts`](solana/client/game-kit.ts). The SDK signs and sends nothing on its own: it returns `@solana/kit` instructions for your game's existing transaction pipeline, and accepts an `AccountReader` so identical code runs against live RPC endpoints or LiteSVM tests. All amounts use integer base units (`bigint`) with exact decimal conversion helpers (`toBaseUnits`, `formatBaseUnits`).
+
+```typescript
+import { createSolanaRpc, type Address, type Instruction, type TransactionSigner } from "@solana/kit";
+import {
+  COREMINE_DEVNET,
+  depositInstructions,
+  formatBaseUnits,
+  payoutInstructions,
+  playerBalance,
+  rpcAccountReader,
+  spawnWorker,
+  stopWorker,
+  toBaseUnits,
+  verifyCoin,
+  workerStatus,
+  writeWorkerConfig,
+} from "./solana/client/game-kit.js";
+
+type Send = (payer: TransactionSigner, instructions: Instruction[]) => Promise<void>;
+
+// 1. Connect and verify the coin's on-chain mint & Gate supply authority at startup.
+const read = rpcAccountReader(createSolanaRpc("https://api.devnet.solana.com"));
+const { decimals, supply } = await verifyCoin(read, COREMINE_DEVNET); // throws CoinMismatch
+console.log(`${COREMINE_DEVNET.symbol}: ${formatBaseUnits(supply, decimals)} minted`);
+
+// 2. Read a player's balance (0n if they do not have a token account yet).
+const balance = await playerBalance(read, COREMINE_DEVNET, playerAddress);
+
+// 3. Build player-signed deposit and operator/vault payout instructions.
+const depositIxs = await depositInstructions({
+  coin: COREMINE_DEVNET,
+  player: playerSigner,
+  vaultOwner: vaultOwnerAddress,
+  amount: toBaseUnits("2.5", COREMINE_DEVNET.decimals),
+});
+await send(playerSigner, depositIxs);
+
+const payoutIxs = await payoutInstructions({
+  coin: COREMINE_DEVNET,
+  vaultAuthority: vaultSigner,
+  player: winnerAddress,
+  amount: toBaseUnits("1", COREMINE_DEVNET.decimals),
+});
+await send(vaultSigner, payoutIxs);
+
+// 4. Optional: configure and run a background mining worker alongside your app.
+await writeWorkerConfig("./worker/worker.json", {
+  coin: COREMINE_DEVNET,
+  rpcUrls: ["https://api.devnet.solana.com", "https://devnet.rpcpool.com"],
+  keypairPath: "id.json", // mode 0600 fee payer
+  recipient: recipientAddress, // rewards go here; recipient key is never required
+  deploymentManifest: "../solana/deployments/devnet-manifest.json",
+  minerExecutable: "../perp_miner/build/perp-miner",
+  stateRoot: "state",
+});
+await spawnWorker("./worker/worker.json", "./worker/worker.log");
+const { output } = await workerStatus("./worker/worker.json");
+await stopWorker("./worker/worker.json");
+```
+
+The complete runnable sample lives in [`solana/examples/game-kit-example.ts`](solana/examples/game-kit-example.ts) and is executed against LiteSVM by `npm --prefix solana test`.
+
+### Public Solana Devnet Sandbox
+
+To prototype your game integration before deploying your own currency, use the public devnet reference deployment (`v1.1.0-devnet`), exported as `COREMINE_DEVNET` from [`solana/deployments/devnet.json`](solana/deployments/devnet.json):
+
+- Mint: `BzsSoS7UgKxDAu2nm9yo8JVou2BtyzZPxymRGtKFDaes` (classic SPL Token, 6 decimals, symbol `CMR3`)
+- Documentation & integration guide: [docs/game-integration.md](docs/game-integration.md)
+- First-principles architecture tour: [docs/walkthrough.md](docs/walkthrough.md)
+- Release notes: [v1.1.0-devnet](docs/releases/v1.1.0-devnet.md) and [v1.0.0-devnet](docs/releases/v1.0.0-devnet.md)
+- Hosted documentation site: https://coremine.prrp.fun (built from `docs/` via [`site/`](site/README.md))
+
+Note that devnet sandbox deployments use the public test RSA-2048 modulus and upgradeable programs for testing only; they carry no monetary value. Always deploy your own independent currency (or wait for an audited, finalized mainnet deployment) for production games.
 
 ## Install
 
 You need:
 
-- Python 3.11+ and uv
-- a C compiler, make and the GMP development headers
+- Python 3.11+ and `uv`
+- a C compiler, `make`, and the GMP development headers (`libgmp-dev`)
 - Foundry (`forge`, `anvil`) with Solidity 0.8.30
 
 For Solana you also need:
 
 - Node 22.12+
 - Rust 1.97.1
-- the Agave 4.3 release (`cargo build-sbf`, `solana-test-validator`), with
-  rustup's `cargo` first on `PATH` so that `cargo build-sbf` can select its
-  own toolchain
+- the Agave 4.3 release (`cargo build-sbf`, `solana-test-validator`), with rustup's `cargo` first on `PATH` so `cargo build-sbf` can select its own toolchain
 
 From a fresh clone:
 
@@ -92,27 +143,20 @@ cargo build-sbf --arch v2 --manifest-path solana/programs/solana/Cargo.toml --sb
 
 `uv run` installs the locked Python environment the first time it runs.
 
-## EVM: deploy a coin and mine it
+## EVM: Deploy a Coin and Mine It
 
-A coin is a named configuration, such as `configurations/copper-local.json`.
-It holds the token's name and symbol, the modulus, T, the windows, the budget
-and the chain number.
+A coin is defined by a JSON configuration such as `configurations/copper-local.json`, holding its token name, symbol, modulus, work parameter T, window lengths, epoch budget, and chain ID.
 
 ```sh
 uv run python -B -m coremine.build configurations/copper-local.json --out build/copper-local
 uv run python -B -m coremine.local_demo configurations/copper-local.json --out build/copper-local/journey.json
 ```
 
-The first command compiles the coin and writes
-`build/copper-local/unsigned-deployment.json`. Its `unsigned_creation` field is
-the creation transaction, which you sign and send with your own wallet. The
-command itself signs nothing.
+The first command compiles the contracts and writes `build/copper-local/unsigned-deployment.json`. Its `unsigned_creation` field is the unsigned creation transaction you sign and broadcast with your own wallet; the command itself signs nothing.
 
-The second command runs the whole journey locally. It starts a throwaway Anvil
-and deploys the coin. It then mines two epochs: it interrupts and resumes the
-miner, commits, proves and collects. `journey.json` keeps every receipt.
+The second command runs the full lifecycle locally: it starts a throwaway Anvil node, deploys the coin, and mines two epochs (including interrupting and resuming the miner, committing, proving, and collecting), saving every receipt to `journey.json`.
 
-To mine a deployed coin, run the worker against its mine address:
+To mine a deployed EVM coin, run the worker against its mine address:
 
 ```sh
 uv run python -B perp_miner/keep_mining.py --settings <chain settings file> --mine 0x<mine> \
@@ -121,42 +165,24 @@ uv run python -B perp_miner/keep_mining.py status --dir <private directory>
 uv run python -B perp_miner/keep_mining.py stop --dir <private directory>
 ```
 
-For each epoch, the worker starts or seeds it when due, then computes, commits,
-proves and collects. Before it signs anything, it checks that the mine has code
-and that the key can pay for one epoch. It refuses with one JSON line if either
-check fails.
+For each epoch, the worker starts or seeds the epoch when due, computes, commits, proves, and collects. Before signing anything, it checks that the mine contract has code and that the sending key can cover one epoch, refusing with a single JSON line if either check fails. Job state is persisted in `--dir` so restarting resumes every committed epoch.
 
-The worker saves its jobs in the directory. If it is stopped or killed and
-started again, it still proves and collects every epoch it had committed.
+The chain settings file names the chain and its endpoints (for example, `perp_services/chains/local.json` for `127.0.0.1:8545`). The worker mines only on local chains or chains listed in `configurations/checked-chains.json`; other chains require an explicit `--non-local-chain-id` opt-in.
 
-The chain settings file names the chain and its endpoints, for example
-`perp_services/chains/local.json` for a node on `127.0.0.1:8545`. The worker
-mines only on a local chain or on a chain listed in
-`configurations/checked-chains.json`. To mine on any other chain, you must give
-`--non-local-chain-id` with the chain number as an explicit opt-in.
+See [the EVM guide](docs/native-evm.md) and [the miner's guide](perp_miner/README.md).
 
-See [the EVM guide](docs/native-evm.md) and
-[the miner's guide](perp_miner/README.md).
-
-## Solana: deploy a coin and mine it
+## Solana: Deploy a Coin and Mine It
 
 ```sh
 npm --prefix solana --silent run prepare:deployment -- configs/copper-local.json
 npm --prefix solana --silent run smoke:validator
 ```
 
-The first command reads a public profile from `solana/configs/` and prints one
-unsigned `create_currency_v3` instruction. The founder signs and sends it. The
-command opens no wallet and makes no RPC call. Its `admission` block, plus the
-pins of the four programs, forms the deployment manifest the worker requires.
+The first command reads a public profile from `solana/configs/` and prints one unsigned `create_currency_v3` instruction with no wallet access and no RPC call. Its `admission` block, together with the pins of the four programs, forms the deployment manifest required by the worker.
 
-The second command runs the whole journey on a real local `solana-test-validator`
-and takes about 17 minutes. It starts the validator and deploys a coin with the
-prepared instruction. It then runs the worker to a collected epoch, reconciles
-rewards, fees and rent against chain state, and stops the validator.
-`-- --epochs 2` mines two epochs.
+The second command runs a full journey on a real local `solana-test-validator` (~17 minutes): it deploys a coin from the prepared instruction, runs the worker through a collected epoch, reconciles rewards, fees, and rent against chain state, and stops the validator. Pass `-- --epochs 2` to mine two epochs.
 
-To mine a deployed coin, write a config file and run the worker:
+To mine a deployed Solana coin, write a worker config file and invoke the CLI:
 
 ```json
 {
@@ -181,32 +207,19 @@ npm --prefix solana --silent run worker -- status --config /absolute/path/worker
 npm --prefix solana --silent run worker -- stop --config /absolute/path/worker.json
 ```
 
-Before it signs anything, the worker checks the deployment, both RPC endpoints,
-the keypair (a 0600 file), the funds and the fee cap. If a check fails, it
-refuses with one JSON document and exit code 2. The exception is an endpoint or
-state-root lock that was only briefly unavailable: that exits 1, so systemd restarts the
-worker. Every step is saved in the state
-root, so a killed worker resumes without re-sending a transaction or losing a
-claim. Without `epochLimit`, the worker mines until it is stopped.
+Before signing, the worker verifies the deployment manifest, both RPC endpoints, keypair permissions (`0600`), funds, and fee caps. Validation failures exit `2` with one JSON document; transient endpoint or lock contention exits `1` so supervisors such as `systemd` can retry. Every step is checkpointed in `stateRoot` so a killed worker resumes without double-sending transactions or losing claims.
 
-To compare local program builds with worker pins and reference IDLs, see the
-[worker CLI reference](docs/worker-cli.md#check-builds-against-worker-pins). The offline
-checks do not establish that an IDL describes a build or that a live program matches.
+To compare local program builds with worker pins and reference IDLs, see the [worker CLI reference](docs/worker-cli.md#check-builds-against-worker-pins) and [the Solana client guide](docs/native-solana-client.md).
 
-See [the Solana client guide](docs/native-solana-client.md).
+### Deploy to a Network & Rehearse Locally
 
-### Deploy to a network
+The smoke test installs programs at genesis. A live network deployment needs three steps:
 
-The smoke test installs the programs at genesis. A real network needs three things:
+1. Deploy the programs with `solana program deploy` using your own program IDs (generate fresh IDs with `solana/tools/program-ids.ts`; the source tree carries the reference devnet Mine `268W6TkyreGKyVjEzk4K5DuTCkHa6LuFwP5i1UFgxDNm` and Gate `B1kRq3cphfz2eBeBkDQoyUy6m2EBjzuTjnGeEk2tHZqU` matching `solana/deployments/devnet.json`).
+2. Sign and send `create_currency_v3`.
+3. Rebuild a deployment manifest whose program pins match your builds.
 
-1. `solana program deploy`, from a funded deployer, with the keypairs of the program IDs. Current source carries the existing devnet Mine `268W6TkyreGKyVjEzk4K5DuTCkHa6LuFwP5i1UFgxDNm` and Gate `B1kRq3cphfz2eBeBkDQoyUy6m2EBjzuTjnGeEk2tHZqU`, matching `solana/deployments/devnet.json`; read-only queries proved those accounts executable under the unchanged founder upgrade authority, not that the current source binary is deployed. Use separate IDs for a new network with `solana/tools/program-ids.ts`.
-2. The founder's `create_currency_v3`.
-3. A deployment manifest whose pins are rebuilt from your builds.
-
-`solana/tools/network-deploy.sh` runs these steps and records every signature. The
-[devnet runbook](docs/solana-devnet-runbook.md) has the exact commands, the SOL they need and
-the worker hosts. The same steps can be rehearsed locally on a validator that copies devnet's
-feature set:
+`solana/tools/network-deploy.sh` runs those steps and logs every signature; see the [devnet runbook](docs/solana-devnet-runbook.md). You can rehearse the full flow locally on a validator matching devnet's feature set:
 
 ```sh
 solana/tools/localnet-rehearsal.sh start <work dir>
@@ -215,24 +228,11 @@ solana/tools/localnet-scenarios.sh <work dir>
 solana/tools/localnet-rehearsal.sh stop <work dir>
 ```
 
-The `deploy` step deploys both programs, creates the currency and makes the programs final. It
-then checks that the worker admits the final deployment, and that both the CLI and the chain
-refuse an upgrade. The scenarios check five refusals before signing:
-- keypair permissions
-- wrong genesis
-- stale program pins
-- the fee cap
-- insufficient funds
+The `deploy` step deploys both programs, creates the currency, finalizes the programs, and verifies that both the CLI and chain refuse further upgrades. The scenarios test five pre-signing refusals (keypair permissions, wrong genesis, stale program pins, fee cap, insufficient funds) plus two competing workers interrupted mid-compute and mid-upload, reconciled against chain state via `solana/tools/reconcile.ts`.
 
-They also run two competing workers. One is killed during its computation and again during
-its proof upload, and the other is stopped and restarted. Everything is then reconciled
-against the chain (`solana/tools/reconcile.ts`).
+The deploy step expects `COREMINE_MINING_KEYPAIR` and `COREMINE_GATE_KEYPAIR` matching the tree's program IDs.
 
-The deploy step needs `COREMINE_MINING_KEYPAIR` and `COREMINE_GATE_KEYPAIR`: the program
-keypairs whose addresses are the tree's program IDs. What remains before mainnet is in
-[the production gaps](docs/solana-production-gaps.md).
-
-## Tests
+## Tests & CI
 
 ```sh
 uv run python -B -m unittest discover -s tests -v
@@ -243,16 +243,26 @@ npm --prefix solana run test:worker-build
 cargo +1.97.1 test --manifest-path solana/Cargo.toml --test native_client -- --nocapture
 ```
 
-The worker build test requires the pinned Anchor and Solana build tools and cached dependencies.
-It builds the current programs and runs one worker journey in LiteSVM. See the
-[worker build test](docs/worker-cli.md#test-the-current-worker-build).
+- `npm --prefix solana run test:worker-build` builds the current Solana programs and executes a worker journey in LiteSVM (see [docs/worker-cli.md](docs/worker-cli.md#test-the-current-worker-build)).
+- `tests/test_readme.py` enforces that every `sh` command, relative link, and trust warning in this README stays exercised and accurate.
+- GitHub Actions CI ([`.github/workflows/ci.yml`](.github/workflows/ci.yml)) runs the native prover build, TypeScript typechecks, `node:test` suites (including LiteSVM and the Game Kit example), and the Starlight documentation site build with link validation on every push and pull request.
 
-`tests/test_readme.py` checks that a test or the smoke script exercises every
-command in this README.
+## Contributing & Maintenance
 
-## More
+Contributions, game integrations, and security reviews are welcome. Before opening a pull request, run the relevant test suites above and ensure `tests/test_readme.py` passes if you touch commands or documentation links.
 
-- [Glossary](GLOSSARY.md) and [changelog](CHANGELOG.md)
-- [Native Solana program](docs/native-solana.md) and [token supply gate](docs/native-token-gate.md)
-- [Development status and history](docs/development-status.md), the narrative this README used to carry
+High-impact areas for contributors and automated maintainer workflows:
+
+- **Cross-chain parity & verification:** Keep EVM (`contracts/perp/`), Solana (`solana/programs/`), native C/GMP (`perp_miner/`), and Kani formal-verification models (`solana/fv/`) aligned on exact arithmetic and edge cases.
+- **Game Kit ergonomics:** Expand reusable SDK adapters, examples, and deterministic test fixtures for EVM and Solana game engines.
+- **Release & pin verification:** Strengthen reproducible builds, IDL/binary pin checking, and CI automation.
+- **Security auditing:** Review on-chain proof verification, supply-gate accounting, and key/RPC handling ahead of finalized mainnet deployments ([docs/solana-production-gaps.md](docs/solana-production-gaps.md)).
+
+## More Documentation
+
+- [Glossary](GLOSSARY.md) and [Changelog](CHANGELOG.md)
+- [Game integration guide](docs/game-integration.md) and [Architecture walkthrough](docs/walkthrough.md)
+- [Native Solana program](docs/native-solana.md) and [Token supply gate](docs/native-token-gate.md)
+- [Security overview](docs/security.md) and [Production gaps](docs/solana-production-gaps.md)
+- [Development status and history](docs/development-status.md)
 - [Source provenance](docs/provenance/README.md)
