@@ -266,3 +266,7 @@ High-impact areas for contributors and automated maintainer workflows:
 - [Security overview](docs/security.md) and [Production gaps](docs/solana-production-gaps.md)
 - [Development status and history](docs/development-status.md)
 - [Source provenance](docs/provenance/README.md)
+
+## License
+
+Coremine is licensed under the [MIT License](LICENSE).

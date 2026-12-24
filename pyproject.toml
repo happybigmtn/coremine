@@ -2,6 +2,7 @@
 name = "coremine"
 version = "0.1.0"
 description = "Native core-time mining currencies and verification tools"
+license = { file = "LICENSE" }
 requires-python = ">=3.11"
 dependencies = [
   "eth-abi>=5.2,<6",
